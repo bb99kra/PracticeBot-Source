@@ -1,11 +1,11 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
 package com.sheldera.practicebot.x;
 
-public record q(int bz, int c0) {
-   public int X() {
-      return this.bz;
-   }
+import com.sheldera.practicebot.x.k;
 
-   public int Y() {
-      return this.c0;
-   }
+public interface q
+extends k {
 }
+

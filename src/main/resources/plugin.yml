@@ -1,21 +1,21 @@
 name: PracticeBot
 main: com.sheldera.practicebot.PracticeBotPlugin
-version: 1.6.2
+version: 1.9.16
 api-version: 1.21
+folia-supported: true
 author: Sheldera
 
 description: >
-  A customizable PvP practice bot using Citizens.
+  A standalone customizable PvP practice bot with an embedded player-NPC engine.
 
 website: https://discord.gg/6y4P6ycubQ
 
-depend: [Citizens]
-softdepend: [PlaceholderAPI]
+softdepend: [PlaceholderAPI, AngleGuard, AngleGuardPro]
 
 commands:
   spawnbot:
     description: Spawn your personal PvP bot.
-    usage: "/spawnbot [normal|crystal]"
+    usage: "/spawnbot [normal|crystal|mace|cart|uhc]"
     aliases: [bot]
 
   practicebot:
@@ -25,7 +25,7 @@ commands:
 
   practicebot-admin:
     description: Admin PracticeBot commands.
-    usage: "/practicebot-admin [help|license|inventory|egui|reload|template|despawn <world> [bot]]"
+    usage: "/practicebot-admin [help|status|license|trim|egui|config|bot|stats|cleanup|reload|template|despawn]"
     aliases: [pbadmin]
 
 permissions:
@@ -36,6 +36,12 @@ permissions:
   practicebot.spawn:
     description: Allows spawning all player-owned bot types.
     default: false
+    children:
+      practicebot.spawn.normal: true
+      practicebot.spawn.cpvp: true
+      practicebot.spawn.mace: true
+      practicebot.spawn.cart: true
+      practicebot.spawn.uhc: true
 
   practicebot.spawn.normal:
     description: Allows spawning normal PvP bots.
@@ -45,17 +51,82 @@ permissions:
     description: Allows spawning Crystal PvP bots.
     default: true
 
+  practicebot.spawn.mace:
+    description: Allows spawning Mace PvP bots.
+    default: true
+
+  practicebot.spawn.cart:
+    description: Allows spawning Cart PvP bots.
+    default: true
+
+  practicebot.spawn.uhc:
+    description: Allows spawning UHC PvP bots.
+    default: true
+
   practicebot.admin:
     description: Access to admin tools and bot management commands.
     default: op
     children:
       practicebot.admin.license: true
+      practicebot.admin.status: true
+      practicebot.admin.trim: true
+      practicebot.admin.egui: true
+      practicebot.admin.config: true
+      practicebot.admin.bot: true
+      practicebot.admin.stats: true
+      practicebot.admin.cleanup: true
+      practicebot.admin.reload: true
       practicebot.admin.template.spawn: true
       practicebot.admin.despawn: true
+      practicebot.admin.template.list: true
+      practicebot.admin.template.info: true
       practicebot.admin.template.create: true
       practicebot.admin.template.edit: true
       practicebot.admin.template.cancel: true
       practicebot.admin.template.delete: true
+      practicebot.admin.template.clone: true
+      practicebot.admin.template.validate: true
+      practicebot.admin.template.despawn: true
+
+  practicebot.admin.status:
+    description: Allows viewing PracticeBot runtime diagnostics.
+    default: op
+
+  practicebot.admin.trim:
+    description: Allows editing default armor trims.
+    default: op
+
+  practicebot.admin.egui:
+    description: Allows editing PracticeBot GUI resources.
+    default: op
+
+  practicebot.admin.config:
+    description: Allows validated live configuration editing.
+    default: op
+
+  practicebot.admin.bot:
+    description: Allows runtime bot management by NPC ID.
+    default: op
+
+  practicebot.admin.stats:
+    description: Allows viewing and modifying template kill statistics.
+    default: op
+
+  practicebot.admin.cleanup:
+    description: Allows scanning and removing orphan PracticeBot entities.
+    default: op
+
+  practicebot.admin.reload:
+    description: Allows targeted PracticeBot resource reloads.
+    default: op
+
+  practicebot.admin.template.list:
+    description: Allows listing configured bot templates.
+    default: op
+
+  practicebot.admin.template.info:
+    description: Allows inspecting configured bot templates.
+    default: op
 
   practicebot.admin.template.spawn:
     description: Allows spawning configured bot templates.
@@ -79,6 +150,18 @@ permissions:
 
   practicebot.admin.template.delete:
     description: Allows deleting bot templates.
+    default: op
+
+  practicebot.admin.template.clone:
+    description: Allows cloning bot templates.
+    default: op
+
+  practicebot.admin.template.validate:
+    description: Allows validating bot template definitions.
+    default: op
+
+  practicebot.admin.template.despawn:
+    description: Allows removing every runtime instance of a template.
     default: op
 
   practicebot.admin.license:

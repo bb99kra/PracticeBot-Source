@@ -1,121 +1,160 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
 package com.sheldera.practicebot.x;
 
-public final class E {
-   private final String rw;
-   private final String rx;
-   private final String ry;
-   private final String rz;
-   private final a rA;
-   private final boolean rB;
-   private final M rC;
-   private final J rD;
-   private final L rE;
-   private final long rF;
-   private final long rG;
-   private final G rH;
-   private final H rI;
-   private final K rJ;
-   private final I rK;
+import com.sheldera.practicebot.x.F;
+import com.sheldera.practicebot.x.aq;
+import java.io.ObjectInput;
+import java.io.ObjectOutput;
+import java.lang.reflect.Array;
 
-   public E(
-      String var1,
-      String var2,
-      String var3,
-      String var4,
-      a var5,
-      boolean var6,
-      M var7,
-      J var8,
-      L var9,
-      long var10,
-      long var12,
-      G var14,
-      H var15,
-      K var16,
-      I var17
-   ) {
-      this.rw = var1;
-      this.rx = var2;
-      this.ry = var3;
-      this.rz = var4;
-      this.rA = var5;
-      this.rB = var6;
-      this.rC = var7;
-      this.rD = var8;
-      this.rE = var9;
-      this.rF = var10;
-      this.rG = var12;
-      this.rH = new G(var14);
-      this.rI = new H(var15);
-      this.rJ = new K(var16);
-      this.rK = new I(var17);
-   }
+public class E {
+    private static final Object[] dQ = new Object[0];
+    private static final F dR = new F(aq.k0, aq.k1);
 
-   public E(E var1) {
-      this(var1.rw, var1.rx, var1.ry, var1.rz, var1.rA, var1.rB, var1.rC, var1.rD, var1.rE, var1.rF, var1.rG, var1.rH, var1.rI, var1.rJ, var1.rK);
-   }
+    private E() {
+    }
 
-   public E fX() {
-      return new E(this);
-   }
+    public static int s(int n2) {
+        int n3 = n2 + aq.j0;
+        int n4 = aq.i0 * 2;
+        n3 = n3 / n4 * n4;
+        return n3;
+    }
 
-   public String fe() {
-      return this.rw;
-   }
+    public static <T> T[] a(T[] TArray, int n2) {
+        T[] TArray2 = E.am(n2);
+        System.arraycopy(TArray, 0, TArray2, 0, TArray.length);
+        dR.b(TArray);
+        return TArray2;
+    }
 
-   public String fh() {
-      return this.rx;
-   }
+    public static <T> T[] b(T[] TArray, int n2) {
+        Object[] objectArray = dR.an(n2);
+        System.arraycopy(TArray, 0, objectArray, 0, TArray.length);
+        dR.b(TArray);
+        return objectArray;
+    }
 
-   public String fY() {
-      return this.ry;
-   }
+    public static <T> T[] am(int n2) {
+        return dR.an(E.s(n2));
+    }
 
-   public String fZ() {
-      return this.rz;
-   }
+    public static <T> T[] c(T[] TArray, int n2) {
+        if (E.d(TArray, n2)) {
+            return TArray;
+        }
+        return E.a(TArray, n2);
+    }
 
-   public a getBotType() {
-      return this.rA;
-   }
+    public static <T> T[] a(T[] TArray, T[] TArray2) {
+        if (TArray != null) {
+            dR.b(TArray);
+        }
+        return TArray2;
+    }
 
-   public boolean ga() {
-      return this.rB;
-   }
+    public static <T> T[] a(T[] TArray) {
+        T[] TArray2 = E.am(TArray.length);
+        System.arraycopy(TArray, 0, TArray2, 0, TArray.length);
+        return TArray2;
+    }
 
-   public M gb() {
-      return this.rC;
-   }
+    private static <T> boolean d(T[] TArray, int n2) {
+        return TArray.length >= n2;
+    }
 
-   public J gc() {
-      return this.rD;
-   }
+    public static <T> T[] e(T[] TArray, int n2) {
+        int n3 = E.s(n2);
+        if (TArray.length == n3) {
+            return TArray;
+        }
+        Object[] objectArray = dR.an(n3);
+        System.arraycopy(TArray, 0, objectArray, 0, n3);
+        dR.b(TArray);
+        return objectArray;
+    }
 
-   public L gd() {
-      return this.rE;
-   }
+    public static <T> void a(T[] TArray, int n2, T t2) {
+        E.b(TArray, n2, TArray, n2 + 1, TArray.length - n2 - 1);
+        TArray[n2] = t2;
+    }
 
-   public long ge() {
-      return this.rF;
-   }
+    public static <T> T[] a(T[] TArray, int n2, int n3) {
+        T[] TArray2 = TArray;
+        if (n3 > TArray.length) {
+            TArray2 = E.am(n3);
+            E.b(TArray, 0, TArray2, 0, n2);
+        }
+        E.b(TArray, n2, TArray2, n2 + 1, n3 - 1 - n2);
+        return TArray2;
+    }
 
-   public long gf() {
-      return this.rG;
-   }
+    public static <T> void f(T[] TArray, int n2) {
+        if (n2 < TArray.length - 1) {
+            E.a(TArray, n2 + 1, TArray, n2, TArray.length - n2 - 1);
+        }
+    }
 
-   public G gg() {
-      return new G(this.rH);
-   }
+    public static <T> T[] b(T[] TArray, int n2, int n3) {
+        int n4 = E.s(n3);
+        Object[] objectArray = TArray;
+        if (n4 < TArray.length) {
+            objectArray = dR.an(n4);
+            E.a(TArray, 0, objectArray, 0, n2);
+        }
+        E.a(TArray, n2 + 1, objectArray, n2, n3 - n2);
+        return objectArray;
+    }
 
-   public H gh() {
-      return new H(this.rI);
-   }
+    private static <T> void a(T[] TArray, int n2, T[] TArray2, int n3, int n4) {
+        if (n4 >= 7) {
+            System.arraycopy(TArray, n2, TArray2, n3, n4);
+        } else {
+            for (int i2 = 0; i2 < n4; ++i2) {
+                TArray2[n3 + i2] = TArray[n2 + i2];
+            }
+        }
+    }
 
-   public K gi() {
-      return new K(this.rJ);
-   }
+    private static <T> void b(T[] TArray, int n2, T[] TArray2, int n3, int n4) {
+        if (n4 >= 7) {
+            System.arraycopy(TArray, n2, TArray2, n3, n4);
+        } else {
+            for (int i2 = n4 - 1; i2 >= 0; --i2) {
+                TArray2[n3 + i2] = TArray[n2 + i2];
+            }
+        }
+    }
 
-   public I gj() {
-      return new I(this.rK);
-   }
+    public static <T> void a(T[] TArray, ObjectOutput objectOutput) {
+        objectOutput.writeInt(TArray.length);
+        for (int i2 = 0; i2 < TArray.length; ++i2) {
+            objectOutput.writeObject(TArray[i2]);
+        }
+    }
+
+    public static <T> T[] a(ObjectInput objectInput) {
+        int n2 = objectInput.readInt();
+        Object[] objectArray = dR.an(n2);
+        try {
+            for (int i2 = 0; i2 < n2; ++i2) {
+                objectArray[i2] = objectInput.readObject();
+            }
+        }
+        catch (ClassNotFoundException classNotFoundException) {
+            throw new IllegalStateException(classNotFoundException);
+        }
+        return objectArray;
+    }
+
+    public static <T> T[] a(Class<T> clazz, int n2) {
+        return (Object[])Array.newInstance(clazz, n2);
+    }
+
+    static /* synthetic */ Object[] aQ() {
+        return dQ;
+    }
 }
+

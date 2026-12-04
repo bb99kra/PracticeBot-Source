@@ -1,73 +1,97 @@
+/*
+ * Decompiled with CFR 0.152.
+ * 
+ * Could not load the following classes:
+ *  com.sheldera.practicebot.x.U$com.sheldera.practicebot.x.X
+ */
 package com.sheldera.practicebot.x;
 
-import com.sheldera.practicebot.BotTrait;
+import com.sheldera.practicebot.x.S;
+import com.sheldera.practicebot.x.U;
+import com.sheldera.practicebot.x.W;
+import com.sheldera.practicebot.x.aH;
+import java.util.List;
 
-final class U {
-   boolean lookAtTarget;
-   boolean followTarget;
-   boolean randomWalk;
-   boolean holdShield;
-   boolean useShield;
-   boolean resistance;
-   boolean shieldInMainHand;
-   boolean pvpEnabled;
-   boolean strafe;
-   boolean wTap;
-   boolean sTap;
-   boolean crits;
-   boolean shieldBreaker;
-   boolean retreat;
-   int reachMode;
-   int aggression;
-   int critChance;
-   int critSpeed;
+public class U<T, R> {
+    private final int ff;
+    private final aH<T, R> fg;
+    private int fh;
+    private final long[] fi;
+    private long[] fj;
+    private long[] fk;
+    private final X fl;
 
-   private U() {
-   }
+    U(int n2, aH<T, R> aH2) {
+        this.ff = n2;
+        this.fi = new long[n2];
+        this.fg = aH2;
+        this.fl = new com.sheldera.practicebot.x.X(this, null);
+    }
 
-   static U e(E var0) {
-      U var1 = new U();
-      G var2 = var0.gg();
-      H var3 = var0.gh();
-      var1.lookAtTarget = var2.go();
-      var1.followTarget = var2.gp();
-      var1.randomWalk = var2.isRandomWalk();
-      var1.holdShield = var2.isHoldShield();
-      var1.useShield = var2.isUseShield();
-      var1.resistance = var2.isResistance();
-      var1.shieldInMainHand = var2.isShieldInMainHand();
-      var1.pvpEnabled = var2.isPvpEnabled();
-      var1.strafe = var3.gq();
-      var1.wTap = var3.gr();
-      var1.sTap = var3.gs();
-      var1.crits = var3.gt();
-      var1.shieldBreaker = var3.gu();
-      var1.retreat = var3.gv();
-      var1.reachMode = var3.gw();
-      var1.aggression = var3.gx();
-      var1.critChance = var3.gy();
-      var1.critSpeed = var3.gz();
-      return var1;
-   }
+    List<R> a(S s2, long[] lArray, long[] lArray2, int n2) {
+        this.fg.clear();
+        this.fj = lArray;
+        this.fk = lArray2;
+        this.fh = n2;
+        this.b(s2);
+        return this.fg;
+    }
 
-   void l(BotTrait var1) {
-      this.lookAtTarget = var1.isLookAtOwner();
-      this.followTarget = var1.isFollowOwner();
-      this.randomWalk = var1.isRandomWalk();
-      this.holdShield = var1.isHoldShield();
-      this.useShield = var1.isUseShield();
-      this.resistance = var1.isResistance();
-      this.shieldInMainHand = var1.isShieldInMainHand();
-      this.pvpEnabled = var1.isPvpEnabled();
-      this.strafe = var1.isPvpStrafe();
-      this.wTap = var1.isPvpWTap();
-      this.sTap = var1.isPvpSTap();
-      this.crits = var1.isPvpCrits();
-      this.shieldBreaker = var1.isPvpShieldBreaker();
-      this.retreat = var1.isPvpRetreat();
-      this.reachMode = var1.getPvpReachMode();
-      this.aggression = var1.getPvpAggression();
-      this.critChance = var1.getPvpCritChance();
-      this.critSpeed = var1.getPvpCritSpeed();
-   }
+    void b(S s2) {
+        int n2;
+        long l2 = 1L << s2.bM();
+        long l3 = -1L << s2.bM();
+        long l4 = 0L;
+        long l5 = 0L;
+        if (l2 >= 0L) {
+            for (n2 = 0; n2 < this.fi.length; ++n2) {
+                l4 <<= 1;
+                l5 <<= 1;
+                long l6 = (this.fi[n2] | l2) & l3;
+                if (this.fj[n2] >= l6) {
+                    l4 |= 1L;
+                }
+                if (this.fk[n2] < l6) continue;
+                l5 |= 1L;
+            }
+        } else {
+            for (n2 = 0; n2 < this.fi.length; ++n2) {
+                l4 <<= 1;
+                l5 <<= 1;
+                if (this.fj[n2] < 0L) {
+                    l5 |= 1L;
+                }
+                if (this.fk[n2] >= 0L) continue;
+                l4 |= 1L;
+            }
+        }
+        W w2 = this.fl.bW();
+        w2.a(s2, l4, l5);
+        this.fl.bX();
+    }
+
+    static /* synthetic */ int a(U u2) {
+        return u2.ff;
+    }
+
+    static /* synthetic */ aH b(U u2) {
+        return u2.fg;
+    }
+
+    static /* synthetic */ long[] c(U u2) {
+        return u2.fi;
+    }
+
+    static /* synthetic */ long[] d(U u2) {
+        return u2.fj;
+    }
+
+    static /* synthetic */ long[] e(U u2) {
+        return u2.fk;
+    }
+
+    static /* synthetic */ int f(U u2) {
+        return u2.fh;
+    }
 }
+

@@ -1,71 +1,66 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
 package com.sheldera.practicebot.x;
 
-public final class H {
-   private final boolean rW;
-   private final boolean rX;
-   private final boolean rY;
-   private final boolean rZ;
-   private final boolean sa;
-   private final boolean sb;
-   private final int sc;
-   private final int sd;
-   private final int se;
-   private final int sf;
+import com.sheldera.practicebot.x.G;
+import com.sheldera.practicebot.x.aq;
+import java.util.Arrays;
 
-   public H(boolean var1, boolean var2, boolean var3, boolean var4, boolean var5, boolean var6, int var7, int var8, int var9, int var10) {
-      this.rW = var1;
-      this.rX = var2;
-      this.rY = var3;
-      this.rZ = var4;
-      this.sa = var5;
-      this.sb = var6;
-      this.sc = var7;
-      this.sd = var8;
-      this.se = var9;
-      this.sf = var10;
-   }
+class H {
+    private final int dX;
+    private final int dY;
+    byte[][][] dZ;
+    int[] cL;
 
-   public H(H var1) {
-      this(var1.rW, var1.rX, var1.rY, var1.rZ, var1.sa, var1.sb, var1.sc, var1.sd, var1.se, var1.sf);
-   }
+    H(int n2, int n3) {
+        this.dX = n2;
+        this.dY = n3;
+        this.dZ = new byte[n2 + 1][n3][];
+        this.cL = new int[n2 + 1];
+    }
 
-   public boolean gq() {
-      return this.rW;
-   }
+    /*
+     * WARNING - Removed try catching itself - possible behaviour change.
+     */
+    byte[] ap(int n2) {
+        if (n2 == 0) {
+            return G.aR();
+        }
+        if (n2 > this.dX || !aq.j1) {
+            return new byte[n2];
+        }
+        H h2 = this;
+        synchronized (h2) {
+            int n3 = this.cL[n2];
+            if (n3 > 0) {
+                int n4 = n2;
+                this.cL[n4] = this.cL[n4] - 1;
+                byte[] byArray = this.dZ[n2][n3 - 1];
+                Arrays.fill(byArray, (byte)0);
+                return byArray;
+            }
+        }
+        return new byte[n2];
+    }
 
-   public boolean gr() {
-      return this.rX;
-   }
-
-   public boolean gs() {
-      return this.rY;
-   }
-
-   public boolean gt() {
-      return this.rZ;
-   }
-
-   public boolean gu() {
-      return this.sa;
-   }
-
-   public boolean gv() {
-      return this.sb;
-   }
-
-   public int gw() {
-      return this.sc;
-   }
-
-   public int gx() {
-      return this.sd;
-   }
-
-   public int gy() {
-      return this.se;
-   }
-
-   public int gz() {
-      return this.sf;
-   }
+    /*
+     * WARNING - Removed try catching itself - possible behaviour change.
+     */
+    synchronized void c(byte[] byArray) {
+        int n2 = byArray.length;
+        if (n2 == 0 || n2 > this.dX || !aq.j1) {
+            return;
+        }
+        H h2 = this;
+        synchronized (h2) {
+            int n3 = this.cL[n2];
+            if (n3 < this.dY) {
+                this.dZ[n2][n3] = byArray;
+                int n4 = n2;
+                this.cL[n4] = this.cL[n4] + 1;
+            }
+        }
+    }
 }
+

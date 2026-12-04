@@ -1,14 +1,39 @@
 title: "&8&lTemplate Inventory"
 size: 54
+
+# Dynamic preview items keep the real configured equipment material and trim.
+# Their slot, name, lore, glow, item flags and custom model data are controlled here.
 filler:
   enabled: true
   material: BLACK_STAINED_GLASS_PANE
   name: " "
 
 items:
-  helmet_pattern: { slot: 10, material: LIGHT_GRAY_STAINED_GLASS_PANE, name: "&eHelmet Pattern", lore: [ "&7Set the helmet trim pattern" ] }
-  helmet_display: { slot: 11, material: NETHERITE_HELMET, name: "&bHelmet", lore: [ "&7Cycle the helmet enchant" ] }
-  helmet_material: { slot: 12, material: LIGHT_GRAY_STAINED_GLASS_PANE, name: "&6Helmet Trim Material", lore: [ "&7Set the helmet trim material" ] }
+  helmet_pattern:
+    slot: 10
+    material: LIGHT_GRAY_STAINED_GLASS_PANE
+    name: "&eHelmet Pattern"
+    lore:
+      - "&7Current: &f{value}"
+      - "&eClick with a smithing template to set"
+      - "&cRight-click to clear"
+  helmet_display:
+    slot: 11
+    material: NETHERITE_HELMET
+    name: "&bHelmet"
+    lore:
+      - "&7Material: &f{material}"
+      - "&7Enchant: &f{enchant}"
+      - "&7Trim: &f{trim}"
+      - "{armor_edit_hint}"
+  helmet_material:
+    slot: 12
+    material: LIGHT_GRAY_STAINED_GLASS_PANE
+    name: "&6Helmet Trim Material"
+    lore:
+      - "&7Current: &f{value}"
+      - "&eClick with a trim material to set"
+      - "&cRight-click to clear"
   helmet_piece_material:
     slot: 15
     material: NETHERITE_HELMET
@@ -17,16 +42,39 @@ items:
       - "&7Current: &f{value}"
       - ""
       - "&eClick to toggle"
-  chest_pattern: { slot: 19, material: LIGHT_GRAY_STAINED_GLASS_PANE, name: "&eChest Pattern", lore: [ "&7Set the chest trim pattern" ] }
-  chest_display: { slot: 20, material: NETHERITE_CHESTPLATE, name: "&bChestplate", lore: [ "&7Cycle the chest enchant" ] }
-  chest_material: { slot: 21, material: LIGHT_GRAY_STAINED_GLASS_PANE, name: "&6Chest Trim Material", lore: [ "&7Set the chest trim material" ] }
+  chest_pattern:
+    slot: 19
+    material: LIGHT_GRAY_STAINED_GLASS_PANE
+    name: "&eChest Pattern"
+    lore:
+      - "&7Current: &f{value}"
+      - "&eClick with a smithing template to set"
+      - "&cRight-click to clear"
+  chest_display:
+    slot: 20
+    material: NETHERITE_CHESTPLATE
+    name: "&bChestplate"
+    lore:
+      - "&7Material: &f{material}"
+      - "&7Enchant: &f{enchant}"
+      - "&7Trim: &f{trim}"
+      - "{armor_edit_hint}"
+  chest_material:
+    slot: 21
+    material: LIGHT_GRAY_STAINED_GLASS_PANE
+    name: "&6Chest Trim Material"
+    lore:
+      - "&7Current: &f{value}"
+      - "&eClick with a trim material to set"
+      - "&cRight-click to clear"
   main_hand:
     slot: 23
     material: NETHERITE_SWORD
     name: "&c&lMain Hand"
     lore:
-      - "&7Place any tool or weapon on your cursor and click"
-      - "&7Right-click to clear the custom item"
+      - "&7Current: &f{value}"
+      - "{main_hand_rule}"
+      - "&7Right-click to restore the mode default"
   chest_piece_material:
     slot: 24
     material: NETHERITE_CHESTPLATE
@@ -38,12 +86,36 @@ items:
   totem_count:
     slot: 25
     material: TOTEM_OF_UNDYING
-    name: "&e&lTotem Count"
+    name: "{offhand_title}"
     lore:
-      - "&7Adjust the totem stack amount"
-  legs_pattern: { slot: 28, material: LIGHT_GRAY_STAINED_GLASS_PANE, name: "&eLegs Pattern", lore: [ "&7Set the leggings trim pattern" ] }
-  legs_display: { slot: 29, material: NETHERITE_LEGGINGS, name: "&bLeggings", lore: [ "&7Cycle the leggings enchant" ] }
-  legs_material: { slot: 30, material: LIGHT_GRAY_STAINED_GLASS_PANE, name: "&6Legs Trim Material", lore: [ "&7Set the leggings trim material" ] }
+      - "&7Current: &f{value}"
+      - "{offhand_status}"
+      - "{offhand_action}"
+  legs_pattern:
+    slot: 28
+    material: LIGHT_GRAY_STAINED_GLASS_PANE
+    name: "&eLegs Pattern"
+    lore:
+      - "&7Current: &f{value}"
+      - "&eClick with a smithing template to set"
+      - "&cRight-click to clear"
+  legs_display:
+    slot: 29
+    material: NETHERITE_LEGGINGS
+    name: "&bLeggings"
+    lore:
+      - "&7Material: &f{material}"
+      - "&7Enchant: &f{enchant}"
+      - "&7Trim: &f{trim}"
+      - "{armor_edit_hint}"
+  legs_material:
+    slot: 30
+    material: LIGHT_GRAY_STAINED_GLASS_PANE
+    name: "&6Legs Trim Material"
+    lore:
+      - "&7Current: &f{value}"
+      - "&eClick with a trim material to set"
+      - "&cRight-click to clear"
   legs_piece_material:
     slot: 33
     material: NETHERITE_LEGGINGS
@@ -52,9 +124,31 @@ items:
       - "&7Current: &f{value}"
       - ""
       - "&eClick to toggle"
-  boots_pattern: { slot: 37, material: LIGHT_GRAY_STAINED_GLASS_PANE, name: "&eBoots Pattern", lore: [ "&7Set the boots trim pattern" ] }
-  boots_display: { slot: 38, material: NETHERITE_BOOTS, name: "&bBoots", lore: [ "&7Cycle the boots enchant" ] }
-  boots_material: { slot: 39, material: LIGHT_GRAY_STAINED_GLASS_PANE, name: "&6Boots Trim Material", lore: [ "&7Set the boots trim material" ] }
+  boots_pattern:
+    slot: 37
+    material: LIGHT_GRAY_STAINED_GLASS_PANE
+    name: "&eBoots Pattern"
+    lore:
+      - "&7Current: &f{value}"
+      - "&eClick with a smithing template to set"
+      - "&cRight-click to clear"
+  boots_display:
+    slot: 38
+    material: NETHERITE_BOOTS
+    name: "&bBoots"
+    lore:
+      - "&7Material: &f{material}"
+      - "&7Enchant: &f{enchant}"
+      - "&7Trim: &f{trim}"
+      - "{armor_edit_hint}"
+  boots_material:
+    slot: 39
+    material: LIGHT_GRAY_STAINED_GLASS_PANE
+    name: "&6Boots Trim Material"
+    lore:
+      - "&7Current: &f{value}"
+      - "&eClick with a trim material to set"
+      - "&cRight-click to clear"
   boots_piece_material:
     slot: 42
     material: NETHERITE_BOOTS

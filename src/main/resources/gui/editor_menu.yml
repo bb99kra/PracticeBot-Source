@@ -9,11 +9,11 @@
 #
 #  COLOR FORMATS: &a (legacy), &#FF5555 (hex),
 #    rgb:255,85,85 (RGB), <gradient:#HEX1:#HEX2>text</gradient>
-#  Size: 45 slots (5 rows of 9)
+#  Size: 54 slots (6 rows of 9)
 # ==========================================================
 
 title: "&d&lGUI Editor"
-size: 45
+size: 54
 
 filler:
   enabled: true
@@ -72,7 +72,7 @@ items:
       - HIDE_ATTRIBUTES
 
   gui_cpvpsettings:
-    slot: 21
+    slot: 28
     material: END_CRYSTAL
     name: "&d&lCrystal PvP Settings"
     lore:
@@ -85,8 +85,64 @@ items:
     glow: false
     action: "edit:cpvp_settings"
 
+  gui_macesettings:
+    slot: 29
+    material: MACE
+    name: "&6&lMace PvP Settings"
+    lore:
+      - "&7Mace PvP combat settings"
+      - " "
+      - "&7Size: &f54 slots"
+      - "&7Items: &fSlams, pearls, wind and recovery"
+      - " "
+      - "&eClick to edit this GUI layout"
+    glow: false
+    action: "edit:mace_settings"
+
+  gui_cartsettings:
+    slot: 30
+    material: TNT_MINECART
+    name: "&c&lCart PvP Settings"
+    lore:
+      - "&7Cart PvP combat settings"
+      - " "
+      - "&7Size: &f54 slots"
+      - "&7Items: &fMinecarts, sequences and mobility"
+      - " "
+      - "&eClick to edit this GUI layout"
+    glow: false
+    action: "edit:cart_settings"
+
+  gui_uhcsettings:
+    slot: 21
+    material: GOLDEN_APPLE
+    name: "&b&lUHC PvP Settings"
+    lore:
+      - "&7UHC PvP combat settings"
+      - " "
+      - "&7Size: &f54 slots"
+      - "&7Items: &fRanged, utility, shield and inventory"
+      - " "
+      - "&eClick to edit this GUI layout"
+    glow: false
+    action: "edit:uhc_settings"
+
+  gui_spawnselection:
+    slot: 11
+    material: NETHER_STAR
+    name: "&b&lSelect Bot Type"
+    lore:
+      - "&7Bot type selection menu used before spawning"
+      - " "
+      - "&7Size: &f27 slots"
+      - "&7Items: &fNormal, CPvP, Mace, Cart and UHC"
+      - " "
+      - "&eClick to edit this GUI layout"
+    glow: false
+    action: "edit:spawn_selection"
+
   gui_botinventory:
-    slot: 24
+    slot: 10
     material: CHEST
     name: "&6&lBot Equipment"
     lore:
@@ -100,11 +156,11 @@ items:
     action: "edit:bot_inventory"
 
   gui_admininventory:
-    slot: 25
+    slot: 12
     material: ENDER_CHEST
-    name: "&5&lAdmin Default Inventory"
+    name: "&5&lBot Armor Trims"
     lore:
-      - "&7Default inventory for new bots"
+      - "&7Per-mode armor trims for new bots"
       - " "
       - "&7Size: &f54 slots"
       - "&7Items: &fTrim configuration"
@@ -113,10 +169,111 @@ items:
     glow: false
     action: "edit:admin_inventory"
 
+  # ========== TEMPLATE EDITOR LAYOUTS ==========
+
+  gui_template_main:
+    slot: 23
+    material: WRITABLE_BOOK
+    name: "&e&lTemplate Main"
+    lore:
+      - "&7Main in-game template editor layout"
+      - " "
+      - "&eClick to edit this GUI layout"
+    glow: false
+    action: "edit:template_editor_main"
+
+  gui_template_behavior:
+    slot: 16
+    material: COMPASS
+    name: "&a&lTemplate Behavior"
+    lore:
+      - "&7Template movement and behavior layout"
+      - " "
+      - "&eClick to edit this GUI layout"
+    glow: false
+    action: "edit:template_editor_behavior"
+
+  gui_template_combat:
+    slot: 24
+    material: IRON_SWORD
+    name: "&c&lTemplate Combat"
+    lore:
+      - "&7Template normal combat layout"
+      - " "
+      - "&eClick to edit this GUI layout"
+    glow: false
+    action: "edit:template_editor_combat"
+
+  gui_template_inventory:
+    slot: 14
+    material: CHEST
+    name: "&6&lTemplate Inventory"
+    lore:
+      - "&7Template equipment editor layout"
+      - " "
+      - "&eClick to edit this GUI layout"
+    glow: false
+    action: "edit:template_editor_inventory"
+
+  gui_template_cpvp:
+    slot: 32
+    material: END_CRYSTAL
+    name: "&d&lTemplate CPvP"
+    lore:
+      - "&7Template Crystal PvP settings layout"
+      - " "
+      - "&eClick to edit this GUI layout"
+    glow: false
+    action: "edit:template_editor_cpvp"
+
+  gui_template_mace:
+    slot: 33
+    material: MACE
+    name: "&6&lTemplate Mace"
+    lore:
+      - "&7Template Mace PvP settings layout"
+      - " "
+      - "&eClick to edit this GUI layout"
+    glow: false
+    action: "edit:template_editor_mace"
+
+  gui_template_cart:
+    slot: 34
+    material: TNT_MINECART
+    name: "&c&lTemplate Cart"
+    lore:
+      - "&7Template Cart PvP settings layout"
+      - " "
+      - "&eClick to edit this GUI layout"
+    glow: false
+    action: "edit:template_editor_cart"
+
+  gui_template_uhc:
+    slot: 25
+    material: GOLDEN_APPLE
+    name: "&b&lTemplate UHC"
+    lore:
+      - "&7Template UHC combat settings layout"
+      - " "
+      - "&eClick to edit this GUI layout"
+    glow: false
+    action: "edit:template_editor_uhc"
+
+  gui_editor_menu:
+    slot: 40
+    material: COMMAND_BLOCK
+    name: "&d&lGUI Editor Menu"
+    lore:
+      - "&7Edit this selection menu's own layout"
+      - " "
+      - "&eClick to edit this GUI layout"
+    glow: false
+    action: "edit:editor_menu"
+
   # ========== UTILITY BUTTONS ==========
 
   reload:
-    slot: 39
+    slot: 48
     material: LIME_DYE
     name: "&a&lReload All GUIs"
     lore:
@@ -128,7 +285,7 @@ items:
     action: reload
 
   help:
-    slot: 40
+    slot: 49
     material: BOOK
     name: "&b&lEditor Help"
     lore:
@@ -145,7 +302,7 @@ items:
     glow: true
 
   close:
-    slot: 41
+    slot: 50
     material: BARRIER
     name: "&c&lClose"
     lore:

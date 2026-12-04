@@ -20,8 +20,8 @@ default:
   allow-multiple-bots: false
 
   # Prefix for bot names (shown above their head)
-  # Plain text only - color codes are NOT supported in nameplates
-  # Total name (prefix + player name) is capped at 16 characters
+  # Color codes are removed in vanilla mode and rendered in TextDisplay mode.
+  # The prefix and full player name are rendered together without truncation.
   # Example: "[BOT] " or "Bot_"
   bot-prefix: ""
 
@@ -30,11 +30,126 @@ default:
   # false = bot stays spawned after killing owner
   despawn-on-owner-death: true
 
+  # Despawn owner-bound bots when their owner changes worlds
+  # Template bots use their own per-template setting instead
+  despawn-on-owner-world-change: true
+
+  # Prevent PracticeBot ender pearl teleports from placing bots inside blocks
+  # or on the wrong side of walls/ceilings.
+  # true = pearl teleports are corrected or cancelled when the destination is blocked
+  # false = vanilla ender pearl teleport behaviour
+  prevent-ender-pearl-through-blocks: true
+
   # List of worlds where bot spawning is disabled
   # Players cannot spawn bots in these worlds
   disabled-worlds:
     - "example_world"
     # Add more worlds as needed
+
+
+# ----------------------------------------------------------
+#  ARMOR DURABILITY
+# ----------------------------------------------------------
+# Every mode uses normal Minecraft armor durability by default. Unbreaking III
+# keeps long fights practical without making armor impossible to break.
+armor:
+  durability:
+    normal:
+      breakable: true
+      unbreaking-3: true
+    cpvp:
+      breakable: true
+      unbreaking-3: true
+    mace:
+      breakable: true
+      unbreaking-3: false
+    cart:
+      breakable: true
+      unbreaking-3: true
+    uhc:
+      breakable: true
+      unbreaking-3: true
+    dummy:
+      breakable: true
+      unbreaking-3: true
+
+
+# ----------------------------------------------------------
+#  BOT NAMEPLATES
+# ----------------------------------------------------------
+nameplates:
+  text-display:
+    # The enhanced nameplate is the default. Set this to false to use the
+    # original vanilla/scoreboard nameplate instead.
+    enabled: true
+    settings-revision: 4
+
+    appearance:
+      billboard: CENTER # CENTER, HORIZONTAL, VERTICAL, or FIXED
+      text-shadow: true
+      see-through-walls: false
+      scale: 1.0
+      # Extra space above the bot's current hitbox (also adapts while swimming).
+      vertical-offset: 0.25
+      line-width: 200
+
+      # NONE hides the background, VANILLA uses Minecraft's default panel,
+      # and CUSTOM uses the configured color and opacity.
+      background:
+        mode: NONE # NONE, VANILLA, or CUSTOM
+        color: "#FFFFFF"
+        opacity: 255
+
+    visibility:
+      max-distance: 60.0
+      normal-opacity: 255
+      sneaking-opacity: 70
+
+    # Periodic fallback refresh. Health and sneaking changes are detected
+    # immediately; increasing this value does not make the health line lag.
+    refresh-interval-ticks: 10
+
+    # Available name placeholder: {name}
+    name-format: "&f{name}"
+
+    health:
+      # Health is displayed by default whenever enhanced rendering is used.
+      enabled: true
+      position: BELOW
+      decimal-places: 0
+      # Available placeholders: {health}, {max_health}, {hearts},
+      # {max_hearts}, and {percent}
+      format: "&c{health}❤"
+
+
+# ----------------------------------------------------------
+#  PLUGIN COMPATIBILITY
+# ----------------------------------------------------------
+compatibility:
+  anticheat:
+    # Marks every server-controlled PracticeBot as exempt from supported
+    # anti-cheat checks. This does not exempt normal players.
+    enabled: true
+
+    # AngleGuard permissions are applied directly to bot entities on every
+    # spawn and respawn. Add another anti-cheat's documented bypass permission
+    # here when required by your server setup.
+    bypass-permissions:
+      - "angleguard.bypass"
+      - "angleguard.bypass.*"
+      - "angleguard.exempt"
+      - "angleguard.ignore"
+
+
+# ----------------------------------------------------------
+#  PERFORMANCE
+# ----------------------------------------------------------
+performance:
+  bot-explosions:
+    # If enabled, blocks destroyed by PracticeBot crystals, respawn anchors,
+    # and TNT minecarts do not create item drops. Block destruction and combat
+    # damage remain unchanged. Disabled by default for vanilla behaviour.
+    disable-block-drops: false
 
 
 # ----------------------------------------------------------
@@ -62,6 +177,41 @@ default-behaviour:
 
 
 # ----------------------------------------------------------
+#  BOT KILL TAUNTS
+# ----------------------------------------------------------
+kill-taunts:
+  # Give bots a small, configurable chance to speak after killing a player.
+  enabled: false
+  chance-percent: 5.0
+
+  # A short random pause keeps the response from feeling instant or scripted.
+  delay:
+    min-ticks: 10
+    max-ticks: 30
+
+  # Prevent one bot from flooding chat during repeated deaths.
+  cooldown-seconds: 15
+
+  # VICTIM, WORLD, or GLOBAL
+  audience: WORLD
+
+  # Available placeholders: {message}, {bot}, {player}, {template}, {type}
+  format: "&7[&b{bot}&7] &f{message}"
+  messages:
+    - "Good fight, {player}!"
+    - "Well played, {player}."
+    - "Better luck next round, {player}!"
+
+  # Optional per-template values. Any omitted setting inherits the values above.
+  # template-overrides:
+  #   arena_cpvp:
+  #     chance-percent: 10.0
+  #     messages:
+  #       - "Watch the crystals, {player}!"
+  template-overrides: {}
+
+
+# ----------------------------------------------------------
 #  CRYSTAL PVP BOT SETTINGS
 # ----------------------------------------------------------
 cpvp:
@@ -86,10 +236,6 @@ cpvp:
 
     # Whether bot places obsidian for crystal bases
     place-obsidian: true
-
-    # Whether bot may directly break soft wall/path blocks when they are
-    # actually blocking CPvP pressure or line of approach to the target.
-    break-blocks: false
 
     # Whether bot strafes during combat
     strafing-enabled: true
@@ -222,7 +368,101 @@ cpvp:
     navigation-retarget-ms: 250
     high-load-navigation-retarget-ms: 1200
 
-  # ----------------------------------------
+
+# ----------------------------------------------------------
+#  MACE PVP BOT SETTINGS
+# ----------------------------------------------------------
+mace:
+  defaults-revision: 1
+  # Defaults applied to newly spawned Mace bots, new templates,
+  # and the GUI "Reset Settings" action.
+  defaults:
+    skill-level: 2
+    aggression: 2
+    aim-success-chance-percent: 94
+    stun-slam-success-chance-percent: 88
+    breach-swap-success-chance-percent: 94
+    pearl-wind-success-chance-percent: 95
+    use-ground-pop: true
+    use-pearls: true
+    use-elytra: true
+    use-shield-defense: true
+    use-counter-slam: true
+    use-gapples: true
+    use-potions: true
+    use-axe-disable: true
+    use-breach-swap: true
+    use-wind-burst-chain: false
+    aerial-landing-chance-percent: 15
+    elytra-unbreaking-3: false
+
+# ----------------------------------------------------------
+#  CART PVP BOT SETTINGS
+# ----------------------------------------------------------
+cart:
+  # Defaults applied to newly spawned Cart bots, new templates,
+  # and the GUI "Reset Settings" action.
+  defaults:
+    skill-level: 3
+    aggression: 2
+    place-success-chance-percent: 98
+    ignite-timing-success-chance-percent: 97
+    use-chain-cart: true
+    use-pearls: true
+    use-gapples: true
+    use-melee-pressure: true
+    use-obsidian-platform: true
+    defensive-awareness: true
+    use-pre-cart: true
+    use-pre-rail: true
+    use-insta-cart: true
+    use-crossbow: true
+    use-pearl-cart: true
+    use-block-cart: true
+    use-ledge-cart: true
+    pre-cart-frequency-percent: 55
+    pre-rail-frequency-percent: 62
+    insta-cart-frequency-percent: 82
+    crossbow-frequency-percent: 45
+    pearl-cart-frequency-percent: 30
+    block-cart-frequency-percent: 45
+    ledge-cart-frequency-percent: 35
+    chain-cart-frequency-percent: 40
+    defensive-awareness-percent: 94
+    infinite-inventory: true
+    adaptive-mind-games: true
+    humanization-percent: 80
+
+# ----------------------------------------------------------
+#  UHC PVP BOT SETTINGS
+# ----------------------------------------------------------
+uhc:
+  # Defaults applied to newly spawned UHC bots, new templates,
+  # and the GUI "Reset Settings" action.
+  defaults:
+    skill-level: 3
+    aggression: 2
+    bow-accuracy-percent: 95
+    use-bow: true
+    use-crossbow: true
+    use-lava: true
+    use-water: true
+    use-webs: true
+    use-gapples: true
+    use-axe-disable: true
+    use-shield-stun: true
+    web-trap-frequency-percent: 85
+    web-lava-combo-frequency-percent: 90
+    melee-accuracy-percent: 94
+    ranged-frequency-percent: 60
+    adaptive-mind-games: true
+    use-shield-defense: true
+    # Replenish consumed arrows, gapples, cobwebs, buckets and blocks.
+    # Individual bots and templates can still toggle this in their UHC GUI.
+    infinite-inventory: true
+    # Allow rare ten-second all-in pressure windows during combat.
+    rage-enabled: true
+
 #  TICK / AI SETTINGS
 # ----------------------------------------------------------
 ai:
@@ -233,37 +473,22 @@ ai:
   # Maximum distance bot can walk from spawn point when random walking
   random-walk-radius: 6.0
 
+  # Prevent a bot from attacking on the same frame its GUI closes.
+  combat-start-countdown:
+    enabled: true
+    initial-seconds: 5
+    resume-seconds: 3
+    sound:
+      enabled: true
+      key: "minecraft:block.note_block.chime"
+      volume: 0.45
+      pitch: 0.92
+
 
 # ----------------------------------------------------------
 #  PVP SETTINGS
 # ----------------------------------------------------------
 pvp:
-  # Base attack cooldown in milliseconds (without crits)
-  base-cooldown-ms: 500
-
-  # Cooldown when using critical hits (by crit speed setting)
-  crit-cooldowns:
-    slow: 550      # More careful, harder hits
-    normal: 440    # Balanced timing
-    fast: 340      # Aggressive rapid crits
-
-  # Cooldown multipliers for aggression levels
-  # Higher value = slower attacks for that aggression level
-  aggression-cooldown-multipliers:
-    low: 1.5       # 50% slower (more defensive)
-    medium: 1.2    # 20% slower (balanced)
-    high: 1.0      # Normal speed (aggressive)
-
-  # Damage multipliers based on aggression level
-  # To enable: Add getter methods to ConfigManager.java
-  aggression-damage-modifiers:
-    low: 1.0       # Normal damage
-    medium: 1.05   # 5% more damage
-    high: 1.1      # 10% more damage
-
-  # Critical hit damage multiplier (Minecraft default is 1.5)
-  crit-multiplier: 1.5
-
   # Reach distances in blocks for different reach modes
   reach-distances:
     short: 2.0      # Conservative reach
@@ -276,22 +501,6 @@ pvp:
     low: 1.0        # Normal walking speed
     medium: 1.2     # 20% faster
     high: 1.4       # 40% faster
-
-  # ----------------------------------------
-  # KNOCKBACK SETTINGS
-  # ----------------------------------------
-  knockback:
-    # Base horizontal knockback multiplier
-    horizontal: 0.4
-
-    # Base vertical knockback multiplier
-    vertical: 0.36
-
-    # W-tap knockback multiplier
-    wtap-multiplier: 1.0
-
-    # Additional knockback bonus when w-tapping
-    wtap-bonus: 0.3
 
   # ----------------------------------------
   # STRAFE SETTINGS (combat strafe)
@@ -342,12 +551,56 @@ shield:
   # Vanilla Minecraft = 5000ms (5 seconds)
   stun-duration-ms: 5000
 
+  # Restore a bot shield after its real durability reaches zero.
+  # If disabled, Hold Shield and Use Shield stay off until the player/admin enables them again.
+  durability-break-reset:
+    enabled: true
+    delay-seconds: 5.0
+
+  # Shield item durability options.
+  # Vanilla shield max durability is 336.
+  durability:
+    unbreaking-3: false
+    unbreakable: false
+
   # Angle in degrees where shield can block attacks
-  # 180 = front hemisphere, 360 = all directions
+  # Vanilla maximum is 180 = the front hemisphere; rear hits are never blocked.
   block-angle: 180.0
 
-  # Delay before bot raises shield after detecting threat (ms)
-  block-delay-ms: 100
+  # Vanilla shield activation window (5 ticks). Values below 250ms are
+  # clamped for actual damage blocking even if the use animation is visible.
+  block-delay-ms: 250
+
+
+# ----------------------------------------------------------
+#  TOTEM POP HUMAN BEHAVIOUR
+# ----------------------------------------------------------
+totem-pop-behaviour:
+  # Normal PvP bots.
+  normal:
+    # If enabled, the bot briefly stops after popping a totem,
+    # as if opening inventory to move a fresh totem into offhand.
+    enabled: true
+
+    # How long the bot pauses AI/movement after a totem pop.
+    freeze-duration-ms: 1000
+
+    # How long the bot has no totem in offhand before refilling it.
+    refill-delay-ms: 800
+
+  # Crystal PvP bots.
+  cpvp:
+    # Same behaviour, configured separately for CPvP balance.
+    enabled: true
+    freeze-duration-ms: 1000
+    refill-delay-ms: 500
+
+    # CPvP-only re-totem behaviour.
+    # When enabled, the bot moves a totem to main hand first, then offhand,
+    # creating the human-like double-hand re-totem window.
+    re-totem:
+      enabled: true
+      main-hand-delay-ms: 200
 
 
 # ----------------------------------------------------------
@@ -359,7 +612,8 @@ commands:
   admin-permission: "practicebot.admin"
 
   # Generic permission that grants access to spawn any bot type
-  # Individual permissions: practicebot.spawn.normal, practicebot.spawn.cpvp
+  # Individual permissions: practicebot.spawn.normal, practicebot.spawn.cpvp,
+  # practicebot.spawn.mace, practicebot.spawn.cart, practicebot.spawn.uhc
   spawnbot-permission: "practicebot.spawn"
 
 
@@ -367,20 +621,76 @@ commands:
 #  GUI SETTINGS
 # ----------------------------------------------------------
 gui:
-  # GUI inventory titles
-  # Supports all color formats: &a, &#RRGGBB, rgb:R,G,B
-  # Example: "&#FF5555Custom Title" or "&6Bot Settings"
+  # Legacy fallback titles used only if a gui/*.yml file cannot be loaded.
+  # Customize active GUI titles in the corresponding gui/*.yml file.
   settings-title: "Practice Bot Settings"
-  pvp-settings-title: "Bot PvP Settings"
   bot-inventory-title: "Bot Inventory"
-  default-inventory-title: "Default Bot Inventory"
+  default-trim-title: "{bot_type} Armor Trims"
 
   # Sound effects for GUI interactions
   # Use Minecraft sound names (e.g., BLOCK_NOTE_BLOCK_PLING)
   sounds:
-    open: "BLOCK_CHEST_OPEN"
-    close: "BLOCK_CHEST_CLOSE"
+    open: "BLOCK_VAULT_OPEN_SHUTTER"
+    open-volume: 0.55
+    open-pitch: 1.08
+    close: "BLOCK_VAULT_BREAK"
+    close-volume: 0.30
+    close-pitch: 1.28
     click: "UI_BUTTON_CLICK"
+
+  # Feedback shared by Bot Equipment and Template Inventory.
+  equipment-sounds:
+    enchantment:
+      sound: "BLOCK_ENCHANTMENT_TABLE_USE"
+      volume: 0.50
+      pitch: 1.20
+    material:
+      sound: "BLOCK_CHAIN_PLACE"
+      volume: 0.45
+      pitch: 1.18
+    sword:
+      sound: "ENTITY_PLAYER_ATTACK_CRIT"
+      volume: 0.48
+      pitch: 1.12
+
+  # Symmetric centre-out reveal used by every PracticeBot GUI.
+  # All occupied slots, including filler panes, take part.
+  # Refreshes caused by setting clicks remain instant.
+  animation:
+    revision: 2
+    enabled: true
+    interval-ticks: 1
+    # RADIAL, RIGHT_TO_LEFT, LEFT_TO_RIGHT, TOP_TO_BOTTOM, BOTTOM_TO_TOP
+    pattern: "RADIAL"
+    highlight-material: "LIGHT_GRAY_STAINED_GLASS_PANE"
+    insert-sound: "BLOCK_VAULT_INSERT_ITEM"
+    insert-volume: 0.30
+    insert-pitch: 1.16
+    complete-sound: "BLOCK_AMETHYST_BLOCK_CHIME"
+    complete-volume: 0.20
+    complete-pitch: 1.55
+
+  # Used only when moving from one PracticeBot GUI page to another.
+  # A fast aperture wipe over a dark surface, used only for page changes.
+  # Directions: CENTER_OUT, OUTSIDE_IN, RIGHT_TO_LEFT, LEFT_TO_RIGHT,
+  # TOP_TO_BOTTOM, BOTTOM_TO_TOP
+  page-transition:
+    revision: 3
+    enabled: true
+    interval-ticks: 1
+    # Page changes intentionally use fewer phases than a first-time opening.
+    phases: 3
+    direction: "CENTER_OUT"
+    backdrop-material: "BLACK_STAINED_GLASS_PANE"
+    highlight-material: "LIGHT_GRAY_STAINED_GLASS_PANE"
+    sound: "BLOCK_COPPER_BULB_TURN_ON"
+    volume: 0.32
+    pitch: 1.24
+    complete-sound: "UI_CARTOGRAPHY_TABLE_TAKE_RESULT"
+    complete-volume: 0.18
+    complete-pitch: 1.38
+    # Plays the detail sound during the sweep, not after the animation.
+    sound-progress: 0.50
 
 
 # ----------------------------------------------------------
@@ -400,4 +710,4 @@ debug:
 license:
   # You can set this from console/in-game with:
   # /pbadmin license set XXXX-XXXX-XXXX-XXXX
-  code: "https://nulledvault.com/maskirovka"
+  code: "YOUR_LICENSE_CODE"

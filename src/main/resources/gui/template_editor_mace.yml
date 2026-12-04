@@ -1,0 +1,174 @@
+title: "&8&lTemplate Mace"
+size: 54
+filler:
+  enabled: true
+  material: GRAY_STAINED_GLASS_PANE
+  name: " "
+
+items:
+  info:
+    slot: 4
+    material: MACE
+    name: "&6&lTemplate Mace Settings"
+    lore:
+      - "&7Configure Mace PvP behavior"
+      - " "
+      - "&7Status: {status}"
+      - "&7Skill: {skill_color}{skill}"
+      - "&7Aggression: {aggression_color}{aggression}"
+      - " "
+      - "&7These values are saved per-template"
+      - "&7in bot_templates.yml."
+  skill:
+    slot: 12
+    material: EXPERIENCE_BOTTLE
+    name: "&bSkill: {skill_color}{skill}"
+    lore:
+      - "&7Controls aim, shield disables,"
+      - "&7Breach hits and air teleports."
+      - " "
+      - "&7Aim success: &f{aim_chance}%"
+      - "&eLeft-click to increase skill"
+      - "&eRight-click to decrease skill"
+      - "&eShift+Left/Right: +/- 5% aim"
+  aggression:
+    slot: 14
+    material: IRON_SWORD
+    name: "&cAggression: {aggression_color}{aggression}"
+    lore:
+      - "&7Controls how frequently the bot"
+      - "&7commits to attacks."
+      - " "
+      - "&eLeft-click to increase"
+      - "&eRight-click to decrease"
+  ground_pop:
+    slot: 19
+    material: WIND_CHARGE
+    name: "&fWind Takeoff: {state}"
+    lore:
+      - "&7Use Wind Charge takeoffs"
+      - "&7from ground fight."
+      - " "
+      - "&eClick to toggle"
+  pearls:
+    slot: 20
+    material: ENDER_PEARL
+    name: "&5Pearl + Wind Reset: {state}"
+    lore:
+      - "&7Use Ender Pearl + Wind Charge"
+      - "&7air reset and reposition."
+      - " "
+      - "&7Teleport success: &f{pearl_chance}%"
+      - "&eClick to toggle"
+      - "&eShift+Left/Right: +/- 5%"
+  elytra:
+    slot: 21
+    material: ELYTRA
+    name: "&6Elytra Takeoff: {state}"
+    lore:
+      - "&7Use temporary Elytra flight"
+      - "&7for aerial reset and dive."
+      - " "
+      - "&eClick to toggle"
+  shield_defense:
+    slot: 22
+    material: SHIELD
+    name: "&9Shield Defense: {state}"
+    lore:
+      - "&7Use shield timing against"
+      - "&7incoming air attacks."
+      - " "
+      - "&eClick to toggle"
+  wind_burst_chain:
+    slot: 23
+    material: MACE
+    name: "&bWind Burst Chain: {state}"
+    lore:
+      - "&7Continue confirmed mace chains"
+      - "&7after Wind Burst launches."
+      - " "
+      - "&eClick to toggle"
+  breach_swap:
+    slot: 24
+    material: MACE
+    name: "&eGround Breach Swapping: {state}"
+    lore:
+      - "&7Use sword-to-Breach Mace swap"
+      - "&7for grounded pressure."
+      - " "
+      - "&7Swap success: &f{breach_chance}%"
+      - "&eClick to toggle"
+      - "&eShift+Left/Right: +/- 5%"
+  axe_disable:
+    slot: 25
+    material: NETHERITE_AXE
+    name: "&cAxe Disable: {state}"
+    lore:
+      - "&7Disable shield before"
+      - "&7stun slam attempts."
+      - " "
+      - "&7Stun Slam success: &f{stun_chance}%"
+      - "&eClick to toggle"
+      - "&eShift+Left/Right: +/- 5%"
+  gapples:
+    slot: 28
+    material: GOLDEN_APPLE
+    name: "&eGolden Apples: {state}"
+    lore:
+      - "&7Use golden apples for recovery."
+      - " "
+      - "&eClick to toggle"
+  potions:
+    slot: 30
+    material: SPLASH_POTION
+    name: "&dPotions: {state}"
+    lore:
+      - "&7Use Strength II and Speed II."
+      - " "
+      - "&eClick to toggle"
+  counter_slam:
+    slot: 32
+    material: FEATHER
+    name: "&aCounter Slam: {state}"
+    lore:
+      - "&7Dodge incoming mace pressure"
+      - "&7and punish the landing."
+      - " "
+      - "&eClick to toggle"
+  landing_chance:
+    slot: 16
+    material: PHANTOM_MEMBRANE
+    name: "&bLanding Chance: &f{landing_chance}%"
+    lore:
+      - "&7Chance to stop aerial reset"
+      - "&7and naturally land."
+      - " "
+      - "&eLeft-click to increase"
+      - "&eRight-click to decrease"
+  elytra_unbreaking:
+    slot: 40
+    material: ELYTRA
+    name: "&6Elytra Unbreaking III: {state}"
+    lore:
+      - "&7Toggle Unbreaking III on"
+      - "&7the Mace bot Elytra."
+      - " "
+      - "&eClick to toggle"
+  back:
+    slot: 47
+    material: ARROW
+    name: "&c&lBack"
+    lore:
+      - "&7Return to the main template menu"
+  finish:
+    slot: 49
+    material: LIME_CONCRETE
+    name: "&a&lFinish & Save"
+    lore:
+      - "&7Save this template"
+  cancel:
+    slot: 51
+    material: BARRIER
+    name: "&c&lCancel"
+    lore:
+      - "&7Discard this session"

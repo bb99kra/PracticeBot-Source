@@ -1,13 +1,10 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
 package com.sheldera.practicebot.x;
 
-import org.bukkit.block.Block;
-
-record bl(Block fI, double fJ) {
-   public Block du() {
-      return this.fI;
-   }
-
-   public double dv() {
-      return this.fJ;
-   }
+@FunctionalInterface
+public interface bl<T, U, R> {
+    public R a(T var1, T var2, U var3);
 }
+

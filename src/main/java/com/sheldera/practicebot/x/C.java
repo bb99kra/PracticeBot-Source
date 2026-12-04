@@ -1,23 +1,14 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
 package com.sheldera.practicebot.x;
 
-// $VF: synthetic class
-class C {
-   static final int[] rv = new int[a.values().length];
+import com.sheldera.practicebot.x.z1;
 
-   static {
-      try {
-         rv[a.NORMAL.ordinal()] = 1;
-      } catch (NoSuchFieldError var3) {
-      }
-
-      try {
-         rv[a.CPVP.ordinal()] = 2;
-      } catch (NoSuchFieldError var2) {
-      }
-
-      try {
-         rv[a.DUMMY.ordinal()] = 3;
-      } catch (NoSuchFieldError var1) {
-      }
-   }
+public interface C<T, R>
+extends z1<T, R> {
+    public static <T> C<T, T> aJ() {
+        return t2 -> t2.ag();
+    }
 }
+

@@ -1,0 +1,148 @@
+# ==========================================================
+#  PracticeBot - Select Bot Type GUI Configuration
+#
+#  This file controls the menu opened before spawning a bot.
+#
+#  COLOR FORMATS: &a (legacy), &#FF5555 (hex),
+#    rgb:255,85,85 (RGB), <gradient:#HEX1:#HEX2>text</gradient>
+#
+#  ACTIONS (for reference, do not remove unless you know why):
+#  - spawn_normal
+#  - spawn_cpvp
+#  - spawn_mace
+#  - spawn_cart
+#  - spawn_uhc
+#  - close
+# ==========================================================
+
+title: "&8&lSelect Bot Type"
+size: 27
+
+filler:
+  enabled: true
+  material: GRAY_STAINED_GLASS_PANE
+  name: " "
+
+items:
+
+  normal_bot:
+    slot: 11
+    material: IRON_SWORD
+    name: "{normal_name}"
+    lore:
+      - "&7A practice bot for standard PvP combat."
+      - " "
+      - "&7Status: {normal_status}"
+      - "&7Permission: {normal_permission}"
+      - " "
+      - "&7Features:"
+      - "&8- &fStrafe, W-Tap, S-Tap mechanics"
+      - "&8- &fCritical hits and shield breaking"
+      - "&8- &fCustomizable aggression levels"
+      - " "
+      - "{normal_click}"
+    glow: false
+    action: spawn_normal
+    item-flags:
+      - HIDE_ATTRIBUTES
+
+  cpvp_bot:
+    slot: 15
+    material: END_CRYSTAL
+    name: "{cpvp_name}"
+    lore:
+      - "&7A practice bot for Crystal PvP combat."
+      - " "
+      - "&7Status: {cpvp_status}"
+      - "&7Permission: {cpvp_permission}"
+      - " "
+      - "&7Features:"
+      - "&8- &fCrystal placement and breaking"
+      - "&8- &fObsidian placement strategies"
+      - "&8- &fPearl and mace combat"
+      - "&8- &fMultiple skill levels"
+      - " "
+      - "{cpvp_click}"
+    glow: false
+    action: spawn_cpvp
+
+  mace_bot:
+    slot: 13
+    material: MACE
+    name: "{mace_name}"
+    lore:
+      - "&7A practice bot for Mace PvP combat."
+      - " "
+      - "&7Status: {mace_status}"
+      - "&7Permission: {mace_permission}"
+      - " "
+      - "&7Features:"
+      - "&8- &fWind charge pop and pearl angles"
+      - "&8- &fDensity/Wind Burst and Breach swaps"
+      - "&8- &fElytra dive and recovery logic"
+      - " "
+      - "{mace_click}"
+    glow: false
+    action: spawn_mace
+    item-flags:
+      - HIDE_ATTRIBUTES
+
+  cart_bot:
+    slot: 10
+    material: TNT_MINECART
+    name: "{cart_name}"
+    lore:
+      - "&7A practice bot for Cart PvP combat."
+      - " "
+      - "&7Status: {cart_status}"
+      - "&7Permission: {cart_permission}"
+      - " "
+      - "&7Features:"
+      - "&8- &fTNT minecart traps & rail setups"
+      - "&8- &fCart stacking and ignite timing"
+      - "&8- &fObsidian platforms and pearls"
+      - " "
+      - "{cart_click}"
+    glow: false
+    action: spawn_cart
+    item-flags:
+      - HIDE_ATTRIBUTES
+
+  uhc_bot:
+    slot: 16
+    material: GOLDEN_APPLE
+    name: "{uhc_name}"
+    lore:
+      - "&7A practice bot for UHC combat."
+      - " "
+      - "&7Status: {uhc_status}"
+      - "&7Permission: {uhc_permission}"
+      - " "
+      - "&7Features:"
+      - "&8- &fBow, crossbow and sword pressure"
+      - "&8- &fLava, water and cobweb plays"
+      - "&8- &fAxe shield disables & gapples"
+      - " "
+      - "{uhc_click}"
+    glow: false
+    action: spawn_uhc
+    item-flags:
+      - HIDE_ATTRIBUTES
+
+  close:
+    slot: 22
+    material: BARRIER
+    name: "&c&lClose"
+    lore:
+      - "&7Close this menu."
+    glow: false
+    action: close
+
+# ==========================================================
+#  PLACEHOLDERS
+#  {normal_name}, {normal_status}, {normal_permission}, {normal_click}
+#  {cpvp_name}, {cpvp_status}, {cpvp_permission}, {cpvp_click}
+#  {mace_name}, {mace_status}, {mace_permission}, {mace_click}
+#  {cart_name}, {cart_status}, {cart_permission}, {cart_click}
+#  {uhc_name}, {uhc_status}, {uhc_permission}, {uhc_click}
+# ==========================================================

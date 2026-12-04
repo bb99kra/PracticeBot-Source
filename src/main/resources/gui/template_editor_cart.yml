@@ -1,0 +1,160 @@
+title: "&8&lTemplate Cart"
+size: 54
+filler:
+  enabled: true
+  material: GRAY_STAINED_GLASS_PANE
+  name: " "
+
+items:
+  info:
+    slot: 4
+    material: TNT_MINECART
+    name: "&c&lProfessional Cart Template"
+    lore:
+      - "&7Skill: {skill_color}{skill}"
+      - "&7Aggression: {aggression_color}{aggression}"
+      - "&7Humanization: &f{humanization}%"
+      - "&7Saved in bot_templates.yml."
+  skill:
+    slot: 12
+    material: EXPERIENCE_BOTTLE
+    name: "&bSkill: {skill_color}{skill}"
+    lore:
+      - "&7Placement: &f{place_chance}%"
+      - "&7Ignite timing: &f{ignite_chance}%"
+      - "&eLeft/Right: profile"
+      - "&eShift+Left/Right: placement +/- 5%"
+  aggression:
+    slot: 14
+    material: NETHERITE_SWORD
+    name: "&cAggression: {aggression_color}{aggression}"
+    lore:
+      - "&7Pressure and commitment profile."
+      - "&7Ignite timing: &f{ignite_chance}%"
+      - "&eLeft/Right to change profile"
+      - "&eShift+Left/Right: ignite +/- 5%"
+  humanization:
+    slot: 16
+    material: CLOCK
+    name: "&dHumanization: &f{humanization}%"
+    lore:
+      - "&7Natural correlated timing and movement."
+      - "&eLeft/Right: +/- 5%"
+
+  pre_cart:
+    slot: 30
+    material: RAIL
+    name: "&6Pre-Cart: {state}"
+    lore:
+      - "&7Execution chance: &f{pre_cart_frequency}%"
+      - "&eClick: toggle | Shift: +/- 5%"
+  pre_rail:
+    slot: 19
+    material: BOW
+    name: "&ePre-Rail: {state}"
+    lore:
+      - "&7Execution chance: &f{pre_rail_frequency}%"
+      - "&eClick: toggle | Shift: +/- 5%"
+  insta_cart:
+    slot: 21
+    material: TNT_MINECART
+    name: "&cTrue Insta-Cart: {state}"
+    lore:
+      - "&7Execution chance: &f{insta_frequency}%"
+      - "&eClick: toggle | Shift: +/- 5%"
+  crossbow:
+    slot: 28
+    material: CROSSBOW
+    name: "&5Crossbow Cart: {state}"
+    lore:
+      - "&7Execution chance: &f{crossbow_frequency}%"
+      - "&eClick: toggle | Shift: +/- 5%"
+  pearl_cart:
+    slot: 32
+    material: ENDER_PEARL
+    name: "&dPearl Cart: {state}"
+    lore:
+      - "&7Execution chance: &f{pearl_cart_frequency}%"
+      - "&eClick: toggle | Shift: +/- 5%"
+  block_cart:
+    slot: 20
+    material: OBSIDIAN
+    name: "&8Block Cart: {state}"
+    lore:
+      - "&7Execution chance: &f{block_cart_frequency}%"
+      - "&eClick: toggle | Shift: +/- 5%"
+  ledge_cart:
+    slot: 25
+    material: FEATHER
+    name: "&aLedge Cart: {state}"
+    lore:
+      - "&7Execution chance: &f{ledge_cart_frequency}%"
+      - "&eClick: toggle | Shift: +/- 5%"
+  chain_cart:
+    slot: 22
+    material: MINECART
+    name: "&4Chain Cart: {state}"
+    lore:
+      - "&7Execution chance: &f{chain_cart_frequency}%"
+      - "&eClick: toggle | Shift: +/- 5%"
+
+  pearls:
+    slot: 23
+    material: ENDER_PEARL
+    name: "&5General Pearls: {state}"
+    lore:
+      - "&7Allow chase and recovery pearls."
+      - "&eClick to toggle"
+  gapples:
+    slot: 24
+    material: GOLDEN_APPLE
+    name: "&eGolden Apples: {state}"
+    lore:
+      - "&7Allow recovery and gap bait."
+      - "&eClick to toggle"
+  melee_pressure:
+    slot: 31
+    material: NETHERITE_SWORD
+    name: "&cMelee Pressure: {state}"
+    lore:
+      - "&7Pressure between cart sequences."
+      - "&eClick to toggle"
+  obsidian_platform:
+    slot: 29
+    material: OBSIDIAN
+    name: "&8Safe Platforms: {state}"
+    lore:
+      - "&7Allow supported platform placement."
+      - "&eClick to toggle"
+  defensive_awareness:
+    slot: 34
+    material: TARGET
+    name: "&aDefensive Awareness: {state}"
+    lore:
+      - "&7Quality: &f{defense_chance}%"
+      - "&eClick: toggle | Shift: +/- 5%"
+  infinite_inventory:
+    slot: 33
+    material: ENDER_CHEST
+    name: "&6Infinite Inventory: {state}"
+    lore:
+      - "&7Replenish consumed kit resources."
+      - "&eClick to toggle"
+  back:
+    slot: 47
+    material: ARROW
+    name: "&c&lBack"
+    lore:
+      - "&7Return to the main template menu"
+  finish:
+    slot: 49
+    material: LIME_CONCRETE
+    name: "&a&lFinish & Save"
+    lore:
+      - "&7Save this template"
+  cancel:
+    slot: 51
+    material: BARRIER
+    name: "&c&lCancel"
+    lore:
+      - "&7Discard this session"

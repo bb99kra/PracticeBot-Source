@@ -27,8 +27,8 @@ no-permission: "&cYou do not have permission to use this command."
 not-your-bot: "&cThis is not your bot."
 bot-gui-disabled: "&cThis bot's settings GUI is disabled."
 
-# Citizens dependency messages
-citizens-not-loaded: "&cCitizens is not loaded. Bot spawning is unavailable."
+# Embedded NPC engine messages
+npc-engine-not-ready: "&cThe embedded NPC engine is not ready. Bot spawning is unavailable."
 npc-provider-not-selected: "&cNo NPC provider selected. Please wait for initialization."
 
 # ==========================================================
@@ -37,17 +37,38 @@ npc-provider-not-selected: "&cNo NPC provider selected. Please wait for initiali
 
 bot-spawned: "&aYour Practice Bot has been spawned!"
 cpvp-bot-spawned: "&d&lCrystal PvP Bot &aspawned!"
+mace-bot-spawned: "&6&lMace PvP Bot &aspawned!"
+cart-bot-spawned: "&c&lCart PvP Bot &aspawned!"
+uhc-bot-spawned: "&b&lUHC Bot &aspawned!"
 bot-despawned: "&cYour Practice Bot has been despawned."
 cpvp-bot-despawned: "&c&lCrystal PvP Bot despawned!"
+mace-bot-despawned: "&c&lMace PvP Bot despawned!"
+cart-bot-despawned: "&c&lCart PvP Bot despawned!"
+uhc-bot-despawned: "&c&lUHC Bot despawned!"
 bot-removed-all: "&aAll practice bots have been removed."
 bot-despawned-owner-death: "&cYour Practice Bot has been despawned because it killed you."
 template-spawned: "&aSpawned bot template &e{template} &ain world &e{world}&a."
 template-spawned-bound: "&aSpawned bot template &e{template} &abound to &e{target} &ain world &e{world}&a."
+template-bulk-spawn-started: "&aQueued &e{amount} &abots from template &e{template}&a. They will spawn safely over the next few ticks."
+template-bulk-spawn-complete: "&aBulk spawn complete for &e{template}&a: &e{spawned}/{requested} &aspawned, &e{failed} &afailed."
 world-despawned: "&aRemoved &e{count} &aPracticeBot NPC(s) from &e{world}&a and cancelled &e{respawns} &apending respawn task(s)."
 world-despawned-one: "&aRemoved PracticeBot NPC &e{bot} &afrom &e{world}&a."
 
 open-inventory: "&aOpening bot inventory..."
-save-default-inventory: "&aDefault bot inventory saved."
+save-default-inventory: "&aSelected bot armor trims saved."
+
+admin-inventory:
+  trim-pattern-removed: "&7Trim pattern removed."
+  trim-pattern-set: "&7Trim pattern set to &f{trim}&7."
+  invalid-trim-pattern: "&cThat item is not a valid armor trim smithing template."
+  trim-material-removed: "&7Trim material removed."
+  trim-material-set: "&7Trim material set to &f{trim}&7."
+  invalid-trim-material: "&cThat item is not a valid armor trim material."
+  armor-trim-reset: "&7Armor trim reset."
+
+combat-start-countdown:
+  counting: "&7PvP starts in &b{seconds}&7..."
+  started: "&aFight!"
 
 # ==========================================================
 #  COMMAND USAGE (shown for invalid subcommands)
@@ -56,16 +77,27 @@ save-default-inventory: "&aDefault bot inventory saved."
 invalid-usage:
   practicebot: "&eUnknown command. Use &6/pb help &efor a list of commands."
   practicebot-admin: "&eUnknown command. Use &6/pbadmin help &efor a list of admin commands."
-  spawnbot: "&eUsage: &6/spawnbot [normal|crystal]"
-  template: "&eUsage: &6/pbadmin template <create|edit|cancel|delete|spawn>"
+  bot-admin: "&eUnknown bot action. Use &6/pbadmin bot help &efor the bot-management commands."
+  spawnbot: "&eUsage: &6/spawnbot [normal|crystal|mace|cart|uhc]"
+  template: "&eUsage: &6/pbadmin template <list|info|create|edit|cancel|delete|clone|validate|despawn|spawn>"
+  template-list: "&eUsage: &6/pbadmin template list [page]"
+  template-info: "&eUsage: &6/pbadmin template info <template>"
   template-create: "&eUsage: &6/pbadmin template create <template>"
   template-edit: "&eUsage: &6/pbadmin template edit <template>"
   template-cancel: "&eUsage: &6/pbadmin template cancel"
   template-delete: "&eUsage: &6/pbadmin template delete <template>"
-  template-spawn: "&eUsage: &6/pbadmin template spawn <template> [target] &eor &6/pbadmin template spawn <template> [target] <world> <x> <y> <z> <yaw> <pitch>"
+  template-clone: "&eUsage: &6/pbadmin template clone <source> <new-template>"
+  template-validate: "&eUsage: &6/pbadmin template validate <template|*>"
+  template-despawn: "&eUsage: &6/pbadmin template despawn <template>"
+  template-spawn: "&eUsage: &6/pbadmin template spawn <template> [amount|target] &eor &6/pbadmin template spawn <template> [target] <world> <x> <y> <z> <yaw> <pitch>"
   despawn: "&eUsage: &6/pbadmin despawn <world> [bot]"
-  license: "&eUsage: &6/pbadmin license <refresh|set>"
-  license-set: "&eUsage: &6/pbadmin license set <license-key-or-offline-token>"
+  license: "&eUsage: &6/pbadmin license <status|refresh|set|request|import>"
+  license-set: "&eUsage: &6/pbadmin license set <license-key>"
+  license-import: "&eUsage: &6/pbadmin license import <signed-lease>"
+  status-admin: "&eUsage: &6/pbadmin status"
+  stats-admin: "&eUsage: &6/pbadmin stats <get|set|reset> ..."
+  cleanup-admin: "&eUsage: &6/pbadmin cleanup [world] [confirm]"
+  reload-admin: "&eUsage: &6/pbadmin reload [all|config|guis|templates|messages]"
 
 # ==========================================================
 #  HELP COMMAND (/practicebot help)
@@ -79,6 +111,9 @@ help:
     - "&e/pb spawn &8- &7Open bot type selection GUI"
     - "&e/spawnbot normal &8- &7Spawn a Normal PvP bot"
     - "&e/spawnbot crystal &8- &7Spawn a Crystal PvP bot"
+    - "&e/spawnbot mace &8- &7Spawn a Mace PvP bot"
+    - "&e/spawnbot cart &8- &7Spawn a Cart PvP bot"
+    - "&e/spawnbot uhc &8- &7Spawn a UHC PvP bot"
     - "&e/pb info &8- &7Show plugin information"
     - "&e/pb help &8- &7Show this help menu"
     - "&e/pbadmin help &8- &7Show admin commands"
@@ -88,10 +123,21 @@ help:
   admin-commands:
     - ""
     - "&c&lAdmin Commands:"
-    - "&e/pbadmin inventory &8- &7Edit default bot inventory"
+    - "&e/pbadmin status &8- &7Show runtime, platform, hooks and data health"
+    - "&e/pbadmin trim &8- &7Configure armor trims for each bot mode"
     - "&e/pbadmin egui &8- &7Open the GUI editor"
-    - "&e/pbadmin reload &8- &7Reload all configurations"
+    - "&e/pbadmin config &8- &7View and edit important config.yml settings live"
+    - "&e/pbadmin bot &8- &7Manage active PracticeBot NPCs by runtime ID"
+    - "&e/pbadmin stats &8- &7Inspect or repair template kill statistics"
+    - "&e/pbadmin cleanup [world] &8- &7Scan for orphan NPCs and nameplates"
+    - "&e/pbadmin reload [target] &8- &7Reload all or one resource group"
+    - "&e/pbadmin template list [page] &8- &7List configured templates"
+    - "&e/pbadmin template info <template> &8- &7Inspect template behavior and lifecycle"
+    - "&e/pbadmin template clone <source> <new> &8- &7Clone a template safely"
+    - "&e/pbadmin template validate <template|*> &8- &7Validate raw template definitions"
+    - "&e/pbadmin template despawn <template> &8- &7Remove every live copy of a template"
     - "&e/pbadmin template spawn <template> [target] &8- &7Spawn a template bot at your location"
+    - "&e/pbadmin template spawn <template> <amount> &8- &7Bulk spawn up to 500 bots safely around you"
     - "&e/pbadmin template spawn <template> [target] <world> <x> <y> <z> <yaw> <pitch> &8- &7Spawn a template bot at coordinates"
     - "&e/pbadmin despawn <world> [bot] &8- &7Remove all PracticeBot NPCs in a world or one named bot"
     - "&e/pbadmin template create <template> &8- &7Start a new in-game template editor session"
@@ -105,6 +151,134 @@ help:
   footer: ""
 
 # ==========================================================
+#  RUNTIME BOT ADMINISTRATION (/pbadmin bot)
+# ==========================================================
+
+bot-admin:
+  help-header: "&r &c&lPracticeBot Runtime Bot Management"
+  help-lines:
+    - "&e/pbadmin bot list [page] [filters] &8- &7List/filter active bot IDs and names"
+    - "&e/pbadmin bot nearby [radius] &8- &7List nearby bots by distance"
+    - "&e/pbadmin bot total &8- &7Show the total active bot count"
+    - "&e/pbadmin bot info <id> &8- &7Inspect bot type, state, health and location"
+    - "&e/pbadmin bot debug <id> &8- &7Inspect live AI, navigation, physics and timing state"
+    - "&e/pbadmin bot inventory <id> &8- &7Open a read-only inventory snapshot"
+    - "&e/pbadmin bot move <id|*> <x> <y> <z> [world] &8- &7Teleport one or all bots to coordinates"
+    - "&e/pbadmin bot move_here <id|*> &8- &7Teleport one or all bots to you"
+    - "&e/pbadmin bot teleport <id> &8- &7Teleport yourself to a bot"
+    - "&e/pbadmin bot stop|continue <id|*> &8- &7Pause or resume bot behavior"
+    - "&e/pbadmin bot freeze|unfreeze <id|*> &8- &7Lock or release bots in place"
+    - "&e/pbadmin bot heal <id|*> &8- &7Restore bot health"
+    - "&e/pbadmin bot restart <id|*> &8- &7Reset runtime state and restore the configured kit"
+    - "&e/pbadmin bot kill <id|*> &8- &7Run the normal bot death pipeline"
+    - "&e/pbadmin bot target <id|*> <player> &8- &7Set a combat target"
+    - "&e/pbadmin bot target_clear <id|*> &8- &7Clear combat targets"
+    - "&e/pbadmin bot give_effect <id|*> <effect> [seconds] [level] &8- &7Apply an effect"
+    - "&e/pbadmin bot remove_effect <id|*> <effect|all> &8- &7Remove effects"
+    - "&e/pbadmin bot despawn <id|*> &8- &7Permanently remove runtime bots"
+  none: "&7No active bots matched."
+  list-header: "&eActive bots &7(page &f{page}&7/&f{pages}&7, total &f{total}&7):"
+  list-entry: "&8- &f{bot} &8| &7Type: &f{type} &8| &7Template: &f{template}"
+  nearby-header: "&eBots within &f{radius} &eblocks &7(&f{count}&7):"
+  nearby-entry: "&8- &f{bot} &8| &7Distance: &f{distance}"
+  nearby-none: "&eNo active bots found within &f{radius} &eblocks."
+  total: "&eActive PracticeBot NPCs: &f{count}"
+  not-found: "&cNo active PracticeBot exists with ID &f{id}&c. Use &6/pbadmin bot list&c."
+  world-not-found: "&cWorld not found: &f{world}"
+  player-not-found: "&cOnline player not found: &f{player}"
+  effect-not-found: "&cUnknown potion effect: &f{effect}"
+  info-header: "&eBot information: &f{bot}"
+  info-type: "&8- &7Type: &f{type} &8| &7Template: &f{template}"
+  info-owner: "&8- &7Owner: &f{owner} &8| &7Target: &f{target}"
+  info-health: "&8- &7Health: &f{health}&7/&f{max}"
+  info-location: "&8- &7Location: &f{world} {x} {y} {z}"
+  info-state: "&8- &7State: &f{state} &8| &7Frozen: &f{frozen}"
+  debug-header: "&eRuntime diagnostics: &f{bot}"
+  debug-mode: "&8- &7Type: &f{type} &8| &7Template: &f{template} &8| &7State: &f{state}"
+  debug-control: "&8- &7Navigating: &f{navigating} &8| &7Stopped: &f{stopped} &8| &7Frozen: &f{frozen}"
+  debug-target: "&8- &7Target / distance: &f{target}"
+  debug-physics: "&8- &7Ground: &f{ground} &8| &7Water: &f{water} &8| &7Swim: &f{swimming} &8| &7Glide: &f{gliding} &8| &7Speed: &f{speed}"
+  debug-combat: "&8- &7Block: &f{blocking} &8| &7KB: &f{knockback} &8| &7Crit: &f{crit} &8| &7Consumable: &f{consumable}"
+  debug-timing: "&8- &7Last attack: &f{attack_ms}ms &8| &7Warmup: &f{warmup}t &8| &7Stuck ticks: &f{stuck}"
+  moved: "&aMoved &f{bot} &ato &f{world} {x} {y} {z}&a."
+  teleported: "&aTeleported you to &f{bot}&a."
+  teleport-failed: "&cTeleport failed for &f{bot}&c."
+  stopped: "&aStopped &f{bot}&a. Use &f/pbadmin bot continue {id} &ato resume it."
+  continued: "&aContinued &f{bot}&a."
+  frozen: "&aFrozen &f{bot}&a."
+  unfrozen: "&aUnfrozen &f{bot}&a."
+  healed: "&aFully healed &f{bot}&a."
+  restarted: "&aRestarted runtime state for &f{bot}&a. Identity, settings and target were preserved."
+  killed: "&aTriggered the normal death pipeline for &f{bot}&a."
+  target-set: "&aSet &f{bot}&a's target to &f{target}&a."
+  target-cleared: "&aCleared the target of &f{bot}&a."
+  effect-given: "&aApplied &f{effect} {level} &ato &f{bot}&a."
+  effect-removed: "&aRemoved &f{effect} &afrom &f{bot}&a."
+  despawned: "&aDespawned &f{bot}&a. Template respawn was cancelled."
+
+# ==========================================================
+#  ADMIN STATUS / MAINTENANCE / STATISTICS
+# ==========================================================
+
+status-admin:
+  header: "&r &b&lPracticeBot Runtime Status"
+  plugin: "&8- &7Version: &f{version} &8| &7Platform: &f{platform} &8| &7Minecraft: &f{server}"
+  license: "&8- &7License: &f{status} &8| &7Last result: &f{last}"
+  engine: "&8- &7NPC engine: &f{status} &8| &7Debug: &f{debug}"
+  hooks: "&8- &7PlaceholderAPI: &f{papi} &8| &7Anti-cheat hook: &f{anticheat}"
+  runtime: "&8- &7Bots: &f{active} &8| &7Controllers: &f{controllers} &8| &7Pending respawns: &f{pending} &8| &7Editor previews: &f{previews}"
+  types: "&8- &7Bot types: &f{types}"
+  data: "&8- &7Templates: &f{templates} &8| &7Tracked players: &f{players} &8| &7Kill counters: &f{counters}"
+
+reload-admin:
+  success: "&aReloaded PracticeBot resource group: &f{target}&a."
+  failed: "&cCould not reload &f{target}&c. Error: &f{error}&c. Check the console for details."
+
+cleanup-admin:
+  world-not-found: "&cWorld not found: &f{world}"
+  started: "&7Starting orphan {mode} in &f{scope}&7..."
+  scan: "&eOrphan scan for &f{scope}&e: &f{npcs} NPC(s)&e and &f{nameplates} nameplate(s)&e."
+  confirm: "&cReview the result, then run &f{command} &cwithin 30 seconds to remove it."
+  expired: "&cNo matching cleanup scan is awaiting confirmation. Run the scan again first."
+  cleaned: "&aCleanup completed in &f{scope}&a: removed &f{npcs} NPC(s)&a and &f{nameplates} nameplate(s)&a."
+
+stats-admin:
+  help-header: "&r &b&lPracticeBot Template Kill Statistics"
+  help-lines:
+    - "&e/pbadmin stats get <player> [template] &8- &7Read stored counters"
+    - "&e/pbadmin stats set <player> <template> <amount> &8- &7Set one counter"
+    - "&e/pbadmin stats reset <player> [template|*] &8- &7Reset player counters"
+    - "&e/pbadmin stats reset * [template|*] confirm &8- &7Reset matching counters globally"
+  player-not-found: "&cNo cached or online player matched &f{player}&c. A UUID is also accepted."
+  template-not-found: "&cUnknown template: &f{template}"
+  invalid-amount: "&cAmount must be a non-negative whole number."
+  value: "&e{player} &7has &f{amount} &7kill(s) for template &f{template}&7."
+  header: "&eStored template kills for &f{player} &7(&f{count}&7):"
+  none: "&7No template kill counters are stored."
+  entry: "&8- &f{template}&7: &f{amount}"
+  set: "&aSet &f{player}&a's &f{template} &acounter to &f{amount}&a."
+  confirm-all: "&cGlobal reset requires: &f/pbadmin stats reset * <template|*> confirm&c."
+  reset: "&aReset &f{count} &acounter(s) for player &f{player} &aand template &f{template}&a."
+
+template-admin:
+  list-header: "&eBot templates &7(page &f{page}&7/&f{pages}&7, total &f{total}&7):"
+  list-entry: "&8- &f{key} &8| &7Type: &f{type} &8| &7Display: &f{display}"
+  none: "&7No configured templates were found."
+  info-header: "&eTemplate information: &f{key}"
+  info-identity: "&8- &7Name: &f{name} &8| &7Display: &f{display} &8| &7Type: &f{type}"
+  info-lifecycle: "&8- &7Target: &f{target} &8| &7Death: &f{death} &8| &7Kill: &f{kill} &8| &7Respawn: &f{respawn} &8| &7Warmup: &f{warmup}"
+  info-behavior: "&8- &7PvP: &f{pvp} &8| &7Follow: &f{follow} &8| &7Random: &f{random} &8| &7Frozen: &f{frozen} &8| &7GUI: &f{gui}"
+  clone-exists: "&cTemplate &f{template} &calready exists."
+  clone-failed: "&cThe template could not be cloned. Check the console and bot_templates.yml."
+  cloned: "&aCloned template &f{source} &aas &f{destination}&a."
+  validation-valid: "&a✔ &f{template} &8(&7{warnings} warning(s)&8)"
+  validation-invalid: "&c✘ &f{template} &8(&c{errors} error(s)&8, &e{warnings} warning(s)&8)"
+  validation-error: "  &cError: &f{message}"
+  validation-warning: "  &eWarning: &f{message}"
+  validation-summary: "&eValidation complete: &a{valid} valid&e, &c{invalid} invalid&e."
+  despawned: "&aRemoved &f{count} &alive instance(s) of &f{template}&a and cancelled &f{respawns} &apending respawn(s)."
+
+# ==========================================================
 #  INFO COMMAND (/practicebot info)
 # ==========================================================
 
@@ -114,17 +288,18 @@ info:
   lines:
     - ""
     - "&7Plugin: &bPracticeBot &7(Premium)"
+    - "&7Version: &f{version}"
     - "&7Author: &f{author}"
     - ""
-    - "&7Bot Types: &eNormal PvP&7, &eCrystal PvP"
-    - "&7Citizens: {citizens_status}"
+    - "&7Bot Types: &eNormal PvP&7, &eCrystal PvP&7, &eMace PvP&7, &eCart PvP&7, &eUHC PvP"
+    - "&7NPC Engine: {npc_engine_status}"
     - ""
 
   footer: ""
 
-  # Status indicators for Citizens
-  citizens-ready: "&aReady"
-  citizens-not-ready: "&cNot Ready"
+  # Status indicators for the embedded NPC engine
+  npc-engine-ready: "&aReady"
+  npc-engine-not-ready: "&cNot Ready"
 
 # ==========================================================
 #  CONFIG MESSAGES
@@ -145,6 +320,9 @@ errors:
   world-disabled: "&cBot spawning is disabled in this world: &e{world}"
   template-not-found: "&cNo bot template named &e{template} &cwas found."
   template-spawn-failed: "&cFailed to spawn bot template &e{template}&c."
+  template-bulk-amount: "&cBulk amount must be a whole number from &e1 &cto &e{max}&c."
+  template-bulk-active: "&cYou already have a template bulk spawn in progress."
+  template-bulk-no-space: "&cNo safe spawn locations were found around you. Move to a larger flat arena."
   template-target-required: "&cBot template &e{template} &crequires a target player."
   template-target-not-allowed: "&cBot template &e{template} &cdoes not allow a target player."
   player-not-found: "&cNo online player named &e{player} &cwas found."
@@ -169,6 +347,10 @@ template-editor:
   preview-lost: "&cThe template editor preview NPC was removed. The session was cleaned up."
   prompt: "&eEnter a value in chat for &f{field}&e. Type &ccancel &eto abort."
   invalid-number: "&cInvalid number: &e{value}&c."
+  invalid-skin: "&cInvalid Minecraft skin name: &e{skin}&c. Use 3-16 letters, numbers, or underscores."
+  skin-resolving: "&7Resolving skin &e{skin}&7..."
+  skin-failed: "&cCould not load skin &e{skin}&c. The previous preview skin was kept."
+  skin-applied: "&aSkin &e{skin} &awas applied to the template preview."
   save-failed: "&cFailed to save template &e{key}&c."
   saved: "&aSaved template &e{key}&a and closed the editor session."
 
@@ -177,14 +359,19 @@ template-editor:
 # ==========================================================
 
 license-invalid: "&cLicense invalid, expired, revoked, or not registered for this server IP."
-license-missing: "&cNo license configured. Use &e/pbadmin license set <key-or-token>&c."
+license-missing: "&cNo license configured. Use &e/pbadmin license set <key>&c."
 license-valid: "&aLicense verified successfully. PracticeBot features are now unlocked."
 license-checking: "&7Verifying license..."
 license-refresh-not-needed: "&aLicense is already active. Refresh is not required."
 license-saved-checking: "&aLicense saved. &7Verifying now..."
-license-required: "&cPracticeBot is locked because the license is missing or invalid. Only &e/pbadmin license refresh &cand &e/pbadmin license set <key-or-token> &care available."
+license-required: "&cPracticeBot is locked because the license is missing or invalid. License management remains available through &e/pbadmin license&c."
 license-status: "&7License status: {status} &8(last: &f{last}&8)"
-license-usage: "&7Use &e/pbadmin license refresh &7or &e/pbadmin license set <key-or-token>&7."
+license-usage: "&7Use &e/pbadmin license set <key>&7, &e/pbadmin license refresh&7, or the manual offline request/import flow."
+license-offline-required: "&cSet your OFLA key first with &e/pbadmin license set <OFLA-key>&c."
+license-offline-request-created: "&aManual activation request created. &7Send the code below to the seller:"
+license-offline-request-failed: "&cCould not create the manual activation request."
+license-offline-imported: "&aSigned offline lease imported. PracticeBot features are now unlocked."
+license-offline-import-invalid: "&cThe offline lease is invalid, altered, for another installation, or for another OFLA key."
 
 # ==========================================================
 #  SHIELD MESSAGES
@@ -223,6 +410,107 @@ gui-editor:
   invalid-amount: "&c&l[PracticeBot] &7Invalid amount. Must be 1-64."
 
 # ==========================================================
+#  PLACEHOLDER LABELS
+#  Used for dynamic GUI/item placeholders. Translate these
+#  the same way as normal messages.
+# ==========================================================
+
+placeholder-labels:
+  on: "&aON"
+  off: "&cOFF"
+  on-parenthesized: "&a(ON)"
+  off-parenthesized: "&c(OFF)"
+  enabled: "&a&lENABLED"
+  disabled: "&c&lDISABLED"
+  available: "&aAvailable"
+  locked: "&cLocked"
+  allowed: "&aAllowed"
+  no-permission: "&cNo permission"
+  click-to-spawn: "&eClick to spawn!"
+  click-to-configure-trims: "&eClick to configure trims!"
+  no-permission-action: "&cYou do not have permission."
+  main-hand: "&6Main Hand"
+  off-hand: "&7Off Hand"
+  main-hand-upper: "&6MAIN HAND"
+  off-hand-upper: "&7OFF HAND"
+  none: "&cNone"
+  none-plain: "None"
+  shield: "Shield"
+  auto: "Auto"
+  default: "Default"
+  clean-no-misses: "Clean / no misses"
+  protection: "Protection"
+  blast-protection: "Blast Protection"
+  protection-iv: "&aProtection IV"
+  protection-i: "&aProtection I"
+  protection-ii: "&aProtection II"
+  protection-iii: "&aProtection III"
+  blast-protection-iv: "&6Blast Protection IV"
+  fire-protection-iv: "&cFire Protection IV"
+  projectile-protection-iv: "&bProjectile Protection IV"
+  netherite: "&5Netherite"
+  diamond: "&bDiamond"
+  netherite-sword: "Netherite Sword"
+  totem-of-undying: "Totem of Undying"
+  unbreaking-iii: "&aUnbreaking III"
+  skill:
+    easy: "EASY"
+    medium: "MEDIUM"
+    hard: "HARD"
+    pro: "PRO"
+    beginner: "Beginner"
+    normal: "Normal"
+    advanced: "Advanced"
+  pvp:
+    short: "SHORT"
+    normal: "NORMAL"
+    extended: "EXTENDED"
+    advanced: "ADVANCED"
+    low: "Low"
+    low-upper: "LOW"
+    medium: "Medium"
+    medium-upper: "MEDIUM"
+    high: "High"
+    high-upper: "HIGH"
+    slow: "Slow"
+    slow-upper: "SLOW"
+    fast: "Fast"
+    fast-upper: "FAST"
+  mace:
+    careful: "Careful"
+    normal: "Normal"
+    aggressive: "Aggressive"
+    relentless: "Relentless"
+    pro: "Pro"
+  combat:
+    careful: "Careful"
+    normal: "Normal"
+    aggressive: "Aggressive"
+    relentless: "Relentless"
+    pro: "Pro"
+  uhc:
+    rage: "Rage"
+  template:
+    auto-player: "AUTO PLAYER"
+    auto-bot: "AUTO BOT"
+    required-player: "REQUIRED PLAYER"
+    remove: "REMOVE"
+    respawn: "RESPAWN"
+    none: "NONE"
+    cpvp-settings: "CPvP Settings"
+    mace-settings: "Mace Settings"
+    cart-settings: "Cart PvP Settings"
+    uhc-settings: "UHC Settings"
+    behavior-settings: "Behavior Settings"
+    combat-settings: "Combat Settings"
+    edit-cpvp-settings: "Edit Crystal PvP settings"
+    edit-mace-settings: "Edit Mace PvP settings"
+    edit-cart-settings: "Edit Cart PvP settings"
+    edit-uhc-settings: "Edit UHC combat settings"
+    edit-dummy-behavior: "Edit dummy behavior settings"
+    edit-combat-settings: "Edit reach, crit, and combat logic"
+
+# ==========================================================
 #  PLACEHOLDER REFERENCE
 #
 #  Available placeholders (context-dependent):
@@ -239,6 +527,6 @@ gui-editor:
 #    {slot} - Inventory slot number
 #
 #  Status:
-#    {citizens_status} - Citizens ready status
+#    {npc_engine_status} - Embedded NPC engine status
 #    {status} - Generic on/off status
 # ==========================================================

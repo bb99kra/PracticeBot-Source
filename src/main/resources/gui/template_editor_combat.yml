@@ -1,5 +1,6 @@
 title: "&8&lTemplate Combat"
 size: 45
+layout-revision: 3
 filler:
   enabled: true
   material: BLACK_STAINED_GLASS_PANE
@@ -15,7 +16,7 @@ items:
       - ""
       - "&eClick to toggle"
   wtap:
-    slot: 12
+    slot: 11
     material: LIME_DYE
     name: "&e&lW-Tap"
     lore:
@@ -23,7 +24,7 @@ items:
       - ""
       - "&eClick to toggle"
   stap:
-    slot: 14
+    slot: 12
     material: LIME_DYE
     name: "&e&lS-Tap"
     lore:
@@ -31,7 +32,7 @@ items:
       - ""
       - "&eClick to toggle"
   crits:
-    slot: 16
+    slot: 13
     material: LIME_DYE
     name: "&e&lCritical Hits"
     lore:
@@ -39,7 +40,7 @@ items:
       - ""
       - "&eClick to toggle"
   shield_breaker:
-    slot: 20
+    slot: 14
     material: LIME_DYE
     name: "&e&lShield Breaker"
     lore:
@@ -47,7 +48,7 @@ items:
       - ""
       - "&eClick to toggle"
   reach:
-    slot: 31
+    slot: 19
     material: BLAZE_ROD
     name: "&6&lReach Mode"
     lore:
@@ -55,7 +56,7 @@ items:
       - ""
       - "&eClick to cycle"
   retreat:
-    slot: 24
+    slot: 15
     material: LIME_DYE
     name: "&e&lRetreat"
     lore:
@@ -63,7 +64,7 @@ items:
       - ""
       - "&eClick to toggle"
   crit_speed:
-    slot: 34
+    slot: 21
     material: CLOCK
     name: "&6&lCrit Speed"
     lore:
@@ -71,7 +72,7 @@ items:
       - ""
       - "&eClick to cycle"
   crit_chance:
-    slot: 28
+    slot: 20
     material: FEATHER
     name: "&6&lCrit Chance"
     lore:
@@ -84,6 +85,37 @@ items:
     name: "&6&lAggression"
     lore:
       - "&7Current: &f{aggression}"
+      - ""
+      - "&eClick to cycle"
+  gapple_enabled:
+    slot: 23
+    material: GOLDEN_APPLE
+    name: "&6&lGolden Apple"
+    lore:
+      - "&7Current: {gapple_enabled}"
+      - "&7Eat while slowly backpedaling."
+      - ""
+      - "&eClick to toggle"
+  gapple_health:
+    slot: 24
+    material: APPLE
+    name: "&c&lGapple Health"
+    lore:
+      - "&7Current: &f{gapple_hearts} hearts"
+      - "&7Eat at or below this health when enabled."
+      - ""
+      - "&7Range: &f1.0 - 10.0 hearts"
+      - "&eLeft-Click: &7+0.5 heart"
+      - "&eRight-Click: &7-0.5 heart"
+      - "&eShift-Click: &7Reset to 4.5"
+  potion_effects:
+    slot: 25
+    material: SPLASH_POTION
+    name: "&d&lPotion Effects"
+    lore:
+      - "&7Current: {potion_mode}"
+      - "&7Auto-splash missing effects."
+      - "&7Modes: &cOff &8> &cSTR &8> &cSTR&7+&bSPD &8> &6All"
       - ""
       - "&eClick to cycle"
   back:

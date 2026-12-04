@@ -1,19 +1,13 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
 package com.sheldera.practicebot.x;
 
-record f(boolean am, String an) {
-   static f A() {
-      return new f(true, null);
-   }
+public interface f {
+    public int size();
 
-   static f aa(String var0) {
-      return new f(false, var0);
-   }
+    public int w();
 
-   public boolean y1() {
-      return this.am;
-   }
-
-   public String z0() {
-      return this.an;
-   }
+    public Object aa();
 }
+

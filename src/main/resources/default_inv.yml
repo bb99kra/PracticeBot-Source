@@ -1,138 +1,61 @@
 # ==========================================================
-#  PracticeBot - Default Bot Inventory Configuration
+#  PracticeBot - Default Bot Inventory Profiles
 #
-#  This file defines the DEFAULT equipment for newly
-#  spawned practice bots. Admins can also configure this
-#  in-game using the command: /practicebot inventory
+#  These values are applied to newly spawned bots and newly
+#  created templates. Existing bots/templates keep their
+#  saved equipment until they are changed or recreated.
 #
-#  All settings here will apply to NEW bots only.
-#  Existing bots keep their current equipment until
-#  respawned.
+#  Armor trims are configured separately in bot_trim.yml
+#  through /pbadmin trim.
 # ==========================================================
 
-# ----------------------------------------------------------
-#  ARMOR TYPE
-#  Determines the material for helmet, chestplate, and boots
-#
-#  Options:
-#    netherite - Netherite armor (default, highest protection)
-#    diamond   - Diamond armor
-# ----------------------------------------------------------
-armor-type: netherite
+bots:
+  normal:
+    armor:
+      helmet: { material: netherite, enchant: protection }
+      chestplate: { material: netherite, enchant: protection }
+      leggings: { material: netherite, enchant: protection }
+      boots: { material: netherite, enchant: protection }
+    offhand:
+      type: totem
+      amount: 99
 
-# ----------------------------------------------------------
-#  LEGGINGS CONFIGURATION
-#  Leggings can use different enchants and materials
-#
-#  Enchant Options:
-#    protection       - Protection IV (general damage reduction)
-#    blast_protection - Blast Protection IV (explosion resistance)
-#
-#  Material Options:
-#    netherite - Netherite leggings
-#    diamond   - Diamond leggings
-# ----------------------------------------------------------
-leggings-enchant: protection
-leggings-material: netherite
+  cpvp:
+    armor:
+      helmet: { material: netherite, enchant: protection }
+      chestplate: { material: netherite, enchant: protection }
+      leggings: { material: netherite, enchant: blast_protection }
+      boots: { material: netherite, enchant: protection }
+    offhand:
+      type: totem
+      amount: 99
 
-# ----------------------------------------------------------
-#  OFFHAND ITEM
-#  What the bot holds in their offhand
-#
-#  Options:
-#    totem  - Totem of Undying (prevents death)
-#    shield - Shield (can be used for blocking)
-# ----------------------------------------------------------
-offhand-type: totem
+  mace:
+    armor:
+      helmet: { material: netherite, enchant: protection }
+      chestplate: { material: netherite, enchant: protection }
+      leggings: { material: netherite, enchant: protection }
+      boots: { material: netherite, enchant: protection }
+    offhand:
+      type: totem
+      amount: 99
 
-# ----------------------------------------------------------
-#  TOTEM AMOUNT
-#  How many totems the bot has (1-99)
-#  Each totem prevents one death
-# ----------------------------------------------------------
-totem-amount: 99
+  cart:
+    armor:
+      helmet: { material: netherite, enchant: protection }
+      chestplate: { material: netherite, enchant: protection }
+      leggings: { material: netherite, enchant: blast_protection }
+      boots: { material: netherite, enchant: protection }
+    offhand:
+      type: totem
+      amount: 2
 
-# ==========================================================
-#  ARMOR TRIMS
-#
-#  Configure armor trim patterns and materials below.
-#  You can set these using the in-game GUI at:
-#  /practicebot inventory
-#
-#  HOW TO SET TRIMS IN-GAME:
-#  1. Open /practicebot inventory
-#  2. Have Smithing Templates in your inventory
-#  3. Pick up a template and click on a Pattern Slot
-#  4. Have ingots/materials in your inventory
-#  5. Pick up a material and click on a Material Slot
-#  6. Right-click any trim slot to remove it
-#
-#  VALID TRIM PATTERNS (use Smithing Templates):
-#  coast, dune, eye, host, raiser, rib, sentry,
-#  shaper, silence, snout, spire, tide, vex, ward,
-#  wayfinder, wild, bolt, flow
-#
-#  VALID TRIM MATERIALS (use these items):
-#  - amethyst   (Amethyst Shard)
-#  - copper     (Copper Ingot)
-#  - diamond    (Diamond)
-#  - emerald    (Emerald)
-#  - gold       (Gold Ingot)
-#  - iron       (Iron Ingot)
-#  - lapis      (Lapis Lazuli)
-#  - netherite  (Netherite Ingot)
-#  - quartz     (Quartz)
-#  - redstone   (Redstone)
-#  - resin      (Resin Brick)
-# ==========================================================
-
-# Helmet Trim
-# helmet-trim-pattern: ward
-# helmet-trim-material: gold
-
-# Chestplate Trim
-# chest-trim-pattern: ward
-# chest-trim-material: gold
-
-# Leggings Trim
-# legs-trim-pattern: ward
-# legs-trim-material: gold
-
-# Boots Trim
-# boots-trim-pattern: ward
-# boots-trim-material: gold
-
-# ==========================================================
-#  EXAMPLES
-#
-#  Example 1: Gold-trimmed netherite armor
-#  -----------------------------------------
-#  armor-type: netherite
-#  helmet-trim-pattern: ward
-#  helmet-trim-material: gold
-#  chest-trim-pattern: ward
-#  chest-trim-material: gold
-#  legs-trim-pattern: ward
-#  legs-trim-material: gold
-#  boots-trim-pattern: ward
-#  boots-trim-material: gold
-#
-#  Example 2: Diamond armor with diamond trims
-#  -------------------------------------------
-#  armor-type: diamond
-#  helmet-trim-pattern: vex
-#  helmet-trim-material: diamond
-#  chest-trim-pattern: vex
-#  chest-trim-material: diamond
-#  legs-trim-pattern: vex
-#  legs-trim-material: diamond
-#  boots-trim-pattern: vex
-#  boots-trim-material: diamond
-#
-#  Example 3: Mixed setup with blast prot legs
-#  -------------------------------------------
-#  armor-type: netherite
-#  leggings-enchant: blast_protection
-#  leggings-material: diamond
-#  (no trims configured)
-# ==========================================================
+  uhc:
+    armor:
+      helmet: { material: diamond, enchant: "protection:3" }
+      chestplate: { material: diamond, enchant: "protection:3" }
+      leggings: { material: diamond, enchant: "protection:3" }
+      boots: { material: diamond, enchant: "protection:3" }
+    offhand:
+      type: shield
+      amount: 0

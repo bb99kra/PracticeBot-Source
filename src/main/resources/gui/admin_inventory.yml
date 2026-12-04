@@ -1,10 +1,10 @@
 # ==========================================================
-#  PracticeBot - Admin Default Inventory GUI Configuration
+#  PracticeBot - Per-Bot Armor Trim GUI Configuration
 #  
 #  This file controls the appearance and layout of the
-#  admin inventory editor for setting default bot equipment.
+#  armor trim editor for the selected bot mode.
 #
-#  COMMAND: /practicebot inventory
+#  COMMAND: /pbadmin trim
 #
 #  COLOR FORMATS: &a (legacy), &#FF5555 (hex),
 #    rgb:255,85,85 (RGB), <gradient:#HEX1:#HEX2>text</gradient>
@@ -32,7 +32,8 @@
 #  - Any Armor Trim Smithing Template item
 # ==========================================================
 
-title: "&6&lDefault Bot Armor Trims"
+title: "&6&l{bot_type} Armor Trims"
+selection-title: "&8&lSelect Bot Trim Profile"
 size: 54
 
 filler:
@@ -46,9 +47,9 @@ items:
   info:
     slot: 4
     material: BOOK
-    name: "&6&lDefault Bot Armor Trims"
+    name: "&6&l{bot_type} Armor Trims"
     lore:
-      - "&7Configure armor trims for new bots"
+      - "&7Configure trims for new {bot_type} bots"
       - " "
       - "&e&lHow to add trims:"
       - "&7• Pick up a &fSmithing Template &7from your inventory"
@@ -70,6 +71,7 @@ items:
     lore:
       - "&7Place a &fSmithing Template &7here"
       - "&7to add armor trim pattern"
+      - "&7Current: {helmet_trim_pattern}"
       - " "
       - "&eClick with template to set"
       - "&cRight-click to remove"
@@ -81,8 +83,8 @@ items:
     material: NETHERITE_HELMET
     name: "&b&lHelmet"
     lore:
-      - "&7Protection IV"
-      - "&7Trim: &8None"
+      - "&7Applied to new {bot_type} bots"
+      - "&7Trim: {helmet_trim}"
       - " "
       - "&e&lShift+Right-Click &7to reset trim"
     glow: false
@@ -99,6 +101,7 @@ items:
     lore:
       - "&7Place an &fIngot/Material &7here"
       - "&7to set trim color"
+      - "&7Current: {helmet_trim_material}"
       - " "
       - "&eClick with material to set"
       - "&cRight-click to remove"
@@ -113,6 +116,7 @@ items:
     lore:
       - "&7Place a &fSmithing Template &7here"
       - "&7to add armor trim pattern"
+      - "&7Current: {chest_trim_pattern}"
       - " "
       - "&eClick with template to set"
       - "&cRight-click to remove"
@@ -124,8 +128,8 @@ items:
     material: NETHERITE_CHESTPLATE
     name: "&b&lChestplate"
     lore:
-      - "&7Protection IV"
-      - "&7Trim: &8None"
+      - "&7Applied to new {bot_type} bots"
+      - "&7Trim: {chest_trim}"
       - " "
       - "&e&lShift+Right-Click &7to reset trim"
     glow: false
@@ -142,6 +146,7 @@ items:
     lore:
       - "&7Place an &fIngot/Material &7here"
       - "&7to set trim color"
+      - "&7Current: {chest_trim_material}"
       - " "
       - "&eClick with material to set"
       - "&cRight-click to remove"
@@ -156,6 +161,7 @@ items:
     lore:
       - "&7Place a &fSmithing Template &7here"
       - "&7to add armor trim pattern"
+      - "&7Current: {legs_trim_pattern}"
       - " "
       - "&eClick with template to set"
       - "&cRight-click to remove"
@@ -167,8 +173,8 @@ items:
     material: NETHERITE_LEGGINGS
     name: "&b&lLeggings"
     lore:
-      - "&7Protection IV"
-      - "&7Trim: &8None"
+      - "&7Applied to new {bot_type} bots"
+      - "&7Trim: {legs_trim}"
       - " "
       - "&e&lShift+Right-Click &7to reset trim"
     glow: false
@@ -185,6 +191,7 @@ items:
     lore:
       - "&7Place an &fIngot/Material &7here"
       - "&7to set trim color"
+      - "&7Current: {legs_trim_material}"
       - " "
       - "&eClick with material to set"
       - "&cRight-click to remove"
@@ -199,6 +206,7 @@ items:
     lore:
       - "&7Place a &fSmithing Template &7here"
       - "&7to add armor trim pattern"
+      - "&7Current: {boots_trim_pattern}"
       - " "
       - "&eClick with template to set"
       - "&cRight-click to remove"
@@ -210,8 +218,8 @@ items:
     material: NETHERITE_BOOTS
     name: "&b&lBoots"
     lore:
-      - "&7Protection IV"
-      - "&7Trim: &8None"
+      - "&7Applied to new {bot_type} bots"
+      - "&7Trim: {boots_trim}"
       - " "
       - "&e&lShift+Right-Click &7to reset trim"
     glow: false
@@ -228,6 +236,7 @@ items:
     lore:
       - "&7Place an &fIngot/Material &7here"
       - "&7to set trim color"
+      - "&7Current: {boots_trim_material}"
       - " "
       - "&eClick with material to set"
       - "&cRight-click to remove"
@@ -235,33 +244,37 @@ items:
     action: trim_material_boots
 
   # ========== NAVIGATION ==========
+  back:
+    slot: 48
+    material: ARROW
+    name: "&e&lBack & Save"
+    lore:
+      - "&7Save this trim profile and"
+      - "&7return to bot selection"
+    glow: false
+    action: back
+
   close:
-    slot: 49
+    slot: 50
     material: BARRIER
     name: "&c&lClose & Save"
     lore:
       - "&7Save and close this menu"
       - " "
       - "&7All changes are saved to:"
-      - "&f/plugins/PracticeBot/default_inv.yml"
+      - "&f/plugins/PracticeBot/bot_trim.yml"
     glow: false
     action: close
 
 # ==========================================================
-#  ADMIN INVENTORY DATA STORAGE
+#  ARMOR TRIM DATA STORAGE
 #  
 #  Note: The actual trim configurations are stored in
-#  /plugins/PracticeBot/default_inv.yml
+#  /plugins/PracticeBot/bot_trim.yml
 #  
 #  This file only controls the GUI appearance.
 #  
-#  Data stored in default_inv.yml:
-#  - armor-type: netherite/diamond
-#  - leggings-enchant: protection/blast_protection
-#  - leggings-material: netherite/diamond
-#  - offhand-type: totem/shield
-#  - totem-amount: 1-64
-#  - helmet-trim-pattern: trim pattern key
-#  - helmet-trim-material: trim material key
-#  - (same for chest, legs, boots)
+#  Data stored in bot_trim.yml:
+#  - bots.<type>.<piece>.pattern: trim pattern key
+#  - bots.<type>.<piece>.material: trim material key
 # ==========================================================

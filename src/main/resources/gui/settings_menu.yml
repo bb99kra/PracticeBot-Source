@@ -145,7 +145,10 @@ items:
     lore:
       - "&7Bot blocks hits."
       - " "
-      - "&8Click to toggle."
+      - "&8Left-Click: Toggle on/off"
+      - "&8Right-Click: Toggle unbreakable"
+      - " "
+      - "&7Unbreakable: {shield_unbreakable_status}"
     glow: false
     action: toggle_use_shield
     item-flags:
@@ -192,4 +195,5 @@ items:
 #  {status} - ON/OFF text with color
 #  {look_status}, {pvp_status}, etc. - Individual toggle states
 #  {shield_hand} - "Main Hand" or "Off Hand"
+#  {shield_unbreakable_status} - Shield durability protection ON/OFF
 # ==========================================================

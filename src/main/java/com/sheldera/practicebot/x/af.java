@@ -1,17 +1,16 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
 package com.sheldera.practicebot.x;
 
-public class af {
-   public String skillLevel = "MEDIUM";
-   public double aggressionWeight = 1.3;
-   public boolean usePearls = true;
-   public boolean useMace = false;
-   public boolean useGoldenApples = false;
-   public boolean placeObsidian = true;
-   public boolean breakBlocks = false;
-   public boolean strafingEnabled = true;
-   public boolean anchoringMode = false;
-   public double healThreshold = 0.4;
-   public double lowHpCrystalLethalReserve = 0.0;
-   public long pearlCooldownMs = 1800L;
-   public double J = 100.0;
+import com.sheldera.practicebot.x.k;
+import com.sheldera.practicebot.x.v;
+import com.sheldera.practicebot.x.z0;
+
+public interface af<T>
+extends z0<T, v<T>> {
+    public long[] ai();
+
+    public af<T> a(int var1, k var2, long ... var3);
 }
+

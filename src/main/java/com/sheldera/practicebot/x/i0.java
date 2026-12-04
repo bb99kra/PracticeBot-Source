@@ -1,45 +1,43 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
 package com.sheldera.practicebot.x;
 
-import java.util.UUID;
+import com.sheldera.practicebot.x.h1;
+import com.sheldera.practicebot.x.k0;
 
-record i0(UUID jQ, UUID jR, int jS, int jT, int jU, int jV, int jW, int jX, boolean jY, int jZ) {
-   public UUID bN() {
-      return this.jQ;
-   }
+public class i0
+implements h1 {
+    private final int bY;
 
-   public UUID cJ() {
-      return this.jR;
-   }
+    public i0(int n2) {
+        this.bY = n2;
+    }
 
-   public int eh() {
-      return this.jS;
-   }
+    @Override
+    public void a(double[] dArray, double[] dArray2, long[] lArray) {
+        int n2 = dArray.length;
+        for (int i2 = 0; i2 < n2; ++i2) {
+            lArray[i2] = k0.e(dArray[i2]);
+            lArray[i2 + n2] = k0.e(dArray2[i2]);
+        }
+    }
 
-   public int ei() {
-      return this.jT;
-   }
+    @Override
+    public void a(double[] dArray, int n2, double[] dArray2, int n3, long[] lArray) {
+        for (int i2 = 0; i2 < this.bY; ++i2) {
+            lArray[i2] = k0.e(dArray[n2 + i2]);
+            lArray[i2 + this.bY] = k0.e(dArray2[n3 + i2]);
+        }
+    }
 
-   public int ej() {
-      return this.jU;
-   }
-
-   public int ek() {
-      return this.jV;
-   }
-
-   public int el() {
-      return this.jW;
-   }
-
-   public int em() {
-      return this.jX;
-   }
-
-   public boolean en() {
-      return this.jY;
-   }
-
-   public int ep() {
-      return this.jZ;
-   }
+    @Override
+    public void a(long[] lArray, double[] dArray, double[] dArray2) {
+        int n2 = dArray.length;
+        for (int i2 = 0; i2 < n2; ++i2) {
+            dArray[i2] = k0.g(lArray[i2]);
+            dArray2[i2] = k0.g(lArray[i2 + n2]);
+        }
+    }
 }
+

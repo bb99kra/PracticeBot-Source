@@ -1,228 +1,114 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
 package com.sheldera.practicebot.x;
 
-import net.citizensnpcs.api.npc.NPC;
-import net.citizensnpcs.trait.FollowTrait;
-import org.bukkit.Location;
-import org.bukkit.World;
-import org.bukkit.block.Block;
-import org.bukkit.block.BlockFace;
-import org.bukkit.entity.Player;
-import org.bukkit.util.Vector;
+import com.sheldera.practicebot.x.B;
+import com.sheldera.practicebot.x.D;
+import com.sheldera.practicebot.x.ac;
+import com.sheldera.practicebot.x.ae;
+import com.sheldera.practicebot.x.af;
+import com.sheldera.practicebot.x.bt;
+import com.sheldera.practicebot.x.bu;
+import com.sheldera.practicebot.x.d1;
+import com.sheldera.practicebot.x.t;
+import com.sheldera.practicebot.x.y;
+import java.util.Iterator;
+import java.util.List;
 
-final class c1 {
-   private final f0 ic;
+public class c1
+extends bt {
+    public final Object bS = new Object();
+    private final ac<Object> bT;
 
-   c1(f0 var1) {
-      this.ic = var1;
-   }
+    public c1(int n2) {
+        this.bT = ac.d(n2);
+    }
 
-   boolean a(Player var1, Vector var2, double var3) {
-      av var5 = this.ic.bZ();
-      if (var1 != null && var2 != null && !(var2.lengthSquared() < 0.01)) {
-         Location var6 = var1.getLocation().clone().add(var2.clone().multiply(var3));
-         Block var7 = var6.getBlock();
-         Block var8 = var7.getRelative(BlockFace.UP);
-         if (!var7.getType().isSolid() && !var8.getType().isSolid()) {
-            Block var9 = var6.clone().add(0.0, -0.1, 0.0).getBlock();
-            boolean var10 = var9.getType().isSolid() || var6.clone().add(0.0, -1.1, 0.0).getBlock().getType().isSolid();
-            return !var10 ? false : !var5.h(var9.getType());
-         } else {
-            return false;
-         }
-      } else {
-         return false;
-      }
-   }
+    public c1(ac<Object> ac2) {
+        this.bT = ac2;
+    }
 
-   Vector d(Player var1, Vector var2) {
-      av var3 = this.ic.bZ();
-      if (var1 != null && var2 != null && !(var2.lengthSquared() < 0.01)) {
-         Vector var4 = var2.clone().setY(0).normalize();
-         Vector var5 = null;
-         double var6 = -999.0;
-         double[] var8 = new double[]{55.0, -55.0, 80.0, -80.0, 35.0, -35.0, 110.0, -110.0};
+    @Override
+    public int size() {
+        return this.bT.size();
+    }
 
-         for (double var12 : var8) {
-            Vector var14 = var3.b(var4.clone(), Math.toRadians(var12)).setY(0);
-            if (!(var14.lengthSquared() < 0.01)) {
-               var14.normalize();
-               boolean var15 = this.a(var1, var14, 0.8);
-               if (var15) {
-                  boolean var16 = this.a(var1, var14, 1.25);
-                  double var17 = 0.0;
-                  var17 += var14.dot(var4) * 3.0;
-                  var17 += var16 ? 5.0 : 1.5;
-                  var17 += this.e(var1, var14) ? -4.0 : 2.0;
-                  Location var19 = var1.getLocation().clone().add(var14.clone().multiply(0.8)).add(0.0, -0.1, 0.0);
-                  if (!var3.h(var19.getBlock().getType())) {
-                     var17 += 2.0;
-                  }
+    @Override
+    public D y1() {
+        return this.bT.bk();
+    }
 
-                  if (var17 > var6) {
-                     var6 = var17;
-                     var5 = var14;
-                  }
-               }
-            }
-         }
+    @Override
+    public boolean b(long ... lArray) {
+        return this.bT.a(lArray, this.bS) != null;
+    }
 
-         return var5;
-      } else {
-         return null;
-      }
-   }
+    @Override
+    public boolean c(long ... lArray) {
+        return this.bT.c(lArray);
+    }
 
-   boolean a(NPC var1, Player var2, Player var3, Vector var4, m1 var5, long var6) {
-      av var8 = this.ic.bZ();
-      if (var2 != null && var3 != null && var4 != null && !(var4.lengthSquared() < 0.01)) {
-         World var9 = var2.getWorld();
-         Vector var10 = var4.clone().setY(0.0);
-         if (var9 != null && var10.lengthSquared() > 0.01) {
-            var10.normalize();
-            boolean var11 = var8.h(var2.getEyeLocation(), var3.getEyeLocation())
-               && !this.e(var2, var10)
-               && !this.ic.a(var2, var10, var9)
-               && !this.ic.b(var2, var10)
-               && !this.c(var2, var10);
-            if (var11) {
-               var5.oQ = null;
-               var5.oR = 0L;
-               return false;
-            }
-         }
+    @Override
+    public boolean f(long ... lArray) {
+        return this.bT.e(lArray) != null;
+    }
 
-         FollowTrait var16 = (FollowTrait)var1.getTraitNullable(FollowTrait.class);
-         if (var16 != null && var16.getFollowing() != null) {
-            var16.follow(null);
-         }
+    @Override
+    public String bl() {
+        return this.bT.bl();
+    }
 
-         var1.getNavigator().cancelNavigation();
-         Vector var12;
-         if (var5.oQ != null && var6 < var5.oR) {
-            var12 = var5.oQ.clone();
-         } else {
-            var12 = this.d(var2, var4);
-            if (var12 == null || var12.lengthSquared() < 0.01) {
-               var12 = var8.n(var2, var3);
-            }
+    @Override
+    public String u() {
+        return this.bT.u();
+    }
 
-            if (var12 == null || var12.lengthSquared() < 0.01) {
-               var12 = new Vector(-var4.getZ(), 0.0, var4.getX());
-               if (var12.lengthSquared() < 0.01) {
-                  return false;
-               }
+    @Override
+    public Iterator<long[]> z0() {
+        return new d1(this.bT.bm(), null);
+    }
 
-               var12.normalize();
-               Location var13 = var2.getLocation().clone().add(var12.clone().multiply(1.0));
-               Block var14 = var13.getBlock();
-               Block var15 = var13.clone().add(0.0, -0.1, 0.0).getBlock();
-               if (var14.getType().isSolid() || var8.h(var15.getType())) {
-                  var12.multiply(-1);
-               }
-            }
+    @Override
+    public bu m(long[] lArray, long[] lArray2) {
+        return new d1((ae)this.bT.c(lArray, (Object)lArray2), null);
+    }
 
-            var5.oQ = var12.clone();
-            var5.oR = var6 + 250L;
-         }
+    public String toString() {
+        return this.bT.toString();
+    }
 
-         var12.setY(0);
-         if (var12.lengthSquared() < 0.01) {
-            return false;
-         } else {
-            var12.normalize();
-            if (var6 - var5.oS < 110L) {
-               return true;
-            } else {
-               Vector var17 = var2.getVelocity();
-               var17.setX(var17.getX() * 0.55 + var12.getX() * 0.19);
-               var17.setZ(var17.getZ() * 0.55 + var12.getZ() * 0.19);
-               var2.setVelocity(var17);
-               var5.kJ = var6;
-               var5.oS = var6;
-               return true;
-            }
-         }
-      } else {
-         return false;
-      }
-   }
+    @Override
+    public int z1() {
+        return this.bT.bn();
+    }
 
-   boolean c(Player var1, Vector var2) {
-      if (var2 != null && !(var2.lengthSquared() < 0.01)) {
-         Location var3 = var1.getLocation();
-         World var4 = var3.getWorld();
-         if (var4 == null) {
-            return false;
-         } else {
-            Vector var5 = var2.clone().setY(0).normalize();
-            Location var6 = var3.clone().add(var5.multiply(0.5));
-            Block var7 = var6.getBlock();
-            Block var8 = var7.getRelative(BlockFace.UP);
-            return var7.getType().isSolid() && var8.getType().isSolid();
-         }
-      } else {
-         return false;
-      }
-   }
+    @Override
+    public int A() {
+        return this.bT.bo();
+    }
 
-   boolean e(Player var1, Vector var2) {
-      if (var2 != null && !(var2.lengthSquared() < 0.01)) {
-         Location var3 = var1.getLocation();
-         Vector var4 = var2.clone().setY(0).normalize();
-         Location var5 = var3.clone().add(var4.multiply(1.0));
-         Block var6 = var5.getBlock();
-         Block var7 = var6.getRelative(BlockFace.DOWN);
-         Block var8 = var7.getRelative(BlockFace.DOWN);
-         return !var6.getType().isSolid() && !var7.getType().isSolid() && !var8.getType().isSolid();
-      } else {
-         return false;
-      }
-   }
+    @Override
+    public af<long[]> b(int n2, long ... lArray) {
+        throw new UnsupportedOperationException();
+    }
 
-   boolean a(Player var1, Player var2, m1 var3, double var4) {
-      av var6 = this.ic.bZ();
-      if (!(var4 < 4.0) && !(var4 > 10.0)) {
-         return !var6.h(var1.getEyeLocation(), var2.getEyeLocation()) ? true : var3.le > 600L;
-      } else {
-         return false;
-      }
-   }
+    @Override
+    public boolean n(long[] lArray, long[] lArray2) {
+        return this.bT.d(lArray, (Object)lArray2) != null;
+    }
 
-   boolean as(Player var1) {
-      av var2 = this.ic.bZ();
-      Location var3 = var1.getLocation();
-      World var4 = var3.getWorld();
-      if (var4 == null) {
-         return var1.isOnGround();
-      } else if (var2.ac(var1)) {
-         return false;
-      } else {
-         double[][] var5 = new double[][]{{0.0, 0.0}, {0.3, 0.0}, {-0.3, 0.0}, {0.0, 0.3}, {0.0, -0.3}, {0.2, 0.2}, {-0.2, 0.2}, {0.2, -0.2}, {-0.2, -0.2}};
+    @Override
+    public List<t<Object>> e(long[] lArray, long[] lArray2) {
+        return this.bT.e(lArray, lArray2);
+    }
 
-         for (double[] var9 : var5) {
-            Location var10 = var3.clone().add(var9[0], -0.1, var9[1]);
-            Block var11 = var10.getBlock();
-            if (var11.getType().isSolid()) {
-               double var12 = var11.getY() + 1.0;
-               if (var3.getY() >= var12 - 0.1 && var3.getY() <= var12 + 0.5) {
-                  return true;
-               }
-            }
-         }
-
-         return var1.isOnGround();
-      }
-   }
-
-   boolean af(Player var1) {
-      av var2 = this.ic.bZ();
-      Location var3 = var1.getLocation();
-      Block var4 = var3.clone().add(0.0, -0.1, 0.0).getBlock();
-      Block var5 = var3.clone().add(0.0, -1.0, 0.0).getBlock();
-      return var2.i(var4.getType()) || var2.i(var5.getType());
-   }
-
-   boolean b(Player var1, Player var2, double var3) {
-      return !this.af(var1) ? false : !(var3 > 5.0);
-   }
+    @Override
+    public <R> List<R> a(long[] lArray, long[] lArray2, int n2, y y2, B<R> b2) {
+        if (b2 != null) {
+            return this.bT.a(lArray, lArray2, n2, y2, (t<T> t2) -> b2.map(t2.ae()));
+        }
+        return this.bT.a(lArray, lArray2, n2, null, null);
+    }
 }
+

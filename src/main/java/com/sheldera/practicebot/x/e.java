@@ -1,23 +1,26 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
 package com.sheldera.practicebot.x;
 
-record e(boolean aj, String ak, String al) {
-   static e y(String var0) {
-      return new e(true, null, var0);
-   }
+import com.sheldera.practicebot.x.c;
+import com.sheldera.practicebot.x.d;
+import java.util.Iterator;
 
-   static e z(String var0) {
-      return new e(false, var0, null);
-   }
+public interface e<T>
+extends Iterator<T> {
+    public long[] ai();
 
-   public boolean y1() {
-      return this.aj;
-   }
+    public long[] aj();
 
-   public String z0() {
-      return this.ak;
-   }
+    public T ak();
 
-   public String z1() {
-      return this.al;
-   }
+    public d<T> al();
+
+    public d<T> am();
+
+    public void a(c var1, long[] var2, long[] var3);
+
+    public void a(c var1);
 }
+

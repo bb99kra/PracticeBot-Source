@@ -1,15 +1,63 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
 package com.sheldera.practicebot.x;
 
-record d(boolean ah, long ai) {
-   static d x0() {
-      return new d(false, 0L);
-   }
+import java.util.Arrays;
 
-   public boolean x1() {
-      return this.ah;
-   }
+public class d<T> {
+    private long[] r;
+    private long[] u;
+    private T value;
 
-   public long y0() {
-      return this.ai;
-   }
+    public d(long[] lArray, long[] lArray2, T t2) {
+        this.r = lArray;
+        this.u = lArray2;
+        this.value = t2;
+    }
+
+    public d(d<T> d2) {
+        this.r = d2.ae();
+        this.u = Arrays.copyOf(d2.af(), d2.af().length);
+        this.value = d2.ag();
+    }
+
+    public long[] ae() {
+        return this.r;
+    }
+
+    public long[] af() {
+        return this.u;
+    }
+
+    public T ag() {
+        return this.value;
+    }
+
+    protected void a(long[] lArray, long[] lArray2, T t2) {
+        this.r = lArray;
+        this.u = lArray2;
+        this.value = t2;
+    }
+
+    public void c(T t2) {
+        this.value = t2;
+    }
+
+    public String toString() {
+        return Arrays.toString(this.r);
+    }
+
+    public long[] ah() {
+        return this.ae();
+    }
+
+    public T value() {
+        return this.ag();
+    }
+
+    public void g(long[] lArray) {
+        this.r = lArray;
+    }
 }
+

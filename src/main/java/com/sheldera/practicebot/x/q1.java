@@ -1,10 +1,10 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
 package com.sheldera.practicebot.x;
 
-import org.bukkit.inventory.Inventory;
-import org.bukkit.inventory.InventoryHolder;
-
-public class q1 implements InventoryHolder {
-   public Inventory getInventory() {
-      return null;
-   }
+@FunctionalInterface
+public interface q1<T> {
+    public boolean less(T var1, T var2);
 }
+

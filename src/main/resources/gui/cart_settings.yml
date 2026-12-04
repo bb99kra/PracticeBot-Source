@@ -1,0 +1,254 @@
+# ==========================================================
+#  PracticeBot - Professional Cart PvP Settings
+#  Shift-click technique items to tune their eligible execution chance.
+# ==========================================================
+
+title: "&c&lCart PvP Settings"
+size: 54
+
+filler:
+  enabled: true
+  material: GRAY_STAINED_GLASS_PANE
+  name: " "
+
+items:
+  info:
+    slot: 4
+    material: TNT_MINECART
+    name: "&c&lCart PvP Settings"
+    lore:
+      - "&7Professional Cart technique controller."
+      - " "
+      - "&7Status: {status}"
+      - "&7Skill: {skill_color}{skill}"
+      - "&7Aggression: {aggression_color}{aggression}"
+      - "&7Humanization: &f{humanization}%"
+    action: none
+
+  enabled:
+    slot: 10
+    material: LIME_DYE
+    name: "&eCart PvP: {state}"
+    lore:
+      - "&7Toggle the Cart combat brain."
+      - "&eClick to toggle"
+    action: toggle_enabled
+
+  skill:
+    slot: 12
+    material: EXPERIENCE_BOTTLE
+    name: "&bSkill: {skill_color}{skill}"
+    lore:
+      - "&7Controls perception, sequence timing"
+      - "&7and placement execution quality."
+      - " "
+      - "&7Placement: &f{place_chance}%"
+      - "&7Ignite timing: &f{ignite_chance}%"
+      - "&eLeft/Right: change profile"
+      - "&eShift+Left/Right: placement +/- 5%"
+    action: cycle_skill
+
+  aggression:
+    slot: 14
+    material: NETHERITE_SWORD
+    name: "&cAggression: {aggression_color}{aggression}"
+    lore:
+      - "&7Controls pressure, chase commits"
+      - "&7and disengage discipline."
+      - "&7Ignite timing: &f{ignite_chance}%"
+      - "&eLeft/Right: change profile"
+      - "&eShift+Left/Right: ignite +/- 5%"
+    action: cycle_aggression
+
+  humanization:
+    slot: 16
+    material: CLOCK
+    name: "&dHumanization: &f{humanization}%"
+    lore:
+      - "&7Natural correlated aim, timing and"
+      - "&7movement variation; never idle failure."
+      - "&eLeft/Right: +/- 5%"
+    action: adjust_humanization
+
+  pre_cart:
+    slot: 30
+    material: RAIL
+    name: "&6Pre-Cart: {state}"
+    lore:
+      - "&7Rail, cart, then timed Flame shot."
+      - "&7Execution chance: &f{pre_cart_frequency}%"
+      - "&eClick: toggle"
+      - "&eShift+Left/Right: +/- 5%"
+    action: toggle_pre_cart
+
+  pre_rail:
+    slot: 19
+    material: BOW
+    name: "&ePre-Rail: {state}"
+    lore:
+      - "&7Rail, release, then cart during"
+      - "&7the arrow flight window."
+      - "&7Execution chance: &f{pre_rail_frequency}%"
+      - "&eClick: toggle | Shift: +/- 5%"
+    action: toggle_pre_rail
+
+  insta_cart:
+    slot: 21
+    material: TNT_MINECART
+    name: "&cTrue Insta-Cart: {state}"
+    lore:
+      - "&7Release first, then rail + cart"
+      - "&7before the arrow reaches the cell."
+      - "&7Execution chance: &f{insta_frequency}%"
+      - "&eClick: toggle | Shift: +/- 5%"
+    action: toggle_insta_cart
+
+  crossbow:
+    slot: 28
+    material: CROSSBOW
+    name: "&5Crossbow Cart: {state}"
+    lore:
+      - "&7Use a legitimately charged crossbow"
+      - "&7for fast projectile conversions."
+      - "&7Execution chance: &f{crossbow_frequency}%"
+      - "&eClick: toggle | Shift: +/- 5%"
+    action: toggle_crossbow
+
+  pearl_cart:
+    slot: 32
+    material: ENDER_PEARL
+    name: "&dPearl Cart: {state}"
+    lore:
+      - "&7Commit a prepared sequence on"
+      - "&7pearl landing or counter-aggression."
+      - "&7Execution chance: &f{pearl_cart_frequency}%"
+      - "&eClick: toggle | Shift: +/- 5%"
+    action: toggle_pearl_cart
+
+  block_cart:
+    slot: 20
+    material: OBSIDIAN
+    name: "&8Block Cart: {state}"
+    lore:
+      - "&7Use legal cover and blast spacing"
+      - "&7around committed cart sequences."
+      - "&7Execution chance: &f{block_cart_frequency}%"
+      - "&eClick: toggle | Shift: +/- 5%"
+    action: toggle_block_cart
+
+  ledge_cart:
+    slot: 25
+    material: FEATHER
+    name: "&aLedge / Height Cart: {state}"
+    lore:
+      - "&7Recognize hole, ledge and vertical"
+      - "&7placement opportunities."
+      - "&7Execution chance: &f{ledge_cart_frequency}%"
+      - "&eClick: toggle | Shift: +/- 5%"
+    action: toggle_ledge_cart
+
+  chain_cart:
+    slot: 22
+    material: MINECART
+    name: "&4Chain Cart: {state}"
+    lore:
+      - "&7Convert first-blast knockback into"
+      - "&7a separately committed second cart."
+      - "&7Execution chance: &f{chain_cart_frequency}%"
+      - "&eClick: toggle | Shift: +/- 5%"
+    action: toggle_chain_cart
+
+  pearls:
+    slot: 23
+    material: ENDER_PEARL
+    name: "&5General Pearls: {state}"
+    lore:
+      - "&7Allow chase, counter-aggression and"
+      - "&7safe recovery pearl decisions."
+      - "&eClick to toggle"
+    action: toggle_pearls
+
+  gapples:
+    slot: 24
+    material: GOLDEN_APPLE
+    name: "&eGolden Apples: {state}"
+    lore:
+      - "&7Allow safe recovery and gap bait."
+      - "&eClick to toggle"
+    action: toggle_gapples
+
+  melee:
+    slot: 31
+    material: NETHERITE_SWORD
+    name: "&cMelee Pressure: {state}"
+    lore:
+      - "&7Maintain sword pressure between"
+      - "&7cart commits and denied setups."
+      - "&eClick to toggle"
+    action: toggle_melee
+
+  obsidian:
+    slot: 29
+    material: OBSIDIAN
+    name: "&8Safe Platforms: {state}"
+    lore:
+      - "&7Allow valid platform construction"
+      - "&7when a rail lacks support."
+      - "&eClick to toggle"
+    action: toggle_obsidian
+
+  defensive_awareness:
+    slot: 34
+    material: TARGET
+    name: "&aDefensive Awareness: {state}"
+    lore:
+      - "&7Read hostile rail/cart/projectile"
+      - "&7sequences before detonation."
+      - "&7Awareness quality: &f{defense_chance}%"
+      - "&eClick: toggle | Shift: +/- 5%"
+    action: toggle_defensive_awareness
+
+  infinite_inventory:
+    slot: 33
+    material: ENDER_CHEST
+    name: "&6Infinite Inventory: {state}"
+    lore:
+      - "&7Replenish legal kit resources."
+      - "&7OFF enables normal consumption."
+      - "&eClick to toggle"
+    action: toggle_infinite_inventory
+
+  reset:
+    slot: 40
+    material: STRUCTURE_VOID
+    name: "&c&lReset Professional Defaults"
+    lore:
+      - "&7Restore the professional Cart profile."
+      - "&eClick to reset"
+    action: reset_settings
+
+  bot_inventory:
+    slot: 47
+    material: CHEST
+    name: "&6Bot Inventory"
+    lore:
+      - "&7Open bot equipment settings."
+      - "&eClick to open"
+    action: open_bot_inventory
+
+  close:
+    slot: 49
+    material: BARRIER
+    name: "&cClose"
+    lore:
+      - "&7Close this menu."
+    action: close
+
+  despawn:
+    slot: 51
+    material: REDSTONE_BLOCK
+    name: "&cDespawn Bot"
+    lore:
+      - "&7Remove this bot."
+      - "&eClick to despawn"
+    action: despawn_bot

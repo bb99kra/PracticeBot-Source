@@ -1,20 +1,22 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
 package com.sheldera.practicebot.x;
 
-import org.bukkit.inventory.Inventory;
-import org.bukkit.inventory.InventoryHolder;
+import com.sheldera.practicebot.x.u1;
+import java.util.Comparator;
 
-public class v0 implements InventoryHolder {
-   private final int rb;
+class v0<C>
+implements u1<C> {
+    private final Comparator<C> dx;
 
-   public v0(int var1) {
-      this.rb = var1;
-   }
+    v0(Comparator<C> comparator) {
+        this.dx = comparator;
+    }
 
-   public int bL() {
-      return this.rb;
-   }
-
-   public Inventory getInventory() {
-      return null;
-   }
+    @Override
+    public boolean less(C c2, C c3) {
+        return this.dx.compare(c2, c3) < 0;
+    }
 }
+

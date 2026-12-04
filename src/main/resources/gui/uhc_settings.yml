@@ -1,0 +1,290 @@
+# ==========================================================
+#  PracticeBot - UHC Settings GUI Configuration
+#
+#  COLOR FORMATS: &a (legacy), &#FF5555 (hex),
+#    rgb:255,85,85 (RGB), <gradient:#HEX1:#HEX2>text</gradient>
+# ==========================================================
+
+title: "&b&lUHC Settings"
+size: 54
+
+filler:
+  enabled: true
+  material: GRAY_STAINED_GLASS_PANE
+  name: " "
+
+items:
+  info:
+    slot: 4
+    material: GOLDEN_APPLE
+    name: "&b&lUHC Settings"
+    lore:
+      - "&7Configure UHC combat."
+      - " "
+      - "&7Status: {status}"
+      - "&7Skill: {skill_color}{skill}"
+      - "&7Aggression: {aggression_color}{aggression}"
+      - " "
+      - "&7The bot stays paused while"
+      - "&7this menu is open."
+    action: none
+
+  enabled:
+    slot: 10
+    material: LIME_DYE
+    name: "&eUHC PvP: {state}"
+    lore:
+      - "&7Toggle UHC bot combat."
+      - " "
+      - "&7Status: {state}"
+      - " "
+      - "&eClick to toggle"
+    action: toggle_enabled
+
+  skill:
+    slot: 12
+    material: EXPERIENCE_BOTTLE
+    name: "&bSkill: {skill_color}{skill}"
+    lore:
+      - "&7Controls reaction speed, aim motor"
+      - "&7quality and tactical execution."
+      - " "
+      - "&7Ranged accuracy: &f{bow_chance}%"
+      - "&7Melee accuracy: &f{melee_accuracy}%"
+      - "&eLeft-click to increase skill"
+      - "&eRight-click to decrease skill"
+      - "&8Changing skill loads both accuracy presets."
+      - "&eShift+Left/Right: +/- 5% ranged accuracy"
+    action: cycle_skill
+
+  aggression:
+    slot: 14
+    material: IRON_SWORD
+    name: "&cAggression: {aggression_color}{aggression}"
+    lore:
+      - "&7Controls melee entry pressure,"
+      - "&7chase commitment and safe resets."
+      - " "
+      - "&eLeft-click to increase"
+      - "&eRight-click to decrease"
+    action: cycle_aggression
+
+  adaptive_mind_games:
+    slot: 16
+    material: ENDER_EYE
+    name: "&dAdaptive Mind Games: {state}"
+    lore:
+      - "&7Adapt pressure and counters to the"
+      - "&7target's observed combat habits."
+      - " "
+      - "&eClick to toggle"
+    action: toggle_adaptive_mind_games
+
+  bow:
+    slot: 19
+    material: BOW
+    name: "&fBow: {state}"
+    lore:
+      - "&7Limited predictive bow shots"
+      - "&7after a safe disengage."
+      - " "
+      - "&7Ranged accuracy: &f{bow_chance}%"
+      - "&eClick to toggle"
+      - "&eShift+Left/Right: +/- 5%"
+    action: toggle_bow
+
+  crossbow:
+    slot: 28
+    material: CROSSBOW
+    name: "&fCrossbow: {state}"
+    lore:
+      - "&7Preload for disengagement,"
+      - "&7momentum stops and lava setups."
+      - " "
+      - "&eClick to toggle"
+    action: toggle_crossbow
+
+  lava:
+    slot: 32
+    material: LAVA_BUCKET
+    name: "&6Lava Plays: {state}"
+    lore:
+      - "&7Allow lava zoning, re-lava and"
+      - "&7the Web + Lava trap finisher."
+      - "&7Combo frequency: &f{web_lava_frequency}%"
+      - " "
+      - "&eClick to toggle"
+    action: toggle_lava
+
+  water:
+    slot: 24
+    material: WATER_BUCKET
+    name: "&9Water Plays: {state}"
+    lore:
+      - "&7Disengage before extinguishing,"
+      - "&7escape webs and water clutch."
+      - " "
+      - "&eClick to toggle"
+    action: toggle_water
+
+  webs:
+    slot: 29
+    material: COBWEB
+    name: "&fCobweb Traps: {state}"
+    lore:
+      - "&7Allow predictive cobweb captures,"
+      - "&7head webs and trap sequences."
+      - "&7Capture frequency: &f{web_trap_frequency}%"
+      - " "
+      - "&eClick to toggle"
+    action: toggle_webs
+
+  gapples:
+    slot: 33
+    material: GOLDEN_APPLE
+    name: "&eGolden Apples: {state}"
+    lore:
+      - "&7Eat golden apples while"
+      - "&7kiting at low health."
+      - " "
+      - "&eClick to toggle"
+    action: toggle_gapples
+
+  axe_disable:
+    slot: 22
+    material: DIAMOND_AXE
+    name: "&cAxe Disable: {state}"
+    lore:
+      - "&7Swap to the axe to disable"
+      - "&7raised shields, then swap back."
+      - " "
+      - "&eClick to toggle"
+    action: toggle_axe_disable
+
+  shield_stun:
+    slot: 31
+    material: IRON_AXE
+    name: "&dShield Stun: {state}"
+    lore:
+      - "&7After a crouch axe disable,"
+      - "&7double-click for the legal weak hit."
+      - " "
+      - "&7Requires Axe Disable."
+      - "&eClick to toggle"
+    action: toggle_shield_stun
+
+  infinite_inventory:
+    slot: 25
+    material: ENDER_CHEST
+    name: "&5Infinite Inventory: {state}"
+    lore:
+      - "&7Replenish consumed UHC kit resources"
+      - "&7without changing combat decisions."
+      - " "
+      - "&8Default: ON"
+      - "&eClick to toggle"
+    action: toggle_infinite_inventory
+
+  rage:
+    slot: 34
+    material: BLAZE_POWDER
+    name: "&c&lRage: {state}"
+    lore:
+      - "&7Allow rare ten-second all-in"
+      - "&7pressure windows during combat."
+      - " "
+      - "&7Healing and survival stay active."
+      - "&8Default: ON"
+      - "&eClick to toggle"
+    action: toggle_rage
+
+  web_trap_frequency:
+    slot: 20
+    material: COBWEB
+    name: "&fCobweb Frequency: &b{web_trap_frequency}%"
+    lore:
+      - "&7How often an eligible close-range"
+      - "&7capture becomes a cobweb play."
+      - " "
+      - "&8Requires Cobweb Traps to be ON."
+      - "&eLeft-click: +5%"
+      - "&eRight-click: -5%"
+    action: adjust_web_trap_frequency
+
+  web_lava_frequency:
+    slot: 23
+    material: LAVA_BUCKET
+    name: "&6Lava / Web + Lava: &f{web_lava_frequency}%"
+    lore:
+      - "&7How often a secured web capture"
+      - "&7is converted into the lava trap."
+      - "&7Also scales legal standalone lava plays."
+      - " "
+      - "&8Requires Cobwebs and Lava to be ON."
+      - "&eLeft-click: +5%"
+      - "&eRight-click: -5%"
+    action: adjust_web_lava_frequency
+
+  melee_accuracy:
+    slot: 30
+    material: IRON_SWORD
+    name: "&cMelee Accuracy: &f{melee_accuracy}%"
+    lore:
+      - "&7Chance an otherwise valid melee"
+      - "&7attack connects with the target."
+      - "&7A failed roll visibly swings past them."
+      - " "
+      - "&8Default 94% models natural HT1 play."
+      - "&eLeft-click: +5%"
+      - "&eRight-click: -5%"
+    action: adjust_melee_accuracy
+
+  shield_defense:
+    slot: 21
+    material: SHIELD
+    name: "&fShield Defense: {state}"
+    lore:
+      - "&7Allow timed defensive shield use"
+      - "&7inside the UHC combat rhythm."
+      - " "
+      - "&eClick to toggle"
+    action: toggle_shield_defense
+
+  reset:
+    slot: 40
+    material: STRUCTURE_VOID
+    name: "&c&lReset Settings"
+    lore:
+      - "&7Reset all UHC settings"
+      - "&7to their default values."
+      - " "
+      - "&eClick to reset"
+    action: reset_settings
+
+  bot_inventory:
+    slot: 47
+    material: CHEST
+    name: "&6Bot Inventory"
+    lore:
+      - "&7Open bot equipment settings."
+      - " "
+      - "&eClick to open"
+    action: open_bot_inventory
+
+  close:
+    slot: 49
+    material: BARRIER
+    name: "&cClose"
+    lore:
+      - "&7Close this menu."
+    action: close
+
+  despawn:
+    slot: 51
+    material: REDSTONE_BLOCK
+    name: "&cDespawn Bot"
+    lore:
+      - "&7Remove this bot."
+      - " "
+      - "&eClick to despawn"
+    action: despawn_bot

@@ -1,205 +1,242 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
 package com.sheldera.practicebot.x;
 
-import com.sheldera.practicebot.PracticeBotPlugin;
-import java.io.File;
-import java.util.HashMap;
-import java.util.Map;
+import com.sheldera.practicebot.x.p0;
+import com.sheldera.practicebot.x.p1;
+import java.lang.management.GarbageCollectorMXBean;
+import java.lang.management.ManagementFactory;
+import java.lang.management.MemoryMXBean;
+import java.lang.management.MemoryPoolMXBean;
+import java.lang.management.MemoryUsage;
+import java.util.Collection;
+import java.util.List;
 import java.util.Set;
-import org.bukkit.plugin.java.JavaPlugin;
+import javax.management.AttributeNotFoundException;
+import javax.management.InstanceNotFoundException;
+import javax.management.IntrospectionException;
+import javax.management.MBeanException;
+import javax.management.MBeanFeatureInfo;
+import javax.management.MBeanInfo;
+import javax.management.MBeanServer;
+import javax.management.ObjectName;
+import javax.management.ReflectionException;
+import javax.management.openmbean.CompositeData;
+import javax.management.openmbean.TabularData;
 
 public class o1 {
-   public static final String pl = "settings_menu";
-   public static final String pm = "pvp_settings";
-   public static final String pn = "bot_inventory";
-   public static final String po = "admin_inventory";
-   public static final String pp = "editor_menu";
-   public static final String pq = "editor_item";
-   public static final String pr = "cpvp_settings";
-   public static final String ps = "template_editor_main";
-   public static final String pt = "template_editor_behavior";
-   public static final String pu = "template_editor_combat";
-   public static final String pv = "template_editor_inventory";
-   public static final String pw = "template_editor_cpvp";
-   private final JavaPlugin px;
-   private final Map<String, o0> py = new HashMap<>();
-   private static final String[] pz = new String[]{
-      "settings_menu",
-      "pvp_settings",
-      "bot_inventory",
-      "admin_inventory",
-      "editor_menu",
-      "cpvp_settings",
-      "template_editor_main",
-      "template_editor_behavior",
-      "template_editor_combat",
-      "template_editor_inventory",
-      "template_editor_cpvp"
-   };
+    private static final MBeanServer dc = ManagementFactory.getPlatformMBeanServer();
+    private static final String[] dd;
+    private static long de;
+    private static long df;
 
-   public o1(JavaPlugin var1) {
-      this.px = var1;
-   }
+    public static void reset() {
+        de = 0L;
+        df = 0L;
+    }
 
-   private void debugLog(String var1) {
-      if (this.px instanceof PracticeBotPlugin var2) {
-         var2.debugLog(var1);
-      }
-   }
+    public static long J() {
+        return de;
+    }
 
-   public void eG() {
-      File var1 = new File(this.px.getDataFolder(), "gui");
-      if (!var1.exists()) {
-         var1.mkdirs();
-      }
+    public static long L() {
+        return df;
+    }
 
-      for (String var5 : pz) {
-         this.bn(var5);
-      }
+    public static void M() {
+        long l2;
+        long l3;
+        int n2 = 0;
+        int n3 = 2;
+        do {
+            o1.N();
+            l3 = de;
+            long l4 = df;
+            long l5 = System.currentTimeMillis();
+            System.gc();
+            long l6 = System.currentTimeMillis();
+            o1.N();
+            l2 = de;
+            long l7 = df;
+            System.out.println("GC: " + l3 / 1024L / 1024L + "MB -> " + l2 / 1024L / 1024L + "MB  tGC=" + (l7 - l4) + "  tSys=" + (l6 - l5));
+        } while ((Math.abs(l3 - l2) > 0x300000L || ++n2 < n3) && n2 < 5);
+    }
 
-      this.debugLog("Loaded " + this.py.size() + " GUI configurations.");
-   }
+    private static void N() {
+        try {
+            Thread.sleep(100L);
+        }
+        catch (InterruptedException interruptedException) {
+            Thread.currentThread().interrupt();
+        }
+    }
 
-   public void bn(String var1) {
-      o0 var2 = new o0(this.px, var1);
-      var2.a();
-      this.py.put(var1, var2);
-   }
+    public static void O() {
+        p0 p02 = new p0();
+        for (GarbageCollectorMXBean garbageCollectorMXBean : ManagementFactory.getGarbageCollectorMXBeans()) {
+            try {
+                dc.addNotificationListener(garbageCollectorMXBean.getObjectName(), p02, null, (Object)garbageCollectorMXBean);
+            }
+            catch (InstanceNotFoundException instanceNotFoundException) {
+                throw new RuntimeException(instanceNotFoundException);
+            }
+        }
+        o1.M();
+        o1.reset();
+    }
 
-   public void eH() {
-      for (o0 var2 : this.py.values()) {
-         var2.C();
-      }
+    private static void a(ObjectName objectName) {
+        CompositeData compositeData;
+        try {
+            compositeData = (CompositeData)dc.getAttribute(objectName, "LastGcInfo");
+        }
+        catch (AttributeNotFoundException | InstanceNotFoundException | MBeanException | ReflectionException jMException) {
+            jMException.printStackTrace();
+            throw new RuntimeException();
+        }
+        String[] stringArray = new String[]{"GcThreadCount", "duration", "id", "startTime", "endTime"};
+        Object[] objectArray = compositeData.getAll(stringArray);
+        p1 p12 = new p1((Integer)objectArray[0], (Long)objectArray[1], (Long)objectArray[2], (Long)objectArray[3], (Long)objectArray[4]);
+        String string = "memoryUsageBeforeGc";
+        String string2 = "memoryUsageAfterGc";
+        TabularData tabularData = (TabularData)compositeData.get(string);
+        TabularData tabularData2 = (TabularData)compositeData.get(string2);
+        for (String string3 : dd) {
+            CompositeData compositeData2 = tabularData.get(new Object[]{string3});
+            MemoryUsage memoryUsage = MemoryUsage.from((CompositeData)compositeData2.get("value"));
+            CompositeData compositeData3 = tabularData2.get(new Object[]{string3});
+            MemoryUsage memoryUsage2 = MemoryUsage.from((CompositeData)compositeData3.get("value"));
+            long l2 = memoryUsage2.getUsed() - memoryUsage.getUsed();
+            p12.j(l2);
+        }
+        de += p12.dl;
+        df += p12.dh;
+    }
 
-      this.debugLog("Reloaded all GUI configurations.");
-   }
+    /*
+     * Could not resolve type clashes
+     */
+    public static void P() {
+        try {
+            MBeanServer mBeanServer = ManagementFactory.getPlatformMBeanServer();
+            Set<ObjectName> set = mBeanServer.queryNames(null, null);
+            for (Object object : set) {
+                if (!((ObjectName)object).toString().contains("GarbageCollector")) continue;
+                System.out.println(object);
+                Object object2 = mBeanServer.getMBeanInfo((ObjectName)object);
+                for (MBeanFeatureInfo mBeanFeatureInfo : ((MBeanInfo)object2).getAttributes()) {
+                    System.out.println("AI: " + mBeanFeatureInfo.getName() + "  --  " + mBeanFeatureInfo.getDescription());
+                }
+                for (MBeanFeatureInfo mBeanFeatureInfo : ((MBeanInfo)object2).getNotifications()) {
+                    System.out.println("NI: " + mBeanFeatureInfo.getName() + "  --  " + mBeanFeatureInfo.getDescription());
+                }
+                for (MBeanFeatureInfo mBeanFeatureInfo : ((MBeanInfo)object2).getOperations()) {
+                    System.out.println("OI: " + mBeanFeatureInfo.getName() + "  --  " + mBeanFeatureInfo.getDescription());
+                }
+                System.out.println("ColC: " + mBeanServer.getAttribute((ObjectName)object, "CollectionCount"));
+                System.out.println("ColT: " + mBeanServer.getAttribute((ObjectName)object, "CollectionTime"));
+                System.out.println("LGCI: " + mBeanServer.getAttribute((ObjectName)object, "LastGcInfo"));
+                CompositeData compositeData = (CompositeData)mBeanServer.getAttribute((ObjectName)object, "LastGcInfo");
+                System.out.println("cds: " + compositeData.getClass().getName() + " " + compositeData.getCompositeType());
+                String[] stringArray = new String[]{"GcThreadCount", "duration", "endTime", "id", "memoryUsageAfterGc", "memoryUsageBeforeGc", "startTime"};
+                for (String string : stringArray) {
+                    Object object3 = compositeData.get(string);
+                    if (!(object3 instanceof TabularData)) {
+                        System.out.println(" " + string + " -> " + object3);
+                    }
+                    if (!(object3 instanceof TabularData)) continue;
+                    TabularData tabularData = (TabularData)object3;
+                    System.out.println("TD: " + string);
+                    Collection<?> collection = tabularData.values();
+                    for (CompositeData compositeData2 : collection) {
+                        String[] stringArray2 = new String[]{"committed", "init", "max", "used"};
+                        System.out.println("222- \"key\" -> " + compositeData2.get("key"));
+                        for (String string2 : stringArray2) {
+                            CompositeData compositeData3 = (CompositeData)compositeData2.get("value");
+                            System.out.println("         " + string2 + " -> " + compositeData3.get(string2));
+                        }
+                    }
+                }
+                for (Object e2 : compositeData.values()) {
+                    System.out.println("v=(" + e2.getClass().getName() + ")" + e2);
+                }
+            }
+            for (Object object : ManagementFactory.getGarbageCollectorMXBeans()) {
+                System.out.println("GC-Bean: " + object.getName() + "   c=" + object.getCollectionCount() + "  t=" + object.getCollectionTime());
+            }
+            for (Object object : ManagementFactory.getMemoryManagerMXBeans()) {
+                System.out.println("MM-Bean: " + object.getName());
+                for (String string : object.getMemoryPoolNames()) {
+                }
+            }
+            MemoryMXBean memoryMXBean = ManagementFactory.getMemoryMXBean();
+            System.out.println("M-Bean: pfc=deprecated  heap=" + memoryMXBean.getHeapMemoryUsage() + "  non-heap=" + memoryMXBean.getNonHeapMemoryUsage());
+            for (Object object2 : ManagementFactory.getMemoryPoolMXBeans()) {
+                System.out.println("MP-Bean: " + object2.getName() + "  " + (Object)((Object)object2.getType()) + "  peak=" + object2.getPeakUsage());
+                for (String string : object2.getMemoryManagerNames()) {
+                    System.out.println("MP-MM: " + string);
+                }
+            }
+        }
+        catch (InstanceNotFoundException | ReflectionException jMException) {
+            throw new RuntimeException(jMException);
+        }
+        catch (IntrospectionException introspectionException) {
+            throw new RuntimeException(introspectionException);
+        }
+        catch (AttributeNotFoundException attributeNotFoundException) {
+            throw new RuntimeException(attributeNotFoundException);
+        }
+        catch (MBeanException mBeanException) {
+            throw new RuntimeException(mBeanException);
+        }
+    }
 
-   public void bo(String var1) {
-      o0 var2 = this.py.get(var1);
-      if (var2 != null) {
-         var2.C();
-      } else {
-         this.bn(var1);
-      }
-   }
+    private static void a(TabularData tabularData, Object object, String string) {
+        if (string.length() > 10) {
+            System.out.println("ABORTING!");
+            return;
+        }
+        string = string + " ";
+        if (object instanceof String) {
+            System.out.println(string + object);
+            o1.a(tabularData, tabularData.get(new Object[]{object}), string + "+");
+            return;
+        }
+        if (object instanceof CompositeData) {
+            CompositeData compositeData = (CompositeData)object;
+            System.out.println(string + "CD: " + compositeData.getCompositeType());
+            for (Object obj : compositeData.values()) {
+                o1.a(tabularData, obj, string);
+            }
+            return;
+        }
+        if (object instanceof Collection) {
+            System.out.println(string + "Collection: " + object.getClass().getName());
+            for (Object e2 : (Collection)object) {
+                o1.a(tabularData, e2, string);
+            }
+            return;
+        }
+        if (object instanceof Long) {
+            System.out.println(string + "Long: " + object);
+            return;
+        }
+        System.out.println("Not supported: " + object.getClass());
+    }
 
-   public o0 bp(String var1) {
-      return this.py.get(var1);
-   }
+    static /* synthetic */ void b(ObjectName objectName) {
+        o1.a(objectName);
+    }
 
-   public o0 eI() {
-      return this.bp("settings_menu");
-   }
-
-   public o0 eJ() {
-      return this.bp("pvp_settings");
-   }
-
-   public o0 eK() {
-      return this.bp("bot_inventory");
-   }
-
-   public o0 eL() {
-      return this.bp("admin_inventory");
-   }
-
-   public o0 eM() {
-      return this.bp("editor_menu");
-   }
-
-   public o0 eN() {
-      return this.bp("editor_item");
-   }
-
-   public o0 eO() {
-      return this.bp("cpvp_settings");
-   }
-
-   public o0 eP() {
-      return this.bp("template_editor_main");
-   }
-
-   public o0 eQ() {
-      return this.bp("template_editor_behavior");
-   }
-
-   public o0 eR() {
-      return this.bp("template_editor_combat");
-   }
-
-   public o0 eS() {
-      return this.bp("template_editor_inventory");
-   }
-
-   public o0 eT() {
-      return this.bp("template_editor_cpvp");
-   }
-
-   public void bq(String var1) {
-      o0 var2 = this.py.get(var1);
-      if (var2 != null) {
-         var2.eu();
-      }
-   }
-
-   public void eU() {
-      for (o0 var2 : this.py.values()) {
-         var2.eu();
-      }
-   }
-
-   public void br(String var1) {
-      o0 var2 = this.py.get(var1);
-      if (var2 != null) {
-         var2.ew();
-         this.py.put(var1, var2);
-      }
-   }
-
-   public Set<String> eV() {
-      return this.py.keySet();
-   }
-
-   public String[] eW() {
-      return pz;
-   }
-
-   public String bs(String var1) {
-      return switch (var1) {
-         case "settings_menu" -> "Settings Menu";
-         case "pvp_settings" -> "PvP Settings";
-         case "bot_inventory" -> "Bot Equipment";
-         case "admin_inventory" -> "Default Inventory";
-         case "editor_menu" -> "GUI Editor Menu";
-         case "editor_item" -> "Item Editor (disabled)";
-         case "cpvp_settings" -> "Crystal PvP Settings";
-         case "template_editor_main" -> "Template Editor";
-         case "template_editor_behavior" -> "Template Behavior";
-         case "template_editor_combat" -> "Template Combat";
-         case "template_editor_inventory" -> "Template Inventory";
-         case "template_editor_cpvp" -> "Template CPvP";
-         default -> var1;
-      };
-   }
-
-   public String bt(String var1) {
-      return switch (var1) {
-         case "settings_menu" -> "Main settings menu for bot configuration";
-         case "pvp_settings" -> "PvP combat behavior settings";
-         case "bot_inventory" -> "Bot equipment and armor settings";
-         case "admin_inventory" -> "Default inventory for new bots";
-         case "editor_menu" -> "GUI Editor selection menu";
-         case "editor_item" -> "Disabled; item details are edited in config files";
-         case "cpvp_settings" -> "Crystal PvP combat settings";
-         case "template_editor_main" -> "Main template editor menu";
-         case "template_editor_behavior" -> "Template behavior settings";
-         case "template_editor_combat" -> "Template combat settings";
-         case "template_editor_inventory" -> "Template inventory settings";
-         case "template_editor_cpvp" -> "Template Crystal PvP settings";
-         default -> "No description available";
-      };
-   }
-
-   public boolean bu(String var1) {
-      return this.py.containsKey(var1);
-   }
+    static {
+        List<MemoryPoolMXBean> list = ManagementFactory.getMemoryPoolMXBeans();
+        dd = new String[list.size()];
+        int n2 = 0;
+        for (MemoryPoolMXBean memoryPoolMXBean : list) {
+            o1.dd[n2++] = memoryPoolMXBean.getName();
+        }
+    }
 }
+

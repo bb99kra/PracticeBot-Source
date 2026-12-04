@@ -1,20 +1,26 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
 package com.sheldera.practicebot.x;
 
-import org.bukkit.inventory.Inventory;
-import org.bukkit.inventory.InventoryHolder;
+import com.sheldera.practicebot.x.ak;
 
-public class aj implements InventoryHolder {
-   private final int aW;
+public class aj<T>
+extends ak<T> {
+    private double ar;
 
-   public aj(int var1) {
-      this.aW = var1;
-   }
+    public aj(double[] dArray, T t2, double d2) {
+        super(dArray, t2);
+        this.ar = d2;
+    }
 
-   public int bL() {
-      return this.aW;
-   }
+    public void a(T t2, double d2) {
+        this.value = t2;
+        this.ar = d2;
+    }
 
-   public Inventory getInventory() {
-      return null;
-   }
+    public double bb() {
+        return this.ar;
+    }
 }
+

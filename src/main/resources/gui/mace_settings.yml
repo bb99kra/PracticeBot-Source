@@ -1,0 +1,233 @@
+# ==========================================================
+#  PracticeBot - Mace PvP Settings GUI Configuration
+#
+#  COLOR FORMATS: &a (legacy), &#FF5555 (hex),
+#    rgb:255,85,85 (RGB), <gradient:#HEX1:#HEX2>text</gradient>
+# ==========================================================
+
+title: "&6&lMace PvP Settings"
+size: 54
+
+filler:
+  enabled: true
+  material: GRAY_STAINED_GLASS_PANE
+  name: " "
+
+items:
+  info:
+    slot: 4
+    material: MACE
+    name: "&6&lMace PvP Settings"
+    lore:
+      - "&7Configure Mace PvP combat."
+      - " "
+      - "&7Status: {status}"
+      - "&7Skill: {skill_color}{skill}"
+      - "&7Aggression: {aggression_color}{aggression}"
+      - " "
+      - "&7The bot stays paused while"
+      - "&7this menu is open."
+    action: none
+
+  enabled:
+    slot: 10
+    material: LIME_DYE
+    name: "&eMace PvP: {state}"
+    lore:
+      - "&7Toggle Mace bot combat."
+      - " "
+      - "&7Status: {state}"
+      - " "
+      - "&eClick to toggle"
+    action: toggle_enabled
+
+  skill:
+    slot: 12
+    material: EXPERIENCE_BOTTLE
+    name: "&bSkill: {skill_color}{skill}"
+    lore:
+      - "&7Controls aim, shield disables,"
+      - "&7Breach hits and air teleports."
+      - " "
+      - "&7Aim success: &f{aim_chance}%"
+      - "&eLeft-click to increase skill"
+      - "&eRight-click to decrease skill"
+      - "&eShift+Left/Right: +/- 5% aim"
+    action: cycle_skill
+
+  aggression:
+    slot: 14
+    material: IRON_SWORD
+    name: "&cAggression: {aggression_color}{aggression}"
+    lore:
+      - "&7Controls how frequently the bot"
+      - "&7commits to attacks."
+      - " "
+      - "&eLeft-click to increase"
+      - "&eRight-click to decrease"
+    action: cycle_aggression
+
+  ground_pop:
+    slot: 19
+    material: WIND_CHARGE
+    name: "&fWind Takeoff: {state}"
+    lore:
+      - "&7Equip Elytra and use Wind Charge"
+      - "&7from the ground for takeoff."
+      - " "
+      - "&eClick to toggle"
+    action: toggle_ground_pop
+
+  pearls:
+    slot: 20
+    material: ENDER_PEARL
+    name: "&5Pearl + Wind Reset: {state}"
+    lore:
+      - "&7Use only Ender Pearl first,"
+      - "&7then Wind Charge on the same line."
+      - " "
+      - "&7Teleport success: &f{pearl_chance}%"
+      - "&eClick to toggle"
+      - "&eShift+Left/Right: +/- 5%"
+    action: toggle_pearls
+
+  elytra:
+    slot: 21
+    material: ELYTRA
+    name: "&6Elytra Takeoff: {state}"
+    lore:
+      - "&7Use temporary elytra flight"
+      - "&7for aerial reset and dive."
+      - " "
+      - "&eClick to toggle"
+    action: toggle_elytra
+
+  shield_defense:
+    slot: 22
+    material: SHIELD
+    name: "&9Shield Defense: {state}"
+    lore:
+      - "&7Temporarily swaps shield in"
+      - "&7only against incoming dives."
+      - " "
+      - "&eClick to toggle"
+    action: toggle_shield_defense
+
+  wind_burst_chain:
+    slot: 23
+    material: MACE
+    name: "&bWind Burst Chain: {state}"
+    lore:
+      - "&7Continue confirmed mace chains"
+      - "&7after Wind Burst launches."
+      - " "
+      - "&eClick to toggle"
+    action: toggle_wind_burst_chain
+
+  breach_swap:
+    slot: 24
+    material: MACE
+    name: "&eGround Breach Swapping: {state}"
+    lore:
+      - "&7Use sword-to-Breach Mace swap"
+      - "&7instead of sword-only pressure."
+      - " "
+      - "&7Swap success: &f{breach_chance}%"
+      - "&eClick to toggle"
+      - "&eShift+Left/Right: +/- 5%"
+    action: toggle_breach_swap
+
+  axe_disable:
+    slot: 25
+    material: NETHERITE_AXE
+    name: "&cAxe Disable: {state}"
+    lore:
+      - "&7Use axe pressure when the"
+      - "&7target shields the hit angle."
+      - " "
+      - "&7Stun Slam success: &f{stun_chance}%"
+      - "&eClick to toggle"
+      - "&eShift+Left/Right: +/- 5%"
+    action: toggle_axe_disable
+
+  landing_chance:
+    slot: 16
+    material: PHANTOM_MEMBRANE
+    name: "&bLanding Chance: &f{landing_chance}%"
+    lore:
+      - "&7Chance to land and enter"
+      - "&7grounded Breach combat."
+      - " "
+      - "&eLeft-click to increase"
+      - "&eRight-click to decrease"
+    action: cycle_landing_chance
+
+  gapples:
+    slot: 28
+    material: GOLDEN_APPLE
+    name: "&eGolden Apples: {state}"
+    lore:
+      - "&7Use golden apples for recovery."
+      - " "
+      - "&eClick to toggle"
+    action: toggle_gapples
+
+  potions:
+    slot: 30
+    material: SPLASH_POTION
+    name: "&dPotions: {state}"
+    lore:
+      - "&7Use Strength II and Speed II."
+      - " "
+      - "&eClick to toggle"
+    action: toggle_potions
+
+  counter_slam:
+    slot: 32
+    material: FEATHER
+    name: "&aCounter Slam: {state}"
+    lore:
+      - "&7Dodge incoming mace pressure"
+      - "&7and punish the landing."
+      - " "
+      - "&eClick to toggle"
+    action: toggle_counter_slam
+
+  reset:
+    slot: 34
+    material: STRUCTURE_VOID
+    name: "&c&lReset Settings"
+    lore:
+      - "&7Reset all Mace settings"
+      - "&7to their default values."
+      - " "
+      - "&eClick to reset"
+    action: reset_settings
+
+  bot_inventory:
+    slot: 47
+    material: CHEST
+    name: "&6Bot Inventory"
+    lore:
+      - "&7Open bot equipment settings."
+      - " "
+      - "&eClick to open"
+    action: open_bot_inventory
+
+  close:
+    slot: 49
+    material: BARRIER
+    name: "&cClose"
+    lore:
+      - "&7Close this menu."
+    action: close
+
+  despawn:
+    slot: 51
+    material: REDSTONE_BLOCK
+    name: "&cDespawn Bot"
+    lore:
+      - "&7Remove this bot."
+      - " "
+      - "&eClick to despawn"
+    action: despawn_bot

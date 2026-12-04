@@ -1,1880 +1,339 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
 package com.sheldera.practicebot.x;
 
-import java.util.Locale;
+import com.sheldera.practicebot.x.A;
+import com.sheldera.practicebot.x.D;
+import com.sheldera.practicebot.x.Q;
+import com.sheldera.practicebot.x.ab;
+import com.sheldera.practicebot.x.ac;
+import com.sheldera.practicebot.x.af;
+import com.sheldera.practicebot.x.ag;
+import com.sheldera.practicebot.x.bb;
+import com.sheldera.practicebot.x.bd;
+import com.sheldera.practicebot.x.be;
+import com.sheldera.practicebot.x.bf;
+import com.sheldera.practicebot.x.f0;
+import com.sheldera.practicebot.x.f1;
+import com.sheldera.practicebot.x.k;
+import com.sheldera.practicebot.x.l;
+import com.sheldera.practicebot.x.t;
+import com.sheldera.practicebot.x.x;
+import com.sheldera.practicebot.x.y;
+import com.sheldera.practicebot.x.y0;
+import com.sheldera.practicebot.x.y1;
+import com.sheldera.practicebot.x.z1;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.ListIterator;
 import java.util.Objects;
-import net.citizensnpcs.api.npc.NPC;
-import org.bukkit.Bukkit;
-import org.bukkit.Location;
-import org.bukkit.Material;
-import org.bukkit.block.Block;
-import org.bukkit.block.BlockFace;
-import org.bukkit.entity.EnderCrystal;
-import org.bukkit.entity.Player;
-import org.bukkit.util.Vector;
+import java.util.function.BiFunction;
+import java.util.function.Function;
 
-final class ba {
-   private final bf eo;
-   private final av ep;
+public class ba<T> {
+    public static final int v0 = 2;
+    private final ac<Object> v1;
+    private final f0 w0;
+    private final Q<ArrayList<T>> w1 = Q.a(10, () -> new ArrayList(2));
+    private int size = 0;
 
-   ba(bf var1) {
-      this.eo = var1;
-      this.ep = var1.bZ();
-   }
+    protected ba(int n2, f0 f02) {
+        this.v1 = ac.d(n2);
+        this.w0 = f02;
+    }
 
-   bx k(Player var1, Player var2, ae var3, m1 var4, long var5) {
-      bx var7 = this.g(var1, var2, var4, var5);
-      if (var7 != null) {
-         return var7;
-      } else {
-         return !this.a(var1, var2, var4, var5, "crystal-pressure-plan") ? bx.bi("HIGH_LOAD_THROTTLED") : this.n(null, var1, var2, var3, var4, var5);
-      }
-   }
+    protected ba(ac<Object> ac2) {
+        this.v1 = ac2;
+        this.w0 = new f1();
+    }
 
-   bx n(NPC var1, Player var2, Player var3, ae var4, m1 var5, long var6) {
-      bx var8 = this.g(var2, var3, var5, var6);
-      if (var8 != null) {
-         return var8;
-      } else {
-         bx var9 = this.v(var2, var3, var4, var5, var6);
-         this.a(var9, var5, var6);
-         if (var5 != null) {
-            var5.lE = var9;
-            var5.lF = var6;
-            var5.lG = var3 == null ? null : var3.getUniqueId();
-            Location var10 = var2 == null ? null : var2.getLocation();
-            Location var11 = var3 == null ? null : var3.getLocation();
-            var5.lH = var10 == null ? Integer.MIN_VALUE : var10.getBlockX();
-            var5.lI = var10 == null ? Integer.MIN_VALUE : var10.getBlockY();
-            var5.lJ = var10 == null ? Integer.MIN_VALUE : var10.getBlockZ();
-            var5.lK = var11 == null ? Integer.MIN_VALUE : var11.getBlockX();
-            var5.lL = var11 == null ? Integer.MIN_VALUE : var11.getBlockY();
-            var5.lM = var11 == null ? Integer.MIN_VALUE : var11.getBlockZ();
-            var5.lN = var5.kD;
-            var5.lO = var5.kE;
-            var5.lP = var5.kH;
-            var5.lQ = this.am(var2);
-            var5.lR = this.an(var2);
-            var5.lS = this.am(var3);
-         }
+    public static <T> ba<T> m(int n2) {
+        return new ba<T>(n2, new f1());
+    }
 
-         return var9;
-      }
-   }
+    public static <T> ba<T> c(int n2, f0 f02) {
+        return new ba<T>(n2, f02);
+    }
 
-   private bx g(Player var1, Player var2, m1 var3, long var4) {
-      if (var1 != null && var2 != null && var3 != null && var3.lE != null) {
-         if (!Objects.equals(var3.lG, var2.getUniqueId())) {
-            return null;
-         } else if (var3.lF == var4) {
-            return this.b(var3.lE) ? var3.lE : null;
-         } else {
-            long var6 = var4 - var3.lF;
-            if (var6 >= 0L && var6 <= this.ep.k(this.m(var3, var4))) {
-               Location var8 = var1.getLocation();
-               Location var9 = var2.getLocation();
-               if (var3.lH == var8.getBlockX()
-                  && var3.lI == var8.getBlockY()
-                  && var3.lJ == var8.getBlockZ()
-                  && var3.lK == var9.getBlockX()
-                  && var3.lL == var9.getBlockY()
-                  && var3.lM == var9.getBlockZ()
-                  && var3.lN == var3.kD
-                  && var3.lO == var3.kE
-                  && var3.lP == var3.kH
-                  && var3.lQ == this.am(var1)
-                  && var3.lR == this.an(var1)
-                  && var3.lS == this.am(var2)) {
-                  return this.b(var3.lE) ? var3.lE : null;
-               } else {
-                  return null;
-               }
+    public int size() {
+        return this.size;
+    }
+
+    public boolean g(double[] dArray, T t2) {
+        this.v1.b(this.g(dArray), (lArray, object2) -> {
+            ArrayList<T> arrayList;
+            if (object2 == null) {
+                return t2;
+            }
+            if (object2 instanceof ArrayList) {
+                arrayList = this.l(object2);
             } else {
-               return null;
+                arrayList = this.j1();
+                arrayList.add(this.m(object2));
             }
-         }
-      } else {
-         return null;
-      }
-   }
+            arrayList.add(t2);
+            return arrayList;
+        });
+        ++this.size;
+        return true;
+    }
 
-   private int am(Player var1) {
-      return var1 == null ? Integer.MIN_VALUE : (int)Math.round(var1.getHealth() * 10.0);
-   }
-
-   private int an(Player var1) {
-      return var1 == null ? Integer.MIN_VALUE : (int)Math.round(Math.max(0.0, var1.getAbsorptionAmount()) * 10.0);
-   }
-
-   private boolean m(m1 var1, long var2) {
-      return var1.mq || var1.lB || var1.lt || var1.mp != null || var2 < var1.mv;
-   }
-
-   private boolean a(Player var1, Player var2, m1 var3, long var4, String var6) {
-      if (var3 == null || this.m(var3, var4)) {
-         return true;
-      } else if (!this.ep.cI()) {
-         return true;
-      } else {
-         return !this.ep.b(var1, var3) && (var2 == null || !(var2.getHealth() <= 8.0)) ? this.ep.b(var1, var6, false) : true;
-      }
-   }
-
-   private boolean a(bx var1) {
-      return var1 != null && var1.dU() == by.NONE && "HIGH_LOAD_THROTTLED".equals(var1.B());
-   }
-
-   private boolean b(bx var1) {
-      if (var1 == null) {
-         return false;
-      } else {
-         EnderCrystal var2 = var1.eg();
-         return var2 == null || var2.isValid() && !var2.isDead() ? var1.dT() : false;
-      }
-   }
-
-   private bx v(Player var1, Player var2, ae var3, m1 var4, long var5) {
-      Block var7 = var2 == null ? null : this.ep.y(var2);
-      if (var1 == null || var2 == null || var3 == null || var4 == null) {
-         return this.a(by.INVALID_STALE, "MISSING_CONTEXT", var7, var7, null, null, null, null, 0.0, 0.0, 0.0, 0.0, false, false, false, false, false, false);
-      } else if (var1.isValid() && !var1.isDead() && var2.isValid() && !var2.isDead()) {
-         if (!var1.getWorld().equals(var2.getWorld())) {
-            return this.a(
-               by.INVALID_STALE,
-               "DIFFERENT_WORLD",
-               var7,
-               var7,
-               null,
-               null,
-               null,
-               null,
-               var1.getHealth(),
-               Math.max(0.0, var1.getAbsorptionAmount()),
-               0.0,
-               0.0,
-               false,
-               false,
-               false,
-               false,
-               false,
-               false
-            );
-         } else {
-            bc var9 = this.a(var1, var2, var3, var4, var5, null);
-            if (var9 != null) {
-               bg var15 = this.a(var1, var2, var9.cU().getLocation(), var9.cV());
-               return new bx(
-                  by.BREAK_SAFE,
-                  "BREAK_SAFE",
-                  var7,
-                  var7 != null ? var7 : var9.cV(),
-                  var9.cV(),
-                  null,
-                  var9.cU().getLocation().clone(),
-                  var15.dd(),
-                  var15.dc(),
-                  var15.i(),
-                  var15.de(),
-                  var15.cT(),
-                  true,
-                  this.ep.a(var1, var9.cU().getLocation(), var3),
-                  true,
-                  true,
-                  true,
-                  true,
-                  var9.cU()
-               );
-            } else {
-               bk var10 = this.ep.cy().an(var1, var2, var3, var4, var5);
-               Block var11 = this.a(var10.dq(), var10.dr());
-               if (var11 != null) {
-                  bc var16 = this.a(var1, var2, var3, var4, var5, var11);
-                  if (var16 != null) {
-                     bg var18 = this.a(var1, var2, var16.cU().getLocation(), var16.cV());
-                     return new bx(
-                        by.BREAK_SAFE,
-                        "BREAK_SAFE",
-                        var7,
-                        var7 != null ? var7 : var16.cV(),
-                        var16.cV(),
-                        null,
-                        var16.cU().getLocation().clone(),
-                        var18.dd(),
-                        var18.dc(),
-                        var18.i(),
-                        var18.de(),
-                        var18.cT(),
-                        true,
-                        this.ep.a(var1, var16.cU().getLocation(), var3),
-                        true,
-                        true,
-                        true,
-                        true,
-                        var16.cU()
-                     );
-                  } else {
-                     return this.a(var1, var2, var3, var4, var5, var7, var7, var11);
-                  }
-               } else {
-                  Block var12 = this.w(var1, var2, var3, var4, var5);
-                  if (var12 != null) {
-                     Location var17 = var12.getLocation().add(0.5, 1.0, 0.5);
-                     bg var19 = this.a(var1, var2, var17, var12);
-                     return new bx(
-                        by.CREATE_OBSIDIAN_PRESSURE,
-                        "CREATE_OBSIDIAN_PRESSURE",
-                        var7,
-                        var7 != null ? var7 : var12,
-                        null,
-                        var12,
-                        var17,
-                        var19.dd(),
-                        var19.dc(),
-                        var19.i(),
-                        var19.de(),
-                        var19.cT(),
-                        this.ep.g(var1.getEyeLocation(), var17),
-                        this.ep.a(var1, var17, var3),
-                        this.ep.a(var12.getY() + 1.0, var2.getLocation().getY()),
-                        var1.getEyeLocation().distance(var12.getLocation().add(0.5, 0.5, 0.5)) <= 4.5,
-                        true,
-                        this.ep.a(var1, Material.OBSIDIAN) && this.ep.a(var1, Material.END_CRYSTAL),
-                        null
-                     );
-                  } else {
-                     String var13 = var10.dt() != null && !var10.dt().isBlank() ? var10.dt() : "INVALID_NO_BASE";
-                     by var14 = this.bb(var13);
-                     return this.a(
-                        var14,
-                        var13,
-                        var7,
-                        var7,
-                        null,
-                        null,
-                        null,
-                        null,
-                        var1.getHealth(),
-                        Math.max(0.0, var1.getAbsorptionAmount()),
-                        0.0,
-                        0.0,
-                        false,
-                        false,
-                        false,
-                        false,
-                        false,
-                        this.ep.a(var1, Material.END_CRYSTAL)
-                     );
-                  }
-               }
+    public boolean h(double[] dArray, T t2) {
+        Object object = this.v1.d(this.g(dArray));
+        if (object != null) {
+            if (object instanceof ArrayList) {
+                return this.l(object).contains(t2);
             }
-         }
-      } else {
-         return this.a(
-            by.INVALID_STALE,
-            "INVALID_ENTITY",
-            var7,
-            var7,
-            null,
-            null,
-            null,
-            null,
-            var1.getHealth(),
-            Math.max(0.0, var1.getAbsorptionAmount()),
-            0.0,
-            0.0,
-            false,
-            false,
-            false,
-            false,
-            false,
-            false
-         );
-      }
-   }
+            return Objects.equals(t2, object);
+        }
+        return false;
+    }
 
-   private bx a(Player var1, Player var2, ae var3, m1 var4, long var5, Block var7, Block var8, Block var9) {
-      Location var10 = var9.getLocation().add(0.5, 1.0, 0.5);
-      boolean var11 = this.ep.a(var1, Material.END_CRYSTAL);
-      boolean var12 = this.a(var1, var2, var4, var5, var9);
-      boolean var13 = this.ep.a(var9, var2, var4, var5);
-      boolean var14 = var1.getEyeLocation().distance(var10) <= 4.5 && var1.getEyeLocation().distance(var10) >= 0.8;
-      boolean var15 = this.ep.g(var1.getEyeLocation(), var10);
-      boolean var16 = this.ep.a(var1, var10, var3);
-      boolean var17 = this.ep.a(var1, var2, var9, var4, var5);
-      bg var18 = this.a(var1, var2, var10, var9);
-      double var19 = var2.getLocation().getY() - (var9.getY() + 1.0);
-      boolean var21 = this.b(var1, var2, var4, var5, var9);
-      double var22 = var21 ? Math.min(0.05, this.ep.g(var19)) : this.ep.g(var19);
-      boolean var24 = var18.dc() >= var22;
-      boolean var25 = this.a(var1, var2, var9, var18);
-      by var26;
-      String var27;
-      if (!var11) {
-         var26 = by.INVALID_NO_RESOURCES;
-         var27 = "INVALID_NO_RESOURCES";
-      } else if (var12) {
-         var26 = by.INVALID_STALE;
-         var27 = "WAITING_POST_MELEE_LIFT";
-      } else if (!var13) {
-         var26 = by.INVALID_NO_SPACE;
-         var27 = "INVALID_NO_SPACE";
-      } else if (!var14) {
-         var26 = by.INVALID_OUT_OF_REACH;
-         var27 = "INVALID_OUT_OF_REACH";
-      } else if (!var15) {
-         var26 = by.INVALID_NO_LOS;
-         var27 = "INVALID_NO_LOS";
-      } else if (!var17) {
-         var26 = by.INVALID_VERTICAL;
-         var27 = "INVALID_VERTICAL";
-      } else if (!var24) {
-         var26 = by.INVALID_LOW_DAMAGE;
-         var27 = "INVALID_LOW_DAMAGE";
-      } else if (var25) {
-         var26 = by.INVALID_STALE;
-         var27 = "BAD_SELF_DAMAGE_PLACEMENT:" + var18.cZ();
-      } else if (var18.cS()) {
-         var26 = by.PLACE_SAFE;
-         var27 = "PLACE_SAFE";
-      } else if (this.c(var18) && this.a(var2, var9, var18)) {
-         var26 = by.SELF_DAMAGE_UNSAFE_RECOVERY;
-         var27 = "SELF_DAMAGE_UNSAFE:" + var18.cX() + ":" + var18.cY();
-      } else {
-         var26 = by.INVALID_STALE;
-         var27 = "INVALID_STALE:" + var18.cX() + ":" + var18.cY();
-      }
+    public Iterable<T> e(double[] dArray) {
+        Object object = this.v1.d(this.g(dArray));
+        if (object instanceof ArrayList) {
+            return (Iterable)object;
+        }
+        if (object == null) {
+            return Collections.emptyList();
+        }
+        ArrayList<T> arrayList = new ArrayList<T>(1);
+        arrayList.add(this.m(object));
+        return arrayList;
+    }
 
-      return new bx(
-         var26,
-         var27,
-         var7,
-         var8 != null ? var8 : var9,
-         var9,
-         null,
-         var10,
-         var18.dd(),
-         var18.dc(),
-         var18.i(),
-         var18.de(),
-         var18.cT(),
-         var15,
-         var16,
-         var17,
-         var14,
-         var13,
-         var11,
-         null
-      );
-   }
+    public Iterable<T> f(double[] dArray) {
+        Object object = this.v1.e(this.g(dArray));
+        if (object instanceof ArrayList) {
+            ArrayList<T> arrayList = this.l(object);
+            this.size -= arrayList.size();
+            return arrayList;
+        }
+        if (object == null) {
+            return Collections.emptyList();
+        }
+        --this.size;
+        ArrayList<T> arrayList = new ArrayList<T>(1);
+        arrayList.add(this.m(object));
+        return arrayList;
+    }
 
-   private bx a(
-      by var1,
-      String var2,
-      Block var3,
-      Block var4,
-      Block var5,
-      Block var6,
-      Location var7,
-      EnderCrystal var8,
-      double var9,
-      double var11,
-      double var13,
-      double var15,
-      boolean var17,
-      boolean var18,
-      boolean var19,
-      boolean var20,
-      boolean var21,
-      boolean var22
-   ) {
-      return new bx(
-         var1, var2, var3, var4, bx.q(var5) ? var5 : null, var6, var7, var13, var15, var9, var11, 0.0, var17, var18, var19, var20, var21, var22, var8
-      );
-   }
-
-   private Block a(Block var1, Block var2) {
-      if (bx.q(var1)) {
-         return var1;
-      } else {
-         return bx.q(var2) ? var2 : null;
-      }
-   }
-
-   private Block w(Player var1, Player var2, ae var3, m1 var4, long var5) {
-      if (this.i(var1, var2, var4, var5)) {
-         return null;
-      } else {
-         return this.ep.h(var3) && this.ep.d(var4, var3, var5) && !var4.lz && this.ep.a(var1, Material.OBSIDIAN) && this.ep.a(var1, Material.END_CRYSTAL)
-            ? this.ep.e(var1, var2, var3, var4, var5)
-            : null;
-      }
-   }
-
-   private by bb(String var1) {
-      if (var1 == null) {
-         return by.INVALID_NO_BASE;
-      } else if (var1.contains("NO_RESOURCE") || var1.contains("NO_END_CRYSTAL")) {
-         return by.INVALID_NO_RESOURCES;
-      } else if (var1.contains("LOS")) {
-         return by.INVALID_NO_LOS;
-      } else if (var1.contains("OUT_OF_REACH")) {
-         return by.INVALID_OUT_OF_REACH;
-      } else if (var1.contains("VERTICAL")) {
-         return by.INVALID_VERTICAL;
-      } else if (var1.contains("SPACE") || var1.contains("COLLISION")) {
-         return by.INVALID_NO_SPACE;
-      } else {
-         return var1.contains("LOW_ENEMY_DAMAGE") ? by.INVALID_LOW_DAMAGE : by.INVALID_NO_BASE;
-      }
-   }
-
-   private bc a(Player var1, Player var2, ae var3, m1 var4, long var5, Block var7) {
-      if (var1 != null && var2 != null && var4 != null) {
-         if (var4.mp != null && Bukkit.getEntity(var4.mp) instanceof EnderCrystal var9 && var9.isValid() && !var9.isDead()) {
-            Block var10 = var9.getLocation().clone().add(0.0, -1.0, 0.0).getBlock();
-            if (bx.q(var10) && (var7 == null || this.b(var10, var7)) && !this.a(var1, var2, var4, var5, var10) && this.ep.a(var1, var2, var3, var9, var4, var5)
-               )
-             {
-               return new bc(var9, var10);
+    public boolean e(double[] dArray, T t2) {
+        y0 y02 = new y0(0);
+        this.v1.a(this.g(dArray), (lArray, object2) -> {
+            if (object2 == null) {
+                return null;
             }
-         }
-
-         if (var7 != null && var7.getWorld() != null) {
-            Location var11 = var7.getLocation().add(0.5, 1.0, 0.5);
-
-            for (EnderCrystal var13 : this.ep.a(var11, 1.1)) {
-               if (Math.abs(var13.getLocation().getX() - var11.getX()) <= 0.7
-                  && Math.abs(var13.getLocation().getZ() - var11.getZ()) <= 0.7
-                  && !this.a(var1, var2, var4, var5, var7)
-                  && this.ep.a(var1, var2, var3, var13, var4, var5)) {
-                  return new bc(var13, var7);
-               }
+            if (object2 instanceof ArrayList) {
+                ArrayList<T> arrayList = this.l(object2);
+                if (arrayList.remove(t2)) {
+                    y02.aB();
+                }
+                if (arrayList.size() == 1) {
+                    T t2 = arrayList.get(0);
+                    arrayList.clear();
+                    this.w1.p(arrayList);
+                    return t2;
+                }
+                return arrayList;
             }
-
-            return null;
-         } else {
-            return null;
-         }
-      } else {
-         return null;
-      }
-   }
-
-   private void a(bx var1, m1 var2, long var3) {
-      if (var1 != null) {
-         if (!var1.dT()) {
-         }
-
-         if (var1.dP() && !var1.dM()) {
-         }
-      }
-   }
-
-   boolean ab(Player var1) {
-      if (var1 == null) {
-         return false;
-      } else {
-         return var1.isOnGround() ? false : this.eo.bZ().v(var1) > 0.45;
-      }
-   }
-
-   boolean l(Player var1, Player var2) {
-      if (var1 == null || var2 == null) {
-         return false;
-      } else if (var2.isOnGround()) {
-         return false;
-      } else {
-         double var3 = var2.getLocation().getY() - var1.getLocation().getY();
-         return !(var3 <= 0.5) && !(var3 > 13.0) ? this.ep.d(var1.getLocation(), var2.getLocation()) <= 12.0 : false;
-      }
-   }
-
-   long a(ae var1, boolean var2) {
-      return var1.aX();
-   }
-
-   long b(ae var1, boolean var2) {
-      return var1.bA();
-   }
-
-   long e(ae var1, m1 var2) {
-      if (var1 == null) {
-         return 0L;
-      } else if (var2 == null) {
-         return var1.a(this.eo.cb());
-      } else {
-         if (var2.kF < 1L || var2.kF < var1.aW() || var2.kF > var1.aX()) {
-            var2.kF = var1.a(this.eo.cb());
-         }
-
-         return var2.kF;
-      }
-   }
-
-   long f(ae var1, m1 var2) {
-      if (var1 == null) {
-         return 0L;
-      } else if (var2 == null) {
-         return var1.b(this.eo.cb());
-      } else {
-         if (var2.kG < 1L || var2.kG < var1.aZ() || var2.kG > var1.bA()) {
-            var2.kG = var1.b(this.eo.cb());
-         }
-
-         return var2.kG;
-      }
-   }
-
-   void c(ae var1, m1 var2) {
-      if (var2 != null) {
-         var2.kF = var1 == null ? -1L : var1.a(this.eo.cb());
-         this.m(var2);
-      }
-   }
-
-   void d(ae var1, m1 var2) {
-      if (var2 != null) {
-         var2.kG = var1 == null ? -1L : var1.b(this.eo.cb());
-         this.m(var2);
-      }
-   }
-
-   boolean a(ae var1, m1 var2, long var3, String var5, boolean var6) {
-      if (var1 == null || var2 == null || var6 || var5 == null || var5.isBlank()) {
-         return false;
-      } else if (!var1.bI()) {
-         this.m(var2);
-         return false;
-      } else if (var5.equals(var2.mb) && var3 < var2.lY) {
-         return true;
-      } else if (var5.equals(var2.mb) && var3 < var2.lZ) {
-         return false;
-      } else if (var3 < var2.ma) {
-         return false;
-      } else {
-         var2.ma = var3 + 120L;
-         int var7 = var1.bE();
-         if (var7 > 0 && this.eo.cb().nextInt(100) < var7) {
-            long var8 = var1.d(this.eo.cb());
-            if (var8 > 0L) {
-               var2.mb = var5;
-               var2.lY = var3 + var8;
-               var2.lZ = var2.lY + 220L;
-               return true;
+            if (Objects.equals(t2, object2)) {
+                y02.aB();
+                return null;
             }
-         }
+            return object2;
+        });
+        this.size -= y02.aD();
+        return y02.aD() > 0;
+    }
 
-         int var11 = var1.bB();
-         if (var11 > 0 && this.eo.cb().nextInt(100) < var11) {
-            long var9 = var1.c(this.eo.cb());
-            if (var9 > 0L) {
-               var2.mb = var5;
-               var2.lY = var3 + var9;
-               var2.lZ = var2.lY + 220L;
-               return true;
-            }
-         }
+    public bb<T> j0() {
+        return new bb(this.v1.bm(), this.v1.bn(), this.w0);
+    }
 
-         return false;
-      }
-   }
+    public be<T> f(double[] dArray, double[] dArray2) {
+        long[] lArray = new long[dArray.length];
+        long[] lArray2 = new long[dArray2.length];
+        this.w0.a(dArray, lArray);
+        this.w0.a(dArray2, lArray2);
+        return new be((ag<Object>)this.v1.c(lArray, (Object)lArray2), this.v1.bn(), this.w0);
+    }
 
-   void m(m1 var1) {
-      if (var1 != null) {
-         var1.lY = 0L;
-         var1.lZ = 0L;
-         var1.ma = 0L;
-         var1.mb = "";
-      }
-   }
+    public bf<T> e(double d2, double ... dArray) {
+        return this.c(d2, l.ac, dArray);
+    }
 
-   boolean e(Player var1, Block var2) {
-      if (var1 != null && var2 != null && var2.getWorld() != null) {
-         if (!var1.getWorld().equals(var2.getWorld())) {
-            return false;
-         } else {
-            Block var3 = var2.getRelative(BlockFace.DOWN);
-            if (var3.getType() == Material.OBSIDIAN) {
-               return false;
-            } else {
-               if (!var3.getType().isSolid() || this.i(var3)) {
-                  boolean var4 = false;
+    public bf<T> c(double d2, k k2, double ... dArray) {
+        if (k2 == null) {
+            k2 = l.ac;
+        }
+        long[] lArray = new long[dArray.length];
+        this.w0.a(dArray, lArray);
+        ab<Object> ab2 = this.v1.a(d2, k2, lArray);
+        return new bf(ab2, this.v1, this.w0);
+    }
 
-                  for (BlockFace var8 : new BlockFace[]{BlockFace.NORTH, BlockFace.SOUTH, BlockFace.EAST, BlockFace.WEST, BlockFace.DOWN}) {
-                     Block var9 = var2.getRelative(var8);
-                     if (var9.getType().isSolid() && !this.i(var9) && var9.getType() != Material.OBSIDIAN) {
-                        var4 = true;
-                        break;
-                     }
-                  }
+    public int bn() {
+        return this.v1.bn();
+    }
 
-                  if (!var4) {
-                     return false;
-                  }
-               }
+    public bd<T> c(int n2, double ... dArray) {
+        long[] lArray = new long[dArray.length];
+        this.w0.a(dArray, lArray);
+        af<Object> af2 = this.v1.a(n2, (k)l.ac, null, lArray);
+        return new bd(af2, this.v1.bn(), this.w0);
+    }
 
-               if (this.i(var2)) {
-                  return false;
-               } else {
-                  Location var10 = var2.getLocation().add(0.5, 0.5, 0.5);
-                  double var11 = var1.getEyeLocation().distance(var10);
-                  if (var11 > 4.5) {
-                     return false;
-                  } else {
-                     return !this.ep.b(var1, var2, 4.5) ? false : this.ep.h(var2);
-                  }
-               }
-            }
-         }
-      } else {
-         return false;
-      }
-   }
+    public bd<T> e(int n2, k k2, double ... dArray) {
+        long[] lArray = new long[dArray.length];
+        this.w0.a(dArray, lArray);
+        af<Object> af2 = this.v1.a(n2, k2, null, lArray);
+        return new bd(af2, this.v1.bn(), this.w0);
+    }
 
-   boolean i(Block var1) {
-      return this.eo.bZ().i(var1);
-   }
-
-   boolean j(Block var1) {
-      return this.eo.bZ().j(var1);
-   }
-
-   bg h(Player var1, Player var2, Block var3) {
-      Location var4 = var3 == null ? null : var3.getLocation().add(0.5, 1.0, 0.5);
-      return this.a(var1, var2, var4, var3);
-   }
-
-   bg a(Player var1, Player var2, Location var3, Block var4) {
-      double var5 = 0.0;
-      double var7 = 0.0;
-      double var9 = var1 == null ? 0.0 : var1.getHealth();
-      double var11 = var1 == null ? 0.0 : Math.max(0.0, var1.getAbsorptionAmount());
-      if (var2 != null && var3 != null) {
-         var5 = this.ep.b(var3, var2);
-      }
-
-      if (var1 != null && var3 != null) {
-         var7 = this.a(var1, var3, this.ep.b(var3, var1));
-      }
-
-      j1 var13 = this.ep.a(var1, var7, var5);
-      bb var14 = this.a(var1, var2, var3, var4, var7, var5);
-      boolean var15 = var14.cS();
-      String var16 = var14.B();
-      if (this.b(var1, var2, var3, var4)) {
-         var15 = false;
-         var16 = "UNCOVERED_EXPOSED_LOWER_BASE";
-      }
-
-      return new bg(var4, var3, var5, var7, var9, var11, var13.df(), var13.cT(), var14.cT(), var13.cS(), var13.B(), var15, var16);
-   }
-
-   private boolean b(Player var1, Player var2, Location var3, Block var4) {
-      if (var1 != null && var2 != null && var3 != null && var4 != null && var4.getWorld() != null) {
-         if (!var1.getWorld().equals(var4.getWorld()) || !var2.getWorld().equals(var4.getWorld())) {
+    public boolean a(double[] dArray, T t2, double[] dArray2) {
+        if (this.e(dArray, t2)) {
+            this.g(dArray2, t2);
             return true;
-         } else if (Math.floor(var2.getLocation().getY()) <= var4.getY()) {
-            return false;
-         } else {
-            double var5 = var3.getY() - var1.getLocation().getY();
-            return !(var5 <= -0.75) && !(var5 >= 1.75) ? !this.c(var1, var3) : false;
-         }
-      } else {
-         return true;
-      }
-   }
+        }
+        return false;
+    }
 
-   private boolean c(Player var1, Location var2) {
-      Location var3 = var1.getLocation();
-      double[][] var4 = new double[][]{
-         {0.0, 0.2, 0.0}, {0.0, 0.9, 0.0}, {0.0, 1.6, 0.0}, {0.32, 0.9, 0.0}, {-0.32, 0.9, 0.0}, {0.0, 0.9, 0.32}, {0.0, 0.9, -0.32}
-      };
-      int var5 = 0;
+    public List<x<T>> c(double[] dArray, double[] dArray2) {
+        return this.a(dArray, dArray2, Integer.MAX_VALUE, null, t2 -> new x(A.p(t2.ae()), t2.ag()));
+    }
 
-      for (double[] var9 : var4) {
-         Location var10 = var3.clone().add(var9[0], var9[1], var9[2]);
-         if (!this.ep.h(var2, var10)) {
-            var5++;
-         }
-      }
-
-      return var5 >= 2;
-   }
-
-   boolean a(Player var1, Location var2, Block var3) {
-      double var4 = var1 != null && var2 != null ? this.a(var1, var2, this.eo.bZ().b(var2, var1)) : 0.0;
-      return this.a(var1, null, var2, var3, var4, 0.0).cS();
-   }
-
-   private double a(Player var1, Location var2, double var3) {
-      if (var1 != null && var2 != null && var2.getWorld() != null) {
-         Location var5 = var1.getLocation();
-         if (var5.getWorld() != null && var5.getWorld().equals(var2.getWorld())) {
-            double var6 = Math.max(0.0, var3) * 1.35 + (var3 > 0.0 ? 0.5 : 0.0);
-            double var8 = this.ep.d(var5, var2);
-            double var10 = var2.getY() - var5.getY();
-            if (var10 > -0.75 && var10 < 2.5) {
-               if (var8 < 1.75) {
-                  var6 = Math.max(var6, 12.0);
-               } else if (var8 < 2.5) {
-                  var6 = Math.max(var6, 8.0);
-               } else if (var8 < 3.25) {
-                  var6 = Math.max(var6, 5.0);
-               }
+    public <R> List<R> a(double[] dArray, double[] dArray2, int n2, y y2, z1<T, R> z12) {
+        long[] lArray = new long[dArray.length];
+        long[] lArray2 = new long[dArray2.length];
+        this.w0.a(dArray, lArray2);
+        this.w0.a(dArray2, lArray);
+        ArrayList arrayList = new ArrayList();
+        this.v1.a(lArray2, lArray, n2, y2, (t<T> t2) -> t2).forEach(t2 -> {
+            if (y2.j(t2.ae())) {
+                if (t2.ag() instanceof ArrayList) {
+                    ArrayList<T> arrayList2 = this.l(t2.ag());
+                    arrayList2.forEach(object -> arrayList.add(z12.map(new t<Object>(t2.ae(), object))));
+                } else {
+                    arrayList.add(z12.map(new t<T>(t2.ae(), this.m(t2.ag()))));
+                }
             }
+        });
+        return arrayList;
+    }
 
-            return var6;
-         } else {
-            return Double.MAX_VALUE;
-         }
-      } else {
-         return Math.max(0.0, var3);
-      }
-   }
+    public void clear() {
+        this.v1.clear();
+    }
 
-   boolean d(Player var1, Block var2) {
-      Location var3 = var1.getLocation();
-      double var4 = Math.abs(var3.getX() - (var2.getX() + 0.5));
-      double var6 = Math.abs(var3.getZ() - (var2.getZ() + 0.5));
-      double var8 = var3.getY() - var2.getY();
-      return var4 < 0.8 && var6 < 0.8 && var8 > 0.8 && var8 < 1.6;
-   }
+    public ac<Object> bw() {
+        return this.v1;
+    }
 
-   boolean b(Player var1, Location var2) {
-      Location var3 = var1.getLocation().add(0.0, 1.0, 0.0);
-      Vector var4 = var3.toVector().subtract(var2.toVector());
-      double var5 = var4.length();
-      if (var5 < 0.5) {
-         return false;
-      } else {
-         var4.normalize();
+    public f0 bx() {
+        return this.w0;
+    }
 
-         for (double var7 = 0.3; var7 < var5; var7 += 0.3) {
-            Location var9 = var2.clone().add(var4.clone().multiply(var7));
-            Block var10 = var9.getBlock();
-            Material var11 = var10.getType();
-            if (var11 == Material.OBSIDIAN
-               || var11 == Material.BEDROCK
-               || var11 == Material.CRYING_OBSIDIAN
-               || var11 == Material.ANCIENT_DEBRIS
-               || var11 == Material.RESPAWN_ANCHOR) {
-               return true;
+    public String u() {
+        return this.v1.u();
+    }
+
+    public String toString() {
+        return this.v1.toString();
+    }
+
+    public D bk() {
+        return this.v1.bk();
+    }
+
+    public T d(double[] dArray2, T t2) {
+        y1 y12 = new y1();
+        this.b(dArray2, t2, (dArray, object2) -> object2 == null ? t2 : y12.o(object2).get());
+        return y12.get();
+    }
+
+    public boolean a(double[] dArray2, T t2, T t3) {
+        return this.a(dArray2, t2, (double[] dArray, ? super T object2) -> t3) != null;
+    }
+
+    public T a(double[] dArray2, T t2, Function<double[], ? extends T> function) {
+        y1 y12 = new y1();
+        this.b(dArray2, t2, (dArray, object) -> object == null ? y12.o(function.apply((double[])dArray)).get() : object);
+        return y12.get();
+    }
+
+    public T a(double[] dArray2, T t2, BiFunction<double[], ? super T, ? extends T> biFunction) {
+        return (T)this.b(dArray2, t2, (dArray, object) -> object == null ? null : biFunction.apply((double[])dArray, (Object)object));
+    }
+
+    public T b(double[] dArray, T t2, BiFunction<double[], ? super T, ? extends T> biFunction) {
+        y1 y12 = new y1();
+        y0 y02 = new y0(0);
+        this.v1.b(this.g(dArray), (lArray, object2) -> {
+            if (object2 instanceof ArrayList) {
+                Object object3;
+                ArrayList<T> arrayList = this.l(object2);
+                ListIterator<T> listIterator = arrayList.listIterator();
+                while (listIterator.hasNext()) {
+                    object3 = listIterator.next();
+                    if (!Objects.equals(t2, object3)) continue;
+                    Object r2 = biFunction.apply(dArray, (T)object3);
+                    if (r2 != null) {
+                        listIterator.set(r2);
+                        y12.o(r2);
+                        return arrayList;
+                    }
+                    listIterator.remove();
+                    y02.aC();
+                    if (arrayList.size() == 1) {
+                        T t2 = arrayList.get(0);
+                        arrayList.clear();
+                        this.w1.p(arrayList);
+                        return t2;
+                    }
+                    return arrayList;
+                }
+                object3 = biFunction.apply(dArray, null);
+                if (object3 != null) {
+                    arrayList.add(object3);
+                    y12.o(object3);
+                    y02.aB();
+                }
+                return arrayList.isEmpty() ? null : arrayList;
             }
-         }
-
-         return false;
-      }
-   }
-
-   void f(Player var1, Player var2, ae var3, m1 var4, long var5) {
-      if (var4 != null) {
-         if (this.ep.j(var4, var5) && !this.x(var1, var2, var3, var4, var5)) {
-            long var7 = this.n(var4);
-            long var9 = this.a(var3, var2);
-            if (var7 <= 0L || var5 - var7 > var9) {
-               this.ep.h(var4);
+            Object u2 = Objects.equals(t2, object2) ? (Object)this.m(object2) : null;
+            y12.o(biFunction.apply(dArray, (T)u2));
+            if (y12.get() != null) {
+                y02.aB();
+                ArrayList<T> arrayList = this.j1();
+                arrayList.add(this.m(object2));
+                arrayList.add(y12.get());
+                return arrayList;
             }
-         }
-
-         if (var4.mp != null && !this.z(var1, var2, var3, var4, var5)) {
-            this.ep.i(var4);
-         }
-
-         boolean var11 = var4.lt || var4.mq || var5 < var4.oE;
-         if (var11) {
-            long var8 = Math.max(Math.max(var4.kD, var4.kE), var4.oj);
-            if (var8 <= 0L || var5 - var8 >= 180L) {
-               if (!this.g(var1, var2, var3, var4, var5)) {
-                  var4.lt = false;
-                  var4.mq = false;
-                  var4.oE = 0L;
-                  this.ep.i(var4);
-                  this.ep.h(var4);
-               }
-            }
-         }
-      }
-   }
-
-   boolean x(Player var1, Player var2, ae var3, m1 var4, long var5) {
-      if (!this.ep.j(var4, var5)) {
-         return false;
-      } else {
-         Block var7 = var4.oi.getBlock();
-         if (this.ep.cs().d(var4, var7, var5)) {
-            if (this.ep.cs().c(var2, var4, var7, var5)) {
-               return true;
-            } else {
-               Location var8 = var7.getLocation().add(0.5, 1.0, 0.5);
-               bg var9 = this.a(var1, var2, var8, var7);
-               return this.ep.a(var7, var2, var4, var5) && this.ep.a(var1, var2, var7, var4, var5) && var9.cS();
-            }
-         } else {
-            return this.b(var1, var2, var3, var4, var5, var7);
-         }
-      }
-   }
-
-   boolean g(Player var1, Player var2, ae var3, m1 var4, long var5) {
-      if (this.ep.cI() && var4 != null && !this.m(var4, var5) && !this.ep.b(var1, "safe-crystal-action", false)) {
-         bx var7 = this.g(var1, var2, var4, var5);
-         return var7 != null && var7.dM();
-      } else {
-         return this.h(var1, var2, var3, var4, var5) ? true : this.i(var1, var2, var3, var4, var5);
-      }
-   }
-
-   boolean y(Player var1, Player var2, ae var3, m1 var4, long var5) {
-      return var4 != null && var4.mp != null ? Bukkit.getEntity(var4.mp) instanceof EnderCrystal var8 && this.a(var1, var2, var3, var8, var4, var5) : false;
-   }
-
-   boolean z(Player var1, Player var2, ae var3, m1 var4, long var5) {
-      if (var4 != null && var4.mp != null) {
-         if (!(Bukkit.getEntity(var4.mp) instanceof EnderCrystal var8 && var8.isValid() && !var8.isDead())) {
-            this.ep.i(var4);
-            return false;
-         } else if (var1 != null && var2 != null && var1.getWorld().equals(var8.getWorld()) && var1.getWorld().equals(var2.getWorld())) {
-            Location var9 = var8.getLocation();
-            if (var1.getEyeLocation().distance(var9) > 4.5) {
-               return false;
-            } else if (!this.ep.g(var1.getEyeLocation(), var9)) {
-               return false;
-            } else {
-               Block var10 = var9.clone().add(0.0, -1.0, 0.0).getBlock();
-               return !this.ep.a(var1, var2, var10, var4, var5) ? false : this.a(var1, var2, var3, var8, var4, var5);
-            }
-         } else {
-            return false;
-         }
-      } else {
-         return false;
-      }
-   }
-
-   boolean h(Player var1, Player var2, ae var3, m1 var4, long var5) {
-      if (this.y(var1, var2, var3, var4, var5)) {
-         return true;
-      } else if (var1 != null && var2 != null && var1.getWorld().equals(var2.getWorld())) {
-         for (EnderCrystal var8 : this.ep.a(var1, 6.0)) {
-            if (this.a(var1, var2, var3, var8, var4, var5)) {
-               return true;
-            }
-         }
-
-         return false;
-      } else {
-         return false;
-      }
-   }
-
-   private boolean p(Player var1, Player var2) {
-      if (var1 != null && var2 != null && var2.isOnGround()) {
-         int var3 = (int)Math.floor(var1.getLocation().getY());
-         int var4 = (int)Math.floor(var2.getLocation().getY());
-         return Math.abs(var3 - var4) <= 1;
-      } else {
-         return false;
-      }
-   }
-
-   private boolean h(Player var1, Player var2, m1 var3, long var4) {
-      if (!this.p(var1, var2)) {
-         return false;
-      } else {
-         return this.ep.cs().g(var2, var3, var4) ? false : var3 == null || var4 - var3.mK > 980L;
-      }
-   }
-
-   private boolean i(Player var1, Player var2, m1 var3, long var4) {
-      return this.p(var1, var2) && !this.ep.cs().g(var2, var3, var4);
-   }
-
-   private boolean a(Player var1, Player var2, m1 var3, long var4, Block var6) {
-      return this.p(var1, var2) && !this.ep.b(var2, var3, var6, var4);
-   }
-
-   private boolean b(Player var1, Player var2, m1 var3, long var4, Block var6) {
-      return var1 != null && var2 != null && var3 != null && var6 != null && this.ep.l(var1, var2) && this.ep.a(var1, var2, var6, var3, var4);
-   }
-
-   boolean a(Player var1, Player var2, ae var3, EnderCrystal var4, m1 var5, long var6) {
-      if (var1 == null || var2 == null || var3 == null || var4 == null) {
-         return false;
-      } else if (var4.isValid() && !var4.isDead()) {
-         if (var1.getWorld().equals(var4.getWorld()) && var1.getWorld().equals(var2.getWorld())) {
-            Location var8 = var4.getLocation();
-            if (var1.getEyeLocation().distance(var8) > 4.5) {
-               return false;
-            } else if (!this.ep.a(var1, var8, var3) && !this.ep.l(var1, var2)) {
-               return false;
-            } else if (!this.ep.g(var1.getEyeLocation(), var8)) {
-               return false;
-            } else {
-               Block var9 = var8.clone().add(0.0, -1.0, 0.0).getBlock();
-               if (!this.ep.a(var1, var2, var9, var5, var6)) {
-                  return false;
-               } else {
-                  bg var10 = this.a(var1, var2, var8, var9);
-                  boolean var11 = this.b(var1, var2, var5, var6, var9);
-                  double var12 = var2.getLocation().getY() - (var9.getY() + 1.0);
-                  double var14 = var11 ? Math.min(0.05, this.ep.g(var12)) : 0.75;
-                  if (var10.dc() < var14) {
-                     return false;
-                  } else {
-                     return this.a(var1, var2, var9, var10) ? false : var10.cS();
-                  }
-               }
-            }
-         } else {
-            return false;
-         }
-      } else {
-         return false;
-      }
-   }
-
-   boolean i(Player var1, Player var2, ae var3, m1 var4, long var5) {
-      bx var7 = this.k(var1, var2, var3, var4, var5);
-      if (var7.dU() == by.PLACE_SAFE || var7.dU() == by.CREATE_OBSIDIAN_PRESSURE) {
-         return true;
-      } else if (this.a(var7)) {
-         return false;
-      } else if (var7.dP()) {
-         return false;
-      } else if (this.eo.a(var1, var2, var4, var3, var5)) {
-         return false;
-      } else if (this.ep.cy().am(var1, var2, var3, var4, var5) != null) {
-         return true;
-      } else {
-         double var8 = this.ep.b(var1, var2, var3);
-         if (this.ep.j(var4, var5)) {
-            Block var10 = var4.oi.getBlock();
-            if (this.b(var1, var2, var3, var4, var5, var10)) {
-               return true;
-            }
-
-            this.ep.h(var4);
-         }
-
-         if (var5 < var4.mv && var4.mw != null) {
-            var8 = Math.max(var8, this.ep.a(var1, var2, var3, var4.mw.getBlock()));
-         }
-
-         if (this.ep.h(var3) && this.ep.d(var4, var3, var5) && this.ep.a(var1, Material.OBSIDIAN) && !var4.lz && !this.eo.a(var1, var2, var4, var3, var5)) {
-            var8 = Math.max(var8, this.ep.a(var1, var2, var3));
-         }
-
-         return var8 > 1.5;
-      }
-   }
-
-   boolean j(double var1) {
-      return Double.isFinite(var1) && var1 > -900.0;
-   }
-
-   boolean aa(Player var1, Player var2, ae var3, m1 var4, long var5) {
-      bx var7 = this.k(var1, var2, var3, var4, var5);
-      if (var7.dU() == by.PLACE_SAFE || var7.dU() == by.BREAK_SAFE || var7.dU() == by.CREATE_OBSIDIAN_PRESSURE) {
-         return true;
-      } else if (this.a(var7)) {
-         return false;
-      } else if (var7.dP()) {
-         return false;
-      } else if (var1 == null || var2 == null || var3 == null || var4 == null) {
-         return false;
-      } else if (!var1.isValid() || var1.isDead() || !var2.isValid() || var2.isDead()) {
-         return false;
-      } else if (!var1.getWorld().equals(var2.getWorld()) || !this.ep.a(var1, Material.END_CRYSTAL)) {
-         return false;
-      } else if (this.eo.a(var1, var2, var4, var3, var5)) {
-         return false;
-      } else {
-         if (this.ep.j(var4, var5)) {
-            Block var8 = var4.oi.getBlock();
-            if (this.b(var1, var2, var3, var4, var5, var8)) {
-               return true;
-            }
-
-            this.ep.h(var4);
-         }
-
-         if (var5 < var4.mv && var4.mw != null) {
-            Block var9 = var4.mw.getBlock();
-            if (this.j(this.ep.a(var1, var2, var3, var9))) {
-               return true;
-            }
-         }
-
-         if (this.ae(var1, var2, var3, var4, var5)) {
-            return true;
-         } else {
-            return this.ep.cy().am(var1, var2, var3, var4, var5) != null ? true : this.j(this.ep.b(var1, var2, var3));
-         }
-      }
-   }
-
-   boolean ab(Player var1, Player var2, ae var3, m1 var4, long var5) {
-      if (var1 == null || var2 == null || var3 == null || var4 == null) {
-         return false;
-      } else if (var1.isValid() && !var1.isDead() && var2.isValid() && !var2.isDead()) {
-         if (!var1.getWorld().equals(var2.getWorld())) {
-            return false;
-         } else if (this.x(var1, var2, var3, var4, var5)) {
-            return true;
-         } else if (var5 < var4.mv && var4.mw != null) {
-            return true;
-         } else {
-            if (var4.mp != null) {
-               if (Bukkit.getEntity(var4.mp) instanceof EnderCrystal var8 && var8.isValid() && !var8.isDead()) {
-                  return true;
-               }
-
-               this.ep.i(var4);
-            }
-
-            if (this.ae(var1, var2, var3, var4, var5)) {
-               return true;
-            } else if (this.ep.cI() && !this.m(var4, var5) && !this.ep.b(var1, "crystal-spam-continuation", false)) {
-               bx var9 = this.g(var1, var2, var4, var5);
-               return var9 != null && var9.dM();
-            } else {
-               return this.h(var1, var2, var3, var4, var5) ? true : this.aa(var1, var2, var3, var4, var5);
-            }
-         }
-      } else {
-         return false;
-      }
-   }
-
-   boolean ac(Player var1, Player var2, ae var3, m1 var4, long var5) {
-      if (var1 != null && var2 != null && var3 != null && var4 != null) {
-         if (this.eo.bZ().k(var4, var5)) {
-            return false;
-         } else if (var4.lt || var4.lB || var4.mq || var5 < var4.oE) {
-            return true;
-         } else if (var5 < var4.lA) {
-            return true;
-         } else if (this.z(var1, var2, var3, var4, var5)) {
-            return true;
-         } else if (this.ep.cI() && !this.m(var4, var5) && !this.ep.b(var1, "live-crystal-spam", false)) {
-            bx var7 = this.g(var1, var2, var4, var5);
-            return var7 != null && var7.dM();
-         } else {
-            return this.h(var1, var2, var3, var4, var5) ? true : this.aa(var1, var2, var3, var4, var5);
-         }
-      } else {
-         return false;
-      }
-   }
-
-   boolean m(Player var1, Player var2, ae var3, m1 var4, long var5) {
-      if (var1 == null || var2 == null || var3 == null || var4 == null) {
-         return false;
-      } else if (var1.isValid() && !var1.isDead() && var2.isValid() && !var2.isDead()) {
-         if (!var1.getWorld().equals(var2.getWorld())) {
-            return false;
-         } else {
-            this.f(var1, var2, var3, var4, var5);
-            bx var7 = this.k(var1, var2, var3, var4, var5);
-            if (this.a(var7)) {
-               boolean var12 = var4.lt || var4.lB || var4.mq || var4.mp != null || this.ep.j(var4, var5) || var5 < var4.mv && var4.mw != null;
-               if (var12) {
-                  this.ep.a(var4, var2, var5 + this.a(var3, var2));
-                  return true;
-               } else {
-                  this.ep.l(var4);
-                  return false;
-               }
-            } else if (var7.dM()) {
-               this.ep.a(var4, var2, var5 + this.a(var3, var2));
-               return true;
-            } else if (var7.dP()) {
-               this.ep.a(var4, var2, var5 + this.a(var3, var2));
-               return true;
-            } else if (var4.mG || var4.mH) {
-               return true;
-            } else if (this.p(var1, var2, var3, var4, var5)) {
-               return true;
-            } else {
-               long var8 = this.a(var3, var2);
-               boolean var10 = this.x(var1, var2, var3, var4, var5);
-               boolean var11 = var4.lt || var4.lB || var4.mq || var10 || var5 < var4.mv && var4.mw != null || this.z(var1, var2, var3, var4, var5);
-               if (var11) {
-                  this.ep.a(var4, var2, var5 + var8);
-                  return true;
-               } else {
-                  this.ep.l(var4);
-                  return false;
-               }
-            }
-         }
-      } else {
-         return false;
-      }
-   }
-
-   boolean n(Player var1, Player var2, ae var3, m1 var4, long var5) {
-      return this.m(var1, var2, var3, var4, var5);
-   }
-
-   boolean o(Player var1, Player var2, ae var3, m1 var4, long var5) {
-      if (var1 == null || var2 == null || var3 == null || var4 == null) {
-         return false;
-      } else if (var1.isValid() && !var1.isDead() && var2.isValid() && !var2.isDead()) {
-         if (!var1.getWorld().equals(var2.getWorld())) {
-            return false;
-         } else {
-            this.f(var1, var2, var3, var4, var5);
-            bx var7 = this.k(var1, var2, var3, var4, var5);
-            if (var7.dN()) {
-               return true;
-            } else if (this.a(var7)) {
-               return false;
-            } else {
-               Block var8 = this.ag(var1, var2, var3, var4, var5);
-               if (this.b(var1, var2, var3, var4, var5, var8)) {
-                  return true;
-               } else if (this.c(var1, var2, var3, var4, var5, var8).cW()) {
-                  return true;
-               } else {
-                  Block var9 = this.ep.x(var2);
-                  return !this.b(var8, var9) && (this.b(var1, var2, var3, var4, var5, var9) || this.c(var1, var2, var3, var4, var5, var9).cW());
-               }
-            }
-         }
-      } else {
-         return false;
-      }
-   }
-
-   boolean q(Player var1, Player var2, ae var3, m1 var4, long var5) {
-      if (this.j(var1, var2, var4, var5)) {
-         return var4.nO;
-      } else {
-         bx var8 = this.k(var1, var2, var3, var4, var5);
-         boolean var7;
-         if (var8.dN() || var8.dP()) {
-            var7 = true;
-         } else if (this.a(var8)) {
-            var7 = false;
-         } else {
-            var7 = this.o(var1, var2, var3, var4, var5) || this.m(var1, var2, var3, var4, var5);
-         }
-
-         this.b(var1, var2, var4, var5, var7);
-         return var7;
-      }
-   }
-
-   boolean r(Player var1, Player var2, ae var3, m1 var4, long var5) {
-      if (var1 == null || var2 == null || var3 == null || var4 == null) {
-         return false;
-      } else if (var1.isValid() && !var1.isDead() && var2.isValid() && !var2.isDead()) {
-         return !var1.getWorld().equals(var2.getWorld()) ? false : this.k(var1, var2, var3, var4, var5).dP();
-      } else {
-         return false;
-      }
-   }
-
-   boolean p(Player var1, Player var2, ae var3, m1 var4, long var5) {
-      if (this.k(var1, var2, var4, var5)) {
-         return var4.nX;
-      } else if (this.ep.cI() && var4 != null && !var4.mG && !var4.mH && var5 > var4.mW && var4.mT < 3 && !this.ep.b(var1, "anchor-melee-suppression", false)) {
-         this.c(var1, var2, var4, var5, false);
-         return false;
-      } else {
-         boolean var7 = this.ad(var1, var2, var3, var4, var5);
-         this.c(var1, var2, var4, var5, var7);
-         return var7;
-      }
-   }
-
-   private boolean ad(Player var1, Player var2, ae var3, m1 var4, long var5) {
-      if (!this.ep.j(var3)) {
-         return false;
-      } else if (var1 != null && var2 != null && var4 != null) {
-         if (!this.ep.e(var1.getWorld())) {
-            return false;
-         } else {
-            boolean var7 = var4.mT >= 3 || var5 <= var4.mW;
-            boolean var8 = !this.ep.h(var3);
-            boolean var9 = var7
-               || var8
-               || var4.mG
-               || var4.mH
-               || var5 < var4.mA
-               || var2.getHealth() <= 10.0
-               || this.ep.d(var1.getLocation(), var2.getLocation()) <= 4.6;
-            if (!var9) {
-               return false;
-            } else if (this.ep.b(var1, Material.RESPAWN_ANCHOR) > 0 && this.ep.b(var1, Material.GLOWSTONE) > 0) {
-               boolean var10 = var7 || var8 || this.ep.e(var1, var2, var4, var5);
-               if (!var10) {
-                  return false;
-               } else {
-                  boolean var11 = this.ep.a(var3, var4, var2, var5, 180L);
-                  if (!var11 && !var7 && !var8) {
-                     return false;
-                  } else {
-                     bw var12 = this.ep.b(var1, var2, var3, var4, var5);
-                     if (var12 == null) {
-                        return false;
-                     } else {
-                        double var13 = this.ep.a(var1, var2, var3, var4, var5);
-                        boolean var15 = var7 || this.ep.a(var12, var13, var1, var2, var3, var4, var5);
-                        if (var11 && var15) {
-                           return true;
-                        } else if (var8) {
-                           return !this.d(var1, var2, var4, var5, var11);
-                        } else {
-                           return var15 && var13 <= 1.5 ? !this.d(var1, var2, var4, var5, var11) : false;
-                        }
-                     }
-                  }
-               }
-            } else {
-               return false;
-            }
-         }
-      } else {
-         return false;
-      }
-   }
-
-   private boolean j(Player var1, Player var2, m1 var3, long var4) {
-      return var1 != null
-         && var2 != null
-         && var3 != null
-         && var3.nP == var4
-         && var2.getUniqueId().equals(var3.nQ)
-         && var1.getLocation().getBlockX() == var3.nR
-         && var1.getLocation().getBlockY() == var3.nS
-         && var1.getLocation().getBlockZ() == var3.nT
-         && var2.getLocation().getBlockX() == var3.nU
-         && var2.getLocation().getBlockY() == var3.nV
-         && var2.getLocation().getBlockZ() == var3.nW;
-   }
-
-   private void b(Player var1, Player var2, m1 var3, long var4, boolean var6) {
-      if (var1 != null && var2 != null && var3 != null) {
-         var3.nO = var6;
-         var3.nP = var4;
-         var3.nQ = var2.getUniqueId();
-         var3.nR = var1.getLocation().getBlockX();
-         var3.nS = var1.getLocation().getBlockY();
-         var3.nT = var1.getLocation().getBlockZ();
-         var3.nU = var2.getLocation().getBlockX();
-         var3.nV = var2.getLocation().getBlockY();
-         var3.nW = var2.getLocation().getBlockZ();
-      }
-   }
-
-   private boolean k(Player var1, Player var2, m1 var3, long var4) {
-      return var1 != null
-         && var2 != null
-         && var3 != null
-         && var3.nY == var4
-         && var2.getUniqueId().equals(var3.nZ)
-         && var1.getLocation().getBlockX() == var3.oa
-         && var1.getLocation().getBlockY() == var3.ob
-         && var1.getLocation().getBlockZ() == var3.oc
-         && var2.getLocation().getBlockX() == var3.od
-         && var2.getLocation().getBlockY() == var3.oe
-         && var2.getLocation().getBlockZ() == var3.of;
-   }
-
-   private void c(Player var1, Player var2, m1 var3, long var4, boolean var6) {
-      if (var1 != null && var2 != null && var3 != null) {
-         var3.nX = var6;
-         var3.nY = var4;
-         var3.nZ = var2.getUniqueId();
-         var3.oa = var1.getLocation().getBlockX();
-         var3.ob = var1.getLocation().getBlockY();
-         var3.oc = var1.getLocation().getBlockZ();
-         var3.od = var2.getLocation().getBlockX();
-         var3.oe = var2.getLocation().getBlockY();
-         var3.of = var2.getLocation().getBlockZ();
-      }
-   }
-
-   boolean d(Player var1, Player var2, m1 var3, long var4, boolean var6) {
-      if (var6) {
-         return false;
-      } else if (var1 != null && var2 != null && var3 != null) {
-         if (var1.getLocation().distance(var2.getLocation()) > 3.25) {
-            return false;
-         } else if (!this.ep.h(var1.getEyeLocation(), var2.getEyeLocation())) {
-            return false;
-         } else if (var4 - var3.kK < 500L) {
-            return false;
-         } else if (var4 < var3.mS) {
-            return true;
-         } else if (var4 - var3.mR < 350L) {
-            return false;
-         } else {
-            var3.mR = var4;
-            if (this.eo.cb().nextInt(100) < 45) {
-               var3.mS = var4 + 240L;
-               return true;
-            } else {
-               return false;
-            }
-         }
-      } else {
-         return false;
-      }
-   }
-
-   private long n(m1 var1) {
-      return Math.max(Math.max(Math.max(var1.kD, var1.kE), Math.max(var1.kH, var1.oj)), Math.max(var1.my, var1.mK));
-   }
-
-   private boolean ae(Player var1, Player var2, ae var3, m1 var4, long var5) {
-      if (var1 == null || var2 == null || var3 == null || var4 == null) {
-         return false;
-      } else if (this.h(var1, var2, var4, var5)) {
-         return false;
-      } else {
-         Block var7 = this.ep.x(var2);
-         if (var7 == null || !this.h(var2, var7)) {
-            return false;
-         } else {
-            return this.ep.a(var1, Material.END_CRYSTAL) && this.ep.k(var1, var2) != null ? true : this.af(var1, var2, var3, var4, var5);
-         }
-      }
-   }
-
-   private boolean af(Player var1, Player var2, ae var3, m1 var4, long var5) {
-      if (var1 == null || var2 == null || var3 == null || var4 == null) {
-         return false;
-      } else if (this.i(var1, var2, var4, var5)) {
-         return false;
-      } else {
-         return this.ep.h(var3) && this.ep.d(var4, var3, var5) && !var4.lz && this.ep.a(var1, Material.END_CRYSTAL) && this.ep.a(var1, Material.OBSIDIAN)
-            ? this.ep.e(var1, var2, var3, var4, var5) != null
-            : false;
-      }
-   }
-
-   private Block ag(Player var1, Player var2, ae var3, m1 var4, long var5) {
-      bx var7 = this.k(var1, var2, var3, var4, var5);
-      if (bx.q(var7.dX())) {
-         return var7.dX();
-      } else {
-         if (this.ep.j(var4, var5) && var4.oi != null) {
-            Block var8 = var4.oi.getBlock();
-            if (this.m(var8) && this.b(var1, var2, var3, var4, var5, var8)) {
-               return var8;
-            }
-
-            this.ep.h(var4);
-         }
-
-         if (var4.mp != null) {
-            if (Bukkit.getEntity(var4.mp) instanceof EnderCrystal var9 && var9.isValid() && !var9.isDead()) {
-               return var9.getLocation().clone().add(0.0, -1.0, 0.0).getBlock();
-            }
-
-            this.ep.i(var4);
-         }
-
-         Block var13 = this.ep.x(var2);
-         if (bx.q(var13)) {
-            return var13;
-         } else {
-            Block var14 = this.ep.cy().ao(var1, var2, var3, var4, var5);
-            if (var14 != null) {
-               return var14;
-            } else {
-               Block var10 = this.ep.cy().am(var1, var2, var3, var4, var5);
-               if (var10 != null) {
-                  return var10;
-               } else {
-                  if (var5 < var4.mv && var4.mw != null) {
-                     Block var11 = var4.mw.getBlock();
-                     if (this.b(var1, var2, var3, var4, var5, var11)) {
-                        return var11;
-                     }
-                  }
-
-                  return null;
-               }
-            }
-         }
-      }
-   }
-
-   private boolean b(Player var1, Player var2, ae var3, m1 var4, long var5, Block var7) {
-      if (var7 == null || !this.h(var2, var7)) {
-         return false;
-      } else if (this.a(var1, var2, var4, var5, var7)) {
-         return false;
-      } else if (this.e(var1, var2, var3, var4, var5, var7)) {
-         return true;
-      } else if (this.d(var1, var2, var3, var4, var5, var7)) {
-         return true;
-      } else if (this.c(var1, var2, var3, var4, var5, var7).cW()) {
-         return true;
-      } else {
-         Block var8 = this.ep.x(var2);
-         return this.b(var7, var8) && this.ae(var1, var2, var3, var4, var5);
-      }
-   }
-
-   private bd c(Player var1, Player var2, ae var3, m1 var4, long var5, Block var7) {
-      if (var1 == null || var2 == null || var3 == null || var4 == null) {
-         return bd.be("MISSING_CONTEXT");
-      } else if (var7 == null) {
-         return bd.be("NO_BASE");
-      } else if (!this.h(var2, var7)) {
-         return bd.be("TARGET_NOT_ABOVE_BASE_PLANE");
-      } else if (!this.ep.a(var1, Material.END_CRYSTAL)) {
-         return bd.be("NO_END_CRYSTAL");
-      } else if (!this.ep.a(var7, var2, var4, var5)) {
-         return bd.be("NO_PLACEMENT_SPACE");
-      } else {
-         Location var8 = var7.getLocation().add(0.5, 1.0, 0.5);
-         double var9 = var1.getEyeLocation().distance(var8);
-         if (!(var9 > 4.5) && !(var9 < 0.8)) {
-            if (!this.ep.g(var1.getEyeLocation(), var8)) {
-               return bd.be("LOS_FAIL");
-            } else if (!this.ep.a(var1, var8, var3)) {
-               return bd.be("FOV_FAIL");
-            } else if (!this.ep.a(var1, var2, var7, var4, var5)) {
-               return bd.be("VERTICAL_INVALID");
-            } else {
-               bg var11 = this.a(var1, var2, var8, var7);
-               if (var11.cS()) {
-                  return bd.be("PLACEMENT_SAFE");
-               } else if (!this.a(var2, var7, var11)) {
-                  return bd.be("LOW_VALUE_UNSAFE_CANDIDATE");
-               } else {
-                  return !this.c(var11)
-                     ? bd.be("NON_SELF_DAMAGE_REJECTION")
-                     : bd.a(
-                        "TARGET_BASE_PRESSURE_UNSAFE_SELF_RECOVERY:"
-                           + var11.cX()
-                           + ":"
-                           + var11.cY()
-                           + " enemy="
-                           + this.k(var11.dc())
-                           + " self="
-                           + this.k(var11.dd()),
-                        var7
-                     );
-               }
-            }
-         } else {
-            return bd.be("OUT_OF_REACH");
-         }
-      }
-   }
-
-   private boolean a(ae var1, Player var2, Block var3, bg var4) {
-      if (var1 == null || var2 == null || var4 == null || !bx.q(var3)) {
-         return false;
-      } else if (!this.h(var2, var3)) {
-         return false;
-      } else {
-         return !this.a(var2, var3, var4) ? false : this.a(var4);
-      }
-   }
-
-   private boolean a(Player var1, Player var2, Block var3, bg var4) {
-      if (var1 != null && var2 != null && var3 != null && var4 != null) {
-         Location var5 = var3.getLocation().add(0.5, 1.0, 0.5);
-         boolean var6 = this.b(var1, var2, var5, var3, var4.dd(), var4.dc());
-         if (this.b(var1, var5, var3) && !var6) {
-            return true;
-         } else {
-            double var7 = this.ep.d(var1.getLocation(), var5);
-            double var9 = Math.abs(var1.getLocation().getY() - var5.getY());
-            boolean var11 = var7 < 1.15 && var9 < 2.1;
-            if (this.d(var1, var3) && var4.dd() > 0.35) {
-               return true;
-            } else if (var6 && var4.di()) {
-               return false;
-            } else if (var11 && var4.dd() > 0.65) {
-               return true;
-            } else {
-               boolean var12 = this.ep.l(var1, var2) && this.ep.f(var1, var2, var3);
-               if (var12 && var4.cS()) {
-                  return false;
-               } else {
-                  return var4.dc() < 0.75 && var4.dd() > 0.35 ? true : var4.dc() < var2.getHealth() && var4.dd() > Math.max(1.25, var4.dc() * 1.35);
-               }
-            }
-         }
-      } else {
-         return true;
-      }
-   }
-
-   private boolean a(bg var1) {
-      if (var1 == null || var1.cS() || var1.di()) {
-         return false;
-      } else {
-         return !this.bc(var1.dj()) ? false : var1.dk() || "LETHAL_BUFFER".equals(var1.dl());
-      }
-   }
-
-   private boolean bc(String var1) {
-      return "EFFECTIVE_HEALTH_BUFFER".equals(var1) || "HIGH_SELF_DAMAGE_RATIO".equals(var1);
-   }
-
-   private double b(bg var1) {
-      return var1.i() + var1.de() - var1.dd();
-   }
-
-   private boolean a(Player var1, Block var2, bg var3) {
-      if (var1 != null && var2 != null && var3 != null) {
-         double var4 = var1.getLocation().getY() - (var2.getY() + 1.0);
-         double var6 = Math.max(4.0, this.eo.bZ().g(var4));
-         return var3.dc() >= var6 || var3.dc() >= var1.getHealth();
-      } else {
-         return false;
-      }
-   }
-
-   private boolean c(bg var1) {
-      return var1 != null && !var1.cS() ? !var1.di() || !var1.dk() && this.bd(var1.dl()) : false;
-   }
-
-   private boolean bd(String var1) {
-      return var1 == null
-         ? false
-         : var1.equals("EFFECTIVE_HEALTH_BUFFER")
-            || var1.equals("LETHAL_BUFFER")
-            || var1.equals("LOWER_LEVEL_CLOSE_RANGE")
-            || var1.equals("HIGH_SELF_DAMAGE_RATIO");
-   }
-
-   private boolean d(Player var1, Player var2, ae var3, m1 var4, long var5, Block var7) {
-      if (var7 == null || !this.ep.a(var1, Material.END_CRYSTAL)) {
-         return false;
-      } else if (this.a(var1, var2, var4, var5, var7)) {
-         return false;
-      } else if (!this.ep.a(var7, var2, var4, var5)) {
-         return false;
-      } else {
-         Location var8 = var7.getLocation().add(0.5, 1.0, 0.5);
-         if (var1.getEyeLocation().distance(var8) > 4.5) {
-            return false;
-         } else if (!this.ep.g(var1.getEyeLocation(), var8)) {
-            return false;
-         } else if (!this.ep.a(var1, var2, var7, var4, var5)) {
-            return false;
-         } else {
-            bg var9 = this.a(var1, var2, var8, var7);
-            double var10 = this.b(var1, var2, var4, var5, var7) ? 0.05 : 0.5;
-            return var9.dc() < var10 ? false : var9.cS();
-         }
-      }
-   }
-
-   private boolean e(Player var1, Player var2, ae var3, m1 var4, long var5, Block var7) {
-      if (var7 == null) {
-         return false;
-      } else {
-         if (var4.mp != null) {
-            if (Bukkit.getEntity(var4.mp) instanceof EnderCrystal var9 && var9.isValid() && !var9.isDead()) {
-               Block var10 = var9.getLocation().clone().add(0.0, -1.0, 0.0).getBlock();
-               if (this.b(var7, var10) && this.a(var1, var2, var3, var4, var9, var5)) {
-                  return true;
-               }
-            } else {
-               this.ep.i(var4);
-            }
-         }
-
-         Location var11 = var7.getLocation().add(0.5, 1.0, 0.5);
-
-         for (EnderCrystal var13 : this.ep.a(var11, 1.1)) {
-            if (Math.abs(var13.getLocation().getX() - var11.getX()) <= 0.7
-               && Math.abs(var13.getLocation().getZ() - var11.getZ()) <= 0.7
-               && this.a(var1, var2, var3, var4, var13, var5)) {
-               return true;
-            }
-         }
-
-         return false;
-      }
-   }
-
-   private boolean a(Player var1, Player var2, ae var3, m1 var4, EnderCrystal var5, long var6) {
-      if (var5 != null && var5.isValid() && !var5.isDead()) {
-         if (var1.getWorld().equals(var5.getWorld()) && var1.getWorld().equals(var2.getWorld())) {
-            Location var8 = var5.getLocation();
-            if (var1.getEyeLocation().distance(var8) > 4.5) {
-               return false;
-            } else if (!this.ep.g(var1.getEyeLocation(), var8)) {
-               return false;
-            } else {
-               Block var9 = var8.clone().add(0.0, -1.0, 0.0).getBlock();
-               if (!this.ep.a(var1, var2, var9, var4, var6)) {
-                  return false;
-               } else {
-                  double var10 = this.ep.b(var8, var2);
-                  double var12 = this.b(var1, var2, var4, var6, var9) ? 0.05 : 0.75;
-                  if (var10 < var12) {
-                     return false;
-                  } else {
-                     bg var14 = this.a(var1, var2, var8, var9);
-                     return this.a(var1, var2, var9, var14) ? false : var14.cS();
-                  }
-               }
-            }
-         } else {
-            return false;
-         }
-      } else {
-         return false;
-      }
-   }
-
-   private Block ah(Player var1, Player var2, ae var3, m1 var4, long var5) {
-      bx var7 = this.k(var1, var2, var3, var4, var5);
-      if (bx.q(var7.dX())) {
-         return var7.dX();
-      } else if (var4 == null) {
-         Block var14 = var2 == null ? null : this.eo.bZ().x(var2);
-         return bx.q(var14) ? var14 : null;
-      } else {
-         if (this.n(var4, var5) && var4.oi != null) {
-            Block var8 = var4.oi.getBlock();
-            if (this.m(var8)) {
-               return var8;
-            }
-         }
-
-         EnderCrystal var13 = this.o(var4);
-         if (var13 != null) {
-            return var13.getLocation().clone().add(0.0, -1.0, 0.0).getBlock();
-         } else {
-            Block var9 = var2 == null ? null : this.eo.bZ().x(var2);
-            if (bx.q(var9)) {
-               return var9;
-            } else {
-               Block var10 = this.eo.bZ().cy().ao(var1, var2, var3, var4, var5);
-               if (var10 != null) {
-                  return var10;
-               } else {
-                  Block var11 = this.eo.bZ().cy().am(var1, var2, var3, var4, var5);
-                  if (var11 != null) {
-                     return var11;
-                  } else {
-                     if (var5 < var4.mv && var4.mw != null) {
-                        Block var12 = var4.mw.getBlock();
-                        if (this.b(var1, var2, var3, var4, var5, var12)) {
-                           return var12;
-                        }
-                     }
-
-                     return null;
-                  }
-               }
-            }
-         }
-      }
-   }
-
-   private boolean n(m1 var1, long var2) {
-      if (var1 != null && var1.oi != null) {
-         if (var2 - var1.oj > 800L) {
-            return false;
-         } else {
-            Material var4 = var1.oi.getBlock().getType();
-            return var4 == Material.OBSIDIAN || var4 == Material.BEDROCK;
-         }
-      } else {
-         return false;
-      }
-   }
-
-   private EnderCrystal o(m1 var1) {
-      if (var1 != null && var1.mp != null) {
-         return Bukkit.getEntity(var1.mp) instanceof EnderCrystal var3 && var3.isValid() && !var3.isDead() ? var3 : null;
-      } else {
-         return null;
-      }
-   }
-
-   private boolean ai(Player var1, Player var2, ae var3, m1 var4, long var5) {
-      EnderCrystal var7 = this.o(var4);
-      return var7 != null && this.a(var1, var2, var3, var7, var4, var5);
-   }
-
-   private boolean f(Player var1, Player var2, ae var3, m1 var4, long var5, Block var7) {
-      if (var7 == null) {
-         return false;
-      } else {
-         EnderCrystal var8 = this.o(var4);
-         if (var8 != null) {
-            Block var9 = var8.getLocation().clone().add(0.0, -1.0, 0.0).getBlock();
-            if (this.b(var7, var9) && this.a(var1, var2, var3, var4, var8, var5)) {
-               return true;
-            }
-         }
-
-         Location var12 = var7.getLocation().add(0.5, 1.0, 0.5);
-
-         for (EnderCrystal var11 : this.ep.a(var12, 1.1)) {
-            if (Math.abs(var11.getLocation().getX() - var12.getX()) <= 0.7
-               && Math.abs(var11.getLocation().getZ() - var12.getZ()) <= 0.7
-               && this.a(var1, var2, var3, var4, var11, var5)) {
-               return true;
-            }
-         }
-
-         return false;
-      }
-   }
-
-   private boolean aj(Player var1, Player var2, ae var3, m1 var4, long var5) {
-      if (this.n(var4, var5) && var4.oi != null) {
-         Block var7 = var4.oi.getBlock();
-         if (this.ep.cs().d(var4, var7, var5)) {
-            if (this.ep.cs().c(var2, var4, var7, var5)) {
-               return true;
-            } else {
-               Location var8 = var7.getLocation().add(0.5, 1.0, 0.5);
-               bg var9 = this.a(var1, var2, var8, var7);
-               return this.ep.a(var7, var2, var4, var5) && this.ep.a(var1, var2, var7, var4, var5) && var9.cS();
-            }
-         } else {
-            return this.b(var1, var2, var3, var4, var5, var7);
-         }
-      } else {
-         return false;
-      }
-   }
-
-   private bb a(Player var1, Player var2, Location var3, Block var4, double var5, double var7) {
-      if (var1 != null && var3 != null && var4 != null) {
-         double var9 = var1.getHealth() + Math.max(0.0, var1.getAbsorptionAmount());
-         double var11 = Math.max(0.0, var9 - 0.01);
-         if (var5 >= var11) {
-            return new bb(false, "LETHAL_SELF_DAMAGE", var11);
-         } else {
-            return this.b(var1, var3, var4) && !this.b(var1, var2, var3, var4, var5, var7)
-               ? new bb(false, "CRYSTAL_TOO_CLOSE_TO_BOT_BODY", var11)
-               : new bb(true, "SAFE_FOR_BOT", var11);
-         }
-      } else {
-         return new bb(false, "MISSING_CONTEXT", 0.0);
-      }
-   }
-
-   private boolean b(Player var1, Player var2, Location var3, Block var4, double var5, double var7) {
-      if (var1 != null && var2 != null && var3 != null && var4 != null && var4.getWorld() != null) {
-         if (var1.getWorld().equals(var2.getWorld()) && var1.getWorld().equals(var4.getWorld())) {
-            Location var9 = var1.getLocation();
-            Location var10 = var2.getLocation();
-            double var11 = var10.getY() - var9.getY();
-            if (var11 < 0.75 || var11 > 1.45) {
-               return false;
-            } else if (var4.getY() != (int)Math.floor(var9.getY())) {
-               return false;
-            } else {
-               double var13 = this.ep.d(var9, var3);
-               if (var13 < 0.85 || var13 > 1.35) {
-                  return false;
-               } else if (this.ep.d(var10, var3) > 2.35) {
-                  return false;
-               } else {
-                  double var15 = var1.getHealth() + Math.max(0.0, var1.getAbsorptionAmount());
-                  return var5 >= Math.max(0.0, var15 - 0.01) ? false : var7 >= Math.max(0.75, var5 * 0.65);
-               }
-            }
-         } else {
-            return false;
-         }
-      } else {
-         return false;
-      }
-   }
-
-   private boolean b(Player var1, Location var2, Block var3) {
-      if (var1 != null && var2 != null && var3 != null && var3.getWorld() != null) {
-         Location var4 = var1.getLocation();
-         if (!var4.getWorld().equals(var3.getWorld())) {
-            return true;
-         } else if (this.g(var1, var3)) {
-            return true;
-         } else {
-            double var5 = this.ep.d(var4, var2);
-            double var7 = var2.getY() - var4.getY();
-            return var5 < 1.25 && var7 > -0.75 && var7 < 2.05;
-         }
-      } else {
-         return true;
-      }
-   }
-
-   private boolean g(Player var1, Block var2) {
-      if (var1 != null && var2 != null && var2.getWorld() != null) {
-         Location var3 = var1.getLocation();
-         if (!var3.getWorld().equals(var2.getWorld())) {
-            return true;
-         } else {
-            double var4 = var2.getX() + 0.5;
-            double var6 = var2.getZ() + 0.5;
-            double var8 = var4 - var3.getX();
-            double var10 = var6 - var3.getZ();
-            if (var8 * var8 + var10 * var10 > 0.81) {
-               return false;
-            } else {
-               int var12 = var2.getY();
-               int var13 = (int)Math.floor(var3.getY());
-               return var12 >= var13 - 1 && var12 <= var13 + 1;
-            }
-         }
-      } else {
-         return true;
-      }
-   }
-
-   private boolean c(m1 var1, Player var2, long var3) {
-      return var1 != null && var2 != null && var1.lD != null && var1.lD.equals(var2.getUniqueId()) && var3 <= var1.lC;
-   }
-
-   private boolean i(Player var1, Player var2, Block var3) {
-      if (var1 != null && var2 != null && var3 != null) {
-         return Math.floor(var2.getLocation().getY()) <= var3.getY() ? false : Math.abs(var1.getLocation().getY() - (var3.getY() + 1.0)) <= 0.75;
-      } else {
-         return false;
-      }
-   }
-
-   private boolean m(Block var1) {
-      return var1 != null && (var1.getType() == Material.OBSIDIAN || var1.getType() == Material.BEDROCK);
-   }
-
-   private String n(Block var1) {
-      return var1 == null ? "null" : var1.getX() + "," + var1.getY() + "," + var1.getZ();
-   }
-
-   private String k(double var1) {
-      return String.format(Locale.ROOT, "%.2f", var1);
-   }
-
-   private boolean h(Player var1, Block var2) {
-      return var1 != null && var2 != null ? Math.floor(var1.getLocation().getY()) > var2.getY() : false;
-   }
-
-   private boolean b(Block var1, Block var2) {
-      return var1 != null && var2 != null
-         ? var1.getWorld() != null
-            && var1.getWorld().equals(var2.getWorld())
-            && var1.getX() == var2.getX()
-            && var1.getY() == var2.getY()
-            && var1.getZ() == var2.getZ()
-         : false;
-   }
-
-   private long a(ae var1, Player var2) {
-      boolean var3 = this.ab(var2);
-      long var4 = this.a(var1, var3);
-      long var6 = this.b(var1, var3);
-      return Math.max(260L, Math.max(var4, var6) + 140L);
-   }
+            return y12.get();
+        });
+        this.size += y02.aD();
+        return y12.get();
+    }
+
+    private long[] g(double[] dArray) {
+        long[] lArray = new long[dArray.length];
+        this.w0.a(dArray, lArray);
+        return lArray;
+    }
+
+    private ArrayList<T> l(Object object) {
+        return (ArrayList)object;
+    }
+
+    private T m(Object object) {
+        return (T)object;
+    }
+
+    private ArrayList<T> j1() {
+        return this.w1.get();
+    }
 }
+

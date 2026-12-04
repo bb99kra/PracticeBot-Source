@@ -65,21 +65,21 @@ items:
       - "&eClick to cycle"
     action: cycle_skill
 
-  block_breaking:
+  shield_breaker:
     slot: 14
-    material: NETHERITE_PICKAXE
-    name: "&5Block Breaking: {state}"
+    material: NETHERITE_AXE
+    name: "&eShield Breaker: {state}"
     lore:
-      - "&7Break only real path or cover blocks"
-      - "&7that are stopping CPvP pressure"
+      - "&7Switch to an axe and disable"
+      - "&7the target shield before crystals"
       - " "
       - "&7Status: {state}"
       - " "
-      - "&7When OFF, the bot keeps cover"
-      - "&7pressure explosive-only."
+      - "&7When ON, shielded targets"
+      - "&7are handled before spam pressure."
       - " "
       - "&eClick to toggle"
-    action: toggle_block_breaking
+    action: toggle_shield_breaker
 
   # Row 3: Feature toggles
   pearls:
@@ -104,7 +104,7 @@ items:
       - " "
       - "&7Current: &d{value}s"
       - " "
-      - "&7Range: 0.5s - 3.0s"
+      - "&7Range: 1.0s - 3.0s"
       - " "
       - "&eLeft-Click: &7+0.25s"
       - "&eRight-Click: &7-0.25s"

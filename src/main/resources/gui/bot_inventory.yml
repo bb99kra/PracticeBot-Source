@@ -13,6 +13,80 @@ filler:
   material: BLACK_STAINED_GLASS_PANE
   name: " "
 
+# Text inserted into the dynamic placeholders used below. Every value supports
+# legacy, hex, RGB and gradient colors. An empty value removes the entire lore
+# line that contains that placeholder instead of leaving a blank row.
+placeholders:
+  # Used by Normal and Crystal PvP bots.
+  normal:
+    equipment-mode-hint: "&7Armor pieces toggle protection type."
+    armor-primary-action: "&eClick &7to toggle enchant"
+    armor-primary-cycle: "&7Protection IV ↔ Blast Protection IV"
+    armor-secondary-action: ""
+    armor-secondary-cycle: ""
+    armor-material-cycle: "&7Netherite ↔ Diamond"
+    leggings-material-cycle: "&7Netherite ↔ Diamond"
+    offhand-summary: "&e{totem_count} &7Totem(s)"
+    offhand-title: "&6&lOff Hand - Totems"
+    offhand-current: "&7Totem Count: &e{totem_count}"
+    offhand-action: "&eClick &7to cycle, &eShift + Left-click &7for shield"
+    offhand-cycle: "&72 → 4 → 8 → 16 → 32 → 64 → 99"
+    shield-offhand-summary: "&fShield"
+    shield-offhand-title: "&6&lOff Hand - Shield"
+    shield-offhand-current: "&7Current: &fShield"
+    shield-offhand-action: "&eShift + Left-click &7to equip a totem"
+    shield-offhand-cycle: ""
+    resource-summary: ""
+    utility-summary: ""
+
+  mace:
+    equipment-mode-hint: "&7Mace armor supports Protection or no enchant."
+    armor-primary-action: "&eClick &7to cycle enchant"
+    armor-primary-cycle: "&7Protection IV → None"
+    armor-secondary-action: ""
+    armor-secondary-cycle: ""
+    armor-material-cycle: "&7Netherite ↔ Diamond"
+    leggings-material-cycle: "&7Netherite ↔ Diamond"
+    offhand-summary: "&e{totem_count} &7Totem(s)"
+    offhand-title: "&6&lOff Hand - Totems"
+    offhand-current: "&7Totem Count: &e{totem_count}"
+    offhand-action: "&eClick to cycle count"
+    offhand-cycle: "&72 → 4 → 8 → 16 → 32 → 64 → 99"
+    resource-summary: ""
+    utility-summary: ""
+
+  cart:
+    equipment-mode-hint: "&7Cart armor supports three enchant profiles."
+    armor-primary-action: "&eClick &7to cycle enchant"
+    armor-primary-cycle: "&7Protection IV → Blast Protection IV → None"
+    armor-secondary-action: ""
+    armor-secondary-cycle: ""
+    armor-material-cycle: "&7Netherite ↔ Diamond"
+    leggings-material-cycle: "&7Netherite ↔ Diamond"
+    offhand-summary: "&e{totem_count} &7Totem(s)"
+    offhand-title: "&6&lOff Hand - Totems"
+    offhand-current: "&7Totem Count: &e{totem_count}"
+    offhand-action: "&eClick to cycle count"
+    offhand-cycle: "&72 → 4 → 8 → 16 → 32 → 64 → 99"
+    resource-summary: ""
+    utility-summary: ""
+
+  uhc:
+    equipment-mode-hint: "&7UHC: Left = enchant, Right = material"
+    armor-primary-action: "&eLeft-click &7to cycle enchant"
+    armor-primary-cycle: "&7None → Protection I → II → III → IV"
+    armor-secondary-action: "&eRight-click &7to toggle material"
+    armor-secondary-cycle: "&7Iron ↔ Diamond"
+    armor-material-cycle: "&7Iron ↔ Diamond"
+    leggings-material-cycle: "&7Iron ↔ Diamond"
+    offhand-summary: "&fShield"
+    offhand-title: "&6&lOff Hand - Shield"
+    offhand-current: "&7Current: &fShield"
+    offhand-action: "&8Locked by the UHC equipment profile."
+    offhand-cycle: ""
+    resource-summary: "&7Resources: &f{uhc_arrows} arrows, &e{uhc_gapples} gapples"
+    utility-summary: "&7Utility: &f{uhc_webs} webs, &6{uhc_lava} lava, &9{uhc_water} water"
+
 items:
 
   # ========== INFO ITEM ==========
@@ -29,12 +103,15 @@ items:
       - "&7Leggings: {leggings_enchant} &7({leggings_material}&7)"
       - "&7Boots: {boots_enchant}"
       - "&7Main Hand: &f{mainhand_type}"
-      - "&7Totems: &e{totem_count}"
+      - "&7Off Hand: {offhand_summary}"
       - " "
-      - "&eClick armor pieces to toggle enchants"
+      - "&eClick armor pieces to configure them"
+      - "{equipment_mode_hint}"
+      - "{resource_summary}"
+      - "{utility_summary}"
     glow: false
 
-  # ========== HELMET - CLICKABLE ENCHANT TOGGLE ==========
+  # ========== HELMET - UHC: ENCHANT/MATERIAL ==========
   helmet:
     slot: 13
     material: NETHERITE_HELMET
@@ -43,8 +120,10 @@ items:
       - "&7Material: {helmet_material}"
       - "&7Enchant: {helmet_enchant}"
       - " "
-      - "&eClick to toggle enchant"
-      - "&7Protection ↔ Blast Protection"
+      - "{armor_primary_action}"
+      - "{armor_primary_cycle}"
+      - "{armor_secondary_action}"
+      - "{armor_secondary_cycle}"
     glow: false
     action: toggle_helmet_enchant
     item-flags:
@@ -62,15 +141,15 @@ items:
       - "&7Current: &f{mainhand_type}"
       - " "
       - "&eClick with a sword to replace"
-      - "&7Pick up a sword from your inventory,"
-      - "&7then click here to set it."
+      - "&7Cursor, hotbar and held swords"
+      - "&7are supported."
     glow: false
     item-flags:
       - HIDE_ATTRIBUTES
       - HIDE_UNBREAKABLE
       - HIDE_ENCHANTS
 
-  # ========== CHESTPLATE - CLICKABLE ENCHANT TOGGLE ==========
+  # ========== CHESTPLATE - UHC: ENCHANT/MATERIAL ==========
   chestplate:
     slot: 22
     material: NETHERITE_CHESTPLATE
@@ -79,8 +158,10 @@ items:
       - "&7Material: {chestplate_material}"
       - "&7Enchant: {chestplate_enchant}"
       - " "
-      - "&eClick to toggle enchant"
-      - "&7Protection ↔ Blast Protection"
+      - "{armor_primary_action}"
+      - "{armor_primary_cycle}"
+      - "{armor_secondary_action}"
+      - "{armor_secondary_cycle}"
     glow: false
     action: toggle_chestplate_enchant
     item-flags:
@@ -100,7 +181,7 @@ items:
       - "&7Changes: Helmet, Chestplate, Boots"
       - " "
       - "&eClick to toggle"
-      - "&7Netherite ↔ Diamond"
+      - "&7{armor_material_cycle}"
     glow: false
     action: toggle_armor
 
@@ -108,17 +189,17 @@ items:
   offhand:
     slot: 29
     material: TOTEM_OF_UNDYING
-    name: "&6&lOff Hand - Totems"
+    name: "{offhand_title}"
     lore:
-      - "&7Totem Count: &e{totem_count}"
+      - "{offhand_current}"
       - " "
-      - "&eClick to cycle count"
-      - "&72 → 4 → 8 → 16 → 32 → 64 → 99"
+      - "{offhand_action}"
+      - "{offhand_cycle}"
     glow: false
     item-flags:
       - HIDE_ATTRIBUTES
 
-  # ========== LEGGINGS - ENCHANT TOGGLE ==========
+  # ========== LEGGINGS - UHC: ENCHANT/MATERIAL ==========
   leggings:
     slot: 31
     material: NETHERITE_LEGGINGS
@@ -127,8 +208,10 @@ items:
       - "&7Material: {leggings_material}"
       - "&7Enchant: {leggings_enchant}"
       - " "
-      - "&eClick to toggle enchant"
-      - "&7Protection ↔ Blast Protection"
+      - "{armor_primary_action}"
+      - "{armor_primary_cycle}"
+      - "{armor_secondary_action}"
+      - "{armor_secondary_cycle}"
     glow: false
     action: toggle_leggings_enchant
     item-flags:
@@ -146,11 +229,26 @@ items:
       - "&7Current: {leggings_material}"
       - " "
       - "&eClick to toggle"
-      - "&7Netherite ↔ Diamond"
+      - "&7{leggings_material_cycle}"
     glow: false
     action: toggle_leggings_material
 
-  # ========== BOOTS - CLICKABLE ENCHANT TOGGLE ==========
+  mace_elytra:
+    slot: 35
+    material: ELYTRA
+    name: "&6&lMace Elytra"
+    lore:
+      - "&7Unbreaking: {mace_elytra_unbreaking}"
+      - " "
+      - "&eClick to toggle Unbreaking III"
+    glow: false
+    action: toggle_mace_elytra
+    item-flags:
+      - HIDE_ATTRIBUTES
+      - HIDE_UNBREAKABLE
+      - HIDE_ENCHANTS
+
+  # ========== BOOTS - UHC: ENCHANT/MATERIAL ==========
   boots:
     slot: 40
     material: NETHERITE_BOOTS
@@ -159,8 +257,10 @@ items:
       - "&7Material: {boots_material}"
       - "&7Enchant: {boots_enchant}"
       - " "
-      - "&eClick to toggle enchant"
-      - "&7Protection ↔ Blast Protection"
+      - "{armor_primary_action}"
+      - "{armor_primary_cycle}"
+      - "{armor_secondary_action}"
+      - "{armor_secondary_cycle}"
     glow: false
     action: toggle_boots_enchant
     item-flags:
@@ -168,6 +268,21 @@ items:
       - HIDE_UNBREAKABLE
       - HIDE_ENCHANTS
       - HIDE_ARMOR_TRIM
+
+  restore_kit:
+    slot: 44
+    material: CHEST
+    name: "&a&lRestore {restore_kit_name}"
+    lore:
+      - "&7Restore the complete default {restore_kit_name}"
+      - "&7and all finite combat resources."
+      - " "
+      - "&eClick to restore"
+    glow: false
+    action: restore_mode_kit
+    sound: ENTITY_PLAYER_HURT
+    sound-volume: 0.3
+    sound-pitch: 1.15
 
   # ========== NAVIGATION ==========
   back:

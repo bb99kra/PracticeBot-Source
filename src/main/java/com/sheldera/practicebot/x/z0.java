@@ -1,20 +1,16 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
 package com.sheldera.practicebot.x;
 
-import org.bukkit.event.entity.EntityDamageEvent.DamageCause;
+import java.util.Iterator;
 
-// $VF: synthetic class
-class z0 {
-   static final int[] rq = new int[DamageCause.values().length];
+public interface z0<V, E>
+extends Iterator<V> {
+    public V ak();
 
-   static {
-      try {
-         rq[DamageCause.ENTITY_ATTACK.ordinal()] = 1;
-      } catch (NoSuchFieldError var2) {
-      }
+    public E bj();
 
-      try {
-         rq[DamageCause.ENTITY_SWEEP_ATTACK.ordinal()] = 2;
-      } catch (NoSuchFieldError var1) {
-      }
-   }
+    public E bi();
 }
+

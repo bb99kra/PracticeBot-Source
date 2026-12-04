@@ -1,42 +1,88 @@
+/*
+ * Decompiled with CFR 0.152.
+ * 
+ * Could not load the following classes:
+ *  org.bukkit.Location
+ *  org.bukkit.NamespacedKey
+ */
 package com.sheldera.practicebot.api.bot;
 
+import com.sheldera.practicebot.api.bot.PracticeBotStateSnapshot;
+import com.sheldera.practicebot.api.bot.PracticeBotTargetSnapshot;
 import com.sheldera.practicebot.api.cpvp.CpvpSettingsUpdateRequest;
+import com.sheldera.practicebot.api.inventory.PracticeBotInventorySnapshot;
+import com.sheldera.practicebot.api.inventory.PracticeBotInventoryUpdateRequest;
+import com.sheldera.practicebot.api.mace.MaceSettingsSnapshot;
+import com.sheldera.practicebot.api.mace.MaceSettingsUpdateRequest;
 import com.sheldera.practicebot.api.metadata.PracticeBotMetadataType;
 import com.sheldera.practicebot.api.metadata.PracticeBotMetadataValue;
 import com.sheldera.practicebot.api.template.BotTemplateView;
+import com.sheldera.practicebot.api.uhc.UhcSettingsSnapshot;
+import com.sheldera.practicebot.api.uhc.UhcSettingsUpdateRequest;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
+import java.util.concurrent.CompletableFuture;
+import org.bukkit.Location;
 import org.bukkit.NamespacedKey;
 
 public interface PracticeBotHandle {
-   UUID getNpcUuid();
+    public UUID getNpcUuid();
 
-   Optional<UUID> getEntityUuid();
+    public Optional<UUID> getEntityUuid();
 
-   boolean isActive();
+    default public CompletableFuture<Boolean> teleportAsync(Location location) {
+        return CompletableFuture.failedFuture(new UnsupportedOperationException("Teleportation is not supported by this handle implementation."));
+    }
 
-   PracticeBotStateSnapshot getStateSnapshot();
+    public boolean isActive();
 
-   Optional<PracticeBotTargetSnapshot> getCurrentTarget();
+    public PracticeBotStateSnapshot getStateSnapshot();
 
-   Optional<BotTemplateView> getCurrentTemplate();
+    public Optional<PracticeBotTargetSnapshot> getCurrentTarget();
 
-   void despawn();
+    public Optional<BotTemplateView> getCurrentTemplate();
 
-   void setTarget(UUID var1);
+    public void despawn();
 
-   void clearTarget();
+    public void setTarget(UUID var1);
 
-   PracticeBotHandle updateCpvpSettings(CpvpSettingsUpdateRequest var1);
+    public void clearTarget();
 
-   void setMetadata(NamespacedKey var1, PracticeBotMetadataType var2, Object var3);
+    default public CompletableFuture<PracticeBotInventorySnapshot> getInventorySnapshotAsync() {
+        return CompletableFuture.failedFuture(new UnsupportedOperationException("Inventory access is not supported by this handle implementation."));
+    }
 
-   Optional<PracticeBotMetadataValue> getMetadata(NamespacedKey var1);
+    default public CompletableFuture<PracticeBotInventorySnapshot> updateInventoryAsync(PracticeBotInventoryUpdateRequest practiceBotInventoryUpdateRequest) {
+        return CompletableFuture.failedFuture(new UnsupportedOperationException("Inventory updates are not supported by this handle implementation."));
+    }
 
-   Map<NamespacedKey, PracticeBotMetadataValue> getMetadataSnapshot();
+    default public CompletableFuture<PracticeBotInventorySnapshot> resetInventoryAsync() {
+        return CompletableFuture.failedFuture(new UnsupportedOperationException("Inventory reset is not supported by this handle implementation."));
+    }
 
-   boolean hasMetadata(NamespacedKey var1);
+    public PracticeBotHandle updateCpvpSettings(CpvpSettingsUpdateRequest var1);
 
-   void removeMetadata(NamespacedKey var1);
+    public MaceSettingsSnapshot getMaceSettings();
+
+    public PracticeBotHandle updateMaceSettings(MaceSettingsUpdateRequest var1);
+
+    default public UhcSettingsSnapshot getUhcSettings() {
+        throw new UnsupportedOperationException("UHC settings are not supported by this handle implementation.");
+    }
+
+    default public PracticeBotHandle updateUhcSettings(UhcSettingsUpdateRequest uhcSettingsUpdateRequest) {
+        throw new UnsupportedOperationException("UHC settings are not supported by this handle implementation.");
+    }
+
+    public void setMetadata(NamespacedKey var1, PracticeBotMetadataType var2, Object var3);
+
+    public Optional<PracticeBotMetadataValue> getMetadata(NamespacedKey var1);
+
+    public Map<NamespacedKey, PracticeBotMetadataValue> getMetadataSnapshot();
+
+    public boolean hasMetadata(NamespacedKey var1);
+
+    public void removeMetadata(NamespacedKey var1);
 }
+

@@ -1,23 +1,63 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
 package com.sheldera.practicebot.x;
 
-record g(boolean ao, String ap, long aq) {
-   static g a(long var0) {
-      return new g(true, null, var0);
-   }
+import java.util.Arrays;
 
-   static g ab(String var0) {
-      return new g(false, var0, 0L);
-   }
+public class g<T> {
+    private long w;
+    private long[] u;
+    private T value;
 
-   public boolean x1() {
-      return this.ao;
-   }
+    public g(long l2, long[] lArray, T t2) {
+        this.w = l2;
+        this.u = lArray;
+        this.value = t2;
+    }
 
-   public String B() {
-      return this.ap;
-   }
+    public g(g<T> g2) {
+        this.w = g2.an();
+        this.u = Arrays.copyOf(g2.af(), g2.af().length);
+        this.value = g2.ag();
+    }
 
-   public long y0() {
-      return this.aq;
-   }
+    public long an() {
+        return this.w;
+    }
+
+    public long[] af() {
+        return this.u;
+    }
+
+    public T ag() {
+        return this.value;
+    }
+
+    protected void b(long l2, long[] lArray, T t2) {
+        this.w = l2;
+        this.u = lArray;
+        this.value = t2;
+    }
+
+    public void c(T t2) {
+        this.value = t2;
+    }
+
+    public String toString() {
+        return Long.toString(this.w);
+    }
+
+    public long ao() {
+        return this.an();
+    }
+
+    public T value() {
+        return this.ag();
+    }
+
+    public void e(long l2) {
+        this.w = l2;
+    }
 }
+

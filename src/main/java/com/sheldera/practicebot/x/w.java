@@ -1,165 +1,65 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
 package com.sheldera.practicebot.x;
 
-import org.bukkit.Material;
+import com.sheldera.practicebot.x.x;
+import java.util.Comparator;
 
-// $VF: synthetic class
-class w {
-   static final int[] s1 = new int[Material.values().length];
+public class w<T>
+extends x<T> {
+    public static final Comparator<w<?>> as = (w2, w3) -> {
+        double d2 = w2.ar - w3.ar;
+        return d2 > 0.0 ? 1 : (d2 < 0.0 ? -1 : 0);
+    };
+    private double ar;
 
-   static {
-      try {
-         s1[Material.WOODEN_SWORD.ordinal()] = 1;
-      } catch (NoSuchFieldError var31) {
-      }
+    public w(double[] dArray, T t2, double d2) {
+        super(dArray, t2);
+        this.ar = d2;
+    }
 
-      try {
-         s1[Material.GOLDEN_SWORD.ordinal()] = 2;
-      } catch (NoSuchFieldError var30) {
-      }
+    public w(x<T> x2, double d2) {
+        super(x2);
+        this.ar = d2;
+    }
 
-      try {
-         s1[Material.STONE_SWORD.ordinal()] = 3;
-      } catch (NoSuchFieldError var29) {
-      }
+    public w(w<T> w2) {
+        super(w2);
+        this.ar = w2.bb();
+    }
 
-      try {
-         s1[Material.IRON_SWORD.ordinal()] = 4;
-      } catch (NoSuchFieldError var28) {
-      }
+    public void a(double[] dArray, T t2, double d2) {
+        System.arraycopy(dArray, 0, this.bc(), 0, this.bc().length);
+        this.a(t2, d2);
+    }
 
-      try {
-         s1[Material.DIAMOND_SWORD.ordinal()] = 5;
-      } catch (NoSuchFieldError var27) {
-      }
+    public void a(x<T> x2, double d2) {
+        super.c(x2.ag());
+        System.arraycopy(x2.bc(), 0, this.bc(), 0, this.bc().length);
+        this.ar = d2;
+    }
 
-      try {
-         s1[Material.NETHERITE_SWORD.ordinal()] = 6;
-      } catch (NoSuchFieldError var26) {
-      }
+    public void a(T t2, double d2) {
+        super.c(t2);
+        this.ar = d2;
+    }
 
-      try {
-         s1[Material.WOODEN_AXE.ordinal()] = 7;
-      } catch (NoSuchFieldError var25) {
-      }
+    public void clear() {
+        this.ar = Double.MAX_VALUE;
+    }
 
-      try {
-         s1[Material.GOLDEN_AXE.ordinal()] = 8;
-      } catch (NoSuchFieldError var24) {
-      }
+    public double bb() {
+        return this.ar;
+    }
 
-      try {
-         s1[Material.STONE_AXE.ordinal()] = 9;
-      } catch (NoSuchFieldError var23) {
-      }
+    public void b(double d2) {
+        this.ar = d2;
+    }
 
-      try {
-         s1[Material.IRON_AXE.ordinal()] = 10;
-      } catch (NoSuchFieldError var22) {
-      }
-
-      try {
-         s1[Material.DIAMOND_AXE.ordinal()] = 11;
-      } catch (NoSuchFieldError var21) {
-      }
-
-      try {
-         s1[Material.NETHERITE_AXE.ordinal()] = 12;
-      } catch (NoSuchFieldError var20) {
-      }
-
-      try {
-         s1[Material.WOODEN_PICKAXE.ordinal()] = 13;
-      } catch (NoSuchFieldError var19) {
-      }
-
-      try {
-         s1[Material.GOLDEN_PICKAXE.ordinal()] = 14;
-      } catch (NoSuchFieldError var18) {
-      }
-
-      try {
-         s1[Material.STONE_PICKAXE.ordinal()] = 15;
-      } catch (NoSuchFieldError var17) {
-      }
-
-      try {
-         s1[Material.IRON_PICKAXE.ordinal()] = 16;
-      } catch (NoSuchFieldError var16) {
-      }
-
-      try {
-         s1[Material.DIAMOND_PICKAXE.ordinal()] = 17;
-      } catch (NoSuchFieldError var15) {
-      }
-
-      try {
-         s1[Material.NETHERITE_PICKAXE.ordinal()] = 18;
-      } catch (NoSuchFieldError var14) {
-      }
-
-      try {
-         s1[Material.WOODEN_SHOVEL.ordinal()] = 19;
-      } catch (NoSuchFieldError var13) {
-      }
-
-      try {
-         s1[Material.GOLDEN_SHOVEL.ordinal()] = 20;
-      } catch (NoSuchFieldError var12) {
-      }
-
-      try {
-         s1[Material.STONE_SHOVEL.ordinal()] = 21;
-      } catch (NoSuchFieldError var11) {
-      }
-
-      try {
-         s1[Material.IRON_SHOVEL.ordinal()] = 22;
-      } catch (NoSuchFieldError var10) {
-      }
-
-      try {
-         s1[Material.DIAMOND_SHOVEL.ordinal()] = 23;
-      } catch (NoSuchFieldError var9) {
-      }
-
-      try {
-         s1[Material.NETHERITE_SHOVEL.ordinal()] = 24;
-      } catch (NoSuchFieldError var8) {
-      }
-
-      try {
-         s1[Material.WOODEN_HOE.ordinal()] = 25;
-      } catch (NoSuchFieldError var7) {
-      }
-
-      try {
-         s1[Material.STONE_HOE.ordinal()] = 26;
-      } catch (NoSuchFieldError var6) {
-      }
-
-      try {
-         s1[Material.GOLDEN_HOE.ordinal()] = 27;
-      } catch (NoSuchFieldError var5) {
-      }
-
-      try {
-         s1[Material.IRON_HOE.ordinal()] = 28;
-      } catch (NoSuchFieldError var4) {
-      }
-
-      try {
-         s1[Material.DIAMOND_HOE.ordinal()] = 29;
-      } catch (NoSuchFieldError var3) {
-      }
-
-      try {
-         s1[Material.NETHERITE_HOE.ordinal()] = 30;
-      } catch (NoSuchFieldError var2) {
-      }
-
-      try {
-         s1[Material.TRIDENT.ordinal()] = 31;
-      } catch (NoSuchFieldError var1) {
-      }
-   }
+    @Override
+    public String toString() {
+        return super.toString() + " dist=" + this.ar;
+    }
 }
+

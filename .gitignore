@@ -1,8 +1,9 @@
 target/
 *.class
-*.log
 .idea/
 *.iml
-.settings/
-.classpath
 .project
+.classpath
+.settings/
+.DS_Store
+*.log

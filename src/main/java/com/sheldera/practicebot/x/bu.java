@@ -1,14 +1,14 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
 package com.sheldera.practicebot.x;
 
-import java.util.UUID;
-import org.bukkit.Material;
+import java.util.Iterator;
 
-record bu(UUID gZ, Material ha) {
-   public UUID dA() {
-      return this.gZ;
-   }
+public interface bu
+extends Iterator<long[]> {
+    public boolean B();
 
-   public Material dB() {
-      return this.ha;
-   }
+    public long[] ai();
 }
+

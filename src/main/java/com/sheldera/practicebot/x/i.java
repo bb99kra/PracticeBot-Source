@@ -1,65 +1,56 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
 package com.sheldera.practicebot.x;
 
-import com.destroystokyo.paper.event.entity.EntityKnockbackByEntityEvent;
-import com.sheldera.practicebot.BotTrait;
-import com.sheldera.practicebot.PracticeBotPlugin;
-import net.citizensnpcs.api.CitizensAPI;
-import net.citizensnpcs.api.npc.NPC;
-import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
-import org.bukkit.event.Listener;
+import com.sheldera.practicebot.x.ac;
+import com.sheldera.practicebot.x.j;
+import java.io.Externalizable;
+import java.io.ObjectInput;
+import java.io.ObjectOutput;
 
-public class i implements Listener {
-   private final PracticeBotPlugin av;
+public interface i {
+    public static final i aa = new j();
 
-   public i(PracticeBotPlugin var1) {
-      this.av = var1;
-   }
+    public Object g(Object var1);
 
-   @EventHandler(
-      priority = EventPriority.MONITOR
-   )
-   public void onEntityKnockback(EntityKnockbackByEntityEvent var1) {
-      if (this.av.isLicenseActive()) {
-         if (this.av.isCitizensReady()) {
-            if (CitizensAPI.getNPCRegistry().isNPC(var1.getEntity())) {
-               NPC var2 = CitizensAPI.getNPCRegistry().getNPC(var1.getEntity());
-               if (var2 != null && var2.hasTrait(BotTrait.class)) {
-                  BotTrait var3 = (BotTrait)var2.getTraitNullable(BotTrait.class);
-                  if (var3 != null) {
-                     if (var3.isEditorPreview()) {
-                        var1.setCancelled(true);
-                     } else if (var3.isFrozen()) {
-                        var3.clearKnockbackState();
-                        var3.inKnockback = false;
-                        var3.knockbackUntil = 0L;
-                        var2.getNavigator().cancelNavigation();
-                        var1.setCancelled(true);
-                     } else {
-                        long var4 = System.currentTimeMillis();
-                        var3.wasKnockedBack = true;
-                        var3.knockbackTime = var4;
-                        var3.setKnockback(300L);
-                        var2.getNavigator().cancelNavigation();
-                        if (var2.getEntity() instanceof Player var6) {
-                           this.a(var2, var6, var3);
-                        }
-                     }
-                  }
-               }
-            }
-         }
-      }
-   }
+    public Object a(Externalizable var1);
 
-   private void a(NPC var1, Player var2, BotTrait var3) {
-      if (var3.isCpvpEnabled()) {
-         this.av.getCrystalPvpModule().b(var1, var2, var3.getBehaviorTargetPlayer());
-      } else {
-         if (var3.isPvpEnabled()) {
-            this.av.getBotTickHandler().Z().a(var1, var2, var3.getBehaviorTargetPlayer());
-         }
-      }
-   }
+    public void b(Externalizable var1);
+
+    public String as();
+
+    public int at();
+
+    public int au();
+
+    public void av();
+
+    public void a(ac<?> var1, int var2);
+
+    public void a(ac<?> var1, int var2, int var3, Object var4);
+
+    public <T> ac<T> aw();
+
+    public void ax();
+
+    public static void a(Object[] objectArray, ObjectOutput objectOutput) {
+        objectOutput.writeShort(objectArray.length);
+        for (int i2 = 0; i2 < objectArray.length; ++i2) {
+            Object object = objectArray[i2];
+            int n2 = object != null ? (Integer)object : -1;
+            objectOutput.writeInt(n2);
+        }
+    }
+
+    public static Object[] a(ObjectInput objectInput) {
+        int n2 = objectInput.readShort();
+        Object[] objectArray = new Object[n2];
+        for (int i2 = 0; i2 < n2; ++i2) {
+            int n3 = objectInput.readInt();
+            objectArray[i2] = n3 == -1 ? null : Integer.valueOf(n3);
+        }
+        return objectArray;
+    }
 }
+

@@ -1,241 +1,81 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
 package com.sheldera.practicebot.x;
 
-import java.util.UUID;
-import org.bukkit.Location;
-import org.bukkit.util.Vector;
+import com.sheldera.practicebot.x.aq;
+import com.sheldera.practicebot.x.m0;
+import java.util.Arrays;
 
-public final class m1 {
-   public long kD = 0L;
-   public long kE = 0L;
-   public long kF = -1L;
-   public long kG = -1L;
-   public long kH = 0L;
-   public long kI = 0L;
-   public long kJ = 0L;
-   public long kK = 0L;
-   public long kL = 0L;
-   public long kM = 0L;
-   public long kN = 0L;
-   public long kO = 0L;
-   public long kP = 0L;
-   public long lastPathUpdate = 0L;
-   public long kQ = 0L;
-   public long kR = 0L;
-   public long lastGroundTime = 0L;
-   public long kS = 0L;
-   public double kT = 0.0;
-   public int airTicks = 0;
-   public int kU = 0;
-   public boolean inKnockback = false;
-   public long kV = 0L;
-   public Vector kW = null;
-   public long kX = 0L;
-   public long kY = 0L;
-   public boolean kZ = false;
-   public int la = 999;
-   public double lb = 20.0;
-   public Location lc = null;
-   public long ld = 0L;
-   public long le = 0L;
-   public long lf = 0L;
-   public UUID lg = null;
-   public int lh = 0;
-   public boolean li = true;
-   public UUID lj = null;
-   public boolean lk = false;
-   public long ll = 0L;
-   public long lm = 0L;
-   public int ln = 0;
-   public int lo = 0;
-   public long lp = 0L;
-   public boolean lq = false;
-   public boolean lr = false;
-   public boolean ls = false;
-   public volatile boolean lt = false;
-   public boolean lu = false;
-   public long lv = 0L;
-   public UUID lw = null;
-   public int lx = 0;
-   public boolean ly = false;
-   public volatile boolean lz = false;
-   public long lA = 0L;
-   public volatile boolean lB = false;
-   public long lC = 0L;
-   public UUID lD = null;
-   public bx lE = null;
-   public long lF = Long.MIN_VALUE;
-   public UUID lG = null;
-   public int lH = Integer.MIN_VALUE;
-   public int lI = Integer.MIN_VALUE;
-   public int lJ = Integer.MIN_VALUE;
-   public int lK = Integer.MIN_VALUE;
-   public int lL = Integer.MIN_VALUE;
-   public int lM = Integer.MIN_VALUE;
-   public long lN = Long.MIN_VALUE;
-   public long lO = Long.MIN_VALUE;
-   public long lP = Long.MIN_VALUE;
-   public int lQ = Integer.MIN_VALUE;
-   public int lR = Integer.MIN_VALUE;
-   public int lS = Integer.MIN_VALUE;
-   public Location lT = null;
-   public long lU = 0L;
-   public UUID lV = null;
-   public Location lW = null;
-   public long lX = 0L;
-   public long lY = 0L;
-   public long lZ = 0L;
-   public long ma = 0L;
-   public String mb = "";
-   public long mc = 0L;
-   public long md = 0L;
-   public long me = 0L;
-   public String mf = "";
-   public boolean mg = false;
-   public long mh = 0L;
-   public int mi = 0;
-   public long mj = 0L;
-   public boolean mk = false;
-   public long ml = 0L;
-   public Location mm = null;
-   public long mn = 0L;
-   public long mo = 0L;
-   public UUID mp = null;
-   public volatile boolean mq = false;
-   public long mr = 0L;
-   public long ms = 0L;
-   public long mt = 0L;
-   public long mu = 0L;
-   public long mv = 0L;
-   public Location mw = null;
-   public boolean mx = false;
-   public long my = 0L;
-   public long mz = 0L;
-   public long mA = 0L;
-   public Location mB = null;
-   public Location mC = null;
-   public long mD = 0L;
-   public Location mE = null;
-   public long mF = 0L;
-   public boolean mG = false;
-   public boolean mH = false;
-   public UUID mI = null;
-   public long mJ = 0L;
-   public long mK = 0L;
-   public double mL = Double.NaN;
-   public Location mM = null;
-   public Location mN = null;
-   public Vector mO = null;
-   public Location mP = null;
-   public long mQ = 0L;
-   public long mR = 0L;
-   public long mS = 0L;
-   public int mT = 0;
-   public long mU = 0L;
-   public long mV = 0L;
-   public long mW = 0L;
-   public long mX = 0L;
-   public bw mY = null;
-   public long mZ = Long.MIN_VALUE;
-   public UUID na = null;
-   public int nb = Integer.MIN_VALUE;
-   public int nc = Integer.MIN_VALUE;
-   public int nd = Integer.MIN_VALUE;
-   public int ne = Integer.MIN_VALUE;
-   public int nf = Integer.MIN_VALUE;
-   public int ng = Integer.MIN_VALUE;
-   public boolean nh = false;
-   public boolean ni = false;
-   public boolean nj = false;
-   public long nk = Long.MIN_VALUE;
-   public UUID nl = null;
-   public int nm = Integer.MIN_VALUE;
-   public int nn = Integer.MIN_VALUE;
-   public int no = Integer.MIN_VALUE;
-   public int np = Integer.MIN_VALUE;
-   public int nq = Integer.MIN_VALUE;
-   public int nr = Integer.MIN_VALUE;
-   public long ns = Long.MIN_VALUE;
-   public long nt = Long.MIN_VALUE;
-   public long nu = Long.MIN_VALUE;
-   public Location nv = null;
-   public Location nw = null;
-   public double nx = -999.0;
-   public String ny = null;
-   public boolean nz = false;
-   public UUID nA = null;
-   public Location nB = null;
-   public long nC = 0L;
-   public long nD = 0L;
-   public float nE = 1.0F;
-   public double nF = Double.NaN;
-   public long nG = Long.MIN_VALUE;
-   public UUID nH = null;
-   public int nI = Integer.MIN_VALUE;
-   public int nJ = Integer.MIN_VALUE;
-   public int nK = Integer.MIN_VALUE;
-   public int nL = Integer.MIN_VALUE;
-   public int nM = Integer.MIN_VALUE;
-   public int nN = Integer.MIN_VALUE;
-   public boolean nO = false;
-   public long nP = Long.MIN_VALUE;
-   public UUID nQ = null;
-   public int nR = Integer.MIN_VALUE;
-   public int nS = Integer.MIN_VALUE;
-   public int nT = Integer.MIN_VALUE;
-   public int nU = Integer.MIN_VALUE;
-   public int nV = Integer.MIN_VALUE;
-   public int nW = Integer.MIN_VALUE;
-   public boolean nX = false;
-   public long nY = Long.MIN_VALUE;
-   public UUID nZ = null;
-   public int oa = Integer.MIN_VALUE;
-   public int ob = Integer.MIN_VALUE;
-   public int oc = Integer.MIN_VALUE;
-   public int od = Integer.MIN_VALUE;
-   public int oe = Integer.MIN_VALUE;
-   public int of = Integer.MIN_VALUE;
-   public boolean og = false;
-   public long oh = 0L;
-   public Location oi = null;
-   public long oj = 0L;
-   public long ok = 0L;
-   public double ol = 0.0;
-   public boolean om = false;
-   public long on = 0L;
-   public int oo = 0;
-   public Location op = null;
-   public long oq = 0L;
-   public int or = 0;
-   public boolean os = false;
-   public long ot = 0L;
-   public long ou = 0L;
-   public long ov = 0L;
-   public boolean ow = false;
-   public long ox = 0L;
-   public boolean oy = true;
-   public UUID oz = null;
-   public long oA = 0L;
-   public Location oB = null;
-   public boolean oC = false;
-   public long oD = 0L;
-   public long oE = 0L;
-   public long oF = 0L;
-   public boolean oG = false;
-   public long oH = 0L;
-   public boolean oI = false;
-   public Vector oJ = null;
-   public Location oK = null;
-   public long oL = 0L;
-   public int oM = 0;
-   public double oN = 0.0;
-   public Location oO = null;
-   public long oP = 0L;
-   public boolean overheadOrbitClockwise = true;
-   public long overheadAvoidLockUntil = 0L;
-   public Vector oQ = null;
-   public long oR = 0L;
-   public long oS = 0L;
-   public Vector oT = null;
-   public long oU = 0L;
-   public long oV = 0L;
+public class m1 {
+    private final int cI;
+    private final int cJ;
+    long[][][] cK;
+    int[] cL;
+    int[] cM;
+
+    m1(int n2, int n3) {
+        this.cI = n2;
+        this.cJ = n3;
+        this.cK = new long[n2 + 1][n3][];
+        this.cL = new int[n2 + 1];
+    }
+
+    /*
+     * WARNING - Removed try catching itself - possible behaviour change.
+     */
+    long[] w(int n2) {
+        if (n2 == 0) {
+            return m0.cz;
+        }
+        if (aq.j1) {
+            if (n2 > this.cI) {
+                return new long[n2];
+            }
+            m1 m12 = this;
+            synchronized (m12) {
+                int n3 = this.cL[n2];
+                if (n3 > 0) {
+                    int n4 = n2;
+                    this.cL[n4] = this.cL[n4] - 1;
+                    long[] lArray = this.cK[n2][n3 - 1];
+                    Arrays.fill(lArray, 0L);
+                    return lArray;
+                }
+            }
+        }
+        return new long[n2];
+    }
+
+    /*
+     * WARNING - Removed try catching itself - possible behaviour change.
+     */
+    void o(long[] lArray) {
+        if (aq.j1) {
+            int n2 = lArray.length;
+            if (n2 == 0 || n2 > this.cI) {
+                return;
+            }
+            m1 m12 = this;
+            synchronized (m12) {
+                int n3 = this.cL[n2];
+                if (n3 < this.cJ) {
+                    this.cK[n2][n3] = lArray;
+                    int n4 = n2;
+                    this.cL[n4] = this.cL[n4] + 1;
+                }
+            }
+        }
+    }
+
+    public String G() {
+        String string = "";
+        int n2 = 0;
+        for (int i2 = 0; i2 < this.cL.length; ++i2) {
+            string = string + "" + i2 + ":" + this.cL[i2] + " ";
+            n2 += i2 * this.cL[i2];
+        }
+        return string;
+    }
 }
+

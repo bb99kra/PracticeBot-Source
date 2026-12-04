@@ -1,75 +1,79 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
 package com.sheldera.practicebot.x;
 
-import org.bukkit.Material;
+import com.sheldera.practicebot.x.B;
+import com.sheldera.practicebot.x.D;
+import com.sheldera.practicebot.x.K;
+import com.sheldera.practicebot.x.af;
+import com.sheldera.practicebot.x.bu;
+import com.sheldera.practicebot.x.bv;
+import com.sheldera.practicebot.x.c1;
+import com.sheldera.practicebot.x.k1;
+import com.sheldera.practicebot.x.t;
+import com.sheldera.practicebot.x.y;
+import java.util.Iterator;
+import java.util.List;
 
-// $VF: synthetic class
-class bt {
-   static final int[] gY = new int[Material.values().length];
+public abstract class bt {
+    public static bt p(int n2) {
+        return new c1(n2);
+    }
 
-   static {
-      try {
-         gY[Material.NETHERITE_SWORD.ordinal()] = 1;
-      } catch (NoSuchFieldError var13) {
-      }
+    public bt() {
+        this.x1();
+    }
 
-      try {
-         gY[Material.DIAMOND_SWORD.ordinal()] = 2;
-      } catch (NoSuchFieldError var12) {
-      }
+    protected final void x1() {
+    }
 
-      try {
-         gY[Material.IRON_SWORD.ordinal()] = 3;
-      } catch (NoSuchFieldError var11) {
-      }
+    public abstract int size();
 
-      try {
-         gY[Material.MACE.ordinal()] = 4;
-      } catch (NoSuchFieldError var10) {
-      }
+    public final void y0() {
+        System.out.println("Tree quality");
+        System.out.println("============");
+        System.out.println(this.y1());
+    }
 
-      try {
-         gY[Material.OBSIDIAN.ordinal()] = 5;
-      } catch (NoSuchFieldError var9) {
-      }
+    public abstract D y1();
 
-      try {
-         gY[Material.END_CRYSTAL.ordinal()] = 6;
-      } catch (NoSuchFieldError var8) {
-      }
+    public void a(bv bv2) {
+        bv2.a(this);
+    }
 
-      try {
-         gY[Material.RESPAWN_ANCHOR.ordinal()] = 7;
-      } catch (NoSuchFieldError var7) {
-      }
+    protected final int q(int n2) {
+        return (int)(8.0 * Math.ceil((double)n2 / 8.0));
+    }
 
-      try {
-         gY[Material.GOLDEN_APPLE.ordinal()] = 8;
-      } catch (NoSuchFieldError var6) {
-      }
+    public abstract boolean b(long ... var1);
 
-      try {
-         gY[Material.NETHERITE_PICKAXE.ordinal()] = 9;
-      } catch (NoSuchFieldError var5) {
-      }
+    public abstract boolean c(long ... var1);
 
-      try {
-         gY[Material.DIAMOND_PICKAXE.ordinal()] = 10;
-      } catch (NoSuchFieldError var4) {
-      }
+    protected final void a(K k2, long[] lArray) {
+        k2.c(k1.e(lArray, this.A()));
+    }
 
-      try {
-         gY[Material.IRON_PICKAXE.ordinal()] = 11;
-      } catch (NoSuchFieldError var3) {
-      }
+    public abstract boolean f(long ... var1);
 
-      try {
-         gY[Material.ENDER_PEARL.ordinal()] = 12;
-      } catch (NoSuchFieldError var2) {
-      }
+    public abstract String bl();
 
-      try {
-         gY[Material.GLOWSTONE.ordinal()] = 13;
-      } catch (NoSuchFieldError var1) {
-      }
-   }
+    public abstract String u();
+
+    public abstract Iterator<long[]> z0();
+
+    public abstract bu m(long[] var1, long[] var2);
+
+    public abstract int z1();
+
+    public abstract int A();
+
+    public abstract af<long[]> b(int var1, long ... var2);
+
+    public abstract boolean n(long[] var1, long[] var2);
+
+    public abstract List<t<Object>> e(long[] var1, long[] var2);
+
+    public abstract <R> List<R> a(long[] var1, long[] var2, int var3, y var4, B<R> var5);
 }
+

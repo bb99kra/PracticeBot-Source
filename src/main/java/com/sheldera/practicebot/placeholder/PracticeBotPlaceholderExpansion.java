@@ -1,162 +1,182 @@
+/*
+ * Decompiled with CFR 0.152.
+ * 
+ * Could not load the following classes:
+ *  me.clip.placeholderapi.expansion.PlaceholderExpansion
+ *  org.bukkit.World
+ *  org.bukkit.entity.Entity
+ *  org.bukkit.entity.LivingEntity
+ *  org.bukkit.entity.Player
+ */
 package com.sheldera.practicebot.placeholder;
 
-import com.sheldera.practicebot.BotTrait;
 import com.sheldera.practicebot.PracticeBotPlugin;
-import com.sheldera.practicebot.x.a;
+import com.sheldera.practicebot.x.nM;
+import com.sheldera.practicebot.x.nN;
+import com.sheldera.practicebot.x.ud;
+import com.sheldera.practicebot.x.uk;
 import java.util.Locale;
+import java.util.regex.Pattern;
 import me.clip.placeholderapi.expansion.PlaceholderExpansion;
-import net.citizensnpcs.api.CitizensAPI;
-import net.citizensnpcs.api.npc.NPC;
 import org.bukkit.World;
+import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 
-public final class PracticeBotPlaceholderExpansion extends PlaceholderExpansion {
-   private final PracticeBotPlugin plugin;
+public final class PracticeBotPlaceholderExpansion
+extends PlaceholderExpansion {
+    private static final Pattern TEMPLATE_KEY = Pattern.compile("[a-z0-9_-]+");
+    private final PracticeBotPlugin plugin;
 
-   public PracticeBotPlaceholderExpansion(PracticeBotPlugin var1) {
-      this.plugin = var1;
-   }
+    public PracticeBotPlaceholderExpansion(PracticeBotPlugin practiceBotPlugin) {
+        this.plugin = practiceBotPlugin;
+    }
 
-   public String getIdentifier() {
-      return "practicebot";
-   }
+    public String getIdentifier() {
+        return "practicebot";
+    }
 
-   public String getAuthor() {
-      return String.join(", ", this.plugin.getDescription().getAuthors());
-   }
+    public String getAuthor() {
+        return String.join((CharSequence)", ", this.plugin.getDescription().getAuthors());
+    }
 
-   public String getVersion() {
-      return this.plugin.getDescription().getVersion();
-   }
+    public String getVersion() {
+        return this.plugin.getDescription().getVersion();
+    }
 
-   public boolean persist() {
-      return true;
-   }
+    public boolean persist() {
+        return true;
+    }
 
-   public String onPlaceholderRequest(Player var1, String var2) {
-      if (var2 == null) {
-         return "";
-      } else {
-         String var3 = var2.toLowerCase(Locale.ROOT);
-
-         return switch (var3) {
+    public String onPlaceholderRequest(Player player, String string) {
+        if (string == null) {
+            return "";
+        }
+        String string2 = string.toLowerCase(Locale.ROOT);
+        String string3 = PracticeBotPlaceholderExpansion.extractTemplateKillKey(string2);
+        if (string3 != null) {
+            return String.valueOf(player == null || this.plugin.BK() == null ? 0L : this.plugin.BK().f(player.getUniqueId(), string3));
+        }
+        return switch (string2) {
             case "version" -> this.plugin.getDescription().getVersion();
-            case "citizens_ready" -> this.bool(this.plugin.isCitizensReady());
-            case "template_count" -> String.valueOf(this.plugin.getBotTemplateManager() == null ? 0 : this.plugin.getBotTemplateManager().gG().size());
+            case "citizens_ready" -> this.bool(this.plugin.Br());
+            case "template_count" -> String.valueOf(this.plugin.BJ() == null ? 0 : this.plugin.BJ().Qy().size());
             case "total_bots" -> String.valueOf(this.countBots(null, false));
             case "active_bots" -> String.valueOf(this.countBots(null, true));
-            case "normal_bots" -> String.valueOf(this.countBots(a.NORMAL, false));
-            case "cpvp_bots", "crystal_bots" -> String.valueOf(this.countBots(a.CPVP, false));
-            case "dummy_bots" -> String.valueOf(this.countBots(a.DUMMY, false));
-            case "player_has_bot" -> this.bool(this.findPlayerBot(var1) != null);
-            case "player_bot_name" -> this.playerBotName(var1);
-            case "player_bot_type" -> this.playerBotType(var1);
-            case "player_bot_target" -> this.playerBotTarget(var1);
-            case "player_bot_template" -> this.playerBotTemplate(var1);
-            case "player_bot_spawned" -> this.bool(this.isPlayerBotSpawned(var1));
-            case "player_bot_health" -> this.playerBotHealth(var1);
-            case "player_bot_world" -> this.playerBotWorld(var1);
+            case "normal_bots" -> String.valueOf(this.countBots(nN.NORMAL, false));
+            case "cpvp_bots", "crystal_bots" -> String.valueOf(this.countBots(nN.CPVP, false));
+            case "mace_bots" -> String.valueOf(this.countBots(nN.MACE, false));
+            case "cart_bots" -> String.valueOf(this.countBots(nN.CART, false));
+            case "uhc_bots" -> String.valueOf(this.countBots(nN.UHC, false));
+            case "dummy_bots" -> String.valueOf(this.countBots(nN.DUMMY, false));
+            case "player_has_bot" -> this.bool(this.findPlayerBot(player) != null);
+            case "player_bot_name" -> this.playerBotName(player);
+            case "player_bot_type" -> this.playerBotType(player);
+            case "player_bot_target" -> this.playerBotTarget(player);
+            case "player_bot_template" -> this.playerBotTemplate(player);
+            case "player_bot_spawned" -> this.bool(this.isPlayerBotSpawned(player));
+            case "player_bot_health" -> this.playerBotHealth(player);
+            case "player_bot_world" -> this.playerBotWorld(player);
             default -> null;
-         };
-      }
-   }
+        };
+    }
 
-   private int countBots(a var1, boolean var2) {
-      if (this.plugin.isCitizensReady() && this.plugin.getBotManager() != null) {
-         int var3 = 0;
+    static String extractTemplateKillKey(String string) {
+        String string2;
+        if (string.startsWith("player_kills_")) {
+            string2 = string.substring("player_kills_".length());
+        } else if (string.startsWith("player_kill_")) {
+            string2 = string.substring("player_kill_".length());
+        } else {
+            return null;
+        }
+        return TEMPLATE_KEY.matcher(string2).matches() ? string2 : null;
+    }
 
-         for (NPC var5 : CitizensAPI.getNPCRegistry()) {
-            if (this.plugin.getBotManager().d(var5) && (!var2 || var5.isSpawned())) {
-               BotTrait var6 = (BotTrait)var5.getTraitNullable(BotTrait.class);
-               if (var6 != null && (var1 == null || var6.getBotType() == var1)) {
-                  var3++;
-               }
-            }
-         }
+    private int countBots(nN nN2, boolean bl2) {
+        if (!this.plugin.Br() || this.plugin.BE() == null) {
+            return 0;
+        }
+        int n2 = 0;
+        for (ud ud2 : uk.Oa()) {
+            nM nM2;
+            if (!this.plugin.BE().g(ud2) || bl2 && !ud2.nv() || (nM2 = ud2.ah(nM.class)) == null || nN2 != null && nM2.tp() != nN2) continue;
+            ++n2;
+        }
+        return n2;
+    }
 
-         return var3;
-      } else {
-         return 0;
-      }
-   }
+    private ud findPlayerBot(Player player) {
+        if (player == null || !this.plugin.Br() || this.plugin.BE() == null) {
+            return null;
+        }
+        for (ud ud2 : uk.Oa()) {
+            nM nM2;
+            if (!this.plugin.BE().g(ud2) || (nM2 = ud2.ah(nM.class)) == null || !nM2.ai(player)) continue;
+            return ud2;
+        }
+        return null;
+    }
 
-   private NPC findPlayerBot(Player var1) {
-      if (var1 != null && this.plugin.isCitizensReady() && this.plugin.getBotManager() != null) {
-         for (NPC var3 : CitizensAPI.getNPCRegistry()) {
-            if (this.plugin.getBotManager().d(var3)) {
-               BotTrait var4 = (BotTrait)var3.getTraitNullable(BotTrait.class);
-               if (var4 != null && var4.isOwner(var1)) {
-                  return var3;
-               }
-            }
-         }
+    private String playerBotName(Player player) {
+        ud ud2 = this.findPlayerBot(player);
+        return ud2 == null ? "None" : ud2.jx();
+    }
 
-         return null;
-      } else {
-         return null;
-      }
-   }
+    private String playerBotType(Player player) {
+        ud ud2 = this.findPlayerBot(player);
+        if (ud2 == null) {
+            return "NONE";
+        }
+        nM nM2 = ud2.ah(nM.class);
+        return nM2 == null ? "UNKNOWN" : nM2.tp().name();
+    }
 
-   private String playerBotName(Player var1) {
-      NPC var2 = this.findPlayerBot(var1);
-      return var2 == null ? "None" : var2.getName();
-   }
+    private String playerBotTarget(Player player) {
+        ud ud2 = this.findPlayerBot(player);
+        if (ud2 == null) {
+            return "None";
+        }
+        nM nM2 = ud2.ah(nM.class);
+        Player player2 = nM2 == null ? null : nM2.tJ();
+        return player2 == null ? "None" : player2.getName();
+    }
 
-   private String playerBotType(Player var1) {
-      NPC var2 = this.findPlayerBot(var1);
-      if (var2 == null) {
-         return "NONE";
-      } else {
-         BotTrait var3 = (BotTrait)var2.getTraitNullable(BotTrait.class);
-         return var3 == null ? "UNKNOWN" : var3.getBotType().name();
-      }
-   }
+    private String playerBotTemplate(Player player) {
+        ud ud2 = this.findPlayerBot(player);
+        if (ud2 == null || this.plugin.BE() == null) {
+            return "None";
+        }
+        String string = this.plugin.BE().y(ud2);
+        return string == null || string.isBlank() ? "None" : string;
+    }
 
-   private String playerBotTarget(Player var1) {
-      NPC var2 = this.findPlayerBot(var1);
-      if (var2 == null) {
-         return "None";
-      } else {
-         BotTrait var3 = (BotTrait)var2.getTraitNullable(BotTrait.class);
-         Player var4 = var3 == null ? null : var3.getBoundTargetPlayer();
-         return var4 == null ? "None" : var4.getName();
-      }
-   }
+    private boolean isPlayerBotSpawned(Player player) {
+        ud ud2 = this.findPlayerBot(player);
+        return ud2 != null && ud2.nv();
+    }
 
-   private String playerBotTemplate(Player var1) {
-      NPC var2 = this.findPlayerBot(var1);
-      if (var2 != null && this.plugin.getBotManager() != null) {
-         String var3 = this.plugin.getBotManager().o(var2);
-         return var3 != null && !var3.isBlank() ? var3 : "None";
-      } else {
-         return "None";
-      }
-   }
+    private String playerBotHealth(Player player) {
+        Entity entity;
+        ud ud2 = this.findPlayerBot(player);
+        if (ud2 == null || !ud2.nv() || !((entity = ud2.jw()) instanceof LivingEntity)) {
+            return "0";
+        }
+        LivingEntity livingEntity = (LivingEntity)entity;
+        return String.format(Locale.ROOT, "%.1f", Math.max(0.0, livingEntity.getHealth()));
+    }
 
-   private boolean isPlayerBotSpawned(Player var1) {
-      NPC var2 = this.findPlayerBot(var1);
-      return var2 != null && var2.isSpawned();
-   }
+    private String playerBotWorld(Player player) {
+        ud ud2 = this.findPlayerBot(player);
+        if (ud2 == null || !ud2.nv() || ud2.jw() == null) {
+            return "None";
+        }
+        World world = ud2.jw().getWorld();
+        return world == null ? "None" : world.getName();
+    }
 
-   private String playerBotHealth(Player var1) {
-      NPC var2 = this.findPlayerBot(var1);
-      return var2 != null && var2.isSpawned() && var2.getEntity() instanceof LivingEntity var3
-         ? String.format(Locale.ROOT, "%.1f", Math.max(0.0, var3.getHealth()))
-         : "0";
-   }
-
-   private String playerBotWorld(Player var1) {
-      NPC var2 = this.findPlayerBot(var1);
-      if (var2 != null && var2.isSpawned() && var2.getEntity() != null) {
-         World var3 = var2.getEntity().getWorld();
-         return var3 == null ? "None" : var3.getName();
-      } else {
-         return "None";
-      }
-   }
-
-   private String bool(boolean var1) {
-      return var1 ? "true" : "false";
-   }
+    private String bool(boolean bl2) {
+        return bl2 ? "true" : "false";
+    }
 }
+

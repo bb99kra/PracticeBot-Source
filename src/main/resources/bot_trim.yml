@@ -1,0 +1,47 @@
+# ==========================================================
+#  PracticeBot - Bot Armor Trim Configuration
+#
+#  Open the in-game editor with: /pbadmin trim
+#  Each bot mode has an independent armor trim profile.
+#  Changes apply to newly spawned bots and new templates;
+#  an existing bot keeps the trim already stored on its trait.
+# ==========================================================
+
+# Valid patterns include: coast, dune, eye, host, raiser, rib,
+# sentry, shaper, silence, snout, spire, tide, vex, ward,
+# wayfinder, wild, bolt and flow.
+#
+# Valid materials include: amethyst, copper, diamond, emerald,
+# gold, iron, lapis, netherite, quartz, redstone and resin.
+# Leave pattern or material empty to display no trim.
+
+bots:
+  normal:
+    helmet: { pattern: "", material: "" }
+    chest: { pattern: "", material: "" }
+    legs: { pattern: "", material: "" }
+    boots: { pattern: "", material: "" }
+
+  cpvp:
+    helmet: { pattern: "", material: "" }
+    chest: { pattern: "", material: "" }
+    legs: { pattern: "", material: "" }
+    boots: { pattern: "", material: "" }
+
+  mace:
+    helmet: { pattern: "", material: "" }
+    chest: { pattern: "", material: "" }
+    legs: { pattern: "", material: "" }
+    boots: { pattern: "", material: "" }
+
+  cart:
+    helmet: { pattern: "", material: "" }
+    chest: { pattern: "", material: "" }
+    legs: { pattern: "", material: "" }
+    boots: { pattern: "", material: "" }
+
+  uhc:
+    helmet: { pattern: "", material: "" }
+    chest: { pattern: "", material: "" }
+    legs: { pattern: "", material: "" }
+    boots: { pattern: "", material: "" }

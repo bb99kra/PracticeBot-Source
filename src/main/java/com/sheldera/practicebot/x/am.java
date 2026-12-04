@@ -1,35 +1,75 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
 package com.sheldera.practicebot.x;
 
-import org.bukkit.entity.Pose;
+import com.sheldera.practicebot.x.ak;
+import com.sheldera.practicebot.x.f0;
+import com.sheldera.practicebot.x.t;
+import com.sheldera.practicebot.x.z0;
 
-// $VF: synthetic class
-class am {
-   static final int[] bE = new int[Pose.values().length];
+public class am<T>
+implements z0<T, ak<T>> {
+    private final z0<T, ? extends t<T>> bu;
+    protected final f0 bv;
+    private final int bw;
+    private final ak<T> bx;
 
-   static {
-      try {
-         bE[Pose.SWIMMING.ordinal()] = 1;
-      } catch (NoSuchFieldError var5) {
-      }
+    protected am(z0<T, ? extends t<T>> z02, int n2, f0 f02) {
+        this.bu = z02;
+        this.bv = f02;
+        this.bw = n2;
+        this.bx = new ak<Object>(new double[n2], null);
+    }
 
-      try {
-         bE[Pose.FALL_FLYING.ordinal()] = 2;
-      } catch (NoSuchFieldError var4) {
-      }
+    @Override
+    public boolean hasNext() {
+        return this.bu.hasNext();
+    }
 
-      try {
-         bE[Pose.SPIN_ATTACK.ordinal()] = 3;
-      } catch (NoSuchFieldError var3) {
-      }
+    @Override
+    public T next() {
+        return this.ak();
+    }
 
-      try {
-         bE[Pose.SNEAKING.ordinal()] = 4;
-      } catch (NoSuchFieldError var2) {
-      }
+    public ak<T> c0() {
+        double[] dArray = new double[this.bw];
+        t<T> t2 = this.bu.bi();
+        this.bv.a(t2.ae(), dArray);
+        return new ak<T>(dArray, t2.ag());
+    }
 
-      try {
-         bE[Pose.SLEEPING.ordinal()] = 5;
-      } catch (NoSuchFieldError var1) {
-      }
-   }
+    public ak<T> c1() {
+        t<T> t2 = this.bu.bi();
+        this.bv.a(t2.ae(), this.bx.bc());
+        this.bx.c(t2.ag());
+        return this.bx;
+    }
+
+    public double[] d0() {
+        double[] dArray = new double[this.bw];
+        this.bv.a(this.bu.bi().ae(), dArray);
+        return dArray;
+    }
+
+    @Override
+    public T ak() {
+        return this.bu.ak();
+    }
+
+    @Override
+    public void remove() {
+        this.bu.remove();
+    }
+
+    @Override
+    public /* synthetic */ Object bi() {
+        return this.c1();
+    }
+
+    @Override
+    public /* synthetic */ Object bj() {
+        return this.c0();
+    }
 }
+

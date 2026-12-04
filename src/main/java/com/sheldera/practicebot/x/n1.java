@@ -1,560 +1,392 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
 package com.sheldera.practicebot.x;
 
-import com.sheldera.practicebot.BotTrait;
-import com.sheldera.practicebot.PracticeBotPlugin;
-import java.util.Set;
-import net.citizensnpcs.api.CitizensAPI;
-import net.citizensnpcs.api.npc.NPC;
-import org.bukkit.Bukkit;
-import org.bukkit.Sound;
-import org.bukkit.configuration.file.FileConfiguration;
-import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
-import org.bukkit.event.Listener;
-import org.bukkit.event.inventory.InventoryClickEvent;
-import org.bukkit.inventory.Inventory;
-import org.bukkit.inventory.InventoryHolder;
-import org.bukkit.inventory.ItemStack;
-import org.bukkit.inventory.meta.trim.TrimMaterial;
-import org.bukkit.inventory.meta.trim.TrimPattern;
+public class n1 {
+    private static final int cT = 4;
+    private static final int cU = 16;
+    private static final int cV = 15;
+    private static final long cW = 65535L;
+    private static final long cX = -65536L;
+    private static final int cY = 2;
+    static int cu = 0;
+    static int cv = 0;
+    static int cw = 0;
+    static int cx = 0;
+    static long cy = 0L;
 
-public class n1 implements Listener {
-   private final PracticeBotPlugin oX;
-   private final s1 oY;
-   private final o1 oZ;
-   private static final long pa = 200L;
-
-   public n1(PracticeBotPlugin var1) {
-      this.oX = var1;
-      this.oY = var1.getGuiManager();
-      this.oZ = var1.getGuiConfigManager();
-   }
-
-   @EventHandler(
-      priority = EventPriority.HIGHEST
-   )
-   public void onInventoryClick(InventoryClickEvent var1) {
-      if (var1.getWhoClicked() instanceof Player var2) {
-         Inventory var7 = var1.getInventory();
-         InventoryHolder var4 = var7.getHolder();
-         boolean var5 = var4 instanceof v1 || var4 instanceof u1 || var4 instanceof v0 || var4 instanceof u0 || var4 instanceof t1;
-         if (var5 && !this.oX.isLicenseActive()) {
-            var1.setCancelled(true);
-            var2.closeInventory();
-            var2.sendMessage(this.oX.licenseLockMessage());
-         } else if (this.oX.isCitizensReady()) {
-            if (var4 instanceof u1 || var4 instanceof u0 || var4 instanceof t1 || var4 instanceof v0) {
-               Bukkit.getScheduler().runTask(this.oX, () -> {
-                  try {
-                     var2.clearActiveItem();
-                  } catch (Exception var2x) {
-                  }
-               });
-            }
-
-            if (var4 instanceof v1) {
-               this.a(var1, var2);
-            } else if (var4 instanceof u1 var9) {
-               this.a(var1, var2, var9);
-            } else if (var4 instanceof v0 var8) {
-               this.a(var1, var2, var8);
-            } else if (var4 instanceof u0 var6) {
-               this.a(var1, var2, var6);
+    public static long a(short[] sArray, int n2, int n3) {
+        int n4 = n2 >>> 4;
+        int n5 = 16 - (n2 & 0xF);
+        long l2 = 0L;
+        int n6 = 0;
+        while (n6 < n3) {
+            long l3 = (1L << n5) - 1L;
+            if (n6 + n5 > n3) {
+                int n7 = n6 + n5 - n3;
+                long l4 = (1L << n7) - 1L;
+                n6 += 100000;
+                l2 <<= 16 - n7;
+                l2 |= ((long)sArray[n4] & (l3 &= l4 ^ 0xFFFFFFFFFFFFFFFFL)) >>> n7;
             } else {
-               if (var4 instanceof t1) {
-                  this.a(var1, var2, var7);
-               }
+                n6 += n5;
+                l2 <<= 16;
+                l2 |= (long)sArray[n4] & l3;
             }
-         }
-      }
-   }
+            n5 = 16;
+            ++n4;
+        }
+        return l2;
+    }
 
-   private void a(InventoryClickEvent var1, Player var2) {
-      var1.setCancelled(true);
-      int var3 = var1.getRawSlot();
-      if (var3 == 11) {
-         if (!var2.hasPermission("practicebot.spawn.normal") && !var2.hasPermission(this.oX.getConfigManager().bm())) {
-            var2.sendMessage(h.ac("no-permission"));
-         } else {
-            var2.closeInventory();
-            this.oX.getBotManager().a(var2, a.NORMAL);
-         }
-      } else if (var3 == 15) {
-         if (!var2.hasPermission("practicebot.spawn.cpvp") && !var2.hasPermission(this.oX.getConfigManager().bm())) {
-            var2.sendMessage(h.ac("no-permission"));
-         } else {
-            var2.closeInventory();
-            this.oX.getBotManager().a(var2, a.CPVP);
-         }
-      } else if (var3 == 22) {
-         var2.closeInventory();
-      }
-   }
-
-   private void a(InventoryClickEvent var1, Player var2, u1 var3) {
-      var1.setCancelled(true);
-      NPC var4 = CitizensAPI.getNPCRegistry().getById(var3.bL());
-      if (var4 == null) {
-         var2.closeInventory();
-      } else {
-         BotTrait var5 = (BotTrait)var4.getTraitNullable(BotTrait.class);
-         if (var5 == null) {
-            var2.closeInventory();
-         } else {
-            int var6 = var1.getRawSlot();
-            if (var6 >= 0 && var6 < var1.getInventory().getSize()) {
-               o0 var7 = this.oZ.eI();
-               String var8 = null;
-               if (var7 != null) {
-                  s0 var9 = var7.n(var6);
-                  if (var9 != null) {
-                     var8 = var9.fe();
-                  }
-               }
-
-               if (var8 != null) {
-                  boolean var12 = false;
-                  switch (var8) {
-                     case "close":
-                        var2.closeInventory();
-                        return;
-                     case "despawn":
-                        this.oX.getBotManager().a(var4, n.MANUAL);
-                        var2.closeInventory();
-                        var2.playSound(var2.getLocation(), Sound.ENTITY_GENERIC_EXPLODE, 0.3F, 1.5F);
-                        var2.sendMessage(h.ac("bot-despawned"));
-                        return;
-                     case "bot_inventory":
-                        this.oY.c(var2, var4, var5, true);
-                        return;
-                     case "pvp_settings":
-                        this.oY.b(var2, var4, var5, true);
-                        return;
-                     case "look":
-                        var5.setLookAtOwner(!var5.isLookAtOwner());
-                        if (var5.isLookAtOwner()) {
-                           var5.setFollowOwner(false);
-                           var5.setRandomWalk(false);
-                        }
-
-                        var12 = true;
-                        break;
-                     case "follow":
-                        var5.setFollowOwner(!var5.isFollowOwner());
-                        if (var5.isFollowOwner()) {
-                           var5.setLookAtOwner(false);
-                           var5.setRandomWalk(false);
-                           var5.setPvpEnabled(false);
-                        }
-
-                        var12 = true;
-                        break;
-                     case "random":
-                        var5.setRandomWalk(!var5.isRandomWalk());
-                        if (var5.isRandomWalk()) {
-                           var5.setLookAtOwner(false);
-                           var5.setFollowOwner(false);
-                           var5.setPvpEnabled(false);
-                        }
-
-                        var12 = true;
-                        break;
-                     case "hold_shield":
-                        if (var1.isRightClick()) {
-                           if (var5.isHoldShield()) {
-                              var5.setShieldInMainHand(!var5.isShieldInMainHand());
-                           }
-                        } else {
-                           var5.setHoldShield(!var5.isHoldShield());
-                           if (!var5.isHoldShield()) {
-                              var5.setUseShield(false);
-                              var5.setShieldInMainHand(false);
-                           }
-                        }
-
-                        var12 = true;
-                        break;
-                     case "use_shield":
-                        var5.setUseShield(!var5.isUseShield());
-                        if (var5.isUseShield()) {
-                           var5.setHoldShield(true);
-                        }
-
-                        var12 = true;
-                        break;
-                     case "resistance":
-                        var5.setResistance(!var5.isResistance());
-                        var12 = true;
-                     case "info":
-                  }
-
-                  if (var12) {
-                     this.oX.getBotManager().H().a(var4, var5);
-                     this.oX.getBotManager().b(var4, var5);
-                     this.oY.a(var2, var4, var5, false);
-                     var2.playSound(var2.getLocation(), Sound.UI_BUTTON_CLICK, 0.4F, 1.2F);
-                  }
-               }
+    public static void a(short[] sArray, int n2, int n3, long l2) {
+        int n4;
+        int n5 = n2 >>> 4;
+        int n6 = 16 - (n2 & 0xF);
+        for (int i2 = 0; i2 < n3; i2 += n4) {
+            long l3;
+            int n7;
+            long l4 = (1L << n6) - 1L;
+            n4 = n6;
+            if (i2 + n4 > n3) {
+                n7 = i2 + n6 - n3;
+                l3 = (1L << n7) - 1L;
+                l4 &= l3 ^ 0xFFFFFFFFFFFFFFFFL;
+                n4 -= n7;
             }
-         }
-      }
-   }
+            int n8 = n5;
+            sArray[n8] = (short)(sArray[n8] & (short)(l4 ^ 0xFFFFFFFFFFFFFFFFL));
+            n7 = n3 - (i2 + n6);
+            l3 = n7 > 0 ? l2 >>> n7 : l2 << -n7;
+            long l5 = (1L << n6) - 1L;
+            int n9 = n5++;
+            sArray[n9] = (short)(sArray[n9] | (short)(l3 &= l5));
+            n6 = 16;
+        }
+    }
 
-   private void a(InventoryClickEvent var1, Player var2, v0 var3) {
-      var1.setCancelled(true);
-      NPC var4 = CitizensAPI.getNPCRegistry().getById(var3.bL());
-      if (var4 == null) {
-         var2.closeInventory();
-      } else {
-         BotTrait var5 = (BotTrait)var4.getTraitNullable(BotTrait.class);
-         if (var5 == null) {
-            var2.closeInventory();
-         } else {
-            int var6 = var1.getRawSlot();
-            if (var6 >= 0 && var6 < var1.getInventory().getSize()) {
-               o0 var7 = this.oZ.eJ();
-               String var8 = null;
-               if (var7 != null) {
-                  s0 var9 = var7.n(var6);
-                  if (var9 != null) {
-                     var8 = var9.fe();
-                  }
-               }
+    public static void b(short[] sArray, int n2, int n3) {
+        if (n3 == 0) {
+            return;
+        }
+        if (n3 < 0) {
+            throw new IllegalArgumentException();
+        }
+        ++cx;
+        long l2 = System.currentTimeMillis();
+        int n4 = sArray.length * 16 - n2 - n3;
+        for (int i2 = 0; i2 < n4; ++i2) {
+            int n5 = sArray.length * 16 - n3 - i2 - 1;
+            int n6 = sArray.length * 16 - i2 - 1;
+            n1.a(sArray, n6, n1.a(sArray, n5));
+        }
+        long l3 = System.currentTimeMillis();
+        cy += l3 - l2;
+    }
 
-               if (var8 != null) {
-                  boolean var12 = false;
-                  switch (var8) {
-                     case "back":
-                        this.oY.a(var2, var4, var5, true);
-                        return;
-                     case "pvp_enabled":
-                        var5.setPvpEnabled(!var5.isPvpEnabled());
-                        if (var5.isPvpEnabled()) {
-                           var5.setLookAtOwner(false);
-                           var5.setFollowOwner(false);
-                           var5.setRandomWalk(false);
-                        }
-
-                        var12 = true;
-                        break;
-                     case "strafe":
-                        var5.setPvpStrafe(!var5.isPvpStrafe());
-                        var12 = true;
-                        break;
-                     case "wtap":
-                        var5.setPvpWTap(!var5.isPvpWTap());
-                        var12 = true;
-                        break;
-                     case "stap":
-                        var5.setPvpSTap(!var5.isPvpSTap());
-                        var5.sTapActive = false;
-                        var5.sTapDirection = null;
-                        var12 = true;
-                        break;
-                     case "crits":
-                        var5.setPvpCrits(!var5.isPvpCrits());
-                        var12 = true;
-                        break;
-                     case "shield_breaker":
-                        var5.setPvpShieldBreaker(!var5.isPvpShieldBreaker());
-                        var12 = true;
-                        break;
-                     case "retreat":
-                        var5.setPvpRetreat(!var5.isPvpRetreat());
-                        var12 = true;
-                        break;
-                     case "crystal_pvp":
-                        this.oX.getCrystalPvpGui().a(var2, var4, var5);
-                        return;
-                     case "reach":
-                        var5.setPvpReachMode((var5.getPvpReachMode() + 1) % 4);
-                        var12 = true;
-                        break;
-                     case "crit_chance":
-                        var5.setPvpCritChance((var5.getPvpCritChance() + 1) % 4);
-                        var12 = true;
-                        break;
-                     case "crit_speed":
-                        var5.setPvpCritSpeed((var5.getPvpCritSpeed() + 1) % 3);
-                        var12 = true;
-                        break;
-                     case "aggro":
-                        var5.setPvpAggression((var5.getPvpAggression() + 1) % 3);
-                        var12 = true;
-                     case "info":
-                        break;
-                     default:
-                        if (var8.startsWith("border_")) {
-                        }
-                  }
-
-                  if (var12) {
-                     this.oX.getBotManager().b(var4, var5);
-                     this.oY.b(var2, var4, var5, false);
-                     var2.playSound(var2.getLocation(), Sound.UI_BUTTON_CLICK, 0.4F, 1.2F);
-                  }
-               }
+    public static void c(short[] sArray, int n2, int n3) {
+        int n4;
+        if (n3 == 0) {
+            return;
+        }
+        if (n3 < 0) {
+            throw new IllegalArgumentException();
+        }
+        ++cx;
+        long l2 = System.currentTimeMillis();
+        int n5 = (int)Math.ceil((double)n3 / 16.0);
+        int n6 = n2 >> 4;
+        int n7 = sArray.length - (n6 + n5);
+        short s2 = sArray[sArray.length - n5];
+        if (n7 != 0) {
+            System.arraycopy(sArray, n6, sArray, n6 + n5, n7);
+            n4 = n5 * 16 - n3;
+            n1.d(sArray, n2 + n3, n4);
+            int n8 = 16 - n4;
+            n1.a(new short[]{s2}, 0, sArray, (sArray.length - 1) * 16 + n8, n4);
+        } else {
+            n4 = n2 & 0xF;
+            if (n2 + n3 < sArray.length * 16) {
+                int n9 = n2 + n3 & 0xF;
+                int n10 = 16 - n9;
+                n1.a(new short[]{s2}, n4, sArray, (sArray.length - 1) * 16 + n9, n10);
             }
-         }
-      }
-   }
+        }
+        long l3 = System.currentTimeMillis();
+        cy += l3 - l2;
+    }
 
-   private void a(InventoryClickEvent var1, Player var2, u0 var3) {
-      int var4 = var1.getRawSlot();
-      Inventory var5 = var1.getInventory();
-      if (var4 >= var5.getSize()) {
-         if (var1.isShiftClick()) {
-            var1.setCancelled(true);
-         }
-      } else {
-         var1.setCancelled(true);
-         long var6 = System.currentTimeMillis();
-         Long var8 = this.oX.getInventoryClickCooldown().get(var2.getUniqueId());
-         if (var8 == null || var6 - var8 >= 200L) {
-            this.oX.getInventoryClickCooldown().put(var2.getUniqueId(), var6);
-            NPC var9 = CitizensAPI.getNPCRegistry().getById(var3.bL());
-            if (var9 == null) {
-               var2.closeInventory();
+    public static void d(short[] sArray, int n2, int n3) {
+        if (n3 == 0) {
+            return;
+        }
+        if (n3 < 0) {
+            throw new IllegalArgumentException("nBits = " + n3);
+        }
+        n1.a(sArray, n2 + n3, sArray, n2, sArray.length * 16 - n2 - n3);
+    }
+
+    public static void a(short[] sArray, int n2, short[] sArray2, int n3) {
+        int n4 = sArray.length * 16 - n2;
+        n1.a(sArray, n2, sArray2, n3, n4);
+    }
+
+    public static void a(short[] sArray, int n2, short[] sArray2, int n3, int n4) {
+        int n5;
+        long l2;
+        if (n4 == 0) {
+            return;
+        }
+        boolean bl2 = false;
+        if (n2 < 0 || n3 < 0) {
+            throw new IllegalArgumentException("s=" + n2 + " t=" + n3);
+        }
+        if (n2 + n4 > sArray.length * 16 || n3 + n4 > sArray2.length * 16) {
+            throw new IllegalArgumentException("s=" + n2 + " t=" + n3 + " len=" + n4 + "  srcLen/trgLen = " + sArray.length + " / " + sArray2.length + " // " + 16);
+        }
+        long l3 = 0L;
+        int n6 = n2 >>> 4;
+        int n7 = 16 - (n2 & 0xF);
+        int n8 = n3 >>> 4;
+        int n9 = n3 & 0xF;
+        int n10 = 16 - (n3 & 0xF);
+        int n11 = 0;
+        int n12 = n4;
+        int n13 = 0;
+        int n14 = 0;
+        if (n7 != 16) {
+            l2 = (1L << n7) - 1L;
+            l3 |= (long)sArray[n6] & l2;
+            n11 = n7;
+            n13 = n7;
+            ++n6;
+            if (n13 > n12) {
+                l3 >>>= n13 - n12;
+                n13 = n12;
+                n11 = n12;
+            }
+        }
+        l2 = (1L << n10) - 1L;
+        l2 ^= 0xFFFFFFFFFFFFFFFFL;
+        int n15 = Math.min(n10, n4);
+        boolean bl3 = false;
+        boolean bl4 = false;
+        while (!bl3 || !bl4) {
+            if (n13 < n12) {
+                l3 <<= 16;
+                l3 |= (long)sArray[n6] & 0xFFFFL;
+                n11 += 16;
+                if ((n13 += 16) >= n12) {
+                    bl3 = true;
+                    if (n13 > n12) {
+                        n5 = n13 - n12;
+                        l3 >>>= n5;
+                        n13 -= n5;
+                        n11 -= n5;
+                    }
+                }
             } else {
-               BotTrait var10 = (BotTrait)var9.getTraitNullable(BotTrait.class);
-               if (var10 == null) {
-                  var2.closeInventory();
-               } else if (var4 >= 0) {
-                  o0 var11 = this.oZ.eK();
-                  String var12 = null;
-                  if (var11 != null) {
-                     s0 var13 = var11.n(var4);
-                     if (var13 != null) {
-                        var12 = var13.fe();
-                     }
-                  }
-
-                  if (var12 == null) {
-                     var12 = switch (var4) {
-                        case 13 -> "helmet";
-                        default -> null;
-                        case 20 -> "mainhand";
-                        case 22 -> "chestplate";
-                        case 24 -> "armor_toggle";
-                        case 29 -> "offhand";
-                        case 31 -> "leggings";
-                        case 33 -> "leggings_material";
-                        case 40 -> "boots";
-                        case 48 -> "back";
-                        case 50 -> "close";
-                     };
-                  }
-
-                  if (var12 != null) {
-                     boolean var17 = false;
-                     switch (var12) {
-                        case "close":
-                           ai var20 = this.oX.getCrystalPvpGui();
-                           if (var20 != null) {
-                              var20.c(var2.getUniqueId());
-                           }
-
-                           var2.closeInventory();
-                           return;
-                        case "back":
-                           ai var19 = this.oX.getCrystalPvpGui();
-                           if (var19 != null) {
-                              var19.c(var2.getUniqueId());
-                           }
-
-                           if (var10.getBotType() == a.CPVP) {
-                              this.oX.getCrystalPvpGui().a(var2, var9, var10);
-                           } else {
-                              this.oY.a(var2, var9, var10, true);
-                           }
-
-                           return;
-                        case "armor_toggle":
-                           var10.setArmorType(var10.getArmorType().equals("netherite") ? "diamond" : "netherite");
-                           var17 = true;
-                           break;
-                        case "helmet":
-                           var10.setHelmetEnchant(var10.getHelmetEnchant().equals("protection") ? "blast_protection" : "protection");
-                           var17 = true;
-                           break;
-                        case "chestplate":
-                           var10.setChestplateEnchant(var10.getChestplateEnchant().equals("protection") ? "blast_protection" : "protection");
-                           var17 = true;
-                           break;
-                        case "leggings":
-                           var10.setLeggingsEnchant(var10.getLeggingsEnchant().equals("protection") ? "blast_protection" : "protection");
-                           var17 = true;
-                           break;
-                        case "boots":
-                           var10.setBootsEnchant(var10.getBootsEnchant().equals("protection") ? "blast_protection" : "protection");
-                           var17 = true;
-                           break;
-                        case "leggings_material":
-                           var10.setLeggingsMaterial(var10.getLeggingsMaterial().equals("netherite") ? "diamond" : "netherite");
-                           var17 = true;
-                           break;
-                        case "mainhand":
-                           ItemStack var16 = var1.getCursor();
-                           if (var16 != null && !var16.getType().isAir() && this.oX.getBotManager().H().a(var16.getType())) {
-                              var10.setCustomMainHand(var16.clone());
-                              this.oX.getBotManager().H().a(var9, var10);
-                              var5.setItem(var4, this.oY.f(var10));
-                              var2.playSound(var2.getLocation(), Sound.BLOCK_NOTE_BLOCK_PLING, 0.5F, 2.0F);
-                           }
-                           break;
-                        case "offhand":
-                           var10.setTotemCount(this.oY.w(var10.getTotemCount()));
-                           var17 = true;
-                        case "info":
-                     }
-
-                     if (var17) {
-                        if (var10.isCpvpEnabled() && var9.isSpawned() && var9.getEntity() instanceof Player var14) {
-                           this.oX.getCrystalPvpModule().c(var14, var10);
-                        } else {
-                           this.oX.getBotManager().H().a(var9, var10);
-                        }
-
-                        this.oY.c(var2, var9, var10, false);
-                        var2.playSound(var2.getLocation(), Sound.UI_BUTTON_CLICK, 0.4F, 1.2F);
-                     }
-                  }
-               }
+                bl3 = true;
             }
-         }
-      }
-   }
-
-   private void a(InventoryClickEvent var1, Player var2, Inventory var3) {
-      int var4 = var1.getRawSlot();
-      if (var4 < 54 && var4 >= 0) {
-         ItemStack var5 = var1.getCursor();
-         FileConfiguration var6 = this.oX.getDefaultInvConfig();
-         Set var7 = Set.of(this.oY.fs(), this.oY.ft(), this.oY.fu(), this.oY.fv());
-         Set var8 = Set.of(this.oY.fw(), this.oY.fx(), this.oY.fy(), this.oY.fz());
-         if (var7.contains(var4)) {
-            var1.setCancelled(true);
-            String var13 = this.j(var4);
-            if (var1.isRightClick()) {
-               if (var13 != null) {
-                  var6.set(var13, null);
-                  this.oX.saveDefaultInventoryConfig();
-                  this.oY.a(var3);
-                  var2.playSound(var2.getLocation(), Sound.BLOCK_NOTE_BLOCK_BASS, 0.5F, 1.0F);
-                  var2.sendMessage("§a§l[PracticeBot] §7Trim pattern removed!");
-               }
-            } else if (var5 != null && !var5.getType().isAir()) {
-               TrimPattern var15 = this.oY.c(var5);
-               if (var15 != null && var13 != null) {
-                  String var17 = this.oX.getBotManager().H().a(var15);
-                  if (var17 != null) {
-                     var6.set(var13, var17);
-                     this.oX.saveDefaultInventoryConfig();
-                     this.oY.a(var3);
-                     var2.playSound(var2.getLocation(), Sound.BLOCK_NOTE_BLOCK_PLING, 0.5F, 2.0F);
-                     var2.sendMessage("§a§l[PracticeBot] §7Trim pattern set to: §f" + this.oY.f0(var17));
-                  }
-               } else {
-                  var2.sendMessage("§c§l[PracticeBot] §7That item is not a valid Smithing Template!");
-               }
+            if (n9 + n11 < 16) break;
+            long l4 = l3;
+            l4 >>>= n11 - n15;
+            if (n15 > n11) {
+                l4 = l3 << n15 - n11;
+                l2 = -1L << n15 - n11 ^ 0xFFFFFFFFFFFFFFFFL;
             }
-         } else if (!var8.contains(var4)) {
-            Set var12 = Set.of(this.oY.fA(), this.oY.fB(), this.oY.fC(), this.oY.fD());
-            if (var12.contains(var4) && var1.isShiftClick() && var1.isRightClick()) {
-               var1.setCancelled(true);
-               String var14 = this.l(var4);
-               String var16 = this.m(var4);
-               if (var14 != null && var16 != null) {
-                  var6.set(var14, null);
-                  var6.set(var16, null);
-                  this.oX.saveDefaultInventoryConfig();
-                  this.oY.a(var3);
-                  var2.playSound(var2.getLocation(), Sound.ENTITY_ITEM_BREAK, 0.5F, 1.0F);
-                  var2.sendMessage("§a§l[PracticeBot] §7Armor trim reset!");
-               }
-            } else if (var4 == this.oY.fE()) {
-               this.oX.saveDefaultInventoryConfig();
-               var2.closeInventory();
-               var2.sendMessage(h.ac("save-default-inventory"));
+            int n16 = n8;
+            sArray2[n16] = (short)(sArray2[n16] & (short)l2);
+            n10 = 16;
+            int n17 = n8++;
+            sArray2[n17] = (short)(sArray2[n17] | (short)(l4 &= 0xFFFFL));
+            l2 = 0L;
+            n11 -= n15;
+            n15 = 16;
+            ++n6;
+            if (n12 - (n14 += n15) > 16) continue;
+            bl4 = true;
+        }
+        if (n14 < n12) {
+            n5 = n12 - n14;
+            if (n14 == 0) {
+                l2 = 65535L >>> n5 | 0xFFFFFFFFFFFF0000L;
+                l2 >>>= 16 - n10;
+                l3 <<= n10 - n5;
             } else {
-               var1.setCancelled(true);
+                l2 = 65535L >>> n5;
+                l3 <<= 16 - n5;
             }
-         } else {
-            var1.setCancelled(true);
-            String var9 = this.k(var4);
-            if (var1.isRightClick()) {
-               if (var9 != null) {
-                  var6.set(var9, null);
-                  this.oX.saveDefaultInventoryConfig();
-                  this.oY.a(var3);
-                  var2.playSound(var2.getLocation(), Sound.BLOCK_NOTE_BLOCK_BASS, 0.5F, 1.0F);
-                  var2.sendMessage("§a§l[PracticeBot] §7Trim material removed!");
-               }
-            } else if (var5 != null && !var5.getType().isAir()) {
-               TrimMaterial var10 = this.oY.d(var5);
-               if (var10 != null && var9 != null) {
-                  String var11 = this.oX.getBotManager().H().a(var10);
-                  if (var11 != null) {
-                     var6.set(var9, var11);
-                     this.oX.saveDefaultInventoryConfig();
-                     this.oY.a(var3);
-                     var2.playSound(var2.getLocation(), Sound.BLOCK_NOTE_BLOCK_PLING, 0.5F, 2.0F);
-                     var2.sendMessage("§a§l[PracticeBot] §7Trim material set to: §f" + this.oY.f0(var11));
-                  }
-               } else {
-                  var2.sendMessage("§c§l[PracticeBot] §7That item is not a valid trim material!");
-               }
+            int n18 = n8;
+            sArray2[n18] = (short)(sArray2[n18] & (short)l2);
+            int n19 = n8;
+            sArray2[n19] = (short)(sArray2[n19] | (short)l3);
+        }
+    }
+
+    public static void b(short[] sArray, int n2, short[] sArray2, int n3, int n4) {
+        if (n4 == 0) {
+            return;
+        }
+        boolean bl2 = false;
+        if (n2 < 0 || n3 < 0) {
+            throw new IllegalArgumentException("s=" + n2 + " t=" + n3);
+        }
+        if (n2 + n4 > sArray.length * 16 || n3 + n4 > sArray2.length * 16) {
+            throw new IllegalArgumentException("s=" + n2 + " t=" + n3 + " len=" + n4);
+        }
+        long l2 = 0L;
+        int n5 = 16 - (n2 & 0xF);
+        int n6 = n3 & 0xF;
+        int n7 = 16 - (n3 & 0xF);
+        boolean bl3 = false;
+        int n8 = n4;
+        boolean bl4 = false;
+        boolean bl5 = false;
+        int n9 = n2 + n4 - 1 >>> 4;
+        int n10 = n3 + n4 - 1 >>> 4;
+        int n11 = n2 + n4 - 1 & 0xF;
+        int n12 = n3 + n4 - 1 & 0xF;
+        if (n11 != 15 && n11 + 1 - n8 >= 0) {
+            l2 = (long)sArray[n9] & 0xFFFFL;
+            long l3 = 65535L >>> n4 | 0xFFFFFFFFFFFF0000L;
+            l2 >>>= n12 - n11;
+            int n13 = n10;
+            sArray2[n13] = (short)(sArray2[n13] & (short)l3);
+            int n14 = n10;
+            sArray2[n14] = (short)(sArray2[n14] | (short)(l2 &= (l3 >>>= n12 + 1 - n4) ^ 0xFFFFFFFFFFFFFFFFL));
+            return;
+        }
+        throw new RuntimeException();
+    }
+
+    public static boolean a(short[] sArray, int n2) {
+        int n3 = n2 >>> 4;
+        return ((long)sArray[n3] & 1L << 15 - (n2 &= 0xF)) != 0L;
+    }
+
+    public static void a(short[] sArray, int n2, boolean bl2) {
+        int n3 = n2 >>> 4;
+        n2 &= 0xF;
+        if (bl2) {
+            int n4 = n3;
+            sArray[n4] = (short)(sArray[n4] | (short)(1L << 15 - n2));
+        } else {
+            int n5 = n3;
+            sArray[n5] = (short)(sArray[n5] & (short)(1L << 15 - n2 ^ 0xFFFFFFFFFFFFFFFFL));
+        }
+    }
+
+    public static int a(short[] sArray, int n2, int n3, int n4, int n5) {
+        int n6 = 0;
+        int n7 = n3 - 1;
+        while (n6 <= n7) {
+            int n8 = n6 + n7 >>> 1;
+            long l2 = n1.a(sArray, n8 * n5 + n2, n5);
+            if (l2 < (long)n4) {
+                n6 = n8 + 1;
+                continue;
             }
-         }
-      }
-   }
+            if (l2 > (long)n4) {
+                n7 = n8 - 1;
+                continue;
+            }
+            return n8;
+        }
+        return -(n6 + 1);
+    }
 
-   private String j(int var1) {
-      if (var1 == this.oY.fs()) {
-         return "helmet-trim-pattern";
-      } else if (var1 == this.oY.ft()) {
-         return "chest-trim-pattern";
-      } else if (var1 == this.oY.fu()) {
-         return "legs-trim-pattern";
-      } else {
-         return var1 == this.oY.fv() ? "boots-trim-pattern" : null;
-      }
-   }
+    public static int s(int n2) {
+        int n3 = n2 >>> 3;
+        if ((n3 >>>= 3) * 8 * 8 < n2) {
+            ++n3;
+        }
+        n3 <<= 3;
+        return n3 >>>= 1;
+    }
 
-   private String k(int var1) {
-      if (var1 == this.oY.fw()) {
-         return "helmet-trim-material";
-      } else if (var1 == this.oY.fx()) {
-         return "chest-trim-material";
-      } else if (var1 == this.oY.fy()) {
-         return "legs-trim-material";
-      } else {
-         return var1 == this.oY.fz() ? "boots-trim-material" : null;
-      }
-   }
+    public static short[] b(short[] sArray, int n2) {
+        short[] sArray2 = new short[n1.s(n2)];
+        System.arraycopy(sArray, 0, sArray2, 0, sArray.length);
+        ++cv;
+        return sArray2;
+    }
 
-   private String l(int var1) {
-      if (var1 == this.oY.fA()) {
-         return "helmet-trim-pattern";
-      } else if (var1 == this.oY.fB()) {
-         return "chest-trim-pattern";
-      } else if (var1 == this.oY.fC()) {
-         return "legs-trim-pattern";
-      } else {
-         return var1 == this.oY.fD() ? "boots-trim-pattern" : null;
-      }
-   }
+    public static short[] x(int n2) {
+        short[] sArray = new short[n1.s(n2)];
+        ++cu;
+        return sArray;
+    }
 
-   private String m(int var1) {
-      if (var1 == this.oY.fA()) {
-         return "helmet-trim-material";
-      } else if (var1 == this.oY.fB()) {
-         return "chest-trim-material";
-      } else if (var1 == this.oY.fC()) {
-         return "legs-trim-material";
-      } else {
-         return var1 == this.oY.fD() ? "boots-trim-material" : null;
-      }
-   }
+    public static short[] c(short[] sArray, int n2) {
+        if (n1.d(sArray, n2)) {
+            return sArray;
+        }
+        return n1.b(sArray, n2);
+    }
+
+    public static boolean d(short[] sArray, int n2) {
+        return sArray.length * 16 >= n2;
+    }
+
+    public static short[] e(short[] sArray, int n2) {
+        int n3 = n1.s(n2);
+        if (sArray.length == n3) {
+            return sArray;
+        }
+        if (sArray.length < n3) {
+            throw new IllegalStateException();
+        }
+        short[] sArray2 = new short[n3];
+        System.arraycopy(sArray, 0, sArray2, 0, n3);
+        ++cw;
+        return sArray2;
+    }
+
+    public static int a(short[] sArray) {
+        return sArray.length * 2;
+    }
+
+    public static int u(int n2) {
+        return n2 * 2;
+    }
+
+    public static String i(long l2) {
+        return n1.b(l2, 32);
+    }
+
+    public static String b(long l2, int n2) {
+        StringBuilder stringBuilder = new StringBuilder();
+        for (int i2 = 0; i2 < n2; ++i2) {
+            long l3 = 1L << n2 - i2 - 1;
+            if ((l2 & l3) != 0L) {
+                stringBuilder.append("1");
+            } else {
+                stringBuilder.append("0");
+            }
+            if ((i2 + 1) % 8 != 0 || i2 + 1 >= n2) continue;
+            stringBuilder.append('.');
+        }
+        return stringBuilder.toString();
+    }
+
+    public static String e(long[] lArray, int n2) {
+        StringBuilder stringBuilder = new StringBuilder();
+        for (long l2 : lArray) {
+            stringBuilder.append(n1.b(l2, n2));
+            stringBuilder.append(", ");
+        }
+        return stringBuilder.toString();
+    }
+
+    public static String b(short[] sArray) {
+        StringBuilder stringBuilder = new StringBuilder();
+        for (short s2 : sArray) {
+            stringBuilder.append(n1.b(s2, 16));
+            stringBuilder.append(", ");
+        }
+        return stringBuilder.toString();
+    }
 }
+

@@ -1,53 +1,31 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
 package com.sheldera.practicebot.x;
 
-import java.util.UUID;
+import com.sheldera.practicebot.x.ag;
+import com.sheldera.practicebot.x.aw;
+import com.sheldera.practicebot.x.f0;
 
-record ay(UUID eb, int ec, int ed, int ee, UUID ef, UUID eg, int eh, int ei, int ej, int ek, int el, int em) {
-   public UUID bN() {
-      return this.eb;
-   }
+public class ay<T>
+extends aw<T> {
+    private final long[] s1;
+    private final long[] t0;
+    private final ag<T> t1;
 
-   public int ce() {
-      return this.ec;
-   }
+    protected ay(ag<T> ag2, int n2, f0 f02) {
+        super(ag2, n2, f02);
+        this.t1 = ag2;
+        this.s1 = new long[n2 + 1];
+        this.t0 = new long[n2 + 1];
+    }
 
-   public int cf() {
-      return this.ed;
-   }
-
-   public int cg() {
-      return this.ee;
-   }
-
-   public UUID cO() {
-      return this.ef;
-   }
-
-   public UUID cJ() {
-      return this.eg;
-   }
-
-   public int cP() {
-      return this.eh;
-   }
-
-   public int cQ() {
-      return this.ei;
-   }
-
-   public int cR() {
-      return this.ej;
-   }
-
-   public int cK() {
-      return this.ek;
-   }
-
-   public int cL() {
-      return this.el;
-   }
-
-   public int cM() {
-      return this.em;
-   }
+    public void d(double[] dArray, double[] dArray2) {
+        this.p0.a(dArray, this.s1);
+        this.p0.a(dArray2, this.t0);
+        this.s1[this.p1] = Long.MIN_VALUE;
+        this.t0[this.p1] = Long.MAX_VALUE;
+        this.t1.f(this.s1, this.t0);
+    }
 }
+

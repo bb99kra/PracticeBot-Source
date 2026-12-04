@@ -1,29 +1,27 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
 package com.sheldera.practicebot.x;
 
-import java.util.UUID;
+import com.sheldera.practicebot.x.au;
 
-record at(UUID cz, int cA, int cB, int cC, int cD, int cE) {
-   public UUID bN() {
-      return this.cz;
-   }
+public class at<T>
+extends au<T> {
+    private double ar;
 
-   public int ce() {
-      return this.cA;
-   }
+    public at(double[] dArray, long l2, T t2, double d2) {
+        super(dArray, l2, t2);
+        this.ar = d2;
+    }
 
-   public int cf() {
-      return this.cB;
-   }
+    public void a(long l2, T t2, double d2) {
+        this.n1 = l2;
+        this.value = t2;
+        this.ar = d2;
+    }
 
-   public int cg() {
-      return this.cC;
-   }
-
-   public int ch() {
-      return this.cD;
-   }
-
-   public int ci() {
-      return this.cE;
-   }
+    public double bb() {
+        return this.ar;
+    }
 }
+

@@ -1,23 +1,10 @@
 # ==========================================================
-#  PracticeBot - PvP Combat Settings GUI Configuration
-#  
-#  This file controls the appearance and layout of the
-#  PvP combat settings menu.
-#
-#  COLOR FORMATS: &a (legacy), &#FF5555 (hex),
-#    rgb:255,85,85 (RGB), <gradient:#HEX1:#HEX2>text</gradient>
-#
-#  Size: 45 slots (5 rows of 9)
-#  
-#  ACTIONS (for reference):
-#  - toggle_pvp, toggle_strafe, toggle_wtap, toggle_stap
-#  - toggle_crits, toggle_shield_breaker
-#  - cycle_reach, cycle_crit_chance, cycle_crit_speed
-#  - cycle_combo, cycle_aggro, back
+#  PracticeBot - Normal PvP Combat Settings
 # ==========================================================
 
-title: "&c&lPvP Combat Settings"
-size: 27
+layout-revision: 4
+title: "&c&lNormal PvP Settings"
+size: 36
 
 filler:
   enabled: true
@@ -25,206 +12,174 @@ filler:
   name: " "
 
 items:
-
-  border_1:
-    slot: 0
-    material: RED_STAINED_GLASS_PANE
-    name: " "
-  border_2:
-    slot: 1
-    material: RED_STAINED_GLASS_PANE
-    name: " "
-  border_3:
-    slot: 2
-    material: RED_STAINED_GLASS_PANE
-    name: " "
-  border_4:
-    slot: 3
-    material: RED_STAINED_GLASS_PANE
-    name: " "
-  border_5:
-    slot: 5
-    material: RED_STAINED_GLASS_PANE
-    name: " "
-  border_6:
-    slot: 6
-    material: RED_STAINED_GLASS_PANE
-    name: " "
-  border_7:
-    slot: 7
-    material: RED_STAINED_GLASS_PANE
-    name: " "
-  border_8:
-    slot: 8
-    material: RED_STAINED_GLASS_PANE
-    name: " "
-
   info:
     slot: 4
     material: DIAMOND_SWORD
-    name: "&c&lPvP Combat Settings"
+    name: "&c&lNormal PvP Settings"
     lore:
-      - "&7Configure bot combat behavior."
+      - "&7Natural melee combat configuration"
       - " "
       - "&7PvP: {pvp_status}"
-      - "&7Strafe: {strafe_status}"
-      - "&7W-Tap: {wtap_status}"
-      - "&7S-Tap: {stap_status}"
-      - "&7Crits: {crit_status}"
-      - "&7Shield Breaker: {shield_breaker_status}"
-      - "&7Retreat: {retreat_status}"
-    glow: false
+      - "&7Movement: &fStrafe / W-Tap / S-Tap"
+      - "&7Golden Apple: {gapple_status} &8(&e{gapple_hearts} hearts&8)"
+      - "&7Potions: {potion_mode}"
     item-flags:
       - HIDE_ATTRIBUTES
+    action: info
 
   pvp_enabled:
-    slot: 9
+    slot: 10
     material: LIME_DYE
-    name: "&ePvP Enabled: {status}"
+    name: "&eNormal PvP: {status}"
     lore:
-      - "&7Enable combat AI."
+      - "&7Enable the normal combat AI."
       - " "
       - "&eClick to toggle"
-    glow: false
     action: toggle_pvp
 
   strafe:
-    slot: 10
-    material: LIME_DYE
+    slot: 11
+    material: RABBIT_FOOT
     name: "&eStrafe: {status}"
     lore:
-      - "&7Circle-strafe around target."
+      - "&7Circle-strafe around the target."
       - " "
       - "&eClick to toggle"
-    glow: false
     action: toggle_strafe
 
   wtap:
-    slot: 11
-    material: LIME_DYE
+    slot: 12
+    material: IRON_BOOTS
     name: "&eW-Tap: {status}"
     lore:
-      - "&7Sprint reset for extra KB."
+      - "&7Reset sprint for natural knockback."
       - " "
       - "&eClick to toggle"
-    glow: false
     action: toggle_wtap
 
   stap:
-    slot: 12
-    material: LIME_DYE
+    slot: 13
+    material: CHAINMAIL_BOOTS
     name: "&eS-Tap: {status}"
     lore:
-      - "&7Reduce KB when hit."
+      - "&7Step back during close exchanges."
       - " "
       - "&eClick to toggle"
-    glow: false
     action: toggle_stap
 
   crits:
-    slot: 13
-    material: LIME_DYE
+    slot: 14
+    material: NETHER_STAR
     name: "&eCritical Hits: {status}"
     lore:
-      - "&7Jump for crit damage."
+      - "&7Use timed falling critical hits."
       - " "
       - "&eClick to toggle"
-    glow: false
     action: toggle_crits
 
   shield_breaker:
-    slot: 14
-    material: LIME_DYE
+    slot: 15
+    material: NETHERITE_AXE
     name: "&eShield Breaker: {status}"
     lore:
-      - "&7Auto axe switch."
+      - "&7Switch to an axe against shields."
       - " "
       - "&eClick to toggle"
-    glow: false
+    item-flags:
+      - HIDE_ATTRIBUTES
     action: toggle_shield_breaker
 
   retreat:
-    slot: 15
-    material: LIME_DYE
+    slot: 16
+    material: FEATHER
     name: "&eRetreat: {status}"
     lore:
-      - "&7Move back after taking hits."
+      - "&7Create space after taking pressure."
       - " "
       - "&eClick to toggle"
-    glow: false
     action: toggle_retreat
 
   reach:
-    slot: 18
+    slot: 19
     material: ENDER_PEARL
     name: "&bReach: {value}"
     lore:
-      - " "
-      - "&72.0"
-      - "&f3.0"
-      - "&e3.5"
-      - "&c4.0"
+      - "&72.0  &f3.0  &e3.5  &c4.0"
       - " "
       - "&eClick to cycle"
-    glow: false
     action: cycle_reach
 
   crit_chance:
-    slot: 19
-    material: NETHER_STAR
+    slot: 20
+    material: AMETHYST_SHARD
     name: "&eCrit Chance: {value}"
     lore:
-      - " "
-      - "&a25%"
-      - "&e50%"
-      - "&675%"
-      - "&c100%"
+      - "&a25%  &e50%  &675%  &c100%"
       - " "
       - "&eClick to cycle"
-    glow: false
     action: cycle_crit_chance
 
   crit_speed:
-    slot: 20
+    slot: 21
     material: SUGAR
     name: "&dCrit Speed: {value}"
     lore:
-      - " "
-      - "&aSlow (~550ms delay)"
-      - "&eNormal (~120ms delay)"
-      - "&cFast (0ms, instant jumps)"
+      - "&aSlow  &eNormal  &cFast"
       - " "
       - "&eClick to cycle"
-    glow: false
     action: cycle_crit_speed
 
   aggro:
-    slot: 21
+    slot: 22
     material: BLAZE_POWDER
     name: "&cAggression: {value}"
     lore:
-      - " "
-      - "&aLow"
-      - "&eMedium"
-      - "&cHigh"
+      - "&aLow  &eMedium  &cHigh"
       - " "
       - "&eClick to cycle"
-    glow: false
     action: cycle_aggro
 
-  back:
-    slot: 26
-    material: ARROW
-    name: "&c« Back"
+  gapple_enabled:
+    slot: 23
+    material: GOLDEN_APPLE
+    name: "&6Golden Apple: {status}"
     lore:
-      - "&7Return to settings menu"
-    glow: false
+      - "&7Eat while slowly backpedaling."
+      - " "
+      - "&eClick to toggle"
+    action: toggle_gapple
+
+  gapple_health:
+    slot: 24
+    material: APPLE
+    name: "&cGapple Health: &f{gapple_hearts} hearts"
+    lore:
+      - "&7Eat at or below this health when enabled."
+      - " "
+      - "&7Range: &f1.0 - 10.0 hearts"
+      - "&eLeft-Click: &7+0.5 heart"
+      - "&eRight-Click: &7-0.5 heart"
+      - "&eShift-Click: &7Reset to 4.5"
+    action: adjust_gapple_health
+
+  potion_effects:
+    slot: 25
+    material: SPLASH_POTION
+    name: "&dPotion Set: {value}"
+    lore:
+      - "&7Auto-splash missing effects."
+      - " "
+      - "&7Modes: &cOff &8> &cSTR &8> &cSTR&7+&bSPD &8> &6All"
+      - " "
+      - "&eClick to cycle"
+    action: cycle_potion_effects
+
+  back:
+    slot: 31
+    material: BARRIER
+    name: "&c&lBack"
+    lore:
+      - "&7Return to bot settings."
     action: back
 
-# ==========================================================
-#  PLACEHOLDERS
-#  {pvp_status}, {strafe_status}, etc. - ON/OFF with color
-#  {color} - &a for ON, &c for OFF
-#  {status} - §aON or §cOFF
-#  {value} - Current mode value
-# ==========================================================
+# Placeholders: {status}, {value}, {gapple_status}, {gapple_hearts}, {potion_mode}

@@ -12,14 +12,18 @@
 #  Section rules:
 #    NORMAL templates use: general + settings + combat + inventory
 #    CPVP templates use:   general + inventory + cpvp
+#    MACE templates use:   general + inventory + mace
+#    CART templates use:   general + inventory + cart
+#    UHC templates use:    general + inventory + uhc
 #    DUMMY templates use:  general + settings + inventory
 #
 #  General fields:
 #    name                    Internal readable name.
 #    display-name            NPC name shown above the bot.
-#    skin-name               Minecraft account skin name. Empty = default/editor skin.
-#    bot-type                NORMAL, CPVP, or DUMMY.
+#    skin-name               Minecraft account skin name. Empty/AUTO = SHELDERA skin.
+#    bot-type                NORMAL, CPVP, MACE, CART, UHC, or DUMMY.
 #    allow-gui               Compatibility flag. Runtime template bots keep normal GUI closed.
+#    despawn-on-owner-world-change  Despawn on owner world change when this bot has an owner.
 #    target-binding          REQUIRED = target player needed, NONE = nearest player, BOT = nearest bot.
 #    death-mode              REMOVE = despawn after death, RESPAWN = respawn from this template.
 #    kill-mode               DESPAWN = despawn after killing target, RESPAWN = respawn, NONE = stay alive.
@@ -35,6 +39,11 @@
 #    resistance              Apply resistance behavior/effect where supported.
 #    frozen                  DUMMY only. Locks movement when true.
 #    shield-in-main-hand     Put shield in main hand instead of offhand.
+#    shield-reset.enabled                    Restore shield after durability break.
+#    shield-reset.delay-seconds              Delay before durability-broken shield returns.
+#    shield-reset.axe-stun-seconds           Time shield stays disabled after axe hit.
+#    shield-durability.unbreaking-3          Give shield Unbreaking III.
+#    shield-durability.unbreakable           Prevent durability break. Axe stun still works.
 #    pvp-enabled             NORMAL only. Enables melee PvP logic.
 #
 #  Combat fields for NORMAL:
@@ -48,12 +57,17 @@
 #    aggression              LOW, MEDIUM, or HIGH.
 #    crit-chance             25, 50, 75, or 100.
 #    crit-speed              SLOW, NORMAL, or FAST.
+#    gapple-enabled          Allow golden apple healing.
+#    gapple-health-hearts    Eat at or below this health, from 1.0 to 10.0 hearts.
+#    potion-mode             0 = off, 1 = Strength II, 2 = Strength II + Speed II, 3 = all + Fire Resistance.
 #
 #  Inventory fields for all template types:
 #    helmet/chestplate/leggings/boots-material  leather, copper, gold, chain, iron, diamond, netherite.
 #    helmet/chestplate/leggings/boots-enchant   protection, blast_protection, or none.
 #    offhand-type                               totem, shield, or none.
 #    totem-count                                Amount of totems to give when offhand uses totems.
+#    armor-durability.breakable                 Use normal Minecraft armor durability.
+#    armor-durability.unbreaking-3              Give armor Unbreaking III while still allowing it to break.
 #    main-hand.material                         Bukkit material name for custom weapon/item.
 #    main-hand.amount                           Stack amount.
 #    main-hand.unbreakable                      Makes the item unbreakable.
@@ -81,6 +95,62 @@
 #    reaction-hesitation-*                     Humanized hesitation chance and duration.
 #    crystal-miss-*                            Humanized crystal miss/pause chance and duration.
 #    non-urgent-pearl-restraint-chance-percent Chance to avoid non-urgent pearls.
+#
+#  MACE fields for MACE:
+#    enabled                          Must be true for Mace templates.
+#    skill-level                      0-3. Higher presets improve aim and confirmations.
+#    aggression                       0-3. Higher = more frequent attack commits.
+#    aim-success-chance-percent       Chance for clean mace aim confirmation.
+#    stun-slam-success-chance-percent Chance for axe disable into mace punish.
+#    breach-swap-success-chance-percent Chance for correct sword-to-Breach swap.
+#    pearl-wind-success-chance-percent Chance for successful Pearl + Wind air reset.
+#    use-ground-pop                   Allow Wind Charge takeoff from ground.
+#    use-pearls                       Allow Ender Pearl + Wind Charge air reset.
+#    use-elytra                       Allow temporary Elytra aerial mode.
+#    use-shield-defense               Allow main-hand shield timing.
+#    use-counter-slam                 Allow shield disable into stun slam.
+#    use-gapples                      Allow golden apple recovery.
+#    use-potions                      Allow Strength II and Speed II splash potions.
+#    use-axe-disable                  Allow axe shield disable.
+#    use-breach-swap                  Allow sword-to-Breach mace ground swap.
+#    use-wind-burst-chain             Allow Density/Wind Burst chain attempts.
+#    aerial-landing-chance-percent    Chance to naturally land instead of air reset.
+#    elytra-unbreaking-3              Give Elytra Unbreaking III.
+#
+#  CART fields for CART:
+#    enabled                          Compatibility field; Cart templates always enable combat.
+#    skill-level, aggression          0-3 professional execution/pressure profiles.
+#    place/ignite-*-percent           Legacy motor quality controls.
+#    use-pre-cart/pre-rail/insta-cart Enable the main legal bow sequences.
+#    use-crossbow/pearl/block/ledge/chain-cart Enable advanced techniques.
+#    *-frequency-percent              0-100 chance per eligible technique window.
+#    defensive-awareness[-percent]    Detect and react to hostile setup sequences.
+#    infinite-inventory               Replenish legal kit resources when enabled.
+#    adaptive-mind-games              Adapt mix selection to observed target habits.
+#    humanization-percent             Natural correlated timing/movement variation.
+#
+#  UHC fields for UHC:
+#    enabled                          Compatibility field; UHC templates always normalize to true.
+#    skill-level                      0-3. Controls perception, reactions and aim motor quality.
+#    aggression                       0-3. Controls entry pressure and reset frequency.
+#    bow-accuracy-percent             0-100. Chance of a clean correlated ranged release.
+#    use-bow                          Allow limited bow shots after disengaging.
+#    use-crossbow                     Allow preloading and crossbow reset/utility setups.
+#    use-lava                         Allow cue-based S-hold, web-lava and re-lava plays.
+#    use-water                        Allow recovery, water dunk and fall clutch plays.
+#    use-webs                         Allow predicted landing, head-web and web-drain plays.
+#    use-gapples                      Allow pre-gap and safe disengage healing.
+#    use-axe-disable                  Allow axe entries and shield momentum breaks.
+#    use-shield-stun                  Double-click after a crouch axe disable.
+#    web-trap-frequency-percent       0-100. Frequency of eligible cobweb captures.
+#    web-lava-combo-frequency-percent 0-100. Frequency of Web + Lava trap conversions.
+#    full-box-frequency-percent       Compatibility field; forced to 0 (FullBox disabled).
+#    melee-accuracy-percent           0-100. Humanized chance to commit an eligible melee hit.
+#    ranged-frequency-percent         0-100. Frequency of valid Bow/Crossbow windows.
+#    adaptive-mind-games              Adapt tactics to observed target habits.
+#    use-shield-defense               Allow timed defensive shield use.
+#    infinite-inventory               Replenish consumed UHC kit resources when enabled.
+#    rage-enabled                     Allow rare ten-second all-in pressure windows.
 # ==========================================================
 
 templates:
@@ -90,6 +160,7 @@ templates:
     display-name: "ArenaBot"
     bot-type: NORMAL
     allow-gui: false
+    despawn-on-owner-world-change: true
     target-binding: REQUIRED
     death-mode: RESPAWN
     kill-mode: DESPAWN
@@ -107,6 +178,13 @@ templates:
       resistance: false
       frozen: false
       shield-in-main-hand: false
+      shield-reset:
+        enabled: true
+        delay-seconds: 5.0
+        axe-stun-seconds: 5.0
+      shield-durability:
+        unbreaking-3: false
+        unbreakable: false
       pvp-enabled: true
 
     # NORMAL melee combat settings
@@ -121,6 +199,9 @@ templates:
       aggression: MEDIUM
       crit-chance: 75
       crit-speed: NORMAL
+      gapple-enabled: true
+      gapple-health-hearts: 4.5
+      potion-mode: 2
 
     # General equipment
     inventory:
@@ -134,6 +215,9 @@ templates:
       boots-enchant: protection
       offhand-type: totem
       totem-count: 64
+      armor-durability:
+        breakable: true
+        unbreaking-3: true
       main-hand:
         material: NETHERITE_SWORD
         amount: 1
@@ -161,12 +245,17 @@ templates:
     display-name: "CrystalBot"
     bot-type: CPVP
     allow-gui: false
+    despawn-on-owner-world-change: true
     target-binding: REQUIRED
     death-mode: RESPAWN
     kill-mode: DESPAWN
     respawn-delay-seconds: 5
     warm-up-seconds: 0
     skin-name: ""
+
+    # CPVP combat extras
+    combat:
+      shield-breaker: true
 
     # General equipment. CPVP behavior/combat is controlled by the cpvp section below.
     inventory:
@@ -180,6 +269,9 @@ templates:
       boots-enchant: protection
       offhand-type: totem
       totem-count: 64
+      armor-durability:
+        breakable: true
+        unbreaking-3: true
       trims:
         helmet:
           pattern: flow
@@ -223,12 +315,218 @@ templates:
       crystal-miss-max-ms: 210
       non-urgent-pearl-restraint-chance-percent: 18
 
+  arena_mace:
+    # General
+    name: "Arena Mace"
+    display-name: "MaceBot"
+    bot-type: MACE
+    allow-gui: false
+    despawn-on-owner-world-change: true
+    target-binding: REQUIRED
+    death-mode: RESPAWN
+    kill-mode: DESPAWN
+    respawn-delay-seconds: 5
+    warm-up-seconds: 0
+    skin-name: ""
+
+    # General equipment. Mace combat is controlled by the mace section below.
+    inventory:
+      helmet-material: netherite
+      chestplate-material: netherite
+      leggings-material: netherite
+      boots-material: netherite
+      helmet-enchant: protection
+      chestplate-enchant: protection
+      leggings-enchant: protection
+      boots-enchant: protection
+      offhand-type: totem
+      totem-count: 64
+      armor-durability:
+        breakable: true
+        unbreaking-3: false
+      trims:
+        helmet:
+          pattern: flow
+          material: quartz
+        chest:
+          pattern: flow
+          material: quartz
+        legs:
+          pattern: flow
+          material: quartz
+        boots:
+          pattern: flow
+          material: quartz
+
+    # MACE-only settings
+    mace:
+      enabled: true
+      skill-level: 2
+      aggression: 2
+      aim-success-chance-percent: 94
+      stun-slam-success-chance-percent: 88
+      breach-swap-success-chance-percent: 94
+      pearl-wind-success-chance-percent: 95
+      use-ground-pop: true
+      use-pearls: true
+      use-elytra: true
+      use-shield-defense: true
+      use-counter-slam: true
+      use-gapples: true
+      use-potions: true
+      use-axe-disable: true
+      use-breach-swap: true
+      use-wind-burst-chain: false
+      aerial-landing-chance-percent: 15
+      elytra-unbreaking-3: false
+
+  arena_cart:
+    # General
+    name: "Arena Cart"
+    display-name: "CartBot"
+    bot-type: CART
+    allow-gui: false
+    despawn-on-owner-world-change: true
+    target-binding: REQUIRED
+    death-mode: RESPAWN
+    kill-mode: DESPAWN
+    respawn-delay-seconds: 5
+    warm-up-seconds: 0
+    skin-name: ""
+
+    inventory:
+      helmet-material: netherite
+      chestplate-material: netherite
+      leggings-material: netherite
+      boots-material: netherite
+      helmet-enchant: protection
+      chestplate-enchant: protection
+      leggings-enchant: blast_protection
+      boots-enchant: protection
+      offhand-type: totem
+      totem-count: 2
+      armor-durability:
+        breakable: true
+        unbreaking-3: true
+      trims:
+        helmet: { pattern: flow, material: redstone }
+        chest: { pattern: flow, material: redstone }
+        legs: { pattern: flow, material: redstone }
+        boots: { pattern: flow, material: redstone }
+
+    cart:
+      enabled: true
+      skill-level: 3
+      aggression: 2
+      place-success-chance-percent: 98
+      ignite-timing-success-chance-percent: 97
+      use-chain-cart: true
+      use-pearls: true
+      use-gapples: true
+      use-melee-pressure: true
+      use-obsidian-platform: true
+      defensive-awareness: true
+      use-pre-cart: true
+      use-pre-rail: true
+      use-insta-cart: true
+      use-crossbow: true
+      use-pearl-cart: true
+      use-block-cart: true
+      use-ledge-cart: true
+      pre-cart-frequency-percent: 55
+      pre-rail-frequency-percent: 62
+      insta-cart-frequency-percent: 82
+      crossbow-frequency-percent: 45
+      pearl-cart-frequency-percent: 30
+      block-cart-frequency-percent: 45
+      ledge-cart-frequency-percent: 35
+      chain-cart-frequency-percent: 40
+      defensive-awareness-percent: 94
+      infinite-inventory: true
+      adaptive-mind-games: true
+      humanization-percent: 80
+
+  arena_uhc:
+    # General
+    name: "Arena UHC"
+    display-name: "UHCBot"
+    bot-type: UHC
+    allow-gui: false
+    despawn-on-owner-world-change: true
+    target-binding: REQUIRED
+    death-mode: RESPAWN
+    kill-mode: DESPAWN
+    respawn-delay-seconds: 5
+    warm-up-seconds: 0
+    skin-name: ""
+
+    # Default modern-UHC equipment. A spawned bot can be customized through
+    # its Bot Inventory GUI; these values also support API/editor round-trips.
+    inventory:
+      helmet-material: diamond
+      chestplate-material: diamond
+      leggings-material: diamond
+      boots-material: diamond
+      helmet-enchant: "protection:3"
+      chestplate-enchant: "protection:3"
+      leggings-enchant: "protection:3"
+      boots-enchant: "protection:3"
+      offhand-type: shield
+      totem-count: 0
+      armor-durability:
+        breakable: true
+        unbreaking-3: true
+      main-hand:
+        material: DIAMOND_SWORD
+        amount: 1
+        unbreakable: true
+        enchantments:
+          sharpness: 4
+      trims:
+        helmet:
+          pattern: ""
+          material: ""
+        chest:
+          pattern: ""
+          material: ""
+        legs:
+          pattern: ""
+          material: ""
+        boots:
+          pattern: ""
+          material: ""
+
+    # UHC-only settings
+    uhc:
+      enabled: true
+      skill-level: 3
+      aggression: 2
+      bow-accuracy-percent: 95
+      use-bow: true
+      use-crossbow: true
+      use-lava: true
+      use-water: true
+      use-webs: true
+      use-gapples: true
+      use-axe-disable: true
+      use-shield-stun: true
+      web-trap-frequency-percent: 85
+      web-lava-combo-frequency-percent: 90
+      full-box-frequency-percent: 0
+      melee-accuracy-percent: 94
+      ranged-frequency-percent: 60
+      adaptive-mind-games: true
+      use-shield-defense: true
+      infinite-inventory: true
+      rage-enabled: true
+
   arena_dummy:
     # General
     name: "Arena Dummy"
     display-name: "DummyBot"
     bot-type: DUMMY
     allow-gui: false
+    despawn-on-owner-world-change: true
     target-binding: NONE
     death-mode: RESPAWN
     kill-mode: NONE
@@ -246,6 +544,13 @@ templates:
       resistance: true
       frozen: true
       shield-in-main-hand: false
+      shield-reset:
+        enabled: true
+        delay-seconds: 5.0
+        axe-stun-seconds: 5.0
+      shield-durability:
+        unbreaking-3: false
+        unbreakable: false
 
     # General equipment
     inventory:
@@ -259,6 +564,9 @@ templates:
       boots-enchant: protection
       offhand-type: totem
       totem-count: 64
+      armor-durability:
+        breakable: true
+        unbreaking-3: true
       trims:
         helmet:
           pattern: ""
