@@ -1,126 +1,121 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.google.common.collect.Iterables
- *  com.google.common.collect.Lists
- *  org.bukkit.entity.Entity
- *  org.bukkit.entity.Player
- *  org.bukkit.permissions.PermissionAttachment
- */
 package com.sheldera.practicebot.x;
 
 import com.google.common.collect.Iterables;
 import com.google.common.collect.Lists;
 import com.sheldera.nexusnpc.api.NexusCoreAPI;
 import com.sheldera.nexusnpc.core.trait.CommandTrait;
-import com.sheldera.practicebot.x.ik;
-import com.sheldera.practicebot.x.il;
-import com.sheldera.practicebot.x.im;
-import com.sheldera.practicebot.x.io;
-import com.sheldera.practicebot.x.ir;
-import com.sheldera.practicebot.x.jQ;
-import com.sheldera.practicebot.x.lp;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.EnumSet;
-import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.permissions.PermissionAttachment;
 
-public class ij
-implements Runnable {
-    boolean bnm;
-    final /* synthetic */ im bnn;
-    final /* synthetic */ Player bno;
-    final /* synthetic */ CommandTrait bnp;
+public class ij implements Runnable {
+   boolean bnm;
 
-    /*
-     * Ignored method signature, as it can't be verified against descriptor
-     */
-    public ij(CommandTrait commandTrait, im im2, Player player) {
-        this.bnn = im2;
-        this.bno = player;
-        this.bnp = commandTrait;
-    }
+   public ij(CommandTrait var1, im var2, Player var3) {
+      this.bnn = var2;
+      this.bno = var3;
+      this.bnp = var1;
+   }
 
-    @Override
-    public void run() {
-        ArrayList arrayList = Lists.newArrayList((Iterable)Iterables.filter(this.bnp.commands.values(), io2 -> io2.bnv == this.bnn || io2.bnv == im.BOTH));
-        if (this.bnp.executionMode == il.RANDOM) {
-            if (arrayList.size() > 0) {
-                this.a(this.bno, this.bnn, (io)arrayList.get(lp.sW().nextInt(arrayList.size())));
-            }
-            return;
-        }
-        int n2 = -1;
-        if (this.bnp.executionMode == il.SEQUENTIAL || this.bnp.executionMode == il.CYCLE) {
-            arrayList.sort(Comparator.comparing(io2 -> io2.aEs));
-            int n3 = n2 = arrayList.size() > 0 ? ((io)arrayList.get((int)(arrayList.size() - 1))).aEs : -1;
-        }
-        if (this.bnp.executionMode == il.LINEAR) {
+   @Override
+   public void run() {
+      ArrayList var1 = Lists.newArrayList(Iterables.filter(this.bnp.commands.values(), var1x -> var1x.bnv == var0 || var1x.bnv == im.BOTH));
+      if (this.bnp.executionMode == il.RANDOM) {
+         if (var1.size() > 0) {
+            this.a(this.bno, this.bnn, (io)var1.get(lp.sW().nextInt(var1.size())));
+         }
+      } else {
+         int var2 = -1;
+         if (this.bnp.executionMode == il.SEQUENTIAL || this.bnp.executionMode == il.CYCLE) {
+            var1.sort(Comparator.comparing(var0 -> var0.aEs));
+            var2 = var1.size() > 0 ? ((io)var1.get(var1.size() - 1)).aEs : -1;
+         }
+
+         if (this.bnp.executionMode == il.LINEAR) {
             this.bnp.executionErrors.put(this.bno.getUniqueId().toString(), EnumSet.noneOf(ik.class));
-        }
-        for (io io3 : arrayList) {
-            ir ir2 = null;
-            if (this.bnp.executionMode == il.CYCLE && io3.aEs <= this.bnp.lastUsedId) {
-                if (this.bnp.lastUsedId != n2) continue;
-                this.bnp.lastUsedId = -1;
-            }
-            if (this.bnp.executionMode == il.SEQUENTIAL && (ir2 = this.bnp.playerTracking.get(this.bno.getUniqueId())) != null) {
-                if (ir2.lastUsedHand != this.bnn) {
-                    ir2.lastUsedHand = this.bnn;
-                    ir2.lastUsedId = -1;
-                }
-                if (io3.aEs <= ir2.lastUsedId) {
-                    if (ir2.lastUsedId != n2) continue;
-                    ir2.lastUsedId = -1;
-                }
-            }
-            this.a(this.bno, this.bnn, io3);
-            if (this.bnp.executionMode != il.SEQUENTIAL && this.bnp.executionMode != il.CYCLE && !this.bnm) continue;
-            break;
-        }
-    }
+         }
 
-    private void a(Player player, im im2, io io2) {
-        Runnable runnable = () -> {
-            PermissionAttachment permissionAttachment;
-            ir ir2 = this.bnp.playerTracking.get(player.getUniqueId());
-            if (ir2 == null && (this.bnp.executionMode == il.SEQUENTIAL || ir.b(io2))) {
-                ir2 = new ir();
-                this.bnp.playerTracking.put(player.getUniqueId(), ir2);
+         for (io var4 : var1) {
+            ir var5 = null;
+            if (this.bnp.executionMode == il.CYCLE && var4.aEs <= this.bnp.lastUsedId) {
+               if (this.bnp.lastUsedId != var2) {
+                  continue;
+               }
+
+               this.bnp.lastUsedId = -1;
             }
-            jQ jQ2 = null;
-            if (!this.bnm && !(jQ2 = this.bnp.chargeCommandCosts(player, im2, io2)).rx()) {
-                this.bnm = true;
-                return;
+
+            if (this.bnp.executionMode == il.SEQUENTIAL && (var5 = this.bnp.playerTracking.get(this.bno.getUniqueId())) != null) {
+               if (var5.lastUsedHand != this.bnn) {
+                  var5.lastUsedHand = this.bnn;
+                  var5.lastUsedId = -1;
+               }
+
+               if (var4.aEs <= var5.lastUsedId) {
+                  if (var5.lastUsedId != var2) {
+                     continue;
+                  }
+
+                  var5.lastUsedId = -1;
+               }
             }
-            if (ir2 != null && !ir2.a(this.bnp, player, im2, io2)) {
-                return;
+
+            this.a(this.bno, this.bnn, var4);
+            if (this.bnp.executionMode == il.SEQUENTIAL || this.bnp.executionMode == il.CYCLE || this.bnm) {
+               break;
             }
+         }
+      }
+   }
+
+   private void a(Player var1, im var2, io var3) {
+      Runnable var4 = () -> {
+         ir var4x = this.bnp.playerTracking.get(var1.getUniqueId());
+         if (var4x == null && (this.bnp.executionMode == il.SEQUENTIAL || ir.b(var3))) {
+            this.bnp.playerTracking.put(var1.getUniqueId(), var4x = new ir());
+         }
+
+         jQ var5 = null;
+         if (!this.bnm) {
+            var5 = this.bnp.chargeCommandCosts(var1, var2, var3);
+            if (!var5.rx()) {
+               this.bnm = true;
+               return;
+            }
+         }
+
+         if (var4x == null || var4x.a(this.bnp, var1, var2, var3)) {
             if (!this.bnm) {
-                jQ2.run();
+               var5.run();
             }
-            if (this.bnp.temporaryPermissions.size() > 0 && (permissionAttachment = player.addAttachment(NexusCoreAPI.im())) != null) {
-                for (String string : this.bnp.temporaryPermissions) {
-                    permissionAttachment.setPermission(string, true);
-                }
-                io2.b(CommandTrait.access$000(this.bnp), player);
-                if (this.bnp.temporaryPermissionsDuration <= 0) {
-                    permissionAttachment.remove();
-                } else {
-                    NexusCoreAPI.in().a((Entity)player, () -> ((PermissionAttachment)permissionAttachment).remove(), (long)this.bnp.temporaryPermissionsDuration);
-                }
-                return;
-            }
-            io2.b(CommandTrait.access$100(this.bnp), player);
-        };
-        if (io2.delay <= 0) {
-            runnable.run();
-        } else {
-            NexusCoreAPI.in().a((Entity)player, runnable, (long)io2.delay);
-        }
-    }
-}
 
+            if (this.bnp.temporaryPermissions.size() > 0) {
+               PermissionAttachment var6 = var1.addAttachment(NexusCoreAPI.im());
+               if (var6 != null) {
+                  for (String var8 : this.bnp.temporaryPermissions) {
+                     var6.setPermission(var8, true);
+                  }
+
+                  var3.b(CommandTrait.access$000(this.bnp), var1);
+                  if (this.bnp.temporaryPermissionsDuration <= 0) {
+                     var6.remove();
+                  } else {
+                     NexusCoreAPI.in().a(var1, var6::remove, (long)this.bnp.temporaryPermissionsDuration);
+                  }
+
+                  return;
+               }
+            }
+
+            var3.b(CommandTrait.access$100(this.bnp), var1);
+         }
+      };
+      if (var3.delay <= 0) {
+         var4.run();
+      } else {
+         NexusCoreAPI.in().a(var1, var4, (long)var3.delay);
+      }
+   }
+}

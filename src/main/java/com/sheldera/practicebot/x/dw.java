@@ -1,68 +1,33 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.sheldera.practicebot.x.dw$com.sheldera.practicebot.x.dz
- */
 package com.sheldera.practicebot.x;
 
-import com.sheldera.practicebot.x.dO;
-import com.sheldera.practicebot.x.dr;
-import com.sheldera.practicebot.x.dw;
-import com.sheldera.practicebot.x.dy;
 import java.util.List;
 
 public class dw<T, R> {
-    private final int mI;
-    private final dO<T, R> mJ;
-    private int fh;
-    private long[] fj;
-    private long[] fk;
-    private final dz mK;
+   private final int mI;
+   private final dO<T, R> mJ;
+   private int fh;
+   private long[] fj;
+   private long[] fk;
+   private final dz<T, R> mK;
 
-    dw(int n2, dO<T, R> dO2) {
-        this.mI = n2;
-        this.mJ = dO2;
-        this.mK = new com.sheldera.practicebot.x.dz(this, null);
-    }
+   dw(int var1, dO<T, R> var2) {
+      this.mI = var1;
+      this.mJ = var2;
+      this.mK = new dz(this, null);
+   }
 
-    List<R> a(dr dr2, long[] lArray, long[] lArray2, int n2) {
-        this.mJ.clear();
-        this.fj = lArray;
-        this.fk = lArray2;
-        this.fh = n2;
-        this.a(dr2, null);
-        return this.mJ;
-    }
+   List<R> a(dr var1, long[] var2, long[] var3, int var4) {
+      this.mJ.clear();
+      this.fj = var2;
+      this.fk = var3;
+      this.fh = var4;
+      this.a(var1, null);
+      return this.mJ;
+   }
 
-    private void a(dr dr2, long[] lArray) {
-        dy dy2 = this.mK.ex();
-        dy2.b(dr2, lArray);
-        this.mK.ey();
-    }
-
-    static /* synthetic */ int a(dw dw2) {
-        return dw2.mI;
-    }
-
-    static /* synthetic */ long[] b(dw dw2) {
-        return dw2.fj;
-    }
-
-    static /* synthetic */ long[] c(dw dw2) {
-        return dw2.fk;
-    }
-
-    static /* synthetic */ dO d(dw dw2) {
-        return dw2.mJ;
-    }
-
-    static /* synthetic */ void a(dw dw2, dr dr2, long[] lArray) {
-        dw2.a(dr2, lArray);
-    }
-
-    static /* synthetic */ int e(dw dw2) {
-        return dw2.fh;
-    }
+   private void a(dr var1, long[] var2) {
+      dy var3 = this.mK.ex();
+      var3.b(var1, var2);
+      this.mK.ey();
+   }
 }
-

@@ -1,41 +1,31 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.NotNull
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.kyori.adventure.identity;
 
 import java.util.UUID;
-import nexus.libs.kyori.adventure.identity.Identity;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-final class NilIdentity
-implements Identity {
-    static final UUID NIL_UUID = new UUID(0L, 0L);
-    static final Identity INSTANCE = new NilIdentity();
+final class NilIdentity implements Identity {
+   static final UUID NIL_UUID = new UUID(0L, 0L);
+   static final Identity INSTANCE = new NilIdentity();
 
-    NilIdentity() {
-    }
+   @NotNull
+   @Override
+   public UUID uuid() {
+      return NIL_UUID;
+   }
 
-    @Override
-    @NotNull
-    public UUID uuid() {
-        return NIL_UUID;
-    }
+   @Override
+   public String toString() {
+      return "Identity.nil()";
+   }
 
-    public String toString() {
-        return "Identity.nil()";
-    }
+   @Override
+   public boolean equals(@Nullable Object var1) {
+      return this == var1;
+   }
 
-    public boolean equals(@Nullable Object object) {
-        return this == object;
-    }
-
-    public int hashCode() {
-        return 0;
-    }
+   @Override
+   public int hashCode() {
+      return 0;
+   }
 }
-

@@ -1,166 +1,158 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.ApiStatus$NonExtendable
- *  org.jetbrains.annotations.ApiStatus$ScheduledForRemoval
- *  org.jetbrains.annotations.Contract
- *  org.jetbrains.annotations.NotNull
- */
 package nexus.libs.kyori.adventure.bossbar;
 
 import java.util.Set;
 import nexus.libs.kyori.adventure.audience.Audience;
-import nexus.libs.kyori.adventure.bossbar.BossBar$Color;
-import nexus.libs.kyori.adventure.bossbar.BossBar$Flag;
-import nexus.libs.kyori.adventure.bossbar.BossBar$Listener;
-import nexus.libs.kyori.adventure.bossbar.BossBar$Overlay;
-import nexus.libs.kyori.adventure.bossbar.BossBarImpl;
-import nexus.libs.kyori.adventure.bossbar.BossBarViewer;
 import nexus.libs.kyori.adventure.text.Component;
 import nexus.libs.kyori.adventure.text.ComponentLike;
 import nexus.libs.kyori.examination.Examinable;
-import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.ApiStatus.NonExtendable;
+import org.jetbrains.annotations.ApiStatus.ScheduledForRemoval;
 
-@ApiStatus.NonExtendable
-public interface BossBar
-extends Examinable {
-    public static final float MIN_PROGRESS = 0.0f;
-    public static final float MAX_PROGRESS = 1.0f;
-    @Deprecated
-    @ApiStatus.ScheduledForRemoval(inVersion="5.0.0")
-    public static final float MIN_PERCENT = 0.0f;
-    @Deprecated
-    @ApiStatus.ScheduledForRemoval(inVersion="5.0.0")
-    public static final float MAX_PERCENT = 1.0f;
+@NonExtendable
+public interface BossBar extends Examinable {
+   float MIN_PROGRESS = 0.0F;
+   float MAX_PROGRESS = 1.0F;
+   @Deprecated
+   @ScheduledForRemoval(
+      inVersion = "5.0.0"
+   )
+   float MIN_PERCENT = 0.0F;
+   @Deprecated
+   @ScheduledForRemoval(
+      inVersion = "5.0.0"
+   )
+   float MAX_PERCENT = 1.0F;
 
-    @NotNull
-    public static BossBar bossBar(@NotNull ComponentLike componentLike, float f2, @NotNull BossBar$Color bossBar$Color, @NotNull BossBar$Overlay bossBar$Overlay) {
-        BossBarImpl.checkProgress(f2);
-        return BossBar.bossBar(componentLike.asComponent(), f2, bossBar$Color, bossBar$Overlay);
-    }
+   @NotNull
+   static BossBar bossBar(@NotNull ComponentLike var0, float var1, @NotNull BossBar$Color var2, @NotNull BossBar$Overlay var3) {
+      BossBarImpl.checkProgress(var1);
+      return bossBar(var0.asComponent(), var1, var2, var3);
+   }
 
-    @NotNull
-    public static BossBar bossBar(@NotNull Component component, float f2, @NotNull BossBar$Color bossBar$Color, @NotNull BossBar$Overlay bossBar$Overlay) {
-        BossBarImpl.checkProgress(f2);
-        return new BossBarImpl(component, f2, bossBar$Color, bossBar$Overlay);
-    }
+   @NotNull
+   static BossBar bossBar(@NotNull Component var0, float var1, @NotNull BossBar$Color var2, @NotNull BossBar$Overlay var3) {
+      BossBarImpl.checkProgress(var1);
+      return new BossBarImpl(var0, var1, var2, var3);
+   }
 
-    @NotNull
-    public static BossBar bossBar(@NotNull ComponentLike componentLike, float f2, @NotNull BossBar$Color bossBar$Color, @NotNull BossBar$Overlay bossBar$Overlay, @NotNull Set<BossBar$Flag> set) {
-        BossBarImpl.checkProgress(f2);
-        return BossBar.bossBar(componentLike.asComponent(), f2, bossBar$Color, bossBar$Overlay, set);
-    }
+   @NotNull
+   static BossBar bossBar(@NotNull ComponentLike var0, float var1, @NotNull BossBar$Color var2, @NotNull BossBar$Overlay var3, @NotNull Set<BossBar$Flag> var4) {
+      BossBarImpl.checkProgress(var1);
+      return bossBar(var0.asComponent(), var1, var2, var3, var4);
+   }
 
-    @NotNull
-    public static BossBar bossBar(@NotNull Component component, float f2, @NotNull BossBar$Color bossBar$Color, @NotNull BossBar$Overlay bossBar$Overlay, @NotNull Set<BossBar$Flag> set) {
-        BossBarImpl.checkProgress(f2);
-        return new BossBarImpl(component, f2, bossBar$Color, bossBar$Overlay, set);
-    }
+   @NotNull
+   static BossBar bossBar(@NotNull Component var0, float var1, @NotNull BossBar$Color var2, @NotNull BossBar$Overlay var3, @NotNull Set<BossBar$Flag> var4) {
+      BossBarImpl.checkProgress(var1);
+      return new BossBarImpl(var0, var1, var2, var3, var4);
+   }
 
-    @NotNull
-    public Component name();
+   @NotNull
+   Component name();
 
-    @Contract(value="_ -> this")
-    @NotNull
-    default public BossBar name(@NotNull ComponentLike componentLike) {
-        return this.name(componentLike.asComponent());
-    }
+   @Contract("_ -> this")
+   @NotNull
+   default BossBar name(@NotNull ComponentLike var1) {
+      return this.name(var1.asComponent());
+   }
 
-    @Contract(value="_ -> this")
-    @NotNull
-    public BossBar name(@NotNull Component var1);
+   @Contract("_ -> this")
+   @NotNull
+   BossBar name(@NotNull Component var1);
 
-    public float progress();
+   float progress();
 
-    @Contract(value="_ -> this")
-    @NotNull
-    public BossBar progress(float var1);
+   @Contract("_ -> this")
+   @NotNull
+   BossBar progress(float var1);
 
-    @Deprecated
-    @ApiStatus.ScheduledForRemoval(inVersion="5.0.0")
-    default public float percent() {
-        return this.progress();
-    }
+   @Deprecated
+   @ScheduledForRemoval(
+      inVersion = "5.0.0"
+   )
+   default float percent() {
+      return this.progress();
+   }
 
-    @Deprecated
-    @ApiStatus.ScheduledForRemoval(inVersion="5.0.0")
-    @Contract(value="_ -> this")
-    @NotNull
-    default public BossBar percent(float f2) {
-        return this.progress(f2);
-    }
+   @Deprecated
+   @ScheduledForRemoval(
+      inVersion = "5.0.0"
+   )
+   @Contract("_ -> this")
+   @NotNull
+   default BossBar percent(float var1) {
+      return this.progress(var1);
+   }
 
-    @NotNull
-    public BossBar$Color color();
+   @NotNull
+   BossBar$Color color();
 
-    @Contract(value="_ -> this")
-    @NotNull
-    public BossBar color(@NotNull BossBar$Color var1);
+   @Contract("_ -> this")
+   @NotNull
+   BossBar color(@NotNull BossBar$Color var1);
 
-    @NotNull
-    public BossBar$Overlay overlay();
+   @NotNull
+   BossBar$Overlay overlay();
 
-    @Contract(value="_ -> this")
-    @NotNull
-    public BossBar overlay(@NotNull BossBar$Overlay var1);
+   @Contract("_ -> this")
+   @NotNull
+   BossBar overlay(@NotNull BossBar$Overlay var1);
 
-    @NotNull
-    public Set<BossBar$Flag> flags();
+   @NotNull
+   Set<BossBar$Flag> flags();
 
-    @Contract(value="_ -> this")
-    @NotNull
-    public BossBar flags(@NotNull Set<BossBar$Flag> var1);
+   @Contract("_ -> this")
+   @NotNull
+   BossBar flags(@NotNull Set<BossBar$Flag> var1);
 
-    public boolean hasFlag(@NotNull BossBar$Flag var1);
+   boolean hasFlag(@NotNull BossBar$Flag var1);
 
-    @Contract(value="_ -> this")
-    @NotNull
-    public BossBar addFlag(@NotNull BossBar$Flag var1);
+   @Contract("_ -> this")
+   @NotNull
+   BossBar addFlag(@NotNull BossBar$Flag var1);
 
-    @Contract(value="_ -> this")
-    @NotNull
-    public BossBar removeFlag(@NotNull BossBar$Flag var1);
+   @Contract("_ -> this")
+   @NotNull
+   BossBar removeFlag(@NotNull BossBar$Flag var1);
 
-    @Contract(value="_ -> this")
-    @NotNull
-    public BossBar addFlags(BossBar$Flag ... var1);
+   @Contract("_ -> this")
+   @NotNull
+   BossBar addFlags(@NotNull BossBar$Flag... var1);
 
-    @Contract(value="_ -> this")
-    @NotNull
-    public BossBar removeFlags(BossBar$Flag ... var1);
+   @Contract("_ -> this")
+   @NotNull
+   BossBar removeFlags(@NotNull BossBar$Flag... var1);
 
-    @Contract(value="_ -> this")
-    @NotNull
-    public BossBar addFlags(@NotNull Iterable<BossBar$Flag> var1);
+   @Contract("_ -> this")
+   @NotNull
+   BossBar addFlags(@NotNull Iterable<BossBar$Flag> var1);
 
-    @Contract(value="_ -> this")
-    @NotNull
-    public BossBar removeFlags(@NotNull Iterable<BossBar$Flag> var1);
+   @Contract("_ -> this")
+   @NotNull
+   BossBar removeFlags(@NotNull Iterable<BossBar$Flag> var1);
 
-    @Contract(value="_ -> this")
-    @NotNull
-    public BossBar addListener(@NotNull BossBar$Listener var1);
+   @Contract("_ -> this")
+   @NotNull
+   BossBar addListener(@NotNull BossBar$Listener var1);
 
-    @Contract(value="_ -> this")
-    @NotNull
-    public BossBar removeListener(@NotNull BossBar$Listener var1);
+   @Contract("_ -> this")
+   @NotNull
+   BossBar removeListener(@NotNull BossBar$Listener var1);
 
-    @NotNull
-    public Iterable<? extends BossBarViewer> viewers();
+   @NotNull
+   Iterable<? extends BossBarViewer> viewers();
 
-    @NotNull
-    default public BossBar addViewer(@NotNull Audience audience) {
-        audience.showBossBar(this);
-        return this;
-    }
+   @NotNull
+   default BossBar addViewer(@NotNull Audience var1) {
+      var1.showBossBar(this);
+      return this;
+   }
 
-    @NotNull
-    default public BossBar removeViewer(@NotNull Audience audience) {
-        audience.hideBossBar(this);
-        return this;
-    }
+   @NotNull
+   default BossBar removeViewer(@NotNull Audience var1) {
+      var1.hideBossBar(this);
+      return this;
+   }
 }
-

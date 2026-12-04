@@ -1,23 +1,9 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.command.CommandSender
- *  org.bukkit.configuration.ConfigurationSection
- *  org.bukkit.configuration.file.YamlConfiguration
- *  org.bukkit.entity.Entity
- */
 package com.sheldera.practicebot.x;
 
 import com.sheldera.nexusnpc.api.event.DespawnReason;
 import com.sheldera.nexusnpc.api.npc.NPC;
 import com.sheldera.nexusnpc.api.trait.Trait;
 import com.sheldera.nexusnpc.api.util.MemoryDataKey;
-import com.sheldera.practicebot.x.eV;
-import com.sheldera.practicebot.x.fI;
-import com.sheldera.practicebot.x.fm;
-import com.sheldera.practicebot.x.fw;
-import com.sheldera.practicebot.x.nL;
 import java.io.File;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -29,6 +15,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import java.util.Map.Entry;
 import java.util.concurrent.atomic.AtomicLong;
 import org.bukkit.command.CommandSender;
 import org.bukkit.configuration.ConfigurationSection;
@@ -36,306 +23,295 @@ import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Entity;
 
 final class fl {
-    private static final int aet = 50;
-    private final eV aeu;
-    private final Map<UUID, Deque<fm>> aev = new LinkedHashMap<UUID, Deque<fm>>();
-    private final File aew;
-    private final fI aex;
-    private final AtomicLong aey = new AtomicLong();
-    private final Map<UUID, fm> aez = new LinkedHashMap<UUID, fm>();
-    private static final /* synthetic */ String aeA;
-    private static final /* synthetic */ String aeB;
-    private static final /* synthetic */ String aeC;
-    private static final /* synthetic */ String aeD;
-    private static final /* synthetic */ String aeE;
-    private static final /* synthetic */ String aeF;
-    private static final /* synthetic */ String aeG;
-    private static final /* synthetic */ String aeH;
-    private static final /* synthetic */ String aeI;
-    private static final /* synthetic */ String aeJ;
-    private static final /* synthetic */ String aeK;
-    private static final /* synthetic */ String aeL;
-    private static final /* synthetic */ String aeM;
-    private static final /* synthetic */ String aeN;
-    private static final /* synthetic */ String aeO;
-    private static final /* synthetic */ String aeP;
-    private static final /* synthetic */ String aeQ;
-    private static final /* synthetic */ String aeR;
-    private static final /* synthetic */ String aeS;
-    private static final /* synthetic */ String aeT;
-    private static final /* synthetic */ String aeU;
+   private static final int aet = 50;
+   private final eV aeu;
+   private final Map<UUID, Deque<fm>> aev = new LinkedHashMap<>();
+   private final File aew;
+   private final fI aex;
+   private final AtomicLong aey = new AtomicLong();
+   private final Map<UUID, fm> aez = new LinkedHashMap<>();
 
-    fl(fw fw2, eV eV2, fI fI2) {
-        this.aeu = eV2;
-        this.aex = fI2;
-        this.aew = new File(fw2.getDataFolder(), aeA);
-        this.a(eV2.a(this.aew));
-    }
+   fl(fw var1, eV var2, fI var3) {
+      this.aeu = var2;
+      this.aex = var3;
+      this.aew = new File(var1.getDataFolder(), aeA);
+      this.a(var2.a(this.aew));
+   }
 
-    synchronized fm a(NPC nPC, CommandSender commandSender, String string) {
-        MemoryDataKey memoryDataKey = new MemoryDataKey();
-        nPC.save(memoryDataKey);
-        Map<String, Object> map = this.a(memoryDataKey.on());
-        Deque deque = this.aev.computeIfAbsent(nPC.iE(), uUID -> new ArrayDeque());
-        fm fm2 = (fm)deque.peekLast();
-        if (fm2 != null && fm2.aeX.equals(map)) {
-            return fm2;
-        }
-        fm fm3 = new fm(this.aey.incrementAndGet(), System.currentTimeMillis(), this.h(commandSender), string, map);
-        deque.addLast(fm3);
-        while (deque.size() > 50) {
-            deque.removeFirst();
-        }
-        this.fY();
-        return fm3;
-    }
+   synchronized fm a(NPC var1, CommandSender var2, String var3) {
+      MemoryDataKey var4 = new MemoryDataKey();
+      var1.save(var4);
+      Map var5 = this.a(var4.on());
+      Deque var6 = this.aev.computeIfAbsent(var1.iE(), var0 -> new ArrayDeque<>());
+      fm var7 = (fm)var6.peekLast();
+      if (var7 != null && var7.aeX.equals(var5)) {
+         return var7;
+      } else {
+         fm var8 = new fm(this.aey.incrementAndGet(), System.currentTimeMillis(), this.h(var2), var3, var5);
+         var6.addLast(var8);
 
-    synchronized void a(NPC nPC, CommandSender commandSender) {
-        fm fm2 = this.aez.remove(nPC.iE());
-        if (fm2 == null) {
-            throw new IllegalStateException(aeB);
-        }
-        this.a(nPC, commandSender, aeC + fm2.aeY);
-        this.fY();
-    }
+         while (var6.size() > 50) {
+            var6.removeFirst();
+         }
 
-    synchronized boolean g(NPC nPC) {
-        return this.aez.containsKey(nPC.iE());
-    }
+         this.fY();
+         return var8;
+      }
+   }
 
-    synchronized List<fm> h(NPC nPC) {
-        Deque<fm> deque = this.aev.get(nPC.iE());
-        if (deque == null) {
-            return Collections.emptyList();
-        }
-        ArrayList<fm> arrayList = new ArrayList<fm>(deque);
-        Collections.reverse(arrayList);
-        return Collections.unmodifiableList(arrayList);
-    }
+   synchronized void a(NPC var1, CommandSender var2) {
+      fm var3 = this.aez.remove(var1.iE());
+      if (var3 == null) {
+         throw new IllegalStateException(aeB);
+      } else {
+         this.a(var1, var2, aeC + var3.aeY);
+         this.fY();
+      }
+   }
 
-    synchronized fm a(NPC nPC, long l2, CommandSender commandSender) {
-        Deque<fm> deque = this.aev.get(nPC.iE());
-        if (deque == null) {
-            return null;
-        }
-        for (fm fm2 : deque) {
-            if (fm2.aeZ != l2) continue;
-            this.a(nPC, commandSender, aeD + l2);
-            this.a(nPC, fm2);
-            this.fY();
-            return fm2;
-        }
-        return null;
-    }
+   synchronized boolean g(NPC var1) {
+      return this.aez.containsKey(var1.iE());
+   }
 
-    synchronized void b(NPC nPC, CommandSender commandSender, String string) {
-        MemoryDataKey memoryDataKey = new MemoryDataKey();
-        nPC.save(memoryDataKey);
-        this.aez.put(nPC.iE(), new fm(0L, System.currentTimeMillis(), this.h(commandSender), string == null || string.trim().isEmpty() ? aeE : string.trim(), this.a(memoryDataKey.on())));
-        this.fY();
-    }
+   synchronized List<fm> h(NPC var1) {
+      Deque var2 = this.aev.get(var1.iE());
+      if (var2 == null) {
+         return Collections.emptyList();
+      } else {
+         ArrayList var3 = new ArrayList(var2);
+         Collections.reverse(var3);
+         return Collections.unmodifiableList(var3);
+      }
+   }
 
-    synchronized fm b(NPC nPC, CommandSender commandSender) {
-        Deque<fm> deque = this.aev.get(nPC.iE());
-        if (deque == null || deque.isEmpty()) {
-            return null;
-        }
-        fm fm2 = deque.removeLast();
-        this.a(nPC, fm2);
-        this.fY();
-        return fm2;
-    }
-
-    synchronized fm i(NPC nPC) {
-        fm fm2 = this.aez.remove(nPC.iE());
-        if (fm2 == null) {
-            return null;
-        }
-        this.a(nPC, fm2);
-        this.fY();
-        return fm2;
-    }
-
-    private String h(CommandSender commandSender) {
-        if (commandSender == null) {
-            return aeF;
-        }
-        if (commandSender instanceof Entity) {
-            return commandSender.getName() + aeG + ((Entity)commandSender).getUniqueId();
-        }
-        return commandSender.getName();
-    }
-
-    private Map<String, Object> a(Map<String, Object> map) {
-        LinkedHashMap<String, Object> linkedHashMap = new LinkedHashMap<String, Object>();
-        for (Map.Entry<String, Object> entry : map.entrySet()) {
-            Map<String, Object> map2 = entry.getValue();
-            if (map2 instanceof Map) {
-                map2 = this.a(map2);
-            } else if (map2 instanceof List) {
-                map2 = this.a((List)((Object)map2));
+   synchronized fm a(NPC var1, long var2, CommandSender var4) {
+      Deque var5 = this.aev.get(var1.iE());
+      if (var5 == null) {
+         return null;
+      } else {
+         for (fm var7 : var5) {
+            if (var7.aeZ == var2) {
+               this.a(var1, var4, aeD + var2);
+               this.a(var1, var7);
+               this.fY();
+               return var7;
             }
-            linkedHashMap.put(entry.getKey(), map2);
-        }
-        return linkedHashMap;
-    }
+         }
 
-    /*
-     * WARNING - void declaration
-     */
-    private List<Object> a(List<Object> list) {
-        ArrayList<Object> arrayList = new ArrayList<Object>();
-        for (Object object : list) {
-            void map;
-            if (object instanceof Map) {
-                Map<String, Object> map2 = this.a((Map)object);
-            } else if (object instanceof List) {
-                List<Object> list2 = this.a((List)object);
+         return null;
+      }
+   }
+
+   synchronized void b(NPC var1, CommandSender var2, String var3) {
+      MemoryDataKey var4 = new MemoryDataKey();
+      var1.save(var4);
+      this.aez
+         .put(var1.iE(), new fm(0L, System.currentTimeMillis(), this.h(var2), var3 != null && !var3.trim().isEmpty() ? var3.trim() : aeE, this.a(var4.on())));
+      this.fY();
+   }
+
+   synchronized fm b(NPC var1, CommandSender var2) {
+      Deque var3 = this.aev.get(var1.iE());
+      if (var3 != null && !var3.isEmpty()) {
+         fm var4 = (fm)var3.removeLast();
+         this.a(var1, var4);
+         this.fY();
+         return var4;
+      } else {
+         return null;
+      }
+   }
+
+   synchronized fm i(NPC var1) {
+      fm var2 = this.aez.remove(var1.iE());
+      if (var2 == null) {
+         return null;
+      } else {
+         this.a(var1, var2);
+         this.fY();
+         return var2;
+      }
+   }
+
+   private String h(CommandSender var1) {
+      if (var1 == null) {
+         return aeF;
+      } else {
+         return var1 instanceof Entity ? var1.getName() + aeG + ((Entity)var1).getUniqueId() : var1.getName();
+      }
+   }
+
+   private Map<String, Object> a(Map<String, Object> var1) {
+      LinkedHashMap var2 = new LinkedHashMap();
+
+      for (Entry var4 : var1.entrySet()) {
+         Object var5 = var4.getValue();
+         if (var5 instanceof Map) {
+            var5 = this.a((Map<String, Object>)var5);
+         } else if (var5 instanceof List) {
+            var5 = this.a((List<Object>)var5);
+         }
+
+         var2.put((String)var4.getKey(), var5);
+      }
+
+      return var2;
+   }
+
+   private List<Object> a(List<Object> var1) {
+      ArrayList var2 = new ArrayList();
+
+      for (Object var4 : var1) {
+         if (var4 instanceof Map) {
+            var4 = this.a((Map<String, Object>)var4);
+         } else if (var4 instanceof List) {
+            var4 = this.a((List<Object>)var4);
+         }
+
+         var2.add(var4);
+      }
+
+      return var2;
+   }
+
+   private void fY() {
+      this.aeu.a(aeH, this.aew, this::fZ);
+   }
+
+   private void a(YamlConfiguration var1) {
+      this.aey.set(Math.max(0L, var1.getLong(aeI, 0L)));
+      ConfigurationSection var2 = var1.getConfigurationSection(aeJ);
+      if (var2 != null) {
+         Iterator var3 = var2.getKeys(false).iterator();
+
+         label69:
+         while (true) {
+            String var4;
+            UUID var5;
+            while (true) {
+               if (!var3.hasNext()) {
+                  break label69;
+               }
+
+               var4 = (String)var3.next();
+
+               try {
+                  var5 = UUID.fromString(var4);
+                  break;
+               } catch (IllegalArgumentException var14) {
+               }
             }
-            arrayList.add(map);
-        }
-        return arrayList;
-    }
 
-    private void fY() {
-        this.aeu.a(aeH, this.aew, this::fZ);
-    }
+            List var6 = var2.getMapList(var4 + aeK);
+            ArrayDeque var7 = new ArrayDeque();
 
-    private void a(YamlConfiguration yamlConfiguration) {
-        Object object;
-        Object object2;
-        Object object3;
-        this.aey.set(Math.max(0L, yamlConfiguration.getLong(aeI, 0L)));
-        ConfigurationSection configurationSection = yamlConfiguration.getConfigurationSection(aeJ);
-        if (configurationSection != null) {
-            object3 = configurationSection.getKeys(false).iterator();
-            while (object3.hasNext()) {
-                Object object4;
-                String string = (String)object3.next();
-                try {
-                    object4 = UUID.fromString(string);
-                }
-                catch (IllegalArgumentException illegalArgumentException) {
-                    continue;
-                }
-                object2 = configurationSection.getMapList((String)string + aeK);
-                object = new ArrayDeque();
-                Iterator iterator = object2.iterator();
-                while (iterator.hasNext()) {
-                    Map map = (Map)iterator.next();
-                    Object v2 = map.get(aeL);
-                    if (!(v2 instanceof Map)) continue;
-                    long l2 = this.q(map.get(aeM));
-                    this.aey.accumulateAndGet(l2, Math::max);
-                    object.addLast(new fm(l2, this.q(map.get(aeN)), this.r(map.get(aeO)), this.r(map.get(aeP)), this.a((Map)v2)));
-                }
-                while (object.size() > 50) {
-                    object.removeFirst();
-                }
-                if (object.isEmpty()) continue;
-                this.aev.put((UUID)object4, (Deque<fm>)object);
+            for (Map var9 : var6) {
+               Object var10 = var9.get(aeL);
+               if (var10 instanceof Map) {
+                  long var11 = this.q(var9.get(aeM));
+                  this.aey.accumulateAndGet(var11, Math::max);
+                  var7.addLast(new fm(var11, this.q(var9.get(aeN)), this.r(var9.get(aeO)), this.r(var9.get(aeP)), this.a((Map<String, Object>)var10)));
+               }
             }
-        }
-        if ((object3 = yamlConfiguration.getConfigurationSection(aeQ)) != null) {
-            for (Object object4 : object3.getKeys(false)) {
-                try {
-                    object2 = UUID.fromString((String)object4);
-                    object = object3.getConfigurationSection((String)object4);
-                    if (object == null || !(object.get(aeL) instanceof Map)) continue;
-                    this.aez.put((UUID)object2, new fm(0L, object.getLong(aeN), object.getString(aeO, aeF), object.getString(aeP, aeE), this.a((Map)object.get(aeL))));
-                }
-                catch (IllegalArgumentException illegalArgumentException) {}
+
+            while (var7.size() > 50) {
+               var7.removeFirst();
             }
-        }
-    }
 
-    private long q(Object object) {
-        return object instanceof Number ? ((Number)object).longValue() : 0L;
-    }
-
-    private void a(NPC nPC, fm fm2) {
-        boolean bl2 = nPC.nv();
-        if (bl2) {
-            nPC.a(DespawnReason.RELOAD);
-        }
-        MemoryDataKey memoryDataKey = new MemoryDataKey(this.a(fm2.aeX));
-        HashSet<Object> hashSet = new HashSet<Object>();
-        String string = memoryDataKey.getString(aeR);
-        if (!string.isEmpty()) {
-            for (String string2 : string.split(aeS)) {
-                if (string2.isEmpty()) continue;
-                hashSet.add(string2);
+            if (!var7.isEmpty()) {
+               this.aev.put(var5, var7);
             }
-        }
-        ArrayList arrayList = new ArrayList();
-        for (Trait trait : nPC.nd()) {
-            arrayList.add(trait);
-        }
-        Iterator<Trait> iterator = arrayList.iterator();
-        while (iterator.hasNext()) {
-            Trait trait = iterator.next();
-            if (hashSet.contains(trait.getName())) continue;
-            nPC.p(trait.getClass());
-        }
-        nPC.load(memoryDataKey);
-        this.aex.q(nPC);
-    }
+         }
+      }
 
-    /*
-     * WARNING - Removed try catching itself - possible behaviour change.
-     */
-    private Map<String, Object> fZ() {
-        fl fl2 = this;
-        synchronized (fl2) {
-            LinkedHashMap<String, Object> linkedHashMap = new LinkedHashMap<String, Object>();
-            linkedHashMap.put(aeT, 1);
-            linkedHashMap.put(aeI, this.aey.get());
-            LinkedHashMap<String, Object> linkedHashMap2 = new LinkedHashMap<String, Object>();
-            for (Map.Entry<UUID, Deque<fm>> object : this.aev.entrySet()) {
-                ArrayList<Map<String, Object>> arrayList = new ArrayList<Map<String, Object>>();
-                for (fm fm2 : object.getValue()) {
-                    arrayList.add(fm2.hm());
-                }
-                LinkedHashMap linkedHashMap3 = new LinkedHashMap();
-                linkedHashMap3.put(aeU, arrayList);
-                linkedHashMap2.put(object.getKey().toString(), linkedHashMap3);
+      ConfigurationSection var15 = var1.getConfigurationSection(aeQ);
+      if (var15 != null) {
+         for (String var17 : var15.getKeys(false)) {
+            try {
+               UUID var18 = UUID.fromString(var17);
+               ConfigurationSection var19 = var15.getConfigurationSection(var17);
+               if (var19 != null && var19.get(aeL) instanceof Map) {
+                  this.aez
+                     .put(
+                        var18,
+                        new fm(0L, var19.getLong(aeN), var19.getString(aeO, aeF), var19.getString(aeP, aeE), this.a((Map<String, Object>)var19.get(aeL)))
+                     );
+               }
+            } catch (IllegalArgumentException var13) {
             }
-            linkedHashMap.put(aeJ, linkedHashMap2);
-            LinkedHashMap linkedHashMap4 = new LinkedHashMap();
-            for (Map.Entry<UUID, fm> entry : this.aez.entrySet()) {
-                linkedHashMap4.put(entry.getKey().toString(), entry.getValue().hm());
+         }
+      }
+   }
+
+   private long q(Object var1) {
+      return var1 instanceof Number ? ((Number)var1).longValue() : 0L;
+   }
+
+   private void a(NPC var1, fm var2) {
+      boolean var3 = var1.nv();
+      if (var3) {
+         var1.a(DespawnReason.RELOAD);
+      }
+
+      MemoryDataKey var4 = new MemoryDataKey(this.a(var2.aeX));
+      HashSet var5 = new HashSet();
+      String var6 = var4.getString(aeR);
+      if (!var6.isEmpty()) {
+         for (String var10 : var6.split(aeS)) {
+            if (!var10.isEmpty()) {
+               var5.add(var10);
             }
-            linkedHashMap.put(aeQ, linkedHashMap4);
-            return linkedHashMap;
-        }
-    }
+         }
+      }
 
-    private String r(Object object) {
-        return object == null ? "" : object.toString();
-    }
+      ArrayList var11 = new ArrayList();
 
-    static {
-        aeA = nL.h("YiA+Z7rH8OSmubC2LqSKT4qmew==", -626306577);
-        aeB = nL.h("RsBSept0hcmsj1elcnH8KsDUFukYIkyrYpolRdYyFg==", -2089382180);
-        aeC = nL.h("i/TLrc9l", 81450105);
-        aeD = nL.h("y9TiJ090kX+Tb2d4H+FZ9Q==", 1081150482);
-        aeE = nL.h("p5W30iNF22391D+N", 1624841991);
-        aeF = nL.h("3sMPc77n", 575679266);
-        aeG = nL.h("ag==", 853812846);
-        aeH = nL.h("H+HXFRIf7A==", 1997452436);
-        aeI = nL.h("6TugE9fp8iwQ2FLipw==", 787851012);
-        aeJ = nL.h("VHBK9A==", -646719862);
-        aeK = nL.h("VGcjUCBVYOw=", -1298375531);
-        aeL = nL.h("H8P/tQ==", -1784890875);
-        aeM = nL.h("aZl82Y7vPSs=", 1124498611);
-        aeN = nL.h("Fo/tGZ4OT81ccw==", -1054074892);
-        aeO = nL.h("bg06Swg=", 2119509891);
-        aeP = nL.h("49Tufi8v", -138471735);
-        aeQ = nL.h("wbnFZB5r", -1259637984);
-        aeR = nL.h("By1FfFHRZo36Ew==", -1024756397);
-        aeS = nL.h("7g==", 497102624);
-        aeT = nL.h("3EgLcGRiQoZTqosklhs=", -1942996046);
-        aeU = nL.h("MmbjHp9WIw==", -408891389);
-    }
+      for (Trait var14 : var1.nd()) {
+         var11.add(var14);
+      }
+
+      for (Trait var15 : var11) {
+         if (!var5.contains(var15.getName())) {
+            var1.p((Class<? extends Trait>)var15.getClass());
+         }
+      }
+
+      var1.load(var4);
+      this.aex.q(var1);
+   }
+
+   private Map<String, Object> fZ() {
+      synchronized (this) {
+         LinkedHashMap var2 = new LinkedHashMap();
+         var2.put(aeT, 1);
+         var2.put(aeI, this.aey.get());
+         LinkedHashMap var3 = new LinkedHashMap();
+
+         for (Entry var5 : this.aev.entrySet()) {
+            ArrayList var6 = new ArrayList();
+
+            for (fm var8 : (Deque)var5.getValue()) {
+               var6.add(var8.hm());
+            }
+
+            LinkedHashMap var14 = new LinkedHashMap();
+            var14.put(aeU, var6);
+            var3.put(((UUID)var5.getKey()).toString(), var14);
+         }
+
+         var2.put(aeJ, var3);
+         LinkedHashMap var11 = new LinkedHashMap();
+
+         for (Entry var13 : this.aez.entrySet()) {
+            var11.put(((UUID)var13.getKey()).toString(), ((fm)var13.getValue()).hm());
+         }
+
+         var2.put(aeQ, var11);
+         return var2;
+      }
+   }
+
+   private String r(Object var1) {
+      return var1 == null ? "" : var1.toString();
+   }
 }
-

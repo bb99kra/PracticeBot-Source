@@ -1,224 +1,254 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
 
-import com.sheldera.practicebot.x.m0;
 import java.util.Arrays;
 
 public class dq {
-    private static final long mB = -1L;
+   private static final long mB = -1L;
 
-    public static int l0(int n2) {
-        return n2 & 0x3F;
-    }
+   public static int l0(int var0) {
+      return var0 & 63;
+   }
 
-    public static int l1(int n2) {
-        return 1 + (n2 - 1 & 0x3F);
-    }
+   public static int l1(int var0) {
+      return 1 + (var0 - 1 & 63);
+   }
 
-    public static int m0(int n2) {
-        return n2 >> 6;
-    }
+   public static int m0(int var0) {
+      return var0 >> 6;
+   }
 
-    public static int z(long[] lArray, long[] lArray2) {
-        int n2 = 0;
-        for (int i2 = 0; i2 < lArray.length; ++i2) {
-            n2 += Long.bitCount(lArray[i2] ^ lArray2[i2]);
-        }
-        return n2;
-    }
+   public static int z(long[] var0, long[] var1) {
+      int var2 = 0;
 
-    public static int a(long[][] lArray, int n2, int n3, long[] lArray2) {
-        int n4 = n2;
-        int n5 = n3 - 1;
-        int n6 = lArray2.length - 1;
-        block0: while (n4 <= n5) {
-            int n7 = n4 + n5 >>> 1;
-            int n8 = n7 + n2;
-            long[] lArray3 = lArray[n8];
-            for (int i2 = 0; i2 <= n6; ++i2) {
-                int n9 = Long.compareUnsigned(lArray3[i2], lArray2[i2]);
-                if (n9 < 0) {
-                    n4 = n7 + 1;
-                    continue block0;
-                }
-                if (n9 > 0) {
-                    n5 = n7 - 1;
-                    continue block0;
-                }
-                if (i2 != n6) continue;
-                return n7;
+      for (int var3 = 0; var3 < var0.length; var3++) {
+         var2 += Long.bitCount(var0[var3] ^ var1[var3]);
+      }
+
+      return var2;
+   }
+
+   public static int a(long[][] var0, int var1, int var2, long[] var3) {
+      int var4 = var1;
+      int var5 = var2 - 1;
+      int var6 = var3.length - 1;
+
+      while (var4 <= var5) {
+         int var7 = var4 + var5 >>> 1;
+         int var8 = var7 + var1;
+         long[] var9 = var0[var8];
+
+         for (int var10 = 0; var10 <= var6; var10++) {
+            int var11 = Long.compareUnsigned(var9[var10], var3[var10]);
+            if (var11 < 0) {
+               var4 = var7 + 1;
+               break;
             }
-        }
-        return -(n4 + 1);
-    }
 
-    public static boolean aa(long[] lArray, long[] lArray2) {
-        for (int i2 = 0; i2 < lArray.length; ++i2) {
-            if (lArray[i2] == lArray2[i2]) continue;
-            return Long.compareUnsigned(lArray[i2], lArray2[i2]) < 0;
-        }
-        return false;
-    }
+            if (var11 > 0) {
+               var5 = var7 - 1;
+               break;
+            }
 
-    public static boolean ab(long[] lArray, long[] lArray2) {
-        for (int i2 = 0; i2 < lArray.length; ++i2) {
-            if (lArray[i2] == lArray2[i2]) continue;
-            return Long.compareUnsigned(lArray[i2], lArray2[i2]) < 0;
-        }
-        return true;
-    }
+            if (var10 == var6) {
+               return var7;
+            }
+         }
+      }
 
-    public static boolean ac(long[] lArray, long[] lArray2) {
-        for (int i2 = 0; i2 < lArray.length; ++i2) {
-            if (lArray[i2] == lArray2[i2]) continue;
+      return -(var4 + 1);
+   }
+
+   public static boolean aa(long[] var0, long[] var1) {
+      for (int var2 = 0; var2 < var0.length; var2++) {
+         if (var0[var2] != var1[var2]) {
+            return Long.compareUnsigned(var0[var2], var1[var2]) < 0;
+         }
+      }
+
+      return false;
+   }
+
+   public static boolean ab(long[] var0, long[] var1) {
+      for (int var2 = 0; var2 < var0.length; var2++) {
+         if (var0[var2] != var1[var2]) {
+            return Long.compareUnsigned(var0[var2], var1[var2]) < 0;
+         }
+      }
+
+      return true;
+   }
+
+   public static boolean ac(long[] var0, long[] var1) {
+      for (int var2 = 0; var2 < var0.length; var2++) {
+         if (var0[var2] != var1[var2]) {
             return false;
-        }
-        return true;
-    }
+         }
+      }
 
-    public static void a(long[] lArray, int n2, int n3, long[] lArray2) {
-        if (n3 == 0) {
-            return;
-        }
-        int n4 = dq.l1(n3);
-        for (int i2 = 0; i2 < lArray2.length; ++i2) {
-            m0.c(lArray, n2, n4, lArray2[i2]);
-            n2 += n4;
-            n4 = 64;
-        }
-    }
+      return true;
+   }
 
-    public static long[] m1(int n2) {
-        return new long[1 + (n2 - 1 >>> 6)];
-    }
+   public static void a(long[] var0, int var1, int var2, long[] var3) {
+      if (var2 != 0) {
+         int var4 = l1(var2);
 
-    public static void b(long[] lArray, long[] lArray2) {
-        System.arraycopy(lArray2, 0, lArray, 0, lArray2.length);
-    }
+         for (int var5 = 0; var5 < var3.length; var5++) {
+            m0.c(var0, var1, var4, var3[var5]);
+            var1 += var4;
+            var4 = 64;
+         }
+      }
+   }
 
-    public static void v(long[] lArray) {
-        Arrays.fill(lArray, 0L);
-    }
+   public static long[] m1(int var0) {
+      return new long[1 + (var0 - 1 >>> 6)];
+   }
 
-    public static boolean f(long[] lArray, long[] lArray2, long[] lArray3) {
-        for (int i2 = 0; i2 < lArray.length; ++i2) {
-            if (((lArray[i2] | lArray2[i2]) & lArray3[i2]) == lArray[i2]) continue;
+   public static void b(long[] var0, long[] var1) {
+      System.arraycopy(var1, 0, var0, 0, var1.length);
+   }
+
+   public static void v(long[] var0) {
+      Arrays.fill(var0, 0L);
+   }
+
+   public static boolean f(long[] var0, long[] var1, long[] var2) {
+      for (int var3 = 0; var3 < var0.length; var3++) {
+         if (((var0[var3] | var1[var3]) & var2[var3]) != var0[var3]) {
             return false;
-        }
-        return true;
-    }
+         }
+      }
 
-    public static long[] w(long[] lArray) {
-        for (int i2 = lArray.length - 1; i2 >= 0; --i2) {
-            long l2;
-            int n2 = i2;
-            lArray[n2] = lArray[n2] + 1L;
-            if (Long.compareUnsigned(l2, lArray[i2]) >= 0) continue;
-            return lArray;
-        }
-        return lArray;
-    }
+      return true;
+   }
 
-    public static long[] x(long[] lArray) {
-        for (int i2 = lArray.length - 1; i2 >= 0; --i2) {
-            long l2;
-            int n2 = i2;
-            lArray[n2] = lArray[n2] - 1L;
-            if (Long.compareUnsigned(l2, lArray[i2]) <= 0) continue;
-            return lArray;
-        }
-        return lArray;
-    }
+   public static long[] w(long[] var0) {
+      for (int var1 = var0.length - 1; var1 >= 0; var1--) {
+         Object var2 = var0[var1]++;
+         if (Long.compareUnsigned((long)var2, var0[var1]) < 0) {
+            return var0;
+         }
+      }
 
-    public static boolean g(long[] lArray, long[] lArray2, long[] lArray3) {
-        int n2;
-        for (int i2 = n2 = lArray.length - 1; i2 >= 0; --i2) {
-            long l2;
-            long l3 = lArray[i2];
-            lArray[i2] = l2 = dq.a(l3, lArray2[i2], lArray3[i2]);
-            if (Long.compareUnsigned(l2, l3) <= 0) continue;
+      return var0;
+   }
+
+   public static long[] x(long[] var0) {
+      for (int var1 = var0.length - 1; var1 >= 0; var1--) {
+         Object var2 = var0[var1]--;
+         if (Long.compareUnsigned((long)var2, var0[var1]) > 0) {
+            return var0;
+         }
+      }
+
+      return var0;
+   }
+
+   public static boolean g(long[] var0, long[] var1, long[] var2) {
+      int var3 = var0.length - 1;
+
+      for (int var4 = var3; var4 >= 0; var4--) {
+         long var5 = var0[var4];
+         long var7 = a(var5, var1[var4], var2[var4]);
+         var0[var4] = var7;
+         if (Long.compareUnsigned(var7, var5) > 0) {
             return true;
-        }
-        return false;
-    }
+         }
+      }
 
-    static long a(long l2, long l3, long l4) {
-        long l5 = l2 | l4 ^ 0xFFFFFFFFFFFFFFFFL;
-        return ++l5 & l4 | l3;
-    }
+      return false;
+   }
 
-    public static int g(long[] lArray, long[] lArray2, int n2) {
-        int n3 = dq.l1(n2);
-        long l2 = n3 == 64 ? -1L : -1L << n2 ^ 0xFFFFFFFFFFFFFFFFL;
-        int n4 = 0;
-        for (int i2 = 0; i2 < lArray.length; ++i2) {
-            n4 += Long.bitCount(lArray[i2] | (lArray2[i2] ^ 0xFFFFFFFFFFFFFFFFL) & l2);
-            l2 = -1L;
-        }
-        return n4;
-    }
+   static long a(long var0, long var2, long var4) {
+      long var6 = var0 | ~var4;
+      return ++var6 & var4 | var2;
+   }
 
-    public static int a(long[] lArray, long[] lArray2, int n2) {
-        int n3 = lArray.length - dq.m0(n2) - 1;
-        int n4 = dq.l0(n2);
-        long l2 = n4 == 63 ? -1L : -1L << n4 + 1 ^ 0xFFFFFFFFFFFFFFFFL;
-        for (int i2 = n3; i2 < lArray.length; ++i2) {
-            long l3 = (lArray[i2] ^ lArray2[i2]) & l2;
-            if (l3 != 0L) {
-                int n5 = 64 - Long.numberOfLeadingZeros(l3);
-                return n5 += 64 * (lArray.length - i2 - 1);
-            }
-            l2 = -1L;
-        }
-        return 0;
-    }
+   public static int g(long[] var0, long[] var1, int var2) {
+      int var3 = l1(var2);
+      long var4 = var3 == 64 ? -1L : ~(-1L << var2);
+      int var6 = 0;
 
-    public static int a(long[] lArray, long[] lArray2, int n2, int n3) {
-        int n4 = lArray.length - dq.m0(n3) - 1;
-        int n5 = lArray.length - dq.m0(n2 + 1);
-        int n6 = dq.l0(n3);
-        long l2 = n6 == 63 ? -1L : -1L << n6 + 1 ^ 0xFFFFFFFFFFFFFFFFL;
-        for (int i2 = n4; i2 < n5; ++i2) {
-            long l3 = (lArray[i2] ^ lArray2[i2]) & l2;
-            if (l3 != 0L) {
-                int n7 = 64 - Long.numberOfLeadingZeros(l3);
-                return (n7 += 64 * (lArray.length - i2 - 1)) > n2 ? n7 : 0;
-            }
-            l2 = -1L;
-        }
-        return 0;
-    }
+      for (int var7 = 0; var7 < var0.length; var7++) {
+         var6 += Long.bitCount(var0[var7] | ~var1[var7] & var4);
+         var4 = -1L;
+      }
 
-    public static boolean h(long[] lArray, long[] lArray2, int n2) {
-        int n3 = lArray.length - dq.m0(n2) - 1;
-        int n4 = dq.l0(n2);
-        long l2 = n4 == 63 ? -1L : -1L << n4 + 1 ^ 0xFFFFFFFFFFFFFFFFL;
-        for (int i2 = n3; i2 < lArray.length; ++i2) {
-            long l3 = (lArray[i2] ^ lArray2[i2]) & l2;
-            if (l3 != 0L) {
-                return true;
-            }
-            l2 = -1L;
-        }
-        return false;
-    }
+      return var6;
+   }
 
-    public static boolean b(long[] lArray, long[] lArray2, int n2, int n3) {
-        int n4 = lArray.length - dq.m0(n3) - 1;
-        int n5 = lArray.length - dq.m0(n2 + 1);
-        int n6 = dq.l0(n3);
-        long l2 = n6 == 63 ? -1L : -1L << n6 + 1 ^ 0xFFFFFFFFFFFFFFFFL;
-        for (int i2 = n4; i2 < n5; ++i2) {
-            long l3 = (lArray[i2] ^ lArray2[i2]) & l2;
-            if (l3 != 0L) {
-                int n7 = 64 - Long.numberOfLeadingZeros(l3);
-                return (n7 += 64 * (lArray.length - i2 - 1)) > n2;
-            }
-            l2 = -1L;
-        }
-        return false;
-    }
+   public static int a(long[] var0, long[] var1, int var2) {
+      int var3 = var0.length - m0(var2) - 1;
+      int var4 = l0(var2);
+      long var5 = var4 == 63 ? -1L : ~(-1L << var4 + 1);
+
+      for (int var7 = var3; var7 < var0.length; var7++) {
+         long var8 = (var0[var7] ^ var1[var7]) & var5;
+         if (var8 != 0L) {
+            int var10 = 64 - Long.numberOfLeadingZeros(var8);
+            return var10 + 64 * (var0.length - var7 - 1);
+         }
+
+         var5 = -1L;
+      }
+
+      return 0;
+   }
+
+   public static int a(long[] var0, long[] var1, int var2, int var3) {
+      int var4 = var0.length - m0(var3) - 1;
+      int var5 = var0.length - m0(var2 + 1);
+      int var6 = l0(var3);
+      long var7 = var6 == 63 ? -1L : ~(-1L << var6 + 1);
+
+      for (int var9 = var4; var9 < var5; var9++) {
+         long var10 = (var0[var9] ^ var1[var9]) & var7;
+         if (var10 != 0L) {
+            int var12 = 64 - Long.numberOfLeadingZeros(var10);
+            var12 += 64 * (var0.length - var9 - 1);
+            return var12 > var2 ? var12 : 0;
+         }
+
+         var7 = -1L;
+      }
+
+      return 0;
+   }
+
+   public static boolean h(long[] var0, long[] var1, int var2) {
+      int var3 = var0.length - m0(var2) - 1;
+      int var4 = l0(var2);
+      long var5 = var4 == 63 ? -1L : ~(-1L << var4 + 1);
+
+      for (int var7 = var3; var7 < var0.length; var7++) {
+         long var8 = (var0[var7] ^ var1[var7]) & var5;
+         if (var8 != 0L) {
+            return true;
+         }
+
+         var5 = -1L;
+      }
+
+      return false;
+   }
+
+   public static boolean b(long[] var0, long[] var1, int var2, int var3) {
+      int var4 = var0.length - m0(var3) - 1;
+      int var5 = var0.length - m0(var2 + 1);
+      int var6 = l0(var3);
+      long var7 = var6 == 63 ? -1L : ~(-1L << var6 + 1);
+
+      for (int var9 = var4; var9 < var5; var9++) {
+         long var10 = (var0[var9] ^ var1[var9]) & var7;
+         if (var10 != 0L) {
+            int var12 = 64 - Long.numberOfLeadingZeros(var10);
+            var12 += 64 * (var0.length - var9 - 1);
+            return var12 > var2;
+         }
+
+         var7 = -1L;
+      }
+
+      return false;
+   }
 }
-

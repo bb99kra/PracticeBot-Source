@@ -1,20 +1,15 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.nexusnpc.api.ai;
 
 import com.sheldera.nexusnpc.api.ai.tree.Behavior;
 
-public interface BehaviorController
-extends Runnable {
-    public void a(Behavior var1);
+public interface BehaviorController extends Runnable {
+   void a(Behavior var1);
 
-    public void clear();
+   void clear();
 
-    public boolean iH();
+   boolean iH();
 
-    public void b(Behavior var1);
+   void b(Behavior var1);
 
-    public void q(boolean var1);
+   void q(boolean var1);
 }
-

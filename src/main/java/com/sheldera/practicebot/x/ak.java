@@ -1,27 +1,23 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
 
 public class ak<T> {
-    protected double[] au;
-    protected T value;
+   protected double[] au;
+   protected T value;
 
-    public ak(double[] dArray, T t2) {
-        this.au = dArray;
-        this.value = t2;
-    }
+   public ak(double[] var1, T var2) {
+      this.au = var1;
+      this.value = (T)var2;
+   }
 
-    public double[] bc() {
-        return this.au;
-    }
+   public double[] bc() {
+      return this.au;
+   }
 
-    public T ag() {
-        return this.value;
-    }
+   public T ag() {
+      return this.value;
+   }
 
-    public void c(T t2) {
-        this.value = t2;
-    }
+   public void c(T var1) {
+      this.value = (T)var1;
+   }
 }
-

@@ -1,12 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.google.common.base.Preconditions
- *  org.bukkit.entity.Player
- *  org.jetbrains.annotations.NotNull
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.megavex.scoreboardlibrary.implementation.team;
 
 import com.google.common.base.Preconditions;
@@ -29,273 +20,276 @@ import nexus.libs.megavex.scoreboardlibrary.implementation.packetAdapter.Immutab
 import nexus.libs.megavex.scoreboardlibrary.implementation.packetAdapter.PropertiesPacketType;
 import nexus.libs.megavex.scoreboardlibrary.implementation.packetAdapter.team.EntriesPacketType;
 import nexus.libs.megavex.scoreboardlibrary.implementation.packetAdapter.team.TeamDisplayPacketAdapter;
-import nexus.libs.megavex.scoreboardlibrary.implementation.team.ScoreboardTeamImpl;
-import nexus.libs.megavex.scoreboardlibrary.implementation.team.TeamManagerTask;
-import nexus.libs.megavex.scoreboardlibrary.implementation.team.TeamManagerTask$AddEntries;
-import nexus.libs.megavex.scoreboardlibrary.implementation.team.TeamManagerTask$RemoveEntries;
-import nexus.libs.megavex.scoreboardlibrary.implementation.team.TeamManagerTask$UpdateTeamDisplay;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-public final class TeamDisplayImpl
-implements TeamDisplay,
-ImmutableTeamProperties<Component> {
-    private final ScoreboardTeamImpl team;
-    private final TeamDisplayPacketAdapter packetAdapter;
-    private final Set<Player> players = new HashSet<Player>(4);
-    private final List<String> entries = new ArrayList<String>(4);
-    private final List<String> syncedEntries = new ArrayList<String>(4);
-    private Component displayName = Component.empty();
-    private Component prefix = Component.empty();
-    private Component suffix = Component.empty();
-    private boolean friendlyFire;
-    private boolean canSeeFriendlyInvisibles;
-    private NameTagVisibility nameTagVisibility = NameTagVisibility.ALWAYS;
-    private CollisionRule collisionRule = CollisionRule.ALWAYS;
-    private NamedTextColor playerColor = null;
+public final class TeamDisplayImpl implements TeamDisplay, ImmutableTeamProperties<Component> {
+   private final ScoreboardTeamImpl team;
+   private final TeamDisplayPacketAdapter packetAdapter;
+   private final Set<Player> players = new HashSet<>(4);
+   private final List<String> entries = new ArrayList<>(4);
+   private final List<String> syncedEntries = new ArrayList<>(4);
+   private Component displayName = Component.empty();
+   private Component prefix = Component.empty();
+   private Component suffix = Component.empty();
+   private boolean friendlyFire;
+   private boolean canSeeFriendlyInvisibles;
+   private NameTagVisibility nameTagVisibility = NameTagVisibility.ALWAYS;
+   private CollisionRule collisionRule = CollisionRule.ALWAYS;
+   private NamedTextColor playerColor = null;
 
-    public TeamDisplayImpl(@NotNull ScoreboardTeamImpl scoreboardTeamImpl) {
-        this.team = scoreboardTeamImpl;
-        this.packetAdapter = scoreboardTeamImpl.packetAdapter().createTeamDisplayAdapter(this);
-        this.packetAdapter.updateTeamPackets();
-    }
+   public TeamDisplayImpl(@NotNull ScoreboardTeamImpl var1) {
+      this.team = var1;
+      this.packetAdapter = var1.packetAdapter().createTeamDisplayAdapter(this);
+      this.packetAdapter.updateTeamPackets();
+   }
 
-    @Override
-    @NotNull
-    public ScoreboardTeam team() {
-        return this.team;
-    }
+   @NotNull
+   @Override
+   public ScoreboardTeam team() {
+      return this.team;
+   }
 
-    @Override
-    @NotNull
-    public Collection<String> entries() {
-        return Collections.unmodifiableCollection(this.entries);
-    }
+   @NotNull
+   @Override
+   public Collection<String> entries() {
+      return Collections.unmodifiableCollection(this.entries);
+   }
 
-    @Override
-    @NotNull
-    public Collection<String> syncedEntries() {
-        return this.syncedEntries;
-    }
+   @NotNull
+   @Override
+   public Collection<String> syncedEntries() {
+      return this.syncedEntries;
+   }
 
-    @Override
-    public boolean addEntry(@NotNull String string) {
-        if (!this.entries.contains(string)) {
-            this.entries.add(string);
-            this.team.teamManager().taskQueue().add(new TeamManagerTask$AddEntries(this, Collections.singleton(string)));
-            return true;
-        }
-        return false;
-    }
+   @Override
+   public boolean addEntry(@NotNull String var1) {
+      if (!this.entries.contains(var1)) {
+         this.entries.add(var1);
+         this.team.teamManager().taskQueue().add(new TeamManagerTask$AddEntries(this, Collections.singleton(var1)));
+         return true;
+      } else {
+         return false;
+      }
+   }
 
-    @Override
-    public boolean addEntries(@NotNull Collection<String> collection) {
-        HashSet<String> hashSet = new HashSet<String>(this.entries);
-        ArrayList<String> arrayList = new ArrayList<String>(collection);
-        arrayList.removeIf(hashSet::contains);
-        if (!arrayList.isEmpty()) {
-            this.entries.addAll(arrayList);
-            this.team.teamManager().taskQueue().add(new TeamManagerTask$AddEntries(this, arrayList));
-            return true;
-        }
-        return false;
-    }
+   @Override
+   public boolean addEntries(@NotNull Collection<String> var1) {
+      HashSet var2 = new HashSet<>(this.entries);
+      ArrayList var3 = new ArrayList(var1);
+      var3.removeIf(var2::contains);
+      if (!var3.isEmpty()) {
+         this.entries.addAll(var3);
+         this.team.teamManager().taskQueue().add(new TeamManagerTask$AddEntries(this, var3));
+         return true;
+      } else {
+         return false;
+      }
+   }
 
-    @Override
-    public boolean removeEntry(@NotNull String string) {
-        if (this.entries.remove(string)) {
-            this.team.teamManager().taskQueue().add(new TeamManagerTask$RemoveEntries(this, Collections.singleton(string)));
-            return true;
-        }
-        return false;
-    }
+   @Override
+   public boolean removeEntry(@NotNull String var1) {
+      if (this.entries.remove(var1)) {
+         this.team.teamManager().taskQueue().add(new TeamManagerTask$RemoveEntries(this, Collections.singleton(var1)));
+         return true;
+      } else {
+         return false;
+      }
+   }
 
-    @Override
-    public boolean removeEntries(@NotNull Collection<String> collection) {
-        ArrayList<String> arrayList = new ArrayList<String>(collection);
-        arrayList.retainAll(this.entries);
-        if (!arrayList.isEmpty()) {
-            this.entries.removeAll(arrayList);
-            this.team.teamManager().taskQueue().add(new TeamManagerTask$RemoveEntries(this, arrayList));
-            return true;
-        }
-        return false;
-    }
+   @Override
+   public boolean removeEntries(@NotNull Collection<String> var1) {
+      ArrayList var2 = new ArrayList(var1);
+      var2.retainAll(this.entries);
+      if (!var2.isEmpty()) {
+         this.entries.removeAll(var2);
+         this.team.teamManager().taskQueue().add(new TeamManagerTask$RemoveEntries(this, var2));
+         return true;
+      } else {
+         return false;
+      }
+   }
 
-    @Override
-    @NotNull
-    public Component displayName() {
-        return this.displayName;
-    }
+   @NotNull
+   @Override
+   public Component displayName() {
+      return this.displayName;
+   }
 
-    @Override
-    @NotNull
-    public TeamDisplay displayName(@NotNull ComponentLike componentLike) {
-        Preconditions.checkNotNull((Object)componentLike);
-        Component component = componentLike.asComponent();
-        if (!Objects.equals(this.displayName, component)) {
-            this.displayName = component;
-            this.scheduleUpdate();
-        }
-        return this;
-    }
+   @NotNull
+   @Override
+   public TeamDisplay displayName(@NotNull ComponentLike var1) {
+      Preconditions.checkNotNull(var1);
+      Component var2 = var1.asComponent();
+      if (!Objects.equals(this.displayName, var2)) {
+         this.displayName = var2;
+         this.scheduleUpdate();
+      }
 
-    @Override
-    @NotNull
-    public Component prefix() {
-        return this.prefix;
-    }
+      return this;
+   }
 
-    @Override
-    @NotNull
-    public TeamDisplay prefix(@NotNull ComponentLike componentLike) {
-        Preconditions.checkNotNull((Object)componentLike);
-        Component component = componentLike.asComponent();
-        if (!Objects.equals(this.prefix, component)) {
-            this.prefix = component;
-            this.scheduleUpdate();
-        }
-        return this;
-    }
+   @NotNull
+   @Override
+   public Component prefix() {
+      return this.prefix;
+   }
 
-    @Override
-    @NotNull
-    public Component suffix() {
-        return this.suffix;
-    }
+   @NotNull
+   @Override
+   public TeamDisplay prefix(@NotNull ComponentLike var1) {
+      Preconditions.checkNotNull(var1);
+      Component var2 = var1.asComponent();
+      if (!Objects.equals(this.prefix, var2)) {
+         this.prefix = var2;
+         this.scheduleUpdate();
+      }
 
-    @Override
-    @NotNull
-    public TeamDisplay suffix(@NotNull ComponentLike componentLike) {
-        Preconditions.checkNotNull((Object)componentLike);
-        Component component = componentLike.asComponent();
-        if (!Objects.equals(this.suffix, component)) {
-            this.suffix = component;
-            this.scheduleUpdate();
-        }
-        return this;
-    }
+      return this;
+   }
 
-    @Override
-    public boolean friendlyFire() {
-        return this.friendlyFire;
-    }
+   @NotNull
+   @Override
+   public Component suffix() {
+      return this.suffix;
+   }
 
-    @Override
-    @NotNull
-    public TeamDisplay friendlyFire(boolean bl2) {
-        if (this.friendlyFire != bl2) {
-            this.friendlyFire = bl2;
-            this.scheduleUpdate();
-        }
-        return this;
-    }
+   @NotNull
+   @Override
+   public TeamDisplay suffix(@NotNull ComponentLike var1) {
+      Preconditions.checkNotNull(var1);
+      Component var2 = var1.asComponent();
+      if (!Objects.equals(this.suffix, var2)) {
+         this.suffix = var2;
+         this.scheduleUpdate();
+      }
 
-    @Override
-    public boolean canSeeFriendlyInvisibles() {
-        return this.canSeeFriendlyInvisibles;
-    }
+      return this;
+   }
 
-    @Override
-    @NotNull
-    public TeamDisplay canSeeFriendlyInvisibles(boolean bl2) {
-        if (this.canSeeFriendlyInvisibles != bl2) {
-            this.canSeeFriendlyInvisibles = bl2;
-            this.scheduleUpdate();
-        }
-        return this;
-    }
+   @Override
+   public boolean friendlyFire() {
+      return this.friendlyFire;
+   }
 
-    @Override
-    @NotNull
-    public NameTagVisibility nameTagVisibility() {
-        return this.nameTagVisibility;
-    }
+   @NotNull
+   @Override
+   public TeamDisplay friendlyFire(boolean var1) {
+      if (this.friendlyFire != var1) {
+         this.friendlyFire = var1;
+         this.scheduleUpdate();
+      }
 
-    @Override
-    @NotNull
-    public TeamDisplay nameTagVisibility(@NotNull NameTagVisibility nameTagVisibility) {
-        Preconditions.checkNotNull((Object)((Object)nameTagVisibility));
-        if (!Objects.equals((Object)this.nameTagVisibility, (Object)nameTagVisibility)) {
-            this.nameTagVisibility = nameTagVisibility;
-            this.scheduleUpdate();
-        }
-        return this;
-    }
+      return this;
+   }
 
-    @Override
-    @NotNull
-    public CollisionRule collisionRule() {
-        return this.collisionRule;
-    }
+   @Override
+   public boolean canSeeFriendlyInvisibles() {
+      return this.canSeeFriendlyInvisibles;
+   }
 
-    @Override
-    @NotNull
-    public TeamDisplay collisionRule(@NotNull CollisionRule collisionRule) {
-        Preconditions.checkNotNull((Object)((Object)collisionRule));
-        if (!Objects.equals((Object)this.collisionRule, (Object)collisionRule)) {
-            this.collisionRule = collisionRule;
-            this.scheduleUpdate();
-        }
-        return this;
-    }
+   @NotNull
+   @Override
+   public TeamDisplay canSeeFriendlyInvisibles(boolean var1) {
+      if (this.canSeeFriendlyInvisibles != var1) {
+         this.canSeeFriendlyInvisibles = var1;
+         this.scheduleUpdate();
+      }
 
-    @Override
-    @Nullable
-    public NamedTextColor playerColor() {
-        return this.playerColor;
-    }
+      return this;
+   }
 
-    @Override
-    @NotNull
-    public TeamDisplay playerColor(@Nullable NamedTextColor namedTextColor) {
-        if (!Objects.equals(this.playerColor, namedTextColor)) {
-            this.playerColor = namedTextColor;
-            this.scheduleUpdate();
-        }
-        return this;
-    }
+   @NotNull
+   @Override
+   public NameTagVisibility nameTagVisibility() {
+      return this.nameTagVisibility;
+   }
 
-    @Override
-    public void refresh() {
-        this.scheduleUpdate();
-    }
+   @NotNull
+   @Override
+   public TeamDisplay nameTagVisibility(@NotNull NameTagVisibility var1) {
+      Preconditions.checkNotNull(var1);
+      if (!Objects.equals(this.nameTagVisibility, var1)) {
+         this.nameTagVisibility = var1;
+         this.scheduleUpdate();
+      }
 
-    @NotNull
-    public TeamDisplayPacketAdapter packetAdapter() {
-        return this.packetAdapter;
-    }
+      return this;
+   }
 
-    @NotNull
-    public Set<Player> players() {
-        return this.players;
-    }
+   @NotNull
+   @Override
+   public CollisionRule collisionRule() {
+      return this.collisionRule;
+   }
 
-    public void handleUpdateDisplay() {
-        this.packetAdapter.updateTeamPackets();
-        this.packetAdapter().sendProperties(PropertiesPacketType.UPDATE, this.players());
-    }
+   @NotNull
+   @Override
+   public TeamDisplay collisionRule(@NotNull CollisionRule var1) {
+      Preconditions.checkNotNull(var1);
+      if (!Objects.equals(this.collisionRule, var1)) {
+         this.collisionRule = var1;
+         this.scheduleUpdate();
+      }
 
-    public void handleAddEntries(@NotNull Collection<String> collection) {
-        this.packetAdapter.sendEntries(EntriesPacketType.ADD, this.players(), collection);
-        this.syncedEntries.addAll(collection);
-        this.packetAdapter.updateTeamPackets();
-    }
+      return this;
+   }
 
-    public void handleRemoveEntries(@NotNull Collection<String> collection) {
-        this.packetAdapter.sendEntries(EntriesPacketType.REMOVE, this.players(), collection);
-        this.syncedEntries.removeAll(collection);
-        this.packetAdapter.updateTeamPackets();
-    }
+   @Nullable
+   @Override
+   public NamedTextColor playerColor() {
+      return this.playerColor;
+   }
 
-    private void scheduleUpdate() {
-        Queue<TeamManagerTask> queue = this.team.teamManager().taskQueue();
-        TeamManagerTask teamManagerTask = queue.peek();
-        if (teamManagerTask instanceof TeamManagerTask$UpdateTeamDisplay && ((TeamManagerTask$UpdateTeamDisplay)teamManagerTask).teamDisplay() == this) {
-            return;
-        }
-        queue.add(new TeamManagerTask$UpdateTeamDisplay(this));
-    }
+   @NotNull
+   @Override
+   public TeamDisplay playerColor(@Nullable NamedTextColor var1) {
+      if (!Objects.equals(this.playerColor, var1)) {
+         this.playerColor = var1;
+         this.scheduleUpdate();
+      }
+
+      return this;
+   }
+
+   @Override
+   public void refresh() {
+      this.scheduleUpdate();
+   }
+
+   @NotNull
+   public TeamDisplayPacketAdapter packetAdapter() {
+      return this.packetAdapter;
+   }
+
+   @NotNull
+   public Set<Player> players() {
+      return this.players;
+   }
+
+   public void handleUpdateDisplay() {
+      this.packetAdapter.updateTeamPackets();
+      this.packetAdapter().sendProperties(PropertiesPacketType.UPDATE, this.players());
+   }
+
+   public void handleAddEntries(@NotNull Collection<String> var1) {
+      this.packetAdapter.sendEntries(EntriesPacketType.ADD, this.players(), var1);
+      this.syncedEntries.addAll(var1);
+      this.packetAdapter.updateTeamPackets();
+   }
+
+   public void handleRemoveEntries(@NotNull Collection<String> var1) {
+      this.packetAdapter.sendEntries(EntriesPacketType.REMOVE, this.players(), var1);
+      this.syncedEntries.removeAll(var1);
+      this.packetAdapter.updateTeamPackets();
+   }
+
+   private void scheduleUpdate() {
+      Queue var1 = this.team.teamManager().taskQueue();
+      TeamManagerTask var2 = (TeamManagerTask)var1.peek();
+      if (!(var2 instanceof TeamManagerTask$UpdateTeamDisplay) || ((TeamManagerTask$UpdateTeamDisplay)var2).teamDisplay() != this) {
+         var1.add(new TeamManagerTask$UpdateTeamDisplay(this));
+      }
+   }
 }
-

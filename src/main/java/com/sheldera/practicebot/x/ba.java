@@ -255,7 +255,7 @@ public class ba<T> {
     }
 
     public boolean a(double[] dArray2, T t2, T t3) {
-        return this.a(dArray2, t2, (double[] dArray, ? super T object2) -> t3) != null;
+        return this.a(dArray2, t2, (dArray, object2) -> t3) != null;
     }
 
     public T a(double[] dArray2, T t2, Function<double[], ? extends T> function) {

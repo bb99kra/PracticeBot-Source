@@ -1,36 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.Bukkit
- *  org.bukkit.Material
- *  org.bukkit.Sound
- *  org.bukkit.entity.Entity
- *  org.bukkit.entity.HumanEntity
- *  org.bukkit.entity.Player
- *  org.bukkit.event.EventHandler
- *  org.bukkit.event.Listener
- *  org.bukkit.event.inventory.InventoryClickEvent
- *  org.bukkit.event.inventory.InventoryCloseEvent
- *  org.bukkit.inventory.Inventory
- *  org.bukkit.inventory.InventoryHolder
- *  org.bukkit.inventory.ItemFlag
- *  org.bukkit.inventory.ItemStack
- *  org.bukkit.inventory.meta.ItemMeta
- */
 package com.sheldera.practicebot.x;
 
 import com.sheldera.practicebot.PracticeBotPlugin;
-import com.sheldera.practicebot.x.nM;
-import com.sheldera.practicebot.x.nY;
-import com.sheldera.practicebot.x.oi;
-import com.sheldera.practicebot.x.qQ;
-import com.sheldera.practicebot.x.qV;
-import com.sheldera.practicebot.x.sV;
-import com.sheldera.practicebot.x.tc;
-import com.sheldera.practicebot.x.ti;
-import com.sheldera.practicebot.x.ud;
-import com.sheldera.practicebot.x.uk;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -39,476 +9,487 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.UUID;
+import java.util.Map.Entry;
 import java.util.concurrent.ConcurrentHashMap;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.Sound;
-import org.bukkit.entity.Entity;
-import org.bukkit.entity.HumanEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryCloseEvent;
 import org.bukkit.inventory.Inventory;
-import org.bukkit.inventory.InventoryHolder;
 import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 
-public class qU
-implements Listener {
-    private final PracticeBotPlugin cLV;
-    private final Map<UUID, Integer> cLW = new ConcurrentHashMap<UUID, Integer>();
-    private final Map<UUID, Integer> cLX = new ConcurrentHashMap<UUID, Integer>();
-    private static final long cLY = 250L;
-    private final Map<UUID, Long> cLZ = new ConcurrentHashMap<UUID, Long>();
+public class qU implements Listener {
+   private final PracticeBotPlugin cLV;
+   private final Map<UUID, Integer> cLW = new ConcurrentHashMap<>();
+   private final Map<UUID, Integer> cLX = new ConcurrentHashMap<>();
+   private static final long cLY = 250L;
+   private final Map<UUID, Long> cLZ = new ConcurrentHashMap<>();
 
-    public qU(PracticeBotPlugin practiceBotPlugin) {
-        this.cLV = practiceBotPlugin;
-    }
+   public qU(PracticeBotPlugin var1) {
+      this.cLV = var1;
+   }
 
-    public boolean c(UUID uUID, int n2) {
-        Integer n3 = this.cLW.get(uUID);
-        if (n3 != null && n3 == n2) {
-            return true;
-        }
-        Integer n4 = this.cLX.get(uUID);
-        return n4 != null && n4 == n2;
-    }
+   public boolean c(UUID var1, int var2) {
+      Integer var3 = this.cLW.get(var1);
+      if (var3 != null && var3 == var2) {
+         return true;
+      } else {
+         Integer var4 = this.cLX.get(var1);
+         return var4 != null && var4 == var2;
+      }
+   }
 
-    public boolean aj(UUID uUID) {
-        return this.cLW.containsKey(uUID) || this.cLX.containsKey(uUID);
-    }
+   public boolean aj(UUID var1) {
+      return this.cLW.containsKey(var1) || this.cLX.containsKey(var1);
+   }
 
-    public boolean cy(int n2) {
-        return this.cLW.containsValue(n2) || this.cLX.containsValue(n2);
-    }
+   public boolean cy(int var1) {
+      return this.cLW.containsValue(var1) || this.cLX.containsValue(var1);
+   }
 
-    public int ak(UUID uUID) {
-        return this.cLW.getOrDefault(uUID, -1);
-    }
+   public int ak(UUID var1) {
+      return this.cLW.getOrDefault(var1, -1);
+   }
 
-    public void b(UUID uUID, int n2) {
-        this.cLX.put(uUID, n2);
-    }
+   public void b(UUID var1, int var2) {
+      this.cLX.put(var1, var2);
+   }
 
-    public void af(UUID uUID) {
-        this.cLX.remove(uUID);
-    }
+   public void af(UUID var1) {
+      this.cLX.remove(var1);
+   }
 
-    public void a(Player player, ud ud2, nM nM2) {
-        sV sV2 = this.cLV.Bt().LU();
-        int n2 = 45;
-        String string = "\u00a7d\u00a7lCrystal PvP Settings";
-        if (sV2 != null) {
-            n2 = sV2.getSize();
-            string = sV2.getTitle();
-        }
-        Inventory inventory = Bukkit.createInventory((InventoryHolder)new qV(ud2.mY()), (int)n2, (String)string);
-        if (sV2 == null || sV2.LI()) {
-            ItemStack itemStack = sV2 != null ? sV2.LD() : this.a(Material.GRAY_STAINED_GLASS_PANE, " ", Collections.emptyList());
-            for (int i2 = 0; i2 < n2; ++i2) {
-                inventory.setItem(i2, itemStack);
-            }
-        }
-        this.a(inventory, nM2, sV2);
-        this.cLW.put(player.getUniqueId(), ud2.mY());
-        ti.f(inventory);
-        this.cLV.BH().b(player, inventory, true);
-    }
+   public void a(Player var1, ud var2, nM var3) {
+      sV var4 = this.cLV.Bt().LU();
+      int var5 = 45;
+      String var6 = "§d§lCrystal PvP Settings";
+      if (var4 != null) {
+         var5 = var4.getSize();
+         var6 = var4.getTitle();
+      }
 
-    private void a(Inventory inventory, nM nM2, sV sV2) {
-        qQ qQ2 = nM2.wQ();
-        if (sV2 != null) {
-            for (tc tc2 : sV2.LJ().values()) {
-                Map<String, String> map = this.a(nM2, qQ2, tc2.getKey());
-                ItemStack itemStack = sV2.a(tc2, this.a(tc2.getKey(), qQ2, nM2), map);
-                inventory.setItem(tc2.Mp(), itemStack);
-            }
-        } else {
-            this.a(inventory, nM2, qQ2);
-        }
-    }
+      Inventory var7 = Bukkit.createInventory(new qV(var2.mY()), var5, var6);
+      if (var4 == null || var4.LI()) {
+         ItemStack var8 = var4 != null ? var4.LD() : this.a(Material.GRAY_STAINED_GLASS_PANE, " ", Collections.emptyList());
 
-    private String a(String string, qQ qQ2, nM nM2) {
-        return switch (string) {
-            case "enabled" -> qU.C(nM2.wP());
-            case "pearls" -> qU.C(qQ2.Hx());
-            case "mace" -> qU.C(qQ2.Hy());
-            case "gapples" -> qU.C(qQ2.Hz());
-            case "shield_breaker" -> qU.C(nM2.wy());
-            case "strafe" -> qU.C(qQ2.HC());
-            case "obsidian" -> qU.C(qQ2.HA());
-            case "anchoring" -> qU.C(qQ2.HD());
-            case "skill_level" -> "level_" + qQ2.Ht().toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9]+", "_");
-            default -> null;
-        };
-    }
+         for (int var9 = 0; var9 < var5; var9++) {
+            var7.setItem(var9, var8);
+         }
+      }
 
-    private static String C(boolean bl2) {
-        return bl2 ? "enabled" : "disabled";
-    }
+      this.a(var7, var3, var4);
+      this.cLW.put(var1.getUniqueId(), var2.mY());
+      ti.f(var7);
+      this.cLV.BH().b(var1, var7, true);
+   }
 
-    private Map<String, String> a(nM nM2, qQ qQ2, String string) {
-        HashMap<String, String> hashMap = new HashMap<String, String>();
-        hashMap.put("{status}", this.N(nM2.wP()));
-        hashMap.put("{state}", this.b(string, qQ2, nM2));
-        String string2 = qQ2.Ht();
-        hashMap.put("{skill_level}", this.dS(string2));
-        hashMap.put("{skill_color}", this.dR(string2));
-        hashMap.put("{easy_marker}", string2.equals("EASY") ? "\u00a7a\u25ba " : "\u00a78  ");
-        hashMap.put("{medium_marker}", string2.equals("MEDIUM") ? "\u00a7e\u25ba " : "\u00a78  ");
-        hashMap.put("{hard_marker}", string2.equals("HARD") ? "\u00a76\u25ba " : "\u00a78  ");
-        hashMap.put("{pro_marker}", string2.equals("PRO") ? "\u00a7c\u25ba " : "\u00a78  ");
-        hashMap.put("{place_delay}", this.ae(qQ2.HJ(), qQ2.HK()));
-        hashMap.put("{break_delay}", this.ae(qQ2.HM(), qQ2.HN()));
-        hashMap.put("{realism_profile}", this.b(qQ2));
-        hashMap.put("{fov_degrees}", String.format(Locale.US, "%.1f", qQ2.HH()));
-        hashMap.put("{value}", this.a(string, qQ2));
-        hashMap.put("{bar}", this.b(string, qQ2));
-        return hashMap;
-    }
+   private void a(Inventory var1, nM var2, sV var3) {
+      qQ var4 = var2.wQ();
+      if (var3 != null) {
+         for (tc var6 : var3.LJ().values()) {
+            Map var7 = this.a(var2, var4, var6.getKey());
+            ItemStack var8 = var3.a(var6, this.a(var6.getKey(), var4, var2), var7);
+            var1.setItem(var6.Mp(), var8);
+         }
+      } else {
+         this.a(var1, var2, var4);
+      }
+   }
 
-    private String ae(long l2, long l3) {
-        long l4;
-        long l5 = Math.max(1L, Math.min(l2, l3));
-        return l5 == (l4 = Math.max(1L, Math.max(l2, l3))) ? String.valueOf(l5) : l5 + "-" + l4;
-    }
+   private String a(String var1, qQ var2, nM var3) {
+      return switch (var1) {
+         case "enabled" -> C(var3.wP());
+         case "pearls" -> C(var2.Hx());
+         case "mace" -> C(var2.Hy());
+         case "gapples" -> C(var2.Hz());
+         case "shield_breaker" -> C(var3.wy());
+         case "strafe" -> C(var2.HC());
+         case "obsidian" -> C(var2.HA());
+         case "anchoring" -> C(var2.HD());
+         case "skill_level" -> "level_" + var2.Ht().toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9]+", "_");
+         default -> null;
+      };
+   }
 
-    private String b(qQ qQ2) {
-        if (qQ2 == null) {
-            return nY.z("default", "Default");
-        }
-        if (!qQ2.HV()) {
-            return nY.z("clean-no-misses", "Clean / no misses");
-        }
-        return qQ2.HO() + "% hesitate, " + qQ2.HR() + "% miss, " + qQ2.HU() + "% pearl restraint";
-    }
+   private static String C(boolean var0) {
+      return var0 ? "enabled" : "disabled";
+   }
 
-    private String dR(String string) {
-        if (string == null) {
-            return "\u00a77";
-        }
-        return switch (string.toUpperCase()) {
-            case "EASY" -> "\u00a7a";
-            case "MEDIUM" -> "\u00a7e";
-            case "HARD" -> "\u00a76";
-            case "PRO" -> "\u00a7c";
-            default -> "\u00a7d";
-        };
-    }
+   private Map<String, String> a(nM var1, qQ var2, String var3) {
+      HashMap var4 = new HashMap();
+      var4.put("{status}", this.N(var1.wP()));
+      var4.put("{state}", this.b(var3, var2, var1));
+      String var5 = var2.Ht();
+      var4.put("{skill_level}", this.dS(var5));
+      var4.put("{skill_color}", this.dR(var5));
+      var4.put("{easy_marker}", var5.equals("EASY") ? "§a► " : "§8  ");
+      var4.put("{medium_marker}", var5.equals("MEDIUM") ? "§e► " : "§8  ");
+      var4.put("{hard_marker}", var5.equals("HARD") ? "§6► " : "§8  ");
+      var4.put("{pro_marker}", var5.equals("PRO") ? "§c► " : "§8  ");
+      var4.put("{place_delay}", this.ae(var2.HJ(), var2.HK()));
+      var4.put("{break_delay}", this.ae(var2.HM(), var2.HN()));
+      var4.put("{realism_profile}", this.b(var2));
+      var4.put("{fov_degrees}", String.format(Locale.US, "%.1f", var2.HH()));
+      var4.put("{value}", this.a(var3, var2));
+      var4.put("{bar}", this.b(var3, var2));
+      return var4;
+   }
 
-    private String b(String string, qQ qQ2, nM nM2) {
-        return switch (string) {
-            case "enabled" -> this.n(nM2.wP());
-            case "pearls" -> this.n(qQ2.Hx());
-            case "mace" -> this.n(qQ2.Hy());
-            case "gapples" -> this.n(qQ2.Hz());
-            case "shield_breaker" -> this.n(nM2.wy());
-            case "strafe" -> this.n(qQ2.HC());
-            case "obsidian" -> this.n(qQ2.HA());
-            case "anchoring" -> this.n(qQ2.HD());
-            default -> "";
-        };
-    }
+   private String ae(long var1, long var3) {
+      long var5 = Math.max(1L, Math.min(var1, var3));
+      long var7 = Math.max(1L, Math.max(var1, var3));
+      return var5 == var7 ? String.valueOf(var5) : var5 + "-" + var7;
+   }
 
-    private String n(boolean bl2) {
-        return bl2 ? nY.z("on", "&aON") : nY.z("off", "&cOFF");
-    }
+   private String b(qQ var1) {
+      if (var1 == null) {
+         return nY.z("default", "Default");
+      } else {
+         return !var1.HV()
+            ? nY.z("clean-no-misses", "Clean / no misses")
+            : var1.HO() + "% hesitate, " + var1.HR() + "% miss, " + var1.HU() + "% pearl restraint";
+      }
+   }
 
-    private String N(boolean bl2) {
-        return bl2 ? nY.z("enabled", "&a&lENABLED") : nY.z("disabled", "&c&lDISABLED");
-    }
+   private String dR(String var1) {
+      if (var1 == null) {
+         return "§7";
+      } else {
+         String var2 = var1.toUpperCase();
 
-    private String dS(String string) {
-        if (string == null) {
-            return "";
-        }
-        return switch (string.toUpperCase(Locale.ROOT)) {
+         return switch (var2) {
+            case "EASY" -> "§a";
+            case "MEDIUM" -> "§e";
+            case "HARD" -> "§6";
+            case "PRO" -> "§c";
+            default -> "§d";
+         };
+      }
+   }
+
+   private String b(String var1, qQ var2, nM var3) {
+      return switch (var1) {
+         case "enabled" -> this.n(var3.wP());
+         case "pearls" -> this.n(var2.Hx());
+         case "mace" -> this.n(var2.Hy());
+         case "gapples" -> this.n(var2.Hz());
+         case "shield_breaker" -> this.n(var3.wy());
+         case "strafe" -> this.n(var2.HC());
+         case "obsidian" -> this.n(var2.HA());
+         case "anchoring" -> this.n(var2.HD());
+         default -> "";
+      };
+   }
+
+   private String n(boolean var1) {
+      return var1 ? nY.z("on", "&aON") : nY.z("off", "&cOFF");
+   }
+
+   private String N(boolean var1) {
+      return var1 ? nY.z("enabled", "&a&lENABLED") : nY.z("disabled", "&c&lDISABLED");
+   }
+
+   private String dS(String var1) {
+      if (var1 == null) {
+         return "";
+      } else {
+         String var2 = var1.toUpperCase(Locale.ROOT);
+
+         return switch (var2) {
             case "EASY" -> nY.z("skill.easy", "EASY");
             case "MEDIUM" -> nY.z("skill.medium", "MEDIUM");
             case "HARD" -> nY.z("skill.hard", "HARD");
             case "PRO" -> nY.z("skill.pro", "PRO");
-            default -> string;
-        };
-    }
+            default -> var1;
+         };
+      }
+   }
 
-    private String a(String string, qQ qQ2) {
-        return switch (string) {
-            case "aggression" -> String.format("%.1f", qQ2.Hv());
-            case "pearl_cooldown" -> String.format("%.1f", (double)qQ2.HG() / 1000.0);
-            case "heal_threshold" -> String.valueOf((int)(qQ2.HE() * 100.0));
-            default -> "";
-        };
-    }
+   private String a(String var1, qQ var2) {
+      return switch (var1) {
+         case "aggression" -> String.format("%.1f", var2.Hv());
+         case "pearl_cooldown" -> String.format("%.1f", var2.HG() / 1000.0);
+         case "heal_threshold" -> String.valueOf((int)(var2.HE() * 100.0));
+         default -> "";
+      };
+   }
 
-    private String b(String string, qQ qQ2) {
-        String string2;
-        double d2;
-        double d3;
-        double d4;
-        switch (string) {
-            case "aggression": {
-                d4 = qQ2.Hv();
-                d3 = 0.5;
-                d2 = 2.0;
-                string2 = "\u00a76";
-                break;
-            }
-            case "heal_threshold": {
-                d4 = qQ2.HE();
-                d3 = 0.2;
-                d2 = 0.8;
-                string2 = "\u00a7c";
-                break;
-            }
-            default: {
-                return "";
-            }
-        }
-        return this.b(d4, d3, d2, string2);
-    }
+   private String b(String var1, qQ var2) {
+      double var3;
+      double var5;
+      double var7;
+      String var9;
+      switch (var1) {
+         case "aggression":
+            var3 = var2.Hv();
+            var5 = 0.5;
+            var7 = 2.0;
+            var9 = "§6";
+            break;
+         case "heal_threshold":
+            var3 = var2.HE();
+            var5 = 0.2;
+            var7 = 0.8;
+            var9 = "§c";
+            break;
+         default:
+            return "";
+      }
 
-    private String b(double d2, double d3, double d4, String string) {
-        int n2 = 20;
-        double d5 = (d2 - d3) / (d4 - d3);
-        int n3 = (int)Math.round(d5 * (double)n2);
-        n3 = Math.max(0, Math.min(n2, n3));
-        StringBuilder stringBuilder = new StringBuilder("\u00a78[");
-        for (int i2 = 0; i2 < n2; ++i2) {
-            if (i2 < n3) {
-                stringBuilder.append(string).append("|");
-                continue;
-            }
-            stringBuilder.append("\u00a77|");
-        }
-        stringBuilder.append("\u00a78]");
-        return stringBuilder.toString();
-    }
+      return this.b(var3, var5, var7, var9);
+   }
 
-    private ItemStack a(tc tc2, Map<String, String> map, Material material) {
-        ItemStack itemStack = new ItemStack(material, tc2.Ms());
-        ItemMeta itemMeta = itemStack.getItemMeta();
-        if (itemMeta != null) {
-            String string2 = tc2.jx();
-            ArrayList<String> arrayList = new ArrayList<String>(tc2.Mr());
-            for (Map.Entry<String, String> entry : map.entrySet()) {
-                string2 = string2.replace(entry.getKey(), entry.getValue());
-                arrayList.replaceAll(string -> string.replace((CharSequence)entry.getKey(), (CharSequence)entry.getValue()));
-            }
-            itemMeta.setDisplayName(string2);
-            itemMeta.setLore(arrayList);
-            itemMeta.addItemFlags(new ItemFlag[]{ItemFlag.HIDE_ATTRIBUTES, ItemFlag.HIDE_ENCHANTS});
-            itemStack.setItemMeta(itemMeta);
-        }
-        return itemStack;
-    }
+   private String b(double var1, double var3, double var5, String var7) {
+      byte var8 = 20;
+      double var9 = (var1 - var3) / (var5 - var3);
+      int var11 = (int)Math.round(var9 * var8);
+      var11 = Math.max(0, Math.min(var8, var11));
+      StringBuilder var12 = new StringBuilder("§8[");
 
-    private void a(Inventory inventory, nM nM2, qQ qQ2) {
-        inventory.setItem(4, this.a(Material.END_CRYSTAL, "\u00a7d\u00a7lCrystal PvP Settings", Arrays.asList("\u00a77Configure Crystal PvP combat")));
-        inventory.setItem(10, this.a(nM2.wP() ? Material.LIME_DYE : Material.RED_DYE, "\u00a7eCrystal PvP: " + (nM2.wP() ? "\u00a7a\u00a7lON" : "\u00a7c\u00a7lOFF"), Arrays.asList("\u00a7eClick to toggle")));
-        inventory.setItem(16, this.a(qQ2.HD() ? Material.RESPAWN_ANCHOR : Material.RED_DYE, "\u00a75Anchoring Mode: " + (qQ2.HD() ? "\u00a7aON" : "\u00a7cOFF"), Arrays.asList("\u00a77Use glowstone and respawn anchors", "\u00a77when they beat crystals.")));
-        inventory.setItem(34, this.a(Material.STRUCTURE_VOID, "\u00a7c\u00a7lReset Settings", Arrays.asList("\u00a77Reset all settings to", "\u00a77default values")));
-        inventory.setItem(40, this.a(Material.BARRIER, "\u00a7c\u00a7lClose", Arrays.asList("\u00a77Close this menu")));
-    }
+      for (int var13 = 0; var13 < var8; var13++) {
+         if (var13 < var11) {
+            var12.append(var7).append("|");
+         } else {
+            var12.append("§7|");
+         }
+      }
 
-    private ItemStack a(Material material, String string, List<String> list) {
-        ItemStack itemStack = new ItemStack(material);
-        ItemMeta itemMeta = itemStack.getItemMeta();
-        if (itemMeta != null) {
-            itemMeta.setDisplayName(string);
-            itemMeta.setLore(list);
-            itemMeta.addItemFlags(new ItemFlag[]{ItemFlag.HIDE_ATTRIBUTES, ItemFlag.HIDE_ENCHANTS});
-            itemStack.setItemMeta(itemMeta);
-        }
-        return itemStack;
-    }
+      var12.append("§8]");
+      return var12.toString();
+   }
 
-    @EventHandler
-    public void onInventoryClick(InventoryClickEvent inventoryClickEvent) {
-        tc tc2;
-        Object object = inventoryClickEvent.getWhoClicked();
-        if (!(object instanceof Player)) {
-            return;
-        }
-        Player player = (Player)object;
-        InventoryHolder inventoryHolder = inventoryClickEvent.getInventory().getHolder();
-        if (!(inventoryHolder instanceof qV)) {
-            return;
-        }
-        object = (qV)inventoryHolder;
-        if (this.cLV.BH().b(player, inventoryClickEvent.getInventory())) {
-            inventoryClickEvent.setCancelled(true);
-            return;
-        }
-        inventoryClickEvent.setCancelled(true);
-        long l2 = System.currentTimeMillis();
-        Long l3 = this.cLZ.get(player.getUniqueId());
-        if (l3 != null && l2 - l3 < 250L) {
-            return;
-        }
-        this.cLZ.put(player.getUniqueId(), l2);
-        int n2 = inventoryClickEvent.getRawSlot();
-        if (n2 < 0 || n2 >= inventoryClickEvent.getInventory().getSize()) {
-            return;
-        }
-        ud ud2 = uk.Oa().getById(((qV)object).Fq());
-        if (ud2 == null || !ud2.o(nM.class)) {
-            player.closeInventory();
-            return;
-        }
-        nM nM2 = ud2.ah(nM.class);
-        if (nM2 == null) {
-            player.closeInventory();
-            return;
-        }
-        qQ qQ2 = nM2.wQ();
-        sV sV2 = this.cLV.Bt().LU();
-        String string = null;
-        if (n2 == 38) {
-            string = "open_bot_inventory";
-        } else if (n2 == 42) {
-            string = "despawn_bot";
-        } else if (sV2 == null && n2 == 16) {
-            string = "toggle_anchoring";
-        } else if (sV2 == null && n2 == 34) {
-            string = "reset_settings";
-        } else if (sV2 == null && n2 == 10) {
-            string = "toggle_enabled";
-        } else if (sV2 != null && (tc2 = sV2.cZ(n2)) != null) {
-            string = tc2.Mu();
-        }
-        if (string == null || string.equals("none")) {
-            return;
-        }
-        boolean bl2 = this.a(string, player, ud2, nM2, qQ2, inventoryClickEvent);
-        if (bl2) {
-            this.a(inventoryClickEvent.getInventory(), nM2, sV2);
-            ti.f(inventoryClickEvent.getInventory());
-            player.playSound(player.getLocation(), Sound.UI_BUTTON_CLICK, 0.5f, 1.2f);
-        }
-    }
+   private ItemStack a(tc var1, Map<String, String> var2, Material var3) {
+      ItemStack var4 = new ItemStack(var3, var1.Ms());
+      ItemMeta var5 = var4.getItemMeta();
+      if (var5 != null) {
+         String var6 = var1.jx();
+         ArrayList var7 = new ArrayList<>(var1.Mr());
 
-    @EventHandler
-    public void onInventoryClose(InventoryCloseEvent inventoryCloseEvent) {
-        HumanEntity humanEntity = inventoryCloseEvent.getPlayer();
-        if (!(humanEntity instanceof Player)) {
-            return;
-        }
-        Player player = (Player)humanEntity;
-        if (inventoryCloseEvent.getInventory().getHolder() instanceof qV) {
-            this.cLW.remove(player.getUniqueId());
-            this.cLZ.remove(player.getUniqueId());
-        }
-        this.cLX.remove(player.getUniqueId());
-    }
+         for (Entry var9 : var2.entrySet()) {
+            var6 = var6.replace((CharSequence)var9.getKey(), (CharSequence)var9.getValue());
+            var7.replaceAll(var1x -> var1x.replace((CharSequence)var9.getKey(), (CharSequence)var9.getValue()));
+         }
 
-    private boolean a(String string, Player player, ud ud2, nM nM2, qQ qQ2, InventoryClickEvent inventoryClickEvent) {
-        switch (string) {
-            case "close": {
-                player.closeInventory();
-                return false;
+         var5.setDisplayName(var6);
+         var5.setLore(var7);
+         var5.addItemFlags(ItemFlag.HIDE_ATTRIBUTES, ItemFlag.HIDE_ENCHANTS);
+         var4.setItemMeta(var5);
+      }
+
+      return var4;
+   }
+
+   private void a(Inventory var1, nM var2, qQ var3) {
+      var1.setItem(4, this.a(Material.END_CRYSTAL, "§d§lCrystal PvP Settings", Arrays.asList("§7Configure Crystal PvP combat")));
+      var1.setItem(
+         10,
+         this.a(var2.wP() ? Material.LIME_DYE : Material.RED_DYE, "§eCrystal PvP: " + (var2.wP() ? "§a§lON" : "§c§lOFF"), Arrays.asList("§eClick to toggle"))
+      );
+      var1.setItem(
+         16,
+         this.a(
+            var3.HD() ? Material.RESPAWN_ANCHOR : Material.RED_DYE,
+            "§5Anchoring Mode: " + (var3.HD() ? "§aON" : "§cOFF"),
+            Arrays.asList("§7Use glowstone and respawn anchors", "§7when they beat crystals.")
+         )
+      );
+      var1.setItem(34, this.a(Material.STRUCTURE_VOID, "§c§lReset Settings", Arrays.asList("§7Reset all settings to", "§7default values")));
+      var1.setItem(40, this.a(Material.BARRIER, "§c§lClose", Arrays.asList("§7Close this menu")));
+   }
+
+   private ItemStack a(Material var1, String var2, List<String> var3) {
+      ItemStack var4 = new ItemStack(var1);
+      ItemMeta var5 = var4.getItemMeta();
+      if (var5 != null) {
+         var5.setDisplayName(var2);
+         var5.setLore(var3);
+         var5.addItemFlags(ItemFlag.HIDE_ATTRIBUTES, ItemFlag.HIDE_ENCHANTS);
+         var4.setItemMeta(var5);
+      }
+
+      return var4;
+   }
+
+   @EventHandler
+   public void onInventoryClick(InventoryClickEvent var1) {
+      if (var1.getWhoClicked() instanceof Player var2) {
+         if (var1.getInventory().getHolder() instanceof qV var14) {
+            if (this.cLV.BH().b(var2, var1.getInventory())) {
+               var1.setCancelled(true);
+            } else {
+               var1.setCancelled(true);
+               long var15 = System.currentTimeMillis();
+               Long var6 = this.cLZ.get(var2.getUniqueId());
+               if (var6 == null || var15 - var6 >= 250L) {
+                  this.cLZ.put(var2.getUniqueId(), var15);
+                  int var7 = var1.getRawSlot();
+                  if (var7 >= 0 && var7 < var1.getInventory().getSize()) {
+                     ud var8 = uk.Oa().getById(var14.Fq());
+                     if (var8 != null && var8.o(nM.class)) {
+                        nM var9 = var8.ah(nM.class);
+                        if (var9 == null) {
+                           var2.closeInventory();
+                        } else {
+                           qQ var10 = var9.wQ();
+                           sV var11 = this.cLV.Bt().LU();
+                           String var12 = null;
+                           if (var7 == 38) {
+                              var12 = "open_bot_inventory";
+                           } else if (var7 == 42) {
+                              var12 = "despawn_bot";
+                           } else if (var11 == null && var7 == 16) {
+                              var12 = "toggle_anchoring";
+                           } else if (var11 == null && var7 == 34) {
+                              var12 = "reset_settings";
+                           } else if (var11 == null && var7 == 10) {
+                              var12 = "toggle_enabled";
+                           } else if (var11 != null) {
+                              tc var13 = var11.cZ(var7);
+                              if (var13 != null) {
+                                 var12 = var13.Mu();
+                              }
+                           }
+
+                           if (var12 != null && !var12.equals("none")) {
+                              boolean var16 = this.a(var12, var2, var8, var9, var10, var1);
+                              if (var16) {
+                                 this.a(var1.getInventory(), var9, var11);
+                                 ti.f(var1.getInventory());
+                                 var2.playSound(var2.getLocation(), Sound.UI_BUTTON_CLICK, 0.5F, 1.2F);
+                              }
+                           }
+                        }
+                     } else {
+                        var2.closeInventory();
+                     }
+                  }
+               }
             }
-            case "despawn_bot": {
-                player.closeInventory();
-                this.cLW.remove(player.getUniqueId());
-                this.cLX.remove(player.getUniqueId());
-                this.cLV.BE().a(ud2, oi.MANUAL);
-                player.sendMessage(this.cLV.BE().j(nM2));
-                player.playSound(player.getLocation(), Sound.ENTITY_GENERIC_EXPLODE, 0.5f, 1.2f);
-                return false;
+         }
+      }
+   }
+
+   @EventHandler
+   public void onInventoryClose(InventoryCloseEvent var1) {
+      if (var1.getPlayer() instanceof Player var2) {
+         if (var1.getInventory().getHolder() instanceof qV) {
+            this.cLW.remove(var2.getUniqueId());
+            this.cLZ.remove(var2.getUniqueId());
+         }
+
+         this.cLX.remove(var2.getUniqueId());
+      }
+   }
+
+   private boolean a(String var1, Player var2, ud var3, nM var4, qQ var5, InventoryClickEvent var6) {
+      switch (var1) {
+         case "close":
+            var2.closeInventory();
+            return false;
+         case "despawn_bot":
+            var2.closeInventory();
+            this.cLW.remove(var2.getUniqueId());
+            this.cLX.remove(var2.getUniqueId());
+            this.cLV.BE().a(var3, oi.MANUAL);
+            var2.sendMessage(this.cLV.BE().j(var4));
+            var2.playSound(var2.getLocation(), Sound.ENTITY_GENERIC_EXPLODE, 0.5F, 1.2F);
+            return false;
+         case "open_bot_inventory":
+            this.cLV.BH().d(var2, var3, var4);
+            return false;
+         case "toggle_enabled":
+            boolean var19 = !var4.wP();
+            var4.y1(var19);
+            this.cLV.BE().b(var3, var4);
+            if (var3.nv() && var3.jw() instanceof Player var21) {
+               if (var19) {
+                  this.cLV.Bv().r(var21, var4);
+               } else {
+                  this.cLV.Bv().s(var21, var4);
+               }
             }
-            case "open_bot_inventory": {
-                this.cLV.BH().d(player, ud2, nM2);
-                return false;
+
+            return true;
+         case "cycle_skill":
+            var5.Hu();
+            return true;
+         case "adjust_aggression":
+            double var17 = var5.Hv();
+            if (var6.isShiftClick()) {
+               var17 = 1.0;
+            } else if (var6.isRightClick()) {
+               var17 = Math.max(0.5, var17 - 0.1);
+            } else {
+               var17 = Math.min(2.0, var17 + 0.1);
             }
-            case "toggle_enabled": {
-                Entity entity;
-                boolean bl2 = !nM2.wP();
-                nM2.y1(bl2);
-                this.cLV.BE().b(ud2, nM2);
-                if (ud2.nv() && (entity = ud2.jw()) instanceof Player) {
-                    Player player2 = (Player)entity;
-                    if (bl2) {
-                        this.cLV.Bv().r(player2, nM2);
-                    } else {
-                        this.cLV.Bv().s(player2, nM2);
-                    }
-                }
-                return true;
+
+            var5.ai(var17);
+            return true;
+         case "toggle_pearls":
+            var5.G(!var5.Hx());
+            return true;
+         case "adjust_pearl_cooldown":
+            long var15 = var5.HG();
+            if (var6.isShiftClick()) {
+               var15 = 1800L;
+            } else if (var6.isRightClick()) {
+               var15 = Math.max(1000L, var15 - 250L);
+            } else {
+               var15 = Math.min(3000L, var15 + 250L);
             }
-            case "cycle_skill": {
-                qQ2.Hu();
-                return true;
+
+            var5.bn(var15);
+            return true;
+         case "toggle_mace":
+            var5.H(!var5.Hy());
+            return true;
+         case "toggle_gapples":
+            var5.I(!var5.Hz());
+            return true;
+         case "toggle_shield_breaker":
+            var4.v0(!var4.wy());
+            return true;
+         case "adjust_heal_threshold":
+            double var13 = var5.HE();
+            if (var6.isShiftClick()) {
+               var13 = 0.4;
+            } else if (var6.isRightClick()) {
+               var13 = Math.max(0.2, var13 - 0.1);
+            } else {
+               var13 = Math.min(0.8, var13 + 0.1);
             }
-            case "adjust_aggression": {
-                double d2 = qQ2.Hv();
-                d2 = inventoryClickEvent.isShiftClick() ? 1.0 : (inventoryClickEvent.isRightClick() ? Math.max(0.5, d2 - 0.1) : Math.min(2.0, d2 + 0.1));
-                qQ2.ai(d2);
-                return true;
+
+            var5.aj(var13);
+            return true;
+         case "toggle_strafe":
+            var5.L(!var5.HC());
+            return true;
+         case "toggle_obsidian":
+            var5.J(!var5.HA());
+            return true;
+         case "toggle_anchoring":
+            var5.M(!var5.HD());
+            if (var3.nv() && var3.jw() instanceof Player var12 && var4.wP()) {
+               this.cLV.Bv().r(var12, var4);
             }
-            case "toggle_pearls": {
-                qQ2.G(!qQ2.Hx());
-                return true;
+
+            return true;
+         case "reset_settings":
+            var5.HX();
+            if (var3.nv() && var3.jw() instanceof Player var9 && var4.wP()) {
+               this.cLV.Bv().r(var9, var4);
             }
-            case "adjust_pearl_cooldown": {
-                long l2 = qQ2.HG();
-                l2 = inventoryClickEvent.isShiftClick() ? 1800L : (inventoryClickEvent.isRightClick() ? Math.max(1000L, l2 - 250L) : Math.min(3000L, l2 + 250L));
-                qQ2.bn(l2);
-                return true;
-            }
-            case "toggle_mace": {
-                qQ2.H(!qQ2.Hy());
-                return true;
-            }
-            case "toggle_gapples": {
-                qQ2.I(!qQ2.Hz());
-                return true;
-            }
-            case "toggle_shield_breaker": {
-                nM2.v0(!nM2.wy());
-                return true;
-            }
-            case "adjust_heal_threshold": {
-                double d3 = qQ2.HE();
-                d3 = inventoryClickEvent.isShiftClick() ? 0.4 : (inventoryClickEvent.isRightClick() ? Math.max(0.2, d3 - 0.1) : Math.min(0.8, d3 + 0.1));
-                qQ2.aj(d3);
-                return true;
-            }
-            case "toggle_strafe": {
-                qQ2.L(!qQ2.HC());
-                return true;
-            }
-            case "toggle_obsidian": {
-                qQ2.J(!qQ2.HA());
-                return true;
-            }
-            case "toggle_anchoring": {
-                Entity entity;
-                qQ2.M(!qQ2.HD());
-                if (ud2.nv() && (entity = ud2.jw()) instanceof Player) {
-                    Player player3 = (Player)entity;
-                    if (nM2.wP()) {
-                        this.cLV.Bv().r(player3, nM2);
-                    }
-                }
-                return true;
-            }
-            case "reset_settings": {
-                Entity entity;
-                qQ2.HX();
-                if (ud2.nv() && (entity = ud2.jw()) instanceof Player) {
-                    Player player4 = (Player)entity;
-                    if (nM2.wP()) {
-                        this.cLV.Bv().r(player4, nM2);
-                    }
-                }
-                player.playSound(player.getLocation(), Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 0.8f, 0.5f);
-                return true;
-            }
-        }
-        return false;
-    }
+
+            var2.playSound(var2.getLocation(), Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 0.8F, 0.5F);
+            return true;
+         default:
+            return false;
+      }
+   }
 }
-

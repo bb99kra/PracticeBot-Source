@@ -1,18 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.Bukkit
- *  org.bukkit.Material
- *  org.bukkit.configuration.file.YamlConfiguration
- *  org.bukkit.entity.Entity
- *  org.bukkit.event.EventHandler
- *  org.bukkit.event.EventPriority
- *  org.bukkit.event.Listener
- *  org.bukkit.event.server.PluginEnableEvent
- *  org.bukkit.inventory.ItemStack
- *  org.bukkit.plugin.Plugin
- */
 package com.sheldera.practicebot.x;
 
 import com.sheldera.nexusnpc.api.NexusCoreAPI;
@@ -22,9 +7,6 @@ import com.sheldera.nexusnpc.api.npc.NPC;
 import com.sheldera.nexusnpc.api.npc.NPCRegistry;
 import com.sheldera.nexusnpc.api.trait.trait.Equipment;
 import com.sheldera.nexusnpc.api.trait.trait.Equipment$EquipmentSlot;
-import com.sheldera.practicebot.x.fI;
-import com.sheldera.practicebot.x.fw;
-import com.sheldera.practicebot.x.nL;
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
 import java.util.Arrays;
@@ -47,456 +29,385 @@ import org.bukkit.event.server.PluginEnableEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.Plugin;
 
-final class fH
-implements Listener {
-    private static final String amx = nL.h("hLxWv8YOWxyONzQQgtVcmSkkiQih", 1739482255);
-    private static final String amy = nL.h("2KnpJWDcS9bn6sDF/rrDaZYPMdxj", 677935371);
-    private static final List<String> amz;
-    private final Map<UUID, String> amA = new ConcurrentHashMap<UUID, String>();
-    private final Map<UUID, Object> amB = new ConcurrentHashMap<UUID, Object>();
-    private final fw amC;
-    private volatile YamlConfiguration adK;
-    private static final /* synthetic */ String amD;
-    private static final /* synthetic */ String amE;
-    private static final /* synthetic */ String amF;
-    private static final /* synthetic */ String amG;
-    private static final /* synthetic */ String amH;
-    private static final /* synthetic */ String amI;
-    private static final /* synthetic */ String amJ;
-    private static final /* synthetic */ String amK;
-    private static final /* synthetic */ String amL;
-    private static final /* synthetic */ String amM;
-    private static final /* synthetic */ String amN;
-    private static final /* synthetic */ String amO;
-    private static final /* synthetic */ String amP;
-    private static final /* synthetic */ String amQ;
-    private static final /* synthetic */ String amR;
-    private static final /* synthetic */ String amS;
-    private static final /* synthetic */ String amT;
-    private static final /* synthetic */ String amU;
-    private static final /* synthetic */ String amV;
-    private static final /* synthetic */ String amW;
-    private static final /* synthetic */ String amX;
-    private static final /* synthetic */ String amY;
-    private static final /* synthetic */ String amZ;
-    private static final /* synthetic */ String ana;
-    private static final /* synthetic */ String anb;
-    private static final /* synthetic */ String anc;
-    private static final /* synthetic */ String and;
-    private static final /* synthetic */ String ane;
-    private static final /* synthetic */ String anf;
-    private static final /* synthetic */ String ang;
-    private static final /* synthetic */ String anh;
-    private static final /* synthetic */ String ani;
-    private static final /* synthetic */ String anj;
-    private static final /* synthetic */ String ank;
-    private static final /* synthetic */ String anl;
-    private static final /* synthetic */ String anm;
-    private static final /* synthetic */ String ann;
-    private static final /* synthetic */ String ano;
+final class fH implements Listener {
+   private static final String amx = nL.h("hLxWv8YOWxyONzQQgtVcmSkkiQih", 1739482255);
+   private static final String amy = nL.h("2KnpJWDcS9bn6sDF/rrDaZYPMdxj", 677935371);
+   private static final List<String> amz = Collections.unmodifiableList(Arrays.asList(fH.amG, fH.amL, fH.amR));
+   private final Map<UUID, String> amA = new ConcurrentHashMap<>();
+   private final Map<UUID, Object> amB = new ConcurrentHashMap<>();
+   private final fw amC;
+   private volatile YamlConfiguration adK;
 
-    fH(fw fw2, YamlConfiguration yamlConfiguration) {
-        this.amC = fw2;
-        this.adK = yamlConfiguration;
-    }
+   fH(fw var1, YamlConfiguration var2) {
+      this.amC = var1;
+      this.adK = var2;
+   }
 
-    void a(NPC nPC, Equipment$EquipmentSlot equipment$EquipmentSlot) {
-        nPC.mU().n0(this.d(equipment$EquipmentSlot));
-        nPC.l(Equipment.class).set(equipment$EquipmentSlot, new ItemStack(Material.AIR));
-    }
+   void a(NPC var1, Equipment$EquipmentSlot var2) {
+      var1.mU().n0(this.d(var2));
+      var1.l(Equipment.class).set(var2, new ItemStack(Material.AIR));
+   }
 
-    void n(NPC nPC) {
-        Entity entity = nPC.jw();
-        String string = this.o(nPC);
-        if (entity != null && !string.isEmpty()) {
-            this.a(entity, string);
-        }
-        nPC.mU().n0(amD);
-    }
+   void n(NPC var1) {
+      Entity var2 = var1.jw();
+      String var3 = this.o(var1);
+      if (var2 != null && !var3.isEmpty()) {
+         this.a(var2, var3);
+      }
 
-    void fQ() {
-        this.amA.clear();
-        this.amB.clear();
-    }
+      var1.mU().n0(amD);
+   }
 
-    List<String> hE() {
-        return amz;
-    }
+   void fQ() {
+      this.amA.clear();
+      this.amB.clear();
+   }
 
-    boolean bg(String string) {
-        String string2 = this.normalize(string);
-        if (!this.adK.getBoolean(amE + string2, true)) {
+   List<String> hE() {
+      return amz;
+   }
+
+   boolean bg(String var1) {
+      String var2 = this.normalize(var1);
+      if (!this.adK.getBoolean(amE + var2, true)) {
+         return false;
+      } else {
+         String var3 = this.bh(var2);
+         return var3 != null && Bukkit.getPluginManager().isPluginEnabled(var3);
+      }
+   }
+
+   void b(YamlConfiguration var1) {
+      this.adK = var1;
+   }
+
+   String b(NPC var1, Equipment$EquipmentSlot var2) {
+      return var1.mU().b(this.d(var2), "");
+   }
+
+   String o(NPC var1) {
+      return var1.mU().b(amD, "");
+   }
+
+   @EventHandler(
+      priority = EventPriority.MONITOR,
+      ignoreCancelled = true
+   )
+   public void onDespawn(NPCDespawnEvent var1) {
+      Entity var2 = var1.getNPC().jw();
+      if (var2 != null) {
+         String var3 = this.amA.get(var2.getUniqueId());
+         if (var3 == null || var3.isEmpty()) {
+            var3 = this.o(var1.getNPC());
+         }
+
+         if (!var3.isEmpty()) {
+            this.a(var2, var3);
+         }
+      }
+   }
+
+   @EventHandler(
+      priority = EventPriority.MONITOR,
+      ignoreCancelled = true
+   )
+   public void onSpawn(NPCSpawnEvent var1) {
+      NPC var2 = var1.getNPC();
+      Entity var3 = var2.jw();
+      if (var3 != null) {
+         NexusCoreAPI.in().a(var3, () -> {
+            if (var2.nv() && var2.jw() == var3) {
+               this.p(var2);
+            }
+         }, 1L);
+      }
+   }
+
+   @EventHandler(
+      priority = EventPriority.MONITOR
+   )
+   public void onVisualProviderEnable(PluginEnableEvent var1) {
+      String var2 = this.normalize(var1.getPlugin().getName());
+      if (amz.contains(var2) || var2.equals(amF)) {
+         for (NPCRegistry var4 : NexusCoreAPI.ik()) {
+            for (NPC var6 : var4) {
+               Entity var7 = var6.jw();
+               if (var6.nv() && var7 != null) {
+                  NexusCoreAPI.in().a(var7, () -> {
+                     if (var6.nv() && var6.jw() == var7) {
+                        this.p(var6);
+                     }
+                  }, 1L);
+               }
+            }
+         }
+      }
+   }
+
+   ItemStack i(String var1, String var2) {
+      String var3 = this.normalize(var1);
+      if (var2 != null && !var2.trim().isEmpty() && this.bg(var3)) {
+         try {
+            if (var3.equals(amG)) {
+               Object var7 = this.a(this.j(amH, amI), amJ, var2.trim());
+               return this.s(this.a(var7, amK));
+            }
+
+            if (var3.equals(amL)) {
+               Object var6 = this.a(this.j(amM, amN), amO, var2.trim());
+               return this.s(this.a(var6, amP, amQ));
+            }
+
+            if (var3.equals(amR)) {
+               Object var4 = this.a(this.j(amS, amT), amU, var2.trim());
+               return this.s(this.a(var4, amP, amQ));
+            }
+         } catch (LinkageError | ReflectiveOperationException var5) {
+            this.amC.getLogger().log(Level.WARNING, amV + var3 + amW + var2 + amX + var5.getMessage());
+         }
+
+         return null;
+      } else {
+         return null;
+      }
+   }
+
+   boolean a(NPC var1, Equipment$EquipmentSlot var2, String var3, String var4) {
+      String var5 = this.normalize(var3);
+      ItemStack var6 = this.i(var5, var4);
+      if (var6 != null && var6.getType() != Material.AIR) {
+         var1.mU().f(this.d(var2), var5 + amY + var4.trim());
+         var1.l(Equipment.class).set(var2, var6);
+         return true;
+      } else {
+         return false;
+      }
+   }
+
+   boolean f(NPC var1, String var2) {
+      if (var2 != null && !var2.trim().isEmpty() && this.bg(amF)) {
+         String var3 = var2.trim();
+         if (var1.nv() && !this.g(var1, var3)) {
             return false;
-        }
-        String string3 = this.bh(string2);
-        return string3 != null && Bukkit.getPluginManager().isPluginEnabled(string3);
-    }
-
-    void b(YamlConfiguration yamlConfiguration) {
-        this.adK = yamlConfiguration;
-    }
-
-    String b(NPC nPC, Equipment$EquipmentSlot equipment$EquipmentSlot) {
-        return nPC.mU().b(this.d(equipment$EquipmentSlot), "");
-    }
-
-    String o(NPC nPC) {
-        return nPC.mU().b(amD, "");
-    }
-
-    @EventHandler(priority=EventPriority.MONITOR, ignoreCancelled=true)
-    public void onDespawn(NPCDespawnEvent nPCDespawnEvent) {
-        Entity entity = nPCDespawnEvent.getNPC().jw();
-        if (entity != null) {
-            String string = this.amA.get(entity.getUniqueId());
-            if (string == null || string.isEmpty()) {
-                string = this.o(nPCDespawnEvent.getNPC());
-            }
-            if (!string.isEmpty()) {
-                this.a(entity, string);
-            }
-        }
-    }
-
-    @EventHandler(priority=EventPriority.MONITOR, ignoreCancelled=true)
-    public void onSpawn(NPCSpawnEvent nPCSpawnEvent) {
-        NPC nPC = nPCSpawnEvent.getNPC();
-        Entity entity = nPC.jw();
-        if (entity == null) {
-            return;
-        }
-        NexusCoreAPI.in().a(entity, () -> {
-            if (nPC.nv() && nPC.jw() == entity) {
-                this.p(nPC);
-            }
-        }, 1L);
-    }
-
-    @EventHandler(priority=EventPriority.MONITOR)
-    public void onVisualProviderEnable(PluginEnableEvent pluginEnableEvent) {
-        String string = this.normalize(pluginEnableEvent.getPlugin().getName());
-        if (!amz.contains(string) && !string.equals(amF)) {
-            return;
-        }
-        for (NPCRegistry nPCRegistry : NexusCoreAPI.ik()) {
-            for (NPC nPC : nPCRegistry) {
-                Entity entity = nPC.jw();
-                if (!nPC.nv() || entity == null) continue;
-                NexusCoreAPI.in().a(entity, () -> {
-                    if (nPC.nv() && nPC.jw() == entity) {
-                        this.p(nPC);
-                    }
-                }, 1L);
-            }
-        }
-    }
-
-    ItemStack i(String string, String string2) {
-        String string3 = this.normalize(string);
-        if (string2 == null || string2.trim().isEmpty() || !this.bg(string3)) {
-            return null;
-        }
-        try {
-            if (string3.equals(amG)) {
-                Object object = this.a(this.j(amH, amI), amJ, string2.trim());
-                return this.s(this.a(object, amK));
-            }
-            if (string3.equals(amL)) {
-                Object object = this.a(this.j(amM, amN), amO, string2.trim());
-                return this.s(this.a(object, amP, amQ));
-            }
-            if (string3.equals(amR)) {
-                Object object = this.a(this.j(amS, amT), amU, string2.trim());
-                return this.s(this.a(object, amP, amQ));
-            }
-        }
-        catch (LinkageError | ReflectiveOperationException throwable) {
-            this.amC.getLogger().log(Level.WARNING, amV + string3 + amW + string2 + amX + throwable.getMessage());
-        }
-        return null;
-    }
-
-    boolean a(NPC nPC, Equipment$EquipmentSlot equipment$EquipmentSlot, String string, String string2) {
-        String string3 = this.normalize(string);
-        ItemStack itemStack = this.i(string3, string2);
-        if (itemStack == null || itemStack.getType() == Material.AIR) {
-            return false;
-        }
-        nPC.mU().f(this.d(equipment$EquipmentSlot), string3 + amY + string2.trim());
-        nPC.l(Equipment.class).set(equipment$EquipmentSlot, itemStack);
-        return true;
-    }
-
-    boolean f(NPC nPC, String string) {
-        if (string == null || string.trim().isEmpty() || !this.bg(amF)) {
-            return false;
-        }
-        String string2 = string.trim();
-        if (nPC.nv() && !this.g(nPC, string2)) {
-            return false;
-        }
-        nPC.mU().f(amD, string2);
-        return true;
-    }
-
-    private boolean g(NPC nPC, String string) {
-        Entity entity = nPC.jw();
-        if (entity == null) {
-            return false;
-        }
-        String string2 = this.amA.get(entity.getUniqueId());
-        if (string.equals(string2)) {
+         } else {
+            var1.mU().f(amD, var3);
             return true;
-        }
-        try {
-            Object object;
-            Class<?> clazz = this.j(amZ, ana);
-            Object object2 = this.a(clazz, anb, string);
-            if (object2 == null) {
-                return false;
-            }
-            try {
-                object = this.t(this.a(clazz, anc, entity));
-            }
-            catch (NoSuchMethodException noSuchMethodException) {
-                object = this.t(this.a(clazz, and, entity));
-            }
-            if (object == null) {
-                return false;
-            }
-            this.a(object, ane, object2, Boolean.TRUE);
-            String string3 = this.amA.get(entity.getUniqueId());
-            if (string3 != null && !string3.equals(string)) {
-                this.b(object, string3);
-            }
-            this.amB.put(entity.getUniqueId(), object);
-            this.amA.put(entity.getUniqueId(), string);
+         }
+      } else {
+         return false;
+      }
+   }
+
+   private boolean g(NPC var1, String var2) {
+      Entity var3 = var1.jw();
+      if (var3 == null) {
+         return false;
+      } else {
+         String var4 = this.amA.get(var3.getUniqueId());
+         if (var2.equals(var4)) {
             return true;
-        }
-        catch (LinkageError | ReflectiveOperationException throwable) {
-            this.amC.getLogger().log(Level.WARNING, anf + string + ang + fI.s(nPC) + anh + throwable.getMessage());
-            return false;
-        }
-    }
-
-    private ItemStack s(Object object) {
-        return object instanceof ItemStack ? ((ItemStack)object).clone() : null;
-    }
-
-    private Object a(Object object, String string) {
-        if (object == null) {
-            return null;
-        }
-        return object.getClass().getMethod(string, new Class[0]).invoke(object, new Object[0]);
-    }
-
-    private Object a(Object object, String string, Object ... objectArray) {
-        if (object == null) {
-            return null;
-        }
-        Method method = this.a(object.getClass(), string, false, objectArray);
-        return method.invoke(object, objectArray);
-    }
-
-    private Object a(Object object, String ... stringArray) {
-        ReflectiveOperationException reflectiveOperationException = null;
-        for (String string : stringArray) {
+         } else {
             try {
-                return this.a(object, string);
+               Class var5 = this.j(amZ, ana);
+               Object var6 = this.a(var5, anb, var2);
+               if (var6 == null) {
+                  return false;
+               } else {
+                  Object var7;
+                  try {
+                     var7 = this.t(this.a(var5, anc, var3));
+                  } catch (NoSuchMethodException var9) {
+                     var7 = this.t(this.a(var5, and, var3));
+                  }
+
+                  if (var7 == null) {
+                     return false;
+                  } else {
+                     this.a(var7, ane, var6, Boolean.TRUE);
+                     String var8 = this.amA.get(var3.getUniqueId());
+                     if (var8 != null && !var8.equals(var2)) {
+                        this.b(var7, var8);
+                     }
+
+                     this.amB.put(var3.getUniqueId(), var7);
+                     this.amA.put(var3.getUniqueId(), var2);
+                     return true;
+                  }
+               }
+            } catch (LinkageError | ReflectiveOperationException var10) {
+               this.amC.getLogger().log(Level.WARNING, anf + var2 + ang + fI.s(var1) + anh + var10.getMessage());
+               return false;
             }
-            catch (ReflectiveOperationException reflectiveOperationException2) {
-                reflectiveOperationException = reflectiveOperationException2;
+         }
+      }
+   }
+
+   private ItemStack s(Object var1) {
+      return var1 instanceof ItemStack ? ((ItemStack)var1).clone() : null;
+   }
+
+   private Object a(Object var1, String var2) {
+      return var1 == null ? null : var1.getClass().getMethod(var2).invoke(var1);
+   }
+
+   private Object a(Object var1, String var2, Object... var3) {
+      if (var1 == null) {
+         return null;
+      } else {
+         Method var4 = this.a(var1.getClass(), var2, false, var3);
+         return var4.invoke(var1, var3);
+      }
+   }
+
+   private Object a(Object var1, String... var2) {
+      ReflectiveOperationException var3 = null;
+
+      for (String var7 : var2) {
+         try {
+            return this.a(var1, var7);
+         } catch (ReflectiveOperationException var9) {
+            var3 = var9;
+         }
+      }
+
+      throw var3 == null ? new NoSuchMethodException() : var3;
+   }
+
+   private Object a(Class<?> var1, String var2, String var3) {
+      return var1.getMethod(var2, String.class).invoke(null, var3);
+   }
+
+   private Object a(Class<?> var1, String var2, Object... var3) {
+      return this.a(var1, var2, true, var3).invoke(null, var3);
+   }
+
+   private void a(Entity var1, String var2) {
+      UUID var3 = var1.getUniqueId();
+      Object var4 = this.amB.remove(var3);
+
+      try {
+         if (var4 == null && this.bg(amF)) {
+            Class var5 = this.j(amZ, ana);
+            var4 = this.t(this.a(var5, ani, var3));
+         }
+
+         if (var4 != null) {
+            this.b(var4, var2);
+         }
+      } catch (LinkageError | ReflectiveOperationException var9) {
+         this.amC.getLogger().log(Level.WARNING, anj + var2 + amX + var9.getMessage());
+      } finally {
+         this.amA.remove(var3);
+      }
+   }
+
+   private void b(Object var1, String var2) {
+      Object var3 = this.t(this.a(var1, ank, var2));
+      if (var3 != null) {
+         try {
+            this.a(var3, anl);
+         } catch (NoSuchMethodException var5) {
+         }
+      }
+   }
+
+   private Object t(Object var1) {
+      return var1 instanceof Optional ? ((Optional)var1).orElse(null) : var1;
+   }
+
+   private Method a(Class<?> var1, String var2, boolean var3, Object... var4) {
+      for (Method var8 : var1.getMethods()) {
+         if (var8.getName().equals(var2) && var8.getParameterCount() == var4.length && var3 == Modifier.isStatic(var8.getModifiers())) {
+            Class[] var9 = var8.getParameterTypes();
+            boolean var10 = true;
+
+            for (int var11 = 0; var11 < var9.length; var11++) {
+               Object var12 = var4[var11];
+               Class var13 = this.b(var9[var11]);
+               if (var12 != null && !var13.isAssignableFrom(var12.getClass())) {
+                  var10 = false;
+                  break;
+               }
             }
-        }
-        throw reflectiveOperationException == null ? new NoSuchMethodException() : reflectiveOperationException;
-    }
 
-    private Object a(Class<?> clazz, String string, String string2) {
-        return clazz.getMethod(string, String.class).invoke(null, string2);
-    }
-
-    private Object a(Class<?> clazz, String string, Object ... objectArray) {
-        return this.a(clazz, string, true, objectArray).invoke(null, objectArray);
-    }
-
-    /*
-     * WARNING - Removed try catching itself - possible behaviour change.
-     */
-    private void a(Entity entity, String string) {
-        UUID uUID = entity.getUniqueId();
-        Object object = this.amB.remove(uUID);
-        try {
-            if (object == null && this.bg(amF)) {
-                Class<?> clazz = this.j(amZ, ana);
-                object = this.t(this.a(clazz, ani, uUID));
+            if (var10) {
+               return var8;
             }
-            if (object != null) {
-                this.b(object, string);
+         }
+      }
+
+      throw new NoSuchMethodException(var1.getName() + anm + var2);
+   }
+
+   private String d(Equipment$EquipmentSlot var1) {
+      return ann + var1.name().toLowerCase(Locale.ROOT);
+   }
+
+   private String normalize(String var1) {
+      return var1 == null ? "" : var1.trim().toLowerCase(Locale.ROOT);
+   }
+
+   private Class<?> j(String var1, String var2) {
+      Plugin var3 = Bukkit.getPluginManager().getPlugin(var1);
+      if (var3 != null && var3.isEnabled()) {
+         return Class.forName(var2, true, var3.getClass().getClassLoader());
+      } else {
+         throw new ClassNotFoundException(var1 + ano);
+      }
+   }
+
+   private String bh(String var1) {
+      String var2 = this.normalize(var1);
+      if (var2.equals(amG)) {
+         return amH;
+      } else if (var2.equals(amL)) {
+         return amM;
+      } else if (var2.equals(amR)) {
+         return amS;
+      } else {
+         return var2.equals(amF) ? amZ : null;
+      }
+   }
+
+   private void p(NPC var1) {
+      if (var1.nv()) {
+         for (Equipment$EquipmentSlot var5 : Equipment$EquipmentSlot.values()) {
+            String var6 = this.b(var1, var5);
+            int var7 = var6.indexOf(58);
+            if (var7 > 0 && var7 + 1 < var6.length()) {
+               ItemStack var8 = this.i(var6.substring(0, var7), var6.substring(var7 + 1));
+               if (var8 != null) {
+                  var1.l(Equipment.class).set(var5, var8);
+               }
             }
-        }
-        catch (LinkageError | ReflectiveOperationException throwable) {
-            this.amC.getLogger().log(Level.WARNING, anj + string + amX + throwable.getMessage());
-        }
-        finally {
-            this.amA.remove(uUID);
-        }
-    }
+         }
 
-    private void b(Object object, String string) {
-        Object object2 = this.t(this.a(object, ank, new Object[]{string}));
-        if (object2 != null) {
-            try {
-                this.a(object2, anl);
-            }
-            catch (NoSuchMethodException noSuchMethodException) {
-                // empty catch block
-            }
-        }
-    }
+         String var9 = this.o(var1);
+         if (!var9.isEmpty()) {
+            this.g(var1, var9);
+         }
+      }
+   }
 
-    private Object t(Object object) {
-        return object instanceof Optional ? ((Optional)object).orElse(null) : object;
-    }
-
-    private Method a(Class<?> clazz, String string, boolean bl2, Object ... objectArray) {
-        for (Method method : clazz.getMethods()) {
-            if (!method.getName().equals(string) || method.getParameterCount() != objectArray.length || bl2 != Modifier.isStatic(method.getModifiers())) continue;
-            Class<?>[] classArray = method.getParameterTypes();
-            boolean bl3 = true;
-            for (int i2 = 0; i2 < classArray.length; ++i2) {
-                Object object = objectArray[i2];
-                Class<?> clazz2 = this.b(classArray[i2]);
-                if (object == null || clazz2.isAssignableFrom(object.getClass())) continue;
-                bl3 = false;
-                break;
-            }
-            if (!bl3) continue;
-            return method;
-        }
-        throw new NoSuchMethodException(clazz.getName() + anm + string);
-    }
-
-    private String d(Equipment$EquipmentSlot equipment$EquipmentSlot) {
-        return ann + equipment$EquipmentSlot.name().toLowerCase(Locale.ROOT);
-    }
-
-    private String normalize(String string) {
-        return string == null ? "" : string.trim().toLowerCase(Locale.ROOT);
-    }
-
-    private Class<?> j(String string, String string2) {
-        Plugin plugin = Bukkit.getPluginManager().getPlugin(string);
-        if (plugin == null || !plugin.isEnabled()) {
-            throw new ClassNotFoundException(string + ano);
-        }
-        return Class.forName(string2, true, plugin.getClass().getClassLoader());
-    }
-
-    private String bh(String string) {
-        String string2 = this.normalize(string);
-        if (string2.equals(amG)) {
-            return amH;
-        }
-        if (string2.equals(amL)) {
-            return amM;
-        }
-        if (string2.equals(amR)) {
-            return amS;
-        }
-        if (string2.equals(amF)) {
-            return amZ;
-        }
-        return null;
-    }
-
-    private void p(NPC nPC) {
-        if (!nPC.nv()) {
-            return;
-        }
-        for (Equipment$EquipmentSlot equipment$EquipmentSlot : Equipment$EquipmentSlot.values()) {
-            ItemStack itemStack;
-            String string = this.b(nPC, equipment$EquipmentSlot);
-            int n2 = string.indexOf(58);
-            if (n2 <= 0 || n2 + 1 >= string.length() || (itemStack = this.i(string.substring(0, n2), string.substring(n2 + 1))) == null) continue;
-            nPC.l(Equipment.class).set(equipment$EquipmentSlot, itemStack);
-        }
-        String string = this.o(nPC);
-        if (!string.isEmpty()) {
-            this.g(nPC, string);
-        }
-    }
-
-    private Class<?> b(Class<?> clazz) {
-        if (!clazz.isPrimitive()) {
-            return clazz;
-        }
-        if (clazz == Boolean.TYPE) {
-            return Boolean.class;
-        }
-        if (clazz == Integer.TYPE) {
-            return Integer.class;
-        }
-        if (clazz == Long.TYPE) {
-            return Long.class;
-        }
-        if (clazz == Double.TYPE) {
-            return Double.class;
-        }
-        if (clazz == Float.TYPE) {
-            return Float.class;
-        }
-        if (clazz == Short.TYPE) {
-            return Short.class;
-        }
-        if (clazz == Byte.TYPE) {
-            return Byte.class;
-        }
-        if (clazz == Character.TYPE) {
-            return Character.class;
-        }
-        return clazz;
-    }
-
-    static {
-        amD = nL.h("Ta63587ywD4HKfBvlQ9U61TkcuUT", 1884540130);
-        amE = nL.h("Ry8Ect5DIIvrKS4TYKBBwdciGHHjsm7oftlt730=", 1937996084);
-        amF = nL.h("qybTd0J0GSaEOFk=", -2060986772);
-        amG = nL.h("VdzX3BzMoM4F2A==", 814893116);
-        amH = nL.h("zQVJJ/c+aBaoDA==", 1841894912);
-        amI = nL.h("0Onbu+rU6Hfo+dDeHT26PWdNUZn5IsSwTdXLWnt6anI38N4=", 812620300);
-        amJ = nL.h("QuzUkuu52R06T+0=", 1389433917);
-        amK = nL.h("5dl92yHbXY21kgZY", 1605413147);
-        amL = nL.h("8o/f/rjG", 2110495002);
-        amM = nL.h("ubrdSW2C", -943940420);
-        amN = nL.h("+oypoLKyYQcLqFyBEQdcaV5lVlJxZxcK73ZJbhVdVXEQ", 121609573);
-        amO = nL.h("VL7hzN9nyw5O+IQ=", 1372751584);
-        amP = nL.h("7DDdkAg=", -227885444);
-        amQ = nL.h("kFlT09Odm3tN", 1776795204);
-        amR = nL.h("sZHzfg==", -1552142916);
-        amS = nL.h("uGoSuw==", 224291608);
-        amT = nL.h("Hv1KvVeKbhjj9Ek8BSMG2stmxq1uzeiK+MojkYg=", -1248837300);
-        amU = nL.h("0YPZKhpRl5H8Gg==", 1754693989);
-        amV = nL.h("g2gOeYZMKFYY3EOVTIMti+LV", -1727913439);
-        amW = nL.h("TJcLmqgNUw==", -1207653639);
-        amX = nL.h("2o/Q", -1116834605);
-        amY = nL.h("8g==", -1631908965);
-        amZ = nL.h("KQtOfLzWdpvFc9A=", -1936167473);
-        ana = nL.h("qrTBsN5sKeXA3lDpSxIMjTxwHaveRhswRsy3eOOiYE7gvoWKq9FuRA==", -1531561518);
-        anb = nL.h("9lEzre2+ytoBYKzf0yGOk8U=", -637850976);
-        anc = nL.h("zrHUEw7zYxw58sJjCzl+HnTsSgI3fKC8", 1732652858);
-        and = nL.h("paCEheMzlp/nWJpd0Y7XIolBgQ==", 1837039933);
-        ane = nL.h("ik7H5tZkoFI=", 1282580049);
-        anf = nL.h("+iTkmJvmPYwsPw0wvy1TAsGv1JegsAsVTUQ/4cT3hskqVD4=", 836666608);
-        ang = nL.h("eRSsT5M=", 668190613);
-        anh = nL.h("8io=", -132643618);
-        ani = nL.h("tjDs/6+XFYDQfofeCTrELg==", -629748888);
-        anj = nL.h("FEdby43vLC1nLWRHJPnaBXVPQAp7EsuuFmIFyybuiUeSiii2", -81115301);
-        ank = nL.h("gB4aylq9kxdOSNs=", -734997259);
-        anl = nL.h("U/Z+gChaCA==", 594080505);
-        anm = nL.h("hg==", -1494159611);
-        ann = nL.h("SpRabRedvaxPYEl0DocrF7x3abrJ", 362836477);
-        ano = nL.h("OP2mfBfTSOHbg+NJ5XXl", -1386222251);
-        amz = Collections.unmodifiableList(Arrays.asList(amG, amL, amR));
-    }
+   private Class<?> b(Class<?> var1) {
+      if (!var1.isPrimitive()) {
+         return var1;
+      } else if (var1 == boolean.class) {
+         return Boolean.class;
+      } else if (var1 == int.class) {
+         return Integer.class;
+      } else if (var1 == long.class) {
+         return Long.class;
+      } else if (var1 == double.class) {
+         return Double.class;
+      } else if (var1 == float.class) {
+         return Float.class;
+      } else if (var1 == short.class) {
+         return Short.class;
+      } else if (var1 == byte.class) {
+         return Byte.class;
+      } else {
+         return var1 == char.class ? Character.class : var1;
+      }
+   }
 }
-

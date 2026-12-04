@@ -1,23 +1,16 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
-
-import com.sheldera.practicebot.x.B;
-import com.sheldera.practicebot.x.t;
 
 @FunctionalInterface
 public interface z1<T, R> {
-    public static final long dD = 1L;
+   long dD = 1L;
 
-    public static <T> z1<T, t<T>> aE() {
-        return t2 -> t2;
-    }
+   static <T> z1<T, t<T>> aE() {
+      return var0 -> var0;
+   }
 
-    public static <T, R> z1<T, R> a(B<R> b2) {
-        return t2 -> b2.map(t2.ae());
-    }
+   static <T, R> z1<T, R> a(B<R> var0) {
+      return var1 -> (R)var0.map(var1.ae());
+   }
 
-    public R map(t<T> var1);
+   R map(t<T> var1);
 }
-

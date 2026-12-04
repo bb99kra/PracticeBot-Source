@@ -1,21 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.Bukkit
- *  org.bukkit.World
- *  org.bukkit.configuration.file.FileConfiguration
- *  org.bukkit.entity.Entity
- *  org.bukkit.entity.Player
- */
 package com.sheldera.practicebot.x;
 
 import com.sheldera.practicebot.PracticeBotPlugin;
-import com.sheldera.practicebot.x.nM;
-import com.sheldera.practicebot.x.uF;
-import com.sheldera.practicebot.x.uG;
-import com.sheldera.practicebot.x.ud;
-import com.sheldera.practicebot.x.wc;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -25,131 +10,134 @@ import java.util.concurrent.ThreadLocalRandom;
 import org.bukkit.Bukkit;
 import org.bukkit.World;
 import org.bukkit.configuration.file.FileConfiguration;
-import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 
 public final class uE {
-    private static final String dqn = "kill-taunts";
-    private static final int dqo = 1200;
-    private static final long dqp = 3600000L;
-    private final PracticeBotPlugin dqq;
-    private final Map<UUID, Long> dqr = new ConcurrentHashMap<UUID, Long>();
+   private static final String dqn = "kill-taunts";
+   private static final int dqo = 1200;
+   private static final long dqp = 3600000L;
+   private final PracticeBotPlugin dqq;
+   private final Map<UUID, Long> dqr = new ConcurrentHashMap<>();
 
-    public uE(PracticeBotPlugin practiceBotPlugin) {
-        this.dqq = practiceBotPlugin;
-    }
+   public uE(PracticeBotPlugin var1) {
+      this.dqq = var1;
+   }
 
-    public void r(ud ud2, Player player, nM nM2) {
-        if (ud2 == null || player == null || nM2 == null) {
-            return;
-        }
-        String string = this.dqq.BE().y(ud2);
-        uG uG2 = this.eQ(string);
-        if (!uG2.dqs || uG2.dqz.isEmpty() || !uE.ay(uG2.dqt)) {
-            return;
-        }
-        UUID uUID = ud2.iE();
-        long l2 = System.currentTimeMillis();
-        long l3 = this.dqr.getOrDefault(uUID, 0L);
-        if (uG2.dqw > 0L && l2 - l3 < uG2.dqw) {
-            return;
-        }
-        this.dqr.put(uUID, l2);
-        this.bz(l2);
-        String string2 = uG2.dqz.get(ThreadLocalRandom.current().nextInt(uG2.dqz.size()));
-        String string3 = wc.cO(uE.a(uG2.dqy, string2, this.dqq.BE().k(ud2), player.getName(), string == null ? "none" : string, nM2.tp().name().toLowerCase(Locale.ROOT)));
-        UUID uUID2 = player.getUniqueId();
-        UUID uUID3 = player.getWorld().getUID();
-        long l4 = uE.am(uG2.dqu, uG2.dqv);
-        this.dqq.BD().b((Entity)player, () -> this.a(uG2.dqx, uUID2, uUID3, string3), l4);
-    }
-
-    public void shutdown() {
-        this.dqr.clear();
-    }
-
-    private uG eQ(String string) {
-        FileConfiguration fileConfiguration = this.dqq.Bs().xl();
-        boolean bl2 = fileConfiguration.getBoolean("kill-taunts.enabled", true);
-        double d2 = uE.d(fileConfiguration.getDouble("kill-taunts.chance-percent", 5.0), 0.0, 100.0);
-        List<String> list = uE.p(fileConfiguration.getStringList("kill-taunts.messages"));
-        if (string != null && !string.isBlank()) {
-            String string2 = "kill-taunts.template-overrides." + string;
-            bl2 = fileConfiguration.getBoolean(string2 + ".enabled", bl2);
-            d2 = uE.d(fileConfiguration.getDouble(string2 + ".chance-percent", d2), 0.0, 100.0);
-            List<String> list2 = uE.p(fileConfiguration.getStringList(string2 + ".messages"));
-            if (!list2.isEmpty()) {
-                list = list2;
+   public void r(ud var1, Player var2, nM var3) {
+      if (var1 != null && var2 != null && var3 != null) {
+         String var4 = this.dqq.BE().y(var1);
+         uG var5 = this.eQ(var4);
+         if (var5.dqs && !var5.dqz.isEmpty() && ay(var5.dqt)) {
+            UUID var6 = var1.iE();
+            long var7 = System.currentTimeMillis();
+            long var9 = this.dqr.getOrDefault(var6, 0L);
+            if (var5.dqw <= 0L || var7 - var9 >= var5.dqw) {
+               this.dqr.put(var6, var7);
+               this.bz(var7);
+               String var11 = var5.dqz.get(ThreadLocalRandom.current().nextInt(var5.dqz.size()));
+               String var12 = wc.cO(
+                  a(var5.dqy, var11, this.dqq.BE().k(var1), var2.getName(), var4 == null ? "none" : var4, var3.tp().name().toLowerCase(Locale.ROOT))
+               );
+               UUID var13 = var2.getUniqueId();
+               UUID var14 = var2.getWorld().getUID();
+               long var15 = am(var5.dqu, var5.dqv);
+               this.dqq.BD().b(var2, () -> this.a(var5.dqx, var13, var14, var12), var15);
             }
-        }
-        int n2 = uE.ad(fileConfiguration.getInt("kill-taunts.delay.min-ticks", 10), 0, 1200);
-        int n3 = uE.ad(fileConfiguration.getInt("kill-taunts.delay.max-ticks", 30), n2, 1200);
-        long l2 = Math.min(3600L, Math.max(0L, fileConfiguration.getLong("kill-taunts.cooldown-seconds", 15L)));
-        long l3 = l2 * 1000L;
-        uF uF2 = uF.parse(fileConfiguration.getString("kill-taunts.audience", "WORLD"));
-        String string3 = fileConfiguration.getString("kill-taunts.format", "&7[&b{bot}&7] &f{message}");
-        return new uG(bl2, d2, n2, n3, l3, uF2, string3 == null ? "{message}" : string3, List.copyOf(list));
-    }
+         }
+      }
+   }
 
-    private void a(uF uF2, UUID uUID, UUID uUID2, String string) {
-        if (!this.dqq.isEnabled()) {
-            return;
-        }
-        if (uF2 == uF.VICTIM) {
-            Player player = Bukkit.getPlayer((UUID)uUID);
-            if (player != null) {
-                this.dqq.BD().c((Entity)player, () -> player.sendMessage(string));
+   public void shutdown() {
+      this.dqr.clear();
+   }
+
+   private uG eQ(String var1) {
+      FileConfiguration var2 = this.dqq.Bs().xl();
+      boolean var3 = var2.getBoolean("kill-taunts.enabled", true);
+      double var4 = d(var2.getDouble("kill-taunts.chance-percent", 5.0), 0.0, 100.0);
+      List var6 = p(var2.getStringList("kill-taunts.messages"));
+      if (var1 != null && !var1.isBlank()) {
+         String var7 = "kill-taunts.template-overrides." + var1;
+         var3 = var2.getBoolean(var7 + ".enabled", var3);
+         var4 = d(var2.getDouble(var7 + ".chance-percent", var4), 0.0, 100.0);
+         List var8 = p(var2.getStringList(var7 + ".messages"));
+         if (!var8.isEmpty()) {
+            var6 = var8;
+         }
+      }
+
+      int var15 = ad(var2.getInt("kill-taunts.delay.min-ticks", 10), 0, 1200);
+      int var16 = ad(var2.getInt("kill-taunts.delay.max-ticks", 30), var15, 1200);
+      long var9 = Math.min(3600L, Math.max(0L, var2.getLong("kill-taunts.cooldown-seconds", 15L)));
+      long var11 = var9 * 1000L;
+      uF var13 = uF.parse(var2.getString("kill-taunts.audience", "WORLD"));
+      String var14 = var2.getString("kill-taunts.format", "&7[&b{bot}&7] &f{message}");
+      return new uG(var3, var4, var15, var16, var11, var13, var14 == null ? "{message}" : var14, List.copyOf(var6));
+   }
+
+   private void a(uF var1, UUID var2, UUID var3, String var4) {
+      if (this.dqq.isEnabled()) {
+         if (var1 == uF.VICTIM) {
+            Player var7 = Bukkit.getPlayer(var2);
+            if (var7 != null) {
+               this.dqq.BD().c(var7, () -> var7.sendMessage(var4));
             }
-            return;
-        }
-        for (Player player : Bukkit.getOnlinePlayers()) {
-            this.dqq.BD().c((Entity)player, () -> {
-                World world;
-                if (!player.isOnline()) {
-                    return;
-                }
-                if (uF2 == uF.WORLD && !(world = player.getWorld()).getUID().equals(uUID2)) {
-                    return;
-                }
-                player.sendMessage(string);
-            });
-        }
-    }
+         } else {
+            for (Player var6 : Bukkit.getOnlinePlayers()) {
+               this.dqq.BD().c(var6, () -> {
+                  if (var6.isOnline()) {
+                     if (var1 == uF.WORLD) {
+                        World var4x = var6.getWorld();
+                        if (!var4x.getUID().equals(var3)) {
+                           return;
+                        }
+                     }
 
-    private void bz(long l2) {
-        if (this.dqr.size() < 512) {
-            return;
-        }
-        this.dqr.entrySet().removeIf(entry -> l2 - (Long)entry.getValue() > 3600000L);
-    }
+                     var6.sendMessage(var4);
+                  }
+               });
+            }
+         }
+      }
+   }
 
-    static String a(String string, String string2, String string3, String string4, String string5, String string6) {
-        String string7 = string2 == null ? "" : string2;
-        return (string == null ? "{message}" : string).replace("{message}", string7).replace("{bot}", uE.ay(string3)).replace("{player}", uE.ay(string4)).replace("{template}", uE.ay(string5)).replace("{type}", uE.ay(string6));
-    }
+   private void bz(long var1) {
+      if (this.dqr.size() >= 512) {
+         this.dqr.entrySet().removeIf(var2 -> var1 - var2.getValue() > 3600000L);
+      }
+   }
 
-    private static boolean ay(double d2) {
-        return d2 >= 100.0 || d2 > 0.0 && ThreadLocalRandom.current().nextDouble(100.0) < d2;
-    }
+   static String a(String var0, String var1, String var2, String var3, String var4, String var5) {
+      String var6 = var1 == null ? "" : var1;
+      return (var0 == null ? "{message}" : var0)
+         .replace("{message}", var6)
+         .replace("{bot}", ay(var2))
+         .replace("{player}", ay(var3))
+         .replace("{template}", ay(var4))
+         .replace("{type}", ay(var5));
+   }
 
-    private static long am(int n2, int n3) {
-        return n2 >= n3 ? (long)n2 : ThreadLocalRandom.current().nextLong(n2, (long)n3 + 1L);
-    }
+   private static boolean ay(double var0) {
+      return var0 >= 100.0 || var0 > 0.0 && ThreadLocalRandom.current().nextDouble(100.0) < var0;
+   }
 
-    private static List<String> p(List<String> list) {
-        return list == null ? List.of() : list.stream().filter(string -> string != null && !string.isBlank()).toList();
-    }
+   private static long am(int var0, int var1) {
+      return var0 >= var1 ? var0 : ThreadLocalRandom.current().nextLong(var0, var1 + 1L);
+   }
 
-    private static String ay(String string) {
-        return string == null ? "" : string;
-    }
+   private static List<String> p(List<String> var0) {
+      return var0 == null ? List.of() : var0.stream().filter(var0x -> var0x != null && !var0x.isBlank()).toList();
+   }
 
-    private static int ad(int n2, int n3, int n4) {
-        return Math.max(n3, Math.min(n4, n2));
-    }
+   private static String ay(String var0) {
+      return var0 == null ? "" : var0;
+   }
 
-    private static double d(double d2, double d3, double d4) {
-        return Math.max(d3, Math.min(d4, d2));
-    }
+   private static int ad(int var0, int var1, int var2) {
+      return Math.max(var1, Math.min(var2, var0));
+   }
+
+   private static double d(double var0, double var2, double var4) {
+      return Math.max(var2, Math.min(var4, var0));
+   }
 }
-

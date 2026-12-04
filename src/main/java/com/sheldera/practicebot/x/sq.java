@@ -1,45 +1,31 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
 
-import com.sheldera.practicebot.x.qT;
-
+// $VF: synthetic class
 class sq {
-    static final /* synthetic */ int[] cWH;
+   static {
+      try {
+         cWH[qT.EASY.ordinal()] = 1;
+      } catch (NoSuchFieldError var5) {
+      }
 
-    static {
-        cWH = new int[qT.values().length];
-        try {
-            sq.cWH[qT.EASY.ordinal()] = 1;
-        }
-        catch (NoSuchFieldError noSuchFieldError) {
-            // empty catch block
-        }
-        try {
-            sq.cWH[qT.MEDIUM.ordinal()] = 2;
-        }
-        catch (NoSuchFieldError noSuchFieldError) {
-            // empty catch block
-        }
-        try {
-            sq.cWH[qT.HARD.ordinal()] = 3;
-        }
-        catch (NoSuchFieldError noSuchFieldError) {
-            // empty catch block
-        }
-        try {
-            sq.cWH[qT.PRO.ordinal()] = 4;
-        }
-        catch (NoSuchFieldError noSuchFieldError) {
-            // empty catch block
-        }
-        try {
-            sq.cWH[qT.CUSTOM.ordinal()] = 5;
-        }
-        catch (NoSuchFieldError noSuchFieldError) {
-            // empty catch block
-        }
-    }
+      try {
+         cWH[qT.MEDIUM.ordinal()] = 2;
+      } catch (NoSuchFieldError var4) {
+      }
+
+      try {
+         cWH[qT.HARD.ordinal()] = 3;
+      } catch (NoSuchFieldError var3) {
+      }
+
+      try {
+         cWH[qT.PRO.ordinal()] = 4;
+      } catch (NoSuchFieldError var2) {
+      }
+
+      try {
+         cWH[qT.CUSTOM.ordinal()] = 5;
+      } catch (NoSuchFieldError var1) {
+      }
+   }
 }
-

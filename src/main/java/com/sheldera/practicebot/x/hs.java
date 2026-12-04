@@ -1,12 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.google.common.collect.Lists
- *  org.bukkit.Location
- *  org.bukkit.entity.Entity
- *  org.bukkit.util.Vector
- */
 package com.sheldera.practicebot.x;
 
 import com.google.common.collect.Lists;
@@ -15,96 +6,88 @@ import com.sheldera.nexusnpc.api.ai.NavigatorParameters;
 import com.sheldera.nexusnpc.api.ai.TargetType;
 import com.sheldera.nexusnpc.api.astar.pathfinder.MinecraftBlockExaminer;
 import com.sheldera.nexusnpc.api.npc.NPC;
-import com.sheldera.practicebot.x.ht;
-import com.sheldera.practicebot.x.lc;
-import com.sheldera.practicebot.x.nL;
 import java.util.ArrayList;
 import org.bukkit.Location;
 import org.bukkit.entity.Entity;
 import org.bukkit.util.Vector;
 
-public class hs
-extends AbstractPathStrategy {
-    private final Entity bio;
-    private final ht navigator;
-    private final NavigatorParameters bip;
-    private final Location biq;
-    private static final /* synthetic */ String bir;
-    private static final /* synthetic */ String bis;
+public class hs extends AbstractPathStrategy {
+   private final Entity bio;
+   private final ht navigator;
+   private final NavigatorParameters bip;
+   private final Location biq;
 
-    hs(NPC nPC, Iterable<Vector> iterable, NavigatorParameters navigatorParameters) {
-        super(TargetType.LOCATION);
-        ArrayList arrayList = Lists.newArrayList(iterable);
-        this.biq = ((Vector)arrayList.get(arrayList.size() - 1)).toLocation(nPC.nr().getWorld());
-        this.bip = navigatorParameters;
-        this.bio = nPC.jw();
-        this.navigator = lc.getTargetNavigator(nPC.jw(), arrayList, navigatorParameters);
-    }
+   hs(NPC var1, Iterable<Vector> var2, NavigatorParameters var3) {
+      super(TargetType.LOCATION);
+      ArrayList var4 = Lists.newArrayList(var2);
+      this.biq = ((Vector)var4.get(var4.size() - 1)).toLocation(var1.nr().getWorld());
+      this.bip = var3;
+      this.bio = var1.jw();
+      this.navigator = lc.getTargetNavigator(var1.jw(), var4, var3);
+   }
 
-    hs(NPC nPC, Location location, NavigatorParameters navigatorParameters) {
-        super(TargetType.LOCATION);
-        if (!MinecraftBlockExaminer.a(location.getBlock())) {
-            location = MinecraftBlockExaminer.b(location, 2);
-        }
-        this.biq = location;
-        this.bip = navigatorParameters;
-        this.bio = nPC.jw();
-        this.navigator = lc.getTargetNavigator(this.bio, this.biq, navigatorParameters);
-    }
+   hs(NPC var1, Location var2, NavigatorParameters var3) {
+      super(TargetType.LOCATION);
+      if (!MinecraftBlockExaminer.a(var2.getBlock())) {
+         var2 = MinecraftBlockExaminer.b(var2, 2);
+      }
 
-    @Override
-    public Location getCurrentDestination() {
-        Location location = lc.getDestination(this.bio);
-        return location != null ? location : this.biq.clone();
-    }
+      this.biq = var2;
+      this.bip = var3;
+      this.bio = var1.jw();
+      this.navigator = lc.getTargetNavigator(this.bio, this.biq, var3);
+   }
 
-    @Override
-    public Iterable<Vector> getPath() {
-        return this.navigator.getPath();
-    }
+   @Override
+   public Location getCurrentDestination() {
+      Location var1 = lc.getDestination(this.bio);
+      return var1 != null ? var1 : this.biq.clone();
+   }
 
-    @Override
-    public Location getTargetAsLocation() {
-        return this.biq;
-    }
+   @Override
+   public Iterable<Vector> getPath() {
+      return this.navigator.getPath();
+   }
 
-    @Override
-    public TargetType getTargetType() {
-        return TargetType.LOCATION;
-    }
+   @Override
+   public Location getTargetAsLocation() {
+      return this.biq;
+   }
 
-    @Override
-    public void stop() {
-        this.navigator.stop();
-    }
+   @Override
+   public TargetType getTargetType() {
+      return TargetType.LOCATION;
+   }
 
-    public String toString() {
-        return bir + this.biq + bis;
-    }
+   @Override
+   public void stop() {
+      this.navigator.stop();
+   }
 
-    @Override
-    public boolean update() {
-        if (this.navigator.getCancelReason() != null) {
-            this.setCancelReason(this.navigator.getCancelReason());
-        }
-        if (this.getCancelReason() != null) {
-            return true;
-        }
-        boolean bl2 = this.navigator.update();
-        if (this.bip.a(this.bio.getLocation(), this.biq)) {
+   @Override
+   public String toString() {
+      return bir + this.biq + bis;
+   }
+
+   @Override
+   public boolean update() {
+      if (this.navigator.getCancelReason() != null) {
+         this.setCancelReason(this.navigator.getCancelReason());
+      }
+
+      if (this.getCancelReason() != null) {
+         return true;
+      } else {
+         boolean var1 = this.navigator.update();
+         if (this.bip.a(this.bio.getLocation(), this.biq)) {
             this.stop();
             return true;
-        }
-        if (this.navigator.getCancelReason() != null) {
+         } else if (this.navigator.getCancelReason() != null) {
             this.setCancelReason(this.navigator.getCancelReason());
             return true;
-        }
-        return bl2;
-    }
-
-    static {
-        bir = nL.h("6ir1Rg2gg8kTBGJitOS0+Oub7eXL32Gbml0adUU=", 776221346);
-        bis = nL.h("7Q==", 1303645368);
-    }
+         } else {
+            return var1;
+         }
+      }
+   }
 }
-

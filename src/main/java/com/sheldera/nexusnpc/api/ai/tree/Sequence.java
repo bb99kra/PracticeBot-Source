@@ -1,101 +1,85 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.nexusnpc.api.ai.tree;
 
-import com.sheldera.nexusnpc.api.ai.tree.Behavior;
-import com.sheldera.nexusnpc.api.ai.tree.BehaviorStatus;
-import com.sheldera.nexusnpc.api.ai.tree.Composite;
-import com.sheldera.practicebot.x.nL;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.List;
 
-public class Sequence
-extends Composite {
-    private Behavior asn;
-    private int asM = -1;
-    private static final /* synthetic */ String asN;
-    private static final /* synthetic */ String asO;
-    private static final /* synthetic */ String asP;
-    private static final /* synthetic */ String asQ;
+public class Sequence extends Composite {
+   private Behavior asn;
+   private int asM = -1;
 
-    private Sequence(Behavior ... behaviorArray) {
-        this(Arrays.asList(behaviorArray));
-    }
+   private Sequence(Behavior... var1) {
+      this(Arrays.asList(var1));
+   }
 
-    private Sequence(Collection<Behavior> collection) {
-        super(collection);
-    }
+   private Sequence(Collection<Behavior> var1) {
+      super(var1);
+   }
 
-    @Override
-    public void reset() {
-        super.reset();
-        this.jO();
-        this.asM = -1;
-    }
+   @Override
+   public void reset() {
+      super.reset();
+      this.jO();
+      this.asM = -1;
+   }
 
-    private void jO() {
-        this.c(this.asn);
-        this.asn = null;
-    }
+   private void jO() {
+      this.c(this.asn);
+      this.asn = null;
+   }
 
-    @Override
-    public BehaviorStatus run() {
-        BehaviorStatus behaviorStatus;
-        this.jH();
-        List<Behavior> list = this.jG();
-        if (this.asn == null && (behaviorStatus = this.f(list)) != BehaviorStatus.RUNNING) {
+   @Override
+   public BehaviorStatus run() {
+      this.jH();
+      List var1 = this.jG();
+      if (this.asn == null) {
+         BehaviorStatus var2 = this.f(var1);
+         if (var2 != BehaviorStatus.RUNNING) {
             this.jO();
-            return behaviorStatus;
-        }
-        behaviorStatus = this.asn.run();
-        switch (behaviorStatus) {
-            case FAILURE: {
-                this.jO();
-                return BehaviorStatus.FAILURE;
-            }
-            case RESET_AND_REMOVE: {
-                list.remove(this.asM--);
-                return this.f(list);
-            }
-            case SUCCESS: {
-                this.jO();
-                return this.f(list);
-            }
-        }
-        return behaviorStatus;
-    }
+            return var2;
+         }
+      }
 
-    private BehaviorStatus f(List<Behavior> list) {
-        if (++this.asM >= list.size()) {
-            return BehaviorStatus.SUCCESS;
-        }
-        this.asn = list.get(this.asM);
-        if (!this.asn.shouldExecute()) {
+      BehaviorStatus var3 = this.asn.run();
+      switch (var3) {
+         case FAILURE:
             this.jO();
             return BehaviorStatus.FAILURE;
-        }
-        return BehaviorStatus.RUNNING;
-    }
+         case RESET_AND_REMOVE:
+            var1.remove(this.asM--);
+            return this.f(var1);
+         case SUCCESS:
+            this.jO();
+            return this.f(var1);
+         default:
+            return var3;
+      }
+   }
 
-    public String toString() {
-        return asN + this.asn + asO + this.asM + asP + this.jG() + asQ;
-    }
+   private BehaviorStatus f(List<Behavior> var1) {
+      if (++this.asM >= var1.size()) {
+         return BehaviorStatus.SUCCESS;
+      } else {
+         this.asn = (Behavior)var1.get(this.asM);
+         if (!this.asn.shouldExecute()) {
+            this.jO();
+            return BehaviorStatus.FAILURE;
+         } else {
+            return BehaviorStatus.RUNNING;
+         }
+      }
+   }
 
-    public static Sequence b(Behavior ... behaviorArray) {
-        return Sequence.c(Arrays.asList(behaviorArray));
-    }
+   @Override
+   public String toString() {
+      return asN + this.asn + asO + this.asM + asP + this.jG() + asQ;
+   }
 
-    public static Sequence c(Collection<Behavior> collection) {
-        return new Sequence(collection);
-    }
+   public static Sequence b(Behavior... var0) {
+      return c(Arrays.asList(var0));
+   }
 
-    static {
-        asN = nL.h("nJViNx5YHcMIb4jiLp+xsvP3u7U=", 965289475);
-        asO = nL.h("WIQQHiN+4U7RyWpPrRXo7+I=", -1536402965);
-        asP = nL.h("pUNlEo/D7eKREL0KKsnraaE=", 315438031);
-        asQ = nL.h("gQ==", -559004109);
-    }
+   public static Sequence c(Collection<Behavior> var0) {
+      return new Sequence(var0);
+   }
 }
-

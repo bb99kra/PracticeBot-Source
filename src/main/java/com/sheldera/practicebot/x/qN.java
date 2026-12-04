@@ -1,53 +1,50 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
 
-import com.sheldera.practicebot.x.qO;
 import java.util.ArrayList;
 import java.util.List;
 
 final class qN {
-    static final int cLb = 500;
-    static final double cLc = 3.0;
+   static final int cLb = 500;
+   static final double cLc = 3.0;
 
-    private qN() {
-    }
+   private qN() {
+   }
 
-    static Integer dI(String string) {
-        if (string == null || string.isBlank()) {
+   static Integer dI(String var0) {
+      if (var0 != null && !var0.isBlank()) {
+         try {
+            return Integer.valueOf(var0);
+         } catch (NumberFormatException var2) {
             return null;
-        }
-        try {
-            return Integer.valueOf(string);
-        }
-        catch (NumberFormatException numberFormatException) {
-            return null;
-        }
-    }
+         }
+      } else {
+         return null;
+      }
+   }
 
-    static boolean cF(int n2) {
-        return n2 >= 1 && n2 <= 500;
-    }
+   static boolean cF(int var0) {
+      return var0 >= 1 && var0 <= 500;
+   }
 
-    static List<qO> cG(int n2) {
-        if (!qN.cF(n2)) {
-            throw new IllegalArgumentException("amount must be between 1 and 500");
-        }
-        if (n2 == 1) {
-            return List.of(new qO(0.0, 0.0));
-        }
-        int n3 = (int)Math.ceil(Math.sqrt(n2));
-        int n4 = (int)Math.ceil((double)n2 / (double)n3);
-        double d2 = (double)(n3 - 1) * 0.5;
-        double d3 = (double)(n4 - 1) * 0.5;
-        ArrayList<qO> arrayList = new ArrayList<qO>(n2);
-        for (int i2 = 0; i2 < n2; ++i2) {
-            int n5 = i2 / n3;
-            int n6 = i2 % n3;
-            arrayList.add(new qO(((double)n6 - d2) * 3.0, ((double)n5 - d3) * 3.0));
-        }
-        return List.copyOf(arrayList);
-    }
+   static List<qO> cG(int var0) {
+      if (!cF(var0)) {
+         throw new IllegalArgumentException("amount must be between 1 and 500");
+      } else if (var0 == 1) {
+         return List.of(new qO(0.0, 0.0));
+      } else {
+         int var1 = (int)Math.ceil(Math.sqrt(var0));
+         int var2 = (int)Math.ceil((double)var0 / var1);
+         double var3 = (var1 - 1) * 0.5;
+         double var5 = (var2 - 1) * 0.5;
+         ArrayList var7 = new ArrayList(var0);
+
+         for (int var8 = 0; var8 < var0; var8++) {
+            int var9 = var8 / var1;
+            int var10 = var8 % var1;
+            var7.add(new qO((var10 - var3) * 3.0, (var9 - var5) * 3.0));
+         }
+
+         return List.copyOf(var7);
+      }
+   }
 }
-

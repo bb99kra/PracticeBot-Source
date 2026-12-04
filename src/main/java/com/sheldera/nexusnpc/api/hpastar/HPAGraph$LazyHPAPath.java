@@ -1,26 +1,8 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.google.common.collect.ImmutableList
- *  it.unimi.dsi.fastutil.longs.Long2FloatOpenHashMap
- *  org.bukkit.World
- *  org.bukkit.block.Block
- *  org.bukkit.util.Vector
- */
 package com.sheldera.nexusnpc.api.hpastar;
 
 import com.google.common.collect.ImmutableList;
 import com.sheldera.nexusnpc.api.astar.Agent;
 import com.sheldera.nexusnpc.api.astar.pathfinder.Path;
-import com.sheldera.nexusnpc.api.hpastar.AStarSolution;
-import com.sheldera.nexusnpc.api.hpastar.HPACluster;
-import com.sheldera.nexusnpc.api.hpastar.HPAGraph;
-import com.sheldera.nexusnpc.api.hpastar.HPAGraph$LocalPathNode;
-import com.sheldera.nexusnpc.api.hpastar.HPAGraphAStarNode;
-import com.sheldera.nexusnpc.api.hpastar.HPAGraphEdge;
-import com.sheldera.nexusnpc.api.hpastar.HPAGraphEdge$EdgeType;
-import com.sheldera.nexusnpc.api.hpastar.HPAGraphNode;
 import com.sheldera.nexusnpc.api.npc.NPC;
 import it.unimi.dsi.fastutil.longs.Long2FloatOpenHashMap;
 import java.util.ArrayList;
@@ -32,154 +14,169 @@ import org.bukkit.World;
 import org.bukkit.block.Block;
 import org.bukkit.util.Vector;
 
-class HPAGraph$LazyHPAPath
-extends Path {
-    private int aDR = 1;
-    private final List<HPAGraphAStarNode> aDS;
-    private final List<Vector> aDT = new ArrayList<Vector>();
-    private final HPAGraph aDU;
-    private int index = 0;
+class HPAGraph$LazyHPAPath extends Path {
+   private int aDR = 1;
+   private final List<HPAGraphAStarNode> aDS;
+   private final List<Vector> aDT = new ArrayList<>();
+   private final HPAGraph aDU;
+   private int index = 0;
 
-    HPAGraph$LazyHPAPath(AStarSolution aStarSolution, HPAGraph hPAGraph) {
-        super(Collections.emptyList());
-        this.aDU = hPAGraph;
-        List<Object> list = this.aDS = aStarSolution.aCQ == null ? Collections.emptyList() : aStarSolution.aCQ;
-        if (!this.aDS.isEmpty()) {
-            this.aDT.add(this.aDS.get((int)0).aEc.mR());
-        }
-    }
+   HPAGraph$LazyHPAPath(AStarSolution var1, HPAGraph var2) {
+      super(Collections.emptyList());
+      this.aDU = var2;
+      this.aDS = var1.aCQ == null ? Collections.emptyList() : var1.aCQ;
+      if (!this.aDS.isEmpty()) {
+         this.aDT.add(this.aDS.get(0).aEc.mR());
+      }
+   }
 
-    private void i(Vector vector) {
-        Vector vector2 = this.aDT.get(this.aDT.size() - 1);
-        if (!vector2.equals((Object)vector)) {
-            this.aDT.add(vector);
-        }
-    }
+   private void i(Vector var1) {
+      Vector var2 = this.aDT.get(this.aDT.size() - 1);
+      if (!var2.equals(var1)) {
+         this.aDT.add(var1);
+      }
+   }
 
-    private void mN() {
-        while (this.aDR < this.aDS.size()) {
-            this.mO();
-        }
-    }
+   private void mN() {
+      while (this.aDR < this.aDS.size()) {
+         this.mO();
+      }
+   }
 
-    private void mO() {
-        HPAGraphAStarNode hPAGraphAStarNode;
-        HPAGraphEdge hPAGraphEdge;
-        if ((hPAGraphEdge = (hPAGraphAStarNode = this.aDS.get(this.aDR++)).mP()) != null && hPAGraphEdge.aEh == HPAGraphEdge$EdgeType.INTRA) {
-            for (Vector vector : this.a(hPAGraphEdge.aEf, hPAGraphEdge.aEg)) {
-                this.i(vector);
+   private void mO() {
+      HPAGraphAStarNode var1 = this.aDS.get(this.aDR++);
+      HPAGraphEdge var2 = var1.mP();
+      if (var2 != null && var2.aEh == HPAGraphEdge$EdgeType.INTRA) {
+         for (Vector var4 : this.a(var2.aEf, var2.aEg)) {
+            this.i(var4);
+         }
+      } else {
+         this.i(var1.aEc.mR());
+      }
+   }
+
+   private void L(int var1) {
+      while (this.aDT.size() <= var1 && this.aDR < this.aDS.size()) {
+         this.mO();
+      }
+   }
+
+   @Override
+   public List<Block> b(World var1) {
+      this.mN();
+      return this.aDT.stream().map(var1x -> var1.getBlockAt(var1x.getBlockX(), var1x.getBlockY(), var1x.getBlockZ())).collect(Collectors.toList());
+   }
+
+   @Override
+   public Vector ka() {
+      this.L(this.index);
+      return this.aDT.get(this.index);
+   }
+
+   @Override
+   public Iterable<Vector> getPath() {
+      this.mN();
+      return new ArrayList<>(this.aDT);
+   }
+
+   private List<Vector> a(HPAGraphNode var1, HPAGraphNode var2) {
+      if (var1.equals(var2)) {
+         return ImmutableList.of(var1.mR());
+      } else {
+         HPACluster var3 = this.aDU.a(0, var1.aEk, var1.aEl, var1.aEm);
+         if (var3 == null || !var3.t(var2.aEk, var2.aEl, var2.aEm)) {
+            var3 = this.aDU.a(0, var2.aEk, var2.aEl, var2.aEm);
+         }
+
+         if (var3 != null && var3.t(var1.aEk, var1.aEl, var1.aEm) && var3.t(var2.aEk, var2.aEl, var2.aEm)) {
+            Long2FloatOpenHashMap var4 = new Long2FloatOpenHashMap();
+            Long2FloatOpenHashMap var5 = new Long2FloatOpenHashMap();
+            var4.defaultReturnValue(Float.POSITIVE_INFINITY);
+            var5.defaultReturnValue(Float.POSITIVE_INFINITY);
+            PriorityQueue var6 = new PriorityQueue();
+            HPAGraph$LocalPathNode var7 = new HPAGraph$LocalPathNode(
+               var1.aEk, var1.aEl, var1.aEm, 0.0F, HPAGraph.a(var1.aEk, var1.aEl, var1.aEm, var2.aEk, var2.aEl, var2.aEm), null
+            );
+            var6.add(var7);
+            var4.put(HPAGraph.w(var1.aEk, var1.aEl, var1.aEm), 0.0F);
+
+            while (!var6.isEmpty()) {
+               HPAGraph$LocalPathNode var8 = (HPAGraph$LocalPathNode)var6.poll();
+               long var9 = HPAGraph.w(var8.aDY, var8.aDZ, var8.aEa);
+               float var11 = var4.get(var9);
+               if (Float.isFinite(var11) && !(var8.aDV > var11)) {
+                  if (var8.aDY == var2.aEk && var8.aDZ == var2.aEl && var8.aEa == var2.aEm) {
+                     ArrayList var22;
+                     for (var22 = new ArrayList(); var8 != null; var8 = var8.aDX) {
+                        var22.add(new Vector(var8.aDY, var8.aDZ, var8.aEa));
+                     }
+
+                     Collections.reverse(var22);
+                     return var22;
+                  }
+
+                  if (var8.aDY != var1.aEk || var8.aDZ != var1.aEl || var8.aEa != var1.aEm) {
+                     var5.put(var9, var8.aDV);
+                  }
+
+                  var4.remove(var9);
+
+                  for (int var12 = 0; var12 < HPAGraph.aDD.length; var12++) {
+                     int var13 = var8.aDY + HPAGraph.aDD[var12][0];
+                     int var14 = var8.aDZ + HPAGraph.aDD[var12][1];
+                     int var15 = var8.aEa + HPAGraph.aDD[var12][2];
+                     if (var3.t(var13, var14, var15)) {
+                        boolean var16 = var13 == var2.aEk && var14 == var2.aEl && var15 == var2.aEm;
+                        if (var16 || this.aDU.x(var13, var14, var15)) {
+                           long var17 = HPAGraph.w(var13, var14, var15);
+                           float var19 = var8.aDV + HPAGraph.aDC[var12];
+                           float var20 = var5.get(var17);
+                           if (!(var19 >= var20)) {
+                              if (Float.isFinite(var20)) {
+                                 var5.remove(var17);
+                              }
+
+                              if (!(var19 >= var4.get(var17))) {
+                                 HPAGraph$LocalPathNode var21 = new HPAGraph$LocalPathNode(
+                                    var13, var14, var15, var19, HPAGraph.a(var13, var14, var15, var2.aEk, var2.aEl, var2.aEm), var8
+                                 );
+                                 var4.put(var17, var21.aDV);
+                                 var6.add(var21);
+                              }
+                           }
+                        }
+                     }
+                  }
+               }
             }
-        } else {
-            this.i(hPAGraphAStarNode.aEc.mR());
-        }
-    }
 
-    private void L(int n2) {
-        while (this.aDT.size() <= n2 && this.aDR < this.aDS.size()) {
-            this.mO();
-        }
-    }
+            return ImmutableList.of(var1.mR(), var2.mR());
+         } else {
+            return ImmutableList.of(var1.mR(), var2.mR());
+         }
+      }
+   }
 
-    @Override
-    public List<Block> b(World world) {
-        this.mN();
-        return this.aDT.stream().map(vector -> world.getBlockAt(vector.getBlockX(), vector.getBlockY(), vector.getBlockZ())).collect(Collectors.toList());
-    }
+   @Override
+   public boolean jY() {
+      this.L(this.index);
+      return this.aDR >= this.aDS.size() && this.index >= this.aDT.size();
+   }
 
-    @Override
-    public Vector ka() {
-        this.L(this.index);
-        return this.aDT.get(this.index);
-    }
+   @Override
+   public void run(NPC var1) {
+   }
 
-    @Override
-    public Iterable<Vector> getPath() {
-        this.mN();
-        return new ArrayList<Vector>(this.aDT);
-    }
+   @Override
+   public String toString() {
+      this.mN();
+      return this.aDT.toString();
+   }
 
-    private List<Vector> a(HPAGraphNode hPAGraphNode, HPAGraphNode hPAGraphNode2) {
-        if (hPAGraphNode.equals(hPAGraphNode2)) {
-            return ImmutableList.of((Object)hPAGraphNode.mR());
-        }
-        HPACluster hPACluster = this.aDU.a(0, hPAGraphNode.aEk, hPAGraphNode.aEl, hPAGraphNode.aEm);
-        if (hPACluster == null || !hPACluster.t(hPAGraphNode2.aEk, hPAGraphNode2.aEl, hPAGraphNode2.aEm)) {
-            hPACluster = this.aDU.a(0, hPAGraphNode2.aEk, hPAGraphNode2.aEl, hPAGraphNode2.aEm);
-        }
-        if (hPACluster == null || !hPACluster.t(hPAGraphNode.aEk, hPAGraphNode.aEl, hPAGraphNode.aEm) || !hPACluster.t(hPAGraphNode2.aEk, hPAGraphNode2.aEl, hPAGraphNode2.aEm)) {
-            return ImmutableList.of((Object)hPAGraphNode.mR(), (Object)hPAGraphNode2.mR());
-        }
-        Long2FloatOpenHashMap long2FloatOpenHashMap = new Long2FloatOpenHashMap();
-        Long2FloatOpenHashMap long2FloatOpenHashMap2 = new Long2FloatOpenHashMap();
-        long2FloatOpenHashMap.defaultReturnValue(Float.POSITIVE_INFINITY);
-        long2FloatOpenHashMap2.defaultReturnValue(Float.POSITIVE_INFINITY);
-        PriorityQueue<HPAGraph$LocalPathNode> priorityQueue = new PriorityQueue<HPAGraph$LocalPathNode>();
-        HPAGraph$LocalPathNode hPAGraph$LocalPathNode = new HPAGraph$LocalPathNode(hPAGraphNode.aEk, hPAGraphNode.aEl, hPAGraphNode.aEm, 0.0f, HPAGraph.a(hPAGraphNode.aEk, hPAGraphNode.aEl, hPAGraphNode.aEm, hPAGraphNode2.aEk, hPAGraphNode2.aEl, hPAGraphNode2.aEm), null);
-        priorityQueue.add(hPAGraph$LocalPathNode);
-        long2FloatOpenHashMap.put(HPAGraph.w(hPAGraphNode.aEk, hPAGraphNode.aEl, hPAGraphNode.aEm), 0.0f);
-        while (!priorityQueue.isEmpty()) {
-            HPAGraph$LocalPathNode hPAGraph$LocalPathNode2 = (HPAGraph$LocalPathNode)priorityQueue.poll();
-            long l2 = HPAGraph.w(hPAGraph$LocalPathNode2.aDY, hPAGraph$LocalPathNode2.aDZ, hPAGraph$LocalPathNode2.aEa);
-            float f2 = long2FloatOpenHashMap.get(l2);
-            if (!Float.isFinite(f2) || hPAGraph$LocalPathNode2.aDV > f2) continue;
-            if (hPAGraph$LocalPathNode2.aDY == hPAGraphNode2.aEk && hPAGraph$LocalPathNode2.aDZ == hPAGraphNode2.aEl && hPAGraph$LocalPathNode2.aEa == hPAGraphNode2.aEm) {
-                ArrayList<Vector> arrayList = new ArrayList<Vector>();
-                while (hPAGraph$LocalPathNode2 != null) {
-                    arrayList.add(new Vector(hPAGraph$LocalPathNode2.aDY, hPAGraph$LocalPathNode2.aDZ, hPAGraph$LocalPathNode2.aEa));
-                    hPAGraph$LocalPathNode2 = hPAGraph$LocalPathNode2.aDX;
-                }
-                Collections.reverse(arrayList);
-                return arrayList;
-            }
-            if (hPAGraph$LocalPathNode2.aDY != hPAGraphNode.aEk || hPAGraph$LocalPathNode2.aDZ != hPAGraphNode.aEl || hPAGraph$LocalPathNode2.aEa != hPAGraphNode.aEm) {
-                long2FloatOpenHashMap2.put(l2, hPAGraph$LocalPathNode2.aDV);
-            }
-            long2FloatOpenHashMap.remove(l2);
-            for (int i2 = 0; i2 < HPAGraph.aDD.length; ++i2) {
-                long l3;
-                float f3;
-                float f4;
-                boolean bl2;
-                int n2 = hPAGraph$LocalPathNode2.aDY + HPAGraph.aDD[i2][0];
-                int n3 = hPAGraph$LocalPathNode2.aDZ + HPAGraph.aDD[i2][1];
-                int n4 = hPAGraph$LocalPathNode2.aEa + HPAGraph.aDD[i2][2];
-                if (!hPACluster.t(n2, n3, n4)) continue;
-                boolean bl3 = bl2 = n2 == hPAGraphNode2.aEk && n3 == hPAGraphNode2.aEl && n4 == hPAGraphNode2.aEm;
-                if (!bl2 && !this.aDU.x(n2, n3, n4) || (f4 = hPAGraph$LocalPathNode2.aDV + HPAGraph.aDC[i2]) >= (f3 = long2FloatOpenHashMap2.get(l3 = HPAGraph.w(n2, n3, n4)))) continue;
-                if (Float.isFinite(f3)) {
-                    long2FloatOpenHashMap2.remove(l3);
-                }
-                if (f4 >= long2FloatOpenHashMap.get(l3)) continue;
-                HPAGraph$LocalPathNode hPAGraph$LocalPathNode3 = new HPAGraph$LocalPathNode(n2, n3, n4, f4, HPAGraph.a(n2, n3, n4, hPAGraphNode2.aEk, hPAGraphNode2.aEl, hPAGraphNode2.aEm), hPAGraph$LocalPathNode2);
-                long2FloatOpenHashMap.put(l3, hPAGraph$LocalPathNode3.aDV);
-                priorityQueue.add(hPAGraph$LocalPathNode3);
-            }
-        }
-        return ImmutableList.of((Object)hPAGraphNode.mR(), (Object)hPAGraphNode2.mR());
-    }
-
-    @Override
-    public boolean jY() {
-        this.L(this.index);
-        return this.aDR >= this.aDS.size() && this.index >= this.aDT.size();
-    }
-
-    @Override
-    public void run(NPC nPC) {
-    }
-
-    @Override
-    public String toString() {
-        this.mN();
-        return this.aDT.toString();
-    }
-
-    @Override
-    public void a(Agent agent) {
-        if (this.jY()) {
-            return;
-        }
-        ++this.index;
-    }
+   @Override
+   public void a(Agent var1) {
+      if (!this.jY()) {
+         this.index++;
+      }
+   }
 }
-

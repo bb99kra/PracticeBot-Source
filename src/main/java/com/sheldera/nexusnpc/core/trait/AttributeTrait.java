@@ -1,11 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.attribute.Attribute
- *  org.bukkit.attribute.AttributeInstance
- *  org.bukkit.entity.LivingEntity
- */
 package com.sheldera.nexusnpc.core.trait;
 
 import com.sheldera.nexusnpc.api.persistence.Persist;
@@ -13,78 +5,73 @@ import com.sheldera.nexusnpc.api.trait.Trait;
 import com.sheldera.nexusnpc.api.trait.TraitName;
 import com.sheldera.nexusnpc.api.util.DataKey;
 import com.sheldera.nexusnpc.api.util.SpigotUtil;
-import com.sheldera.practicebot.x.nL;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Map.Entry;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.entity.LivingEntity;
 
-@TraitName(value="attributetrait")
-public class AttributeTrait
-extends Trait {
-    @Persist(nF=Attribute.class)
-    private final Map<Attribute, Double> attributes = new HashMap<Attribute, Double>();
-    private static final /* synthetic */ String $e$0;
-    private static final /* synthetic */ String $e$1;
+@TraitName("attributetrait")
+public class AttributeTrait extends Trait {
+   @Persist(
+      nF = Attribute.class
+   )
+   private final Map<Attribute, Double> attributes = new HashMap<>();
 
-    public AttributeTrait() {
-        super($e$0);
-    }
+   public AttributeTrait() {
+      super($e$0);
+   }
 
-    public Double getAttributeValue(Attribute attribute) {
-        return this.attributes.get(attribute);
-    }
+   public Double getAttributeValue(Attribute var1) {
+      return this.attributes.get(var1);
+   }
 
-    public boolean hasAttribute(Attribute attribute) {
-        return this.attributes.containsKey(attribute);
-    }
+   public boolean hasAttribute(Attribute var1) {
+      return this.attributes.containsKey(var1);
+   }
 
-    @Override
-    public void load(DataKey dataKey) {
-        if (!this.attributes.containsKey(null)) {
-            return;
-        }
-        DataKey dataKey2 = dataKey.z1($e$1);
-        for (DataKey dataKey3 : dataKey2.om()) {
-            if (SpigotUtil.a(Attribute.class, dataKey3.name()) != null) continue;
-            dataKey2.B(dataKey3.name());
-        }
-        this.attributes.remove(null);
-    }
+   @Override
+   public void load(DataKey var1) {
+      if (this.attributes.containsKey(null)) {
+         DataKey var2 = var1.z1($e$1);
 
-    @Override
-    public void onSpawn() {
-        if (!(this.npc.jw() instanceof LivingEntity)) {
-            return;
-        }
-        LivingEntity livingEntity = (LivingEntity)this.npc.jw();
-        for (Map.Entry<Attribute, Double> entry : this.attributes.entrySet()) {
-            Attribute attribute = entry.getKey();
-            AttributeInstance attributeInstance = livingEntity.getAttribute(attribute);
-            if (attributeInstance == null) continue;
-            attributeInstance.setBaseValue(entry.getValue().doubleValue());
-        }
-    }
+         for (DataKey var4 : var2.om()) {
+            if (SpigotUtil.a(Attribute.class, var4.name()) == null) {
+               var2.B(var4.name());
+            }
+         }
 
-    public void resetToDefaultValue(Attribute attribute) {
-        this.attributes.remove(attribute);
-        if (!(this.npc.jw() instanceof LivingEntity)) {
-            return;
-        }
-        LivingEntity livingEntity = (LivingEntity)this.npc.jw();
-        AttributeInstance attributeInstance = livingEntity.getAttribute(attribute);
-        attributeInstance.setBaseValue(attributeInstance.getDefaultValue());
-    }
+         this.attributes.remove(null);
+      }
+   }
 
-    public void setAttributeValue(Attribute attribute, double d2) {
-        this.attributes.put(attribute, d2);
-        this.onSpawn();
-    }
+   @Override
+   public void onSpawn() {
+      if (this.npc.jw() instanceof LivingEntity) {
+         LivingEntity var1 = (LivingEntity)this.npc.jw();
 
-    static {
-        $e$0 = nL.h("XG+go5X+j8cPyGEvqxo=", -980065867);
-        $e$1 = nL.h("e5X9zyWauApUoA==", -895609385);
-    }
+         for (Entry var3 : this.attributes.entrySet()) {
+            Attribute var4 = (Attribute)var3.getKey();
+            AttributeInstance var5 = var1.getAttribute(var4);
+            if (var5 != null) {
+               var5.setBaseValue((Double)var3.getValue());
+            }
+         }
+      }
+   }
+
+   public void resetToDefaultValue(Attribute var1) {
+      this.attributes.remove(var1);
+      if (this.npc.jw() instanceof LivingEntity) {
+         LivingEntity var2 = (LivingEntity)this.npc.jw();
+         AttributeInstance var3 = var2.getAttribute(var1);
+         var3.setBaseValue(var3.getDefaultValue());
+      }
+   }
+
+   public void setAttributeValue(Attribute var1, double var2) {
+      this.attributes.put(var1, var2);
+      this.onSpawn();
+   }
 }
-

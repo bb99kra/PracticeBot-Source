@@ -1,12 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.google.common.base.Preconditions
- *  org.bukkit.entity.Player
- *  org.jetbrains.annotations.NotNull
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.megavex.scoreboardlibrary.implementation.sidebar;
 
 import com.google.common.base.Preconditions;
@@ -30,292 +21,293 @@ import nexus.libs.megavex.scoreboardlibrary.implementation.packetAdapter.Propert
 import nexus.libs.megavex.scoreboardlibrary.implementation.packetAdapter.objective.ObjectivePacketAdapter;
 import nexus.libs.megavex.scoreboardlibrary.implementation.player.PlayerDisplayable;
 import nexus.libs.megavex.scoreboardlibrary.implementation.player.ScoreboardLibraryPlayer;
-import nexus.libs.megavex.scoreboardlibrary.implementation.sidebar.SidebarTask;
-import nexus.libs.megavex.scoreboardlibrary.implementation.sidebar.SidebarTask$AddPlayer;
-import nexus.libs.megavex.scoreboardlibrary.implementation.sidebar.SidebarTask$Close;
-import nexus.libs.megavex.scoreboardlibrary.implementation.sidebar.SidebarTask$ReloadPlayer;
-import nexus.libs.megavex.scoreboardlibrary.implementation.sidebar.SidebarTask$RemovePlayer;
-import nexus.libs.megavex.scoreboardlibrary.implementation.sidebar.SidebarTask$UpdateLine;
-import nexus.libs.megavex.scoreboardlibrary.implementation.sidebar.SidebarTask$UpdateScores;
-import nexus.libs.megavex.scoreboardlibrary.implementation.sidebar.SidebarTask$UpdateTitle;
 import nexus.libs.megavex.scoreboardlibrary.implementation.sidebar.line.GlobalLineInfo;
 import nexus.libs.megavex.scoreboardlibrary.implementation.sidebar.line.LocaleLineHandler;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-public abstract class AbstractSidebar
-implements Sidebar,
-PlayerDisplayable {
-    private final ScoreboardLibraryImpl scoreboardLibrary;
-    private final ObjectivePacketAdapter packetAdapter;
-    private final GlobalLineInfo[] lines;
-    private Component title = Component.empty();
-    private final Set<Player> players = new HashSet<Player>(8);
-    private boolean closed;
-    private final Queue<SidebarTask> taskQueue = new ConcurrentLinkedQueue<SidebarTask>();
+public abstract class AbstractSidebar implements Sidebar, PlayerDisplayable {
+   private final ScoreboardLibraryImpl scoreboardLibrary;
+   private final ObjectivePacketAdapter packetAdapter;
+   private final GlobalLineInfo[] lines;
+   private Component title = Component.empty();
+   private final Set<Player> players = new HashSet<>(8);
+   private boolean closed;
+   private final Queue<SidebarTask> taskQueue = new ConcurrentLinkedQueue<>();
 
-    public AbstractSidebar(@NotNull ScoreboardLibraryImpl scoreboardLibraryImpl, int n2, @NotNull String string) {
-        this.scoreboardLibrary = scoreboardLibraryImpl;
-        this.packetAdapter = scoreboardLibraryImpl.packetAdapter().createObjectiveAdapter(string);
-        this.lines = new GlobalLineInfo[n2];
-    }
+   public AbstractSidebar(@NotNull ScoreboardLibraryImpl var1, int var2, @NotNull String var3) {
+      this.scoreboardLibrary = var1;
+      this.packetAdapter = var1.packetAdapter().createObjectiveAdapter(var3);
+      this.lines = new GlobalLineInfo[var2];
+   }
 
-    @NotNull
-    protected abstract Set<Player> internalPlayers();
+   @NotNull
+   protected abstract Set<Player> internalPlayers();
 
-    protected abstract void forEachLineHandler(@NotNull Consumer<LocaleLineHandler> var1);
+   protected abstract void forEachLineHandler(@NotNull Consumer<LocaleLineHandler> var1);
 
-    @Nullable
-    protected abstract LocaleLineHandler addPlayer0(@NotNull Player var1);
+   @Nullable
+   protected abstract LocaleLineHandler addPlayer0(@NotNull Player var1);
 
-    @Nullable
-    protected abstract LocaleLineHandler removePlayer0(@NotNull Player var1);
+   @Nullable
+   protected abstract LocaleLineHandler removePlayer0(@NotNull Player var1);
 
-    @Override
-    public final void close() {
-        if (!this.closed) {
-            this.closed = true;
-            this.taskQueue.add(SidebarTask$Close.INSTANCE);
-        }
-    }
+   @Override
+   public final void close() {
+      if (!this.closed) {
+         this.closed = true;
+         this.taskQueue.add(SidebarTask$Close.INSTANCE);
+      }
+   }
 
-    @Override
-    public final boolean closed() {
-        return this.closed;
-    }
+   @Override
+   public final boolean closed() {
+      return this.closed;
+   }
 
-    @Override
-    @NotNull
-    public final Collection<Player> players() {
-        return this.closed ? Collections.emptySet() : Collections.unmodifiableSet(this.players);
-    }
+   @NotNull
+   @Override
+   public final Collection<Player> players() {
+      return this.closed ? Collections.emptySet() : Collections.unmodifiableSet(this.players);
+   }
 
-    @Override
-    public final boolean addPlayer(@NotNull Player player) {
-        Preconditions.checkNotNull((Object)player);
-        this.checkClosed();
-        if (this.players.add(player)) {
-            this.taskQueue.add(new SidebarTask$AddPlayer(player));
+   @Override
+   public final boolean addPlayer(@NotNull Player var1) {
+      Preconditions.checkNotNull(var1);
+      this.checkClosed();
+      if (this.players.add(var1)) {
+         this.taskQueue.add(new SidebarTask$AddPlayer(var1));
+         return true;
+      } else {
+         return false;
+      }
+   }
+
+   @Override
+   public final boolean removePlayer(@NotNull Player var1) {
+      Preconditions.checkNotNull(var1);
+      this.checkClosed();
+      if (this.players.remove(var1)) {
+         this.taskQueue.add(new SidebarTask$RemovePlayer(var1));
+         return true;
+      } else {
+         return false;
+      }
+   }
+
+   @Override
+   public final int maxLines() {
+      return this.lines.length;
+   }
+
+   @NotNull
+   @Override
+   public String objectiveName() {
+      return this.packetAdapter.objectiveName();
+   }
+
+   @Override
+   public final void line(int var1, @Nullable ComponentLike var2, @Nullable ScoreFormat var3) {
+      this.checkClosed();
+      Component var4 = var2 == null ? null : var2.asComponent();
+      GlobalLineInfo var5 = this.getLineInfo(var1);
+      boolean var6 = !Objects.equals(var5.value(), var4);
+      boolean var7 = !Objects.equals(var5.scoreFormat(), var3);
+      if (var6 || var7) {
+         var5.value(var4);
+         var5.scoreFormat(var3);
+         this.taskQueue.add(new SidebarTask$UpdateLine(var1, var6, var7));
+         this.updateScores();
+      }
+   }
+
+   @Override
+   public void refreshLine(int var1) {
+      this.checkClosed();
+      GlobalLineInfo var2 = this.lines[var1];
+      if (var2 != null) {
+         boolean var3 = var2.value() != null;
+         boolean var4 = var2.scoreFormat() != null;
+         this.taskQueue.add(new SidebarTask$UpdateLine(var1, var3, var4));
+      }
+   }
+
+   @Nullable
+   @Override
+   public final Component line(int var1) {
+      this.checkClosed();
+      GlobalLineInfo var2 = this.lines[var1];
+      return var2 == null ? null : var2.value();
+   }
+
+   @NotNull
+   @Override
+   public final Component title() {
+      return this.title;
+   }
+
+   @Override
+   public final void title(@NotNull ComponentLike var1) {
+      Preconditions.checkNotNull(var1);
+      this.checkClosed();
+      Component var2 = var1.asComponent();
+      if (!Objects.equals(this.title, var2)) {
+         this.title = var2;
+         this.taskQueue.add(SidebarTask$UpdateTitle.INSTANCE);
+      }
+   }
+
+   @Override
+   public void refreshTitle() {
+      this.checkClosed();
+      this.taskQueue.add(SidebarTask$UpdateTitle.INSTANCE);
+   }
+
+   @NotNull
+   public final ScoreboardLibraryImpl scoreboardLibrary() {
+      return this.scoreboardLibrary;
+   }
+
+   public final ObjectivePacketAdapter packetAdapter() {
+      return this.packetAdapter;
+   }
+
+   @Nullable
+   public final GlobalLineInfo[] lines() {
+      return this.lines;
+   }
+
+   @NotNull
+   public final Queue<SidebarTask> taskQueue() {
+      return this.taskQueue;
+   }
+
+   @Override
+   public final void display(@NotNull Player var1) {
+      Set var2 = Collections.singleton(var1);
+      this.packetAdapter.sendProperties(var2, PropertiesPacketType.CREATE, this.title, ObjectiveRenderType.INTEGER, ScoreFormat.blank());
+      LocaleLineHandler var3 = Objects.requireNonNull(this.addPlayer0(var1));
+      var3.addPlayer(var1);
+      var3.show(var1);
+      this.packetAdapter.display(var2, ObjectiveDisplaySlot.sidebar());
+   }
+
+   public final boolean tick() {
+      while (true) {
+         SidebarTask var1 = this.taskQueue.poll();
+         if (var1 == null) {
             return true;
-        }
-        return false;
-    }
+         }
 
-    @Override
-    public final boolean removePlayer(@NotNull Player player) {
-        Preconditions.checkNotNull((Object)player);
-        this.checkClosed();
-        if (this.players.remove(player)) {
-            this.taskQueue.add(new SidebarTask$RemovePlayer(player));
-            return true;
-        }
-        return false;
-    }
+         if (var1 instanceof SidebarTask$Close) {
+            this.forEachLineHandler(LocaleLineHandler::hide);
+            this.packetAdapter.remove(this.internalPlayers());
 
-    @Override
-    public final int maxLines() {
-        return this.lines.length;
-    }
-
-    @Override
-    @NotNull
-    public String objectiveName() {
-        return this.packetAdapter.objectiveName();
-    }
-
-    @Override
-    public final void line(int n2, @Nullable ComponentLike componentLike, @Nullable ScoreFormat scoreFormat) {
-        boolean bl2;
-        this.checkClosed();
-        Component component = componentLike == null ? null : componentLike.asComponent();
-        GlobalLineInfo globalLineInfo = this.getLineInfo(n2);
-        boolean bl3 = !Objects.equals(globalLineInfo.value(), component);
-        boolean bl4 = bl2 = !Objects.equals(globalLineInfo.scoreFormat(), scoreFormat);
-        if (bl3 || bl2) {
-            globalLineInfo.value(component);
-            globalLineInfo.scoreFormat(scoreFormat);
-            this.taskQueue.add(new SidebarTask$UpdateLine(n2, bl3, bl2));
-            this.updateScores();
-        }
-    }
-
-    @Override
-    public void refreshLine(int n2) {
-        this.checkClosed();
-        GlobalLineInfo globalLineInfo = this.lines[n2];
-        if (globalLineInfo != null) {
-            boolean bl2 = globalLineInfo.value() != null;
-            boolean bl3 = globalLineInfo.scoreFormat() != null;
-            this.taskQueue.add(new SidebarTask$UpdateLine(n2, bl2, bl3));
-        }
-    }
-
-    @Override
-    @Nullable
-    public final Component line(int n2) {
-        this.checkClosed();
-        GlobalLineInfo globalLineInfo = this.lines[n2];
-        return globalLineInfo == null ? null : globalLineInfo.value();
-    }
-
-    @Override
-    @NotNull
-    public final Component title() {
-        return this.title;
-    }
-
-    @Override
-    public final void title(@NotNull ComponentLike componentLike) {
-        Preconditions.checkNotNull((Object)componentLike);
-        this.checkClosed();
-        Component component = componentLike.asComponent();
-        if (!Objects.equals(this.title, component)) {
-            this.title = component;
-            this.taskQueue.add(SidebarTask$UpdateTitle.INSTANCE);
-        }
-    }
-
-    @Override
-    public void refreshTitle() {
-        this.checkClosed();
-        this.taskQueue.add(SidebarTask$UpdateTitle.INSTANCE);
-    }
-
-    @NotNull
-    public final ScoreboardLibraryImpl scoreboardLibrary() {
-        return this.scoreboardLibrary;
-    }
-
-    public final ObjectivePacketAdapter packetAdapter() {
-        return this.packetAdapter;
-    }
-
-    @Nullable
-    public final GlobalLineInfo[] lines() {
-        return this.lines;
-    }
-
-    @NotNull
-    public final Queue<SidebarTask> taskQueue() {
-        return this.taskQueue;
-    }
-
-    @Override
-    public final void display(@NotNull Player player) {
-        Set<Player> set = Collections.singleton(player);
-        this.packetAdapter.sendProperties(set, PropertiesPacketType.CREATE, this.title, ObjectiveRenderType.INTEGER, ScoreFormat.blank());
-        LocaleLineHandler localeLineHandler = Objects.requireNonNull(this.addPlayer0(player));
-        localeLineHandler.addPlayer(player);
-        localeLineHandler.show(player);
-        this.packetAdapter.display(set, ObjectiveDisplaySlot.sidebar());
-    }
-
-    public final boolean tick() {
-        SidebarTask sidebarTask;
-        while ((sidebarTask = this.taskQueue.poll()) != null) {
-            if (sidebarTask instanceof SidebarTask$Close) {
-                this.forEachLineHandler(LocaleLineHandler::hide);
-                this.packetAdapter.remove(this.internalPlayers());
-                for (Player player : this.internalPlayers()) {
-                    Objects.requireNonNull(this.scoreboardLibrary.getPlayer(player)).sidebarQueue().remove(this);
-                }
-                return false;
+            for (Player var14 : this.internalPlayers()) {
+               Objects.requireNonNull(this.scoreboardLibrary.getPlayer(var14)).sidebarQueue().remove(this);
             }
-            if (sidebarTask instanceof SidebarTask$AddPlayer) {
-                SidebarTask$AddPlayer sidebarTask$AddPlayer = (SidebarTask$AddPlayer)sidebarTask;
-                ScoreboardLibraryPlayer scoreboardLibraryPlayer = this.scoreboardLibrary.getOrCreatePlayer(sidebarTask$AddPlayer.player());
-                scoreboardLibraryPlayer.sidebarQueue().add(this);
-                continue;
-            }
-            if (sidebarTask instanceof SidebarTask$RemovePlayer) {
-                SidebarTask$RemovePlayer sidebarTask$RemovePlayer = (SidebarTask$RemovePlayer)sidebarTask;
-                LocaleLineHandler localeLineHandler2 = this.removePlayer0(sidebarTask$RemovePlayer.player());
-                if (localeLineHandler2 != null) {
-                    localeLineHandler2.hide(sidebarTask$RemovePlayer.player());
-                    localeLineHandler2.removePlayer(sidebarTask$RemovePlayer.player());
-                    this.packetAdapter.remove(Collections.singleton(sidebarTask$RemovePlayer.player()));
-                }
-                Objects.requireNonNull(this.scoreboardLibrary.getPlayer(sidebarTask$RemovePlayer.player())).sidebarQueue().remove(this);
-                continue;
-            }
-            if (sidebarTask instanceof SidebarTask$ReloadPlayer) {
-                SidebarTask$ReloadPlayer sidebarTask$ReloadPlayer = (SidebarTask$ReloadPlayer)sidebarTask;
-                LocaleLineHandler localeLineHandler3 = this.removePlayer0(sidebarTask$ReloadPlayer.player());
-                if (localeLineHandler3 == null) continue;
-                this.packetAdapter.remove(Collections.singleton(sidebarTask$ReloadPlayer.player()));
-                localeLineHandler3.hide(sidebarTask$ReloadPlayer.player());
-                localeLineHandler3.removePlayer(sidebarTask$ReloadPlayer.player());
-                this.display(sidebarTask$ReloadPlayer.player());
-                continue;
-            }
-            if (sidebarTask instanceof SidebarTask$UpdateLine) {
-                SidebarTask$UpdateLine sidebarTask$UpdateLine = (SidebarTask$UpdateLine)sidebarTask;
-                this.forEachLineHandler(localeLineHandler -> {
-                    if (sidebarTask$UpdateLine.updateValue()) {
-                        Component component = this.lines[sidebarTask$UpdateLine.line()].value();
-                        Component component2 = component == null ? null : GlobalTranslator.render(component, localeLineHandler.locale());
-                        localeLineHandler.updateLine(sidebarTask$UpdateLine.line(), component2);
-                    }
-                    if (sidebarTask$UpdateLine.updateScore()) {
-                        localeLineHandler.updateScoreFormat(sidebarTask$UpdateLine.line());
-                    }
-                });
-                continue;
-            }
-            if (sidebarTask instanceof SidebarTask$UpdateScores) {
-                this.forEachLineHandler(LocaleLineHandler::updateScores);
-                for (GlobalLineInfo globalLineInfo : this.lines) {
-                    if (globalLineInfo == null) continue;
-                    globalLineInfo.updateScore(false);
-                }
-                continue;
-            }
-            if (!(sidebarTask instanceof SidebarTask$UpdateTitle)) continue;
-            this.packetAdapter.sendProperties(this.internalPlayers(), PropertiesPacketType.UPDATE, this.title, ObjectiveRenderType.INTEGER, ScoreFormat.blank());
-        }
-        return true;
-    }
 
-    private void updateScores() {
-        int n2 = 0;
-        for (GlobalLineInfo globalLineInfo : this.lines) {
-            if (globalLineInfo == null || globalLineInfo.value() == null) continue;
-            ++n2;
-        }
-        boolean bl2 = false;
-        int n3 = 0;
-        for (GlobalLineInfo globalLineInfo : this.lines) {
-            if (globalLineInfo == null || globalLineInfo.value() == null) continue;
-            int n4 = n2 - n3 - 1;
-            if (globalLineInfo.objectiveScore() != n4) {
-                bl2 = true;
-                globalLineInfo.updateScore(true);
-                globalLineInfo.objectiveScore(n4);
+            return false;
+         }
+
+         if (var1 instanceof SidebarTask$AddPlayer) {
+            SidebarTask$AddPlayer var9 = (SidebarTask$AddPlayer)var1;
+            ScoreboardLibraryPlayer var13 = this.scoreboardLibrary.getOrCreatePlayer(var9.player());
+            var13.sidebarQueue().add(this);
+         } else if (var1 instanceof SidebarTask$RemovePlayer) {
+            SidebarTask$RemovePlayer var8 = (SidebarTask$RemovePlayer)var1;
+            LocaleLineHandler var12 = this.removePlayer0(var8.player());
+            if (var12 != null) {
+               var12.hide(var8.player());
+               var12.removePlayer(var8.player());
+               this.packetAdapter.remove(Collections.singleton(var8.player()));
             }
-            ++n3;
-        }
-        if (bl2) {
-            this.taskQueue.add(SidebarTask$UpdateScores.INSTANCE);
-        }
-    }
 
-    @NotNull
-    private GlobalLineInfo getLineInfo(int n2) {
-        GlobalLineInfo globalLineInfo = this.lines[n2];
-        if (globalLineInfo == null) {
-            char c2 = Character.toChars(128 + n2)[0];
-            String string = "\u00a7" + c2;
-            globalLineInfo = this.lines[n2] = new GlobalLineInfo(this, string, n2);
-            this.updateScores();
-        }
-        return globalLineInfo;
-    }
+            Objects.requireNonNull(this.scoreboardLibrary.getPlayer(var8.player())).sidebarQueue().remove(this);
+         } else if (var1 instanceof SidebarTask$ReloadPlayer) {
+            SidebarTask$ReloadPlayer var7 = (SidebarTask$ReloadPlayer)var1;
+            LocaleLineHandler var11 = this.removePlayer0(var7.player());
+            if (var11 != null) {
+               this.packetAdapter.remove(Collections.singleton(var7.player()));
+               var11.hide(var7.player());
+               var11.removePlayer(var7.player());
+               this.display(var7.player());
+            }
+         } else if (var1 instanceof SidebarTask$UpdateLine) {
+            SidebarTask$UpdateLine var6 = (SidebarTask$UpdateLine)var1;
+            this.forEachLineHandler(var2 -> {
+               if (var6.updateValue()) {
+                  Component var3 = this.lines[var6.line()].value();
+                  Component var4 = var3 == null ? null : GlobalTranslator.render(var3, var2.locale());
+                  var2.updateLine(var6.line(), var4);
+               }
 
-    private void checkClosed() {
-        if (this.closed) {
-            throw new IllegalStateException("Sidebar is closed");
-        }
-    }
+               if (var6.updateScore()) {
+                  var2.updateScoreFormat(var6.line());
+               }
+            });
+         } else if (var1 instanceof SidebarTask$UpdateScores) {
+            this.forEachLineHandler(LocaleLineHandler::updateScores);
+
+            for (GlobalLineInfo var5 : this.lines) {
+               if (var5 != null) {
+                  var5.updateScore(false);
+               }
+            }
+         } else if (var1 instanceof SidebarTask$UpdateTitle) {
+            this.packetAdapter
+               .sendProperties(this.internalPlayers(), PropertiesPacketType.UPDATE, this.title, ObjectiveRenderType.INTEGER, ScoreFormat.blank());
+         }
+      }
+   }
+
+   private void updateScores() {
+      int var1 = 0;
+
+      for (GlobalLineInfo var5 : this.lines) {
+         if (var5 != null && var5.value() != null) {
+            var1++;
+         }
+      }
+
+      boolean var9 = false;
+      int var10 = 0;
+
+      for (GlobalLineInfo var7 : this.lines) {
+         if (var7 != null && var7.value() != null) {
+            int var8 = var1 - var10 - 1;
+            if (var7.objectiveScore() != var8) {
+               var9 = true;
+               var7.updateScore(true);
+               var7.objectiveScore(var8);
+            }
+
+            var10++;
+         }
+      }
+
+      if (var9) {
+         this.taskQueue.add(SidebarTask$UpdateScores.INSTANCE);
+      }
+   }
+
+   @NotNull
+   private GlobalLineInfo getLineInfo(int var1) {
+      GlobalLineInfo var2 = this.lines[var1];
+      if (var2 == null) {
+         char var3 = Character.toChars(128 + var1)[0];
+         String var4 = "§" + var3;
+         var2 = this.lines[var1] = new GlobalLineInfo(this, var4, var1);
+         this.updateScores();
+      }
+
+      return var2;
+   }
+
+   private void checkClosed() {
+      if (this.closed) {
+         throw new IllegalStateException("Sidebar is closed");
+      }
+   }
 }
-

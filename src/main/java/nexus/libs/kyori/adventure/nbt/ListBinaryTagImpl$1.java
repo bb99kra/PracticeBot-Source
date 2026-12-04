@@ -1,36 +1,25 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package nexus.libs.kyori.adventure.nbt;
 
 import java.util.Iterator;
 import java.util.function.Consumer;
-import nexus.libs.kyori.adventure.nbt.BinaryTag;
-import nexus.libs.kyori.adventure.nbt.ListBinaryTagImpl;
 
-class ListBinaryTagImpl$1
-implements Iterator<BinaryTag> {
-    final /* synthetic */ Iterator val$iterator;
-    final /* synthetic */ ListBinaryTagImpl this$0;
+class ListBinaryTagImpl$1 implements Iterator<BinaryTag> {
+   ListBinaryTagImpl$1(ListBinaryTagImpl var1, Iterator var2) {
+      this.this$0 = var1;
+      this.val$iterator = var2;
+   }
 
-    ListBinaryTagImpl$1() {
-        this.this$0 = var1_1;
-        this.val$iterator = var2_2;
-    }
+   @Override
+   public boolean hasNext() {
+      return this.val$iterator.hasNext();
+   }
 
-    @Override
-    public boolean hasNext() {
-        return this.val$iterator.hasNext();
-    }
+   public BinaryTag next() {
+      return (BinaryTag)this.val$iterator.next();
+   }
 
-    @Override
-    public BinaryTag next() {
-        return (BinaryTag)this.val$iterator.next();
-    }
-
-    @Override
-    public void forEachRemaining(Consumer<? super BinaryTag> consumer) {
-        this.val$iterator.forEachRemaining(consumer);
-    }
+   @Override
+   public void forEachRemaining(Consumer<? super BinaryTag> var1) {
+      this.val$iterator.forEachRemaining(var1);
+   }
 }
-

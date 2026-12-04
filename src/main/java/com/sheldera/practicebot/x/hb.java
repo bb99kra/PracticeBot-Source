@@ -1,10 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.Location
- *  org.bukkit.entity.Entity
- */
 package com.sheldera.practicebot.x;
 
 import com.sheldera.nexusnpc.api.npc.NPC;
@@ -13,14 +6,13 @@ import org.bukkit.Location;
 import org.bukkit.entity.Entity;
 
 public interface hb {
-    public void create(Location var1, NPC var2);
+   void create(Location var1, NPC var2);
 
-    public void die();
+   void die();
 
-    public Entity getBukkitEntity();
+   Entity getBukkitEntity();
 
-    public void remove();
+   void remove();
 
-    public void spawn(Location var1, Consumer<Boolean> var2);
+   void spawn(Location var1, Consumer<Boolean> var2);
 }
-

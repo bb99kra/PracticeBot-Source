@@ -1,113 +1,94 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.NotNull
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.kyori.adventure.text;
 
 import java.util.List;
 import java.util.Objects;
 import nexus.libs.kyori.adventure.internal.Internals;
-import nexus.libs.kyori.adventure.text.AbstractComponent;
-import nexus.libs.kyori.adventure.text.Component;
-import nexus.libs.kyori.adventure.text.ComponentLike;
-import nexus.libs.kyori.adventure.text.SelectorComponent;
-import nexus.libs.kyori.adventure.text.SelectorComponent$Builder;
-import nexus.libs.kyori.adventure.text.SelectorComponentImpl$BuilderImpl;
 import nexus.libs.kyori.adventure.text.format.Style;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-final class SelectorComponentImpl
-extends AbstractComponent
-implements SelectorComponent {
-    private final String pattern;
-    @Nullable
-    private final Component separator;
+final class SelectorComponentImpl extends AbstractComponent implements SelectorComponent {
+   private final String pattern;
+   @Nullable
+   private final Component separator;
 
-    static SelectorComponent create(@NotNull List<? extends ComponentLike> list, @NotNull Style style, @NotNull String string, @Nullable ComponentLike componentLike) {
-        return new SelectorComponentImpl(ComponentLike.asComponents(list, IS_NOT_EMPTY), Objects.requireNonNull(style, "style"), Objects.requireNonNull(string, "pattern"), ComponentLike.unbox(componentLike));
-    }
+   static SelectorComponent create(@NotNull List<? extends ComponentLike> var0, @NotNull Style var1, @NotNull String var2, @Nullable ComponentLike var3) {
+      return new SelectorComponentImpl(
+         ComponentLike.asComponents(var0, IS_NOT_EMPTY),
+         Objects.requireNonNull(var1, "style"),
+         Objects.requireNonNull(var2, "pattern"),
+         ComponentLike.unbox(var3)
+      );
+   }
 
-    SelectorComponentImpl(@NotNull List<Component> list, @NotNull Style style, @NotNull String string, @Nullable Component component) {
-        super(list, style);
-        this.pattern = string;
-        this.separator = component;
-    }
+   SelectorComponentImpl(@NotNull List<Component> var1, @NotNull Style var2, @NotNull String var3, @Nullable Component var4) {
+      super(var1, var2);
+      this.pattern = var3;
+      this.separator = var4;
+   }
 
-    @Override
-    @NotNull
-    public String pattern() {
-        return this.pattern;
-    }
+   @NotNull
+   @Override
+   public String pattern() {
+      return this.pattern;
+   }
 
-    @Override
-    @NotNull
-    public SelectorComponent pattern(@NotNull String string) {
-        if (Objects.equals(this.pattern, string)) {
-            return this;
-        }
-        return SelectorComponentImpl.create(this.children, this.style, string, this.separator);
-    }
+   @NotNull
+   @Override
+   public SelectorComponent pattern(@NotNull String var1) {
+      return (SelectorComponent)(Objects.equals(this.pattern, var1) ? this : create(this.children, this.style, var1, this.separator));
+   }
 
-    @Override
-    @Nullable
-    public Component separator() {
-        return this.separator;
-    }
+   @Nullable
+   @Override
+   public Component separator() {
+      return this.separator;
+   }
 
-    @Override
-    @NotNull
-    public SelectorComponent separator(@Nullable ComponentLike componentLike) {
-        return SelectorComponentImpl.create(this.children, this.style, this.pattern, componentLike);
-    }
+   @NotNull
+   @Override
+   public SelectorComponent separator(@Nullable ComponentLike var1) {
+      return create(this.children, this.style, this.pattern, var1);
+   }
 
-    @Override
-    @NotNull
-    public SelectorComponent children(@NotNull List<? extends ComponentLike> list) {
-        return SelectorComponentImpl.create(list, this.style, this.pattern, this.separator);
-    }
+   @NotNull
+   public SelectorComponent children(@NotNull List<? extends ComponentLike> var1) {
+      return create(var1, this.style, this.pattern, this.separator);
+   }
 
-    @Override
-    @NotNull
-    public SelectorComponent style(@NotNull Style style) {
-        return SelectorComponentImpl.create(this.children, style, this.pattern, this.separator);
-    }
+   @NotNull
+   public SelectorComponent style(@NotNull Style var1) {
+      return create(this.children, var1, this.pattern, this.separator);
+   }
 
-    @Override
-    public boolean equals(@Nullable Object object) {
-        if (this == object) {
-            return true;
-        }
-        if (!(object instanceof SelectorComponent)) {
-            return false;
-        }
-        if (!super.equals(object)) {
-            return false;
-        }
-        SelectorComponent selectorComponent = (SelectorComponent)object;
-        return Objects.equals(this.pattern, selectorComponent.pattern()) && Objects.equals(this.separator, selectorComponent.separator());
-    }
+   @Override
+   public boolean equals(@Nullable Object var1) {
+      if (this == var1) {
+         return true;
+      } else if (!(var1 instanceof SelectorComponent)) {
+         return false;
+      } else if (!super.equals(var1)) {
+         return false;
+      } else {
+         SelectorComponent var2 = (SelectorComponent)var1;
+         return Objects.equals(this.pattern, var2.pattern()) && Objects.equals(this.separator, var2.separator());
+      }
+   }
 
-    @Override
-    public int hashCode() {
-        int n2 = super.hashCode();
-        n2 = 31 * n2 + this.pattern.hashCode();
-        n2 = 31 * n2 + Objects.hashCode(this.separator);
-        return n2;
-    }
+   @Override
+   public int hashCode() {
+      int var1 = super.hashCode();
+      var1 = 31 * var1 + this.pattern.hashCode();
+      return 31 * var1 + Objects.hashCode(this.separator);
+   }
 
-    @Override
-    public String toString() {
-        return Internals.toString(this);
-    }
+   @Override
+   public String toString() {
+      return Internals.toString(this);
+   }
 
-    @Override
-    @NotNull
-    public SelectorComponent$Builder toBuilder() {
-        return new SelectorComponentImpl$BuilderImpl(this);
-    }
+   @NotNull
+   public SelectorComponent$Builder toBuilder() {
+      return new SelectorComponentImpl$BuilderImpl(this);
+   }
 }
-

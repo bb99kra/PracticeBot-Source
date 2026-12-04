@@ -1,16 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.google.gson.Gson
- *  com.google.gson.JsonElement
- *  com.google.gson.JsonNull
- *  com.google.gson.JsonParseException
- *  com.google.gson.TypeAdapter
- *  com.google.gson.stream.JsonReader
- *  com.google.gson.stream.JsonToken
- *  com.google.gson.stream.JsonWriter
- */
 package nexus.libs.kyori.adventure.text.serializer.gson;
 
 import com.google.gson.Gson;
@@ -23,138 +10,135 @@ import com.google.gson.stream.JsonToken;
 import com.google.gson.stream.JsonWriter;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Map.Entry;
 import nexus.libs.kyori.adventure.key.Key;
 import nexus.libs.kyori.adventure.nbt.api.BinaryTagHolder;
 import nexus.libs.kyori.adventure.text.event.DataComponentValue;
-import nexus.libs.kyori.adventure.text.event.DataComponentValue$Removed;
 import nexus.libs.kyori.adventure.text.event.HoverEvent$ShowItem;
-import nexus.libs.kyori.adventure.text.serializer.gson.GsonDataComponentValue;
-import nexus.libs.kyori.adventure.text.serializer.gson.SerializerFactory;
 import nexus.libs.kyori.adventure.text.serializer.json.JSONOptions;
 import nexus.libs.kyori.adventure.text.serializer.json.JSONOptions$ShowItemHoverDataMode;
 import nexus.libs.kyori.option.OptionState;
 
-final class ShowItemSerializer
-extends TypeAdapter<HoverEvent$ShowItem> {
-    private static final String LEGACY_SHOW_ITEM_TAG = "tag";
-    private static final String DATA_COMPONENT_REMOVAL_PREFIX = "!";
-    private final Gson gson;
-    private final boolean emitDefaultQuantity;
-    private final JSONOptions$ShowItemHoverDataMode itemDataMode;
+final class ShowItemSerializer extends TypeAdapter<HoverEvent$ShowItem> {
+   private static final String LEGACY_SHOW_ITEM_TAG = "tag";
+   private static final String DATA_COMPONENT_REMOVAL_PREFIX = "!";
+   private final Gson gson;
+   private final boolean emitDefaultQuantity;
+   private final JSONOptions$ShowItemHoverDataMode itemDataMode;
 
-    static TypeAdapter<HoverEvent$ShowItem> create(Gson gson, OptionState optionState) {
-        return new ShowItemSerializer(gson, optionState.value(JSONOptions.EMIT_DEFAULT_ITEM_HOVER_QUANTITY), optionState.value(JSONOptions.SHOW_ITEM_HOVER_DATA_MODE)).nullSafe();
-    }
+   static TypeAdapter<HoverEvent$ShowItem> create(Gson var0, OptionState var1) {
+      return new ShowItemSerializer(var0, var1.value(JSONOptions.EMIT_DEFAULT_ITEM_HOVER_QUANTITY), var1.value(JSONOptions.SHOW_ITEM_HOVER_DATA_MODE))
+         .nullSafe();
+   }
 
-    private ShowItemSerializer(Gson gson, boolean bl2, JSONOptions$ShowItemHoverDataMode jSONOptions$ShowItemHoverDataMode) {
-        this.gson = gson;
-        this.emitDefaultQuantity = bl2;
-        this.itemDataMode = jSONOptions$ShowItemHoverDataMode;
-    }
+   private ShowItemSerializer(Gson var1, boolean var2, JSONOptions$ShowItemHoverDataMode var3) {
+      this.gson = var1;
+      this.emitDefaultQuantity = var2;
+      this.itemDataMode = var3;
+   }
 
-    public HoverEvent$ShowItem read(JsonReader jsonReader) {
-        jsonReader.beginObject();
-        Key key = null;
-        int n2 = 1;
-        BinaryTagHolder binaryTagHolder = null;
-        HashMap<Key, DataComponentValue$Removed> hashMap = null;
-        while (jsonReader.hasNext()) {
-            Object object;
-            String string = jsonReader.nextName();
-            if (string.equals("id")) {
-                key = (Key)this.gson.fromJson(jsonReader, SerializerFactory.KEY_TYPE);
-                continue;
-            }
-            if (string.equals("count")) {
-                n2 = jsonReader.nextInt();
-                continue;
-            }
-            if (string.equals(LEGACY_SHOW_ITEM_TAG)) {
-                object = jsonReader.peek();
-                if (object == JsonToken.STRING || object == JsonToken.NUMBER) {
-                    binaryTagHolder = BinaryTagHolder.binaryTagHolder(jsonReader.nextString());
-                    continue;
-                }
-                if (object == JsonToken.BOOLEAN) {
-                    binaryTagHolder = BinaryTagHolder.binaryTagHolder(String.valueOf(jsonReader.nextBoolean()));
-                    continue;
-                }
-                if (object == JsonToken.NULL) {
-                    jsonReader.nextNull();
-                    continue;
-                }
-                throw new JsonParseException("Expected tag to be a string");
-            }
-            if (string.equals("components")) {
-                jsonReader.beginObject();
-                while (jsonReader.peek() != JsonToken.END_OBJECT) {
-                    boolean bl2;
-                    Key key2;
-                    object = jsonReader.nextName();
-                    if (((String)object).startsWith(DATA_COMPONENT_REMOVAL_PREFIX)) {
-                        key2 = Key.key(((String)object).substring(1));
-                        bl2 = true;
-                    } else {
-                        key2 = Key.key((String)object);
-                        bl2 = false;
-                    }
-                    JsonElement jsonElement = (JsonElement)this.gson.fromJson(jsonReader, JsonElement.class);
-                    if (hashMap == null) {
-                        hashMap = new HashMap<Key, DataComponentValue$Removed>();
-                    }
-                    hashMap.put(key2, (DataComponentValue$Removed)(bl2 ? DataComponentValue.removed() : GsonDataComponentValue.gsonDataComponentValue(jsonElement)));
-                }
-                jsonReader.endObject();
-                continue;
-            }
-            jsonReader.skipValue();
-        }
-        if (key == null) {
-            throw new JsonParseException("Not sure how to deserialize show_item hover event");
-        }
-        jsonReader.endObject();
-        if (hashMap != null) {
-            return HoverEvent$ShowItem.showItem(key, n2, hashMap);
-        }
-        return HoverEvent$ShowItem.showItem(key, n2, binaryTagHolder);
-    }
+   public HoverEvent$ShowItem read(JsonReader var1) {
+      var1.beginObject();
+      Key var2 = null;
+      int var3 = 1;
+      BinaryTagHolder var4 = null;
+      HashMap var5 = null;
 
-    public void write(JsonWriter jsonWriter, HoverEvent$ShowItem hoverEvent$ShowItem) {
-        Map<Key, DataComponentValue> map;
-        jsonWriter.beginObject();
-        jsonWriter.name("id");
-        this.gson.toJson((Object)hoverEvent$ShowItem.item(), SerializerFactory.KEY_TYPE, jsonWriter);
-        int n2 = hoverEvent$ShowItem.count();
-        if (n2 != 1 || this.emitDefaultQuantity) {
-            jsonWriter.name("count");
-            jsonWriter.value((long)n2);
-        }
-        if (!(map = hoverEvent$ShowItem.dataComponents()).isEmpty() && this.itemDataMode != JSONOptions$ShowItemHoverDataMode.EMIT_LEGACY_NBT) {
-            jsonWriter.name("components");
-            jsonWriter.beginObject();
-            for (Map.Entry<Key, GsonDataComponentValue> entry : hoverEvent$ShowItem.dataComponentsAs(GsonDataComponentValue.class).entrySet()) {
-                JsonElement jsonElement = entry.getValue().element();
-                if (jsonElement instanceof JsonNull) {
-                    jsonWriter.name(DATA_COMPONENT_REMOVAL_PREFIX + entry.getKey().asString());
-                    jsonWriter.beginObject().endObject();
-                    continue;
-                }
-                jsonWriter.name(entry.getKey().asString());
-                this.gson.toJson(jsonElement, jsonWriter);
-            }
-            jsonWriter.endObject();
-        } else if (this.itemDataMode != JSONOptions$ShowItemHoverDataMode.EMIT_DATA_COMPONENTS) {
-            ShowItemSerializer.maybeWriteLegacy(jsonWriter, hoverEvent$ShowItem);
-        }
-        jsonWriter.endObject();
-    }
+      while (var1.hasNext()) {
+         String var6 = var1.nextName();
+         if (var6.equals("id")) {
+            var2 = (Key)this.gson.fromJson(var1, SerializerFactory.KEY_TYPE);
+         } else if (var6.equals("count")) {
+            var3 = var1.nextInt();
+         } else if (var6.equals("tag")) {
+            JsonToken var11 = var1.peek();
+            if (var11 == JsonToken.STRING || var11 == JsonToken.NUMBER) {
+               var4 = BinaryTagHolder.binaryTagHolder(var1.nextString());
+            } else if (var11 == JsonToken.BOOLEAN) {
+               var4 = BinaryTagHolder.binaryTagHolder(String.valueOf(var1.nextBoolean()));
+            } else {
+               if (var11 != JsonToken.NULL) {
+                  throw new JsonParseException("Expected tag to be a string");
+               }
 
-    private static void maybeWriteLegacy(JsonWriter jsonWriter, HoverEvent$ShowItem hoverEvent$ShowItem) {
-        BinaryTagHolder binaryTagHolder = hoverEvent$ShowItem.nbt();
-        if (binaryTagHolder != null) {
-            jsonWriter.name(LEGACY_SHOW_ITEM_TAG);
-            jsonWriter.value(binaryTagHolder.string());
-        }
-    }
+               var1.nextNull();
+            }
+         } else if (!var6.equals("components")) {
+            var1.skipValue();
+         } else {
+            var1.beginObject();
+
+            while (var1.peek() != JsonToken.END_OBJECT) {
+               String var7 = var1.nextName();
+               Key var8;
+               boolean var9;
+               if (var7.startsWith("!")) {
+                  var8 = Key.key(var7.substring(1));
+                  var9 = true;
+               } else {
+                  var8 = Key.key(var7);
+                  var9 = false;
+               }
+
+               JsonElement var10 = (JsonElement)this.gson.fromJson(var1, JsonElement.class);
+               if (var5 == null) {
+                  var5 = new HashMap();
+               }
+
+               var5.put(var8, var9 ? DataComponentValue.removed() : GsonDataComponentValue.gsonDataComponentValue(var10));
+            }
+
+            var1.endObject();
+         }
+      }
+
+      if (var2 == null) {
+         throw new JsonParseException("Not sure how to deserialize show_item hover event");
+      } else {
+         var1.endObject();
+         return var5 != null ? HoverEvent$ShowItem.showItem(var2, var3, var5) : HoverEvent$ShowItem.showItem(var2, var3, var4);
+      }
+   }
+
+   public void write(JsonWriter var1, HoverEvent$ShowItem var2) {
+      var1.beginObject();
+      var1.name("id");
+      this.gson.toJson(var2.item(), SerializerFactory.KEY_TYPE, var1);
+      int var3 = var2.count();
+      if (var3 != 1 || this.emitDefaultQuantity) {
+         var1.name("count");
+         var1.value(var3);
+      }
+
+      Map var4 = var2.dataComponents();
+      if (!var4.isEmpty() && this.itemDataMode != JSONOptions$ShowItemHoverDataMode.EMIT_LEGACY_NBT) {
+         var1.name("components");
+         var1.beginObject();
+
+         for (Entry var6 : var2.dataComponentsAs(GsonDataComponentValue.class).entrySet()) {
+            JsonElement var7 = ((GsonDataComponentValue)var6.getValue()).element();
+            if (var7 instanceof JsonNull) {
+               var1.name("!" + ((Key)var6.getKey()).asString());
+               var1.beginObject().endObject();
+            } else {
+               var1.name(((Key)var6.getKey()).asString());
+               this.gson.toJson(var7, var1);
+            }
+         }
+
+         var1.endObject();
+      } else if (this.itemDataMode != JSONOptions$ShowItemHoverDataMode.EMIT_DATA_COMPONENTS) {
+         maybeWriteLegacy(var1, var2);
+      }
+
+      var1.endObject();
+   }
+
+   private static void maybeWriteLegacy(JsonWriter var0, HoverEvent$ShowItem var1) {
+      BinaryTagHolder var2 = var1.nbt();
+      if (var2 != null) {
+         var0.name("tag");
+         var0.value(var2.string());
+      }
+   }
 }
-

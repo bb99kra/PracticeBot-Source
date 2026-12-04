@@ -1,16 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.Location
- *  org.bukkit.entity.BlockDisplay
- *  org.bukkit.entity.Entity
- *  org.bukkit.entity.EntityType
- *  org.bukkit.entity.FallingBlock
- *  org.bukkit.entity.Interaction
- *  org.bukkit.event.player.PlayerTeleportEvent$TeleportCause
- *  org.bukkit.util.Vector
- */
 package com.sheldera.nexusnpc.core.trait;
 
 import com.sheldera.nexusnpc.api.NexusCoreAPI;
@@ -22,9 +9,7 @@ import com.sheldera.nexusnpc.api.trait.TraitName;
 import com.sheldera.nexusnpc.api.util.BoundingBox;
 import com.sheldera.nexusnpc.api.util.EntityDim;
 import com.sheldera.nexusnpc.api.util.SpigotUtil;
-import com.sheldera.nexusnpc.core.trait.ClickRedirectTrait;
 import com.sheldera.practicebot.x.lc;
-import com.sheldera.practicebot.x.nL;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.function.Function;
 import java.util.function.Supplier;
@@ -34,343 +19,334 @@ import org.bukkit.entity.Entity;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.FallingBlock;
 import org.bukkit.entity.Interaction;
-import org.bukkit.event.player.PlayerTeleportEvent;
+import org.bukkit.event.player.PlayerTeleportEvent.TeleportCause;
 import org.bukkit.util.Vector;
 
-@TraitName(value="boundingbox")
-public class BoundingBoxTrait
-extends Trait
-implements Supplier<BoundingBox> {
-    private EntityDim base;
-    @Persist
-    private volatile boolean enabled = true;
-    private Function<EntityDim, BoundingBox> function;
-    @Persist
-    private float height = -1.0f;
-    @Persist
-    private Vector offset = ZERO;
-    @Persist
-    private float scale = -1.0f;
-    @Persist
-    private float width = -1.0f;
-    private volatile NPC interaction;
-    private final AtomicBoolean interactionUpdateQueued = new AtomicBoolean();
-    private volatile long lifecycleRevision;
-    private static final Vector ZERO;
-    private static final /* synthetic */ String $e$0;
-    private static final /* synthetic */ String $e$1;
-    private static final /* synthetic */ String $e$2;
-    private static final /* synthetic */ String $e$3;
+@TraitName("boundingbox")
+public class BoundingBoxTrait extends Trait implements Supplier<BoundingBox> {
+   private EntityDim base;
+   @Persist
+   private volatile boolean enabled = true;
+   private Function<EntityDim, BoundingBox> function;
+   @Persist
+   private float height = -1.0F;
+   @Persist
+   private Vector offset;
+   @Persist
+   private float scale;
+   @Persist
+   private float width;
+   private volatile NPC interaction;
+   private final AtomicBoolean interactionUpdateQueued;
+   private volatile long lifecycleRevision;
+   private static final Vector ZERO = new Vector(0, 0, 0);
 
-    public BoundingBoxTrait() {
-        super($e$0);
-    }
+   public BoundingBoxTrait() {
+      super($e$0);
+      this.offset = ZERO;
+      this.scale = -1.0F;
+      this.width = -1.0F;
+      this.interactionUpdateQueued = new AtomicBoolean();
+   }
 
-    @Override
-    public BoundingBox get() {
-        this.ensureBase();
-        Location location = this.npc.jw().getLocation();
-        if (this.function != null) {
-            BoundingBox boundingBox = this.function.apply(this.getAdjustedDimensions());
-            return boundingBox.j(location);
-        }
-        EntityDim entityDim = this.getAdjustedDimensions();
-        return new BoundingBox(location.getX() - (double)(entityDim.width / 2.0f) + this.offset.getX(), location.getY() + this.offset.getY(), location.getZ() - (double)(entityDim.width / 2.0f) + this.offset.getZ(), location.getX() + (double)(entityDim.width / 2.0f) + this.offset.getX(), location.getY() + (double)entityDim.height + this.offset.getY(), location.getZ() + (double)(entityDim.width / 2.0f) + this.offset.getZ());
-    }
+   public BoundingBox get() {
+      this.ensureBase();
+      Location var1 = this.npc.jw().getLocation();
+      if (this.function != null) {
+         BoundingBox var3 = this.function.apply(this.getAdjustedDimensions());
+         return var3.j(var1);
+      } else {
+         EntityDim var2 = this.getAdjustedDimensions();
+         return new BoundingBox(
+            var1.getX() - var2.width / 2.0F + this.offset.getX(),
+            var1.getY() + this.offset.getY(),
+            var1.getZ() - var2.width / 2.0F + this.offset.getZ(),
+            var1.getX() + var2.width / 2.0F + this.offset.getX(),
+            var1.getY() + var2.height + this.offset.getY(),
+            var1.getZ() + var2.width / 2.0F + this.offset.getZ()
+         );
+      }
+   }
 
-    public EntityDim getAdjustedDimensions() {
-        this.ensureBase();
-        EntityDim entityDim = this.base;
-        if (this.scale != -1.0f) {
-            entityDim = entityDim.j(this.scale);
-        }
-        return new EntityDim(this.width == -1.0f ? entityDim.width : this.width, this.height == -1.0f ? entityDim.height : this.height);
-    }
+   public EntityDim getAdjustedDimensions() {
+      this.ensureBase();
+      EntityDim var1 = this.base;
+      if (this.scale != -1.0F) {
+         var1 = var1.j(this.scale);
+      }
 
-    public float getConfiguredHeight() {
-        return this.height;
-    }
+      return new EntityDim(this.width == -1.0F ? var1.width : this.width, this.height == -1.0F ? var1.height : this.height);
+   }
 
-    public Vector getConfiguredOffset() {
-        return this.offset.clone();
-    }
+   public float getConfiguredHeight() {
+      return this.height;
+   }
 
-    public float getConfiguredScale() {
-        return this.scale;
-    }
+   public Vector getConfiguredOffset() {
+      return this.offset.clone();
+   }
 
-    public float getConfiguredWidth() {
-        return this.width;
-    }
+   public float getConfiguredScale() {
+      return this.scale;
+   }
 
-    public boolean isEnabled() {
-        return this.enabled;
-    }
+   public float getConfiguredWidth() {
+      return this.width;
+   }
 
-    @Override
-    public void onDespawn() {
-        this.npc.mU().c(NPC$Metadata.BOUNDING_BOX_FUNCTION);
-        this.destroyInteraction();
-    }
+   public boolean isEnabled() {
+      return this.enabled;
+   }
 
-    @Override
-    public void onRemove() {
-        this.deactivate();
-    }
+   @Override
+   public void onDespawn() {
+      this.npc.mU().c(NPC$Metadata.BOUNDING_BOX_FUNCTION);
+      this.destroyInteraction();
+   }
 
-    @Override
-    public void onSpawn() {
-        this.captureBase();
-        this.npc.mU().c(NPC$Metadata.BOUNDING_BOX_FUNCTION);
-        if (this.enabled) {
-            this.activate();
-        }
-    }
+   @Override
+   public void onRemove() {
+      this.deactivate();
+   }
 
-    @Override
-    public void run() {
-        if (!this.npc.nv()) {
-            return;
-        }
-        this.npc.mU().c(NPC$Metadata.BOUNDING_BOX_FUNCTION);
-        if (this.enabled) {
+   @Override
+   public void onSpawn() {
+      this.captureBase();
+      this.npc.mU().c(NPC$Metadata.BOUNDING_BOX_FUNCTION);
+      if (this.enabled) {
+         this.activate();
+      }
+   }
+
+   @Override
+   public void run() {
+      if (this.npc.nv()) {
+         this.npc.mU().c(NPC$Metadata.BOUNDING_BOX_FUNCTION);
+         if (this.enabled) {
             this.ensureInteraction();
-        } else if (this.interaction != null) {
+         } else if (this.interaction != null) {
             this.destroyInteraction();
-        }
-    }
+         }
+      }
+   }
 
-    public void refresh() {
-        if (!this.npc.nv()) {
-            return;
-        }
-        if (!this.enabled) {
+   public void refresh() {
+      if (this.npc.nv()) {
+         if (!this.enabled) {
             this.deactivate();
-            return;
-        }
-        this.activate();
-    }
-
-    public void reset() {
-        this.height = -1.0f;
-        this.offset = ZERO;
-        this.scale = -1.0f;
-        this.width = -1.0f;
-    }
-
-    public void setBoundingBoxFunction(Function<EntityDim, BoundingBox> function) {
-        this.function = function;
-    }
-
-    public void setEnabled(boolean bl2) {
-        if (this.enabled == bl2) {
-            if (bl2) {
-                this.refresh();
-            }
-            return;
-        }
-        this.enabled = bl2;
-        if (!this.npc.nv()) {
-            return;
-        }
-        if (bl2) {
+         } else {
             this.activate();
-        } else {
-            this.deactivate();
-        }
-    }
+         }
+      }
+   }
 
-    public void setHeight(float f2) {
-        this.height = f2;
-    }
+   public void reset() {
+      this.height = -1.0F;
+      this.offset = ZERO;
+      this.scale = -1.0F;
+      this.width = -1.0F;
+   }
 
-    public void setOffset(Vector vector) {
-        this.offset = vector == null ? ZERO : vector.clone();
-    }
+   public void setBoundingBoxFunction(Function<EntityDim, BoundingBox> var1) {
+      this.function = var1;
+   }
 
-    public void setScale(float f2) {
-        this.scale = f2;
-    }
+   public void setEnabled(boolean var1) {
+      if (this.enabled == var1) {
+         if (var1) {
+            this.refresh();
+         }
+      } else {
+         this.enabled = var1;
+         if (this.npc.nv()) {
+            if (var1) {
+               this.activate();
+            } else {
+               this.deactivate();
+            }
+         }
+      }
+   }
 
-    public void setWidth(float f2) {
-        this.width = f2;
-    }
+   public void setHeight(float var1) {
+      this.height = var1;
+   }
 
-    private void activate() {
-        if (!this.npc.nv()) {
-            return;
-        }
-        this.ensureBase();
-        this.npc.mU().c(NPC$Metadata.BOUNDING_BOX_FUNCTION);
-        this.ensureInteraction();
-    }
+   public void setOffset(Vector var1) {
+      this.offset = var1 == null ? ZERO : var1.clone();
+   }
 
-    private void captureBase() {
-        if (this.npc.jw().getType().toString().equals($e$1)) {
-            BoundingBox boundingBox = lc.b(((BlockDisplay)this.npc.jw()).getBlock());
-            this.base = EntityDim.a(boundingBox);
-        } else if (this.npc.jw().getType() == EntityType.FALLING_BLOCK) {
-            BoundingBox boundingBox = lc.b(((FallingBlock)this.npc.jw()).getBlockData());
-            this.base = EntityDim.a(boundingBox);
-        } else {
-            this.base = this.npc.jw().getType().toString().equals($e$2) ? EntityDim.a(new BoundingBox(0.0, 0.0, 0.0, 1.0, 1.0, 1.0)) : EntityDim.g(this.npc.jw());
-        }
-    }
+   public void setScale(float var1) {
+      this.scale = var1;
+   }
 
-    private void deactivate() {
-        this.npc.mU().c(NPC$Metadata.BOUNDING_BOX_FUNCTION);
-        this.destroyInteraction();
-    }
+   public void setWidth(float var1) {
+      this.width = var1;
+   }
 
-    private void applyInteraction(Interaction interaction, BoundingBox boundingBox) {
-        float f2 = (float)Math.max(0.01, boundingBox.aIo - boundingBox.aIr);
-        float f3 = (float)Math.max(0.01, boundingBox.aIp - boundingBox.aIs);
-        if (Math.abs(interaction.getInteractionWidth() - f2) > 1.0E-4f) {
-            interaction.setInteractionWidth(f2);
-        }
-        if (Math.abs(interaction.getInteractionHeight() - f3) > 1.0E-4f) {
-            interaction.setInteractionHeight(f3);
-        }
-        interaction.setResponsive(true);
-        interaction.setGravity(false);
-        interaction.setInvulnerable(true);
-        interaction.setPersistent(false);
-        interaction.setCustomName(null);
-        interaction.setCustomNameVisible(false);
-        interaction.addScoreboardTag($e$3);
-    }
+   private void activate() {
+      if (this.npc.nv()) {
+         this.ensureBase();
+         this.npc.mU().c(NPC$Metadata.BOUNDING_BOX_FUNCTION);
+         this.ensureInteraction();
+      }
+   }
 
-    private void destroyInteraction() {
-        ++this.lifecycleRevision;
-        this.interactionUpdateQueued.set(false);
-        NPC nPC = this.interaction;
-        this.interaction = null;
-        if (nPC == null) {
-            return;
-        }
-        Runnable runnable = nPC::mV;
-        Entity entity = nPC.jw();
-        if (SpigotUtil.oF() && entity != null && !NexusCoreAPI.in().i(entity)) {
-            NexusCoreAPI.in().b(entity, runnable);
-        } else {
-            runnable.run();
-        }
-    }
+   private void captureBase() {
+      if (this.npc.jw().getType().toString().equals($e$1)) {
+         BoundingBox var1 = lc.b(((BlockDisplay)this.npc.jw()).getBlock());
+         this.base = EntityDim.a(var1);
+      } else if (this.npc.jw().getType() == EntityType.FALLING_BLOCK) {
+         BoundingBox var2 = lc.b(((FallingBlock)this.npc.jw()).getBlockData());
+         this.base = EntityDim.a(var2);
+      } else if (this.npc.jw().getType().toString().equals($e$2)) {
+         this.base = EntityDim.a(new BoundingBox(0.0, 0.0, 0.0, 1.0, 1.0, 1.0));
+      } else {
+         this.base = EntityDim.g(this.npc.jw());
+      }
+   }
 
-    private void ensureInteraction() {
-        NPC nPC = this.interaction;
-        if (nPC != null && nPC.nv() && nPC.jw() instanceof Interaction && nPC.jw().isValid()) {
-            this.updateInteraction(nPC);
-            return;
-        }
-        if (nPC != null) {
+   private void deactivate() {
+      this.npc.mU().c(NPC$Metadata.BOUNDING_BOX_FUNCTION);
+      this.destroyInteraction();
+   }
+
+   private void applyInteraction(Interaction var1, BoundingBox var2) {
+      float var3 = (float)Math.max(0.01, var2.aIo - var2.aIr);
+      float var4 = (float)Math.max(0.01, var2.aIp - var2.aIs);
+      if (Math.abs(var1.getInteractionWidth() - var3) > 1.0E-4F) {
+         var1.setInteractionWidth(var3);
+      }
+
+      if (Math.abs(var1.getInteractionHeight() - var4) > 1.0E-4F) {
+         var1.setInteractionHeight(var4);
+      }
+
+      var1.setResponsive(true);
+      var1.setGravity(false);
+      var1.setInvulnerable(true);
+      var1.setPersistent(false);
+      var1.setCustomName(null);
+      var1.setCustomNameVisible(false);
+      var1.addScoreboardTag($e$3);
+   }
+
+   private void destroyInteraction() {
+      this.lifecycleRevision++;
+      this.interactionUpdateQueued.set(false);
+      NPC var1 = this.interaction;
+      this.interaction = null;
+      if (var1 != null) {
+         Runnable var2 = var1::mV;
+         Entity var3 = var1.jw();
+         if (SpigotUtil.oF() && var3 != null && !NexusCoreAPI.in().i(var3)) {
+            NexusCoreAPI.in().b(var3, var2);
+         } else {
+            var2.run();
+         }
+      }
+   }
+
+   private void ensureInteraction() {
+      NPC var1 = this.interaction;
+      if (var1 != null && var1.nv() && var1.jw() instanceof Interaction && var1.jw().isValid()) {
+         this.updateInteraction(var1);
+      } else {
+         if (var1 != null) {
             this.interaction = null;
-            nPC.mV();
-        }
-        long l2 = this.lifecycleRevision;
-        BoundingBox boundingBox = this.get();
-        Location location = this.interactionLocation(boundingBox);
-        Runnable runnable = () -> {
-            NPC nPC = null;
-            if (!this.enabled || !this.npc.nv() || this.lifecycleRevision != l2) {
-                return;
-            }
-            NPC nPC2 = this.interaction;
-            if (nPC2 != null && nPC2.nv() && nPC2.jw() instanceof Interaction && nPC2.jw().isValid()) {
-                this.updateInteraction(nPC2);
-                return;
-            }
-            try {
-                nPC = NexusCoreAPI.ip().a(EntityType.INTERACTION, "");
-                nPC.ac(true);
-                nPC.mU().b(NPC$Metadata.NAMEPLATE_VISIBLE, (Object)false);
-                nPC.a(new ClickRedirectTrait(this.npc));
-                if (!nPC.i(location)) {
-                    nPC.mV();
-                    return;
-                }
-                if (!this.enabled || !this.npc.nv() || this.lifecycleRevision != l2) {
-                    nPC.mV();
-                    return;
-                }
-                Interaction interaction = (Interaction)nPC.jw();
-                this.applyInteraction(interaction, boundingBox);
-                this.interaction = nPC;
-            }
-            catch (RuntimeException runtimeException) {
-                if (nPC != null) {
-                    nPC.mV();
-                }
-                throw runtimeException;
-            }
-        };
-        Entity entity = this.npc.jw();
-        if (NexusCoreAPI.in().i(entity)) {
-            runnable.run();
-        } else {
-            NexusCoreAPI.in().b(entity, runnable);
-        }
-    }
+            var1.mV();
+         }
 
-    private Location interactionLocation(BoundingBox boundingBox) {
-        Location location = this.npc.jw().getLocation();
-        return new Location(location.getWorld(), (boundingBox.aIr + boundingBox.aIo) * 0.5, boundingBox.aIs, (boundingBox.aIt + boundingBox.aIq) * 0.5, location.getYaw(), location.getPitch());
-    }
+         long var2 = this.lifecycleRevision;
+         BoundingBox var4 = this.get();
+         Location var5 = this.interactionLocation(var4);
+         Runnable var6 = () -> {
+            NPC var5x = null;
+            if (this.enabled && this.npc.nv() && this.lifecycleRevision == var2) {
+               NPC var6x = this.interaction;
+               if (var6x != null && var6x.nv() && var6x.jw() instanceof Interaction && var6x.jw().isValid()) {
+                  this.updateInteraction(var6x);
+               } else {
+                  try {
+                     var5x = NexusCoreAPI.ip().a(EntityType.INTERACTION, "");
+                     var5x.ac(true);
+                     var5x.mU().b(NPC$Metadata.NAMEPLATE_VISIBLE, false);
+                     var5x.a(new ClickRedirectTrait(this.npc));
+                     if (!var5x.i(var5)) {
+                        var5x.mV();
+                     } else if (this.enabled && this.npc.nv() && this.lifecycleRevision == var2) {
+                        Interaction var7x = (Interaction)var5x.jw();
+                        this.applyInteraction(var7x, var4);
+                        this.interaction = var5x;
+                     } else {
+                        var5x.mV();
+                     }
+                  } catch (RuntimeException var8) {
+                     if (var5x != null) {
+                        var5x.mV();
+                     }
 
-    private void updateInteraction(NPC nPC) {
-        if (!this.interactionUpdateQueued.compareAndSet(false, true)) {
-            return;
-        }
-        BoundingBox boundingBox = this.get();
-        Location location = this.interactionLocation(boundingBox);
-        Entity entity = nPC.jw();
-        if (!(entity instanceof Interaction)) {
+                     throw var8;
+                  }
+               }
+            }
+         };
+         Entity var7 = this.npc.jw();
+         if (NexusCoreAPI.in().i(var7)) {
+            var6.run();
+         } else {
+            NexusCoreAPI.in().b(var7, var6);
+         }
+      }
+   }
+
+   private Location interactionLocation(BoundingBox var1) {
+      Location var2 = this.npc.jw().getLocation();
+      return new Location(var2.getWorld(), (var1.aIr + var1.aIo) * 0.5, var1.aIs, (var1.aIt + var1.aIq) * 0.5, var2.getYaw(), var2.getPitch());
+   }
+
+   private void updateInteraction(NPC var1) {
+      if (this.interactionUpdateQueued.compareAndSet(false, true)) {
+         BoundingBox var2 = this.get();
+         Location var3 = this.interactionLocation(var2);
+         Entity var4 = var1.jw();
+         if (!(var4 instanceof Interaction)) {
             this.interactionUpdateQueued.set(false);
             this.destroyInteraction();
-            return;
-        }
-        Runnable runnable = () -> {
-            try {
-                if (!this.enabled || this.interaction != nPC || !entity.isValid()) {
-                    return;
-                }
-                this.applyInteraction((Interaction)entity, boundingBox);
-                Location location2 = entity.getLocation();
-                if (location2.getWorld() != location.getWorld() || location2.distanceSquared(location) > 1.0E-8) {
-                    SpigotUtil.b(entity, location, PlayerTeleportEvent.TeleportCause.PLUGIN);
-                }
-            }
-            finally {
-                this.interactionUpdateQueued.set(false);
-            }
-        };
-        if (NexusCoreAPI.in().i(entity)) {
-            runnable.run();
-        } else if (NexusCoreAPI.in().b(entity, runnable) == null) {
-            this.interactionUpdateQueued.set(false);
-            this.destroyInteraction();
-        }
-    }
+         } else {
+            Runnable var5 = () -> {
+               try {
+                  if (this.enabled && this.interaction == var1 && var4.isValid()) {
+                     this.applyInteraction((Interaction)var4, var2);
+                     Location var5x = var4.getLocation();
+                     if (var5x.getWorld() != var3.getWorld() || var5x.distanceSquared(var3) > 1.0E-8) {
+                        SpigotUtil.b(var4, var3, TeleportCause.PLUGIN);
+                     }
 
-    private void ensureBase() {
-        Entity entity;
-        if (this.base != null) {
-            return;
-        }
-        Entity entity2 = entity = this.npc == null ? null : this.npc.jw();
-        if (entity == null) {
-            this.base = new EntityDim(0.6f, 1.8f);
-        } else {
+                     return;
+                  }
+               } finally {
+                  this.interactionUpdateQueued.set(false);
+               }
+            };
+            if (NexusCoreAPI.in().i(var4)) {
+               var5.run();
+            } else if (NexusCoreAPI.in().b(var4, var5) == null) {
+               this.interactionUpdateQueued.set(false);
+               this.destroyInteraction();
+            }
+         }
+      }
+   }
+
+   private void ensureBase() {
+      if (this.base == null) {
+         Entity var1 = this.npc == null ? null : this.npc.jw();
+         if (var1 == null) {
+            this.base = new EntityDim(0.6F, 1.8F);
+         } else {
             this.captureBase();
-        }
-    }
-
-    static {
-        $e$0 = nL.h("xEs4EQe2XWjNWkU=", -1998207839);
-        $e$1 = nL.h("CE/Tpa6w05VRtPGjhQ==", -1453512925);
-        $e$2 = nL.h("iLgj1aNe7/keM4yV", -1616092028);
-        $e$3 = nL.h("VEVA2MgM5pxHnPcCVT0Cn6jrwQsuhA==", 2112915638);
-        ZERO = new Vector(0, 0, 0);
-    }
+         }
+      }
+   }
 }
-

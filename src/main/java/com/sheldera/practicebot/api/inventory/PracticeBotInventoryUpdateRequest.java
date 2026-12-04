@@ -1,157 +1,151 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.inventory.ItemStack
- */
 package com.sheldera.practicebot.api.inventory;
 
-import com.sheldera.practicebot.api.inventory.PracticeBotInventoryUpdateRequest$Builder;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import org.bukkit.inventory.ItemStack;
 
 public final class PracticeBotInventoryUpdateRequest {
-    private final boolean clearStorage;
-    private final boolean clearArmor;
-    private final Map<Integer, ItemStack> storageItems;
-    private final boolean helmetSet;
-    private final ItemStack helmet;
-    private final boolean chestplateSet;
-    private final ItemStack chestplate;
-    private final boolean leggingsSet;
-    private final ItemStack leggings;
-    private final boolean bootsSet;
-    private final ItemStack boots;
-    private final boolean offHandSet;
-    private final ItemStack offHand;
-    private final Integer heldHotbarSlot;
+   private final boolean clearStorage;
+   private final boolean clearArmor;
+   private final Map<Integer, ItemStack> storageItems;
+   private final boolean helmetSet;
+   private final ItemStack helmet;
+   private final boolean chestplateSet;
+   private final ItemStack chestplate;
+   private final boolean leggingsSet;
+   private final ItemStack leggings;
+   private final boolean bootsSet;
+   private final ItemStack boots;
+   private final boolean offHandSet;
+   private final ItemStack offHand;
+   private final Integer heldHotbarSlot;
 
-    PracticeBotInventoryUpdateRequest(PracticeBotInventoryUpdateRequest$Builder practiceBotInventoryUpdateRequest$Builder) {
-        this.clearStorage = practiceBotInventoryUpdateRequest$Builder.clearStorage;
-        this.clearArmor = practiceBotInventoryUpdateRequest$Builder.clearArmor;
-        this.storageItems = PracticeBotInventoryUpdateRequest.immutableClone(practiceBotInventoryUpdateRequest$Builder.storageItems);
-        this.helmetSet = practiceBotInventoryUpdateRequest$Builder.helmetSet;
-        this.helmet = PracticeBotInventoryUpdateRequest.cloneOrNull(practiceBotInventoryUpdateRequest$Builder.helmet);
-        this.chestplateSet = practiceBotInventoryUpdateRequest$Builder.chestplateSet;
-        this.chestplate = PracticeBotInventoryUpdateRequest.cloneOrNull(practiceBotInventoryUpdateRequest$Builder.chestplate);
-        this.leggingsSet = practiceBotInventoryUpdateRequest$Builder.leggingsSet;
-        this.leggings = PracticeBotInventoryUpdateRequest.cloneOrNull(practiceBotInventoryUpdateRequest$Builder.leggings);
-        this.bootsSet = practiceBotInventoryUpdateRequest$Builder.bootsSet;
-        this.boots = PracticeBotInventoryUpdateRequest.cloneOrNull(practiceBotInventoryUpdateRequest$Builder.boots);
-        this.offHandSet = practiceBotInventoryUpdateRequest$Builder.offHandSet;
-        this.offHand = PracticeBotInventoryUpdateRequest.cloneOrNull(practiceBotInventoryUpdateRequest$Builder.offHand);
-        this.heldHotbarSlot = practiceBotInventoryUpdateRequest$Builder.heldHotbarSlot;
-    }
+   PracticeBotInventoryUpdateRequest(PracticeBotInventoryUpdateRequest$Builder var1) {
+      this.clearStorage = var1.clearStorage;
+      this.clearArmor = var1.clearArmor;
+      this.storageItems = immutableClone(var1.storageItems);
+      this.helmetSet = var1.helmetSet;
+      this.helmet = cloneOrNull(var1.helmet);
+      this.chestplateSet = var1.chestplateSet;
+      this.chestplate = cloneOrNull(var1.chestplate);
+      this.leggingsSet = var1.leggingsSet;
+      this.leggings = cloneOrNull(var1.leggings);
+      this.bootsSet = var1.bootsSet;
+      this.boots = cloneOrNull(var1.boots);
+      this.offHandSet = var1.offHandSet;
+      this.offHand = cloneOrNull(var1.offHand);
+      this.heldHotbarSlot = var1.heldHotbarSlot;
+   }
 
-    public static PracticeBotInventoryUpdateRequest$Builder builder() {
-        return new PracticeBotInventoryUpdateRequest$Builder();
-    }
+   public static PracticeBotInventoryUpdateRequest$Builder builder() {
+      return new PracticeBotInventoryUpdateRequest$Builder();
+   }
 
-    public boolean clearStorage() {
-        return this.clearStorage;
-    }
+   public boolean clearStorage() {
+      return this.clearStorage;
+   }
 
-    public boolean clearArmor() {
-        return this.clearArmor;
-    }
+   public boolean clearArmor() {
+      return this.clearArmor;
+   }
 
-    public Map<Integer, ItemStack> storageItems() {
-        return PracticeBotInventoryUpdateRequest.immutableClone(this.storageItems);
-    }
+   public Map<Integer, ItemStack> storageItems() {
+      return immutableClone(this.storageItems);
+   }
 
-    public boolean helmetSet() {
-        return this.helmetSet;
-    }
+   public boolean helmetSet() {
+      return this.helmetSet;
+   }
 
-    public ItemStack helmet() {
-        return PracticeBotInventoryUpdateRequest.cloneOrNull(this.helmet);
-    }
+   public ItemStack helmet() {
+      return cloneOrNull(this.helmet);
+   }
 
-    public boolean chestplateSet() {
-        return this.chestplateSet;
-    }
+   public boolean chestplateSet() {
+      return this.chestplateSet;
+   }
 
-    public ItemStack chestplate() {
-        return PracticeBotInventoryUpdateRequest.cloneOrNull(this.chestplate);
-    }
+   public ItemStack chestplate() {
+      return cloneOrNull(this.chestplate);
+   }
 
-    public boolean leggingsSet() {
-        return this.leggingsSet;
-    }
+   public boolean leggingsSet() {
+      return this.leggingsSet;
+   }
 
-    public ItemStack leggings() {
-        return PracticeBotInventoryUpdateRequest.cloneOrNull(this.leggings);
-    }
+   public ItemStack leggings() {
+      return cloneOrNull(this.leggings);
+   }
 
-    public boolean bootsSet() {
-        return this.bootsSet;
-    }
+   public boolean bootsSet() {
+      return this.bootsSet;
+   }
 
-    public ItemStack boots() {
-        return PracticeBotInventoryUpdateRequest.cloneOrNull(this.boots);
-    }
+   public ItemStack boots() {
+      return cloneOrNull(this.boots);
+   }
 
-    public boolean offHandSet() {
-        return this.offHandSet;
-    }
+   public boolean offHandSet() {
+      return this.offHandSet;
+   }
 
-    public ItemStack offHand() {
-        return PracticeBotInventoryUpdateRequest.cloneOrNull(this.offHand);
-    }
+   public ItemStack offHand() {
+      return cloneOrNull(this.offHand);
+   }
 
-    public Integer heldHotbarSlot() {
-        return this.heldHotbarSlot;
-    }
+   public Integer heldHotbarSlot() {
+      return this.heldHotbarSlot;
+   }
 
-    public boolean hasChanges() {
-        return this.clearStorage || this.clearArmor || !this.storageItems.isEmpty() || this.helmetSet || this.chestplateSet || this.leggingsSet || this.bootsSet || this.offHandSet || this.heldHotbarSlot != null;
-    }
+   public boolean hasChanges() {
+      return this.clearStorage
+         || this.clearArmor
+         || !this.storageItems.isEmpty()
+         || this.helmetSet
+         || this.chestplateSet
+         || this.leggingsSet
+         || this.bootsSet
+         || this.offHandSet
+         || this.heldHotbarSlot != null;
+   }
 
-    private static Map<Integer, ItemStack> immutableClone(Map<Integer, ItemStack> map) {
-        LinkedHashMap linkedHashMap = new LinkedHashMap();
-        map.forEach((n2, itemStack) -> linkedHashMap.put(n2, PracticeBotInventoryUpdateRequest.cloneOrNull(itemStack)));
-        return Collections.unmodifiableMap(linkedHashMap);
-    }
+   private static Map<Integer, ItemStack> immutableClone(Map<Integer, ItemStack> var0) {
+      LinkedHashMap var1 = new LinkedHashMap();
+      var0.forEach((var1x, var2) -> var1.put(var1x, cloneOrNull(var2)));
+      return Collections.unmodifiableMap(var1);
+   }
 
-    static ItemStack cloneOrNull(ItemStack itemStack) {
-        return itemStack == null || itemStack.getType().isAir() ? null : itemStack.clone();
-    }
+   static ItemStack cloneOrNull(ItemStack var0) {
+      return var0 != null && !var0.getType().isAir() ? var0.clone() : null;
+   }
 
-    static void checkStorageSlot(int n2) {
-        if (n2 < 0 || n2 >= 36) {
-            throw new IllegalArgumentException("Storage slot must be between 0 and 35.");
-        }
-    }
+   static void checkStorageSlot(int var0) {
+      if (var0 < 0 || var0 >= 36) {
+         throw new IllegalArgumentException("Storage slot must be between 0 and 35.");
+      }
+   }
 
-    static void checkArmorItem(ItemStack itemStack, String string) {
-        if (itemStack == null || itemStack.getType().isAir()) {
-            return;
-        }
-        String string2 = itemStack.getType().name();
-        if (!PracticeBotInventoryUpdateRequest.isArmorMaterialCompatible(string2, string)) {
-            throw new IllegalArgumentException(string.toLowerCase() + " slot only accepts its matching armor item.");
-        }
-    }
+   static void checkArmorItem(ItemStack var0, String var1) {
+      if (var0 != null && !var0.getType().isAir()) {
+         String var2 = var0.getType().name();
+         if (!isArmorMaterialCompatible(var2, var1)) {
+            throw new IllegalArgumentException(var1.toLowerCase() + " slot only accepts its matching armor item.");
+         }
+      }
+   }
 
-    static boolean isArmorMaterialCompatible(String string, String string2) {
-        if (string == null || string2 == null) {
-            return false;
-        }
-        boolean bl2 = switch (string2) {
-            case "HELMET" -> string.endsWith("_HELMET");
-            case "CHESTPLATE" -> {
-                if (string.endsWith("_CHESTPLATE") || "ELYTRA".equals(string)) {
-                    yield true;
-                }
-                yield false;
-            }
-            case "LEGGINGS" -> string.endsWith("_LEGGINGS");
-            case "BOOTS" -> string.endsWith("_BOOTS");
+   static boolean isArmorMaterialCompatible(String var0, String var1) {
+      if (var0 != null && var1 != null) {
+         return switch (var1) {
+            case "HELMET" -> var0.endsWith("_HELMET");
+            case "CHESTPLATE" -> var0.endsWith("_CHESTPLATE") || "ELYTRA".equals(var0);
+            case "LEGGINGS" -> var0.endsWith("_LEGGINGS");
+            case "BOOTS" -> var0.endsWith("_BOOTS");
             default -> false;
-        };
-        return bl2;
-    }
+         };
+      } else {
+         return false;
+      }
+   }
 }
-

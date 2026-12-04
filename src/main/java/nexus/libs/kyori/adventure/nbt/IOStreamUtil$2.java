@@ -1,31 +1,24 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package nexus.libs.kyori.adventure.nbt;
 
 import java.io.OutputStream;
 
-class IOStreamUtil$2
-extends OutputStream {
-    final /* synthetic */ OutputStream val$stream;
+class IOStreamUtil$2 extends OutputStream {
+   IOStreamUtil$2(OutputStream var1) {
+      this.val$stream = var1;
+   }
 
-    IOStreamUtil$2(OutputStream outputStream) {
-        this.val$stream = outputStream;
-    }
+   @Override
+   public void write(int var1) {
+      this.val$stream.write(var1);
+   }
 
-    @Override
-    public void write(int n2) {
-        this.val$stream.write(n2);
-    }
+   @Override
+   public void write(byte[] var1) {
+      this.val$stream.write(var1);
+   }
 
-    @Override
-    public void write(byte[] byArray) {
-        this.val$stream.write(byArray);
-    }
-
-    @Override
-    public void write(byte[] byArray, int n2, int n3) {
-        this.val$stream.write(byArray, n2, n3);
-    }
+   @Override
+   public void write(byte[] var1, int var2, int var3) {
+      this.val$stream.write(var1, var2, var3);
+   }
 }
-

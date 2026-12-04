@@ -1,74 +1,50 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.Material
- *  org.bukkit.entity.HumanEntity
- *  org.bukkit.inventory.ItemStack
- */
 package com.sheldera.practicebot.x;
 
 import com.sheldera.nexusnpc.api.NexusCoreAPI;
 import com.sheldera.nexusnpc.api.gui.InputMenus;
 import com.sheldera.nexusnpc.api.gui.InventoryMenuPage;
-import com.sheldera.practicebot.x.gh;
-import com.sheldera.practicebot.x.jO;
-import com.sheldera.practicebot.x.jP;
-import com.sheldera.practicebot.x.jR;
-import com.sheldera.practicebot.x.ja;
-import com.sheldera.practicebot.x.lp;
-import com.sheldera.practicebot.x.nL;
 import java.util.function.Consumer;
 import org.bukkit.Material;
 import org.bukkit.entity.HumanEntity;
 import org.bukkit.inventory.ItemStack;
 
-public class jS
-implements jP {
-    private static final /* synthetic */ String btI;
-    private static final /* synthetic */ String btJ;
+public class jS implements jP {
+   @Override
+   public boolean f(HumanEntity var1) {
+      return var1.hasPermission(btI);
+   }
 
-    @Override
-    public boolean f(HumanEntity humanEntity) {
-        return humanEntity.hasPermission(btI);
-    }
-
-    @Override
-    public InventoryMenuPage a(jO jO2, Consumer<jO> consumer) {
-        jR jR2 = jO2 == null ? new jR() : (jR)jO2;
-        return InputMenus.a(() -> jR2.shopName, string -> {
-            if (string == null || string.isEmpty()) {
-                consumer.accept(null);
-                return;
+   @Override
+   public InventoryMenuPage a(jO var1, Consumer<jO> var2) {
+      jR var3 = var1 == null ? new jR() : (jR)var1;
+      return InputMenus.a(() -> var3.shopName, var2x -> {
+         if (var2x != null && !var2x.isEmpty()) {
+            ja var3x = ((gh)NexusCoreAPI.im()).pd().getShop(var2x);
+            if (var3x == null) {
+               var2.accept(null);
+            } else {
+               var3.shopName = var2x;
+               var2.accept(var3);
             }
-            ja ja2 = ((gh)NexusCoreAPI.im()).pd().getShop((String)string);
-            if (ja2 == null) {
-                consumer.accept(null);
-                return;
-            }
-            jR2.shopName = string;
-            consumer.accept(jR2);
-        });
-    }
+         } else {
+            var2.accept(null);
+         }
+      });
+   }
 
-    @Override
-    public ItemStack a(jO jO2) {
-        String string = null;
-        if (jO2 != null) {
-            jR jR2 = (jR)jO2;
-            string = jR2.qF();
-        }
-        return lp.c(Material.BOOKSHELF, btJ, string);
-    }
+   @Override
+   public ItemStack a(jO var1) {
+      String var2 = null;
+      if (var1 != null) {
+         jR var3 = (jR)var1;
+         var2 = var3.qF();
+      }
 
-    @Override
-    public boolean b(jO jO2) {
-        return jO2 instanceof jR;
-    }
+      return lp.c(Material.BOOKSHELF, btJ, var2);
+   }
 
-    static {
-        btI = nL.h("IwK+ecb0OimJbxJ5xXOyuKzrKueY++yZdJvF6wmRh4pSEJNJKGsVE+gIofOdfgk=", 1498022443);
-        btJ = nL.h("F4MtvImbePx3", 1719409497);
-    }
+   @Override
+   public boolean b(jO var1) {
+      return var1 instanceof jR;
+   }
 }
-

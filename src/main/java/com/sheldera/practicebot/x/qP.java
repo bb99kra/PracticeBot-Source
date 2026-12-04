@@ -1,19 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.Bukkit
- *  org.bukkit.entity.Player
- *  org.bukkit.metadata.FixedMetadataValue
- *  org.bukkit.metadata.MetadataValue
- *  org.bukkit.permissions.Permission
- *  org.bukkit.permissions.PermissionAttachment
- *  org.bukkit.plugin.Plugin
- */
 package com.sheldera.practicebot.x;
 
 import com.sheldera.practicebot.PracticeBotPlugin;
-import com.sheldera.practicebot.x.nO;
 import java.util.Collection;
 import java.util.LinkedHashSet;
 import java.util.Locale;
@@ -23,108 +10,114 @@ import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.metadata.FixedMetadataValue;
 import org.bukkit.metadata.MetadataValue;
-import org.bukkit.permissions.Permission;
 import org.bukkit.permissions.PermissionAttachment;
 import org.bukkit.plugin.Plugin;
 
 public final class qP {
-    private static final String cLf = "practicebot-anticheat-permissions";
-    private static final Set<String> cLg = Set.of("angleguard.bypass", "angleguard.bypass.*", "angleguard.exempt", "angleguard.ignore");
-    private final PracticeBotPlugin cLh;
-    private final nO cLi;
-    private final AtomicBoolean cLj = new AtomicBoolean();
+   private static final String cLf = "practicebot-anticheat-permissions";
+   private static final Set<String> cLg = Set.of("angleguard.bypass", "angleguard.bypass.*", "angleguard.exempt", "angleguard.ignore");
+   private final PracticeBotPlugin cLh;
+   private final nO cLi;
+   private final AtomicBoolean cLj = new AtomicBoolean();
 
-    public qP(PracticeBotPlugin practiceBotPlugin, nO nO2) {
-        this.cLh = practiceBotPlugin;
-        this.cLi = nO2;
-    }
+   public qP(PracticeBotPlugin var1, nO var2) {
+      this.cLh = var1;
+      this.cLi = var2;
+   }
 
-    public void m0(Player player) {
-        Object object22;
-        if (player == null) {
-            return;
-        }
-        PermissionAttachment permissionAttachment = this.m1(player);
-        if (permissionAttachment == null) {
-            permissionAttachment = player.addAttachment((Plugin)this.cLh);
-            player.setMetadata(cLf, (MetadataValue)new FixedMetadataValue((Plugin)this.cLh, (Object)permissionAttachment));
-        }
-        for (Object object22 : Set.copyOf(permissionAttachment.getPermissions().keySet())) {
-            permissionAttachment.unsetPermission((String)object22);
-        }
-        if (!this.cLi.xN()) {
-            player.recalculatePermissions();
-            return;
-        }
-        Plugin plugin = this.Hp();
-        object22 = new LinkedHashSet();
-        if (plugin != null) {
-            Bukkit.getPluginManager().getPermissions().forEach(arg_0 -> qP.a((Set)object22, arg_0));
-        }
-        Set<String> set = qP.a(this.cLi.xO(), (Collection<String>)object22, plugin != null);
-        for (String object3 : set) {
-            permissionAttachment.setPermission(object3, true);
-        }
-        player.recalculatePermissions();
-        if (plugin != null && this.cLj.compareAndSet(false, true)) {
-            LinkedHashSet linkedHashSet = new LinkedHashSet();
-            for (String string : set) {
-                if (player.hasPermission(string)) continue;
-                linkedHashSet.add(string);
+   public void m0(Player var1) {
+      if (var1 != null) {
+         PermissionAttachment var2 = this.m1(var1);
+         if (var2 == null) {
+            var2 = var1.addAttachment(this.cLh);
+            var1.setMetadata("practicebot-anticheat-permissions", new FixedMetadataValue(this.cLh, var2));
+         }
+
+         for (String var4 : Set.copyOf(var2.getPermissions().keySet())) {
+            var2.unsetPermission(var4);
+         }
+
+         if (!this.cLi.xN()) {
+            var1.recalculatePermissions();
+         } else {
+            Plugin var9 = this.Hp();
+            LinkedHashSet var10 = new LinkedHashSet();
+            if (var9 != null) {
+               Bukkit.getPluginManager().getPermissions().forEach(var1x -> var10.add(var1x.getName()));
             }
-            if (linkedHashSet.isEmpty()) {
-                this.cLh.getLogger().info("AngleGuard detected; verified " + set.size() + " bot exemption permission(s).");
-            } else {
-                this.cLh.getLogger().warning("AngleGuard bot exemption verification failed for: " + String.join((CharSequence)", ", linkedHashSet));
+
+            Set var5 = a(this.cLi.xO(), var10, var9 != null);
+
+            for (String var7 : var5) {
+               var2.setPermission(var7, true);
             }
-        }
-    }
 
-    static Set<String> a(Collection<String> collection, Collection<String> collection2, boolean bl2) {
-        LinkedHashSet<String> linkedHashSet = new LinkedHashSet<String>();
-        if (collection != null) {
-            collection.stream().filter(string -> string != null && !string.isBlank()).map(string -> string.trim().toLowerCase(Locale.ROOT)).forEach(linkedHashSet::add);
-        }
-        if (linkedHashSet.isEmpty()) {
-            linkedHashSet.addAll(cLg);
-        }
-        if (bl2 && collection2 != null) {
-            collection2.stream().filter(qP::dJ).map(string -> string.toLowerCase(Locale.ROOT)).forEach(linkedHashSet::add);
-        }
-        return linkedHashSet;
-    }
+            var1.recalculatePermissions();
+            if (var9 != null && this.cLj.compareAndSet(false, true)) {
+               LinkedHashSet var11 = new LinkedHashSet();
 
-    static boolean dJ(String string) {
-        if (string == null) {
-            return false;
-        }
-        String string2 = string.trim().toLowerCase(Locale.ROOT);
-        boolean bl2 = string2.startsWith("angleguard.") || string2.startsWith("angle.guard.") || string2.startsWith("ag.");
-        boolean bl3 = string2.contains("bypass") || string2.contains("exempt") || string2.contains("ignore");
-        return bl2 && bl3;
-    }
+               for (String var8 : var5) {
+                  if (!var1.hasPermission(var8)) {
+                     var11.add(var8);
+                  }
+               }
 
-    private PermissionAttachment m1(Player player) {
-        for (MetadataValue metadataValue : player.getMetadata(cLf)) {
-            Object object;
-            if (metadataValue.getOwningPlugin() != this.cLh || !((object = metadataValue.value()) instanceof PermissionAttachment)) continue;
-            PermissionAttachment permissionAttachment = (PermissionAttachment)object;
-            return permissionAttachment;
-        }
-        return null;
-    }
+               if (var11.isEmpty()) {
+                  this.cLh.getLogger().info("AngleGuard detected; verified " + var5.size() + " bot exemption permission(s).");
+               } else {
+                  this.cLh.getLogger().warning("AngleGuard bot exemption verification failed for: " + String.join(", ", var11));
+               }
+            }
+         }
+      }
+   }
 
-    private Plugin Hp() {
-        for (Plugin plugin : Bukkit.getPluginManager().getPlugins()) {
-            String string = plugin.getName().replaceAll("[^A-Za-z0-9]", "").toLowerCase(Locale.ROOT);
-            if (!string.contains("angleguard")) continue;
-            return plugin;
-        }
-        return null;
-    }
+   static Set<String> a(Collection<String> var0, Collection<String> var1, boolean var2) {
+      LinkedHashSet var3 = new LinkedHashSet();
+      if (var0 != null) {
+         var0.stream().filter(var0x -> var0x != null && !var0x.isBlank()).map(var0x -> var0x.trim().toLowerCase(Locale.ROOT)).forEach(var3::add);
+      }
 
-    private static /* synthetic */ void a(Set set, Permission permission) {
-        set.add(permission.getName());
-    }
+      if (var3.isEmpty()) {
+         var3.addAll(cLg);
+      }
+
+      if (var2 && var1 != null) {
+         var1.stream().filter(qP::dJ).map(var0x -> var0x.toLowerCase(Locale.ROOT)).forEach(var3::add);
+      }
+
+      return var3;
+   }
+
+   static boolean dJ(String var0) {
+      if (var0 == null) {
+         return false;
+      } else {
+         String var1 = var0.trim().toLowerCase(Locale.ROOT);
+         boolean var2 = var1.startsWith("angleguard.") || var1.startsWith("angle.guard.") || var1.startsWith("ag.");
+         boolean var3 = var1.contains("bypass") || var1.contains("exempt") || var1.contains("ignore");
+         return var2 && var3;
+      }
+   }
+
+   private PermissionAttachment m1(Player var1) {
+      for (MetadataValue var3 : var1.getMetadata("practicebot-anticheat-permissions")) {
+         if (var3.getOwningPlugin() == this.cLh && var3.value() instanceof PermissionAttachment var4) {
+            return var4;
+         }
+      }
+
+      return null;
+   }
+
+   private Plugin Hp() {
+      for (Plugin var4 : Bukkit.getPluginManager().getPlugins()) {
+         String var5 = var4.getName().replaceAll("[^A-Za-z0-9]", "").toLowerCase(Locale.ROOT);
+         if (var5.contains("angleguard")) {
+            return var4;
+         }
+      }
+
+      return null;
+   }
 }
-

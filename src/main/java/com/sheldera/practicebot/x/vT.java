@@ -1,230 +1,228 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
 
-import com.sheldera.practicebot.x.vU;
-import com.sheldera.practicebot.x.vV;
-
 final class vT {
-    private static final int dIT = 600;
-    private static final long dIU = 200L;
-    private static final long dIV = 1500L;
-    private static final long dIW = 5000L;
-    private static final double dIX = 150.0;
-    private static final long dIY = 35L;
-    private int dIZ;
-    private double dJa;
-    private double dJb;
-    private int dJc;
-    private long dJd = Long.MIN_VALUE;
-    private double dJe;
-    private double dJf;
-    private int dJg;
+   private static final int dIT = 600;
+   private static final long dIU = 200L;
+   private static final long dIV = 1500L;
+   private static final long dIW = 5000L;
+   private static final double dIX = 150.0;
+   private static final long dIY = 35L;
+   private int dIZ;
+   private double dJa;
+   private double dJb;
+   private int dJc;
+   private long dJd = Long.MIN_VALUE;
+   private double dJe;
+   private double dJf;
+   private int dJg;
 
-    vT() {
-    }
-
-    boolean g(int n2, long l2) {
-        int n3;
-        if (l2 < 0L) {
-            return false;
-        }
-        if (this.dJc > 0 && (l2 <= this.dJd || l2 - this.dJd < 200L)) {
-            return false;
-        }
-        this.dIZ = n3 = vT.ad(n2, 0, 600);
-        if (this.dJc == 0) {
-            this.dJa = n3;
+   boolean g(int var1, long var2) {
+      if (var2 < 0L) {
+         return false;
+      } else if (this.dJc <= 0 || var2 > this.dJd && var2 - this.dJd >= 200L) {
+         int var4 = ad(var1, 0, 600);
+         this.dIZ = var4;
+         if (this.dJc == 0) {
+            this.dJa = var4;
             this.dJb = 0.0;
             this.dJc = 1;
-            this.dJd = l2;
+            this.dJd = var2;
             return true;
-        }
-        double d2 = Math.abs((double)n3 - this.dJa);
-        this.dJb += (d2 - this.dJb) * 0.18;
-        double d3 = vT.d(48.0 + this.dJb * 2.35, 48.0, 180.0);
-        double d4 = vT.d((double)n3, this.dJa - d3, this.dJa + d3);
-        double d5 = this.dJc < 4 ? 0.36 : (d2 > 120.0 ? 0.16 : 0.22);
-        this.dJa += (d4 - this.dJa) * d5;
-        this.dJa = vT.d(this.dJa, 0.0, 600.0);
-        this.dJb = vT.d(this.dJb, 0.0, 180.0);
-        ++this.dJc;
-        this.dJd = l2;
-        return true;
-    }
+         } else {
+            double var5 = Math.abs(var4 - this.dJa);
+            this.dJb = this.dJb + (var5 - this.dJb) * 0.18;
+            double var7 = d(48.0 + this.dJb * 2.35, 48.0, 180.0);
+            double var9 = d((double)var4, this.dJa - var7, this.dJa + var7);
+            double var11 = this.dJc < 4 ? 0.36 : (var5 > 120.0 ? 0.16 : 0.22);
+            this.dJa = this.dJa + (var9 - this.dJa) * var11;
+            this.dJa = d(this.dJa, 0.0, 600.0);
+            this.dJb = d(this.dJb, 0.0, 180.0);
+            this.dJc++;
+            this.dJd = var2;
+            return true;
+         }
+      } else {
+         return false;
+      }
+   }
 
-    void c(long l2, boolean bl2) {
-        if (!bl2 || l2 < 20L || l2 > 350L) {
-            return;
-        }
-        double d2 = l2;
-        if (this.dJg == 0) {
-            this.dJe = d2;
+   void c(long var1, boolean var3) {
+      if (var3 && var1 >= 20L && var1 <= 350L) {
+         double var4 = var1;
+         if (this.dJg == 0) {
+            this.dJe = var4;
             this.dJf = 0.0;
             this.dJg = 1;
-            return;
-        }
-        double d3 = Math.abs(d2 - this.dJe);
-        this.dJf += (d3 - this.dJf) * 0.22;
-        double d4 = vT.d(d2, this.dJe - 125.0, this.dJe + 125.0);
-        this.dJe += (d4 - this.dJe) * 0.24;
-        this.dJe = vT.d(this.dJe, 20.0, 250.0);
-        this.dJf = vT.d(this.dJf, 0.0, 150.0);
-        ++this.dJg;
-    }
+         } else {
+            double var6 = Math.abs(var4 - this.dJe);
+            this.dJf = this.dJf + (var6 - this.dJf) * 0.22;
+            double var8 = d(var4, this.dJe - 125.0, this.dJe + 125.0);
+            this.dJe = this.dJe + (var8 - this.dJe) * 0.24;
+            this.dJe = d(this.dJe, 20.0, 250.0);
+            this.dJf = d(this.dJf, 0.0, 150.0);
+            this.dJg++;
+         }
+      }
+   }
 
-    vV f1(long l2) {
-        long l3;
-        if (this.dJc == 0) {
-            return new vV(0, 0.0, 0.0, 0.0, 0.0, 0.0, false);
-        }
-        long l4 = l3 = l2 >= this.dJd ? l2 - this.dJd : Long.MAX_VALUE;
-        double d2 = l3 <= 1500L ? 1.0 : (l3 >= 5000L ? 0.0 : 1.0 - (double)(l3 - 1500L) / 3500.0);
-        double d3 = vT.d(0.35 + (double)this.dJc * 0.13, 0.0, 1.0);
-        double d4 = 1.0 - Math.min(0.48, this.dJb / 230.0);
-        double d5 = vT.d(d3 * d4 * d2, 0.0, 1.0);
-        double d6 = vT.d(this.dJa * 0.5, 0.0, 150.0);
-        double d7 = vT.d(d6 + Math.min(35.0, this.dJb * 0.45), 0.0, 185.0);
-        return new vV(this.dIZ, this.dJa, this.dJb, d6, d7, d5, l3 <= 1500L);
-    }
+   vV f1(long var1) {
+      if (this.dJc == 0) {
+         return new vV(0, 0.0, 0.0, 0.0, 0.0, 0.0, false);
+      } else {
+         long var3 = var1 >= this.dJd ? var1 - this.dJd : Long.MAX_VALUE;
+         double var5;
+         if (var3 <= 1500L) {
+            var5 = 1.0;
+         } else if (var3 >= 5000L) {
+            var5 = 0.0;
+         } else {
+            var5 = 1.0 - (var3 - 1500L) / 3500.0;
+         }
 
-    long aj(long l2, long l3) {
-        long l4 = Math.max(0L, l2);
-        if (l4 == 0L || this.dJc == 0) {
-            return l4;
-        }
-        vV vV2 = this.f1(l3);
-        double d2 = vV2.Rt() ? Math.max(0.6, vV2.FT()) : vV2.FT() * 0.35;
-        double d3 = vV2.Rr() * 0.45 * d2;
-        long l5 = Math.min(l4, 35L);
-        return vT.d(Math.round((double)l4 - d3), l5, l4);
-    }
+         double var7 = d(0.35 + this.dJc * 0.13, 0.0, 1.0);
+         double var9 = 1.0 - Math.min(0.48, this.dJb / 230.0);
+         double var11 = d(var7 * var9 * var5, 0.0, 1.0);
+         double var13 = d(this.dJa * 0.5, 0.0, 150.0);
+         double var15 = d(var13 + Math.min(35.0, this.dJb * 0.45), 0.0, 185.0);
+         return new vV(this.dIZ, this.dJa, this.dJb, var13, var15, var11, var3 <= 1500L);
+      }
+   }
 
-    double a(double d2, long l2) {
-        double d3 = vT.d(d2, 0.0, 1.0);
-        if (this.dJc == 0) {
-            return d3;
-        }
-        vV vV2 = this.f1(l2);
-        if (vV2.FT() <= 0.0) {
-            return d3;
-        }
-        double d4 = vT.d((vV2.Rq() + this.Rn() * 0.75) / 120.0, 0.0, 1.0);
-        return vT.d(d3 * (1.0 - 0.42 * d4), d3 * 0.55, d3);
-    }
+   long aj(long var1, long var3) {
+      long var5 = Math.max(0L, var1);
+      if (var5 != 0L && this.dJc != 0) {
+         vV var7 = this.f1(var3);
+         double var8 = var7.Rt() ? Math.max(0.6, var7.FT()) : var7.FT() * 0.35;
+         double var10 = var7.Rr() * 0.45 * var8;
+         long var12 = Math.min(var5, 35L);
+         return d(Math.round(var5 - var10), var12, var5);
+      } else {
+         return var5;
+      }
+   }
 
-    long a(vU vU2, long l2, long l3, double d2, boolean bl2, long l4) {
-        if (vU2 == null) {
-            throw new IllegalArgumentException("action cannot be null");
-        }
-        long l5 = vT.d(l2, 0L, 600L);
-        long l6 = vT.d(l3, 0L, 400L);
-        if (bl2) {
-            return Math.min(75L, l6);
-        }
-        vV vV2 = this.f1(l4);
-        double d3 = switch (vU2.ordinal()) {
-            default -> throw new MatchException(null, null);
-            case 0 -> 0.12;
-            case 1 -> 0.6;
-            case 2 -> 0.46;
-            case 3 -> 0.42;
-            case 4 -> 0.28;
-        };
-        double d4 = vT.d(d2, 0.0, 1.0);
-        double d5 = vV2.Rt() ? Math.max(0.55, vV2.FT()) : vV2.FT() * 0.25;
-        double d6 = this.Rn();
-        double d7 = (vV2.Rr() + d6 * 0.45) * d3 * (0.45 + 0.55 * d4) * d5;
-        long l7 = Math.round((double)(l5 + l6) + d7);
-        long l8 = switch (vU2.ordinal()) {
-            default -> throw new MatchException(null, null);
-            case 0 -> 200L;
-            case 1 -> 350L;
-            case 2, 3 -> 300L;
-            case 4 -> 500L;
-        };
-        return vT.d(l7, 0L, l8);
-    }
+   double a(double var1, long var3) {
+      double var5 = d(var1, 0.0, 1.0);
+      if (this.dJc == 0) {
+         return var5;
+      } else {
+         vV var7 = this.f1(var3);
+         if (var7.FT() <= 0.0) {
+            return var5;
+         } else {
+            double var8 = d((var7.Rq() + this.Rn() * 0.75) / 120.0, 0.0, 1.0);
+            return d(var5 * (1.0 - 0.42 * var8), var5 * 0.55, var5);
+         }
+      }
+   }
 
-    int b(vU vU2, long l2, long l3, double d2, boolean bl2, long l4) {
-        long l5 = this.a(vU2, l2, l3, d2, bl2, l4);
-        if (l5 <= 0L) {
-            return 0;
-        }
-        int n2 = vU2 == vU.COBWEB ? 7 : 6;
-        return vT.ad((int)Math.ceil((double)l5 / 50.0), 1, n2);
-    }
+   long a(vU var1, long var2, long var4, double var6, boolean var8, long var9) {
+      if (var1 == null) {
+         throw new IllegalArgumentException("action cannot be null");
+      } else {
+         long var11 = d(var2, 0L, 600L);
+         long var13 = d(var4, 0L, 400L);
+         if (var8) {
+            return Math.min(75L, var13);
+         } else {
+            vV var15 = this.f1(var9);
 
-    int g0(long l2) {
-        vV vV2 = this.f1(l2);
-        if (!vV2.Rt()) {
-            return 0;
-        }
-        double d2 = vV2.Rr() + vV2.Rq() * 0.85 + this.Rn() * 0.65;
-        if (d2 >= 105.0) {
+            double var16 = switch (var1) {
+               case MELEE -> 0.12;
+               case COBWEB -> 0.6;
+               case LAVA -> 0.46;
+               case WATER -> 0.42;
+               case PROJECTILE -> 0.28;
+            };
+            double var18 = d(var6, 0.0, 1.0);
+            double var20 = var15.Rt() ? Math.max(0.55, var15.FT()) : var15.FT() * 0.25;
+            double var22 = this.Rn();
+            double var24 = (var15.Rr() + var22 * 0.45) * var16 * (0.45 + 0.55 * var18) * var20;
+            long var26 = Math.round(var11 + var13 + var24);
+
+            long var28 = switch (var1) {
+               case MELEE -> 200L;
+               case COBWEB -> 350L;
+               case LAVA, WATER -> 300L;
+               case PROJECTILE -> 500L;
+            };
+            return d(var26, 0L, var28);
+         }
+      }
+   }
+
+   int b(vU var1, long var2, long var4, double var6, boolean var8, long var9) {
+      long var11 = this.a(var1, var2, var4, var6, var8, var9);
+      if (var11 <= 0L) {
+         return 0;
+      } else {
+         int var13 = var1 == vU.COBWEB ? 7 : 6;
+         return ad((int)Math.ceil(var11 / 50.0), 1, var13);
+      }
+   }
+
+   int g0(long var1) {
+      vV var3 = this.f1(var1);
+      if (!var3.Rt()) {
+         return 0;
+      } else {
+         double var4 = var3.Rr() + var3.Rq() * 0.85 + this.Rn() * 0.65;
+         if (var4 >= 105.0) {
             return 2;
-        }
-        return d2 >= 45.0 ? 1 : 0;
-    }
+         } else {
+            return var4 >= 45.0 ? 1 : 0;
+         }
+      }
+   }
 
-    long g1(long l2) {
-        vV vV2 = this.f1(l2);
-        if (!vV2.Rt()) {
-            return 75L;
-        }
-        return vT.d(Math.round(50.0 + vV2.Rr() + vV2.Rq() * 2.0 + this.Rn()), 75L, 300L);
-    }
+   long g1(long var1) {
+      vV var3 = this.f1(var1);
+      return !var3.Rt() ? 75L : d(Math.round(50.0 + var3.Rr() + var3.Rq() * 2.0 + this.Rn()), 75L, 300L);
+   }
 
-    long h0(long l2) {
-        vV vV2 = this.f1(l2);
-        if (!vV2.Rt()) {
-            return 0L;
-        }
-        return vT.d(Math.round(vV2.Rr() + vV2.Rq() + this.Rn() * 0.55), 0L, 250L);
-    }
+   long h0(long var1) {
+      vV var3 = this.f1(var1);
+      return !var3.Rt() ? 0L : d(Math.round(var3.Rr() + var3.Rq() + this.Rn() * 0.55), 0L, 250L);
+   }
 
-    long h1(long l2) {
-        vV vV2 = this.f1(l2);
-        if (!vV2.Rt()) {
-            return 0L;
-        }
-        return vT.d(Math.round(0.5 * Math.max(0.0, vV2.Rp() - 50.0) + vV2.Rq() + this.Rn() * 0.35), 0L, 150L);
-    }
+   long h1(long var1) {
+      vV var3 = this.f1(var1);
+      return !var3.Rt() ? 0L : d(Math.round(0.5 * Math.max(0.0, var3.Rp() - 50.0) + var3.Rq() + this.Rn() * 0.35), 0L, 150L);
+   }
 
-    private double Rn() {
-        if (this.dJg < 2) {
-            return 0.0;
-        }
-        double d2 = Math.max(0.0, this.dJe - 50.0);
-        return vT.d(d2 + this.dJf, 0.0, 150.0);
-    }
+   private double Rn() {
+      if (this.dJg < 2) {
+         return 0.0;
+      } else {
+         double var1 = Math.max(0.0, this.dJe - 50.0);
+         return d(var1 + this.dJf, 0.0, 150.0);
+      }
+   }
 
-    int FO() {
-        return this.dJc;
-    }
+   int FO() {
+      return this.dJc;
+   }
 
-    void reset() {
-        this.dIZ = 0;
-        this.dJa = 0.0;
-        this.dJb = 0.0;
-        this.dJc = 0;
-        this.dJd = Long.MIN_VALUE;
-        this.dJe = 0.0;
-        this.dJf = 0.0;
-        this.dJg = 0;
-    }
+   void reset() {
+      this.dIZ = 0;
+      this.dJa = 0.0;
+      this.dJb = 0.0;
+      this.dJc = 0;
+      this.dJd = Long.MIN_VALUE;
+      this.dJe = 0.0;
+      this.dJf = 0.0;
+      this.dJg = 0;
+   }
 
-    private static int ad(int n2, int n3, int n4) {
-        return Math.max(n3, Math.min(n4, n2));
-    }
+   private static int ad(int var0, int var1, int var2) {
+      return Math.max(var1, Math.min(var2, var0));
+   }
 
-    private static long d(long l2, long l3, long l4) {
-        return Math.max(l3, Math.min(l4, l2));
-    }
+   private static long d(long var0, long var2, long var4) {
+      return Math.max(var2, Math.min(var4, var0));
+   }
 
-    private static double d(double d2, double d3, double d4) {
-        return Math.max(d3, Math.min(d4, d2));
-    }
+   private static double d(double var0, double var2, double var4) {
+      return Math.max(var2, Math.min(var4, var0));
+   }
 }
-

@@ -1,20 +1,9 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.Bukkit
- *  org.bukkit.Location
- *  org.bukkit.entity.Entity
- *  org.bukkit.entity.Player
- *  org.bukkit.entity.Sittable
- */
 package com.sheldera.nexusnpc.core.trait;
 
 import com.sheldera.nexusnpc.api.persistence.Persist;
 import com.sheldera.nexusnpc.api.trait.Trait;
 import com.sheldera.nexusnpc.api.trait.TraitName;
 import com.sheldera.practicebot.x.lc;
-import com.sheldera.practicebot.x.nL;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.UUID;
@@ -24,114 +13,116 @@ import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.Sittable;
 
-@TraitName(value="sittrait")
-public class SitTrait
-extends Trait {
-    private Location lastSyncedAt;
-    private Entity sittingPassenger;
-    @Persist
-    private Location sittingAt;
-    private final Set<UUID> syncedViewers = new HashSet<UUID>();
-    private static boolean SUPPORT_SITTABLE;
-    private static final /* synthetic */ String $e$0;
-    private static final /* synthetic */ String $e$1;
+@TraitName("sittrait")
+public class SitTrait extends Trait {
+   private Location lastSyncedAt;
+   private Entity sittingPassenger;
+   @Persist
+   private Location sittingAt;
+   private final Set<UUID> syncedViewers = new HashSet<>();
+   private static boolean SUPPORT_SITTABLE = true;
 
-    public SitTrait() {
-        super($e$0);
-    }
+   public SitTrait() {
+      super($e$0);
+   }
 
-    public boolean isSitting() {
-        return this.sittingAt != null && this.sittingAt.getWorld() != null;
-    }
+   public boolean isSitting() {
+      return this.sittingAt != null && this.sittingAt.getWorld() != null;
+   }
 
-    @Override
-    public void onDespawn() {
-        Entity entity;
-        Entity entity2 = entity = this.npc.jw() != null ? this.npc.jw() : this.sittingPassenger;
-        if (entity instanceof Sittable && SUPPORT_SITTABLE) {
-            ((Sittable)entity).setSitting(false);
-        } else if (entity != null) {
-            this.removeSittingVehicle(entity);
-        }
-        this.lastSyncedAt = null;
-        this.sittingPassenger = null;
-        this.syncedViewers.clear();
-    }
+   @Override
+   public void onDespawn() {
+      Entity var1 = this.npc.jw() != null ? this.npc.jw() : this.sittingPassenger;
+      if (var1 instanceof Sittable && SUPPORT_SITTABLE) {
+         ((Sittable)var1).setSitting(false);
+      } else if (var1 != null) {
+         this.removeSittingVehicle(var1);
+      }
 
-    @Override
-    public void onRemove() {
-        this.onDespawn();
-    }
+      this.lastSyncedAt = null;
+      this.sittingPassenger = null;
+      this.syncedViewers.clear();
+   }
 
-    @Override
-    public void run() {
-        UUID uUID;
-        if (!this.npc.nv() || !this.isSitting()) {
-            return;
-        }
-        this.sittingPassenger = this.npc.jw();
-        if (SUPPORT_SITTABLE && this.npc.jw() instanceof Sittable) {
+   @Override
+   public void onRemove() {
+      this.onDespawn();
+   }
+
+   @Override
+   public void run() {
+      if (this.npc.nv() && this.isSitting()) {
+         this.sittingPassenger = this.npc.jw();
+         if (SUPPORT_SITTABLE && this.npc.jw() instanceof Sittable) {
             ((Sittable)this.npc.jw()).setSitting(true);
-            return;
-        }
-        boolean bl2 = this.lastSyncedAt == null || this.lastSyncedAt.getWorld() != this.sittingAt.getWorld() || this.lastSyncedAt.distanceSquared(this.sittingAt) > 1.0E-8;
-        HashSet<UUID> hashSet = new HashSet<UUID>();
-        for (Player object : lc.r(this.npc.jw())) {
-            uUID = object.getUniqueId();
-            hashSet.add(uUID);
-            if (bl2 && this.syncedViewers.remove(uUID)) {
-                lc.sendSittingPacket(this.npc.jw(), this.sittingAt, object, false);
-            }
-            if (!this.syncedViewers.add(uUID)) continue;
-            lc.sendSittingPacket(this.npc.jw(), this.sittingAt, object, true);
-        }
-        for (UUID uUID2 : new HashSet<UUID>(this.syncedViewers)) {
-            if (hashSet.contains(uUID2)) continue;
-            uUID = Bukkit.getPlayer((UUID)uUID2);
-            if (uUID != null) {
-                lc.sendSittingPacket(this.npc.jw(), this.sittingAt, (Player)uUID, false);
-            }
-            this.syncedViewers.remove(uUID2);
-        }
-        this.lastSyncedAt = this.sittingAt.clone();
-    }
+         } else {
+            boolean var1 = this.lastSyncedAt == null
+               || this.lastSyncedAt.getWorld() != this.sittingAt.getWorld()
+               || this.lastSyncedAt.distanceSquared(this.sittingAt) > 1.0E-8;
+            HashSet var2 = new HashSet();
 
-    public void setSitting(Location location) {
-        if (location == null) {
-            if (this.npc.nv()) {
-                if (SUPPORT_SITTABLE && this.npc.jw() instanceof Sittable) {
-                    ((Sittable)this.npc.jw()).setSitting(false);
-                } else {
-                    this.removeSittingVehicle(this.npc.jw());
-                }
+            for (Player var4 : lc.r(this.npc.jw())) {
+               UUID var5 = var4.getUniqueId();
+               var2.add(var5);
+               if (var1 && this.syncedViewers.remove(var5)) {
+                  lc.sendSittingPacket(this.npc.jw(), this.sittingAt, var4, false);
+               }
+
+               if (this.syncedViewers.add(var5)) {
+                  lc.sendSittingPacket(this.npc.jw(), this.sittingAt, var4, true);
+               }
             }
-            this.sittingAt = null;
-            this.lastSyncedAt = null;
-            this.syncedViewers.clear();
-            return;
-        }
-        this.sittingAt = location.clone();
-    }
 
-    private void removeSittingVehicle(Entity entity) {
-        for (UUID uUID : new HashSet<UUID>(this.syncedViewers)) {
-            Player player = Bukkit.getPlayer((UUID)uUID);
-            if (player == null) continue;
-            lc.sendSittingPacket(entity, this.sittingAt, player, false);
-        }
-        lc.destroySittingVehicle(entity);
-    }
+            for (UUID var7 : new HashSet<>(this.syncedViewers)) {
+               if (!var2.contains(var7)) {
+                  Player var8 = Bukkit.getPlayer(var7);
+                  if (var8 != null) {
+                     lc.sendSittingPacket(this.npc.jw(), this.sittingAt, var8, false);
+                  }
 
-    static {
-        $e$0 = nL.h("sUGCRh2c7/w=", -578597427);
-        $e$1 = nL.h("4QkqMARhRdb0oqhS9IaYFPHZ92LJ+bswhlU=", -673274780);
-        SUPPORT_SITTABLE = true;
-        try {
-            Class.forName($e$1);
-        }
-        catch (ClassNotFoundException classNotFoundException) {
-            SUPPORT_SITTABLE = false;
-        }
-    }
+                  this.syncedViewers.remove(var7);
+               }
+            }
+
+            this.lastSyncedAt = this.sittingAt.clone();
+         }
+      }
+   }
+
+   public void setSitting(Location var1) {
+      if (var1 != null) {
+         this.sittingAt = var1.clone();
+      } else {
+         if (this.npc.nv()) {
+            if (SUPPORT_SITTABLE && this.npc.jw() instanceof Sittable) {
+               ((Sittable)this.npc.jw()).setSitting(false);
+            } else {
+               this.removeSittingVehicle(this.npc.jw());
+            }
+         }
+
+         this.sittingAt = null;
+         this.lastSyncedAt = null;
+         this.syncedViewers.clear();
+      }
+   }
+
+   private void removeSittingVehicle(Entity var1) {
+      for (UUID var3 : new HashSet<>(this.syncedViewers)) {
+         Player var4 = Bukkit.getPlayer(var3);
+         if (var4 != null) {
+            lc.sendSittingPacket(var1, this.sittingAt, var4, false);
+         }
+      }
+
+      lc.destroySittingVehicle(var1);
+   }
+
+   static {
+      try {
+         Class.forName($e$1);
+      } catch (ClassNotFoundException var1) {
+         SUPPORT_SITTABLE = false;
+      }
+   }
 }
-

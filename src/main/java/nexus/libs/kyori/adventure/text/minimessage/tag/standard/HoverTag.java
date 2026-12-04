@@ -1,14 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.NotNull
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.kyori.adventure.text.minimessage.tag.standard;
 
 import nexus.libs.kyori.adventure.key.Key;
-import nexus.libs.kyori.adventure.text.Component;
 import nexus.libs.kyori.adventure.text.event.HoverEvent;
 import nexus.libs.kyori.adventure.text.event.HoverEvent$Action;
 import nexus.libs.kyori.adventure.text.format.Style;
@@ -19,55 +11,51 @@ import nexus.libs.kyori.adventure.text.minimessage.internal.serializer.TokenEmit
 import nexus.libs.kyori.adventure.text.minimessage.tag.Tag;
 import nexus.libs.kyori.adventure.text.minimessage.tag.resolver.ArgumentQueue;
 import nexus.libs.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
-import nexus.libs.kyori.adventure.text.minimessage.tag.standard.HoverTag$ActionHandler;
-import nexus.libs.kyori.adventure.text.minimessage.tag.standard.HoverTag$ShowEntity;
-import nexus.libs.kyori.adventure.text.minimessage.tag.standard.HoverTag$ShowItem;
-import nexus.libs.kyori.adventure.text.minimessage.tag.standard.HoverTag$ShowText;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 final class HoverTag {
-    private static final String HOVER = "hover";
-    static final TagResolver RESOLVER = SerializableResolver.claimingStyle("hover", HoverTag::create, StyleClaim.claim("hover", Style::hoverEvent, HoverTag::emit));
+   private static final String HOVER = "hover";
+   static final TagResolver RESOLVER = SerializableResolver.claimingStyle(
+      "hover", HoverTag::create, StyleClaim.claim("hover", Style::hoverEvent, HoverTag::emit)
+   );
 
-    private HoverTag() {
-    }
+   private HoverTag() {
+   }
 
-    static Tag create(ArgumentQueue argumentQueue, Context context) {
-        String string = argumentQueue.popOr("Hover event requires an action as its first argument").value();
-        HoverEvent$Action<?> hoverEvent$Action = HoverEvent$Action.NAMES.value(string);
-        HoverTag$ActionHandler<?> hoverTag$ActionHandler = HoverTag.actionHandler(hoverEvent$Action);
-        if (hoverTag$ActionHandler == null) {
-            throw context.newException("Don't know how to turn '" + argumentQueue + "' into a hover event", argumentQueue);
-        }
-        return Tag.styling(HoverEvent.hoverEvent(hoverEvent$Action, hoverTag$ActionHandler.parse(argumentQueue, context)));
-    }
+   static Tag create(ArgumentQueue var0, Context var1) {
+      String var2 = var0.popOr("Hover event requires an action as its first argument").value();
+      HoverEvent$Action var3 = HoverEvent$Action.NAMES.value(var2);
+      HoverTag$ActionHandler var4 = actionHandler(var3);
+      if (var4 == null) {
+         throw var1.newException("Don't know how to turn '" + var0 + "' into a hover event", var0);
+      } else {
+         return Tag.styling(HoverEvent.hoverEvent(var3, var4.parse(var0, var1)));
+      }
+   }
 
-    static void emit(HoverEvent<?> hoverEvent, TokenEmitter tokenEmitter) {
-        HoverTag$ActionHandler<?> hoverTag$ActionHandler = HoverTag.actionHandler(hoverEvent.action());
-        tokenEmitter.tag(HOVER).argument(HoverEvent$Action.NAMES.key(hoverEvent.action()));
-        hoverTag$ActionHandler.emit(hoverEvent.value(), tokenEmitter);
-    }
+   static void emit(HoverEvent<?> var0, TokenEmitter var1) {
+      HoverTag$ActionHandler var2 = actionHandler(var0.action());
+      var1.tag("hover").argument(HoverEvent$Action.NAMES.key(var0.action()));
+      var2.emit(var0.value(), var1);
+   }
 
-    @Nullable
-    static <V> HoverTag$ActionHandler<V> actionHandler(HoverEvent$Action<V> hoverEvent$Action) {
-        HoverTag$ActionHandler<Component> hoverTag$ActionHandler = null;
-        if (hoverEvent$Action == HoverEvent$Action.SHOW_TEXT) {
-            hoverTag$ActionHandler = HoverTag$ShowText.access$000();
-        } else if (hoverEvent$Action == HoverEvent$Action.SHOW_ITEM) {
-            hoverTag$ActionHandler = HoverTag$ShowItem.access$100();
-        } else if (hoverEvent$Action == HoverEvent$Action.SHOW_ENTITY) {
-            hoverTag$ActionHandler = HoverTag$ShowEntity.INSTANCE;
-        }
-        return hoverTag$ActionHandler;
-    }
+   @Nullable
+   static <V> HoverTag$ActionHandler<V> actionHandler(HoverEvent$Action<V> var0) {
+      Object var1 = null;
+      if (var0 == HoverEvent$Action.SHOW_TEXT) {
+         var1 = HoverTag$ShowText.access$000();
+      } else if (var0 == HoverEvent$Action.SHOW_ITEM) {
+         var1 = HoverTag$ShowItem.access$100();
+      } else if (var0 == HoverEvent$Action.SHOW_ENTITY) {
+         var1 = HoverTag$ShowEntity.INSTANCE;
+      }
 
-    @NotNull
-    static String compactAsString(@NotNull Key key) {
-        if (key.namespace().equals("minecraft")) {
-            return key.value();
-        }
-        return key.asString();
-    }
+      return (HoverTag$ActionHandler<V>)var1;
+   }
+
+   @NotNull
+   static String compactAsString(@NotNull Key var0) {
+      return var0.namespace().equals("minecraft") ? var0.value() : var0.asString();
+   }
 }
-

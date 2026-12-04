@@ -1,40 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.Statistic
- *  org.bukkit.entity.AreaEffectCloud
- *  org.bukkit.entity.Entity
- *  org.bukkit.entity.EntityType
- *  org.bukkit.entity.EvokerFangs
- *  org.bukkit.entity.Mob
- *  org.bukkit.entity.Player
- *  org.bukkit.entity.Projectile
- *  org.bukkit.entity.TNTPrimed
- *  org.bukkit.event.EventHandler
- *  org.bukkit.event.EventPriority
- *  org.bukkit.event.Listener
- *  org.bukkit.event.entity.EntityDamageByEntityEvent
- *  org.bukkit.event.entity.EntityTargetLivingEntityEvent
- *  org.bukkit.event.entity.PlayerDeathEvent
- *  org.bukkit.event.player.PlayerChangedWorldEvent
- *  org.bukkit.event.player.PlayerInteractEntityEvent
- *  org.bukkit.event.player.PlayerJoinEvent
- *  org.bukkit.event.player.PlayerQuitEvent
- *  org.bukkit.event.world.WorldUnloadEvent
- *  org.bukkit.inventory.EquipmentSlot
- *  org.bukkit.projectiles.ProjectileSource
- */
 package com.sheldera.practicebot.x;
 
 import com.sheldera.practicebot.PracticeBotPlugin;
-import com.sheldera.practicebot.x.nM;
-import com.sheldera.practicebot.x.nN;
-import com.sheldera.practicebot.x.nY;
-import com.sheldera.practicebot.x.oi;
-import com.sheldera.practicebot.x.ud;
-import com.sheldera.practicebot.x.uj;
-import com.sheldera.practicebot.x.uk;
 import org.bukkit.Statistic;
 import org.bukkit.entity.AreaEffectCloud;
 import org.bukkit.entity.Entity;
@@ -56,281 +22,257 @@ import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.event.world.WorldUnloadEvent;
 import org.bukkit.inventory.EquipmentSlot;
-import org.bukkit.projectiles.ProjectileSource;
 
-public class tI
-implements Listener {
-    private final PracticeBotPlugin dlq;
+public class tI implements Listener {
+   private final PracticeBotPlugin dlq;
 
-    public tI(PracticeBotPlugin practiceBotPlugin) {
-        this.dlq = practiceBotPlugin;
-    }
+   public tI(PracticeBotPlugin var1) {
+      this.dlq = var1;
+   }
 
-    @EventHandler(priority=EventPriority.LOWEST, ignoreCancelled=true)
-    public void onMobTargetsPracticeBot(EntityTargetLivingEntityEvent entityTargetLivingEntityEvent) {
-        if (!(entityTargetLivingEntityEvent.getEntity() instanceof Mob) || !this.aq((Entity)entityTargetLivingEntityEvent.getTarget())) {
-            return;
-        }
-        entityTargetLivingEntityEvent.setCancelled(true);
-    }
+   @EventHandler(
+      priority = EventPriority.LOWEST,
+      ignoreCancelled = true
+   )
+   public void onMobTargetsPracticeBot(EntityTargetLivingEntityEvent var1) {
+      if (var1.getEntity() instanceof Mob && this.aq(var1.getTarget())) {
+         var1.setCancelled(true);
+      }
+   }
 
-    @EventHandler(priority=EventPriority.LOWEST, ignoreCancelled=true)
-    public void onMobDamagesPracticeBot(EntityDamageByEntityEvent entityDamageByEntityEvent) {
-        if (!this.aq(entityDamageByEntityEvent.getEntity())) {
-            return;
-        }
-        if (this.ar(entityDamageByEntityEvent.getDamager()) == null) {
-            return;
-        }
-        entityDamageByEntityEvent.setCancelled(true);
-        entityDamageByEntityEvent.setDamage(0.0);
-    }
+   @EventHandler(
+      priority = EventPriority.LOWEST,
+      ignoreCancelled = true
+   )
+   public void onMobDamagesPracticeBot(EntityDamageByEntityEvent var1) {
+      if (this.aq(var1.getEntity())) {
+         if (this.ar(var1.getDamager()) != null) {
+            var1.setCancelled(true);
+            var1.setDamage(0.0);
+         }
+      }
+   }
 
-    private boolean aq(Entity entity) {
-        if (entity == null || !this.dlq.Br() || !uk.Oa().f(entity)) {
-            return false;
-        }
-        ud ud2 = uk.Oa().at(entity);
-        return ud2 != null && this.dlq.BE().g(ud2);
-    }
+   private boolean aq(Entity var1) {
+      if (var1 != null && this.dlq.Br() && uk.Oa().f(var1)) {
+         ud var2 = uk.Oa().at(var1);
+         return var2 != null && this.dlq.BE().g(var2);
+      } else {
+         return false;
+      }
+   }
 
-    private Mob ar(Entity entity) {
-        Projectile projectile;
-        ProjectileSource projectileSource;
-        if (entity instanceof Mob) {
-            Mob mob = (Mob)entity;
-            return mob;
-        }
-        if (entity instanceof Projectile && (projectileSource = (projectile = (Projectile)entity).getShooter()) instanceof Mob) {
-            Mob mob = (Mob)projectileSource;
-            return mob;
-        }
-        if (entity instanceof AreaEffectCloud && (projectileSource = (projectile = (AreaEffectCloud)entity).getSource()) instanceof Mob) {
-            Mob mob = (Mob)projectileSource;
-            return mob;
-        }
-        if (entity instanceof TNTPrimed && (projectileSource = (projectile = (TNTPrimed)entity).getSource()) instanceof Mob) {
-            Mob mob = (Mob)projectileSource;
-            return mob;
-        }
-        if (entity instanceof EvokerFangs && (projectileSource = (projectile = (EvokerFangs)entity).getOwner()) instanceof Mob) {
-            Mob mob = (Mob)projectileSource;
-            return mob;
-        }
-        return null;
-    }
+   private Mob ar(Entity var1) {
+      if (var1 instanceof Mob var8) {
+         return var8;
+      } else if (var1 instanceof Projectile var2 && var2.getShooter() instanceof Mob var11) {
+         return var11;
+      } else if (var1 instanceof AreaEffectCloud var5 && var5.getSource() instanceof Mob var10) {
+         return var10;
+      } else if (var1 instanceof TNTPrimed var6 && var6.getSource() instanceof Mob var9) {
+         return var9;
+      } else {
+         return var1 instanceof EvokerFangs var7 && var7.getOwner() instanceof Mob var3 ? var3 : null;
+      }
+   }
 
-    @EventHandler
-    public void onJoin(PlayerJoinEvent playerJoinEvent) {
-        if (!this.dlq.Br()) {
-            return;
-        }
-        this.dlq.BE().aw(playerJoinEvent.getPlayer());
-        this.dlq.BD().c(() -> this.dlq.BE().Ct(), 1L);
-        this.dlq.BD().c(() -> this.dlq.BE().Ct(), 20L);
-    }
+   @EventHandler
+   public void onJoin(PlayerJoinEvent var1) {
+      if (this.dlq.Br()) {
+         this.dlq.BE().aw(var1.getPlayer());
+         this.dlq.BD().c(() -> this.dlq.BE().Ct(), 1L);
+         this.dlq.BD().c(() -> this.dlq.BE().Ct(), 20L);
+      }
+   }
 
-    @EventHandler
-    public void onQuit(PlayerQuitEvent playerQuitEvent) {
-        if (!this.dlq.Br()) {
-            return;
-        }
-        Player player = playerQuitEvent.getPlayer();
-        ud ud2 = this.dlq.BE().au(player);
-        if (ud2 != null) {
-            this.dlq.BE().a(ud2, oi.OWNER_QUIT);
-        }
-        this.dlq.BE().a(player.getUniqueId(), oi.TARGET_QUIT);
-        this.dlq.Bv().am(player.getUniqueId());
-        this.dlq.BQ().remove(player.getUniqueId());
-        this.dlq.BS().remove(player.getUniqueId());
-    }
+   @EventHandler
+   public void onQuit(PlayerQuitEvent var1) {
+      if (this.dlq.Br()) {
+         Player var2 = var1.getPlayer();
+         ud var3 = this.dlq.BE().au(var2);
+         if (var3 != null) {
+            this.dlq.BE().a(var3, oi.OWNER_QUIT);
+         }
 
-    @EventHandler(priority=EventPriority.MONITOR)
-    public void onPlayerChangedWorld(PlayerChangedWorldEvent playerChangedWorldEvent) {
-        if (!this.dlq.Bf() || !this.dlq.Br()) {
-            return;
-        }
-        this.dlq.BE().x(playerChangedWorldEvent.getPlayer().getUniqueId());
-    }
+         this.dlq.BE().a(var2.getUniqueId(), oi.TARGET_QUIT);
+         this.dlq.Bv().am(var2.getUniqueId());
+         this.dlq.BQ().remove(var2.getUniqueId());
+         this.dlq.BS().remove(var2.getUniqueId());
+      }
+   }
 
-    @EventHandler(priority=EventPriority.LOWEST)
-    public void onPlayerInteractEntity(PlayerInteractEntityEvent playerInteractEntityEvent) {
-        boolean bl2;
-        if (!this.dlq.Bf()) {
-            return;
-        }
-        if (!this.dlq.Br()) {
-            return;
-        }
-        if (playerInteractEntityEvent.getHand() != EquipmentSlot.HAND) {
-            return;
-        }
-        if (!uk.Oa().f(playerInteractEntityEvent.getRightClicked())) {
-            return;
-        }
-        ud ud2 = uk.Oa().at(playerInteractEntityEvent.getRightClicked());
-        if (ud2 == null || !ud2.o(nM.class)) {
-            return;
-        }
-        Player player = playerInteractEntityEvent.getPlayer();
-        if (!player.isSneaking()) {
-            return;
-        }
-        nM nM2 = ud2.ah(nM.class);
-        if (nM2 == null) {
-            return;
-        }
-        if (nM2.tL()) {
-            playerInteractEntityEvent.setCancelled(true);
-            this.dlq.BD().c((Entity)player, () -> {
-                try {
-                    player.clearActiveItem();
-                }
-                catch (Exception exception) {
-                    // empty catch block
-                }
-            });
-            this.dlq.BL().a(player, ud2);
-            return;
-        }
-        if (this.dlq.BE().l(ud2)) {
-            playerInteractEntityEvent.setCancelled(true);
-            this.dlq.BD().c((Entity)player, () -> {
-                try {
-                    player.clearActiveItem();
-                }
-                catch (Exception exception) {
-                    // empty catch block
-                }
-            });
-            return;
-        }
-        playerInteractEntityEvent.setCancelled(true);
-        this.dlq.BD().c((Entity)player, () -> {
-            try {
-                player.clearActiveItem();
+   @EventHandler(
+      priority = EventPriority.MONITOR
+   )
+   public void onPlayerChangedWorld(PlayerChangedWorldEvent var1) {
+      if (this.dlq.Bf() && this.dlq.Br()) {
+         this.dlq.BE().x(var1.getPlayer().getUniqueId());
+      }
+   }
+
+   @EventHandler(
+      priority = EventPriority.LOWEST
+   )
+   public void onPlayerInteractEntity(PlayerInteractEntityEvent var1) {
+      if (this.dlq.Bf()) {
+         if (this.dlq.Br()) {
+            if (var1.getHand() == EquipmentSlot.HAND) {
+               if (uk.Oa().f(var1.getRightClicked())) {
+                  ud var2 = uk.Oa().at(var1.getRightClicked());
+                  if (var2 != null && var2.o(nM.class)) {
+                     Player var3 = var1.getPlayer();
+                     if (var3.isSneaking()) {
+                        nM var4 = var2.ah(nM.class);
+                        if (var4 != null) {
+                           if (var4.tL()) {
+                              var1.setCancelled(true);
+                              this.dlq.BD().c(var3, () -> {
+                                 try {
+                                    var3.clearActiveItem();
+                                 } catch (Exception var2x) {
+                                 }
+                              });
+                              this.dlq.BL().a(var3, var2);
+                           } else if (this.dlq.BE().l(var2)) {
+                              var1.setCancelled(true);
+                              this.dlq.BD().c(var3, () -> {
+                                 try {
+                                    var3.clearActiveItem();
+                                 } catch (Exception var2x) {
+                                 }
+                              });
+                           } else {
+                              var1.setCancelled(true);
+                              this.dlq.BD().c(var3, () -> {
+                                 try {
+                                    var3.clearActiveItem();
+                                 } catch (Exception var2x) {
+                                 }
+                              });
+                              if (!var4.vX()) {
+                                 var3.sendMessage(nY.cK("bot-gui-disabled"));
+                              } else {
+                                 boolean var5 = var4.ai(var3);
+                                 boolean var6 = var3.hasPermission(this.dlq.Bs().yJ()) || var3.isOp();
+                                 if (!var5 && !var6) {
+                                    var3.sendMessage(nY.cK("not-your-bot"));
+                                 } else {
+                                    if (var4.tp() == nN.CPVP) {
+                                       this.dlq.BD().c(var3, () -> this.dlq.Bw().a(var3, var2, var4));
+                                    } else if (var4.tp() == nN.MACE) {
+                                       this.dlq.BD().c(var3, () -> this.dlq.By().a(var3, var2, var4));
+                                    } else if (var4.tp() == nN.CART && this.dlq.BA() != null) {
+                                       this.dlq.BD().c(var3, () -> this.dlq.BA().a(var3, var2, var4));
+                                    } else if (var4.tp() == nN.UHC && this.dlq.BC() != null) {
+                                       this.dlq.BD().c(var3, () -> this.dlq.BC().a(var3, var2, var4));
+                                    } else {
+                                       this.dlq.BD().c(var3, () -> this.dlq.BH().b(var3, var2, var4));
+                                    }
+                                 }
+                              }
+                           }
+                        }
+                     }
+                  }
+               }
             }
-            catch (Exception exception) {
-                // empty catch block
-            }
-        });
-        if (!nM2.vX()) {
-            player.sendMessage(nY.cK("bot-gui-disabled"));
-            return;
-        }
-        boolean bl3 = nM2.ai(player);
-        boolean bl4 = bl2 = player.hasPermission(this.dlq.Bs().yJ()) || player.isOp();
-        if (!bl3 && !bl2) {
-            player.sendMessage(nY.cK("not-your-bot"));
-            return;
-        }
-        if (nM2.tp() == nN.CPVP) {
-            this.dlq.BD().c((Entity)player, () -> this.dlq.Bw().a(player, ud2, nM2));
-        } else if (nM2.tp() == nN.MACE) {
-            this.dlq.BD().c((Entity)player, () -> this.dlq.By().a(player, ud2, nM2));
-        } else if (nM2.tp() == nN.CART && this.dlq.BA() != null) {
-            this.dlq.BD().c((Entity)player, () -> this.dlq.BA().a(player, ud2, nM2));
-        } else if (nM2.tp() == nN.UHC && this.dlq.BC() != null) {
-            this.dlq.BD().c((Entity)player, () -> this.dlq.BC().a(player, ud2, nM2));
-        } else {
-            this.dlq.BD().c((Entity)player, () -> this.dlq.BH().b(player, ud2, nM2));
-        }
-    }
+         }
+      }
+   }
 
-    @EventHandler(priority=EventPriority.HIGHEST)
-    public void onPlayerDeath(PlayerDeathEvent playerDeathEvent) {
-        if (!this.dlq.Bf()) {
-            return;
-        }
-        if (!this.dlq.Br()) {
-            return;
-        }
-        Player player = playerDeathEvent.getEntity();
-        if (uk.Oa().f((Entity)player)) {
-            playerDeathEvent.setDeathMessage(null);
-            playerDeathEvent.setDroppedExp(0);
-            playerDeathEvent.getDrops().clear();
-            playerDeathEvent.setKeepInventory(true);
-            playerDeathEvent.setKeepLevel(true);
-            Player player2 = player.getKiller();
-            if (player2 != null && !uk.Oa().f((Entity)player2)) {
-                this.aS(player2);
-            }
-            ud ud2 = uk.Oa().at((Entity)player);
-            uj.a(this.dlq, ud2, player.getLocation().clone(), player2 == null ? null : player2.getUniqueId());
-            return;
-        }
-        Player player3 = player.getKiller();
-        if (player3 != null && uk.Oa().f((Entity)player3)) {
-            ud ud3 = uk.Oa().at((Entity)player3);
-            if (ud3 == null || !this.dlq.BE().e(ud3)) {
-                return;
-            }
-            playerDeathEvent.setDeathMessage(null);
-            nM nM2 = ud3.ah(nM.class);
-            this.dlq.BN().i(ud3, player.getUniqueId());
-            if (nM2 != null && this.dlq.BM() != null) {
-                this.dlq.BM().r(ud3, player, nM2);
-            }
-            if (this.dlq.BE().l(ud3) && nM2 != null && nM2.aj(player)) {
-                this.dlq.BE().b(ud3, player);
-            }
-            if (this.dlq.Bs().xJ() && ud3.o(nM.class) && nM2 != null && nM2.ai(player)) {
-                this.dlq.BE().a(ud3, oi.OWNER_DEATH);
-                player.sendMessage(nY.cK("bot-despawned-owner-death"));
-            }
-            this.aT(player);
-        }
-    }
+   @EventHandler(
+      priority = EventPriority.HIGHEST
+   )
+   public void onPlayerDeath(PlayerDeathEvent var1) {
+      if (this.dlq.Bf()) {
+         if (this.dlq.Br()) {
+            Player var2 = var1.getEntity();
+            if (uk.Oa().f(var2)) {
+               var1.setDeathMessage(null);
+               var1.setDroppedExp(0);
+               var1.getDrops().clear();
+               var1.setKeepInventory(true);
+               var1.setKeepLevel(true);
+               Player var6 = var2.getKiller();
+               if (var6 != null && !uk.Oa().f(var6)) {
+                  this.aS(var6);
+               }
 
-    @EventHandler(priority=EventPriority.MONITOR)
-    public void onWorldUnload(WorldUnloadEvent worldUnloadEvent) {
-        if (!this.dlq.Bf()) {
-            return;
-        }
-        if (!this.dlq.Br()) {
-            return;
-        }
-        this.dlq.BE().a(worldUnloadEvent.getWorld(), oi.WORLD_UNLOAD);
-    }
+               ud var7 = uk.Oa().at(var2);
+               uj.a(this.dlq, var7, var2.getLocation().clone(), var6 == null ? null : var6.getUniqueId());
+            } else {
+               Player var3 = var2.getKiller();
+               if (var3 != null && uk.Oa().f(var3)) {
+                  ud var4 = uk.Oa().at(var3);
+                  if (var4 == null || !this.dlq.BE().e(var4)) {
+                     return;
+                  }
 
-    private void aS(Player player) {
-        this.dlq.BD().b((Entity)player, () -> {
-            this.a(player, Statistic.PLAYER_KILLS);
-            this.a(player, Statistic.KILL_ENTITY, EntityType.PLAYER);
-        }, 1L);
-    }
+                  var1.setDeathMessage(null);
+                  nM var5 = var4.ah(nM.class);
+                  this.dlq.BN().i(var4, var2.getUniqueId());
+                  if (var5 != null && this.dlq.BM() != null) {
+                     this.dlq.BM().r(var4, var2, var5);
+                  }
 
-    private void aT(Player player) {
-        this.dlq.BD().b((Entity)player, () -> {
-            this.a(player, Statistic.DEATHS);
-            this.a(player, Statistic.ENTITY_KILLED_BY, EntityType.PLAYER);
-        }, 1L);
-    }
+                  if (this.dlq.BE().l(var4) && var5 != null && var5.aj(var2)) {
+                     this.dlq.BE().b(var4, var2);
+                  }
 
-    private void a(Player player, Statistic statistic) {
-        try {
-            int n2 = player.getStatistic(statistic);
-            if (n2 > 0) {
-                player.setStatistic(statistic, n2 - 1);
+                  if (this.dlq.Bs().xJ() && var4.o(nM.class) && var5 != null && var5.ai(var2)) {
+                     this.dlq.BE().a(var4, oi.OWNER_DEATH);
+                     var2.sendMessage(nY.cK("bot-despawned-owner-death"));
+                  }
+
+                  this.aT(var2);
+               }
             }
-        }
-        catch (Exception exception) {
-            // empty catch block
-        }
-    }
+         }
+      }
+   }
 
-    private void a(Player player, Statistic statistic, EntityType entityType) {
-        try {
-            int n2 = player.getStatistic(statistic, entityType);
-            if (n2 > 0) {
-                player.setStatistic(statistic, entityType, n2 - 1);
-            }
-        }
-        catch (Exception exception) {
-            // empty catch block
-        }
-    }
+   @EventHandler(
+      priority = EventPriority.MONITOR
+   )
+   public void onWorldUnload(WorldUnloadEvent var1) {
+      if (this.dlq.Bf()) {
+         if (this.dlq.Br()) {
+            this.dlq.BE().a(var1.getWorld(), oi.WORLD_UNLOAD);
+         }
+      }
+   }
+
+   private void aS(Player var1) {
+      this.dlq.BD().b(var1, () -> {
+         this.a(var1, Statistic.PLAYER_KILLS);
+         this.a(var1, Statistic.KILL_ENTITY, EntityType.PLAYER);
+      }, 1L);
+   }
+
+   private void aT(Player var1) {
+      this.dlq.BD().b(var1, () -> {
+         this.a(var1, Statistic.DEATHS);
+         this.a(var1, Statistic.ENTITY_KILLED_BY, EntityType.PLAYER);
+      }, 1L);
+   }
+
+   private void a(Player var1, Statistic var2) {
+      try {
+         int var3 = var1.getStatistic(var2);
+         if (var3 > 0) {
+            var1.setStatistic(var2, var3 - 1);
+         }
+      } catch (Exception var4) {
+      }
+   }
+
+   private void a(Player var1, Statistic var2, EntityType var3) {
+      try {
+         int var4 = var1.getStatistic(var2, var3);
+         if (var4 > 0) {
+            var1.setStatistic(var2, var3, var4 - 1);
+         }
+      } catch (Exception var5) {
+      }
+   }
 }
-

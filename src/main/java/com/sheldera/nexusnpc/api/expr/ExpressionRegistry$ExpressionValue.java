@@ -1,74 +1,56 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.google.common.primitives.Doubles
- */
 package com.sheldera.nexusnpc.api.expr;
 
 import com.google.common.primitives.Doubles;
-import com.sheldera.nexusnpc.api.expr.CompiledExpression;
-import com.sheldera.nexusnpc.api.expr.ExpressionScope;
 
 public class ExpressionRegistry$ExpressionValue {
-    private final CompiledExpression aAM;
-    private final Object aAN;
+   private final CompiledExpression aAM;
+   private final Object aAN;
 
-    ExpressionRegistry$ExpressionValue(CompiledExpression compiledExpression) {
-        this.aAM = compiledExpression;
-        this.aAN = null;
-    }
+   ExpressionRegistry$ExpressionValue(CompiledExpression var1) {
+      this.aAM = var1;
+      this.aAN = null;
+   }
 
-    ExpressionRegistry$ExpressionValue(Object object) {
-        this.aAM = null;
-        this.aAN = object;
-    }
+   ExpressionRegistry$ExpressionValue(Object var1) {
+      this.aAM = null;
+      this.aAN = var1;
+   }
 
-    public Object a(ExpressionScope expressionScope) {
-        if (this.aAM != null) {
-            return this.aAM.a(expressionScope);
-        }
-        return this.aAN;
-    }
+   public Object a(ExpressionScope var1) {
+      return this.aAM != null ? this.aAM.a(var1) : this.aAN;
+   }
 
-    public boolean b(ExpressionScope expressionScope) {
-        if (this.aAM != null) {
-            return this.aAM.b(expressionScope);
-        }
-        if (this.aAN instanceof Boolean) {
-            return (Boolean)this.aAN;
-        }
-        if (this.aAN instanceof Number) {
-            return ((Number)this.aAN).doubleValue() != 0.0;
-        }
-        if (this.aAN instanceof String) {
-            return Boolean.parseBoolean((String)this.aAN) || !((String)this.aAN).isEmpty();
-        }
-        return this.aAN != null;
-    }
+   public boolean b(ExpressionScope var1) {
+      if (this.aAM != null) {
+         return this.aAM.b(var1);
+      } else if (this.aAN instanceof Boolean) {
+         return (Boolean)this.aAN;
+      } else if (this.aAN instanceof Number) {
+         return ((Number)this.aAN).doubleValue() != 0.0;
+      } else {
+         return !(this.aAN instanceof String) ? this.aAN != null : Boolean.parseBoolean((String)this.aAN) || !((String)this.aAN).isEmpty();
+      }
+   }
 
-    public double c(ExpressionScope expressionScope) {
-        if (this.aAM != null) {
-            return this.aAM.c(expressionScope);
-        }
-        if (this.aAN instanceof Number) {
-            return ((Number)this.aAN).doubleValue();
-        }
-        if (this.aAN instanceof String) {
-            return Doubles.tryParse((String)this.aAN.toString());
-        }
-        return 0.0;
-    }
+   public double c(ExpressionScope var1) {
+      if (this.aAM != null) {
+         return this.aAM.c(var1);
+      } else if (this.aAN instanceof Number) {
+         return ((Number)this.aAN).doubleValue();
+      } else {
+         return this.aAN instanceof String ? Doubles.tryParse(this.aAN.toString()) : 0.0;
+      }
+   }
 
-    public String d(ExpressionScope expressionScope) {
-        if (this.aAM != null) {
-            return this.aAM.d(expressionScope);
-        }
-        return this.aAN == null ? "" : this.aAN.toString();
-    }
+   public String d(ExpressionScope var1) {
+      if (this.aAM != null) {
+         return this.aAM.d(var1);
+      } else {
+         return this.aAN == null ? "" : this.aAN.toString();
+      }
+   }
 
-    public boolean lP() {
-        return this.aAM != null;
-    }
+   public boolean lP() {
+      return this.aAM != null;
+   }
 }
-

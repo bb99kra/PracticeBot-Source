@@ -1,101 +1,66 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.sheldera.practicebot.x.bA$com.sheldera.practicebot.x.bD
- */
 package com.sheldera.practicebot.x;
 
-import com.sheldera.practicebot.x.aY;
-import com.sheldera.practicebot.x.bA;
-import com.sheldera.practicebot.x.bC;
-import com.sheldera.practicebot.x.bM;
 import java.util.List;
 
 public class bA<T, R> {
-    private final int hI;
-    private final bM<T, R> hJ;
-    private int fh;
-    private final long[] hK;
-    private long[] fj;
-    private long[] fk;
-    private final bD hL;
+   private final int hI;
+   private final bM<T, R> hJ;
+   private int fh;
+   private final long[] hK;
+   private long[] fj;
+   private long[] fk;
+   private final bD<T, R> hL;
 
-    bA(int n2, bM<T, R> bM2) {
-        this.hI = n2;
-        this.hK = new long[n2];
-        this.hJ = bM2;
-        this.hL = new com.sheldera.practicebot.x.bD(this, null);
-    }
+   bA(int var1, bM<T, R> var2) {
+      this.hI = var1;
+      this.hK = new long[var1];
+      this.hJ = var2;
+      this.hL = new bD(this, null);
+   }
 
-    List<R> a(aY aY2, long[] lArray, long[] lArray2, int n2) {
-        this.hJ.clear();
-        this.fj = lArray;
-        this.fk = lArray2;
-        this.fh = n2;
-        this.a(aY2);
-        return this.hJ;
-    }
+   List<R> a(aY var1, long[] var2, long[] var3, int var4) {
+      this.hJ.clear();
+      this.fj = var2;
+      this.fk = var3;
+      this.fh = var4;
+      this.a(var1);
+      return this.hJ;
+   }
 
-    private void a(aY aY2) {
-        int n2;
-        long l2 = 1L << aY2.bM();
-        long l3 = -1L << aY2.bM();
-        long l4 = 0L;
-        long l5 = 0L;
-        if (l2 >= 0L) {
-            for (n2 = 0; n2 < this.hK.length; ++n2) {
-                l4 <<= 1;
-                l5 <<= 1;
-                long l6 = (this.hK[n2] | l2) & l3;
-                if (this.fj[n2] >= l6) {
-                    l4 |= 1L;
-                }
-                if (this.fk[n2] < l6) continue;
-                l5 |= 1L;
+   private void a(aY var1) {
+      long var2 = 1L << var1.bM();
+      long var4 = -1L << var1.bM();
+      long var6 = 0L;
+      long var8 = 0L;
+      if (var2 >= 0L) {
+         for (int var10 = 0; var10 < this.hK.length; var10++) {
+            var6 <<= 1;
+            var8 <<= 1;
+            long var11 = (this.hK[var10] | var2) & var4;
+            if (this.fj[var10] >= var11) {
+               var6 |= 1L;
             }
-        } else {
-            for (n2 = 0; n2 < this.hK.length; ++n2) {
-                l4 <<= 1;
-                l5 <<= 1;
-                if (this.fj[n2] < 0L) {
-                    l5 |= 1L;
-                }
-                if (this.fk[n2] >= 0L) continue;
-                l4 |= 1L;
+
+            if (this.fk[var10] >= var11) {
+               var8 |= 1L;
             }
-        }
-        bC bC2 = this.hL.cS();
-        bC2.a(aY2, l4, l5);
-        this.hL.cT();
-    }
+         }
+      } else {
+         for (int var13 = 0; var13 < this.hK.length; var13++) {
+            var6 <<= 1;
+            var8 <<= 1;
+            if (this.fj[var13] < 0L) {
+               var8 |= 1L;
+            }
 
-    static /* synthetic */ int a(bA bA2) {
-        return bA2.hI;
-    }
+            if (this.fk[var13] < 0L) {
+               var6 |= 1L;
+            }
+         }
+      }
 
-    static /* synthetic */ bM b(bA bA2) {
-        return bA2.hJ;
-    }
-
-    static /* synthetic */ long[] c(bA bA2) {
-        return bA2.hK;
-    }
-
-    static /* synthetic */ void a(bA bA2, aY aY2) {
-        bA2.a(aY2);
-    }
-
-    static /* synthetic */ long[] d(bA bA2) {
-        return bA2.fj;
-    }
-
-    static /* synthetic */ long[] e(bA bA2) {
-        return bA2.fk;
-    }
-
-    static /* synthetic */ int f(bA bA2) {
-        return bA2.fh;
-    }
+      bC var14 = this.hL.cS();
+      var14.a(var1, var6, var8);
+      this.hL.cT();
+   }
 }
-

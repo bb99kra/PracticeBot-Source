@@ -1,104 +1,95 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.NotNull
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.kyori.adventure.util;
 
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Map.Entry;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
-import nexus.libs.kyori.adventure.util.InheritanceAwareMap;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-final class InheritanceAwareMapImpl<C, V>
-implements InheritanceAwareMap<C, V> {
-    private static final Object NONE = new Object();
-    static final InheritanceAwareMapImpl EMPTY = new InheritanceAwareMapImpl(false, Collections.emptyMap());
-    private final Map<Class<? extends C>, V> declaredValues;
-    private final boolean strict;
-    private final transient ConcurrentMap<Class<? extends C>, Object> cache = new ConcurrentHashMap<Class<? extends C>, Object>();
+final class InheritanceAwareMapImpl<C, V> implements InheritanceAwareMap<C, V> {
+   private static final Object NONE = new Object();
+   static final InheritanceAwareMapImpl EMPTY = new InheritanceAwareMapImpl(false, Collections.emptyMap());
+   private final Map<Class<? extends C>, V> declaredValues;
+   private final boolean strict;
+   private final transient ConcurrentMap<Class<? extends C>, Object> cache = new ConcurrentHashMap<>();
 
-    InheritanceAwareMapImpl(boolean bl2, Map<Class<? extends C>, V> map) {
-        this.strict = bl2;
-        this.declaredValues = map;
-    }
+   InheritanceAwareMapImpl(boolean var1, Map<Class<? extends C>, V> var2) {
+      this.strict = var1;
+      this.declaredValues = var2;
+   }
 
-    @Override
-    public boolean containsKey(@NotNull Class<? extends C> clazz) {
-        return this.get(clazz) != null;
-    }
+   @Override
+   public boolean containsKey(@NotNull Class<? extends C> var1) {
+      return this.get(var1) != null;
+   }
 
-    @Override
-    @Nullable
-    public V get(@NotNull Class<? extends C> clazz2) {
-        Object object = this.cache.computeIfAbsent(clazz2, clazz -> {
-            V v2 = this.declaredValues.get(clazz);
-            if (v2 != null) {
-                return v2;
+   @Nullable
+   @Override
+   public V get(@NotNull Class<? extends C> var1) {
+      Object var2 = this.cache.computeIfAbsent(var1, var1x -> {
+         Object var2x = this.declaredValues.get(var1x);
+         if (var2x != null) {
+            return var2x;
+         } else {
+            for (Entry var4 : this.declaredValues.entrySet()) {
+               if (((Class)var4.getKey()).isAssignableFrom((Class<?>)var1x)) {
+                  return var4.getValue();
+               }
             }
-            for (Map.Entry<Class<C>, V> entry : this.declaredValues.entrySet()) {
-                if (!entry.getKey().isAssignableFrom((Class<?>)clazz)) continue;
-                return entry.getValue();
-            }
+
             return NONE;
-        });
-        return (V)(object == NONE ? null : object);
-    }
+         }
+      });
+      return (V)(var2 == NONE ? null : var2);
+   }
 
-    @Override
-    @NotNull
-    public InheritanceAwareMap<C, V> with(@NotNull Class<? extends C> clazz, @NotNull V v2) {
-        if (Objects.equals(this.declaredValues.get(clazz), v2)) {
-            return this;
-        }
-        if (this.strict) {
-            InheritanceAwareMapImpl.validateNoneInHierarchy(clazz, this.declaredValues);
-        }
-        LinkedHashMap<Class<C>, V> linkedHashMap = new LinkedHashMap<Class<C>, V>(this.declaredValues);
-        linkedHashMap.put(clazz, v2);
-        return new InheritanceAwareMapImpl<C, V>(this.strict, Collections.unmodifiableMap(linkedHashMap));
-    }
+   @NotNull
+   @Override
+   public InheritanceAwareMap<C, V> with(@NotNull Class<? extends C> var1, @NotNull V var2) {
+      if (Objects.equals(this.declaredValues.get(var1), var2)) {
+         return this;
+      } else {
+         if (this.strict) {
+            validateNoneInHierarchy(var1, this.declaredValues);
+         }
 
-    @Override
-    @NotNull
-    public InheritanceAwareMap<C, V> without(@NotNull Class<? extends C> clazz) {
-        if (!this.declaredValues.containsKey(clazz)) {
-            return this;
-        }
-        LinkedHashMap<Class<C>, V> linkedHashMap = new LinkedHashMap<Class<C>, V>(this.declaredValues);
-        linkedHashMap.remove(clazz);
-        return new InheritanceAwareMapImpl<C, V>(this.strict, Collections.unmodifiableMap(linkedHashMap));
-    }
+         LinkedHashMap var3 = new LinkedHashMap<>(this.declaredValues);
+         var3.put(var1, var2);
+         return new InheritanceAwareMapImpl<>(this.strict, Collections.unmodifiableMap(var3));
+      }
+   }
 
-    private static void validateNoneInHierarchy(Class<?> clazz, Map<? extends Class<?>, ?> map) {
-        for (Class<?> clazz2 : map.keySet()) {
-            InheritanceAwareMapImpl.testHierarchy(clazz2, clazz);
-        }
-    }
+   @NotNull
+   @Override
+   public InheritanceAwareMap<C, V> without(@NotNull Class<? extends C> var1) {
+      if (!this.declaredValues.containsKey(var1)) {
+         return this;
+      } else {
+         LinkedHashMap var2 = new LinkedHashMap<>(this.declaredValues);
+         var2.remove(var1);
+         return new InheritanceAwareMapImpl<>(this.strict, Collections.unmodifiableMap(var2));
+      }
+   }
 
-    private static void testHierarchy(Class<?> clazz, Class<?> clazz2) {
-        if (!clazz.equals(clazz2) && (clazz.isAssignableFrom(clazz2) || clazz2.isAssignableFrom(clazz))) {
-            throw new IllegalArgumentException("Conflict detected between already registered type " + clazz + " and newly registered type " + clazz2 + "! Types in a strict inheritance-aware map must not share a common hierarchy!");
-        }
-    }
+   private static void validateNoneInHierarchy(Class<?> var0, Map<? extends Class<?>, ?> var1) {
+      for (Class var3 : var1.keySet()) {
+         testHierarchy(var3, var0);
+      }
+   }
 
-    static /* synthetic */ void access$000(Class clazz, Map map) {
-        InheritanceAwareMapImpl.validateNoneInHierarchy(clazz, map);
-    }
-
-    static /* synthetic */ boolean access$100(InheritanceAwareMapImpl inheritanceAwareMapImpl) {
-        return inheritanceAwareMapImpl.strict;
-    }
-
-    static /* synthetic */ Map access$200(InheritanceAwareMapImpl inheritanceAwareMapImpl) {
-        return inheritanceAwareMapImpl.declaredValues;
-    }
+   private static void testHierarchy(Class<?> var0, Class<?> var1) {
+      if (!var0.equals(var1) && (var0.isAssignableFrom(var1) || var1.isAssignableFrom(var0))) {
+         throw new IllegalArgumentException(
+            "Conflict detected between already registered type "
+               + var0
+               + " and newly registered type "
+               + var1
+               + "! Types in a strict inheritance-aware map must not share a common hierarchy!"
+         );
+      }
+   }
 }
-

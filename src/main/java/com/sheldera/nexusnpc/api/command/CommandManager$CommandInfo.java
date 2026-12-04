@@ -1,20 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.google.common.collect.Collections2
- *  org.bukkit.command.CommandSender
- */
 package com.sheldera.nexusnpc.api.command;
 
 import com.google.common.collect.Collections2;
-import com.sheldera.nexusnpc.api.command.Arg;
-import com.sheldera.nexusnpc.api.command.Command;
-import com.sheldera.nexusnpc.api.command.CommandContext;
-import com.sheldera.nexusnpc.api.command.CommandManager;
-import com.sheldera.nexusnpc.api.command.CommandManager$CommandHandler;
-import com.sheldera.nexusnpc.api.command.CommandManager$InjectedCommandArgument;
-import com.sheldera.nexusnpc.api.command.Flag;
 import java.lang.annotation.Annotation;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -27,79 +13,89 @@ import java.util.Objects;
 import org.bukkit.command.CommandSender;
 
 public class CommandManager$CommandInfo {
-    List<Annotation> axA = new ArrayList<Annotation>();
-    final Command axB;
-    final CommandManager$CommandHandler axC;
-    public Object axD;
-    final Map<Integer, CommandManager$InjectedCommandArgument> axE = new HashMap<Integer, CommandManager$InjectedCommandArgument>();
-    public boolean axF;
-    private Collection<String> axG;
-    final /* synthetic */ CommandManager axH;
+   List<Annotation> axA;
+   final Command axB;
+   final CommandManager$CommandHandler axC;
+   public Object axD;
+   final Map<Integer, CommandManager$InjectedCommandArgument> axE;
+   public boolean axF;
+   private Collection<String> axG;
 
-    public CommandManager$CommandInfo(CommandManager commandManager, Command command, CommandManager$CommandHandler commandManager$CommandHandler) {
-        this.axH = commandManager;
-        this.axB = command;
-        this.axC = commandManager$CommandHandler;
-    }
+   public CommandManager$CommandInfo(CommandManager var1, Command var2, CommandManager$CommandHandler var3) {
+      this.axH = var1;
+      this.axA = new ArrayList<>();
+      this.axE = new HashMap<>();
+      this.axB = var2;
+      this.axC = var3;
+   }
 
-    public void a(int n2, Class<?> clazz, Arg arg) {
-        this.axE.put(n2, new CommandManager$InjectedCommandArgument(this.axH.awM, clazz, arg));
-    }
+   public void a(int var1, Class<?> var2, Arg var3) {
+      this.axE.put(var1, new CommandManager$InjectedCommandArgument(this.axH.awM, var2, var3));
+   }
 
-    public void a(int n2, Class<?> clazz, Flag flag) {
-        this.axE.put(n2, new CommandManager$InjectedCommandArgument(this.axH.awM, clazz, flag));
-    }
+   public void a(int var1, Class<?> var2, Flag var3) {
+      this.axE.put(var1, new CommandManager$InjectedCommandArgument(this.axH.awM, var2, var3));
+   }
 
-    private Collection<String> kH() {
-        this.axG = new HashSet<String>();
-        for (CommandManager$InjectedCommandArgument commandManager$InjectedCommandArgument : this.axE.values()) {
-            commandManager$InjectedCommandArgument.kK().ifPresent(string -> this.axG.add((String)string));
-        }
-        this.axG.addAll(Arrays.asList(this.axB.kw()));
-        return this.axG;
-    }
+   private Collection<String> kH() {
+      this.axG = new HashSet<>();
 
-    public boolean equals(Object object) {
-        if (this == object) {
-            return true;
-        }
-        if (object == null || this.getClass() != object.getClass()) {
-            return false;
-        }
-        CommandManager$CommandInfo commandManager$CommandInfo = (CommandManager$CommandInfo)object;
-        return Objects.equals(this.axB, commandManager$CommandInfo.axB);
-    }
+      for (CommandManager$InjectedCommandArgument var2 : this.axE.values()) {
+         var2.kK().ifPresent(var1 -> this.axG.add(var1));
+      }
 
-    public Collection<? extends String> a(CommandContext commandContext, CommandSender commandSender, int n2) {
-        ArrayList arrayList = new ArrayList();
-        for (CommandManager$InjectedCommandArgument commandManager$InjectedCommandArgument : this.axE.values()) {
-            if (!commandManager$InjectedCommandArgument.H(n2)) continue;
-            String string = n2 < commandContext.ky() ? commandContext.getString(n2) : "";
-            arrayList.addAll(Collections2.filter(commandManager$InjectedCommandArgument.a(commandContext, commandSender), string2 -> string.isEmpty() || string2.toLowerCase().startsWith(string.toLowerCase())));
-        }
-        return arrayList;
-    }
+      this.axG.addAll(Arrays.asList(this.axB.kw()));
+      return this.axG;
+   }
 
-    public Command kI() {
-        return this.axB;
-    }
+   @Override
+   public boolean equals(Object var1) {
+      if (this == var1) {
+         return true;
+      } else if (var1 != null && this.getClass() == var1.getClass()) {
+         CommandManager$CommandInfo var2 = (CommandManager$CommandInfo)var1;
+         return Objects.equals(this.axB, var2.axB);
+      } else {
+         return false;
+      }
+   }
 
-    public Collection<String> a(CommandContext commandContext, CommandSender commandSender, String string) {
-        ArrayList<String> arrayList = new ArrayList<String>();
-        for (CommandManager$InjectedCommandArgument commandManager$InjectedCommandArgument : this.axE.values()) {
-            if (!commandManager$InjectedCommandArgument.c0(string)) continue;
-            String string3 = commandContext.k(string, "");
-            arrayList.addAll(Collections2.filter(commandManager$InjectedCommandArgument.a(commandContext, commandSender), string2 -> string3.isEmpty() || string2.toLowerCase().startsWith(string3.toLowerCase())));
-        }
-        return arrayList;
-    }
+   public Collection<? extends String> a(CommandContext var1, CommandSender var2, int var3) {
+      ArrayList var4 = new ArrayList();
 
-    public int hashCode() {
-        return 31 + (this.axB == null ? 0 : this.axB.hashCode());
-    }
+      for (CommandManager$InjectedCommandArgument var6 : this.axE.values()) {
+         if (var6.H(var3)) {
+            String var7 = var3 < var1.ky() ? var1.getString(var3) : "";
+            var4.addAll(Collections2.filter(var6.a(var1, var2), var1x -> var7.isEmpty() || var1x.toLowerCase().startsWith(var7.toLowerCase())));
+         }
+      }
 
-    public Collection<String> kJ() {
-        return this.axG == null ? this.kH() : this.axG;
-    }
+      return var4;
+   }
+
+   public Command kI() {
+      return this.axB;
+   }
+
+   public Collection<String> a(CommandContext var1, CommandSender var2, String var3) {
+      ArrayList var4 = new ArrayList();
+
+      for (CommandManager$InjectedCommandArgument var6 : this.axE.values()) {
+         if (var6.c0(var3)) {
+            String var7 = var1.k(var3, "");
+            var4.addAll(Collections2.filter(var6.a(var1, var2), var1x -> var7.isEmpty() || var1x.toLowerCase().startsWith(var7.toLowerCase())));
+         }
+      }
+
+      return var4;
+   }
+
+   @Override
+   public int hashCode() {
+      return 31 + (this.axB == null ? 0 : this.axB.hashCode());
+   }
+
+   public Collection<String> kJ() {
+      return this.axG == null ? this.kH() : this.axG;
+   }
 }
-

@@ -1,138 +1,113 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.sheldera.practicebot.x.aR$com.sheldera.practicebot.x.aS
- */
 package com.sheldera.practicebot.x;
 
-import com.sheldera.practicebot.x.aR;
-import com.sheldera.practicebot.x.aT;
-import com.sheldera.practicebot.x.aV;
-import com.sheldera.practicebot.x.f;
-import com.sheldera.practicebot.x.g;
-import com.sheldera.practicebot.x.h;
 import java.util.NoSuchElementException;
 
-public final class aR<T>
-implements h<T> {
-    private final aS gT;
-    private long gU;
-    private long gV;
-    private final boolean gW;
-    private final g<T> gX;
-    private final g<T> gY;
-    private boolean gQ;
-    boolean fI = false;
+public final class aR<T> implements h<T> {
+   private final aS<T> gT;
+   private long gU;
+   private long gV;
+   private final boolean gW;
+   private final g<T> gX;
+   private final g<T> gY;
+   private boolean gQ;
+   boolean fI = false;
 
-    public aR(int n2) {
-        this.gT = new com.sheldera.practicebot.x.aS(this, aT.bi(n2));
-        this.gW = n2 == 64;
-        this.gX = new g<Object>(0L, new long[n2], null);
-        this.gY = new g<Object>(0L, new long[n2], null);
-    }
+   public aR(int var1) {
+      this.gT = new aS(this, aT.bi(var1));
+      this.gW = var1 == 64;
+      this.gX = new g<>(0L, new long[var1], null);
+      this.gY = new g<>(0L, new long[var1], null);
+   }
 
-    @Override
-    public void a(f f2, long l2, long l3) {
-        this.b((aT)f2.aa(), l2, l3);
-    }
+   @Override
+   public void a(f var1, long var2, long var4) {
+      this.b((aT<T>)var1.aa(), var2, var4);
+   }
 
-    @Override
-    public void a(f f2) {
-        this.b((aT)f2.aa(), Long.MIN_VALUE, Long.MAX_VALUE);
-    }
+   @Override
+   public void a(f var1) {
+      this.b((aT<T>)var1.aa(), Long.MIN_VALUE, Long.MAX_VALUE);
+   }
 
-    public h<T> b(aT<T> aT2, long l2, long l3) {
-        this.gU = l2;
-        this.gV = l3;
-        com.sheldera.practicebot.x.aS.a((com.sheldera.practicebot.x.aS)this.gT, 0);
-        this.fI = false;
-        if (aT2 == null) {
-            this.fI = true;
-            return this;
-        }
-        this.gT.b(aT2, 0L);
-        this.cg();
-        return this;
-    }
+   public h<T> b(aT<T> var1, long var2, long var4) {
+      this.gU = var2;
+      this.gV = var4;
+      aS.a(this.gT, 0);
+      this.fI = false;
+      if (var1 == null) {
+         this.fI = true;
+         return this;
+      } else {
+         this.gT.b(var1, 0L);
+         this.cg();
+         return this;
+      }
+   }
 
-    private void cg() {
-        g<T> g2;
-        g<T> g3 = g2 = this.gQ ? this.gX : this.gY;
-        while (!this.gT.isEmpty()) {
-            aV<T> aV2 = this.gT.cC();
-            while (aV2.a(g2)) {
-                if (aV2.cG()) {
-                    aV2 = this.gT.b(aV2.cH(), aV2.cJ());
-                    continue;
-                }
-                this.gQ = !this.gQ;
-                return;
+   private void cg() {
+      g var1 = this.gQ ? this.gX : this.gY;
+
+      while (!this.gT.isEmpty()) {
+         for (aV var2 = this.gT.cC(); var2.a(var1); var2 = this.gT.b(var2.cH(), var2.cJ())) {
+            if (!var2.cG()) {
+               this.gQ = !this.gQ;
+               return;
             }
-            this.gT.cD();
-        }
-        this.fI = true;
-    }
+         }
 
-    @Override
-    public long ap() {
-        return this.ar().an();
-    }
+         this.gT.cD();
+      }
 
-    @Override
-    public long[] aj() {
-        long[] lArray = this.ar().af();
-        long[] lArray2 = new long[lArray.length];
-        System.arraycopy(lArray, 0, lArray2, 0, lArray.length);
-        return lArray2;
-    }
+      this.fI = true;
+   }
 
-    @Override
-    public T ak() {
-        return this.ar().ag();
-    }
+   @Override
+   public long ap() {
+      return this.ar().an();
+   }
 
-    @Override
-    public boolean hasNext() {
-        return !this.fI;
-    }
+   @Override
+   public long[] aj() {
+      long[] var1 = this.ar().af();
+      long[] var2 = new long[var1.length];
+      System.arraycopy(var1, 0, var2, 0, var1.length);
+      return var2;
+   }
 
-    @Override
-    @Deprecated
-    public g<T> aq() {
-        return new g<T>(this.ar());
-    }
+   @Override
+   public T ak() {
+      return this.ar().ag();
+   }
 
-    @Override
-    public T next() {
-        return this.ar().ag();
-    }
+   @Override
+   public boolean hasNext() {
+      return !this.fI;
+   }
 
-    @Override
-    public g<T> ar() {
-        if (this.fI) {
-            throw new NoSuchElementException();
-        }
-        g<T> g2 = this.gQ ? this.gY : this.gX;
-        this.cg();
-        return g2;
-    }
+   @Deprecated
+   @Override
+   public g<T> aq() {
+      return new g<>(this.ar());
+   }
 
-    @Override
-    public void remove() {
-        throw new UnsupportedOperationException();
-    }
+   @Override
+   public T next() {
+      return this.ar().ag();
+   }
 
-    static /* synthetic */ long a(aR aR2) {
-        return aR2.gU;
-    }
+   @Override
+   public g<T> ar() {
+      if (this.fI) {
+         throw new NoSuchElementException();
+      } else {
+         g var1 = this.gQ ? this.gY : this.gX;
+         this.cg();
+         return var1;
+      }
+   }
 
-    static /* synthetic */ long b(aR aR2) {
-        return aR2.gV;
-    }
-
-    static /* synthetic */ boolean c(aR aR2) {
-        return aR2.gW;
-    }
+   @Override
+   public void remove() {
+      throw new UnsupportedOperationException();
+   }
 }
-

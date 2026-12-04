@@ -1,90 +1,75 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.NotNull
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.kyori.adventure.nbt;
 
 import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Consumer;
-import nexus.libs.kyori.adventure.nbt.BinaryTag;
-import nexus.libs.kyori.adventure.nbt.CompoundBinaryTag;
-import nexus.libs.kyori.adventure.nbt.CompoundBinaryTag$Builder;
-import nexus.libs.kyori.adventure.nbt.CompoundBinaryTagImpl;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-final class CompoundTagBuilder
-implements CompoundBinaryTag$Builder {
-    private static final int DEFAULT_CAPACITY = -1;
-    @Nullable
-    private Map<String, BinaryTag> tags;
-    private final int initialCapacity;
+final class CompoundTagBuilder implements CompoundBinaryTag$Builder {
+   private static final int DEFAULT_CAPACITY = -1;
+   @Nullable
+   private Map<String, BinaryTag> tags;
+   private final int initialCapacity;
 
-    CompoundTagBuilder() {
-        this(-1);
-    }
+   CompoundTagBuilder() {
+      this(-1);
+   }
 
-    CompoundTagBuilder(int n2) {
-        this.initialCapacity = n2;
-    }
+   CompoundTagBuilder(int var1) {
+      this.initialCapacity = var1;
+   }
 
-    private Map<String, BinaryTag> tags() {
-        if (this.tags == null) {
-            if (this.initialCapacity != -1) {
-                if (this.initialCapacity < 0) {
-                    throw new IllegalArgumentException("initialCapacity cannot be less than 0, was " + this.initialCapacity);
-                }
-                this.tags = new HashMap<String, BinaryTag>(this.initialCapacity);
-            } else {
-                this.tags = new HashMap<String, BinaryTag>();
+   private Map<String, BinaryTag> tags() {
+      if (this.tags == null) {
+         if (this.initialCapacity != -1) {
+            if (this.initialCapacity < 0) {
+               throw new IllegalArgumentException("initialCapacity cannot be less than 0, was " + this.initialCapacity);
             }
-        }
-        return this.tags;
-    }
 
-    @Override
-    public CompoundBinaryTag$Builder put(@NotNull String string, @NotNull BinaryTag binaryTag) {
-        this.tags().put(string, binaryTag);
-        return this;
-    }
+            this.tags = new HashMap<>(this.initialCapacity);
+         } else {
+            this.tags = new HashMap<>();
+         }
+      }
 
-    @Override
-    public CompoundBinaryTag$Builder put(@NotNull CompoundBinaryTag compoundBinaryTag) {
-        Map<String, BinaryTag> map = this.tags();
-        for (String string : compoundBinaryTag.keySet()) {
-            map.put(string, compoundBinaryTag.get(string));
-        }
-        return this;
-    }
+      return this.tags;
+   }
 
-    @Override
-    public CompoundBinaryTag$Builder put(@NotNull Map<String, ? extends BinaryTag> map) {
-        this.tags().putAll(map);
-        return this;
-    }
+   public CompoundBinaryTag$Builder put(@NotNull String var1, @NotNull BinaryTag var2) {
+      this.tags().put(var1, var2);
+      return this;
+   }
 
-    @Override
-    public CompoundBinaryTag$Builder remove(@NotNull String string, @Nullable Consumer<? super BinaryTag> consumer) {
-        if (this.tags != null) {
-            BinaryTag binaryTag = this.tags.remove(string);
-            if (consumer != null) {
-                consumer.accept(binaryTag);
-            }
-        }
-        return this;
-    }
+   public CompoundBinaryTag$Builder put(@NotNull CompoundBinaryTag var1) {
+      Map var2 = this.tags();
 
-    @Override
-    @NotNull
-    public CompoundBinaryTag build() {
-        if (this.tags == null) {
-            return CompoundBinaryTag.empty();
-        }
-        return new CompoundBinaryTagImpl(new HashMap<String, BinaryTag>(this.tags));
-    }
+      for (String var4 : var1.keySet()) {
+         var2.put(var4, var1.get(var4));
+      }
+
+      return this;
+   }
+
+   public CompoundBinaryTag$Builder put(@NotNull Map<String, ? extends BinaryTag> var1) {
+      this.tags().putAll(var1);
+      return this;
+   }
+
+   public CompoundBinaryTag$Builder remove(@NotNull String var1, @Nullable Consumer<? super BinaryTag> var2) {
+      if (this.tags != null) {
+         BinaryTag var3 = this.tags.remove(var1);
+         if (var2 != null) {
+            var2.accept(var3);
+         }
+      }
+
+      return this;
+   }
+
+   @NotNull
+   @Override
+   public CompoundBinaryTag build() {
+      return (CompoundBinaryTag)(this.tags == null ? CompoundBinaryTag.empty() : new CompoundBinaryTagImpl(new HashMap<>(this.tags)));
+   }
 }
-

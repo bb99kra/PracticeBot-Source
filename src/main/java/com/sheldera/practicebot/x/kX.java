@@ -1,6 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
 
 import java.util.Objects;
@@ -8,27 +5,28 @@ import java.util.UUID;
 import java.util.function.Consumer;
 
 class kX {
-    Consumer<Object> bzs;
-    UUID uuid;
+   Consumer<Object> bzs;
+   UUID uuid;
 
-    public kX(UUID uUID, Consumer<Object> consumer) {
-        this.uuid = uUID;
-        this.bzs = consumer;
-    }
+   public kX(UUID var1, Consumer<Object> var2) {
+      this.uuid = var1;
+      this.bzs = var2;
+   }
 
-    public boolean equals(Object object) {
-        if (this == object) {
-            return true;
-        }
-        if (object == null || this.getClass() != object.getClass()) {
-            return false;
-        }
-        kX kX2 = (kX)object;
-        return Objects.equals(this.uuid, kX2.uuid);
-    }
+   @Override
+   public boolean equals(Object var1) {
+      if (this == var1) {
+         return true;
+      } else if (var1 != null && this.getClass() == var1.getClass()) {
+         kX var2 = (kX)var1;
+         return Objects.equals(this.uuid, var2.uuid);
+      } else {
+         return false;
+      }
+   }
 
-    public int hashCode() {
-        return 31 + (this.uuid == null ? 0 : this.uuid.hashCode());
-    }
+   @Override
+   public int hashCode() {
+      return 31 + (this.uuid == null ? 0 : this.uuid.hashCode());
+   }
 }
-

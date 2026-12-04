@@ -1,122 +1,123 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
 
 final class vt {
-    private static final double dCc = 24.0;
-    private static final int dCd = 24;
-    private static final double dCe = 0.58;
-    private static final double dCf = 0.99;
-    private static final double dCg = 0.05;
-    private static final double dCh = 0.05;
-    private static final double[] dCi;
-    private static final double[] dCj;
-    private static final double[] dCk;
-    private static final double[] dCl;
-    private final double[] dCm = new double[25];
-    private final double[] dCn = new double[25];
-    private final double[] dCo = new double[25];
-    private final double[] dCp = new double[25];
-    private final double[] dCq = new double[25];
-    private final double[] dCr = new double[25];
+   private static final double dCc = 24.0;
+   private static final int dCd = 24;
+   private static final double dCe = 0.58;
+   private static final double dCf = 0.99;
+   private static final double dCg = 0.05;
+   private static final double dCh = 0.05;
+   private static final double[] dCi = new double[24];
+   private static final double[] dCj;
+   private static final double[] dCk;
+   private static final double[] dCl;
+   private final double[] dCm = new double[25];
+   private final double[] dCn = new double[25];
+   private final double[] dCo = new double[25];
+   private final double[] dCp = new double[25];
+   private final double[] dCq = new double[25];
+   private final double[] dCr = new double[25];
 
-    vt(double d2, double d3, double d4, double d5, double d6) {
-        this.dCp[0] = d2;
-        this.dCq[0] = d3;
-        this.dCr[0] = d4;
-        double d7 = Math.sqrt(d2 * d2 + d4 * d4);
-        double d8 = Math.max(0.34, Math.min(0.78, d7 + 0.16));
-        for (int i2 = 0; i2 < 24; ++i2) {
-            this.dCm[i2 + 1] = this.dCm[i2] + this.dCp[i2];
-            this.dCn[i2 + 1] = this.dCn[i2] + this.dCq[i2];
-            this.dCo[i2 + 1] = this.dCo[i2] + this.dCr[i2];
-            double d9 = this.dCp[i2] + d5 * dCi[i2];
-            double d10 = this.dCq[i2];
-            double d11 = this.dCr[i2] + d6 * dCi[i2];
-            double d12 = Math.sqrt(d9 * d9 + d11 * d11);
-            if (d12 > d8) {
-                double d13 = d8 / d12;
-                d9 *= d13;
-                d11 *= d13;
-            }
-            this.dCp[i2 + 1] = d9;
-            this.dCq[i2 + 1] = d10;
-            this.dCr[i2 + 1] = d11;
-        }
-    }
+   vt(double var1, double var3, double var5, double var7, double var9) {
+      this.dCp[0] = var1;
+      this.dCq[0] = var3;
+      this.dCr[0] = var5;
+      double var11 = Math.sqrt(var1 * var1 + var5 * var5);
+      double var13 = Math.max(0.34, Math.min(0.78, var11 + 0.16));
 
-    void a(double d2, double d3, double[] dArray) {
-        double d4;
-        if (dArray == null || dArray.length < 3) {
-            throw new IllegalArgumentException("result must contain at least three elements");
-        }
-        if (!(d2 > 0.0)) {
-            dArray[0] = 0.0;
-            dArray[1] = 0.0;
-            dArray[2] = 0.0;
-            return;
-        }
-        double d5 = Math.min(24.0, d2);
-        int n2 = Math.min(24, (int)Math.floor(d5));
-        double d6 = this.dCm[n2];
-        double d7 = this.dCn[n2];
-        double d8 = this.dCo[n2];
-        double d9 = d5 - (double)n2;
-        if (d9 > 1.0E-6 && n2 < 24) {
-            d6 += this.dCp[n2] * d9;
-            d7 += this.dCq[n2] * d9;
-            d8 += this.dCr[n2] * d9;
-        }
-        if ((d4 = Math.sqrt(d6 * d6 + d7 * d7 + d8 * d8)) > d3) {
-            double d10 = d3 / d4;
-            d6 *= d10;
-            d7 *= d10;
-            d8 *= d10;
-        }
-        dArray[0] = d6;
-        dArray[1] = d7;
-        dArray[2] = d8;
-    }
+      for (int var15 = 0; var15 < 24; var15++) {
+         this.dCm[var15 + 1] = this.dCm[var15] + this.dCp[var15];
+         this.dCn[var15 + 1] = this.dCn[var15] + this.dCq[var15];
+         this.dCo[var15 + 1] = this.dCo[var15] + this.dCr[var15];
+         double var16 = this.dCp[var15] + var7 * dCi[var15];
+         double var18 = this.dCq[var15];
+         double var20 = this.dCr[var15] + var9 * dCi[var15];
+         double var22 = Math.sqrt(var16 * var16 + var20 * var20);
+         if (var22 > var13) {
+            double var24 = var13 / var22;
+            var16 *= var24;
+            var20 *= var24;
+         }
 
-    static int QT() {
-        return dCj.length;
-    }
+         this.dCp[var15 + 1] = var16;
+         this.dCq[var15 + 1] = var18;
+         this.dCr[var15 + 1] = var20;
+      }
+   }
 
-    static double dE(int n2) {
-        return dCj[n2];
-    }
+   void a(double var1, double var3, double[] var5) {
+      if (var5 == null || var5.length < 3) {
+         throw new IllegalArgumentException("result must contain at least three elements");
+      } else if (!(var1 > 0.0)) {
+         var5[0] = 0.0;
+         var5[1] = 0.0;
+         var5[2] = 0.0;
+      } else {
+         double var6 = Math.min(24.0, var1);
+         int var8 = Math.min(24, (int)Math.floor(var6));
+         double var9 = this.dCm[var8];
+         double var11 = this.dCn[var8];
+         double var13 = this.dCo[var8];
+         double var15 = var6 - var8;
+         if (var15 > 1.0E-6 && var8 < 24) {
+            var9 += this.dCp[var8] * var15;
+            var11 += this.dCq[var8] * var15;
+            var13 += this.dCr[var8] * var15;
+         }
 
-    static double dF(int n2) {
-        return dCk[n2];
-    }
+         double var17 = Math.sqrt(var9 * var9 + var11 * var11 + var13 * var13);
+         if (var17 > var3) {
+            double var19 = var3 / var17;
+            var9 *= var19;
+            var11 *= var19;
+            var13 *= var19;
+         }
 
-    static double dG(int n2) {
-        return dCl[n2];
-    }
+         var5[0] = var9;
+         var5[1] = var11;
+         var5[2] = var13;
+      }
+   }
 
-    static {
-        int n2;
-        dCi = new double[24];
-        for (n2 = 0; n2 < dCi.length; ++n2) {
-            vt.dCi[n2] = Math.pow(0.58, n2);
-        }
-        n2 = 0;
-        for (double d2 = 1.0; d2 <= 24.0; d2 += 0.05) {
-            ++n2;
-        }
-        dCj = new double[n2];
-        dCk = new double[n2];
-        dCl = new double[n2];
-        int n3 = 0;
-        for (double d3 = 1.0; d3 <= 24.0; d3 += 0.05) {
-            double d4 = Math.pow(0.99, d3);
-            double d5 = (1.0 - d4) / 0.010000000000000009;
-            vt.dCj[n3] = d3;
-            vt.dCk[n3] = d5;
-            vt.dCl[n3] = 4.999999999999996 * (d3 - d5);
-            ++n3;
-        }
-    }
+   static int QT() {
+      return dCj.length;
+   }
+
+   static double dE(int var0) {
+      return dCj[var0];
+   }
+
+   static double dF(int var0) {
+      return dCk[var0];
+   }
+
+   static double dG(int var0) {
+      return dCl[var0];
+   }
+
+   static {
+      for (int var0 = 0; var0 < dCi.length; var0++) {
+         dCi[var0] = Math.pow(0.58, var0);
+      }
+
+      int var8 = 0;
+
+      for (double var1 = 1.0; var1 <= 24.0; var1 += 0.05) {
+         var8++;
+      }
+
+      dCj = new double[var8];
+      dCk = new double[var8];
+      dCl = new double[var8];
+      int var9 = 0;
+
+      for (double var2 = 1.0; var2 <= 24.0; var2 += 0.05) {
+         double var4 = Math.pow(0.99, var2);
+         double var6 = (1.0 - var4) / 0.010000000000000009;
+         dCj[var9] = var2;
+         dCk[var9] = var6;
+         dCl[var9] = 4.999999999999996 * (var2 - var6);
+         var9++;
+      }
+   }
 }
-

@@ -1,29 +1,8 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.google.common.collect.Maps
- *  net.minecraft.network.protocol.Packet
- *  net.minecraft.network.protocol.game.ClientboundHurtAnimationPacket
- *  net.minecraft.network.protocol.game.PacketPlayOutAnimation
- *  net.minecraft.network.protocol.game.PacketPlayOutEntityMetadata
- *  net.minecraft.server.level.EntityPlayer
- *  net.minecraft.world.EnumHand
- *  net.minecraft.world.entity.Entity
- *  net.minecraft.world.entity.EntityLiving
- *  net.minecraft.world.entity.EntityPose
- *  org.bukkit.entity.Entity
- *  org.bukkit.entity.Player
- *  org.bukkit.metadata.FixedMetadataValue
- *  org.bukkit.metadata.MetadataValue
- */
 package com.sheldera.practicebot.x;
 
 import com.google.common.collect.Maps;
 import com.sheldera.nexusnpc.api.NexusCoreAPI;
 import com.sheldera.nexusnpc.nms.v1_21_R7.util.NMSImpl;
-import com.sheldera.practicebot.x.lh;
-import com.sheldera.practicebot.x.nL;
 import java.util.Map;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientboundHurtAnimationPacket;
@@ -31,95 +10,78 @@ import net.minecraft.network.protocol.game.PacketPlayOutAnimation;
 import net.minecraft.network.protocol.game.PacketPlayOutEntityMetadata;
 import net.minecraft.server.level.EntityPlayer;
 import net.minecraft.world.EnumHand;
-import net.minecraft.world.entity.EntityLiving;
 import net.minecraft.world.entity.EntityPose;
-import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.metadata.FixedMetadataValue;
-import org.bukkit.metadata.MetadataValue;
 
 public class mh {
-    private static final Map<lh, Integer> bRS;
-    private static final /* synthetic */ String bRT;
+   private static final Map<lh, Integer> bRS = Maps.newEnumMap(lh.class);
 
-    public static void play(lh lh2, Player player, Iterable<Player> iterable) {
-        EntityPlayer entityPlayer = (EntityPlayer)NMSImpl.getHandle((Entity)player);
-        if (bRS.containsKey((Object)lh2)) {
-            mh.playDefaultAnimation(entityPlayer, iterable, bRS.get((Object)lh2));
-            return;
-        }
-        switch (lh2) {
-            case HURT: {
-                mh.sendPacketNearby(new ClientboundHurtAnimationPacket((EntityLiving)entityPlayer), iterable);
-                break;
-            }
-            case SNEAK: {
-                entityPlayer.c(EntityPose.f);
-                mh.a(iterable, entityPlayer);
-                break;
-            }
-            case START_ELYTRA: {
-                entityPlayer.gS();
-                break;
-            }
-            case STOP_ELYTRA: {
-                entityPlayer.fK();
-                break;
-            }
-            case START_USE_MAINHAND_ITEM: {
-                entityPlayer.c(EnumHand.a);
-                mh.a(iterable, entityPlayer);
-                entityPlayer.getBukkitEntity().setMetadata(bRT, (MetadataValue)new FixedMetadataValue(NexusCoreAPI.im(), (Object)entityPlayer.gc()));
-                break;
-            }
-            case START_USE_OFFHAND_ITEM: {
-                entityPlayer.c(EnumHand.b);
-                mh.a(iterable, entityPlayer);
-                entityPlayer.getBukkitEntity().setMetadata(bRT, (MetadataValue)new FixedMetadataValue(NexusCoreAPI.im(), (Object)entityPlayer.gc()));
-                break;
-            }
-            case STOP_SNEAKING: {
-                entityPlayer.c(EntityPose.a);
-                mh.a(iterable, entityPlayer);
-                break;
-            }
-            case STOP_USE_ITEM: {
-                entityPlayer.gf();
-                mh.a(iterable, entityPlayer);
-                break;
-            }
-            default: {
-                throw new UnsupportedOperationException();
-            }
-        }
-    }
+   public static void play(lh var0, Player var1, Iterable<Player> var2) {
+      EntityPlayer var3 = (EntityPlayer)NMSImpl.getHandle(var1);
+      if (bRS.containsKey(var0)) {
+         playDefaultAnimation(var3, var2, bRS.get(var0));
+      } else {
+         switch (var0) {
+            case HURT:
+               sendPacketNearby(new ClientboundHurtAnimationPacket(var3), var2);
+               break;
+            case SNEAK:
+               var3.c(EntityPose.f);
+               a(var2, var3);
+               break;
+            case START_ELYTRA:
+               var3.gS();
+               break;
+            case STOP_ELYTRA:
+               var3.fK();
+               break;
+            case START_USE_MAINHAND_ITEM:
+               var3.c(EnumHand.a);
+               a(var2, var3);
+               var3.getBukkitEntity().setMetadata(bRT, new FixedMetadataValue(NexusCoreAPI.im(), var3.gc()));
+               break;
+            case START_USE_OFFHAND_ITEM:
+               var3.c(EnumHand.b);
+               a(var2, var3);
+               var3.getBukkitEntity().setMetadata(bRT, new FixedMetadataValue(NexusCoreAPI.im(), var3.gc()));
+               break;
+            case STOP_SNEAKING:
+               var3.c(EntityPose.a);
+               a(var2, var3);
+               break;
+            case STOP_USE_ITEM:
+               var3.gf();
+               a(var2, var3);
+               break;
+            default:
+               throw new UnsupportedOperationException();
+         }
+      }
+   }
 
-    protected static void playDefaultAnimation(EntityPlayer entityPlayer, Iterable<Player> iterable, int n2) {
-        PacketPlayOutAnimation packetPlayOutAnimation = new PacketPlayOutAnimation((net.minecraft.world.entity.Entity)entityPlayer, n2);
-        mh.sendPacketNearby(packetPlayOutAnimation, iterable);
-    }
+   protected static void playDefaultAnimation(EntityPlayer var0, Iterable<Player> var1, int var2) {
+      PacketPlayOutAnimation var3 = new PacketPlayOutAnimation(var0, var2);
+      sendPacketNearby(var3, var1);
+   }
 
-    private static void a(Iterable<Player> iterable, EntityPlayer entityPlayer) {
-        if (!entityPlayer.aD().a()) {
-            return;
-        }
-        mh.sendPacketNearby(new PacketPlayOutEntityMetadata(entityPlayer.aA(), entityPlayer.aD().b()), iterable);
-    }
+   private static void a(Iterable<Player> var0, EntityPlayer var1) {
+      if (var1.aD().a()) {
+         sendPacketNearby(new PacketPlayOutEntityMetadata(var1.aA(), var1.aD().b()), var0);
+      }
+   }
 
-    protected static void sendPacketNearby(Packet<?> packet, Iterable<Player> iterable) {
-        for (Player player : iterable) {
-            NMSImpl.sendPacket(player, packet);
-        }
-    }
+   protected static void sendPacketNearby(Packet<?> var0, Iterable<Player> var1) {
+      for (Player var3 : var1) {
+         NMSImpl.sendPacket(var3, var0);
+      }
+   }
 
-    static {
-        bRT = nL.h("rSe1VSBv7WE/1iEGBKhueXNIQ0W7EdJwhakMOFN/FLwbKpI=", 1485450512);
-        bRS = Maps.newEnumMap(lh.class);
-        bRS.put(lh.ARM_SWING, 0);
-        bRS.put(lh.LEAVE_BED, 2);
-        bRS.put(lh.ARM_SWING_OFFHAND, 3);
-        bRS.put(lh.CRIT, 4);
-        bRS.put(lh.MAGIC_CRIT, 5);
-    }
+   static {
+      bRS.put(lh.ARM_SWING, 0);
+      bRS.put(lh.LEAVE_BED, 2);
+      bRS.put(lh.ARM_SWING_OFFHAND, 3);
+      bRS.put(lh.CRIT, 4);
+      bRS.put(lh.MAGIC_CRIT, 5);
+   }
 }
-

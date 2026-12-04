@@ -1,104 +1,95 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
 
-import com.sheldera.practicebot.x.nM;
-import com.sheldera.practicebot.x.uH;
-import com.sheldera.practicebot.x.uJ;
-import com.sheldera.practicebot.x.uL;
-
 final class vd {
-    boolean lookAtTarget;
-    boolean followTarget;
-    boolean caH;
-    boolean caI;
-    boolean caJ;
-    boolean caK;
-    boolean caN;
-    boolean drd;
-    long dre;
-    long caQ;
-    boolean caR;
-    boolean caS;
-    boolean caF;
-    boolean strafe;
-    boolean wTap;
-    boolean sTap;
-    boolean crits;
-    boolean shieldBreaker;
-    boolean retreat;
-    int reachMode;
-    int aggression;
-    int critChance;
-    int critSpeed;
-    boolean gappleEnabled;
-    double gappleHealthHearts;
-    int potionMode;
+   boolean lookAtTarget;
+   boolean followTarget;
+   boolean caH;
+   boolean caI;
+   boolean caJ;
+   boolean caK;
+   boolean caN;
+   boolean drd;
+   long dre;
+   long caQ;
+   boolean caR;
+   boolean caS;
+   boolean caF;
+   boolean strafe;
+   boolean wTap;
+   boolean sTap;
+   boolean crits;
+   boolean shieldBreaker;
+   boolean retreat;
+   int reachMode;
+   int aggression;
+   int critChance;
+   int critSpeed;
+   boolean gappleEnabled;
+   double gappleHealthHearts;
+   int potionMode;
 
-    private vd() {
-    }
+   private vd() {
+   }
 
-    static vd g(uH uH2) {
-        vd vd2 = new vd();
-        uJ uJ2 = uH2.ON();
-        uL uL2 = uH2.OO();
-        vd2.lookAtTarget = uJ2.OX();
-        vd2.followTarget = uJ2.OY();
-        vd2.caH = uJ2.tY();
-        vd2.caI = uJ2.tZ();
-        vd2.caJ = uJ2.ua();
-        vd2.caK = uJ2.ub();
-        vd2.caN = uJ2.ue();
-        vd2.drd = uJ2.OZ();
-        vd2.dre = uJ2.Pa();
-        vd2.caQ = uJ2.uh();
-        vd2.caR = uJ2.ui();
-        vd2.caS = uJ2.uj();
-        vd2.caF = uJ2.tO();
-        vd2.strafe = uL2.PF();
-        vd2.wTap = uL2.PG();
-        vd2.sTap = uL2.PH();
-        vd2.crits = uL2.PI();
-        vd2.shieldBreaker = uL2.PJ();
-        vd2.retreat = uL2.PK();
-        vd2.reachMode = uL2.PL();
-        vd2.aggression = uL2.Pd();
-        vd2.critChance = uL2.PM();
-        vd2.critSpeed = uL2.PN();
-        vd2.gappleEnabled = uL2.PO();
-        vd2.gappleHealthHearts = uL2.PP();
-        vd2.potionMode = uL2.PQ();
-        return vd2;
-    }
+   static vd g(uH var0) {
+      vd var1 = new vd();
+      uJ var2 = var0.ON();
+      uL var3 = var0.OO();
+      var1.lookAtTarget = var2.OX();
+      var1.followTarget = var2.OY();
+      var1.caH = var2.tY();
+      var1.caI = var2.tZ();
+      var1.caJ = var2.ua();
+      var1.caK = var2.ub();
+      var1.caN = var2.ue();
+      var1.drd = var2.OZ();
+      var1.dre = var2.Pa();
+      var1.caQ = var2.uh();
+      var1.caR = var2.ui();
+      var1.caS = var2.uj();
+      var1.caF = var2.tO();
+      var1.strafe = var3.PF();
+      var1.wTap = var3.PG();
+      var1.sTap = var3.PH();
+      var1.crits = var3.PI();
+      var1.shieldBreaker = var3.PJ();
+      var1.retreat = var3.PK();
+      var1.reachMode = var3.PL();
+      var1.aggression = var3.Pd();
+      var1.critChance = var3.PM();
+      var1.critSpeed = var3.PN();
+      var1.gappleEnabled = var3.PO();
+      var1.gappleHealthHearts = var3.PP();
+      var1.potionMode = var3.PQ();
+      return var1;
+   }
 
-    void bc(nM nM2) {
-        this.lookAtTarget = nM2.tN();
-        this.followTarget = nM2.tX();
-        this.caH = nM2.tY();
-        this.caI = nM2.tZ();
-        this.caJ = nM2.ua();
-        this.caK = nM2.ub();
-        this.caN = nM2.ue();
-        this.drd = nM2.uf();
-        this.dre = nM2.ug();
-        this.caQ = nM2.uh();
-        this.caR = nM2.ui();
-        this.caS = nM2.uj();
-        this.caF = nM2.tO();
-        this.strafe = nM2.wu();
-        this.wTap = nM2.wv();
-        this.sTap = nM2.ww();
-        this.crits = nM2.wx();
-        this.shieldBreaker = nM2.wy();
-        this.retreat = nM2.wz();
-        this.reachMode = nM2.wL();
-        this.aggression = nM2.wM();
-        this.critChance = nM2.wN();
-        this.critSpeed = nM2.wO();
-        this.gappleEnabled = nM2.wA();
-        this.gappleHealthHearts = nM2.wC();
-        this.potionMode = nM2.wD();
-    }
+   void bc(nM var1) {
+      this.lookAtTarget = var1.tN();
+      this.followTarget = var1.tX();
+      this.caH = var1.tY();
+      this.caI = var1.tZ();
+      this.caJ = var1.ua();
+      this.caK = var1.ub();
+      this.caN = var1.ue();
+      this.drd = var1.uf();
+      this.dre = var1.ug();
+      this.caQ = var1.uh();
+      this.caR = var1.ui();
+      this.caS = var1.uj();
+      this.caF = var1.tO();
+      this.strafe = var1.wu();
+      this.wTap = var1.wv();
+      this.sTap = var1.ww();
+      this.crits = var1.wx();
+      this.shieldBreaker = var1.wy();
+      this.retreat = var1.wz();
+      this.reachMode = var1.wL();
+      this.aggression = var1.wM();
+      this.critChance = var1.wN();
+      this.critSpeed = var1.wO();
+      this.gappleEnabled = var1.wA();
+      this.gappleHealthHearts = var1.wC();
+      this.potionMode = var1.wD();
+   }
 }
-

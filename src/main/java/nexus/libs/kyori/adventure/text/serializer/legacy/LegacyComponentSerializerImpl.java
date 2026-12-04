@@ -1,10 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.NotNull
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.kyori.adventure.text.serializer.legacy;
 
 import java.util.ArrayList;
@@ -22,282 +15,248 @@ import nexus.libs.kyori.adventure.text.format.TextColor;
 import nexus.libs.kyori.adventure.text.format.TextDecoration;
 import nexus.libs.kyori.adventure.text.format.TextDecoration$State;
 import nexus.libs.kyori.adventure.text.format.TextFormat;
-import nexus.libs.kyori.adventure.text.serializer.legacy.CharacterAndFormatSet;
-import nexus.libs.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
-import nexus.libs.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer$Builder;
-import nexus.libs.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer$Provider;
-import nexus.libs.kyori.adventure.text.serializer.legacy.LegacyComponentSerializerImpl$BuilderImpl;
-import nexus.libs.kyori.adventure.text.serializer.legacy.LegacyComponentSerializerImpl$Cereal;
-import nexus.libs.kyori.adventure.text.serializer.legacy.LegacyComponentSerializerImpl$DecodedFormat;
-import nexus.libs.kyori.adventure.text.serializer.legacy.LegacyComponentSerializerImpl$FormatCodeType;
-import nexus.libs.kyori.adventure.text.serializer.legacy.LegacyFormat;
-import nexus.libs.kyori.adventure.text.serializer.legacy.Reset;
 import nexus.libs.kyori.adventure.util.Services;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-final class LegacyComponentSerializerImpl
-implements LegacyComponentSerializer {
-    static final Pattern DEFAULT_URL_PATTERN = Pattern.compile("(?:(https?)://)?([-\\w_.]+\\.\\w{2,})(/([A-Za-z0-9\\-._~!$&'()*+,;=:@/]|%[0-9A-Fa-f]{2})*)?");
-    static final Pattern URL_SCHEME_PATTERN = Pattern.compile("^[a-z][a-z0-9+\\-.]*:");
-    private static final TextDecoration[] DECORATIONS = TextDecoration.values();
-    private static final char LEGACY_BUNGEE_HEX_CHAR = 'x';
-    private static final Optional<LegacyComponentSerializer$Provider> SERVICE = Services.service(LegacyComponentSerializer$Provider.class);
-    static final Consumer<LegacyComponentSerializer$Builder> BUILDER = SERVICE.map(LegacyComponentSerializer$Provider::legacy).orElseGet(() -> legacyComponentSerializer$Builder -> {});
-    private final char character;
-    private final char hexCharacter;
-    @Nullable
-    private final TextReplacementConfig urlReplacementConfig;
-    private final boolean hexColours;
-    private final boolean useTerriblyStupidHexFormat;
-    private final ComponentFlattener flattener;
-    private final CharacterAndFormatSet formats;
+final class LegacyComponentSerializerImpl implements LegacyComponentSerializer {
+   static final Pattern DEFAULT_URL_PATTERN = Pattern.compile("(?:(https?)://)?([-\\w_.]+\\.\\w{2,})(/([A-Za-z0-9\\-._~!$&'()*+,;=:@/]|%[0-9A-Fa-f]{2})*)?");
+   static final Pattern URL_SCHEME_PATTERN = Pattern.compile("^[a-z][a-z0-9+\\-.]*:");
+   private static final TextDecoration[] DECORATIONS = TextDecoration.values();
+   private static final char LEGACY_BUNGEE_HEX_CHAR = 'x';
+   private static final Optional<LegacyComponentSerializer$Provider> SERVICE = Services.service(LegacyComponentSerializer$Provider.class);
+   static final Consumer<LegacyComponentSerializer$Builder> BUILDER = SERVICE.map(LegacyComponentSerializer$Provider::legacy).orElseGet(() -> var0 -> {});
+   private final char character;
+   private final char hexCharacter;
+   @Nullable
+   private final TextReplacementConfig urlReplacementConfig;
+   private final boolean hexColours;
+   private final boolean useTerriblyStupidHexFormat;
+   private final ComponentFlattener flattener;
+   private final CharacterAndFormatSet formats;
 
-    LegacyComponentSerializerImpl(char c2, char c3, @Nullable TextReplacementConfig textReplacementConfig, boolean bl2, boolean bl3, ComponentFlattener componentFlattener, CharacterAndFormatSet characterAndFormatSet) {
-        this.character = c2;
-        this.hexCharacter = c3;
-        this.urlReplacementConfig = textReplacementConfig;
-        this.hexColours = bl2;
-        this.useTerriblyStupidHexFormat = bl3;
-        this.flattener = componentFlattener;
-        this.formats = characterAndFormatSet;
-    }
+   LegacyComponentSerializerImpl(
+      char var1, char var2, @Nullable TextReplacementConfig var3, boolean var4, boolean var5, ComponentFlattener var6, CharacterAndFormatSet var7
+   ) {
+      this.character = var1;
+      this.hexCharacter = var2;
+      this.urlReplacementConfig = var3;
+      this.hexColours = var4;
+      this.useTerriblyStupidHexFormat = var5;
+      this.flattener = var6;
+      this.formats = var7;
+   }
 
-    @Nullable
-    private LegacyComponentSerializerImpl$FormatCodeType determineFormatType(char c2, String string, int n2) {
-        if (n2 >= 14) {
-            int n3 = n2 - 14;
-            int n4 = n2 - 13;
-            if (string.charAt(n3) == this.character && string.charAt(n4) == 'x') {
-                return LegacyComponentSerializerImpl$FormatCodeType.BUNGEECORD_UNUSUAL_HEX;
+   @Nullable
+   private LegacyComponentSerializerImpl$FormatCodeType determineFormatType(char var1, String var2, int var3) {
+      if (var3 >= 14) {
+         int var4 = var3 - 14;
+         int var5 = var3 - 13;
+         if (var2.charAt(var4) == this.character && var2.charAt(var5) == 'x') {
+            return LegacyComponentSerializerImpl$FormatCodeType.BUNGEECORD_UNUSUAL_HEX;
+         }
+      }
+
+      if (var1 == this.hexCharacter && var2.length() - var3 >= 6) {
+         return LegacyComponentSerializerImpl$FormatCodeType.KYORI_HEX;
+      } else {
+         return this.formats.characters.indexOf(var1) != -1 ? LegacyComponentSerializerImpl$FormatCodeType.MOJANG_LEGACY : null;
+      }
+   }
+
+   @Nullable
+   static LegacyFormat legacyFormat(char var0) {
+      int var1 = CharacterAndFormatSet.DEFAULT.characters.indexOf(var0);
+      if (var1 != -1) {
+         TextFormat var2 = CharacterAndFormatSet.DEFAULT.formats.get(var1);
+         if (var2 instanceof NamedTextColor) {
+            return new LegacyFormat((NamedTextColor)var2);
+         }
+
+         if (var2 instanceof TextDecoration) {
+            return new LegacyFormat((TextDecoration)var2);
+         }
+
+         if (var2 instanceof Reset) {
+            return LegacyFormat.RESET;
+         }
+      }
+
+      return null;
+   }
+
+   @Nullable
+   private LegacyComponentSerializerImpl$DecodedFormat decodeTextFormat(char var1, String var2, int var3) {
+      LegacyComponentSerializerImpl$FormatCodeType var4 = this.determineFormatType(var1, var2, var3);
+      if (var4 == null) {
+         return null;
+      } else {
+         if (var4 == LegacyComponentSerializerImpl$FormatCodeType.KYORI_HEX) {
+            TextColor var5 = tryParseHexColor(var2.substring(var3, var3 + 6));
+            if (var5 != null) {
+               return new LegacyComponentSerializerImpl$DecodedFormat(var4, var5, null);
             }
-        }
-        if (c2 == this.hexCharacter && string.length() - n2 >= 6) {
-            return LegacyComponentSerializerImpl$FormatCodeType.KYORI_HEX;
-        }
-        if (this.formats.characters.indexOf(c2) != -1) {
-            return LegacyComponentSerializerImpl$FormatCodeType.MOJANG_LEGACY;
-        }
-        return null;
-    }
-
-    @Nullable
-    static LegacyFormat legacyFormat(char c2) {
-        int n2 = CharacterAndFormatSet.DEFAULT.characters.indexOf(c2);
-        if (n2 != -1) {
-            TextFormat textFormat = CharacterAndFormatSet.DEFAULT.formats.get(n2);
-            if (textFormat instanceof NamedTextColor) {
-                return new LegacyFormat((NamedTextColor)textFormat);
+         } else {
+            if (var4 == LegacyComponentSerializerImpl$FormatCodeType.MOJANG_LEGACY) {
+               return new LegacyComponentSerializerImpl$DecodedFormat(var4, this.formats.formats.get(this.formats.characters.indexOf(var1)), null);
             }
-            if (textFormat instanceof TextDecoration) {
-                return new LegacyFormat((TextDecoration)textFormat);
+
+            if (var4 == LegacyComponentSerializerImpl$FormatCodeType.BUNGEECORD_UNUSUAL_HEX) {
+               StringBuilder var7 = new StringBuilder(6);
+
+               for (int var6 = var3 - 1; var6 >= var3 - 11; var6 -= 2) {
+                  var7.append(var2.charAt(var6));
+               }
+
+               TextColor var8 = tryParseHexColor(var7.reverse().toString());
+               if (var8 != null) {
+                  return new LegacyComponentSerializerImpl$DecodedFormat(var4, var8, null);
+               }
             }
-            if (textFormat instanceof Reset) {
-                return LegacyFormat.RESET;
+         }
+
+         return null;
+      }
+   }
+
+   @Nullable
+   private static TextColor tryParseHexColor(String var0) {
+      try {
+         int var1 = Integer.parseInt(var0, 16);
+         return TextColor.color(var1);
+      } catch (NumberFormatException var2) {
+         return null;
+      }
+   }
+
+   private static boolean isHexTextColor(TextFormat var0) {
+      return var0 instanceof TextColor && !(var0 instanceof NamedTextColor);
+   }
+
+   @Nullable
+   private String toLegacyCode(TextFormat var1) {
+      if (isHexTextColor((TextFormat)var1)) {
+         TextColor var2 = (TextColor)var1;
+         if (this.hexColours) {
+            String var3 = String.format("%06x", var2.value());
+            if (!this.useTerriblyStupidHexFormat) {
+               return this.hexCharacter + var3;
             }
-        }
-        return null;
-    }
 
-    @Nullable
-    private LegacyComponentSerializerImpl$DecodedFormat decodeTextFormat(char c2, String string, int n2) {
-        LegacyComponentSerializerImpl$FormatCodeType legacyComponentSerializerImpl$FormatCodeType = this.determineFormatType(c2, string, n2);
-        if (legacyComponentSerializerImpl$FormatCodeType == null) {
-            return null;
-        }
-        if (legacyComponentSerializerImpl$FormatCodeType == LegacyComponentSerializerImpl$FormatCodeType.KYORI_HEX) {
-            TextColor textColor = LegacyComponentSerializerImpl.tryParseHexColor(string.substring(n2, n2 + 6));
-            if (textColor != null) {
-                return new LegacyComponentSerializerImpl$DecodedFormat(legacyComponentSerializerImpl$FormatCodeType, textColor, null);
+            StringBuilder var4 = new StringBuilder(String.valueOf('x'));
+            int var5 = 0;
+
+            for (int var6 = var3.length(); var5 < var6; var5++) {
+               var4.append(this.character).append(var3.charAt(var5));
             }
-        } else {
-            if (legacyComponentSerializerImpl$FormatCodeType == LegacyComponentSerializerImpl$FormatCodeType.MOJANG_LEGACY) {
-                return new LegacyComponentSerializerImpl$DecodedFormat(legacyComponentSerializerImpl$FormatCodeType, this.formats.formats.get(this.formats.characters.indexOf(c2)), null);
+
+            return var4.toString();
+         }
+
+         if (!(var2 instanceof NamedTextColor)) {
+            var1 = TextColor.nearestColorTo(this.formats.colors, var2);
+         }
+      }
+
+      int var7 = this.formats.formats.indexOf(var1);
+      return var7 == -1 ? null : Character.toString(this.formats.characters.charAt(var7));
+   }
+
+   private TextComponent extractUrl(TextComponent var1) {
+      if (this.urlReplacementConfig == null) {
+         return var1;
+      } else {
+         Component var2 = var1.replaceText(this.urlReplacementConfig);
+         return var2 instanceof TextComponent ? (TextComponent)var2 : Component.text().append(var2).build();
+      }
+   }
+
+   @NotNull
+   @Override
+   public TextComponent deserialize(@NotNull String var1) {
+      int var2 = var1.lastIndexOf(this.character, var1.length() - 2);
+      if (var2 == -1) {
+         return this.extractUrl(Component.text(var1));
+      } else {
+         ArrayList var3 = new ArrayList();
+         TextComponent$Builder var4 = null;
+         boolean var5 = false;
+         int var6 = var1.length();
+
+         do {
+            LegacyComponentSerializerImpl$DecodedFormat var7 = this.decodeTextFormat(var1.charAt(var2 + 1), var1, var2 + 2);
+            if (var7 != null) {
+               int var8 = var2 + (var7.encodedFormat == LegacyComponentSerializerImpl$FormatCodeType.KYORI_HEX ? 8 : 2);
+               if (var8 != var6) {
+                  if (var4 != null) {
+                     if (var5) {
+                        var3.add(var4.build());
+                        var5 = false;
+                        var4 = Component.text();
+                     } else {
+                        var4 = Component.text().append(var4.build());
+                     }
+                  } else {
+                     var4 = Component.text();
+                  }
+
+                  var4.content(var1.substring(var8, var6));
+               } else if (var4 == null) {
+                  var4 = Component.text();
+               }
+
+               if (!var5) {
+                  var5 = applyFormat(var4, var7.format);
+               }
+
+               if (var7.encodedFormat == LegacyComponentSerializerImpl$FormatCodeType.BUNGEECORD_UNUSUAL_HEX) {
+                  var2 -= 12;
+               }
+
+               var6 = var2;
             }
-            if (legacyComponentSerializerImpl$FormatCodeType == LegacyComponentSerializerImpl$FormatCodeType.BUNGEECORD_UNUSUAL_HEX) {
-                StringBuilder stringBuilder = new StringBuilder(6);
-                for (int i2 = n2 - 1; i2 >= n2 - 11; i2 -= 2) {
-                    stringBuilder.append(string.charAt(i2));
-                }
-                TextColor textColor = LegacyComponentSerializerImpl.tryParseHexColor(stringBuilder.reverse().toString());
-                if (textColor != null) {
-                    return new LegacyComponentSerializerImpl$DecodedFormat(legacyComponentSerializerImpl$FormatCodeType, textColor, null);
-                }
-            }
-        }
-        return null;
-    }
 
-    @Nullable
-    private static TextColor tryParseHexColor(String string) {
-        try {
-            int n2 = Integer.parseInt(string, 16);
-            return TextColor.color(n2);
-        }
-        catch (NumberFormatException numberFormatException) {
-            return null;
-        }
-    }
+            var2 = var1.lastIndexOf(this.character, var2 - 1);
+         } while (var2 != -1);
 
-    private static boolean isHexTextColor(TextFormat textFormat) {
-        return textFormat instanceof TextColor && !(textFormat instanceof NamedTextColor);
-    }
+         if (var4 != null) {
+            var3.add(var4.build());
+         }
 
-    @Nullable
-    private String toLegacyCode(TextFormat textFormat) {
-        int n2;
-        if (LegacyComponentSerializerImpl.isHexTextColor(textFormat)) {
-            TextColor textColor = (TextColor)textFormat;
-            if (this.hexColours) {
-                String string = String.format("%06x", textColor.value());
-                if (this.useTerriblyStupidHexFormat) {
-                    StringBuilder stringBuilder = new StringBuilder(String.valueOf('x'));
-                    int n3 = string.length();
-                    for (int i2 = 0; i2 < n3; ++i2) {
-                        stringBuilder.append(this.character).append(string.charAt(i2));
-                    }
-                    return stringBuilder.toString();
-                }
-                return this.hexCharacter + string;
-            }
-            if (!(textColor instanceof NamedTextColor)) {
-                textFormat = TextColor.nearestColorTo(this.formats.colors, textColor);
-            }
-        }
-        if ((n2 = this.formats.formats.indexOf(textFormat)) == -1) {
-            return null;
-        }
-        return Character.toString(this.formats.characters.charAt(n2));
-    }
+         String var9 = var6 > 0 ? var1.substring(0, var6) : "";
+         if (var3.size() == 1 && var9.isEmpty()) {
+            return this.extractUrl((TextComponent)var3.get(0));
+         } else {
+            Collections.reverse(var3);
+            return this.extractUrl(Component.text().content(var9).append(var3).build());
+         }
+      }
+   }
 
-    private TextComponent extractUrl(TextComponent textComponent) {
-        if (this.urlReplacementConfig == null) {
-            return textComponent;
-        }
-        Component component = textComponent.replaceText(this.urlReplacementConfig);
-        if (component instanceof TextComponent) {
-            return (TextComponent)component;
-        }
-        return (TextComponent)((TextComponent$Builder)Component.text().append(component)).build();
-    }
+   @NotNull
+   @Override
+   public String serialize(@NotNull Component var1) {
+      LegacyComponentSerializerImpl$Cereal var2 = new LegacyComponentSerializerImpl$Cereal(this, null);
+      this.flattener.flatten(var1, var2);
+      return var2.toString();
+   }
 
-    @Override
-    @NotNull
-    public TextComponent deserialize(@NotNull String string) {
-        Object object;
-        int n2 = string.lastIndexOf(this.character, string.length() - 2);
-        if (n2 == -1) {
-            return this.extractUrl(Component.text(string));
-        }
-        ArrayList<TextComponent> arrayList = new ArrayList<TextComponent>();
-        TextComponent$Builder textComponent$Builder = null;
-        boolean bl2 = false;
-        int n3 = string.length();
-        do {
-            if ((object = this.decodeTextFormat(string.charAt(n2 + 1), string, n2 + 2)) == null) continue;
-            int n4 = n2 + (((LegacyComponentSerializerImpl$DecodedFormat)object).encodedFormat == LegacyComponentSerializerImpl$FormatCodeType.KYORI_HEX ? 8 : 2);
-            if (n4 != n3) {
-                if (textComponent$Builder != null) {
-                    if (bl2) {
-                        arrayList.add((TextComponent)textComponent$Builder.build());
-                        bl2 = false;
-                        textComponent$Builder = Component.text();
-                    } else {
-                        textComponent$Builder = (TextComponent$Builder)Component.text().append((Component)textComponent$Builder.build());
-                    }
-                } else {
-                    textComponent$Builder = Component.text();
-                }
-                textComponent$Builder.content(string.substring(n4, n3));
-            } else if (textComponent$Builder == null) {
-                textComponent$Builder = Component.text();
-            }
-            if (!bl2) {
-                bl2 = LegacyComponentSerializerImpl.applyFormat(textComponent$Builder, ((LegacyComponentSerializerImpl$DecodedFormat)object).format);
-            }
-            if (((LegacyComponentSerializerImpl$DecodedFormat)object).encodedFormat == LegacyComponentSerializerImpl$FormatCodeType.BUNGEECORD_UNUSUAL_HEX) {
-                n2 -= 12;
-            }
-            n3 = n2;
-        } while ((n2 = string.lastIndexOf(this.character, n2 - 1)) != -1);
-        if (textComponent$Builder != null) {
-            arrayList.add((TextComponent)textComponent$Builder.build());
-        }
-        Object object2 = object = n3 > 0 ? string.substring(0, n3) : "";
-        if (arrayList.size() == 1 && ((String)object).isEmpty()) {
-            return this.extractUrl((TextComponent)arrayList.get(0));
-        }
-        Collections.reverse(arrayList);
-        return this.extractUrl((TextComponent)((TextComponent$Builder)Component.text().content((String)object).append(arrayList)).build());
-    }
+   private static boolean applyFormat(TextComponent$Builder var0, @NotNull TextFormat var1) {
+      if (var1 instanceof TextColor) {
+         var0.colorIfAbsent((TextColor)var1);
+         return true;
+      } else if (var1 instanceof TextDecoration) {
+         var0.decoration((TextDecoration)var1, TextDecoration$State.TRUE);
+         return false;
+      } else if (var1 instanceof Reset) {
+         return true;
+      } else {
+         throw new IllegalArgumentException(String.format("unknown format '%s'", var1.getClass()));
+      }
+   }
 
-    @Override
-    @NotNull
-    public String serialize(@NotNull Component component) {
-        LegacyComponentSerializerImpl$Cereal legacyComponentSerializerImpl$Cereal = new LegacyComponentSerializerImpl$Cereal(this, null);
-        this.flattener.flatten(component, legacyComponentSerializerImpl$Cereal);
-        return legacyComponentSerializerImpl$Cereal.toString();
-    }
-
-    private static boolean applyFormat(TextComponent$Builder textComponent$Builder, @NotNull TextFormat textFormat) {
-        if (textFormat instanceof TextColor) {
-            textComponent$Builder.colorIfAbsent((TextColor)textFormat);
-            return true;
-        }
-        if (textFormat instanceof TextDecoration) {
-            textComponent$Builder.decoration((TextDecoration)textFormat, TextDecoration$State.TRUE);
-            return false;
-        }
-        if (textFormat instanceof Reset) {
-            return true;
-        }
-        throw new IllegalArgumentException(String.format("unknown format '%s'", textFormat.getClass()));
-    }
-
-    @Override
-    @NotNull
-    public LegacyComponentSerializer$Builder toBuilder() {
-        return new LegacyComponentSerializerImpl$BuilderImpl(this);
-    }
-
-    static /* synthetic */ Optional access$000() {
-        return SERVICE;
-    }
-
-    static /* synthetic */ String access$300(LegacyComponentSerializerImpl legacyComponentSerializerImpl, TextFormat textFormat) {
-        return legacyComponentSerializerImpl.toLegacyCode(textFormat);
-    }
-
-    static /* synthetic */ char access$400(LegacyComponentSerializerImpl legacyComponentSerializerImpl) {
-        return legacyComponentSerializerImpl.character;
-    }
-
-    static /* synthetic */ TextDecoration[] access$500() {
-        return DECORATIONS;
-    }
-
-    static /* synthetic */ char access$800(LegacyComponentSerializerImpl legacyComponentSerializerImpl) {
-        return legacyComponentSerializerImpl.hexCharacter;
-    }
-
-    static /* synthetic */ TextReplacementConfig access$900(LegacyComponentSerializerImpl legacyComponentSerializerImpl) {
-        return legacyComponentSerializerImpl.urlReplacementConfig;
-    }
-
-    static /* synthetic */ boolean access$1000(LegacyComponentSerializerImpl legacyComponentSerializerImpl) {
-        return legacyComponentSerializerImpl.hexColours;
-    }
-
-    static /* synthetic */ boolean access$1100(LegacyComponentSerializerImpl legacyComponentSerializerImpl) {
-        return legacyComponentSerializerImpl.useTerriblyStupidHexFormat;
-    }
-
-    static /* synthetic */ ComponentFlattener access$1200(LegacyComponentSerializerImpl legacyComponentSerializerImpl) {
-        return legacyComponentSerializerImpl.flattener;
-    }
-
-    static /* synthetic */ CharacterAndFormatSet access$1300(LegacyComponentSerializerImpl legacyComponentSerializerImpl) {
-        return legacyComponentSerializerImpl.formats;
-    }
+   @NotNull
+   public LegacyComponentSerializer$Builder toBuilder() {
+      return new LegacyComponentSerializerImpl$BuilderImpl(this);
+   }
 }
-

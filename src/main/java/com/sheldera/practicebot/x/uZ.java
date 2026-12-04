@@ -1,104 +1,95 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
 
-import com.sheldera.practicebot.x.nM;
-import com.sheldera.practicebot.x.qQ;
-import com.sheldera.practicebot.x.uH;
-import com.sheldera.practicebot.x.uM;
-
 final class uZ {
-    String skillLevel;
-    double aggressionWeight;
-    boolean usePearls;
-    boolean useMace;
-    boolean useGoldenApples;
-    boolean placeObsidian;
-    boolean breakBlocks;
-    boolean shieldBreaker;
-    boolean strafingEnabled;
-    boolean anchoringMode;
-    double healThreshold;
-    double lowHpCrystalLethalReserve;
-    long pearlCooldownMs;
-    double cLn;
-    long cLq;
-    long cLr;
-    long cLs;
-    long cLt;
-    long cLu;
-    int cLv;
-    long cLw;
-    long cLx;
-    int cLy;
-    long cLz;
-    long cLA;
-    int cLB;
+   String skillLevel;
+   double aggressionWeight;
+   boolean usePearls;
+   boolean useMace;
+   boolean useGoldenApples;
+   boolean placeObsidian;
+   boolean breakBlocks;
+   boolean shieldBreaker;
+   boolean strafingEnabled;
+   boolean anchoringMode;
+   double healThreshold;
+   double lowHpCrystalLethalReserve;
+   long pearlCooldownMs;
+   double cLn;
+   long cLq;
+   long cLr;
+   long cLs;
+   long cLt;
+   long cLu;
+   int cLv;
+   long cLw;
+   long cLx;
+   int cLy;
+   long cLz;
+   long cLA;
+   int cLB;
 
-    private uZ() {
-    }
+   private uZ() {
+   }
 
-    static uZ d(uH uH2) {
-        uZ uZ2 = new uZ();
-        uM uM2 = uH2.OQ();
-        uZ2.skillLevel = uM2.PR();
-        uZ2.aggressionWeight = uM2.Hv();
-        uZ2.usePearls = uM2.Hx();
-        uZ2.useMace = uM2.Hy();
-        uZ2.useGoldenApples = uM2.Hz();
-        uZ2.placeObsidian = uM2.HA();
-        uZ2.breakBlocks = uM2.HB();
-        uZ2.shieldBreaker = uH2.OO().PJ();
-        uZ2.strafingEnabled = uM2.HC();
-        uZ2.anchoringMode = uM2.HD();
-        uZ2.healThreshold = uM2.HE();
-        uZ2.lowHpCrystalLethalReserve = uM2.HF();
-        uZ2.pearlCooldownMs = uM2.HG();
-        uZ2.cLn = uM2.HH();
-        uZ2.cLq = uM2.HJ();
-        uZ2.cLr = uM2.HK();
-        uZ2.cLs = uM2.HM();
-        uZ2.cLt = uM2.HN();
-        uZ2.cLu = uM2.HW();
-        uZ2.cLv = uM2.HO();
-        uZ2.cLw = uM2.HP();
-        uZ2.cLx = uM2.HQ();
-        uZ2.cLy = uM2.HR();
-        uZ2.cLz = uM2.HS();
-        uZ2.cLA = uM2.HT();
-        uZ2.cLB = uM2.HU();
-        return uZ2;
-    }
+   static uZ d(uH var0) {
+      uZ var1 = new uZ();
+      uM var2 = var0.OQ();
+      var1.skillLevel = var2.PR();
+      var1.aggressionWeight = var2.Hv();
+      var1.usePearls = var2.Hx();
+      var1.useMace = var2.Hy();
+      var1.useGoldenApples = var2.Hz();
+      var1.placeObsidian = var2.HA();
+      var1.breakBlocks = var2.HB();
+      var1.shieldBreaker = var0.OO().PJ();
+      var1.strafingEnabled = var2.HC();
+      var1.anchoringMode = var2.HD();
+      var1.healThreshold = var2.HE();
+      var1.lowHpCrystalLethalReserve = var2.HF();
+      var1.pearlCooldownMs = var2.HG();
+      var1.cLn = var2.HH();
+      var1.cLq = var2.HJ();
+      var1.cLr = var2.HK();
+      var1.cLs = var2.HM();
+      var1.cLt = var2.HN();
+      var1.cLu = var2.HW();
+      var1.cLv = var2.HO();
+      var1.cLw = var2.HP();
+      var1.cLx = var2.HQ();
+      var1.cLy = var2.HR();
+      var1.cLz = var2.HS();
+      var1.cLA = var2.HT();
+      var1.cLB = var2.HU();
+      return var1;
+   }
 
-    void bc(nM nM2) {
-        qQ qQ2 = nM2.wQ();
-        this.skillLevel = qQ2.Ht();
-        this.aggressionWeight = qQ2.Hv();
-        this.usePearls = qQ2.Hx();
-        this.useMace = qQ2.Hy();
-        this.useGoldenApples = qQ2.Hz();
-        this.placeObsidian = qQ2.HA();
-        this.breakBlocks = qQ2.HB();
-        this.shieldBreaker = nM2.wy();
-        this.strafingEnabled = qQ2.HC();
-        this.anchoringMode = qQ2.HD();
-        this.healThreshold = qQ2.HE();
-        this.lowHpCrystalLethalReserve = qQ2.HF();
-        this.pearlCooldownMs = qQ2.HG();
-        this.cLn = qQ2.HH();
-        this.cLq = qQ2.HJ();
-        this.cLr = qQ2.HK();
-        this.cLs = qQ2.HM();
-        this.cLt = qQ2.HN();
-        this.cLu = qQ2.HW();
-        this.cLv = qQ2.HO();
-        this.cLw = qQ2.HP();
-        this.cLx = qQ2.HQ();
-        this.cLy = qQ2.HR();
-        this.cLz = qQ2.HS();
-        this.cLA = qQ2.HT();
-        this.cLB = qQ2.HU();
-    }
+   void bc(nM var1) {
+      qQ var2 = var1.wQ();
+      this.skillLevel = var2.Ht();
+      this.aggressionWeight = var2.Hv();
+      this.usePearls = var2.Hx();
+      this.useMace = var2.Hy();
+      this.useGoldenApples = var2.Hz();
+      this.placeObsidian = var2.HA();
+      this.breakBlocks = var2.HB();
+      this.shieldBreaker = var1.wy();
+      this.strafingEnabled = var2.HC();
+      this.anchoringMode = var2.HD();
+      this.healThreshold = var2.HE();
+      this.lowHpCrystalLethalReserve = var2.HF();
+      this.pearlCooldownMs = var2.HG();
+      this.cLn = var2.HH();
+      this.cLq = var2.HJ();
+      this.cLr = var2.HK();
+      this.cLs = var2.HM();
+      this.cLt = var2.HN();
+      this.cLu = var2.HW();
+      this.cLv = var2.HO();
+      this.cLw = var2.HP();
+      this.cLx = var2.HQ();
+      this.cLy = var2.HR();
+      this.cLz = var2.HS();
+      this.cLA = var2.HT();
+      this.cLB = var2.HU();
+   }
 }
-

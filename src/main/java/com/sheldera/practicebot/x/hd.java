@@ -1,23 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.Bukkit
- *  org.bukkit.World
- *  org.bukkit.block.Block
- *  org.bukkit.block.data.Directional
- *  org.bukkit.command.BlockCommandSender
- *  org.bukkit.command.CommandSender
- *  org.bukkit.command.ConsoleCommandSender
- *  org.bukkit.entity.Player
- *  org.bukkit.event.Event
- *  org.bukkit.event.EventHandler
- *  org.bukkit.event.Listener
- *  org.bukkit.metadata.FixedMetadataValue
- *  org.bukkit.metadata.MetadataValue
- *  org.bukkit.metadata.Metadatable
- *  org.bukkit.plugin.Plugin
- */
 package com.sheldera.practicebot.x;
 
 import com.sheldera.nexusnpc.api.NexusCoreAPI;
@@ -29,10 +9,6 @@ import com.sheldera.nexusnpc.api.npc.NPC;
 import com.sheldera.nexusnpc.api.npc.NPCSelector;
 import com.sheldera.nexusnpc.api.trait.trait.Owner;
 import com.sheldera.nexusnpc.api.util.Messaging;
-import com.sheldera.practicebot.x.gR;
-import com.sheldera.practicebot.x.gw;
-import com.sheldera.practicebot.x.lp;
-import com.sheldera.practicebot.x.nL;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -44,7 +20,6 @@ import org.bukkit.command.BlockCommandSender;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.ConsoleCommandSender;
 import org.bukkit.entity.Player;
-import org.bukkit.event.Event;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.metadata.FixedMetadataValue;
@@ -52,161 +27,145 @@ import org.bukkit.metadata.MetadataValue;
 import org.bukkit.metadata.Metadatable;
 import org.bukkit.plugin.Plugin;
 
-public class hd
-implements NPCSelector,
-Listener {
-    private UUID bfT;
-    private final Plugin bfU;
-    private static final /* synthetic */ String bfV;
-    private static final /* synthetic */ String bfW;
-    private static final /* synthetic */ String bfX;
-    private static final /* synthetic */ String bfY;
-    private static final /* synthetic */ String bfZ;
-    private static final /* synthetic */ String bga;
+public class hd implements NPCSelector, Listener {
+   private UUID bfT;
+   private final Plugin bfU;
 
-    public hd(Plugin plugin) {
-        this.bfU = plugin;
-        Bukkit.getPluginManager().registerEvents((Listener)this, plugin);
-    }
+   public hd(Plugin var1) {
+      this.bfU = var1;
+      Bukkit.getPluginManager().registerEvents(this, var1);
+   }
 
-    @Override
-    public void k(CommandSender commandSender) {
-        if (commandSender instanceof ConsoleCommandSender) {
-            this.bfT = null;
-        } else if (commandSender instanceof Metadatable) {
-            this.b((Metadatable)commandSender);
-        }
-    }
+   @Override
+   public void k(CommandSender var1) {
+      if (var1 instanceof ConsoleCommandSender) {
+         this.bfT = null;
+      } else if (var1 instanceof Metadatable) {
+         this.b((Metadatable)var1);
+      }
+   }
 
-    @Override
-    public NPC l(CommandSender commandSender) {
-        NexusGetSelectedNPCEvent nexusGetSelectedNPCEvent = new NexusGetSelectedNPCEvent(commandSender);
-        Bukkit.getPluginManager().callEvent((Event)nexusGetSelectedNPCEvent);
-        if (nexusGetSelectedNPCEvent.lK() != null) {
-            return nexusGetSelectedNPCEvent.lK();
-        }
-        if (commandSender instanceof Player) {
-            return this.a((Metadatable)((Player)commandSender));
-        }
-        if (commandSender instanceof BlockCommandSender) {
-            return this.a((Metadatable)((BlockCommandSender)commandSender).getBlock());
-        }
-        if (commandSender instanceof ConsoleCommandSender) {
-            if (this.bfT == null) {
-                return null;
+   @Override
+   public NPC l(CommandSender var1) {
+      NexusGetSelectedNPCEvent var2 = new NexusGetSelectedNPCEvent(var1);
+      Bukkit.getPluginManager().callEvent(var2);
+      if (var2.lK() != null) {
+         return var2.lK();
+      } else if (var1 instanceof Player) {
+         return this.a((Player)var1);
+      } else if (var1 instanceof BlockCommandSender) {
+         return this.a(((BlockCommandSender)var1).getBlock());
+      } else if (var1 instanceof ConsoleCommandSender) {
+         return this.bfT == null ? null : NexusCoreAPI.il().o(this.bfT);
+      } else {
+         return null;
+      }
+   }
+
+   private NPC a(Metadatable var1) {
+      List var2 = var1.getMetadata(bfV);
+      if (var2.size() == 0) {
+         return null;
+      } else if (((MetadataValue)var2.get(0)).value() == null) {
+         var1.removeMetadata(bfV, this.bfU);
+         return null;
+      } else {
+         return NexusCoreAPI.il().o((UUID)((MetadataValue)var2.get(0)).value());
+      }
+   }
+
+   @EventHandler
+   private void onNPCRemove(NPCRemoveEvent var1) {
+      NPC var2 = var1.getNPC();
+      List var3 = var2.mU().l1(bfW);
+      if (var3 != null) {
+         for (String var5 : var3) {
+            if (var5.equals(bfX)) {
+               this.bfT = null;
+            } else if (var5.startsWith(bfY)) {
+               String[] var6 = var5.substring(1).split(bfZ);
+               World var7 = Bukkit.getWorld(var6[0]);
+               if (var7 != null) {
+                  Block var8 = var7.getBlockAt(Integer.parseInt(var6[1]), Integer.parseInt(var6[2]), Integer.parseInt(var6[3]));
+                  this.b(var8);
+               }
+            } else {
+               this.b(Bukkit.getPlayer(UUID.fromString(var5)));
             }
-            return NexusCoreAPI.il().o(this.bfT);
-        }
-        return null;
-    }
+         }
 
-    private NPC a(Metadatable metadatable) {
-        List list = metadatable.getMetadata(bfV);
-        if (list.size() == 0) {
-            return null;
-        }
-        if (((MetadataValue)list.get(0)).value() == null) {
-            metadatable.removeMetadata(bfV, this.bfU);
-            return null;
-        }
-        return NexusCoreAPI.il().o((UUID)((MetadataValue)list.get(0)).value());
-    }
+         var2.mU().n0(bfW);
+      }
+   }
 
-    @EventHandler
-    private void onNPCRemove(NPCRemoveEvent nPCRemoveEvent) {
-        NPC nPC = nPCRemoveEvent.getNPC();
-        List list = (List)nPC.mU().l1(bfW);
-        if (list == null) {
-            return;
-        }
-        for (String string : list) {
-            if (string.equals(bfX)) {
-                this.bfT = null;
-                continue;
+   @EventHandler
+   private void onNPCRightClick(NPCRightClickEvent var1) {
+      Player var2 = var1.kY();
+      NPC var3 = var1.getNPC();
+      List var4 = var2.getMetadata(bfV);
+      if ((var4 == null || var4.size() == 0 || ((MetadataValue)var4.get(0)).asInt() != var3.mY())
+         && lp.e(var2, gw.SELECTION_ITEM.asString())
+         && var3.l(Owner.class).isOwnedBy(var2)) {
+         var2.removeMetadata(bfV, this.bfU);
+         this.d(var2, var3);
+         if (!gw.SELECTION_MESSAGE.asString().isEmpty()) {
+            Messaging.a(var2, gw.SELECTION_MESSAGE.asString(), var3);
+         }
+
+         var1.y(true);
+      }
+   }
+
+   private void b(Metadatable var1) {
+      if (var1 != null) {
+         var1.removeMetadata(bfV, this.bfU);
+      }
+   }
+
+   @Override
+   public void d(CommandSender var1, NPC var2) {
+      Object var3 = (List)var2.mU().l1(bfW);
+      if (var3 == null) {
+         var3 = new ArrayList();
+         var2.mU().a(bfW, var3);
+      }
+
+      if (var1 instanceof Player var4) {
+         this.a(var2, var4);
+         var3.add(var4.getUniqueId().toString());
+         gR.s(var4);
+      } else if (var1 instanceof BlockCommandSender) {
+         Block var5 = ((BlockCommandSender)var1).getBlock();
+
+         while (var5 != null) {
+            this.a(var2, var5);
+            var3.add(this.f(var5));
+            if (var5.getBlockData() instanceof Directional) {
+               var5 = var5.getRelative(((Directional)var5.getBlockData()).getFacing());
+               if (!var5.getType().name().contains(bga)) {
+                  var5 = null;
+               }
+            } else {
+               var5 = null;
             }
-            if (string.startsWith(bfY)) {
-                String[] stringArray = string.substring(1).split(bfZ);
-                World world = Bukkit.getWorld((String)stringArray[0]);
-                if (world == null) continue;
-                Block block = world.getBlockAt(Integer.parseInt(stringArray[1]), Integer.parseInt(stringArray[2]), Integer.parseInt(stringArray[3]));
-                this.b((Metadatable)block);
-                continue;
-            }
-            this.b((Metadatable)Bukkit.getPlayer((UUID)UUID.fromString(string)));
-        }
-        nPC.mU().n0(bfW);
-    }
+         }
+      } else if (var1 instanceof ConsoleCommandSender) {
+         this.bfT = var2.iE();
+         var3.add(bfX);
+      }
 
-    @EventHandler
-    private void onNPCRightClick(NPCRightClickEvent nPCRightClickEvent) {
-        Player player = nPCRightClickEvent.kY();
-        NPC nPC = nPCRightClickEvent.getNPC();
-        List list = player.getMetadata(bfV);
-        if ((list == null || list.size() == 0 || ((MetadataValue)list.get(0)).asInt() != nPC.mY()) && lp.e(player, gw.SELECTION_ITEM.asString()) && nPC.l(Owner.class).isOwnedBy((CommandSender)player)) {
-            player.removeMetadata(bfV, this.bfU);
-            this.d((CommandSender)player, nPC);
-            if (!gw.SELECTION_MESSAGE.asString().isEmpty()) {
-                Messaging.a((CommandSender)player, (Object)gw.SELECTION_MESSAGE.asString(), nPC);
-            }
-            nPCRightClickEvent.y(true);
-        }
-    }
+      Bukkit.getPluginManager().callEvent(new NPCSelectEvent(var2, var1));
+   }
 
-    private void b(Metadatable metadatable) {
-        if (metadatable != null) {
-            metadatable.removeMetadata(bfV, this.bfU);
-        }
-    }
+   private void a(NPC var1, Metadatable var2) {
+      if (var2.hasMetadata(bfV)) {
+         var2.removeMetadata(bfV, this.bfU);
+      }
 
-    @Override
-    public void d(CommandSender commandSender, NPC nPC) {
-        ArrayList<String> arrayList = (ArrayList<String>)nPC.mU().l1(bfW);
-        if (arrayList == null) {
-            arrayList = new ArrayList<String>();
-            nPC.mU().a(bfW, arrayList);
-        }
-        if (commandSender instanceof Player) {
-            Player player = (Player)commandSender;
-            this.a(nPC, (Metadatable)player);
-            arrayList.add(player.getUniqueId().toString());
-            gR.s(player);
-        } else if (commandSender instanceof BlockCommandSender) {
-            Block block = ((BlockCommandSender)commandSender).getBlock();
-            while (block != null) {
-                this.a(nPC, (Metadatable)block);
-                arrayList.add(this.f(block));
-                if (block.getBlockData() instanceof Directional) {
-                    if ((block = block.getRelative(((Directional)block.getBlockData()).getFacing())).getType().name().contains(bga)) continue;
-                    block = null;
-                    continue;
-                }
-                block = null;
-            }
-        } else if (commandSender instanceof ConsoleCommandSender) {
-            this.bfT = nPC.iE();
-            arrayList.add(bfX);
-        }
-        Bukkit.getPluginManager().callEvent((Event)new NPCSelectEvent(nPC, commandSender));
-    }
+      var2.setMetadata(bfV, new FixedMetadataValue(this.bfU, var1.iE()));
+   }
 
-    private void a(NPC nPC, Metadatable metadatable) {
-        if (metadatable.hasMetadata(bfV)) {
-            metadatable.removeMetadata(bfV, this.bfU);
-        }
-        metadatable.setMetadata(bfV, (MetadataValue)new FixedMetadataValue(this.bfU, (Object)nPC.iE()));
-    }
-
-    private String f(Block block) {
-        return '@' + block.getWorld().getName() + bfZ + Integer.toString(block.getX()) + bfZ + Integer.toString(block.getY()) + bfZ + Integer.toString(block.getZ());
-    }
-
-    static {
-        bfV = nL.h("hJypBZbTwbw=", -58221418);
-        bfW = nL.h("xRugf1q0KYK6", 1310418103);
-        bfX = nL.h("tb8SWjBZ6Q==", 1377294364);
-        bfY = nL.h("Dw==", -895192608);
-        bfZ = nL.h("Jg==", 598163701);
-        bga = nL.h("bdHEvGwIF9i6o3WGfw==", 575892107);
-    }
+   private String f(Block var1) {
+      return '@' + var1.getWorld().getName() + bfZ + Integer.toString(var1.getX()) + bfZ + Integer.toString(var1.getY()) + bfZ + Integer.toString(var1.getZ());
+   }
 }
-

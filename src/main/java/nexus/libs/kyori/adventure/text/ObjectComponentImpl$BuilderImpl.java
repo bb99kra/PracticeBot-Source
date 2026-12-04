@@ -1,46 +1,33 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.NotNull
- */
 package nexus.libs.kyori.adventure.text;
 
 import java.util.Objects;
-import nexus.libs.kyori.adventure.text.AbstractComponentBuilder;
-import nexus.libs.kyori.adventure.text.ObjectComponent;
-import nexus.libs.kyori.adventure.text.ObjectComponent$Builder;
-import nexus.libs.kyori.adventure.text.ObjectComponentImpl;
 import nexus.libs.kyori.adventure.text.object.ObjectContents;
 import org.jetbrains.annotations.NotNull;
 
-final class ObjectComponentImpl$BuilderImpl
-extends AbstractComponentBuilder<ObjectComponent, ObjectComponent$Builder>
-implements ObjectComponent$Builder {
-    private ObjectContents objectContents;
+final class ObjectComponentImpl$BuilderImpl extends AbstractComponentBuilder<ObjectComponent, ObjectComponent$Builder> implements ObjectComponent$Builder {
+   private ObjectContents objectContents;
 
-    ObjectComponentImpl$BuilderImpl() {
-    }
+   ObjectComponentImpl$BuilderImpl() {
+   }
 
-    ObjectComponentImpl$BuilderImpl(@NotNull ObjectComponent objectComponent) {
-        super(objectComponent);
-        this.objectContents = objectComponent.contents();
-    }
+   ObjectComponentImpl$BuilderImpl(@NotNull ObjectComponent var1) {
+      super(var1);
+      this.objectContents = var1.contents();
+   }
 
-    @Override
-    @NotNull
-    public ObjectComponent$Builder contents(@NotNull ObjectContents objectContents) {
-        this.objectContents = Objects.requireNonNull(objectContents, "contents");
-        return this;
-    }
+   @NotNull
+   @Override
+   public ObjectComponent$Builder contents(@NotNull ObjectContents var1) {
+      this.objectContents = Objects.requireNonNull(var1, "contents");
+      return this;
+   }
 
-    @Override
-    @NotNull
-    public ObjectComponent build() {
-        if (this.objectContents == null) {
-            throw new IllegalStateException("contents must be set");
-        }
-        return ObjectComponentImpl.create(this.children, this.buildStyle(), this.objectContents);
-    }
+   @NotNull
+   public ObjectComponent build() {
+      if (this.objectContents == null) {
+         throw new IllegalStateException("contents must be set");
+      } else {
+         return ObjectComponentImpl.create(this.children, this.buildStyle(), this.objectContents);
+      }
+   }
 }
-

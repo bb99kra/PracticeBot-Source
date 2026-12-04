@@ -1,10 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.NotNull
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.kyori.adventure.resource;
 
 import java.io.IOException;
@@ -22,100 +15,118 @@ import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Executor;
 import java.util.stream.Stream;
 import nexus.libs.kyori.adventure.internal.Internals;
-import nexus.libs.kyori.adventure.resource.ResourcePackInfo;
 import nexus.libs.kyori.examination.ExaminableProperty;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-final class ResourcePackInfoImpl
-implements ResourcePackInfo {
-    private final UUID id;
-    private final URI uri;
-    private final String hash;
+final class ResourcePackInfoImpl implements ResourcePackInfo {
+   private final UUID id;
+   private final URI uri;
+   private final String hash;
 
-    ResourcePackInfoImpl(@NotNull UUID uUID, @NotNull URI uRI, @NotNull String string) {
-        this.id = Objects.requireNonNull(uUID, "id");
-        this.uri = Objects.requireNonNull(uRI, "uri");
-        this.hash = Objects.requireNonNull(string, "hash");
-    }
+   ResourcePackInfoImpl(@NotNull UUID var1, @NotNull URI var2, @NotNull String var3) {
+      this.id = Objects.requireNonNull(var1, "id");
+      this.uri = Objects.requireNonNull(var2, "uri");
+      this.hash = Objects.requireNonNull(var3, "hash");
+   }
 
-    @Override
-    @NotNull
-    public UUID id() {
-        return this.id;
-    }
+   @NotNull
+   @Override
+   public UUID id() {
+      return this.id;
+   }
 
-    @Override
-    @NotNull
-    public URI uri() {
-        return this.uri;
-    }
+   @NotNull
+   @Override
+   public URI uri() {
+      return this.uri;
+   }
 
-    @Override
-    @NotNull
-    public String hash() {
-        return this.hash;
-    }
+   @NotNull
+   @Override
+   public String hash() {
+      return this.hash;
+   }
 
-    @Override
-    @NotNull
-    public Stream<? extends ExaminableProperty> examinableProperties() {
-        return Stream.of(ExaminableProperty.of("id", this.id), ExaminableProperty.of("uri", this.uri), ExaminableProperty.of("hash", this.hash));
-    }
+   @NotNull
+   @Override
+   public Stream<? extends ExaminableProperty> examinableProperties() {
+      return Stream.of(ExaminableProperty.of("id", this.id), ExaminableProperty.of("uri", this.uri), ExaminableProperty.of("hash", this.hash));
+   }
 
-    public String toString() {
-        return Internals.toString(this);
-    }
+   @Override
+   public String toString() {
+      return Internals.toString(this);
+   }
 
-    public boolean equals(@Nullable Object object) {
-        if (this == object) {
-            return true;
-        }
-        if (!(object instanceof ResourcePackInfoImpl)) {
-            return false;
-        }
-        ResourcePackInfoImpl resourcePackInfoImpl = (ResourcePackInfoImpl)object;
-        return this.id.equals(resourcePackInfoImpl.id) && this.uri.equals(resourcePackInfoImpl.uri) && this.hash.equals(resourcePackInfoImpl.hash);
-    }
+   @Override
+   public boolean equals(@Nullable Object var1) {
+      if (this == var1) {
+         return true;
+      } else if (!(var1 instanceof ResourcePackInfoImpl)) {
+         return false;
+      } else {
+         ResourcePackInfoImpl var2 = (ResourcePackInfoImpl)var1;
+         return this.id.equals(var2.id) && this.uri.equals(var2.uri) && this.hash.equals(var2.hash);
+      }
+   }
 
-    public int hashCode() {
-        int n2 = this.id.hashCode();
-        n2 = 31 * n2 + this.uri.hashCode();
-        n2 = 31 * n2 + this.hash.hashCode();
-        return n2;
-    }
+   @Override
+   public int hashCode() {
+      int var1 = this.id.hashCode();
+      var1 = 31 * var1 + this.uri.hashCode();
+      return 31 * var1 + this.hash.hashCode();
+   }
 
-    static CompletableFuture<String> computeHash(URI uRI, Executor executor) {
-        CompletableFuture<String> completableFuture = new CompletableFuture<String>();
-        executor.execute(() -> {
+   static CompletableFuture<String> computeHash(URI var0, Executor var1) {
+      CompletableFuture var2 = new CompletableFuture();
+      var1.execute(() -> {
+         try {
+            URL var2x = var0.toURL();
+            URLConnection var3 = var2x.openConnection();
+            var3.addRequestProperty("User-Agent", "adventure/" + ResourcePackInfoImpl.class.getPackage().getSpecificationVersion() + " (pack-fetcher)");
+            InputStream var4 = var3.getInputStream();
+
             try {
-                URL uRL = uRI.toURL();
-                URLConnection uRLConnection = uRL.openConnection();
-                uRLConnection.addRequestProperty("User-Agent", "adventure/" + ResourcePackInfoImpl.class.getPackage().getSpecificationVersion() + " (pack-fetcher)");
-                try (InputStream inputStream = uRLConnection.getInputStream();){
-                    int n2;
-                    MessageDigest messageDigest = MessageDigest.getInstance("SHA-1");
-                    byte[] byArray = new byte[8192];
-                    while ((n2 = inputStream.read(byArray)) != -1) {
-                        messageDigest.update(byArray, 0, n2);
-                    }
-                    completableFuture.complete(ResourcePackInfoImpl.bytesToString(messageDigest.digest()));
-                }
-            }
-            catch (IOException | NoSuchAlgorithmException exception) {
-                completableFuture.completeExceptionally(exception);
-            }
-        });
-        return completableFuture;
-    }
+               MessageDigest var5 = MessageDigest.getInstance("SHA-1");
+               byte[] var6 = new byte[8192];
 
-    static String bytesToString(byte[] byArray) {
-        StringBuilder stringBuilder = new StringBuilder(byArray.length * 2);
-        Formatter formatter = new Formatter(stringBuilder, Locale.ROOT);
-        for (int i2 = 0; i2 < byArray.length; ++i2) {
-            formatter.format("%02x", byArray[i2] & 0xFF);
-        }
-        return stringBuilder.toString();
-    }
+               int var7;
+               while ((var7 = var4.read(var6)) != -1) {
+                  var5.update(var6, 0, var7);
+               }
+
+               var2.complete(bytesToString(var5.digest()));
+            } catch (Throwable var9) {
+               if (var4 != null) {
+                  try {
+                     var4.close();
+                  } catch (Throwable var8) {
+                     var9.addSuppressed(var8);
+                  }
+               }
+
+               throw var9;
+            }
+
+            if (var4 != null) {
+               var4.close();
+            }
+         } catch (NoSuchAlgorithmException | IOException var10) {
+            var2.completeExceptionally(var10);
+         }
+      });
+      return var2;
+   }
+
+   static String bytesToString(byte[] var0) {
+      StringBuilder var1 = new StringBuilder(var0.length * 2);
+      Formatter var2 = new Formatter(var1, Locale.ROOT);
+
+      for (int var3 = 0; var3 < var0.length; var3++) {
+         var2.format("%02x", var0[var3] & 255);
+      }
+
+      return var1.toString();
+   }
 }
-

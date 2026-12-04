@@ -1,81 +1,71 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
 
-import com.sheldera.practicebot.x.aq;
-import com.sheldera.practicebot.x.m0;
 import java.util.Arrays;
 
 public class m1 {
-    private final int cI;
-    private final int cJ;
-    long[][][] cK;
-    int[] cL;
-    int[] cM;
+   private final int cI;
+   private final int cJ;
+   long[][][] cK;
+   int[] cL;
+   int[] cM;
 
-    m1(int n2, int n3) {
-        this.cI = n2;
-        this.cJ = n3;
-        this.cK = new long[n2 + 1][n3][];
-        this.cL = new int[n2 + 1];
-    }
+   m1(int var1, int var2) {
+      this.cI = var1;
+      this.cJ = var2;
+      this.cK = new long[var1 + 1][var2][];
+      this.cL = new int[var1 + 1];
+   }
 
-    /*
-     * WARNING - Removed try catching itself - possible behaviour change.
-     */
-    long[] w(int n2) {
-        if (n2 == 0) {
-            return m0.cz;
-        }
-        if (aq.j1) {
-            if (n2 > this.cI) {
-                return new long[n2];
+   long[] w(int var1) {
+      if (var1 == 0) {
+         return m0.cz;
+      } else {
+         if (aq.j1) {
+            if (var1 > this.cI) {
+               return new long[var1];
             }
-            m1 m12 = this;
-            synchronized (m12) {
-                int n3 = this.cL[n2];
-                if (n3 > 0) {
-                    int n4 = n2;
-                    this.cL[n4] = this.cL[n4] - 1;
-                    long[] lArray = this.cK[n2][n3 - 1];
-                    Arrays.fill(lArray, 0L);
-                    return lArray;
-                }
-            }
-        }
-        return new long[n2];
-    }
 
-    /*
-     * WARNING - Removed try catching itself - possible behaviour change.
-     */
-    void o(long[] lArray) {
-        if (aq.j1) {
-            int n2 = lArray.length;
-            if (n2 == 0 || n2 > this.cI) {
-                return;
+            synchronized (this) {
+               int var3 = this.cL[var1];
+               if (var3 > 0) {
+                  this.cL[var1]--;
+                  long[] var4 = this.cK[var1][var3 - 1];
+                  Arrays.fill(var4, 0L);
+                  return var4;
+               }
             }
-            m1 m12 = this;
-            synchronized (m12) {
-                int n3 = this.cL[n2];
-                if (n3 < this.cJ) {
-                    this.cK[n2][n3] = lArray;
-                    int n4 = n2;
-                    this.cL[n4] = this.cL[n4] + 1;
-                }
-            }
-        }
-    }
+         }
 
-    public String G() {
-        String string = "";
-        int n2 = 0;
-        for (int i2 = 0; i2 < this.cL.length; ++i2) {
-            string = string + "" + i2 + ":" + this.cL[i2] + " ";
-            n2 += i2 * this.cL[i2];
-        }
-        return string;
-    }
+         return new long[var1];
+      }
+   }
+
+   void o(long[] var1) {
+      if (aq.j1) {
+         int var2 = var1.length;
+         if (var2 == 0 || var2 > this.cI) {
+            return;
+         }
+
+         synchronized (this) {
+            int var4 = this.cL[var2];
+            if (var4 < this.cJ) {
+               this.cK[var2][var4] = var1;
+               this.cL[var2]++;
+            }
+         }
+      }
+   }
+
+   public String G() {
+      String var1 = "";
+      int var2 = 0;
+
+      for (int var3 = 0; var3 < this.cL.length; var3++) {
+         var1 = var1 + "" + var3 + ":" + this.cL[var3] + " ";
+         var2 += var3 * this.cL[var3];
+      }
+
+      return var1;
+   }
 }
-

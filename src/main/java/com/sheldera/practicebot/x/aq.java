@@ -1,111 +1,115 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
 
 public abstract class aq {
-    public static final boolean g0 = false;
-    public static final boolean g1 = false;
-    public static final Object h0 = new Object();
-    public static int h1 = 100;
-    public static int i0;
-    public static int i1;
-    public static int j0;
-    public static boolean j1;
-    public static int k0;
-    public static int k1;
+   public static final boolean g0 = false;
+   public static final boolean g1 = false;
+   public static final Object h0 = new Object();
+   public static int h1 = 100;
+   public static int i0;
+   public static int i1;
+   public static int j0;
+   public static boolean j1 = true;
+   public static int k0 = 10000;
+   public static int k1 = 100;
 
-    private aq() {
-    }
+   private aq() {
+   }
 
-    public static void h(int n2) {
-        if (n2 == 0) {
-            i1 = 63;
-            i0 = 1;
-            j0 = 1;
-        } else {
-            i1 = 64 * n2 - 1;
-            i0 = n2;
-            j0 = 2 * n2 - 1;
-        }
-    }
+   public static void h(int var0) {
+      if (var0 == 0) {
+         i1 = 63;
+         i0 = 1;
+         j0 = 1;
+      } else {
+         i1 = 64 * var0 - 1;
+         i0 = var0;
+         j0 = 2 * var0 - 1;
+      }
+   }
 
-    public static void f(boolean bl2) {
-        j1 = bl2;
-    }
+   public static void f(boolean var0) {
+      j1 = var0;
+   }
 
-    public static void e1() {
-    }
+   public static void e1() {
+   }
 
-    public static int i(int n2) {
-        return (int)(8.0 * Math.ceil((double)n2 / 8.0));
-    }
+   public static int i(int var0) {
+      return (int)(8.0 * Math.ceil(var0 / 8.0));
+   }
 
-    public static int a(long[] lArray, long[] lArray2, int n2) {
-        if (n2 == 0) {
-            return 0;
-        }
-        long l2 = n2 == 64 ? -1L : -1L << n2 ^ 0xFFFFFFFFFFFFFFFFL;
-        return aq.a(lArray, lArray2, l2);
-    }
+   public static int a(long[] var0, long[] var1, int var2) {
+      if (var2 == 0) {
+         return 0;
+      } else {
+         long var3 = var2 == 64 ? -1L : ~(-1L << var2);
+         return a(var0, var1, var3);
+      }
+   }
 
-    public static int a(long[] lArray, long[] lArray2, long l2) {
-        long l3 = 0L;
-        for (int i2 = 0; i2 < lArray.length; ++i2) {
-            l3 |= lArray[i2] ^ lArray2[i2];
-        }
-        return 64 - Long.numberOfLeadingZeros(l3 &= l2);
-    }
+   public static int a(long[] var0, long[] var1, long var2) {
+      long var4 = 0L;
 
-    public static long a(long[] lArray, int n2) {
-        long l2 = 1L << n2;
-        long l3 = 0L;
-        for (int i2 = 0; i2 < lArray.length; ++i2) {
-            l3 <<= 1;
-            l3 |= (l2 & lArray[i2]) >>> n2;
-        }
-        return l3;
-    }
+      for (int var6 = 0; var6 < var0.length; var6++) {
+         var4 |= var0[var6] ^ var1[var6];
+      }
 
-    public static long[] b(long[] lArray, int n2) {
-        long[] lArray2 = new long[n2];
-        long l2 = 1L << n2 - 1;
-        int n3 = n2 - 1;
-        for (int i2 = 0; i2 < n2; ++i2) {
-            long l3 = 0L;
-            for (int i3 = 0; i3 < lArray.length; ++i3) {
-                l3 <<= 1;
-                l3 |= (l2 & lArray[i3]) >>> n3;
-            }
-            lArray2[i2] = l3;
-            l2 >>>= 1;
-            --n3;
-        }
-        return lArray2;
-    }
+      var4 &= var2;
+      return 64 - Long.numberOfLeadingZeros(var4);
+   }
 
-    public static void a(long l2, int n2, long[] lArray) {
-        long l3 = 1L << n2;
-        l2 = Long.rotateLeft(l2, n2);
-        for (int i2 = lArray.length - 1; i2 >= 0; --i2) {
-            lArray[i2] = lArray[i2] & (l3 ^ 0xFFFFFFFFFFFFFFFFL) | l3 & l2;
-            l2 = Long.rotateRight(l2, 1);
-        }
-    }
+   public static long a(long[] var0, int var1) {
+      long var2 = 1L << var1;
+      long var4 = 0L;
 
-    public static <T> Object j(T t2) {
-        return t2 == null ? h0 : t2;
-    }
+      for (int var6 = 0; var6 < var0.length; var6++) {
+         var4 <<= 1;
+         var4 |= (var2 & var0[var6]) >>> var1;
+      }
 
-    public static <T> T k(Object object) {
-        return (T)(object == h0 ? null : object);
-    }
+      return var4;
+   }
 
-    static {
-        aq.h(1);
-        j1 = true;
-        k0 = 10000;
-        k1 = 100;
-    }
+   public static long[] b(long[] var0, int var1) {
+      long[] var2 = new long[var1];
+      long var3 = 1L << var1 - 1;
+      int var5 = var1 - 1;
+
+      for (int var6 = 0; var6 < var1; var6++) {
+         long var7 = 0L;
+
+         for (int var9 = 0; var9 < var0.length; var9++) {
+            var7 <<= 1;
+            var7 |= (var3 & var0[var9]) >>> var5;
+         }
+
+         var2[var6] = var7;
+         var3 >>>= 1;
+         var5--;
+      }
+
+      return var2;
+   }
+
+   public static void a(long var0, int var2, long[] var3) {
+      long var4 = 1L << var2;
+      var0 = Long.rotateLeft(var0, var2);
+
+      for (int var6 = var3.length - 1; var6 >= 0; var6--) {
+         var3[var6] = var3[var6] & ~var4 | var4 & var0;
+         var0 = Long.rotateRight(var0, 1);
+      }
+   }
+
+   public static <T> Object j(T var0) {
+      return var0 == null ? h0 : var0;
+   }
+
+   public static <T> T k(Object var0) {
+      return (T)(var0 == h0 ? null : var0);
+   }
+
+   static {
+      h(1);
+   }
 }
-

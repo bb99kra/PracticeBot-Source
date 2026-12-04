@@ -1,10 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.NotNull
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.kyori.adventure.text.minimessage.tag.resolver;
 
 import java.util.Arrays;
@@ -14,84 +7,88 @@ import nexus.libs.kyori.adventure.text.minimessage.ParsingException;
 import nexus.libs.kyori.adventure.text.minimessage.internal.serializer.ClaimConsumer;
 import nexus.libs.kyori.adventure.text.minimessage.internal.serializer.SerializableResolver;
 import nexus.libs.kyori.adventure.text.minimessage.tag.Tag;
-import nexus.libs.kyori.adventure.text.minimessage.tag.resolver.ArgumentQueue;
-import nexus.libs.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-final class SequentialTagResolver
-implements SerializableResolver,
-TagResolver {
-    final TagResolver[] resolvers;
+final class SequentialTagResolver implements SerializableResolver, TagResolver {
+   final TagResolver[] resolvers;
 
-    SequentialTagResolver(@NotNull TagResolver[] tagResolverArray) {
-        this.resolvers = tagResolverArray;
-    }
+   SequentialTagResolver(@NotNull TagResolver[] var1) {
+      this.resolvers = var1;
+   }
 
-    @Override
-    @Nullable
-    public Tag resolve(@NotNull String string, @NotNull ArgumentQueue argumentQueue, @NotNull Context context) {
-        ParsingException parsingException = null;
-        for (TagResolver tagResolver : this.resolvers) {
-            try {
-                Tag tag;
-                if (!tagResolver.has(string) || (tag = tagResolver.resolve(string, argumentQueue, context)) == null) continue;
-                return tag;
-            }
-            catch (ParsingException parsingException2) {
-                argumentQueue.reset();
-                if (parsingException == null) {
-                    parsingException = parsingException2;
-                    continue;
-                }
-                parsingException.addSuppressed(parsingException2);
-            }
-            catch (Exception exception) {
-                argumentQueue.reset();
-                ParsingException parsingException3 = context.newException("Exception thrown while parsing <" + string + ">", exception, argumentQueue);
-                if (parsingException == null) {
-                    parsingException = parsingException3;
-                    continue;
-                }
-                parsingException.addSuppressed(parsingException3);
-            }
-        }
-        if (parsingException != null) {
-            throw parsingException;
-        }
-        return null;
-    }
+   @Nullable
+   @Override
+   public Tag resolve(@NotNull String var1, @NotNull ArgumentQueue var2, @NotNull Context var3) {
+      ParsingException var4 = null;
 
-    @Override
-    public boolean has(@NotNull String string) {
-        for (TagResolver tagResolver : this.resolvers) {
-            if (!tagResolver.has(string)) continue;
+      for (TagResolver var8 : this.resolvers) {
+         try {
+            if (var8.has(var1)) {
+               Tag var9 = var8.resolve(var1, var2, var3);
+               if (var9 != null) {
+                  return var9;
+               }
+            }
+         } catch (ParsingException var11) {
+            var2.reset();
+            if (var4 == null) {
+               var4 = var11;
+            } else {
+               var4.addSuppressed(var11);
+            }
+         } catch (Exception var12) {
+            var2.reset();
+            ParsingException var10 = var3.newException("Exception thrown while parsing <" + var1 + ">", var12, var2);
+            if (var4 == null) {
+               var4 = var10;
+            } else {
+               var4.addSuppressed(var10);
+            }
+         }
+      }
+
+      if (var4 != null) {
+         throw var4;
+      } else {
+         return null;
+      }
+   }
+
+   @Override
+   public boolean has(@NotNull String var1) {
+      for (TagResolver var5 : this.resolvers) {
+         if (var5.has(var1)) {
             return true;
-        }
-        return false;
-    }
+         }
+      }
 
-    @Override
-    public void handle(@NotNull Component component, @NotNull ClaimConsumer claimConsumer) {
-        for (TagResolver tagResolver : this.resolvers) {
-            if (!(tagResolver instanceof SerializableResolver)) continue;
-            ((SerializableResolver)((Object)tagResolver)).handle(component, claimConsumer);
-        }
-    }
+      return false;
+   }
 
-    public boolean equals(@Nullable Object object) {
-        if (object == this) {
-            return true;
-        }
-        if (!(object instanceof SequentialTagResolver)) {
-            return false;
-        }
-        SequentialTagResolver sequentialTagResolver = (SequentialTagResolver)object;
-        return Arrays.equals(this.resolvers, sequentialTagResolver.resolvers);
-    }
+   @Override
+   public void handle(@NotNull Component var1, @NotNull ClaimConsumer var2) {
+      for (TagResolver var6 : this.resolvers) {
+         if (var6 instanceof SerializableResolver) {
+            ((SerializableResolver)var6).handle(var1, var2);
+         }
+      }
+   }
 
-    public int hashCode() {
-        return Arrays.hashCode(this.resolvers);
-    }
+   @Override
+   public boolean equals(@Nullable Object var1) {
+      if (var1 == this) {
+         return true;
+      } else if (!(var1 instanceof SequentialTagResolver)) {
+         return false;
+      } else {
+         SequentialTagResolver var2 = (SequentialTagResolver)var1;
+         return Arrays.equals((Object[])this.resolvers, (Object[])var2.resolvers);
+      }
+   }
+
+   @Override
+   public int hashCode() {
+      return Arrays.hashCode((Object[])this.resolvers);
+   }
 }
-

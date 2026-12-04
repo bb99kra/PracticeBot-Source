@@ -1,9 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.kyori.adventure.text.minimessage.tag.standard;
 
 import nexus.libs.kyori.adventure.text.Component;
@@ -14,39 +8,39 @@ import nexus.libs.kyori.adventure.text.minimessage.internal.serializer.Serializa
 import nexus.libs.kyori.adventure.text.minimessage.tag.Tag;
 import nexus.libs.kyori.adventure.text.minimessage.tag.resolver.ArgumentQueue;
 import nexus.libs.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
-import nexus.libs.kyori.adventure.text.minimessage.tag.standard.StandardTags;
 import org.jetbrains.annotations.Nullable;
 
 final class SelectorTag {
-    private static final String SEL = "sel";
-    private static final String SELECTOR = "selector";
-    static final TagResolver RESOLVER = SerializableResolver.claimingComponent(StandardTags.names("sel", "selector"), SelectorTag::create, SelectorTag::claim);
+   private static final String SEL = "sel";
+   private static final String SELECTOR = "selector";
+   static final TagResolver RESOLVER = SerializableResolver.claimingComponent(StandardTags.names("sel", "selector"), SelectorTag::create, SelectorTag::claim);
 
-    private SelectorTag() {
-    }
+   private SelectorTag() {
+   }
 
-    static Tag create(ArgumentQueue argumentQueue, Context context) {
-        String string = argumentQueue.popOr("A selection key is required").value();
-        Component component = null;
-        if (argumentQueue.hasNext()) {
-            component = context.deserialize(argumentQueue.pop().value());
-        }
-        return Tag.inserting(Component.selector(string, component));
-    }
+   static Tag create(ArgumentQueue var0, Context var1) {
+      String var2 = var0.popOr("A selection key is required").value();
+      Component var3 = null;
+      if (var0.hasNext()) {
+         var3 = var1.deserialize(var0.pop().value());
+      }
 
-    @Nullable
-    static Emitable claim(Component component) {
-        if (!(component instanceof SelectorComponent)) {
-            return null;
-        }
-        SelectorComponent selectorComponent = (SelectorComponent)component;
-        return tokenEmitter -> {
-            tokenEmitter.tag(SEL);
-            tokenEmitter.argument(selectorComponent.pattern());
-            if (selectorComponent.separator() != null) {
-                tokenEmitter.argument(selectorComponent.separator());
+      return Tag.inserting((Component)Component.selector(var2, var3));
+   }
+
+   @Nullable
+   static Emitable claim(Component var0) {
+      if (!(var0 instanceof SelectorComponent)) {
+         return null;
+      } else {
+         SelectorComponent var1 = (SelectorComponent)var0;
+         return var1x -> {
+            var1x.tag("sel");
+            var1x.argument(var1.pattern());
+            if (var1.separator() != null) {
+               var1x.argument(var1.separator());
             }
-        };
-    }
+         };
+      }
+   }
 }
-

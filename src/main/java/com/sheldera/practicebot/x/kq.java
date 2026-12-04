@@ -1,56 +1,50 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.Location
- *  org.bukkit.World
- *  org.bukkit.util.Vector
- */
 package com.sheldera.practicebot.x;
 
 import com.sheldera.nexusnpc.api.astar.pathfinder.MinecraftBlockExaminer;
-import com.sheldera.practicebot.x.kv;
 import java.util.Objects;
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.util.Vector;
 
 class kq {
-    private final Vector bwm;
-    private final Vector bwn;
+   private final Vector bwm;
+   private final Vector bwn;
 
-    public kq(Location location, kv kv2) {
-        this(new Vector(location.getBlockX(), location.getBlockY(), location.getBlockZ()), kv2.getLocation().toVector());
-    }
+   public kq(Location var1, kv var2) {
+      this(new Vector(var1.getBlockX(), var1.getBlockY(), var1.getBlockZ()), var2.getLocation().toVector());
+   }
 
-    public kq(Vector vector, Vector vector2) {
-        this.bwm = vector;
-        this.bwn = vector2;
-    }
+   public kq(Vector var1, Vector var2) {
+      this.bwm = var1;
+      this.bwn = var2;
+   }
 
-    public boolean equals(Object object) {
-        if (this == object) {
-            return true;
-        }
-        if (object == null || this.getClass() != object.getClass()) {
+   @Override
+   public boolean equals(Object var1) {
+      if (this == var1) {
+         return true;
+      } else if (var1 != null && this.getClass() == var1.getClass()) {
+         kq var2 = (kq)var1;
+         return Objects.equals(this.bwm, var2.bwm) && Objects.equals(this.bwn, var2.bwn);
+      } else {
+         return false;
+      }
+   }
+
+   @Override
+   public int hashCode() {
+      byte var1 = 31;
+      int var2 = var1 + (this.bwm == null ? 0 : this.bwm.hashCode());
+      return var1 * var2 + (this.bwn == null ? 0 : this.bwn.hashCode());
+   }
+
+   public boolean a(World var1, Iterable<Vector> var2) {
+      for (Vector var4 : var2) {
+         if (!MinecraftBlockExaminer.b(var1.getBlockAt(var4.getBlockX(), var4.getBlockY() - 1, var4.getBlockZ()))) {
             return false;
-        }
-        kq kq2 = (kq)object;
-        return Objects.equals(this.bwm, kq2.bwm) && Objects.equals(this.bwn, kq2.bwn);
-    }
+         }
+      }
 
-    public int hashCode() {
-        int n2 = 31;
-        int n3 = n2 + (this.bwm == null ? 0 : this.bwm.hashCode());
-        return n2 * n3 + (this.bwn == null ? 0 : this.bwn.hashCode());
-    }
-
-    public boolean a(World world, Iterable<Vector> iterable) {
-        for (Vector vector : iterable) {
-            if (MinecraftBlockExaminer.b(world.getBlockAt(vector.getBlockX(), vector.getBlockY() - 1, vector.getBlockZ()))) continue;
-            return false;
-        }
-        return true;
-    }
+      return true;
+   }
 }
-

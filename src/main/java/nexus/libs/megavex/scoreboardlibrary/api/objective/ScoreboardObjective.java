@@ -1,76 +1,65 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.NotNull
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.megavex.scoreboardlibrary.api.objective;
 
 import nexus.libs.kyori.adventure.text.Component;
 import nexus.libs.kyori.adventure.text.ComponentLike;
-import nexus.libs.megavex.scoreboardlibrary.api.objective.ObjectiveRenderType;
-import nexus.libs.megavex.scoreboardlibrary.api.objective.ObjectiveScore;
-import nexus.libs.megavex.scoreboardlibrary.api.objective.ScoreFormat;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 public interface ScoreboardObjective {
-    @NotNull
-    public Component value();
+   @NotNull
+   Component value();
 
-    @NotNull
-    public ScoreboardObjective value(@NotNull ComponentLike var1);
+   @NotNull
+   ScoreboardObjective value(@NotNull ComponentLike var1);
 
-    @NotNull
-    public ObjectiveRenderType renderType();
+   @NotNull
+   ObjectiveRenderType renderType();
 
-    @NotNull
-    public ScoreboardObjective renderType(@NotNull ObjectiveRenderType var1);
+   @NotNull
+   ScoreboardObjective renderType(@NotNull ObjectiveRenderType var1);
 
-    @Nullable
-    public ScoreFormat defaultScoreFormat();
+   @Nullable
+   ScoreFormat defaultScoreFormat();
 
-    public void defaultScoreFormat(@Nullable ScoreFormat var1);
+   void defaultScoreFormat(@Nullable ScoreFormat var1);
 
-    public void refreshProperties();
+   void refreshProperties();
 
-    @Nullable
-    public ObjectiveScore scoreInfo(@NotNull String var1);
+   @Nullable
+   ObjectiveScore scoreInfo(@NotNull String var1);
 
-    @Deprecated
-    @Nullable
-    default public Integer score(@NotNull String string) {
-        ObjectiveScore objectiveScore = this.scoreInfo(string);
-        return objectiveScore == null ? null : Integer.valueOf(objectiveScore.value());
-    }
+   @Deprecated
+   @Nullable
+   default Integer score(@NotNull String var1) {
+      ObjectiveScore var2 = this.scoreInfo(var1);
+      return var2 == null ? null : var2.value();
+   }
 
-    @NotNull
-    public ScoreboardObjective score(@NotNull String var1, ObjectiveScore var2);
+   @NotNull
+   ScoreboardObjective score(@NotNull String var1, ObjectiveScore var2);
 
-    @NotNull
-    default public ScoreboardObjective score(@NotNull String string, int n2) {
-        return this.score(string, new ObjectiveScore(n2, null, null));
-    }
+   @NotNull
+   default ScoreboardObjective score(@NotNull String var1, int var2) {
+      return this.score(var1, new ObjectiveScore(var2, null, null));
+   }
 
-    @NotNull
-    default public ScoreboardObjective score(@NotNull String string, int n2, @Nullable ComponentLike componentLike, @Nullable ScoreFormat scoreFormat) {
-        return this.score(string, new ObjectiveScore(n2, componentLike, scoreFormat));
-    }
+   @NotNull
+   default ScoreboardObjective score(@NotNull String var1, int var2, @Nullable ComponentLike var3, @Nullable ScoreFormat var4) {
+      return this.score(var1, new ObjectiveScore(var2, var3, var4));
+   }
 
-    @NotNull
-    default public ScoreboardObjective score(@NotNull String string, int n2, @Nullable ComponentLike componentLike) {
-        return this.score(string, new ObjectiveScore(n2, componentLike, null));
-    }
+   @NotNull
+   default ScoreboardObjective score(@NotNull String var1, int var2, @Nullable ComponentLike var3) {
+      return this.score(var1, new ObjectiveScore(var2, var3, null));
+   }
 
-    @NotNull
-    default public ScoreboardObjective score(@NotNull String string, int n2, @Nullable ScoreFormat scoreFormat) {
-        return this.score(string, new ObjectiveScore(n2, null, scoreFormat));
-    }
+   @NotNull
+   default ScoreboardObjective score(@NotNull String var1, int var2, @Nullable ScoreFormat var3) {
+      return this.score(var1, new ObjectiveScore(var2, null, var3));
+   }
 
-    @NotNull
-    public ScoreboardObjective removeScore(@NotNull String var1);
+   @NotNull
+   ScoreboardObjective removeScore(@NotNull String var1);
 
-    public void refreshScore(@NotNull String var1);
+   void refreshScore(@NotNull String var1);
 }
-

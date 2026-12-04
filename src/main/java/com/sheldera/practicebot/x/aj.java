@@ -1,26 +1,19 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
 
-import com.sheldera.practicebot.x.ak;
+public class aj<T> extends ak<T> {
+   private double ar;
 
-public class aj<T>
-extends ak<T> {
-    private double ar;
+   public aj(double[] var1, T var2, double var3) {
+      super(var1, (T)var2);
+      this.ar = var3;
+   }
 
-    public aj(double[] dArray, T t2, double d2) {
-        super(dArray, t2);
-        this.ar = d2;
-    }
+   public void a(T var1, double var2) {
+      this.value = (T)var1;
+      this.ar = var2;
+   }
 
-    public void a(T t2, double d2) {
-        this.value = t2;
-        this.ar = d2;
-    }
-
-    public double bb() {
-        return this.ar;
-    }
+   public double bb() {
+      return this.ar;
+   }
 }
-

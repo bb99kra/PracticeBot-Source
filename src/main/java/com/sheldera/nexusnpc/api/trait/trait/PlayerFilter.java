@@ -1,12 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.google.common.collect.Sets
- *  org.bukkit.Bukkit
- *  org.bukkit.entity.Entity
- *  org.bukkit.entity.Player
- */
 package com.sheldera.nexusnpc.api.trait.trait;
 
 import com.google.common.collect.Sets;
@@ -16,9 +7,7 @@ import com.sheldera.nexusnpc.api.npc.NPC$NPCUpdate;
 import com.sheldera.nexusnpc.api.persistence.Persist;
 import com.sheldera.nexusnpc.api.trait.Trait;
 import com.sheldera.nexusnpc.api.trait.TraitName;
-import com.sheldera.nexusnpc.api.trait.trait.PlayerFilter$Mode;
 import com.sheldera.nexusnpc.api.util.PermissionUtil;
-import com.sheldera.practicebot.x.nL;
 import java.util.Iterator;
 import java.util.Set;
 import java.util.UUID;
@@ -28,244 +17,254 @@ import org.bukkit.Bukkit;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 
-@TraitName(value="playerfilter")
-public class PlayerFilter
-extends Trait {
-    @Persist
-    private double applyRange = -1.0;
-    private final Set<UUID> children = Sets.newHashSet();
-    private Function<Player, Boolean> filter;
-    @Persist
-    private Set<String> groups = null;
-    private final Set<UUID> hiddenPlayers = Sets.newHashSet();
-    private BiConsumer<Player, Entity> hideFunction;
-    @Persist
-    private PlayerFilter$Mode mode = PlayerFilter$Mode.DENYLIST;
-    @Persist
-    private Set<String> permissions = null;
-    @Persist
-    private Set<UUID> players = null;
-    private BiConsumer<Player, Entity> viewFunction;
-    private final Set<UUID> viewingPlayers = Sets.newHashSet();
-    private static final /* synthetic */ String $e$0;
+@TraitName("playerfilter")
+public class PlayerFilter extends Trait {
+   @Persist
+   private double applyRange = -1.0;
+   private final Set<UUID> children = Sets.newHashSet();
+   private Function<Player, Boolean> filter;
+   @Persist
+   private Set<String> groups = null;
+   private final Set<UUID> hiddenPlayers = Sets.newHashSet();
+   private BiConsumer<Player, Entity> hideFunction;
+   @Persist
+   private PlayerFilter$Mode mode = PlayerFilter$Mode.DENYLIST;
+   @Persist
+   private Set<String> permissions = null;
+   @Persist
+   private Set<UUID> players = null;
+   private BiConsumer<Player, Entity> viewFunction;
+   private final Set<UUID> viewingPlayers = Sets.newHashSet();
 
-    public PlayerFilter() {
-        super($e$0);
-    }
+   public PlayerFilter() {
+      super($e$0);
+   }
 
-    public PlayerFilter(BiConsumer<Player, Entity> biConsumer, BiConsumer<Player, Entity> biConsumer2) {
-        this();
-        this.filter = player -> {
-            if (this.applyRange != -1.0 && this.npc.nv()) {
-                if (player.getWorld() != this.npc.jw().getWorld()) {
-                    return false;
-                }
-                if (player.getLocation().distance(this.npc.jw().getLocation()) > this.applyRange) {
-                    return false;
-                }
+   public PlayerFilter(BiConsumer<Player, Entity> var1, BiConsumer<Player, Entity> var2) {
+      this();
+      this.filter = var1x -> {
+         if (this.applyRange != -1.0 && this.npc.nv()) {
+            if (var1x.getWorld() != this.npc.jw().getWorld()) {
+               return false;
             }
-            switch (this.mode.ordinal()) {
-                case 1: {
-                    if (!(this.players != null && this.players.contains(player.getUniqueId()) || this.groups != null && PermissionUtil.a(this.groups, player) == true) && (this.permissions == null || !PermissionUtil.b(this.permissions, (Entity)player))) break;
-                    return true;
-                }
-                case 0: {
-                    if (!(this.players != null && !this.players.contains(player.getUniqueId()) || this.groups != null && PermissionUtil.a(this.groups, player) == false) && (this.permissions == null || PermissionUtil.b(this.permissions, (Entity)player))) break;
-                    return true;
-                }
+
+            if (var1x.getLocation().distance(this.npc.jw().getLocation()) > this.applyRange) {
+               return false;
             }
-            return false;
-        };
-        this.hideFunction = biConsumer;
-        this.viewFunction = biConsumer2;
-    }
+         }
 
-    public void addChildNPC(NPC nPC) {
-        this.children.add(nPC.iE());
-    }
+         switch (this.mode) {
+            case ALLOWLIST:
+               if (this.players != null && !this.players.contains(var1x.getUniqueId())
+                  || this.groups != null && !PermissionUtil.a(this.groups, var1x)
+                  || this.permissions != null && !PermissionUtil.b(this.permissions, var1x)) {
+                  return true;
+               }
+               break;
+            case DENYLIST:
+               if (this.players != null && this.players.contains(var1x.getUniqueId())
+                  || this.groups != null && PermissionUtil.a(this.groups, var1x)
+                  || this.permissions != null && PermissionUtil.b(this.permissions, var1x)) {
+                  return true;
+               }
+         }
 
-    public void addGroup(String string) {
-        if (this.groups == null) {
-            this.groups = Sets.newHashSet();
-        }
-        this.groups.add(string);
-        this.recalculate();
-    }
+         return false;
+      };
+      this.hideFunction = var1;
+      this.viewFunction = var2;
+   }
 
-    public void addPermission(String string) {
-        if (this.permissions == null) {
-            this.permissions = Sets.newHashSet();
-        }
-        this.permissions.add(string);
-        this.recalculate();
-    }
+   public void addChildNPC(NPC var1) {
+      this.children.add(var1.iE());
+   }
 
-    public void addPlayer(UUID uUID) {
-        if (this.players == null) {
-            this.players = Sets.newHashSet();
-        }
-        this.players.add(uUID);
-        this.getSet().add(uUID);
-        this.recalculate();
-    }
+   public void addGroup(String var1) {
+      if (this.groups == null) {
+         this.groups = Sets.newHashSet();
+      }
 
-    public boolean affectsGroup(String string) {
-        return this.groups.contains(string);
-    }
+      this.groups.add(var1);
+      this.recalculate();
+   }
 
-    public boolean affectsPlayer(UUID uUID) {
-        return this.players.contains(uUID);
-    }
+   public void addPermission(String var1) {
+      if (this.permissions == null) {
+         this.permissions = Sets.newHashSet();
+      }
 
-    public void clear() {
-        this.players = null;
-        this.groups = null;
-        this.permissions = null;
-    }
+      this.permissions.add(var1);
+      this.recalculate();
+   }
 
-    public double getApplyRange() {
-        return this.applyRange;
-    }
+   public void addPlayer(UUID var1) {
+      if (this.players == null) {
+         this.players = Sets.newHashSet();
+      }
 
-    public Set<String> getGroups() {
-        return this.groups;
-    }
+      this.players.add(var1);
+      this.getSet().add(var1);
+      this.recalculate();
+   }
 
-    private Set<UUID> getInverseSet() {
-        return this.mode == PlayerFilter$Mode.ALLOWLIST ? this.viewingPlayers : this.hiddenPlayers;
-    }
+   public boolean affectsGroup(String var1) {
+      return this.groups.contains(var1);
+   }
 
-    public Set<String> getPermissions() {
-        return this.permissions;
-    }
+   public boolean affectsPlayer(UUID var1) {
+      return this.players.contains(var1);
+   }
 
-    public Set<UUID> getPlayerUUIDs() {
-        return this.players;
-    }
+   public void clear() {
+      this.players = null;
+      this.groups = null;
+      this.permissions = null;
+   }
 
-    private Set<UUID> getSet() {
-        return this.mode == PlayerFilter$Mode.DENYLIST ? this.viewingPlayers : this.hiddenPlayers;
-    }
+   public double getApplyRange() {
+      return this.applyRange;
+   }
 
-    public boolean isAllowlist() {
-        return this.mode == PlayerFilter$Mode.ALLOWLIST;
-    }
+   public Set<String> getGroups() {
+      return this.groups;
+   }
 
-    public boolean isDenylist() {
-        return this.mode == PlayerFilter$Mode.DENYLIST;
-    }
+   private Set<UUID> getInverseSet() {
+      return this.mode == PlayerFilter$Mode.ALLOWLIST ? this.viewingPlayers : this.hiddenPlayers;
+   }
 
-    public boolean isHidden(Player player) {
-        return this.filter == null ? false : this.filter.apply(player);
-    }
+   public Set<String> getPermissions() {
+      return this.permissions;
+   }
 
-    @Override
-    public void onDespawn() {
-        this.hiddenPlayers.clear();
-        this.viewingPlayers.clear();
-    }
+   public Set<UUID> getPlayerUUIDs() {
+      return this.players;
+   }
 
-    public boolean onSeenByPlayer(Player player) {
-        if (this.isHidden(player)) {
-            this.hiddenPlayers.add(player.getUniqueId());
-            return true;
-        }
-        this.viewingPlayers.add(player.getUniqueId());
-        return false;
-    }
+   private Set<UUID> getSet() {
+      return this.mode == PlayerFilter$Mode.DENYLIST ? this.viewingPlayers : this.hiddenPlayers;
+   }
 
-    public void recalculate() {
-        Player player;
-        UUID uUID;
-        NPC[] nPCArray = (NPC[])this.children.stream().map(NexusCoreAPI.il()::o).filter(nPC -> nPC != null).toArray(NPC[]::new);
-        Iterator<UUID> iterator = this.viewingPlayers.iterator();
-        while (iterator.hasNext()) {
-            uUID = iterator.next();
-            player = Bukkit.getPlayer((UUID)uUID);
-            if (player == null) {
-                iterator.remove();
-                continue;
+   public boolean isAllowlist() {
+      return this.mode == PlayerFilter$Mode.ALLOWLIST;
+   }
+
+   public boolean isDenylist() {
+      return this.mode == PlayerFilter$Mode.DENYLIST;
+   }
+
+   public boolean isHidden(Player var1) {
+      return this.filter == null ? false : this.filter.apply(var1);
+   }
+
+   @Override
+   public void onDespawn() {
+      this.hiddenPlayers.clear();
+      this.viewingPlayers.clear();
+   }
+
+   public boolean onSeenByPlayer(Player var1) {
+      if (this.isHidden(var1)) {
+         this.hiddenPlayers.add(var1.getUniqueId());
+         return true;
+      } else {
+         this.viewingPlayers.add(var1.getUniqueId());
+         return false;
+      }
+   }
+
+   public void recalculate() {
+      NPC[] var1 = this.children.stream().map(NexusCoreAPI.il()::o).filter(var0 -> var0 != null).toArray(NPC[]::new);
+      Iterator var2 = this.viewingPlayers.iterator();
+
+      while (var2.hasNext()) {
+         UUID var3 = (UUID)var2.next();
+         Player var4 = Bukkit.getPlayer(var3);
+         if (var4 == null) {
+            var2.remove();
+         } else if (this.hideFunction != null && this.filter.apply(var4)) {
+            this.hideFunction.accept(var4, this.npc.jw());
+
+            for (NPC var8 : var1) {
+               this.hideFunction.accept(var4, var8.jw());
             }
-            if (this.hideFunction == null || !this.filter.apply(player).booleanValue()) continue;
-            this.hideFunction.accept(player, this.npc.jw());
-            for (NPC nPC2 : nPCArray) {
-                this.hideFunction.accept(player, nPC2.jw());
+
+            var2.remove();
+         }
+      }
+
+      var2 = this.hiddenPlayers.iterator();
+
+      while (var2.hasNext()) {
+         UUID var10 = (UUID)var2.next();
+         Player var11 = Bukkit.getPlayer(var10);
+         if (var11 == null) {
+            var2.remove();
+         } else if (this.viewFunction != null && !this.filter.apply(var11)) {
+            this.viewFunction.accept(var11, this.npc.jw());
+
+            for (NPC var15 : var1) {
+               this.viewFunction.accept(var11, var15.jw());
             }
-            iterator.remove();
-        }
-        iterator = this.hiddenPlayers.iterator();
-        while (iterator.hasNext()) {
-            uUID = iterator.next();
-            player = Bukkit.getPlayer((UUID)uUID);
-            if (player == null) {
-                iterator.remove();
-                continue;
-            }
-            if (this.viewFunction == null || this.filter.apply(player).booleanValue()) continue;
-            this.viewFunction.accept(player, this.npc.jw());
-            for (NPC nPC2 : nPCArray) {
-                this.viewFunction.accept(player, nPC2.jw());
-            }
-            iterator.remove();
-        }
-    }
 
-    public void removeGroup(String string) {
-        if (this.groups != null) {
-            this.groups.remove(string);
-        }
-        this.recalculate();
-    }
+            var2.remove();
+         }
+      }
+   }
 
-    public void removePermission(String string) {
-        if (this.permissions != null) {
-            this.permissions.remove(string);
-        }
-        this.recalculate();
-    }
+   public void removeGroup(String var1) {
+      if (this.groups != null) {
+         this.groups.remove(var1);
+      }
 
-    public void removePlayer(UUID uUID) {
-        if (this.players != null) {
-            this.players.remove(uUID);
-        }
-        this.getInverseSet().add(uUID);
-        this.recalculate();
-    }
+      this.recalculate();
+   }
 
-    @Override
-    public void run() {
-        if (!this.npc.nv() || !this.npc.a(NPC$NPCUpdate.PACKET)) {
-            return;
-        }
-        this.recalculate();
-    }
+   public void removePermission(String var1) {
+      if (this.permissions != null) {
+         this.permissions.remove(var1);
+      }
 
-    public void setAllowlist() {
-        this.mode = PlayerFilter$Mode.ALLOWLIST;
-        this.recalculate();
-    }
+      this.recalculate();
+   }
 
-    public void setApplyRange(double d2) {
-        this.applyRange = d2;
-        this.recalculate();
-    }
+   public void removePlayer(UUID var1) {
+      if (this.players != null) {
+         this.players.remove(var1);
+      }
 
-    public void setDenylist() {
-        this.mode = PlayerFilter$Mode.DENYLIST;
-        this.recalculate();
-    }
+      this.getInverseSet().add(var1);
+      this.recalculate();
+   }
 
-    public void setPlayerFilter(Function<Player, Boolean> function) {
-        this.filter = function;
-        this.recalculate();
-    }
+   @Override
+   public void run() {
+      if (this.npc.nv() && this.npc.a(NPC$NPCUpdate.PACKET)) {
+         this.recalculate();
+      }
+   }
 
-    public void setPlayers(Set<UUID> set) {
-        this.players = set == null ? null : Sets.newHashSet(set);
-    }
+   public void setAllowlist() {
+      this.mode = PlayerFilter$Mode.ALLOWLIST;
+      this.recalculate();
+   }
 
-    static {
-        $e$0 = nL.h("hQp1ICwffi1luH1L", 2069428848);
-    }
+   public void setApplyRange(double var1) {
+      this.applyRange = var1;
+      this.recalculate();
+   }
+
+   public void setDenylist() {
+      this.mode = PlayerFilter$Mode.DENYLIST;
+      this.recalculate();
+   }
+
+   public void setPlayerFilter(Function<Player, Boolean> var1) {
+      this.filter = var1;
+      this.recalculate();
+   }
+
+   public void setPlayers(Set<UUID> var1) {
+      this.players = var1 == null ? null : Sets.newHashSet(var1);
+   }
 }
-

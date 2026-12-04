@@ -1,39 +1,31 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.nexusnpc.api.ai.tree;
 
-import com.sheldera.nexusnpc.api.ai.tree.Behavior;
-import com.sheldera.nexusnpc.api.ai.tree.BehaviorStatus;
+class StatusMapper$1 implements Behavior {
+   StatusMapper$1(Behavior var1) {
+      this.asU = var1;
+   }
 
-class StatusMapper$1
-implements Behavior {
-    final /* synthetic */ Behavior asU;
+   @Override
+   public void reset() {
+      this.asU.reset();
+   }
 
-    StatusMapper$1(Behavior behavior) {
-        this.asU = behavior;
-    }
+   // $VF: Unable to simplify switch on enum
+   // Please report this to the Vineflower issue tracker, at https://github.com/Vineflower/vineflower/issues with a copy of the class file (if you have the rights to distribute it!)
+   @Override
+   public BehaviorStatus run() {
+      BehaviorStatus var1 = this.asU.run();
+      switch (var1) {
+         case FAILURE:
+         case SUCCESS:
+            return BehaviorStatus.RESET_AND_REMOVE;
+         default:
+            return var1;
+      }
+   }
 
-    @Override
-    public void reset() {
-        this.asU.reset();
-    }
-
-    @Override
-    public BehaviorStatus run() {
-        BehaviorStatus behaviorStatus = this.asU.run();
-        switch (behaviorStatus) {
-            case FAILURE: 
-            case SUCCESS: {
-                return BehaviorStatus.RESET_AND_REMOVE;
-            }
-        }
-        return behaviorStatus;
-    }
-
-    @Override
-    public boolean shouldExecute() {
-        return this.asU.shouldExecute();
-    }
+   @Override
+   public boolean shouldExecute() {
+      return this.asU.shouldExecute();
+   }
 }
-

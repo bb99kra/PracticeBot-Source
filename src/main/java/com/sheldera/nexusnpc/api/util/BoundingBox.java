@@ -1,116 +1,97 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.Location
- *  org.bukkit.util.BoundingBox
- */
 package com.sheldera.nexusnpc.api.util;
 
-import com.sheldera.nexusnpc.api.util.EntityDim;
-import com.sheldera.practicebot.x.nL;
 import org.bukkit.Location;
 
 public class BoundingBox {
-    public final double aIo;
-    public final double aIp;
-    public final double aIq;
-    public final double aIr;
-    public final double aIs;
-    public final double aIt;
-    public static final BoundingBox aIu;
-    public static final BoundingBox aIv;
-    private static final /* synthetic */ String aIw;
-    private static final /* synthetic */ String aIx;
-    private static final /* synthetic */ String aIy;
+   public final double aIo;
+   public final double aIp;
+   public final double aIq;
+   public final double aIr;
+   public final double aIs;
+   public final double aIt;
+   public static final BoundingBox aIu = new BoundingBox(0.0, 0.0, 0.0, 0.0, 0.0, 0.0);
+   public static final BoundingBox aIv = new BoundingBox(0.0, 0.0, 0.0, 1.0, 1.0, 1.0);
 
-    public BoundingBox(double d2, double d3, double d4, double d5, double d6, double d7) {
-        this.aIr = d2;
-        this.aIs = d3;
-        this.aIt = d4;
-        this.aIo = d5;
-        this.aIp = d6;
-        this.aIq = d7;
-    }
+   public BoundingBox(double var1, double var3, double var5, double var7, double var9, double var11) {
+      this.aIr = var1;
+      this.aIs = var3;
+      this.aIt = var5;
+      this.aIo = var7;
+      this.aIp = var9;
+      this.aIq = var11;
+   }
 
-    public BoundingBox y(int n2, int n3, int n4) {
-        return new BoundingBox(this.aIr + (double)n2, this.aIs + (double)n3, this.aIt + (double)n4, this.aIo + (double)n2, this.aIp + (double)n3, this.aIq + (double)n4);
-    }
+   public BoundingBox y(int var1, int var2, int var3) {
+      return new BoundingBox(this.aIr + var1, this.aIs + var2, this.aIt + var3, this.aIo + var1, this.aIp + var2, this.aIq + var3);
+   }
 
-    public BoundingBox j(Location location) {
-        return new BoundingBox(this.aIr + location.getX(), this.aIs + location.getY(), this.aIt + location.getZ(), this.aIo + location.getX(), this.aIp + location.getY(), this.aIq + location.getZ());
-    }
+   public BoundingBox j(Location var1) {
+      return new BoundingBox(
+         this.aIr + var1.getX(), this.aIs + var1.getY(), this.aIt + var1.getZ(), this.aIo + var1.getX(), this.aIp + var1.getY(), this.aIq + var1.getZ()
+      );
+   }
 
-    public BoundingBox og() {
-        return new BoundingBox(this.aIr, this.aIs, this.aIt, this.aIo, this.aIp, this.aIq);
-    }
+   public BoundingBox og() {
+      return new BoundingBox(this.aIr, this.aIs, this.aIt, this.aIo, this.aIp, this.aIq);
+   }
 
-    public boolean equals(Object object) {
-        if (this == object) {
-            return true;
-        }
-        if (object == null || this.getClass() != object.getClass()) {
-            return false;
-        }
-        BoundingBox boundingBox = (BoundingBox)object;
-        if (Double.doubleToLongBits(this.aIo) != Double.doubleToLongBits(boundingBox.aIo) || Double.doubleToLongBits(this.aIp) != Double.doubleToLongBits(boundingBox.aIp) || Double.doubleToLongBits(this.aIq) != Double.doubleToLongBits(boundingBox.aIq) || Double.doubleToLongBits(this.aIr) != Double.doubleToLongBits(boundingBox.aIr)) {
-            return false;
-        }
-        return Double.doubleToLongBits(this.aIs) == Double.doubleToLongBits(boundingBox.aIs) && Double.doubleToLongBits(this.aIt) == Double.doubleToLongBits(boundingBox.aIt);
-    }
+   @Override
+   public boolean equals(Object var1) {
+      if (this == var1) {
+         return true;
+      } else if (var1 != null && this.getClass() == var1.getClass()) {
+         BoundingBox var2 = (BoundingBox)var1;
+         return Double.doubleToLongBits(this.aIo) != Double.doubleToLongBits(var2.aIo)
+               || Double.doubleToLongBits(this.aIp) != Double.doubleToLongBits(var2.aIp)
+               || Double.doubleToLongBits(this.aIq) != Double.doubleToLongBits(var2.aIq)
+               || Double.doubleToLongBits(this.aIr) != Double.doubleToLongBits(var2.aIr)
+            ? false
+            : Double.doubleToLongBits(this.aIs) == Double.doubleToLongBits(var2.aIs) && Double.doubleToLongBits(this.aIt) == Double.doubleToLongBits(var2.aIt);
+      } else {
+         return false;
+      }
+   }
 
-    public int hashCode() {
-        int n2 = 31;
-        int n3 = 1;
-        long l2 = Double.doubleToLongBits(this.aIo);
-        n3 = 31 + (int)(l2 ^ l2 >>> 32);
-        l2 = Double.doubleToLongBits(this.aIp);
-        n3 = 31 * n3 + (int)(l2 ^ l2 >>> 32);
-        l2 = Double.doubleToLongBits(this.aIq);
-        n3 = 31 * n3 + (int)(l2 ^ l2 >>> 32);
-        l2 = Double.doubleToLongBits(this.aIr);
-        n3 = 31 * n3 + (int)(l2 ^ l2 >>> 32);
-        l2 = Double.doubleToLongBits(this.aIs);
-        n3 = 31 * n3 + (int)(l2 ^ l2 >>> 32);
-        l2 = Double.doubleToLongBits(this.aIt);
-        n3 = 31 * n3 + (int)(l2 ^ l2 >>> 32);
-        return n3;
-    }
+   @Override
+   public int hashCode() {
+      byte var1 = 31;
+      int var2 = 1;
+      long var3 = Double.doubleToLongBits(this.aIo);
+      var2 = 31 + (int)(var3 ^ var3 >>> 32);
+      var3 = Double.doubleToLongBits(this.aIp);
+      var2 = 31 * var2 + (int)(var3 ^ var3 >>> 32);
+      var3 = Double.doubleToLongBits(this.aIq);
+      var2 = 31 * var2 + (int)(var3 ^ var3 >>> 32);
+      var3 = Double.doubleToLongBits(this.aIr);
+      var2 = 31 * var2 + (int)(var3 ^ var3 >>> 32);
+      var3 = Double.doubleToLongBits(this.aIs);
+      var2 = 31 * var2 + (int)(var3 ^ var3 >>> 32);
+      var3 = Double.doubleToLongBits(this.aIt);
+      return 31 * var2 + (int)(var3 ^ var3 >>> 32);
+   }
 
-    public BoundingBox q(double d2) {
-        return new BoundingBox(this.aIr * d2, this.aIs * d2, this.aIt * d2, this.aIo * d2, this.aIp * d2, this.aIq * d2);
-    }
+   public BoundingBox q(double var1) {
+      return new BoundingBox(this.aIr * var1, this.aIs * var1, this.aIt * var1, this.aIo * var1, this.aIp * var1, this.aIq * var1);
+   }
 
-    public BoundingBox c(double d2, double d3, double d4) {
-        return new BoundingBox(this.aIr * d2, this.aIs * d3, this.aIt * d4, this.aIo * d2, this.aIp * d3, this.aIq * d4);
-    }
+   public BoundingBox c(double var1, double var3, double var5) {
+      return new BoundingBox(this.aIr * var1, this.aIs * var3, this.aIt * var5, this.aIo * var1, this.aIp * var3, this.aIq * var5);
+   }
 
-    public org.bukkit.util.BoundingBox oh() {
-        return new org.bukkit.util.BoundingBox(this.aIr, this.aIs, this.aIt, this.aIo, this.aIp, this.aIq);
-    }
+   public org.bukkit.util.BoundingBox oh() {
+      return new org.bukkit.util.BoundingBox(this.aIr, this.aIs, this.aIt, this.aIo, this.aIp, this.aIq);
+   }
 
-    public EntityDim oi() {
-        return new EntityDim(Math.abs(this.aIo - this.aIr) * 2.0, Math.abs(this.aIp - this.aIs));
-    }
+   public EntityDim oi() {
+      return new EntityDim(Math.abs(this.aIo - this.aIr) * 2.0, Math.abs(this.aIp - this.aIs));
+   }
 
-    public String toString() {
-        return aIw + this.aIr + aIx + this.aIs + aIx + this.aIt + aIx + this.aIo + aIx + this.aIp + aIx + this.aIq + aIy;
-    }
+   @Override
+   public String toString() {
+      return aIw + this.aIr + aIx + this.aIs + aIx + this.aIt + aIx + this.aIo + aIx + this.aIp + aIx + this.aIq + aIy;
+   }
 
-    public static BoundingBox a(org.bukkit.util.BoundingBox boundingBox) {
-        return new BoundingBox(boundingBox.getMinX(), boundingBox.getMinY(), boundingBox.getMinZ(), boundingBox.getMaxX(), boundingBox.getMaxY(), boundingBox.getMaxZ());
-    }
-
-    public /* synthetic */ Object clone() {
-        return this.og();
-    }
-
-    static {
-        aIw = nL.h("OwPL2sIPl/y2Vt6Aow==", -1581027424);
-        aIx = nL.h("u6o=", 725694863);
-        aIy = nL.h("Mw==", -323827842);
-        aIu = new BoundingBox(0.0, 0.0, 0.0, 0.0, 0.0, 0.0);
-        aIv = new BoundingBox(0.0, 0.0, 0.0, 1.0, 1.0, 1.0);
-    }
+   public static BoundingBox a(org.bukkit.util.BoundingBox var0) {
+      return new BoundingBox(var0.getMinX(), var0.getMinY(), var0.getMinZ(), var0.getMaxX(), var0.getMaxY(), var0.getMaxZ());
+   }
 }
-

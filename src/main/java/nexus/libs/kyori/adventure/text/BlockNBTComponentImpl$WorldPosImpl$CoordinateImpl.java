@@ -1,66 +1,57 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.NotNull
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.kyori.adventure.text;
 
 import java.util.Objects;
 import java.util.stream.Stream;
-import nexus.libs.kyori.adventure.text.BlockNBTComponent$WorldPos$Coordinate;
-import nexus.libs.kyori.adventure.text.BlockNBTComponent$WorldPos$Coordinate$Type;
 import nexus.libs.kyori.examination.ExaminableProperty;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-final class BlockNBTComponentImpl$WorldPosImpl$CoordinateImpl
-implements BlockNBTComponent$WorldPos$Coordinate {
-    private final int value;
-    private final BlockNBTComponent$WorldPos$Coordinate$Type type;
+final class BlockNBTComponentImpl$WorldPosImpl$CoordinateImpl implements BlockNBTComponent$WorldPos$Coordinate {
+   private final int value;
+   private final BlockNBTComponent$WorldPos$Coordinate$Type type;
 
-    BlockNBTComponentImpl$WorldPosImpl$CoordinateImpl(int n2, @NotNull BlockNBTComponent$WorldPos$Coordinate$Type blockNBTComponent$WorldPos$Coordinate$Type) {
-        this.value = n2;
-        this.type = Objects.requireNonNull(blockNBTComponent$WorldPos$Coordinate$Type, "type");
-    }
+   BlockNBTComponentImpl$WorldPosImpl$CoordinateImpl(int var1, @NotNull BlockNBTComponent$WorldPos$Coordinate$Type var2) {
+      this.value = var1;
+      this.type = Objects.requireNonNull(var2, "type");
+   }
 
-    @Override
-    public int value() {
-        return this.value;
-    }
+   @Override
+   public int value() {
+      return this.value;
+   }
 
-    @Override
-    @NotNull
-    public BlockNBTComponent$WorldPos$Coordinate$Type type() {
-        return this.type;
-    }
+   @NotNull
+   @Override
+   public BlockNBTComponent$WorldPos$Coordinate$Type type() {
+      return this.type;
+   }
 
-    @Override
-    @NotNull
-    public Stream<? extends ExaminableProperty> examinableProperties() {
-        return Stream.of(ExaminableProperty.of("value", this.value), ExaminableProperty.of("type", (Object)this.type));
-    }
+   @NotNull
+   @Override
+   public Stream<? extends ExaminableProperty> examinableProperties() {
+      return Stream.of(ExaminableProperty.of("value", this.value), ExaminableProperty.of("type", this.type));
+   }
 
-    public boolean equals(@Nullable Object object) {
-        if (this == object) {
-            return true;
-        }
-        if (!(object instanceof BlockNBTComponent$WorldPos$Coordinate)) {
-            return false;
-        }
-        BlockNBTComponent$WorldPos$Coordinate blockNBTComponent$WorldPos$Coordinate = (BlockNBTComponent$WorldPos$Coordinate)object;
-        return this.value() == blockNBTComponent$WorldPos$Coordinate.value() && this.type() == blockNBTComponent$WorldPos$Coordinate.type();
-    }
+   @Override
+   public boolean equals(@Nullable Object var1) {
+      if (this == var1) {
+         return true;
+      } else if (!(var1 instanceof BlockNBTComponent$WorldPos$Coordinate)) {
+         return false;
+      } else {
+         BlockNBTComponent$WorldPos$Coordinate var2 = (BlockNBTComponent$WorldPos$Coordinate)var1;
+         return this.value() == var2.value() && this.type() == var2.type();
+      }
+   }
 
-    public int hashCode() {
-        int n2 = this.value;
-        n2 = 31 * n2 + this.type.hashCode();
-        return n2;
-    }
+   @Override
+   public int hashCode() {
+      int var1 = this.value;
+      return 31 * var1 + this.type.hashCode();
+   }
 
-    public String toString() {
-        return (this.type == BlockNBTComponent$WorldPos$Coordinate$Type.RELATIVE ? "~" : "") + this.value;
-    }
+   @Override
+   public String toString() {
+      return (this.type == BlockNBTComponent$WorldPos$Coordinate$Type.RELATIVE ? "~" : "") + this.value;
+   }
 }
-

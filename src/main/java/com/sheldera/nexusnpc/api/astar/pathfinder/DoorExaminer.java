@@ -1,72 +1,48 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.Material
- *  org.bukkit.block.Block
- *  org.bukkit.block.BlockFace
- *  org.bukkit.block.data.Bisected
- *  org.bukkit.block.data.Bisected$Half
- *  org.bukkit.block.data.BlockData
- *  org.bukkit.material.Door
- *  org.bukkit.material.MaterialData
- */
 package com.sheldera.nexusnpc.api.astar.pathfinder;
 
-import com.sheldera.nexusnpc.api.astar.pathfinder.BlockExaminer;
-import com.sheldera.nexusnpc.api.astar.pathfinder.BlockExaminer$PassableState;
-import com.sheldera.nexusnpc.api.astar.pathfinder.BlockSource;
-import com.sheldera.nexusnpc.api.astar.pathfinder.DoorExaminer$DoorOpener;
-import com.sheldera.nexusnpc.api.astar.pathfinder.MinecraftBlockExaminer;
-import com.sheldera.nexusnpc.api.astar.pathfinder.PathPoint;
 import com.sheldera.nexusnpc.api.util.SpigotUtil;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
 import org.bukkit.block.data.Bisected;
 import org.bukkit.block.data.BlockData;
+import org.bukkit.block.data.Bisected.Half;
 import org.bukkit.material.Door;
-import org.bukkit.material.MaterialData;
 
-public class DoorExaminer
-implements BlockExaminer {
-    @Override
-    public float b(BlockSource blockSource, PathPoint pathPoint) {
-        return 0.0f;
-    }
+public class DoorExaminer implements BlockExaminer {
+   @Override
+   public float b(BlockSource var1, PathPoint var2) {
+      return 0.0F;
+   }
 
-    @Override
-    public BlockExaminer$PassableState c(BlockSource blockSource, PathPoint pathPoint) {
-        Material material = blockSource.c(pathPoint.ke());
-        if (MinecraftBlockExaminer.f(material) && DoorExaminer.a(blockSource.a(pathPoint.ke())) || MinecraftBlockExaminer.g(material)) {
-            pathPoint.a(new DoorExaminer$DoorOpener());
-            return BlockExaminer$PassableState.PASSABLE;
-        }
-        return BlockExaminer$PassableState.IGNORE;
-    }
+   @Override
+   public BlockExaminer$PassableState c(BlockSource var1, PathPoint var2) {
+      Material var3 = var1.c(var2.ke());
+      if ((!MinecraftBlockExaminer.f(var3) || !a(var1.a(var2.ke()))) && !MinecraftBlockExaminer.g(var3)) {
+         return BlockExaminer$PassableState.IGNORE;
+      } else {
+         var2.a(new DoorExaminer$DoorOpener());
+         return BlockExaminer$PassableState.PASSABLE;
+      }
+   }
 
-    static Block a(Block block) {
-        if (SpigotUtil.oG()) {
-            BlockData blockData = block.getBlockData();
-            if (!(blockData instanceof Bisected)) {
-                return block;
-            }
-            return ((Bisected)blockData).getHalf() == Bisected.Half.BOTTOM ? block : block.getRelative(BlockFace.DOWN);
-        }
-        MaterialData materialData = block.getState().getData();
-        if (!(materialData instanceof Door)) {
-            return block;
-        }
-        Door door = (Door)materialData;
-        boolean bl2 = !door.isTopHalf();
-        return bl2 ? block : block.getRelative(BlockFace.DOWN);
-    }
+   static Block a(Block var0) {
+      if (SpigotUtil.oG()) {
+         BlockData var4 = var0.getBlockData();
+         if (!(var4 instanceof Bisected)) {
+            return var0;
+         } else {
+            return ((Bisected)var4).getHalf() == Half.BOTTOM ? var0 : var0.getRelative(BlockFace.DOWN);
+         }
+      } else if (!(var0.getState().getData() instanceof Door var2)) {
+         return var0;
+      } else {
+         boolean var3 = !var2.isTopHalf();
+         return var3 ? var0 : var0.getRelative(BlockFace.DOWN);
+      }
+   }
 
-    private static boolean a(BlockData blockData) {
-        if (!(blockData instanceof Bisected)) {
-            return false;
-        }
-        return ((Bisected)blockData).getHalf() == Bisected.Half.BOTTOM;
-    }
+   private static boolean a(BlockData var0) {
+      return !(var0 instanceof Bisected) ? false : ((Bisected)var0).getHalf() == Half.BOTTOM;
+   }
 }
-

@@ -1,62 +1,56 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
 
-import com.sheldera.practicebot.x.eO;
-
 final class eN {
-    int OQ;
-    String OR;
-    final String OS;
-    String OT = "";
-    int OU;
-    String OV;
-    int OW;
-    final eO OX;
-    String value;
+   int OQ;
+   String OR;
+   final String OS;
+   String OT = "";
+   int OU;
+   String OV;
+   int OW;
+   final eO OX;
+   String value;
 
-    eN(String string, eO eO2, String string2, String string3, String string4, int n2, int n3, int n4) {
-        this.OS = string;
-        this.OX = eO2;
-        this.value = string2;
-        this.OV = string3;
-        this.OR = string4;
-        this.OQ = n2;
-        this.OW = n3;
-        this.OU = n4;
-    }
+   eN(String var1, eO var2, String var3, String var4, String var5, int var6, int var7, int var8) {
+      this.OS = var1;
+      this.OX = var2;
+      this.value = var3;
+      this.OV = var4;
+      this.OR = var5;
+      this.OQ = var6;
+      this.OW = var7;
+      this.OU = var8;
+   }
 
-    int gl() {
-        return this.OQ;
-    }
+   int gl() {
+      return this.OQ;
+   }
 
-    String gm() {
-        return this.OR;
-    }
+   String gm() {
+      return this.OR;
+   }
 
-    String id() {
-        return this.OS;
-    }
+   String id() {
+      return this.OS;
+   }
 
-    int gn() {
-        return this.OU;
-    }
+   int gn() {
+      return this.OU;
+   }
 
-    String I() {
-        return this.OV;
-    }
+   String I() {
+      return this.OV;
+   }
 
-    int go() {
-        return this.OW;
-    }
+   int go() {
+      return this.OW;
+   }
 
-    eO gp() {
-        return this.OX;
-    }
+   eO gp() {
+      return this.OX;
+   }
 
-    String value() {
-        return this.value;
-    }
+   String value() {
+      return this.value;
+   }
 }
-

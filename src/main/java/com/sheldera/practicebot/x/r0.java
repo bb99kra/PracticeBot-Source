@@ -1,22 +1,16 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
 
-import com.sheldera.practicebot.x.q1;
 import java.util.Comparator;
 
-class r0<C>
-implements q1<C> {
-    private final Comparator<C> dp;
+class r0<C> implements q1<C> {
+   private final Comparator<C> dp;
 
-    r0(Comparator<C> comparator) {
-        this.dp = comparator;
-    }
+   r0(Comparator<C> var1) {
+      this.dp = var1;
+   }
 
-    @Override
-    public boolean less(C c2, C c3) {
-        return this.dp.compare(c2, c3) < 0;
-    }
+   @Override
+   public boolean less(C var1, C var2) {
+      return this.dp.compare((C)var1, (C)var2) < 0;
+   }
 }
-

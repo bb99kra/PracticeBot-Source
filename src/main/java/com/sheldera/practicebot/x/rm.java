@@ -1,93 +1,50 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.Location
- *  org.bukkit.entity.Player
- */
 package com.sheldera.practicebot.x;
 
-import java.lang.invoke.MethodHandle;
-import java.lang.runtime.ObjectMethods;
 import java.util.UUID;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 
-public final class rm
-extends Record {
-    private final UUID cOY;
-    private final UUID cOZ;
-    private final double cPa;
-    private final double cPb;
-    private final double cPc;
-    private final int cPd;
-    private final int cPe;
-    private final int cPf;
+public record rm(UUID cOY, UUID cOZ, double cPa, double cPb, double cPc, int cPd, int cPe, int cPf) {
+   static rm H(Player var0) {
+      if (var0 != null && var0.getWorld() != null) {
+         Location var1 = var0.getLocation();
+         return new rm(
+            var0.getUniqueId(), var0.getWorld().getUID(), var1.getX(), var1.getY(), var1.getZ(), var1.getBlockX(), var1.getBlockY(), var1.getBlockZ()
+         );
+      } else {
+         return null;
+      }
+   }
 
-    public rm(UUID uUID, UUID uUID2, double d2, double d3, double d4, int n2, int n3, int n4) {
-        this.cOY = uUID;
-        this.cOZ = uUID2;
-        this.cPa = d2;
-        this.cPb = d3;
-        this.cPc = d4;
-        this.cPd = n2;
-        this.cPe = n3;
-        this.cPf = n4;
-    }
+   public UUID IK() {
+      return this.cOY;
+   }
 
-    static rm H(Player player) {
-        if (player == null || player.getWorld() == null) {
-            return null;
-        }
-        Location location = player.getLocation();
-        return new rm(player.getUniqueId(), player.getWorld().getUID(), location.getX(), location.getY(), location.getZ(), location.getBlockX(), location.getBlockY(), location.getBlockZ());
-    }
+   public UUID Da() {
+      return this.cOZ;
+   }
 
-    @Override
-    public final String toString() {
-        return ObjectMethods.bootstrap("toString", new MethodHandle[]{rm.class, "entityId;worldId;x;y;z;blockX;blockY;blockZ", "cOY", "cOZ", "cPa", "cPb", "cPc", "cPd", "cPe", "cPf"}, this);
-    }
+   public double x() {
+      return this.cPa;
+   }
 
-    @Override
-    public final int hashCode() {
-        return (int)ObjectMethods.bootstrap("hashCode", new MethodHandle[]{rm.class, "entityId;worldId;x;y;z;blockX;blockY;blockZ", "cOY", "cOZ", "cPa", "cPb", "cPc", "cPd", "cPe", "cPf"}, this);
-    }
+   public double y() {
+      return this.cPb;
+   }
 
-    @Override
-    public final boolean equals(Object object) {
-        return (boolean)ObjectMethods.bootstrap("equals", new MethodHandle[]{rm.class, "entityId;worldId;x;y;z;blockX;blockY;blockZ", "cOY", "cOZ", "cPa", "cPb", "cPc", "cPd", "cPe", "cPf"}, this, object);
-    }
+   public double z() {
+      return this.cPc;
+   }
 
-    public UUID IK() {
-        return this.cOY;
-    }
+   public int IL() {
+      return this.cPd;
+   }
 
-    public UUID Da() {
-        return this.cOZ;
-    }
+   public int IM() {
+      return this.cPe;
+   }
 
-    public double x() {
-        return this.cPa;
-    }
-
-    public double y() {
-        return this.cPb;
-    }
-
-    public double z() {
-        return this.cPc;
-    }
-
-    public int IL() {
-        return this.cPd;
-    }
-
-    public int IM() {
-        return this.cPe;
-    }
-
-    public int IN() {
-        return this.cPf;
-    }
+   public int IN() {
+      return this.cPf;
+   }
 }
-

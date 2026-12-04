@@ -1,211 +1,172 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.ApiStatus$ScheduledForRemoval
- *  org.jetbrains.annotations.NotNull
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.kyori.adventure.text.format;
 
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.stream.Stream;
-import nexus.libs.kyori.adventure.text.format.TextColor;
 import nexus.libs.kyori.adventure.util.HSVLike;
 import nexus.libs.kyori.adventure.util.Index;
 import nexus.libs.kyori.examination.ExaminableProperty;
-import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import org.jetbrains.annotations.ApiStatus.ScheduledForRemoval;
 
-public final class NamedTextColor
-implements TextColor {
-    private static final int BLACK_VALUE = 0;
-    private static final int DARK_BLUE_VALUE = 170;
-    private static final int DARK_GREEN_VALUE = 43520;
-    private static final int DARK_AQUA_VALUE = 43690;
-    private static final int DARK_RED_VALUE = 0xAA0000;
-    private static final int DARK_PURPLE_VALUE = 0xAA00AA;
-    private static final int GOLD_VALUE = 0xFFAA00;
-    private static final int GRAY_VALUE = 0xAAAAAA;
-    private static final int DARK_GRAY_VALUE = 0x555555;
-    private static final int BLUE_VALUE = 0x5555FF;
-    private static final int GREEN_VALUE = 0x55FF55;
-    private static final int AQUA_VALUE = 0x55FFFF;
-    private static final int RED_VALUE = 0xFF5555;
-    private static final int LIGHT_PURPLE_VALUE = 0xFF55FF;
-    private static final int YELLOW_VALUE = 0xFFFF55;
-    private static final int WHITE_VALUE = 0xFFFFFF;
-    public static final NamedTextColor BLACK = new NamedTextColor("black", 0);
-    public static final NamedTextColor DARK_BLUE = new NamedTextColor("dark_blue", 170);
-    public static final NamedTextColor DARK_GREEN = new NamedTextColor("dark_green", 43520);
-    public static final NamedTextColor DARK_AQUA = new NamedTextColor("dark_aqua", 43690);
-    public static final NamedTextColor DARK_RED = new NamedTextColor("dark_red", 0xAA0000);
-    public static final NamedTextColor DARK_PURPLE = new NamedTextColor("dark_purple", 0xAA00AA);
-    public static final NamedTextColor GOLD = new NamedTextColor("gold", 0xFFAA00);
-    public static final NamedTextColor GRAY = new NamedTextColor("gray", 0xAAAAAA);
-    public static final NamedTextColor DARK_GRAY = new NamedTextColor("dark_gray", 0x555555);
-    public static final NamedTextColor BLUE = new NamedTextColor("blue", 0x5555FF);
-    public static final NamedTextColor GREEN = new NamedTextColor("green", 0x55FF55);
-    public static final NamedTextColor AQUA = new NamedTextColor("aqua", 0x55FFFF);
-    public static final NamedTextColor RED = new NamedTextColor("red", 0xFF5555);
-    public static final NamedTextColor LIGHT_PURPLE = new NamedTextColor("light_purple", 0xFF55FF);
-    public static final NamedTextColor YELLOW = new NamedTextColor("yellow", 0xFFFF55);
-    public static final NamedTextColor WHITE = new NamedTextColor("white", 0xFFFFFF);
-    private static final List<NamedTextColor> VALUES = Collections.unmodifiableList(Arrays.asList(BLACK, DARK_BLUE, DARK_GREEN, DARK_AQUA, DARK_RED, DARK_PURPLE, GOLD, GRAY, DARK_GRAY, BLUE, GREEN, AQUA, RED, LIGHT_PURPLE, YELLOW, WHITE));
-    public static final Index<String, NamedTextColor> NAMES = Index.create(namedTextColor -> namedTextColor.name, VALUES);
-    private final String name;
-    private final int value;
-    private final HSVLike hsv;
+public final class NamedTextColor implements TextColor {
+   private static final int BLACK_VALUE = 0;
+   private static final int DARK_BLUE_VALUE = 170;
+   private static final int DARK_GREEN_VALUE = 43520;
+   private static final int DARK_AQUA_VALUE = 43690;
+   private static final int DARK_RED_VALUE = 11141120;
+   private static final int DARK_PURPLE_VALUE = 11141290;
+   private static final int GOLD_VALUE = 16755200;
+   private static final int GRAY_VALUE = 11184810;
+   private static final int DARK_GRAY_VALUE = 5592405;
+   private static final int BLUE_VALUE = 5592575;
+   private static final int GREEN_VALUE = 5635925;
+   private static final int AQUA_VALUE = 5636095;
+   private static final int RED_VALUE = 16733525;
+   private static final int LIGHT_PURPLE_VALUE = 16733695;
+   private static final int YELLOW_VALUE = 16777045;
+   private static final int WHITE_VALUE = 16777215;
+   public static final NamedTextColor BLACK = new NamedTextColor("black", 0);
+   public static final NamedTextColor DARK_BLUE = new NamedTextColor("dark_blue", 170);
+   public static final NamedTextColor DARK_GREEN = new NamedTextColor("dark_green", 43520);
+   public static final NamedTextColor DARK_AQUA = new NamedTextColor("dark_aqua", 43690);
+   public static final NamedTextColor DARK_RED = new NamedTextColor("dark_red", 11141120);
+   public static final NamedTextColor DARK_PURPLE = new NamedTextColor("dark_purple", 11141290);
+   public static final NamedTextColor GOLD = new NamedTextColor("gold", 16755200);
+   public static final NamedTextColor GRAY = new NamedTextColor("gray", 11184810);
+   public static final NamedTextColor DARK_GRAY = new NamedTextColor("dark_gray", 5592405);
+   public static final NamedTextColor BLUE = new NamedTextColor("blue", 5592575);
+   public static final NamedTextColor GREEN = new NamedTextColor("green", 5635925);
+   public static final NamedTextColor AQUA = new NamedTextColor("aqua", 5636095);
+   public static final NamedTextColor RED = new NamedTextColor("red", 16733525);
+   public static final NamedTextColor LIGHT_PURPLE = new NamedTextColor("light_purple", 16733695);
+   public static final NamedTextColor YELLOW = new NamedTextColor("yellow", 16777045);
+   public static final NamedTextColor WHITE = new NamedTextColor("white", 16777215);
+   private static final List<NamedTextColor> VALUES = Collections.unmodifiableList(
+      Arrays.asList(BLACK, DARK_BLUE, DARK_GREEN, DARK_AQUA, DARK_RED, DARK_PURPLE, GOLD, GRAY, DARK_GRAY, BLUE, GREEN, AQUA, RED, LIGHT_PURPLE, YELLOW, WHITE)
+   );
+   public static final Index<String, NamedTextColor> NAMES = Index.create(var0 -> var0.name, VALUES);
+   private final String name;
+   private final int value;
+   private final HSVLike hsv;
 
-    @Nullable
-    public static NamedTextColor namedColor(int n2) {
-        switch (n2) {
-            case 0: {
-                return BLACK;
-            }
-            case 170: {
-                return DARK_BLUE;
-            }
-            case 43520: {
-                return DARK_GREEN;
-            }
-            case 43690: {
-                return DARK_AQUA;
-            }
-            case 0xAA0000: {
-                return DARK_RED;
-            }
-            case 0xAA00AA: {
-                return DARK_PURPLE;
-            }
-            case 0xFFAA00: {
-                return GOLD;
-            }
-            case 0xAAAAAA: {
-                return GRAY;
-            }
-            case 0x555555: {
-                return DARK_GRAY;
-            }
-            case 0x5555FF: {
-                return BLUE;
-            }
-            case 0x55FF55: {
-                return GREEN;
-            }
-            case 0x55FFFF: {
-                return AQUA;
-            }
-            case 0xFF5555: {
-                return RED;
-            }
-            case 0xFF55FF: {
-                return LIGHT_PURPLE;
-            }
-            case 0xFFFF55: {
-                return YELLOW;
-            }
-            case 0xFFFFFF: {
-                return WHITE;
-            }
-        }
-        return null;
-    }
+   @Nullable
+   public static NamedTextColor namedColor(int var0) {
+      switch (var0) {
+         case 0:
+            return BLACK;
+         case 170:
+            return DARK_BLUE;
+         case 43520:
+            return DARK_GREEN;
+         case 43690:
+            return DARK_AQUA;
+         case 5592405:
+            return DARK_GRAY;
+         case 5592575:
+            return BLUE;
+         case 5635925:
+            return GREEN;
+         case 5636095:
+            return AQUA;
+         case 11141120:
+            return DARK_RED;
+         case 11141290:
+            return DARK_PURPLE;
+         case 11184810:
+            return GRAY;
+         case 16733525:
+            return RED;
+         case 16733695:
+            return LIGHT_PURPLE;
+         case 16755200:
+            return GOLD;
+         case 16777045:
+            return YELLOW;
+         case 16777215:
+            return WHITE;
+         default:
+            return null;
+      }
+   }
 
-    @Deprecated
-    @ApiStatus.ScheduledForRemoval(inVersion="5.0.0")
-    @Nullable
-    public static NamedTextColor ofExact(int n2) {
-        switch (n2) {
-            case 0: {
-                return BLACK;
-            }
-            case 170: {
-                return DARK_BLUE;
-            }
-            case 43520: {
-                return DARK_GREEN;
-            }
-            case 43690: {
-                return DARK_AQUA;
-            }
-            case 0xAA0000: {
-                return DARK_RED;
-            }
-            case 0xAA00AA: {
-                return DARK_PURPLE;
-            }
-            case 0xFFAA00: {
-                return GOLD;
-            }
-            case 0xAAAAAA: {
-                return GRAY;
-            }
-            case 0x555555: {
-                return DARK_GRAY;
-            }
-            case 0x5555FF: {
-                return BLUE;
-            }
-            case 0x55FF55: {
-                return GREEN;
-            }
-            case 0x55FFFF: {
-                return AQUA;
-            }
-            case 0xFF5555: {
-                return RED;
-            }
-            case 0xFF55FF: {
-                return LIGHT_PURPLE;
-            }
-            case 0xFFFF55: {
-                return YELLOW;
-            }
-            case 0xFFFFFF: {
-                return WHITE;
-            }
-        }
-        return null;
-    }
+   @Deprecated
+   @ScheduledForRemoval(
+      inVersion = "5.0.0"
+   )
+   @Nullable
+   public static NamedTextColor ofExact(int var0) {
+      switch (var0) {
+         case 0:
+            return BLACK;
+         case 170:
+            return DARK_BLUE;
+         case 43520:
+            return DARK_GREEN;
+         case 43690:
+            return DARK_AQUA;
+         case 5592405:
+            return DARK_GRAY;
+         case 5592575:
+            return BLUE;
+         case 5635925:
+            return GREEN;
+         case 5636095:
+            return AQUA;
+         case 11141120:
+            return DARK_RED;
+         case 11141290:
+            return DARK_PURPLE;
+         case 11184810:
+            return GRAY;
+         case 16733525:
+            return RED;
+         case 16733695:
+            return LIGHT_PURPLE;
+         case 16755200:
+            return GOLD;
+         case 16777045:
+            return YELLOW;
+         case 16777215:
+            return WHITE;
+         default:
+            return null;
+      }
+   }
 
-    @NotNull
-    public static NamedTextColor nearestTo(@NotNull TextColor textColor) {
-        if (textColor instanceof NamedTextColor) {
-            return (NamedTextColor)textColor;
-        }
-        return TextColor.nearestColorTo(VALUES, textColor);
-    }
+   @NotNull
+   public static NamedTextColor nearestTo(@NotNull TextColor var0) {
+      return var0 instanceof NamedTextColor ? (NamedTextColor)var0 : TextColor.nearestColorTo(VALUES, var0);
+   }
 
-    private NamedTextColor(String string, int n2) {
-        this.name = string;
-        this.value = n2;
-        this.hsv = HSVLike.fromRGB(this.red(), this.green(), this.blue());
-    }
+   private NamedTextColor(String var1, int var2) {
+      this.name = var1;
+      this.value = var2;
+      this.hsv = HSVLike.fromRGB(this.red(), this.green(), this.blue());
+   }
 
-    @Override
-    public int value() {
-        return this.value;
-    }
+   @Override
+   public int value() {
+      return this.value;
+   }
 
-    @Override
-    @NotNull
-    public HSVLike asHSV() {
-        return this.hsv;
-    }
+   @NotNull
+   @Override
+   public HSVLike asHSV() {
+      return this.hsv;
+   }
 
-    @NotNull
-    public String toString() {
-        return this.name;
-    }
+   @NotNull
+   @Override
+   public String toString() {
+      return this.name;
+   }
 
-    @Override
-    @NotNull
-    public Stream<? extends ExaminableProperty> examinableProperties() {
-        return Stream.concat(Stream.of(ExaminableProperty.of("name", this.name)), TextColor.super.examinableProperties());
-    }
+   @NotNull
+   @Override
+   public Stream<? extends ExaminableProperty> examinableProperties() {
+      return Stream.concat(Stream.of(ExaminableProperty.of("name", this.name)), TextColor.super.examinableProperties());
+   }
 }
-

@@ -1,10 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.NotNull
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.kyori.adventure.translation;
 
 import java.text.MessageFormat;
@@ -18,100 +11,103 @@ import nexus.libs.kyori.adventure.key.Key;
 import nexus.libs.kyori.adventure.text.Component;
 import nexus.libs.kyori.adventure.text.TranslatableComponent;
 import nexus.libs.kyori.adventure.text.renderer.TranslatableComponentRenderer;
-import nexus.libs.kyori.adventure.translation.GlobalTranslator;
-import nexus.libs.kyori.adventure.translation.Translator;
 import nexus.libs.kyori.adventure.util.TriState;
 import nexus.libs.kyori.examination.ExaminableProperty;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-final class GlobalTranslatorImpl
-implements GlobalTranslator {
-    private static final Key NAME = Key.key("adventure", "global");
-    static final GlobalTranslatorImpl INSTANCE = new GlobalTranslatorImpl();
-    final TranslatableComponentRenderer<Locale> renderer = TranslatableComponentRenderer.usingTranslationSource(this);
-    private final Set<Translator> sources = Collections.newSetFromMap(new ConcurrentHashMap());
+final class GlobalTranslatorImpl implements GlobalTranslator {
+   private static final Key NAME = Key.key("adventure", "global");
+   static final GlobalTranslatorImpl INSTANCE = new GlobalTranslatorImpl();
+   final TranslatableComponentRenderer<Locale> renderer = TranslatableComponentRenderer.usingTranslationSource(this);
+   private final Set<Translator> sources = Collections.newSetFromMap(new ConcurrentHashMap<>());
 
-    private GlobalTranslatorImpl() {
-    }
+   private GlobalTranslatorImpl() {
+   }
 
-    @Override
-    @NotNull
-    public Key name() {
-        return NAME;
-    }
+   @NotNull
+   @Override
+   public Key name() {
+      return NAME;
+   }
 
-    @Override
-    @NotNull
-    public Iterable<? extends Translator> sources() {
-        return Collections.unmodifiableSet(this.sources);
-    }
+   @NotNull
+   @Override
+   public Iterable<? extends Translator> sources() {
+      return Collections.unmodifiableSet(this.sources);
+   }
 
-    @Override
-    public boolean addSource(@NotNull Translator translator) {
-        Objects.requireNonNull(translator, "source");
-        if (translator == this) {
-            throw new IllegalArgumentException("GlobalTranslationSource");
-        }
-        return this.sources.add(translator);
-    }
+   @Override
+   public boolean addSource(@NotNull Translator var1) {
+      Objects.requireNonNull(var1, "source");
+      if (var1 == this) {
+         throw new IllegalArgumentException("GlobalTranslationSource");
+      } else {
+         return this.sources.add(var1);
+      }
+   }
 
-    @Override
-    public boolean removeSource(@NotNull Translator translator) {
-        Objects.requireNonNull(translator, "source");
-        return this.sources.remove(translator);
-    }
+   @Override
+   public boolean removeSource(@NotNull Translator var1) {
+      Objects.requireNonNull(var1, "source");
+      return this.sources.remove(var1);
+   }
 
-    @Override
-    @NotNull
-    public TriState hasAnyTranslations() {
-        if (!this.sources.isEmpty()) {
-            return TriState.TRUE;
-        }
-        return TriState.FALSE;
-    }
+   @NotNull
+   @Override
+   public TriState hasAnyTranslations() {
+      return !this.sources.isEmpty() ? TriState.TRUE : TriState.FALSE;
+   }
 
-    @Override
-    public boolean canTranslate(@NotNull String string, @NotNull Locale locale) {
-        Objects.requireNonNull(string, "key");
-        Objects.requireNonNull(locale, "locale");
-        for (Translator translator : this.sources) {
-            if (!translator.canTranslate(string, locale)) continue;
+   @Override
+   public boolean canTranslate(@NotNull String var1, @NotNull Locale var2) {
+      Objects.requireNonNull(var1, "key");
+      Objects.requireNonNull(var2, "locale");
+
+      for (Translator var4 : this.sources) {
+         if (var4.canTranslate(var1, var2)) {
             return true;
-        }
-        return false;
-    }
+         }
+      }
 
-    @Override
-    @Nullable
-    public MessageFormat translate(@NotNull String string, @NotNull Locale locale) {
-        Objects.requireNonNull(string, "key");
-        Objects.requireNonNull(locale, "locale");
-        for (Translator translator : this.sources) {
-            MessageFormat messageFormat = translator.translate(string, locale);
-            if (messageFormat == null) continue;
-            return messageFormat;
-        }
-        return null;
-    }
+      return false;
+   }
 
-    @Override
-    @Nullable
-    public Component translate(@NotNull TranslatableComponent translatableComponent, @NotNull Locale locale) {
-        Objects.requireNonNull(translatableComponent, "component");
-        Objects.requireNonNull(locale, "locale");
-        for (Translator translator : this.sources) {
-            Component component = translator.translate(translatableComponent, locale);
-            if (component == null) continue;
-            return component;
-        }
-        return null;
-    }
+   @Nullable
+   @Override
+   public MessageFormat translate(@NotNull String var1, @NotNull Locale var2) {
+      Objects.requireNonNull(var1, "key");
+      Objects.requireNonNull(var2, "locale");
 
-    @Override
-    @NotNull
-    public Stream<? extends ExaminableProperty> examinableProperties() {
-        return Stream.of(ExaminableProperty.of("sources", this.sources));
-    }
+      for (Translator var4 : this.sources) {
+         MessageFormat var5 = var4.translate(var1, var2);
+         if (var5 != null) {
+            return var5;
+         }
+      }
+
+      return null;
+   }
+
+   @Nullable
+   @Override
+   public Component translate(@NotNull TranslatableComponent var1, @NotNull Locale var2) {
+      Objects.requireNonNull(var1, "component");
+      Objects.requireNonNull(var2, "locale");
+
+      for (Translator var4 : this.sources) {
+         Component var5 = var4.translate(var1, var2);
+         if (var5 != null) {
+            return var5;
+         }
+      }
+
+      return null;
+   }
+
+   @NotNull
+   @Override
+   public Stream<? extends ExaminableProperty> examinableProperties() {
+      return Stream.of(ExaminableProperty.of("sources", this.sources));
+   }
 }
-

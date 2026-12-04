@@ -1,99 +1,69 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  me.clip.placeholderapi.expansion.PlaceholderExpansion
- *  org.bukkit.Location
- *  org.bukkit.OfflinePlayer
- */
 package com.sheldera.practicebot.x;
 
+import com.sheldera.nexusnpc.api.NexusCoreAPI;
 import com.sheldera.nexusnpc.api.npc.NPC;
-import com.sheldera.practicebot.x.hd;
-import com.sheldera.practicebot.x.nL;
+import java.util.Optional;
 import me.clip.placeholderapi.expansion.PlaceholderExpansion;
+import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.OfflinePlayer;
 
-public class gm
-extends PlaceholderExpansion {
-    private final hd aTq;
-    private static final /* synthetic */ String aTr;
-    private static final /* synthetic */ String aTs;
-    private static final /* synthetic */ String aTt;
-    private static final /* synthetic */ String aTu;
-    private static final /* synthetic */ String aTv;
-    private static final /* synthetic */ String aTw;
-    private static final /* synthetic */ String aTx;
+public class gm extends PlaceholderExpansion {
+   private final hd aTq;
 
-    public gm(hd hd2) {
-        this.aTq = hd2;
-    }
+   public gm(hd var1) {
+      this.aTq = var1;
+   }
 
-    public String getAuthor() {
-        return aTr;
-    }
+   @Override
+   public String getAuthor() {
+      return aTr;
+   }
 
-    public String getIdentifier() {
-        return aTs;
-    }
+   @Override
+   public String getIdentifier() {
+      return aTs;
+   }
 
-    public String getVersion() {
-        return aTt;
-    }
+   @Override
+   public String getVersion() {
+      return aTt;
+   }
 
-    /*
-     * Exception decompiling
-     */
-    public String onRequest(OfflinePlayer var1_1, String var2_2) {
-        /*
-         * This method has failed to decompile.  When submitting a bug report, please provide this stack trace, and (if you hold appropriate legal rights) the relevant class file.
-         * 
-         * org.benf.cfr.reader.bytecode.analysis.opgraph.op4rewriters.SwitchStringRewriter$TooOptimisticMatchException
-         *     at org.benf.cfr.reader.bytecode.analysis.opgraph.op4rewriters.SwitchStringRewriter.getString(SwitchStringRewriter.java:404)
-         *     at org.benf.cfr.reader.bytecode.analysis.opgraph.op4rewriters.SwitchStringRewriter.access$600(SwitchStringRewriter.java:53)
-         *     at org.benf.cfr.reader.bytecode.analysis.opgraph.op4rewriters.SwitchStringRewriter$SwitchStringMatchResultCollector.collectMatches(SwitchStringRewriter.java:368)
-         *     at org.benf.cfr.reader.bytecode.analysis.opgraph.op4rewriters.matchutil.ResetAfterTest.match(ResetAfterTest.java:24)
-         *     at org.benf.cfr.reader.bytecode.analysis.opgraph.op4rewriters.matchutil.KleeneN.match(KleeneN.java:24)
-         *     at org.benf.cfr.reader.bytecode.analysis.opgraph.op4rewriters.matchutil.MatchSequence.match(MatchSequence.java:26)
-         *     at org.benf.cfr.reader.bytecode.analysis.opgraph.op4rewriters.matchutil.ResetAfterTest.match(ResetAfterTest.java:23)
-         *     at org.benf.cfr.reader.bytecode.analysis.opgraph.op4rewriters.SwitchStringRewriter.rewriteComplex(SwitchStringRewriter.java:201)
-         *     at org.benf.cfr.reader.bytecode.analysis.opgraph.op4rewriters.SwitchStringRewriter.rewrite(SwitchStringRewriter.java:73)
-         *     at org.benf.cfr.reader.bytecode.CodeAnalyser.getAnalysisInner(CodeAnalyser.java:881)
-         *     at org.benf.cfr.reader.bytecode.CodeAnalyser.getAnalysisOrWrapFail(CodeAnalyser.java:278)
-         *     at org.benf.cfr.reader.bytecode.CodeAnalyser.getAnalysis(CodeAnalyser.java:201)
-         *     at org.benf.cfr.reader.entities.attributes.AttributeCode.analyse(AttributeCode.java:94)
-         *     at org.benf.cfr.reader.entities.Method.analyse(Method.java:531)
-         *     at org.benf.cfr.reader.entities.ClassFile.analyseMid(ClassFile.java:1055)
-         *     at org.benf.cfr.reader.entities.ClassFile.analyseTop(ClassFile.java:942)
-         *     at org.benf.cfr.reader.Driver.doJarVersionTypes(Driver.java:257)
-         *     at org.benf.cfr.reader.Driver.doJar(Driver.java:139)
-         *     at org.benf.cfr.reader.CfrDriverImpl.analyse(CfrDriverImpl.java:76)
-         *     at org.benf.cfr.reader.Main.main(Main.java:54)
-         */
-        throw new IllegalStateException("Decompilation failed");
-    }
+   @Override
+   public String onRequest(OfflinePlayer var1, String var2) {
+      NPC var3 = var1 != null && var1.isOnline() ? this.aTq.l(var1.getPlayer()) : this.aTq.l(Bukkit.getConsoleSender());
+      if (var3 == null && !var2.equals(aTu)) {
+         return null;
+      } else {
+         switch (var2) {
+            case aTv:
+               return var3 == null ? "" : var3.mX();
+            case aTw:
+               return var3 == null ? "" : Integer.toString(var3.mY());
+            case aTx:
+               return var3 == null ? "" : var3.iE().toString();
+            case aTu:
+               if (var1 != null && var1.isOnline()) {
+                  Location var6 = var1.getPlayer().getLocation();
+                  Optional var7 = var1.getPlayer()
+                     .getNearbyEntities(25.0, 25.0, 25.0)
+                     .stream()
+                     .map(NexusCoreAPI.il()::e)
+                     .filter(var1x -> var1x != null && var1x.jw() != var1)
+                     .min((var1x, var2x) -> Double.compare(var1x.jw().getLocation().distanceSquared(var6), var2x.jw().getLocation().distanceSquared(var6)));
+                  return var7.isPresent() ? Integer.toString(((NPC)var7.get()).mY()) : "";
+               }
 
-    public boolean persist() {
-        return true;
-    }
+               return null;
+            default:
+               return null;
+         }
+      }
+   }
 
-    private static /* synthetic */ int b(Location location, NPC nPC, NPC nPC2) {
-        return Double.compare(nPC.jw().getLocation().distanceSquared(location), nPC2.jw().getLocation().distanceSquared(location));
-    }
-
-    private static /* synthetic */ boolean a(OfflinePlayer offlinePlayer, NPC nPC) {
-        return nPC != null && nPC.jw() != offlinePlayer;
-    }
-
-    static {
-        aTr = nL.h("+r2SJQZyDtE=", 1002913548);
-        aTs = nL.h("Snrp1CW69+I=", -126501499);
-        aTt = nL.h("TweYx5w=", 124833971);
-        aTu = nL.h("EAB85gz3oCdzrhgHwb0=", 1246208668);
-        aTv = nL.h("6CZtTUxEX4X29cRsz6x+3Ok=", -486862485);
-        aTw = nL.h("HW8Mm1tVuBXJCD5VnFCE", -1349753414);
-        aTx = nL.h("j5WrNSN29ToNqW9rPe6mhPY=", -1129873309);
-    }
+   @Override
+   public boolean persist() {
+      return true;
+   }
 }
-

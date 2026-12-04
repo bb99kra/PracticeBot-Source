@@ -1,39 +1,26 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.sheldera.practicebot.x.cK$com.sheldera.practicebot.x.cM
- */
 package com.sheldera.practicebot.x;
 
-import com.sheldera.practicebot.x.E;
-import com.sheldera.practicebot.x.cK;
-import com.sheldera.practicebot.x.cL;
-import com.sheldera.practicebot.x.cM;
+class cN<T, R> {
+   private final cM<T, R>[] lj;
+   private int size;
 
-class cN {
-    private final cK.cM[] lj = E.a(cM.class, 64);
-    private int size = 0;
-    final /* synthetic */ cK lk;
+   private cN(cK var1) {
+      this.lk = var1;
+      this.lj = E.a((Class<cM<T, R>>)cM.class, 64);
+      this.size = 0;
+   }
 
-    private cN(cK cK2) {
-        this.lk = cK2;
-    }
+   cM<T, R> dK() {
+      cM var1 = this.lj[this.size++];
+      if (var1 == null) {
+         var1 = new cM(this.lk, null);
+         this.lj[this.size - 1] = var1;
+      }
 
-    cK.cM dK() {
-        Object object;
-        if ((object = this.lj[this.size++]) == null) {
-            this.lj[this.size - 1] = object = new cM(this.lk, null);
-        }
-        return object;
-    }
+      return var1;
+   }
 
-    cK.cM dL() {
-        return this.lj[--this.size];
-    }
-
-    /* synthetic */ cN(cK cK2, cL cL2) {
-        this(cK2);
-    }
+   cM<T, R> dL() {
+      return this.lj[--this.size];
+   }
 }
-

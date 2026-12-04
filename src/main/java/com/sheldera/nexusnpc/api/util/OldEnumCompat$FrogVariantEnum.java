@@ -1,29 +1,19 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.entity.Frog$Variant
- */
 package com.sheldera.nexusnpc.api.util;
 
-import com.sheldera.nexusnpc.api.util.OldEnumCompat$Methods;
-import com.sheldera.nexusnpc.api.util.OldEnumCompat$ReflectiveOldEnum;
-import org.bukkit.entity.Frog;
+import org.bukkit.entity.Frog.Variant;
 
-public class OldEnumCompat$FrogVariantEnum
-extends OldEnumCompat$ReflectiveOldEnum<Frog.Variant> {
-    private static final OldEnumCompat$Methods aLi = new OldEnumCompat$Methods(Frog.Variant.class);
+public class OldEnumCompat$FrogVariantEnum extends OldEnumCompat$ReflectiveOldEnum<Variant> {
+   private static final OldEnumCompat$Methods aLi = new OldEnumCompat$Methods(Variant.class);
 
-    public OldEnumCompat$FrogVariantEnum(Frog.Variant variant) {
-        super(variant, aLi);
-    }
+   public OldEnumCompat$FrogVariantEnum(Variant var1) {
+      super(var1, aLi);
+   }
 
-    public static OldEnumCompat$FrogVariantEnum O(String string) {
-        return OldEnumCompat$FrogVariantEnum.a(string, aLi, object -> new OldEnumCompat$FrogVariantEnum((Frog.Variant)object));
-    }
+   public static OldEnumCompat$FrogVariantEnum O(String var0) {
+      return (OldEnumCompat$FrogVariantEnum)a(var0, aLi, var0x -> new OldEnumCompat$FrogVariantEnum((Variant)var0x));
+   }
 
-    public static OldEnumCompat$FrogVariantEnum[] oz() {
-        return OldEnumCompat$FrogVariantEnum.a(aLi, object -> new OldEnumCompat$FrogVariantEnum((Frog.Variant)object));
-    }
+   public static OldEnumCompat$FrogVariantEnum[] oz() {
+      return (OldEnumCompat$FrogVariantEnum[])a(aLi, var0 -> new OldEnumCompat$FrogVariantEnum((Variant)var0));
+   }
 }
-

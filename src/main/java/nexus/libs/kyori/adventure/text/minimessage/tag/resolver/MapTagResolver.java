@@ -1,59 +1,49 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.NotNull
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.kyori.adventure.text.minimessage.tag.resolver;
 
 import java.util.Map;
 import java.util.Objects;
 import nexus.libs.kyori.adventure.text.minimessage.tag.Tag;
-import nexus.libs.kyori.adventure.text.minimessage.tag.resolver.MappableResolver;
-import nexus.libs.kyori.adventure.text.minimessage.tag.resolver.TagResolver$WithoutArguments;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-final class MapTagResolver
-implements MappableResolver,
-TagResolver$WithoutArguments {
-    private final Map<String, ? extends Tag> tagMap;
+final class MapTagResolver implements MappableResolver, TagResolver$WithoutArguments {
+   private final Map<String, ? extends Tag> tagMap;
 
-    MapTagResolver(@NotNull Map<String, ? extends Tag> map) {
-        this.tagMap = map;
-    }
+   MapTagResolver(@NotNull Map<String, ? extends Tag> var1) {
+      this.tagMap = var1;
+   }
 
-    @Override
-    @Nullable
-    public Tag resolve(@NotNull String string) {
-        return this.tagMap.get(string);
-    }
+   @Nullable
+   @Override
+   public Tag resolve(@NotNull String var1) {
+      return this.tagMap.get(var1);
+   }
 
-    @Override
-    public boolean has(@NotNull String string) {
-        return this.tagMap.containsKey(string);
-    }
+   @Override
+   public boolean has(@NotNull String var1) {
+      return this.tagMap.containsKey(var1);
+   }
 
-    @Override
-    public boolean contributeToMap(@NotNull Map<String, Tag> map) {
-        map.putAll(this.tagMap);
-        return true;
-    }
+   @Override
+   public boolean contributeToMap(@NotNull Map<String, Tag> var1) {
+      var1.putAll(this.tagMap);
+      return true;
+   }
 
-    public boolean equals(@Nullable Object object) {
-        if (this == object) {
-            return true;
-        }
-        if (!(object instanceof MapTagResolver)) {
-            return false;
-        }
-        MapTagResolver mapTagResolver = (MapTagResolver)object;
-        return Objects.equals(this.tagMap, mapTagResolver.tagMap);
-    }
+   @Override
+   public boolean equals(@Nullable Object var1) {
+      if (this == var1) {
+         return true;
+      } else if (!(var1 instanceof MapTagResolver)) {
+         return false;
+      } else {
+         MapTagResolver var2 = (MapTagResolver)var1;
+         return Objects.equals(this.tagMap, var2.tagMap);
+      }
+   }
 
-    public int hashCode() {
-        return Objects.hash(this.tagMap);
-    }
+   @Override
+   public int hashCode() {
+      return Objects.hash(this.tagMap);
+   }
 }
-

@@ -1,60 +1,49 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.NotNull
- */
 package nexus.libs.kyori.adventure.text.format;
 
 import java.util.AbstractSet;
 import java.util.Arrays;
 import java.util.Iterator;
 import java.util.Spliterators;
-import nexus.libs.kyori.adventure.text.format.DecorationMap;
-import nexus.libs.kyori.adventure.text.format.TextDecoration;
 import org.jetbrains.annotations.NotNull;
 
-final class DecorationMap$KeySet
-extends AbstractSet<TextDecoration> {
-    DecorationMap$KeySet() {
-    }
+final class DecorationMap$KeySet extends AbstractSet<TextDecoration> {
+   @Override
+   public boolean contains(Object var1) {
+      return var1 instanceof TextDecoration;
+   }
 
-    @Override
-    public boolean contains(Object object) {
-        return object instanceof TextDecoration;
-    }
+   @Override
+   public boolean isEmpty() {
+      return false;
+   }
 
-    @Override
-    public boolean isEmpty() {
-        return false;
-    }
+   @Override
+   public Object[] toArray() {
+      return Arrays.copyOf(DecorationMap.DECORATIONS, DecorationMap.access$100(), Object[].class);
+   }
 
-    @Override
-    public Object[] toArray() {
-        return Arrays.copyOf(DecorationMap.DECORATIONS, DecorationMap.access$100(), Object[].class);
-    }
+   @Override
+   public <T> T[] toArray(T[] var1) {
+      if (var1.length < DecorationMap.access$100()) {
+         return (T[])Arrays.copyOf(DecorationMap.DECORATIONS, DecorationMap.access$100(), (Class<? extends T[]>)var1.getClass());
+      } else {
+         System.arraycopy(DecorationMap.DECORATIONS, 0, var1, 0, DecorationMap.access$100());
+         if (var1.length > DecorationMap.access$100()) {
+            var1[DecorationMap.access$100()] = null;
+         }
 
-    @Override
-    public <T> T[] toArray(T[] TArray) {
-        if (TArray.length < DecorationMap.access$100()) {
-            return Arrays.copyOf(DecorationMap.DECORATIONS, DecorationMap.access$100(), TArray.getClass());
-        }
-        System.arraycopy(DecorationMap.DECORATIONS, 0, TArray, 0, DecorationMap.access$100());
-        if (TArray.length > DecorationMap.access$100()) {
-            TArray[DecorationMap.access$100()] = null;
-        }
-        return TArray;
-    }
+         return (T[])var1;
+      }
+   }
 
-    @Override
-    @NotNull
-    public Iterator<TextDecoration> iterator() {
-        return Spliterators.iterator(Arrays.spliterator(DecorationMap.DECORATIONS));
-    }
+   @NotNull
+   @Override
+   public Iterator<TextDecoration> iterator() {
+      return Spliterators.iterator(Arrays.spliterator(DecorationMap.DECORATIONS));
+   }
 
-    @Override
-    public int size() {
-        return DecorationMap.access$100();
-    }
+   @Override
+   public int size() {
+      return DecorationMap.access$100();
+   }
 }
-

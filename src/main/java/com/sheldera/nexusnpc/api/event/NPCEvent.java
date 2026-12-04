@@ -1,26 +1,20 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.nexusnpc.api.event;
 
-import com.sheldera.nexusnpc.api.event.NexusEvent;
 import com.sheldera.nexusnpc.api.npc.NPC;
 
-public abstract class NPCEvent
-extends NexusEvent {
-    final NPC azg;
+public abstract class NPCEvent extends NexusEvent {
+   final NPC azg;
 
-    public NPCEvent(NPC nPC) {
-        this.azg = nPC;
-    }
+   public NPCEvent(NPC var1) {
+      this.azg = var1;
+   }
 
-    protected NPCEvent(NPC nPC, boolean bl2) {
-        super(bl2);
-        this.azg = nPC;
-    }
+   protected NPCEvent(NPC var1, boolean var2) {
+      super(var2);
+      this.azg = var1;
+   }
 
-    public NPC getNPC() {
-        return this.azg;
-    }
+   public NPC getNPC() {
+      return this.azg;
+   }
 }
-

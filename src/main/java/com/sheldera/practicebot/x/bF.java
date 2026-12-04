@@ -1,144 +1,105 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.sheldera.practicebot.x.bF$com.sheldera.practicebot.x.bG
- */
 package com.sheldera.practicebot.x;
 
-import com.sheldera.practicebot.x.aY;
-import com.sheldera.practicebot.x.aZ;
-import com.sheldera.practicebot.x.ad;
-import com.sheldera.practicebot.x.bF;
-import com.sheldera.practicebot.x.bR;
-import com.sheldera.practicebot.x.t;
-import com.sheldera.practicebot.x.y;
 import java.util.NoSuchElementException;
 
-public final class bF<T>
-implements ad<T> {
-    private final int hS;
-    private final bG hT;
-    private final long[] hU;
-    private y fd;
-    private final bR<T> hV;
-    private t<T> fG;
-    private t<T> fH;
-    private boolean fI = false;
+public final class bF<T> implements ad<T> {
+   private final int hS;
+   private final bG<T> hT;
+   private final long[] hU;
+   private y fd;
+   private final bR<T> hV;
+   private t<T> fG;
+   private t<T> fH;
+   private boolean fI = false;
 
-    public bF(bR<T> bR2, y y2) {
-        this.hS = bR2.bn();
-        this.fd = y2;
-        this.hT = new com.sheldera.practicebot.x.bG(this);
-        this.hU = new long[this.hS];
-        this.hV = bR2;
-        this.fG = new t<Object>(new long[this.hS], null);
-        this.fH = new t<Object>(new long[this.hS], null);
-    }
+   public bF(bR<T> var1, y var2) {
+      this.hS = var1.bn();
+      this.fd = var2;
+      this.hT = new bG(this);
+      this.hU = new long[this.hS];
+      this.hV = var1;
+      this.fG = new t<>(new long[this.hS], null);
+      this.fH = new t<>(new long[this.hS], null);
+   }
 
-    public bF<T> cV() {
-        com.sheldera.practicebot.x.bG.a((com.sheldera.practicebot.x.bG)this.hT, 0);
-        this.fI = false;
-        if (this.hV.dd() == null) {
-            this.fI = true;
-            return this;
-        }
-        this.hT.b(this.hV.dd());
-        this.cg();
-        return this;
-    }
+   public bF<T> cV() {
+      bG.a(this.hT, 0);
+      this.fI = false;
+      if (this.hV.dd() == null) {
+         this.fI = true;
+         return this;
+      } else {
+         this.hT.b(this.hV.dd());
+         this.cg();
+         return this;
+      }
+   }
 
-    private void cg() {
-        t<T> t2 = this.fG;
-        while (!this.hT.isEmpty()) {
-            aZ<T> aZ2 = this.hT.cX();
-            while (aZ2.i(t2)) {
-                if (t2.ba()) {
-                    aZ2 = this.hT.b((aY)t2.az());
-                    continue;
-                }
-                this.fG = this.fH;
-                this.fH = t2;
-                return;
+   private void cg() {
+      t var1 = this.fG;
+
+      while (!this.hT.isEmpty()) {
+         for (aZ var2 = this.hT.cX(); var2.i(var1); var2 = this.hT.b((aY)var1.az())) {
+            if (!var1.ba()) {
+               this.fG = this.fH;
+               this.fH = var1;
+               return;
             }
-            this.hT.cY();
-        }
-        this.fI = true;
-    }
+         }
 
-    @Override
-    public long[] ai() {
-        long[] lArray = this.bh().ae();
-        long[] lArray2 = new long[lArray.length];
-        if (this.hS > 10) {
-            System.arraycopy(lArray, 0, lArray2, 0, lArray.length);
-        } else {
-            for (int i2 = 0; i2 < lArray.length; ++i2) {
-                lArray2[i2] = lArray[i2];
-            }
-        }
-        return lArray2;
-    }
+         this.hT.cY();
+      }
 
-    @Override
-    public T ak() {
-        return this.bh().ag();
-    }
+      this.fI = true;
+   }
 
-    @Override
-    public boolean hasNext() {
-        return !this.fI;
-    }
+   @Override
+   public long[] ai() {
+      long[] var1 = this.bh().ae();
+      long[] var2 = new long[var1.length];
+      if (this.hS > 10) {
+         System.arraycopy(var1, 0, var2, 0, var1.length);
+      } else {
+         for (int var3 = 0; var3 < var1.length; var3++) {
+            var2[var3] = var1[var3];
+         }
+      }
 
-    public t<T> bg() {
-        return new t<T>(this.bh());
-    }
+      return var2;
+   }
 
-    @Override
-    public T next() {
-        return this.bh().ag();
-    }
+   @Override
+   public T ak() {
+      return this.bh().ag();
+   }
 
-    @Override
-    public t<T> bh() {
-        if (this.fI) {
-            throw new NoSuchElementException();
-        }
-        t<T> t2 = this.fH;
-        this.cg();
-        return t2;
-    }
+   @Override
+   public boolean hasNext() {
+      return !this.fI;
+   }
 
-    @Override
-    public void remove() {
-        throw new UnsupportedOperationException();
-    }
+   public t<T> bg() {
+      return new t<>(this.bh());
+   }
 
-    @Override
-    public /* synthetic */ ad bp() {
-        return this.cV();
-    }
+   @Override
+   public T next() {
+      return this.bh().ag();
+   }
 
-    @Override
-    public /* synthetic */ Object bi() {
-        return this.bh();
-    }
+   @Override
+   public t<T> bh() {
+      if (this.fI) {
+         throw new NoSuchElementException();
+      } else {
+         t var1 = this.fH;
+         this.cg();
+         return var1;
+      }
+   }
 
-    @Override
-    public /* synthetic */ Object bj() {
-        return this.bg();
-    }
-
-    static /* synthetic */ int a(bF bF2) {
-        return bF2.hS;
-    }
-
-    static /* synthetic */ long[] b(bF bF2) {
-        return bF2.hU;
-    }
-
-    static /* synthetic */ y c(bF bF2) {
-        return bF2.fd;
-    }
+   @Override
+   public void remove() {
+      throw new UnsupportedOperationException();
+   }
 }
-

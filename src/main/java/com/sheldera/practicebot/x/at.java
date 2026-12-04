@@ -1,27 +1,20 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
 
-import com.sheldera.practicebot.x.au;
+public class at<T> extends au<T> {
+   private double ar;
 
-public class at<T>
-extends au<T> {
-    private double ar;
+   public at(double[] var1, long var2, T var4, double var5) {
+      super(var1, var2, (T)var4);
+      this.ar = var5;
+   }
 
-    public at(double[] dArray, long l2, T t2, double d2) {
-        super(dArray, l2, t2);
-        this.ar = d2;
-    }
+   public void a(long var1, T var3, double var4) {
+      this.n1 = var1;
+      this.value = (T)var3;
+      this.ar = var4;
+   }
 
-    public void a(long l2, T t2, double d2) {
-        this.n1 = l2;
-        this.value = t2;
-        this.ar = d2;
-    }
-
-    public double bb() {
-        return this.ar;
-    }
+   public double bb() {
+      return this.ar;
+   }
 }
-

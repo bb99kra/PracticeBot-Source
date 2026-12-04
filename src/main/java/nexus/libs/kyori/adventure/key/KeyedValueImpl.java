@@ -1,69 +1,59 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.NotNull
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.kyori.adventure.key;
 
 import java.util.stream.Stream;
-import nexus.libs.kyori.adventure.key.Key;
-import nexus.libs.kyori.adventure.key.KeyedValue;
 import nexus.libs.kyori.examination.Examinable;
 import nexus.libs.kyori.examination.ExaminableProperty;
 import nexus.libs.kyori.examination.string.StringExaminer;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-final class KeyedValueImpl<T>
-implements KeyedValue<T>,
-Examinable {
-    private final Key key;
-    private final T value;
+final class KeyedValueImpl<T> implements KeyedValue<T>, Examinable {
+   private final Key key;
+   private final T value;
 
-    KeyedValueImpl(Key key, T t2) {
-        this.key = key;
-        this.value = t2;
-    }
+   KeyedValueImpl(Key var1, T var2) {
+      this.key = var1;
+      this.value = (T)var2;
+   }
 
-    @Override
-    @NotNull
-    public Key key() {
-        return this.key;
-    }
+   @NotNull
+   @Override
+   public Key key() {
+      return this.key;
+   }
 
-    @Override
-    @NotNull
-    public T value() {
-        return this.value;
-    }
+   @NotNull
+   @Override
+   public T value() {
+      return this.value;
+   }
 
-    public boolean equals(@Nullable Object object) {
-        if (this == object) {
-            return true;
-        }
-        if (object == null || this.getClass() != object.getClass()) {
-            return false;
-        }
-        KeyedValueImpl keyedValueImpl = (KeyedValueImpl)object;
-        return this.key.equals(keyedValueImpl.key) && this.value.equals(keyedValueImpl.value);
-    }
+   @Override
+   public boolean equals(@Nullable Object var1) {
+      if (this == var1) {
+         return true;
+      } else if (var1 != null && this.getClass() == var1.getClass()) {
+         KeyedValueImpl var2 = (KeyedValueImpl)var1;
+         return this.key.equals(var2.key) && this.value.equals(var2.value);
+      } else {
+         return false;
+      }
+   }
 
-    public int hashCode() {
-        int n2 = this.key.hashCode();
-        n2 = 31 * n2 + this.value.hashCode();
-        return n2;
-    }
+   @Override
+   public int hashCode() {
+      int var1 = this.key.hashCode();
+      return 31 * var1 + this.value.hashCode();
+   }
 
-    @Override
-    @NotNull
-    public Stream<? extends ExaminableProperty> examinableProperties() {
-        return Stream.of(ExaminableProperty.of("key", this.key), ExaminableProperty.of("value", this.value));
-    }
+   @NotNull
+   @Override
+   public Stream<? extends ExaminableProperty> examinableProperties() {
+      return Stream.of(ExaminableProperty.of("key", this.key), ExaminableProperty.of("value", this.value));
+   }
 
-    public String toString() {
-        return this.examine(StringExaminer.simpleEscaping());
-    }
+   @Override
+   public String toString() {
+      return this.examine(StringExaminer.simpleEscaping());
+   }
 }
-

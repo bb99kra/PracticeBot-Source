@@ -1,15 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
 
-import com.sheldera.practicebot.x.wf;
-import com.sheldera.practicebot.x.wj;
-import com.sheldera.practicebot.x.wl;
-import com.sheldera.practicebot.x.wm;
-import com.sheldera.practicebot.x.wp;
-import com.sheldera.practicebot.x.wq;
-import com.sheldera.practicebot.x.ws;
 import java.io.ByteArrayOutputStream;
 import java.io.FileNotFoundException;
 import java.io.IOException;
@@ -20,13 +10,9 @@ import java.net.SocketTimeoutException;
 import java.net.URL;
 import java.net.URLConnection;
 import java.net.UnknownHostException;
-import java.nio.file.CopyOption;
 import java.nio.file.Files;
-import java.nio.file.LinkOption;
-import java.nio.file.OpenOption;
 import java.nio.file.Path;
 import java.nio.file.Paths;
-import java.nio.file.attribute.FileAttribute;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.Arrays;
@@ -34,6 +20,7 @@ import java.util.Base64;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.Iterator;
 import java.util.LinkedHashSet;
 import java.util.LinkedList;
 import java.util.Map;
@@ -41,261 +28,285 @@ import java.util.Objects;
 import java.util.Set;
 
 public abstract class wi {
-    protected final wm dKk;
-    protected final Path dKl;
-    private final Set<String> dKm = new LinkedHashSet<String>();
-    private ws dKn;
-    private final Map<String, wj> dKo = new HashMap<String, wj>();
+   protected final wm dKk;
+   protected final Path dKl;
+   private final Set<String> dKm = new LinkedHashSet<>();
+   private ws dKn;
+   private final Map<String, wj> dKo = new HashMap<>();
 
-    @Deprecated
-    protected wi(wp wp2, Path path) {
-        this.dKk = new wm(Objects.requireNonNull(wp2, "logAdapter"));
-        this.dKl = Objects.requireNonNull(path, "dataDirectory").toAbsolutePath().resolve("lib");
-    }
+   @Deprecated
+   protected wi(wp var1, Path var2) {
+      this.dKk = new wm(Objects.requireNonNull(var1, "logAdapter"));
+      this.dKl = Objects.requireNonNull(var2, "dataDirectory").toAbsolutePath().resolve("lib");
+   }
 
-    protected wi(wp wp2, Path path, String string) {
-        this.dKk = new wm(Objects.requireNonNull(wp2, "logAdapter"));
-        this.dKl = Objects.requireNonNull(path, "dataDirectory").toAbsolutePath().resolve(Objects.requireNonNull(string, "directoryName"));
-    }
+   protected wi(wp var1, Path var2, String var3) {
+      this.dKk = new wm(Objects.requireNonNull(var1, "logAdapter"));
+      this.dKl = Objects.requireNonNull(var2, "dataDirectory").toAbsolutePath().resolve(Objects.requireNonNull(var3, "directoryName"));
+   }
 
-    protected abstract void e(Path var1);
+   protected abstract void e(Path var1);
 
-    protected void a(wf wf2, Path path) {
-        String string2 = wf2.Ry();
-        wj wj2 = string2 != null ? this.dKo.computeIfAbsent(string2, string -> new wj(new URL[0])) : new wj(new URL[0]);
-        wj2.f(path);
-    }
+   protected void a(wf var1, Path var2) {
+      String var4 = var1.Ry();
+      wj var3;
+      if (var4 != null) {
+         var3 = this.dKo.computeIfAbsent(var4, var0 -> new wj());
+      } else {
+         var3 = new wj();
+      }
 
-    public wj fL(String string) {
-        return this.dKo.get(string);
-    }
+      var3.f(var2);
+   }
 
-    public wl RL() {
-        return this.dKk.RU();
-    }
+   public wj fL(String var1) {
+      return this.dKo.get(var1);
+   }
 
-    public void a(wl wl2) {
-        this.dKk.b(wl2);
-    }
+   public wl RL() {
+      return this.dKk.RU();
+   }
 
-    /*
-     * WARNING - Removed try catching itself - possible behaviour change.
-     */
-    public Collection<String> Rx() {
-        LinkedList<String> linkedList;
-        Set<String> set = this.dKm;
-        synchronized (set) {
-            linkedList = new LinkedList<String>(this.dKm);
-        }
-        return Collections.unmodifiableList(linkedList);
-    }
+   public void a(wl var1) {
+      this.dKk.b(var1);
+   }
 
-    /*
-     * WARNING - Removed try catching itself - possible behaviour change.
-     */
-    public void fM(String string) {
-        String string2 = Objects.requireNonNull(string, "url").endsWith("/") ? string : string + '/';
-        Set<String> set = this.dKm;
-        synchronized (set) {
-            this.dKm.add(string2);
-        }
-    }
+   public Collection<String> Rx() {
+      LinkedList var1;
+      synchronized (this.dKm) {
+         var1 = new LinkedList<>(this.dKm);
+      }
 
-    public void RM() {
-        this.fM(Paths.get(System.getProperty("user.home"), new String[0]).resolve(".m2/repository").toUri().toString());
-    }
+      return Collections.unmodifiableList(var1);
+   }
 
-    public void RN() {
-        this.fM("https://repo1.maven.org/maven2/");
-    }
+   public void fM(String var1) {
+      String var2 = Objects.requireNonNull(var1, "url").endsWith("/") ? var1 : var1 + '/';
+      synchronized (this.dKm) {
+         this.dKm.add(var2);
+      }
+   }
 
-    public void RO() {
-        this.fM("https://oss.sonatype.org/content/groups/public/");
-    }
+   public void RM() {
+      this.fM(Paths.get(System.getProperty("user.home")).resolve(".m2/repository").toUri().toString());
+   }
 
-    public void RP() {
-        this.fM("https://jcenter.bintray.com/");
-    }
+   public void RN() {
+      this.fM("https://repo1.maven.org/maven2/");
+   }
 
-    public void RQ() {
-        this.fM("https://jitpack.io/");
-    }
+   public void RO() {
+      this.fM("https://oss.sonatype.org/content/groups/public/");
+   }
 
-    public Collection<String> a(wf wf2) {
-        LinkedHashSet<String> linkedHashSet = new LinkedHashSet<String>(Objects.requireNonNull(wf2, "library").Rw());
-        for (String string : wf2.Rx()) {
-            linkedHashSet.add(string + wf2.ol());
-        }
-        for (String string : this.Rx()) {
-            linkedHashSet.add(string + wf2.ol());
-        }
-        return Collections.unmodifiableSet(linkedHashSet);
-    }
+   public void RP() {
+      this.fM("https://jcenter.bintray.com/");
+   }
 
-    /*
-     * Enabled aggressive block sorting
-     * Enabled unnecessary exception pruning
-     * Enabled aggressive exception aggregation
-     */
-    private byte[] fN(String string) {
-        try {
-            URLConnection uRLConnection = new URL(Objects.requireNonNull(string, "url")).openConnection();
-            uRLConnection.setConnectTimeout(5000);
-            uRLConnection.setReadTimeout(5000);
-            uRLConnection.setRequestProperty("User-Agent", "libby/1.1.5");
-            InputStream inputStream = uRLConnection.getInputStream();
+   public void RQ() {
+      this.fM("https://jitpack.io/");
+   }
+
+   public Collection<String> a(wf var1) {
+      LinkedHashSet var2 = new LinkedHashSet<>(Objects.requireNonNull(var1, "library").Rw());
+
+      for (String var4 : var1.Rx()) {
+         var2.add(var4 + var1.ol());
+      }
+
+      for (String var6 : this.Rx()) {
+         var2.add(var6 + var1.ol());
+      }
+
+      return Collections.unmodifiableSet(var2);
+   }
+
+   private byte[] fN(String var1) {
+      try {
+         URLConnection var2 = new URL(Objects.requireNonNull(var1, "url")).openConnection();
+         var2.setConnectTimeout(5000);
+         var2.setReadTimeout(5000);
+         var2.setRequestProperty("User-Agent", "libby/1.1.5");
+         InputStream var3 = var2.getInputStream();
+
+         byte[] var7;
+         label72: {
+            Object var8;
             try {
-                byte[] byArray2 = new byte[8192];
-                ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-                try {
-                    int n2;
-                    while ((n2 = inputStream.read(byArray2)) != -1) {
-                        byteArrayOutputStream.write(byArray2, 0, n2);
-                    }
-                }
-                catch (SocketTimeoutException socketTimeoutException) {
-                    this.dKk.eP("Download timed out: " + uRLConnection.getURL());
-                    byte[] byArray3 = null;
-                    if (inputStream == null) return byArray3;
-                    inputStream.close();
-                    return byArray3;
-                }
-                this.dKk.fR("Downloaded library " + uRLConnection.getURL());
-                byte[] byArray = byteArrayOutputStream.toByteArray();
-                return byArray;
-            }
-            finally {
-                if (inputStream != null) {
-                    try {
-                        inputStream.close();
-                    }
-                    catch (Throwable throwable2) {
-                        Throwable throwable;
-                        throwable.addSuppressed(throwable2);
-                    }
-                }
-            }
-        }
-        catch (MalformedURLException malformedURLException) {
-            throw new IllegalArgumentException(malformedURLException);
-        }
-        catch (IOException iOException) {
-            if (iOException instanceof FileNotFoundException) {
-                this.dKk.fQ("File not found: " + string);
-                return null;
-            }
-            if (iOException instanceof SocketTimeoutException) {
-                this.dKk.fQ("Connect timed out: " + string);
-                return null;
-            }
-            if (iOException instanceof UnknownHostException) {
-                this.dKk.fQ("Unknown host: " + string);
-                return null;
-            }
-            this.dKk.c("Unexpected IOException", iOException);
-            return null;
-        }
-    }
+               label73: {
+                  byte[] var5 = new byte[8192];
+                  ByteArrayOutputStream var6 = new ByteArrayOutputStream();
 
-    public Path b(wf wf2) {
-        Path path = this.dKl.resolve(Objects.requireNonNull(wf2, "library").ol());
-        if (Files.exists(path, new LinkOption[0])) {
-            return path;
-        }
-        Collection<String> collection = this.a(wf2);
-        if (collection.isEmpty()) {
-            throw new RuntimeException("Library '" + wf2 + "' couldn't be resolved, add a repository");
-        }
-        MessageDigest messageDigest = null;
-        if (wf2.RE()) {
-            try {
-                messageDigest = MessageDigest.getInstance("SHA-256");
-            }
-            catch (NoSuchAlgorithmException noSuchAlgorithmException) {
-                throw new RuntimeException(noSuchAlgorithmException);
-            }
-        }
-        Path path2 = path.resolveSibling(path.getFileName() + ".tmp");
-        path2.toFile().deleteOnExit();
-        try {
-            Files.createDirectories(path.getParent(), new FileAttribute[0]);
-            for (String string : collection) {
-                Object object;
-                byte[] byArray = this.fN(string);
-                if (byArray == null) continue;
-                if (messageDigest != null && !Arrays.equals(object = messageDigest.digest(byArray), wf2.RD())) {
-                    this.dKk.eP("*** INVALID CHECKSUM ***");
-                    this.dKk.eP(" Library :  " + wf2);
-                    this.dKk.eP(" URL :  " + string);
-                    this.dKk.eP(" Expected :  " + Base64.getEncoder().encodeToString(wf2.RD()));
-                    this.dKk.eP(" Actual :  " + Base64.getEncoder().encodeToString((byte[])object));
-                    continue;
-                }
-                Files.write(path2, byArray, new OpenOption[0]);
-                Files.move(path2, path, new CopyOption[0]);
-                object = path;
-                return object;
-            }
-        }
-        catch (IOException iOException) {
-            throw new UncheckedIOException(iOException);
-        }
-        finally {
-            try {
-                Files.deleteIfExists(path2);
-            }
-            catch (IOException iOException) {}
-        }
-        throw new RuntimeException("Failed to download library '" + wf2 + "'");
-    }
+                  int var4;
+                  try {
+                     while ((var4 = var3.read(var5)) != -1) {
+                        var6.write(var5, 0, var4);
+                     }
+                  } catch (SocketTimeoutException var10) {
+                     this.dKk.eP("Download timed out: " + var2.getURL());
+                     var8 = null;
+                     break label73;
+                  }
 
-    /*
-     * WARNING - Removed try catching itself - possible behaviour change.
-     */
-    private Path a(Path path, String string, Collection<wq> collection) {
-        Objects.requireNonNull(path, "in");
-        Objects.requireNonNull(string, "out");
-        Objects.requireNonNull(collection, "relocations");
-        Path path2 = this.dKl.resolve(string);
-        if (Files.exists(path2, new LinkOption[0])) {
-            return path2;
-        }
-        Path path3 = path2.resolveSibling(path2.getFileName() + ".tmp");
-        path3.toFile().deleteOnExit();
-        Object object = this;
-        synchronized (object) {
+                  this.dKk.fR("Downloaded library " + var2.getURL());
+                  var7 = var6.toByteArray();
+                  break label72;
+               }
+            } catch (Throwable var11) {
+               if (var3 != null) {
+                  try {
+                     var3.close();
+                  } catch (Throwable var9) {
+                     var11.addSuppressed(var9);
+                  }
+               }
+
+               throw var11;
+            }
+
+            if (var3 != null) {
+               var3.close();
+            }
+
+            return (byte[])var8;
+         }
+
+         if (var3 != null) {
+            var3.close();
+         }
+
+         return var7;
+      } catch (MalformedURLException var12) {
+         throw new IllegalArgumentException(var12);
+      } catch (IOException var13) {
+         if (var13 instanceof FileNotFoundException) {
+            this.dKk.fQ("File not found: " + var1);
+         } else if (var13 instanceof SocketTimeoutException) {
+            this.dKk.fQ("Connect timed out: " + var1);
+         } else if (var13 instanceof UnknownHostException) {
+            this.dKk.fQ("Unknown host: " + var1);
+         } else {
+            this.dKk.c("Unexpected IOException", var13);
+         }
+
+         return null;
+      }
+   }
+
+   public Path b(wf var1) {
+      Path var2 = this.dKl.resolve(Objects.requireNonNull(var1, "library").ol());
+      if (Files.exists(var2)) {
+         return var2;
+      } else {
+         Collection var3 = this.a(var1);
+         if (var3.isEmpty()) {
+            throw new RuntimeException("Library '" + var1 + "' couldn't be resolved, add a repository");
+         } else {
+            MessageDigest var4 = null;
+            if (var1.RE()) {
+               try {
+                  var4 = MessageDigest.getInstance("SHA-256");
+               } catch (NoSuchAlgorithmException var20) {
+                  throw new RuntimeException(var20);
+               }
+            }
+
+            Path var5 = var2.resolveSibling(var2.getFileName() + ".tmp");
+            var5.toFile().deleteOnExit();
+
+            Path var23;
+            try {
+               Files.createDirectories(var2.getParent());
+               Iterator var6 = var3.iterator();
+
+               byte[] var8;
+               while (true) {
+                  if (!var6.hasNext()) {
+                     throw new RuntimeException("Failed to download library '" + var1 + "'");
+                  }
+
+                  String var7 = (String)var6.next();
+                  var8 = this.fN(var7);
+                  if (var8 != null) {
+                     if (var4 == null) {
+                        break;
+                     }
+
+                     byte[] var9 = var4.digest(var8);
+                     if (Arrays.equals(var9, var1.RD())) {
+                        break;
+                     }
+
+                     this.dKk.eP("*** INVALID CHECKSUM ***");
+                     this.dKk.eP(" Library :  " + var1);
+                     this.dKk.eP(" URL :  " + var7);
+                     this.dKk.eP(" Expected :  " + Base64.getEncoder().encodeToString(var1.RD()));
+                     this.dKk.eP(" Actual :  " + Base64.getEncoder().encodeToString(var9));
+                  }
+               }
+
+               Files.write(var5, var8);
+               Files.move(var5, var2);
+               var23 = var2;
+            } catch (IOException var21) {
+               throw new UncheckedIOException(var21);
+            } finally {
+               try {
+                  Files.deleteIfExists(var5);
+               } catch (IOException var19) {
+               }
+            }
+
+            return var23;
+         }
+      }
+   }
+
+   private Path a(Path var1, String var2, Collection<wq> var3) {
+      Objects.requireNonNull(var1, "in");
+      Objects.requireNonNull(var2, "out");
+      Objects.requireNonNull(var3, "relocations");
+      Path var4 = this.dKl.resolve(var2);
+      if (Files.exists(var4)) {
+         return var4;
+      } else {
+         Path var5 = var4.resolveSibling(var4.getFileName() + ".tmp");
+         var5.toFile().deleteOnExit();
+         synchronized (this) {
             if (this.dKn == null) {
-                this.dKn = new ws(this);
+               this.dKn = new ws(this);
             }
-        }
-        try {
-            this.dKn.a(path, path3, collection);
-            Files.move(path3, path2, new CopyOption[0]);
-            this.dKk.fR("Relocations applied to " + this.dKl.getParent().relativize(path));
-            object = path2;
-            return object;
-        }
-        catch (IOException iOException) {
-            throw new UncheckedIOException(iOException);
-        }
-        finally {
+         }
+
+         Path var6;
+         try {
+            this.dKn.a(var1, var5, var3);
+            Files.move(var5, var4);
+            this.dKk.fR("Relocations applied to " + this.dKl.getParent().relativize(var1));
+            var6 = var4;
+         } catch (IOException var16) {
+            throw new UncheckedIOException(var16);
+         } finally {
             try {
-                Files.deleteIfExists(path3);
+               Files.deleteIfExists(var5);
+            } catch (IOException var15) {
             }
-            catch (IOException iOException) {}
-        }
-    }
+         }
 
-    public void c(wf wf2) {
-        Path path = this.b(Objects.requireNonNull(wf2, "library"));
-        if (wf2.RG()) {
-            path = this.a(path, wf2.RH(), wf2.RF());
-        }
-        if (wf2.RI()) {
-            this.a(wf2, path);
-        } else {
-            this.e(path);
-        }
-    }
+         return var6;
+      }
+   }
+
+   public void c(wf var1) {
+      Path var2 = this.b(Objects.requireNonNull(var1, "library"));
+      if (var1.RG()) {
+         var2 = this.a(var2, var1.RH(), var1.RF());
+      }
+
+      if (var1.RI()) {
+         this.a(var1, var2);
+      } else {
+         this.e(var2);
+      }
+   }
 }
-

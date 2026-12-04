@@ -1,26 +1,19 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.nexusnpc.api.gui;
 
-import com.sheldera.nexusnpc.api.gui.InventoryMenuPage;
-import com.sheldera.nexusnpc.api.gui.InventoryMenuSlot;
-
 public class InventoryMenuTransition {
-    private final InventoryMenuSlot aCD;
-    private final Class<? extends InventoryMenuPage> aCE;
+   private final InventoryMenuSlot aCD;
+   private final Class<? extends InventoryMenuPage> aCE;
 
-    public InventoryMenuTransition(InventoryMenuSlot inventoryMenuSlot, Class<? extends InventoryMenuPage> clazz) {
-        this.aCD = inventoryMenuSlot;
-        this.aCE = clazz;
-    }
+   public InventoryMenuTransition(InventoryMenuSlot var1, Class<? extends InventoryMenuPage> var2) {
+      this.aCD = var1;
+      this.aCE = var2;
+   }
 
-    Class<? extends InventoryMenuPage> a(InventoryMenuSlot inventoryMenuSlot) {
-        return inventoryMenuSlot.equals(this.aCD) ? this.aCE : null;
-    }
+   Class<? extends InventoryMenuPage> a(InventoryMenuSlot var1) {
+      return var1.equals(this.aCD) ? this.aCE : null;
+   }
 
-    public InventoryMenuSlot mj() {
-        return this.aCD;
-    }
+   public InventoryMenuSlot mj() {
+      return this.aCD;
+   }
 }
-

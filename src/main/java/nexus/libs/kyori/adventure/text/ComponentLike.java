@@ -1,11 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.Contract
- *  org.jetbrains.annotations.NotNull
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.kyori.adventure.text;
 
 import java.util.ArrayList;
@@ -13,52 +5,59 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 import java.util.function.Predicate;
-import nexus.libs.kyori.adventure.text.Component;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 @FunctionalInterface
 public interface ComponentLike {
-    @NotNull
-    public static List<Component> asComponents(@NotNull List<? extends ComponentLike> list) {
-        return ComponentLike.asComponents(list, null);
-    }
+   @NotNull
+   static List<Component> asComponents(@NotNull List<? extends ComponentLike> var0) {
+      return asComponents(var0, null);
+   }
 
-    @NotNull
-    public static List<Component> asComponents(@NotNull List<? extends ComponentLike> list, @Nullable Predicate<? super Component> predicate) {
-        Objects.requireNonNull(list, "likes");
-        int n2 = list.size();
-        if (n2 == 0) {
-            return Collections.emptyList();
-        }
-        ArrayList<Component> arrayList = null;
-        for (int i2 = 0; i2 < n2; ++i2) {
-            ComponentLike componentLike = list.get(i2);
-            if (componentLike == null) {
-                throw new NullPointerException("likes[" + i2 + "]");
+   @NotNull
+   static List<Component> asComponents(@NotNull List<? extends ComponentLike> var0, @Nullable Predicate<? super Component> var1) {
+      Objects.requireNonNull(var0, "likes");
+      int var2 = var0.size();
+      if (var2 == 0) {
+         return Collections.emptyList();
+      } else {
+         ArrayList var3 = null;
+
+         for (int var4 = 0; var4 < var2; var4++) {
+            ComponentLike var5 = (ComponentLike)var0.get(var4);
+            if (var5 == null) {
+               throw new NullPointerException("likes[" + var4 + "]");
             }
-            Component component = componentLike.asComponent();
-            if (predicate != null && !predicate.test(component)) continue;
-            if (arrayList == null) {
-                arrayList = new ArrayList<Component>(n2);
+
+            Component var6 = var5.asComponent();
+            if (var1 == null || var1.test(var6)) {
+               if (var3 == null) {
+                  var3 = new ArrayList(var2);
+               }
+
+               var3.add(var6);
             }
-            arrayList.add(component);
-        }
-        if (arrayList == null) {
+         }
+
+         if (var3 == null) {
             return Collections.emptyList();
-        }
-        arrayList.trimToSize();
-        return Collections.unmodifiableList(arrayList);
-    }
+         } else {
+            var3.trimToSize();
+            return Collections.unmodifiableList(var3);
+         }
+      }
+   }
 
-    @Nullable
-    public static Component unbox(@Nullable ComponentLike componentLike) {
-        return componentLike != null ? componentLike.asComponent() : null;
-    }
+   @Nullable
+   static Component unbox(@Nullable ComponentLike var0) {
+      return var0 != null ? var0.asComponent() : null;
+   }
 
-    @Contract(pure=true)
-    @NotNull
-    public Component asComponent();
+   @Contract(
+      pure = true
+   )
+   @NotNull
+   Component asComponent();
 }
-

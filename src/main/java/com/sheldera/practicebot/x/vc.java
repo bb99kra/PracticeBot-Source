@@ -1,81 +1,73 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
 
-import com.sheldera.practicebot.x.nM;
-import com.sheldera.practicebot.x.uH;
-import com.sheldera.practicebot.x.uQ;
-
 final class vc {
-    boolean enabled;
-    int skillLevel;
-    int aggression;
-    int aimSuccessChancePercent;
-    int stunSlamSuccessChancePercent;
-    int breachSwapSuccessChancePercent;
-    int pearlWindSuccessChancePercent;
-    boolean useGroundPop;
-    boolean usePearls;
-    boolean useElytra;
-    boolean useShieldDefense;
-    boolean useCounterSlam;
-    boolean useGapples;
-    boolean usePotions;
-    boolean useAxeDisable;
-    boolean useBreachSwap;
-    boolean useWindBurstChain;
-    int aerialLandingChancePercent;
-    boolean elytraUnbreakingThree;
+   boolean enabled;
+   int skillLevel;
+   int aggression;
+   int aimSuccessChancePercent;
+   int stunSlamSuccessChancePercent;
+   int breachSwapSuccessChancePercent;
+   int pearlWindSuccessChancePercent;
+   boolean useGroundPop;
+   boolean usePearls;
+   boolean useElytra;
+   boolean useShieldDefense;
+   boolean useCounterSlam;
+   boolean useGapples;
+   boolean usePotions;
+   boolean useAxeDisable;
+   boolean useBreachSwap;
+   boolean useWindBurstChain;
+   int aerialLandingChancePercent;
+   boolean elytraUnbreakingThree;
 
-    private vc() {
-    }
+   private vc() {
+   }
 
-    static vc f(uH uH2) {
-        vc vc2 = new vc();
-        uQ uQ2 = uH2.OR();
-        vc2.enabled = uQ2.isEnabled();
-        vc2.skillLevel = uQ2.Pc();
-        vc2.aggression = uQ2.Pd();
-        vc2.aimSuccessChancePercent = uQ2.PX();
-        vc2.stunSlamSuccessChancePercent = uQ2.PY();
-        vc2.breachSwapSuccessChancePercent = uQ2.PZ();
-        vc2.pearlWindSuccessChancePercent = uQ2.Qa();
-        vc2.useGroundPop = uQ2.Qb();
-        vc2.usePearls = uQ2.Hx();
-        vc2.useElytra = uQ2.Qc();
-        vc2.useShieldDefense = uQ2.Qd();
-        vc2.useCounterSlam = uQ2.Qe();
-        vc2.useGapples = uQ2.Ph();
-        vc2.usePotions = uQ2.Qf();
-        vc2.useAxeDisable = uQ2.Qg();
-        vc2.useBreachSwap = uQ2.Qh();
-        vc2.useWindBurstChain = uQ2.Qi();
-        vc2.aerialLandingChancePercent = uQ2.Qj();
-        vc2.elytraUnbreakingThree = uQ2.Qk();
-        return vc2;
-    }
+   static vc f(uH var0) {
+      vc var1 = new vc();
+      uQ var2 = var0.OR();
+      var1.enabled = var2.isEnabled();
+      var1.skillLevel = var2.Pc();
+      var1.aggression = var2.Pd();
+      var1.aimSuccessChancePercent = var2.PX();
+      var1.stunSlamSuccessChancePercent = var2.PY();
+      var1.breachSwapSuccessChancePercent = var2.PZ();
+      var1.pearlWindSuccessChancePercent = var2.Qa();
+      var1.useGroundPop = var2.Qb();
+      var1.usePearls = var2.Hx();
+      var1.useElytra = var2.Qc();
+      var1.useShieldDefense = var2.Qd();
+      var1.useCounterSlam = var2.Qe();
+      var1.useGapples = var2.Ph();
+      var1.usePotions = var2.Qf();
+      var1.useAxeDisable = var2.Qg();
+      var1.useBreachSwap = var2.Qh();
+      var1.useWindBurstChain = var2.Qi();
+      var1.aerialLandingChancePercent = var2.Qj();
+      var1.elytraUnbreakingThree = var2.Qk();
+      return var1;
+   }
 
-    void bc(nM nM2) {
-        this.enabled = nM2.uv();
-        this.skillLevel = nM2.ux();
-        this.aggression = nM2.uy();
-        this.aimSuccessChancePercent = nM2.uz();
-        this.stunSlamSuccessChancePercent = nM2.uA();
-        this.breachSwapSuccessChancePercent = nM2.uB();
-        this.pearlWindSuccessChancePercent = nM2.uC();
-        this.useGroundPop = nM2.uE();
-        this.usePearls = nM2.uF();
-        this.useElytra = nM2.uG();
-        this.useShieldDefense = nM2.uH();
-        this.useCounterSlam = nM2.uI();
-        this.useGapples = nM2.uJ();
-        this.usePotions = nM2.uK();
-        this.useAxeDisable = nM2.uL();
-        this.useBreachSwap = nM2.uM();
-        this.useWindBurstChain = nM2.uN();
-        this.aerialLandingChancePercent = nM2.uO();
-        this.elytraUnbreakingThree = nM2.uw();
-    }
+   void bc(nM var1) {
+      this.enabled = var1.uv();
+      this.skillLevel = var1.ux();
+      this.aggression = var1.uy();
+      this.aimSuccessChancePercent = var1.uz();
+      this.stunSlamSuccessChancePercent = var1.uA();
+      this.breachSwapSuccessChancePercent = var1.uB();
+      this.pearlWindSuccessChancePercent = var1.uC();
+      this.useGroundPop = var1.uE();
+      this.usePearls = var1.uF();
+      this.useElytra = var1.uG();
+      this.useShieldDefense = var1.uH();
+      this.useCounterSlam = var1.uI();
+      this.useGapples = var1.uJ();
+      this.usePotions = var1.uK();
+      this.useAxeDisable = var1.uL();
+      this.useBreachSwap = var1.uM();
+      this.useWindBurstChain = var1.uN();
+      this.aerialLandingChancePercent = var1.uO();
+      this.elytraUnbreakingThree = var1.uw();
+   }
 }
-

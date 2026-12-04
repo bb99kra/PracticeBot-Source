@@ -1,13 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.google.common.collect.ImmutableList
- *  org.bukkit.command.CommandSender
- *  org.bukkit.entity.Entity
- *  org.bukkit.entity.Player
- *  org.joml.Vector3d
- */
 package com.sheldera.practicebot.x;
 
 import com.google.common.collect.ImmutableList;
@@ -20,128 +10,123 @@ import com.sheldera.nexusnpc.api.util.Placeholders;
 import com.sheldera.nexusnpc.api.util.SpigotUtil;
 import com.sheldera.nexusnpc.core.trait.ClickRedirectTrait;
 import com.sheldera.nexusnpc.core.trait.PacketNPC;
-import com.sheldera.practicebot.x.gw;
-import com.sheldera.practicebot.x.iI;
-import com.sheldera.practicebot.x.lc;
 import java.util.Collection;
 import java.util.Collections;
-import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.joml.Vector3d;
 
-public abstract class iN
-implements iI {
-    protected NPC boT;
-    private NPCRegistry aEw;
-    private int boU;
-    protected String text;
-    private int viewRange = -1;
+public abstract class iN implements iI {
+   protected NPC boT;
+   private NPCRegistry aEw;
+   private int boU;
+   protected String text;
+   private int viewRange = -1;
 
-    protected abstract NPC a(NPC var1, String var2, Vector3d var3);
+   protected abstract NPC a(NPC var1, String var2, Vector3d var3);
 
-    protected void bv(NPC nPC) {
-    }
+   protected void bv(NPC var1) {
+   }
 
-    @Override
-    public void mV() {
-        NPC nPC = this.boT;
-        this.boT = null;
-        iN.d(nPC, () -> this.bv(nPC));
-    }
+   @Override
+   public void mV() {
+      NPC var1 = this.boT;
+      this.boT = null;
+      d(var1, () -> this.bv(var1));
+   }
 
-    protected static void d(NPC nPC, Runnable runnable) {
-        if (nPC == null) {
-            return;
-        }
-        Runnable runnable2 = () -> {
-            runnable.run();
-            nPC.mV();
-        };
-        Entity entity = nPC.jw();
-        if (SpigotUtil.oF() && entity != null && !NexusCoreAPI.in().i(entity)) {
-            NexusCoreAPI.in().b(entity, runnable2);
-        } else {
-            runnable2.run();
-        }
-    }
+   protected static void d(NPC var0, Runnable var1) {
+      if (var0 != null) {
+         Runnable var2 = () -> {
+            var1.run();
+            var0.mV();
+         };
+         Entity var3 = var0.jw();
+         if (SpigotUtil.oF() && var3 != null && !NexusCoreAPI.in().i(var3)) {
+            NexusCoreAPI.in().b(var3, var2);
+         } else {
+            var2.run();
+         }
+      }
+   }
 
-    @Override
-    public Collection<Entity> qt() {
-        return this.boT != null && this.boT.jw() != null ? ImmutableList.of((Object)this.boT.jw()) : Collections.emptyList();
-    }
+   @Override
+   public Collection<Entity> qt() {
+      return (Collection<Entity>)(this.boT != null && this.boT.jw() != null ? ImmutableList.of(this.boT.jw()) : Collections.emptyList());
+   }
 
-    @Override
-    public String c(NPC nPC, Player player) {
-        return this.text == null ? null : Placeholders.a(this.text, (CommandSender)player, nPC);
-    }
+   @Override
+   public String c(NPC var1, Player var2) {
+      return this.text == null ? null : Placeholders.a(this.text, var2, var1);
+   }
 
-    @Override
-    public NPC qu() {
-        return this.boT != null ? this.boT : this.a(null, "", new Vector3d(0.0, 0.0, 0.0));
-    }
+   @Override
+   public NPC qu() {
+      return this.boT != null ? this.boT : this.a(null, "", new Vector3d(0.0, 0.0, 0.0));
+   }
 
-    protected NPCRegistry qy() {
-        return this.aEw == null ? (this.aEw = NexusCoreAPI.ip()) : this.aEw;
-    }
+   protected NPCRegistry qy() {
+      return this.aEw == null ? (this.aEw = NexusCoreAPI.ip()) : this.aEw;
+   }
 
-    @Override
-    public void b(NPC nPC, Vector3d vector3d) {
-        if (this.qt().isEmpty() && this.boU-- <= 0) {
-            this.mV();
-            this.c(nPC, vector3d);
-            this.boU = 5;
-        }
-        if (this.boT == null || !this.boT.nv()) {
-            return;
-        }
-        this.a(nPC, vector3d);
-    }
+   @Override
+   public void b(NPC var1, Vector3d var2) {
+      if (this.qt().isEmpty() && this.boU-- <= 0) {
+         this.mV();
+         this.c(var1, var2);
+         this.boU = 5;
+      }
 
-    protected abstract void a(NPC var1, Vector3d var2);
+      if (this.boT != null && this.boT.nv()) {
+         this.a(var1, var2);
+      }
+   }
 
-    public void d(NPCRegistry nPCRegistry) {
-        this.aEw = nPCRegistry;
-    }
+   protected abstract void a(NPC var1, Vector3d var2);
 
-    public void setViewRange(int n2) {
-        this.viewRange = n2;
-    }
+   public void d(NPCRegistry var1) {
+      this.aEw = var1;
+   }
 
-    protected void c(NPC nPC, Vector3d vector3d) {
-        this.boT = this.a(nPC, Placeholders.a(this.text, null, nPC), vector3d);
-        if (!this.boT.o(ClickRedirectTrait.class)) {
-            this.boT.a(new ClickRedirectTrait(nPC));
-        }
-        this.boT.mU().b(NPC$Metadata.HOLOGRAM_RENDERER, this);
-        if (gw.PACKET_HOLOGRAMS.asBoolean()) {
-            this.boT.k(PacketNPC.class);
-        }
-        if (this.viewRange != -1) {
-            this.boT.mU().b(NPC$Metadata.TRACKING_RANGE, (Object)this.viewRange);
-        } else if (nPC.mU().b(NPC$Metadata.TRACKING_RANGE)) {
-            this.boT.mU().b(NPC$Metadata.TRACKING_RANGE, nPC.mU().a(NPC$Metadata.TRACKING_RANGE));
-        }
-        this.boT.i(nPC.jw().getLocation().add(vector3d.x, vector3d.y + lc.p(nPC.jw()), vector3d.z));
-    }
+   public void setViewRange(int var1) {
+      this.viewRange = var1;
+   }
 
-    @Override
-    public void k(NPC nPC, String string) {
-        if (this.text != null && this.text.equals(string)) {
-            return;
-        }
-        this.text = string;
-        if (this.boT == null) {
-            return;
-        }
-        String string2 = Placeholders.a(this.text, null, nPC);
-        if (this.boT.nv()) {
-            this.boT.jw().setCustomName(null);
-        }
-        this.boT.s0(string2);
-        if (!Placeholders.T(this.text)) {
-            this.boT.mU().b(NPC$Metadata.NAMEPLATE_VISIBLE, (Object)(Messaging.K(this.text).length() > 0 ? 1 : 0));
-        }
-    }
+   protected void c(NPC var1, Vector3d var2) {
+      this.boT = this.a(var1, Placeholders.a(this.text, null, var1), var2);
+      if (!this.boT.o(ClickRedirectTrait.class)) {
+         this.boT.a(new ClickRedirectTrait(var1));
+      }
+
+      this.boT.mU().b(NPC$Metadata.HOLOGRAM_RENDERER, this);
+      if (gw.PACKET_HOLOGRAMS.asBoolean()) {
+         this.boT.k(PacketNPC.class);
+      }
+
+      if (this.viewRange != -1) {
+         this.boT.mU().b(NPC$Metadata.TRACKING_RANGE, this.viewRange);
+      } else if (var1.mU().b(NPC$Metadata.TRACKING_RANGE)) {
+         this.boT.mU().b(NPC$Metadata.TRACKING_RANGE, var1.mU().a(NPC$Metadata.TRACKING_RANGE));
+      }
+
+      this.boT.i(var1.jw().getLocation().add(var2.x, var2.y + lc.p(var1.jw()), var2.z));
+   }
+
+   @Override
+   public void k(NPC var1, String var2) {
+      if (this.text == null || !this.text.equals(var2)) {
+         this.text = var2;
+         if (this.boT != null) {
+            String var3 = Placeholders.a(this.text, null, var1);
+            if (this.boT.nv()) {
+               this.boT.jw().setCustomName(null);
+            }
+
+            this.boT.s0(var3);
+            if (!Placeholders.T(this.text)) {
+               this.boT.mU().b(NPC$Metadata.NAMEPLATE_VISIBLE, Messaging.K(this.text).length() > 0);
+            }
+         }
+      }
+   }
 }
-

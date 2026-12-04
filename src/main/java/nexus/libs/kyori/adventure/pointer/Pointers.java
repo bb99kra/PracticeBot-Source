@@ -1,54 +1,43 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.ApiStatus$NonExtendable
- *  org.jetbrains.annotations.Contract
- *  org.jetbrains.annotations.NotNull
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.kyori.adventure.pointer;
 
 import java.util.Optional;
 import java.util.function.Supplier;
-import nexus.libs.kyori.adventure.pointer.Pointer;
-import nexus.libs.kyori.adventure.pointer.Pointers$Builder;
-import nexus.libs.kyori.adventure.pointer.PointersImpl;
-import nexus.libs.kyori.adventure.pointer.PointersImpl$BuilderImpl;
 import nexus.libs.kyori.adventure.util.Buildable;
-import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import org.jetbrains.annotations.ApiStatus.NonExtendable;
 
-@ApiStatus.NonExtendable
-public interface Pointers
-extends Buildable<Pointers, Pointers$Builder> {
-    @Contract(pure=true)
-    @NotNull
-    public static Pointers empty() {
-        return PointersImpl.EMPTY;
-    }
+@NonExtendable
+public interface Pointers extends Buildable<Pointers, Pointers$Builder> {
+   @Contract(
+      pure = true
+   )
+   @NotNull
+   static Pointers empty() {
+      return PointersImpl.EMPTY;
+   }
 
-    @Contract(pure=true)
-    @NotNull
-    public static Pointers$Builder builder() {
-        return new PointersImpl$BuilderImpl();
-    }
+   @Contract(
+      pure = true
+   )
+   @NotNull
+   static Pointers$Builder builder() {
+      return new PointersImpl$BuilderImpl();
+   }
 
-    @NotNull
-    public <T> Optional<T> get(@NotNull Pointer<T> var1);
+   @NotNull
+   <T> Optional<T> get(@NotNull Pointer<T> var1);
 
-    @Contract(value="_, null -> _; _, !null -> !null")
-    @Nullable
-    default public <T> T getOrDefault(@NotNull Pointer<T> pointer, @Nullable T t2) {
-        return this.get(pointer).orElse(t2);
-    }
+   @Contract("_, null -> _; _, !null -> !null")
+   @Nullable
+   default <T> T getOrDefault(@NotNull Pointer<T> var1, @Nullable T var2) {
+      return this.<T>get(var1).orElse((T)var2);
+   }
 
-    default public <T> T getOrDefaultFrom(@NotNull Pointer<T> pointer, @NotNull Supplier<? extends T> supplier) {
-        return this.get(pointer).orElseGet(supplier);
-    }
+   default <T> T getOrDefaultFrom(@NotNull Pointer<T> var1, @NotNull Supplier<? extends T> var2) {
+      return this.<T>get(var1).orElseGet(var2);
+   }
 
-    public <T> boolean supports(@NotNull Pointer<T> var1);
+   <T> boolean supports(@NotNull Pointer<T> var1);
 }
-

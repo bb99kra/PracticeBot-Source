@@ -1,22 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.google.common.collect.Lists
- *  org.bukkit.Bukkit
- *  org.bukkit.entity.HumanEntity
- *  org.bukkit.event.inventory.InventoryType
- *  org.bukkit.inventory.Inventory
- */
 package com.sheldera.nexusnpc.api.gui;
 
 import com.google.common.collect.Lists;
-import com.sheldera.nexusnpc.api.gui.InputMenus$Choice;
-import com.sheldera.nexusnpc.api.gui.InputMenus$Choice$Type;
-import com.sheldera.nexusnpc.api.gui.InventoryMenuPage;
-import com.sheldera.nexusnpc.api.gui.InventoryMenuSlot;
-import com.sheldera.nexusnpc.api.gui.Menu;
-import com.sheldera.nexusnpc.api.gui.MenuContext;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
@@ -25,64 +9,65 @@ import org.bukkit.entity.HumanEntity;
 import org.bukkit.event.inventory.InventoryType;
 import org.bukkit.inventory.Inventory;
 
-@Menu(mn=InventoryType.CHEST)
-class InputMenus$ChoiceInputMenu<T>
-extends InventoryMenuPage {
-    private final Consumer<List<InputMenus$Choice<T>>> aBD;
-    private final InputMenus$Choice<T>[] aBE;
-    private final String title;
-    private final InputMenus$Choice$Type aBF;
+@Menu(
+   mn = InventoryType.CHEST
+)
+class InputMenus$ChoiceInputMenu<T> extends InventoryMenuPage {
+   private final Consumer<List<InputMenus$Choice<T>>> aBD;
+   private final InputMenus$Choice<T>[] aBE;
+   private final String title;
+   private final InputMenus$Choice$Type aBF;
 
-    public InputMenus$ChoiceInputMenu(String string, InputMenus$Choice$Type inputMenus$Choice$Type, Consumer<List<InputMenus$Choice<T>>> consumer, InputMenus$Choice<T>[] inputMenus$ChoiceArray) {
-        this.title = string;
-        this.aBD = consumer;
-        this.aBE = inputMenus$ChoiceArray;
-        this.aBF = inputMenus$Choice$Type;
-    }
+   public InputMenus$ChoiceInputMenu(String var1, InputMenus$Choice$Type var2, Consumer<List<InputMenus$Choice<T>>> var3, InputMenus$Choice<T>[] var4) {
+      this.title = var1;
+      this.aBD = var3;
+      this.aBE = var4;
+      this.aBF = var2;
+   }
 
-    @Override
-    public Inventory q1(String string) {
-        if (this.aBE.length <= 3) {
-            return Bukkit.createInventory(null, (InventoryType)InventoryType.HOPPER, (String)this.title);
-        }
-        return Bukkit.createInventory(null, (int)Math.min(54, this.aBE.length / 5 * 9 + 9), (String)this.title);
-    }
+   @Override
+   public Inventory q1(String var1) {
+      return this.aBE.length <= 3
+         ? Bukkit.createInventory(null, InventoryType.HOPPER, this.title)
+         : Bukkit.createInventory(null, Math.min(54, this.aBE.length / 5 * 9 + 9), this.title);
+   }
 
-    @Override
-    public void a(MenuContext menuContext) {
-        for (int i2 = 0; i2 < this.aBE.length; ++i2) {
-            InputMenus$Choice<T> inputMenus$Choice = this.aBE[i2];
-            InventoryMenuSlot inventoryMenuSlot = menuContext.K(i2 * 2);
-            inventoryMenuSlot.c(inputMenus$Choice.lZ());
-            inventoryMenuSlot.b(nexusInventoryClickEvent -> {
-                nexusInventoryClickEvent.setCancelled(true);
-                boolean bl2 = !inputMenus$Choice.isActive();
-                switch (this.aBF.ordinal()) {
-                    case 1: {
-                        inputMenus$Choice.z(bl2);
-                        inventoryMenuSlot.c(inputMenus$Choice.lZ());
-                        break;
-                    }
-                    case 0: {
-                        for (int i2 = 0; i2 < this.aBE.length; ++i2) {
-                            this.aBE[i2].z(false);
-                        }
-                        inputMenus$Choice.z(true);
-                        menuContext.mq().mb();
-                    }
-                }
-            });
-        }
-    }
+   @Override
+   public void a(MenuContext var1) {
+      for (int var2 = 0; var2 < this.aBE.length; var2++) {
+         InputMenus$Choice var3 = this.aBE[var2];
+         InventoryMenuSlot var4 = var1.K(var2 * 2);
+         var4.c(var3.lZ());
+         var4.b(var4x -> {
+            var4x.setCancelled(true);
+            boolean var5 = !var3.isActive();
+            switch (this.aBF) {
+               case PICKER:
+                  for (int var6 = 0; var6 < this.aBE.length; var6++) {
+                     this.aBE[var6].z(false);
+                  }
 
-    @Override
-    public void a(HumanEntity humanEntity) {
-        ArrayList arrayList = Lists.newArrayListWithExpectedSize((int)this.aBE.length);
-        for (InputMenus$Choice<T> inputMenus$Choice : this.aBE) {
-            if (!inputMenus$Choice.isActive()) continue;
-            arrayList.add(inputMenus$Choice);
-        }
-        this.aBD.accept(arrayList);
-    }
+                  var3.z(true);
+                  var1.mq().mb();
+                  break;
+               case TOGGLE:
+                  var3.z(var5);
+                  var4.c(var3.lZ());
+            }
+         });
+      }
+   }
+
+   @Override
+   public void a(HumanEntity var1) {
+      ArrayList var2 = Lists.newArrayListWithExpectedSize(this.aBE.length);
+
+      for (InputMenus$Choice var6 : this.aBE) {
+         if (var6.isActive()) {
+            var2.add(var6);
+         }
+      }
+
+      this.aBD.accept(var2);
+   }
 }
-

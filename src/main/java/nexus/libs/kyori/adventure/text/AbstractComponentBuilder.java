@@ -1,10 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.NotNull
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.kyori.adventure.text;
 
 import java.util.ArrayList;
@@ -16,10 +9,6 @@ import java.util.Set;
 import java.util.function.Consumer;
 import java.util.function.Function;
 import nexus.libs.kyori.adventure.key.Key;
-import nexus.libs.kyori.adventure.text.BuildableComponent;
-import nexus.libs.kyori.adventure.text.Component;
-import nexus.libs.kyori.adventure.text.ComponentBuilder;
-import nexus.libs.kyori.adventure.text.ComponentLike;
 import nexus.libs.kyori.adventure.text.event.ClickEvent;
 import nexus.libs.kyori.adventure.text.event.HoverEventSource;
 import nexus.libs.kyori.adventure.text.format.Style;
@@ -29,280 +18,300 @@ import nexus.libs.kyori.adventure.text.format.TextColor;
 import nexus.libs.kyori.adventure.text.format.TextDecoration;
 import nexus.libs.kyori.adventure.text.format.TextDecoration$State;
 import nexus.libs.kyori.adventure.util.ARGBLike;
-import nexus.libs.kyori.adventure.util.Buildable$Builder;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-abstract class AbstractComponentBuilder<C extends BuildableComponent<C, B>, B extends ComponentBuilder<C, B>>
-implements ComponentBuilder<C, B> {
-    protected List<Component> children = Collections.emptyList();
-    @Nullable
-    private Style style;
-    private Style$Builder styleBuilder;
+abstract class AbstractComponentBuilder<C extends BuildableComponent<C, B>, B extends ComponentBuilder<C, B>> implements ComponentBuilder<C, B> {
+   protected List<Component> children = Collections.emptyList();
+   @Nullable
+   private Style style;
+   private Style$Builder styleBuilder;
 
-    protected AbstractComponentBuilder() {
-    }
+   protected AbstractComponentBuilder() {
+   }
 
-    protected AbstractComponentBuilder(@NotNull C c2) {
-        List<Component> list = c2.children();
-        if (!list.isEmpty()) {
-            this.children = new ArrayList<Component>(list);
-        }
-        if (c2.hasStyling()) {
-            this.style = c2.style();
-        }
-    }
+   protected AbstractComponentBuilder(@NotNull C var1) {
+      List var2 = var1.children();
+      if (!var2.isEmpty()) {
+         this.children = new ArrayList<>(var2);
+      }
 
-    @Override
-    @NotNull
-    public B append(@NotNull Component component) {
-        if (component == Component.empty()) {
-            return (B)this;
-        }
-        this.prepareChildren();
-        this.children.add(Objects.requireNonNull(component, "component"));
-        return (B)this;
-    }
+      if (var1.hasStyling()) {
+         this.style = var1.style();
+      }
+   }
 
-    @Override
-    @NotNull
-    public B append(Component ... componentArray) {
-        return this.append((ComponentLike[])componentArray);
-    }
+   @NotNull
+   @Override
+   public B append(@NotNull Component var1) {
+      if (var1 == Component.empty()) {
+         return (B)this;
+      } else {
+         this.prepareChildren();
+         this.children.add(Objects.requireNonNull(var1, "component"));
+         return (B)this;
+      }
+   }
 
-    @Override
-    @NotNull
-    public B append(ComponentLike ... componentLikeArray) {
-        Objects.requireNonNull(componentLikeArray, "components");
-        boolean bl2 = false;
-        int n2 = componentLikeArray.length;
-        for (int i2 = 0; i2 < n2; ++i2) {
-            Component component = Objects.requireNonNull(componentLikeArray[i2], "components[?]").asComponent();
-            if (component == Component.empty()) continue;
-            if (!bl2) {
-                this.prepareChildren();
-                bl2 = true;
+   @NotNull
+   @Override
+   public B append(@NotNull Component... var1) {
+      return this.append(var1);
+   }
+
+   @NotNull
+   @Override
+   public B append(@NotNull ComponentLike... var1) {
+      Objects.requireNonNull(var1, "components");
+      boolean var2 = false;
+      int var3 = 0;
+
+      for (int var4 = var1.length; var3 < var4; var3++) {
+         Component var5 = Objects.requireNonNull(var1[var3], "components[?]").asComponent();
+         if (var5 != Component.empty()) {
+            if (!var2) {
+               this.prepareChildren();
+               var2 = true;
             }
-            this.children.add(Objects.requireNonNull(component, "components[?]"));
-        }
-        return (B)this;
-    }
 
-    @Override
-    @NotNull
-    public B append(@NotNull Iterable<? extends ComponentLike> iterable) {
-        Objects.requireNonNull(iterable, "components");
-        boolean bl2 = false;
-        for (ComponentLike componentLike : iterable) {
-            Component component = Objects.requireNonNull(componentLike, "components[?]").asComponent();
-            if (component == Component.empty()) continue;
-            if (!bl2) {
-                this.prepareChildren();
-                bl2 = true;
+            this.children.add(Objects.requireNonNull(var5, "components[?]"));
+         }
+      }
+
+      return (B)this;
+   }
+
+   @NotNull
+   @Override
+   public B append(@NotNull Iterable<? extends ComponentLike> var1) {
+      Objects.requireNonNull(var1, "components");
+      boolean var2 = false;
+
+      for (ComponentLike var4 : var1) {
+         Component var5 = Objects.requireNonNull(var4, "components[?]").asComponent();
+         if (var5 != Component.empty()) {
+            if (!var2) {
+               this.prepareChildren();
+               var2 = true;
             }
-            this.children.add(Objects.requireNonNull(component, "components[?]"));
-        }
-        return (B)this;
-    }
 
-    private void prepareChildren() {
-        if (this.children == Collections.emptyList()) {
-            this.children = new ArrayList<Component>();
-        }
-    }
+            this.children.add(Objects.requireNonNull(var5, "components[?]"));
+         }
+      }
 
-    @Override
-    @NotNull
-    public B applyDeep(@NotNull Consumer<? super ComponentBuilder<?, ?>> consumer) {
-        this.apply(consumer);
-        if (this.children == Collections.emptyList()) {
-            return (B)this;
-        }
-        ListIterator<Component> listIterator = this.children.listIterator();
-        while (listIterator.hasNext()) {
-            Component component = listIterator.next();
-            if (!(component instanceof BuildableComponent)) continue;
-            Buildable$Builder buildable$Builder = ((BuildableComponent)component).toBuilder();
-            buildable$Builder.applyDeep(consumer);
-            listIterator.set((Component)buildable$Builder.build());
-        }
-        return (B)this;
-    }
+      return (B)this;
+   }
 
-    @Override
-    @NotNull
-    public B mapChildren(@NotNull Function<BuildableComponent<?, ?>, ? extends BuildableComponent<?, ?>> function) {
-        if (this.children == Collections.emptyList()) {
-            return (B)this;
-        }
-        ListIterator<Component> listIterator = this.children.listIterator();
-        while (listIterator.hasNext()) {
-            BuildableComponent<?, ?> buildableComponent;
-            Component component = listIterator.next();
-            if (!(component instanceof BuildableComponent) || component == (buildableComponent = Objects.requireNonNull(function.apply((BuildableComponent)component), "mappedChild"))) continue;
-            listIterator.set(buildableComponent);
-        }
-        return (B)this;
-    }
+   private void prepareChildren() {
+      if (this.children == Collections.emptyList()) {
+         this.children = new ArrayList<>();
+      }
+   }
 
-    @Override
-    @NotNull
-    public B mapChildrenDeep(@NotNull Function<BuildableComponent<?, ?>, ? extends BuildableComponent<?, ?>> function) {
-        if (this.children == Collections.emptyList()) {
-            return (B)this;
-        }
-        ListIterator<Component> listIterator = this.children.listIterator();
-        while (listIterator.hasNext()) {
-            Component component = listIterator.next();
-            if (!(component instanceof BuildableComponent)) continue;
-            BuildableComponent<?, ?> buildableComponent = Objects.requireNonNull(function.apply((BuildableComponent)component), "mappedChild");
-            if (buildableComponent.children().isEmpty()) {
-                if (component == buildableComponent) continue;
-                listIterator.set(buildableComponent);
-                continue;
+   @NotNull
+   @Override
+   public B applyDeep(@NotNull Consumer<? super ComponentBuilder<?, ?>> var1) {
+      this.apply(var1);
+      if (this.children == Collections.emptyList()) {
+         return (B)this;
+      } else {
+         ListIterator var2 = this.children.listIterator();
+
+         while (var2.hasNext()) {
+            Component var3 = (Component)var2.next();
+            if (var3 instanceof BuildableComponent) {
+               ComponentBuilder var4 = ((BuildableComponent)var3).toBuilder();
+               var4.applyDeep(var1);
+               var2.set(var4.build());
             }
-            Buildable$Builder buildable$Builder = buildableComponent.toBuilder();
-            buildable$Builder.mapChildrenDeep(function);
-            listIterator.set((Component)buildable$Builder.build());
-        }
-        return (B)this;
-    }
+         }
 
-    @Override
-    @NotNull
-    public List<Component> children() {
-        return Collections.unmodifiableList(this.children);
-    }
+         return (B)this;
+      }
+   }
 
-    @Override
-    @NotNull
-    public B style(@NotNull Style style) {
-        this.style = style;
-        this.styleBuilder = null;
-        return (B)this;
-    }
+   @NotNull
+   @Override
+   public B mapChildren(@NotNull Function<BuildableComponent<?, ?>, ? extends BuildableComponent<?, ?>> var1) {
+      if (this.children == Collections.emptyList()) {
+         return (B)this;
+      } else {
+         ListIterator var2 = this.children.listIterator();
 
-    @Override
-    @NotNull
-    public B style(@NotNull Consumer<Style$Builder> consumer) {
-        consumer.accept(this.styleBuilder());
-        return (B)this;
-    }
-
-    @Override
-    @NotNull
-    public B font(@Nullable Key key) {
-        this.styleBuilder().font(key);
-        return (B)this;
-    }
-
-    @Override
-    @NotNull
-    public B color(@Nullable TextColor textColor) {
-        this.styleBuilder().color(textColor);
-        return (B)this;
-    }
-
-    @Override
-    @NotNull
-    public B colorIfAbsent(@Nullable TextColor textColor) {
-        this.styleBuilder().colorIfAbsent(textColor);
-        return (B)this;
-    }
-
-    @Override
-    @NotNull
-    public B shadowColor(@Nullable ARGBLike aRGBLike) {
-        this.styleBuilder().shadowColor(aRGBLike);
-        return (B)this;
-    }
-
-    @Override
-    @NotNull
-    public B shadowColorIfAbsent(@Nullable ARGBLike aRGBLike) {
-        this.styleBuilder().shadowColorIfAbsent(aRGBLike);
-        return (B)this;
-    }
-
-    @Override
-    @NotNull
-    public B decoration(@NotNull TextDecoration textDecoration, TextDecoration$State textDecoration$State) {
-        this.styleBuilder().decoration(textDecoration, textDecoration$State);
-        return (B)this;
-    }
-
-    @Override
-    @NotNull
-    public B decorationIfAbsent(@NotNull TextDecoration textDecoration, TextDecoration$State textDecoration$State) {
-        this.styleBuilder().decorationIfAbsent(textDecoration, textDecoration$State);
-        return (B)this;
-    }
-
-    @Override
-    @NotNull
-    public B clickEvent(@Nullable ClickEvent clickEvent) {
-        this.styleBuilder().clickEvent(clickEvent);
-        return (B)this;
-    }
-
-    @Override
-    @NotNull
-    public B hoverEvent(@Nullable HoverEventSource<?> hoverEventSource) {
-        this.styleBuilder().hoverEvent((HoverEventSource)hoverEventSource);
-        return (B)this;
-    }
-
-    @Override
-    @NotNull
-    public B insertion(@Nullable String string) {
-        this.styleBuilder().insertion(string);
-        return (B)this;
-    }
-
-    @Override
-    @NotNull
-    public B mergeStyle(@NotNull Component component, @NotNull Set<Style.Merge> set) {
-        Style style = Objects.requireNonNull(component, "that").style();
-        if (style.isEmpty() && set.isEmpty()) {
-            return (B)this;
-        }
-        this.styleBuilder().merge(style, set);
-        return (B)this;
-    }
-
-    @Override
-    @NotNull
-    public B resetStyle() {
-        this.style = null;
-        this.styleBuilder = null;
-        return (B)this;
-    }
-
-    private Style$Builder styleBuilder() {
-        if (this.styleBuilder == null) {
-            if (this.style != null) {
-                this.styleBuilder = this.style.toBuilder();
-                this.style = null;
-            } else {
-                this.styleBuilder = Style.style();
+         while (var2.hasNext()) {
+            Component var3 = (Component)var2.next();
+            if (var3 instanceof BuildableComponent) {
+               BuildableComponent var4 = Objects.requireNonNull((BuildableComponent)var1.apply((BuildableComponent)var3), "mappedChild");
+               if (var3 != var4) {
+                  var2.set(var4);
+               }
             }
-        }
-        return this.styleBuilder;
-    }
+         }
 
-    protected final boolean hasStyle() {
-        return this.styleBuilder != null || this.style != null;
-    }
+         return (B)this;
+      }
+   }
 
-    @NotNull
-    protected Style buildStyle() {
-        if (this.styleBuilder != null) {
-            return this.styleBuilder.build();
-        }
-        if (this.style != null) {
-            return this.style;
-        }
-        return Style.empty();
-    }
+   @NotNull
+   @Override
+   public B mapChildrenDeep(@NotNull Function<BuildableComponent<?, ?>, ? extends BuildableComponent<?, ?>> var1) {
+      if (this.children == Collections.emptyList()) {
+         return (B)this;
+      } else {
+         ListIterator var2 = this.children.listIterator();
+
+         while (var2.hasNext()) {
+            Component var3 = (Component)var2.next();
+            if (var3 instanceof BuildableComponent) {
+               BuildableComponent var4 = Objects.requireNonNull((BuildableComponent)var1.apply((BuildableComponent)var3), "mappedChild");
+               if (var4.children().isEmpty()) {
+                  if (var3 != var4) {
+                     var2.set(var4);
+                  }
+               } else {
+                  ComponentBuilder var5 = var4.toBuilder();
+                  var5.mapChildrenDeep(var1);
+                  var2.set(var5.build());
+               }
+            }
+         }
+
+         return (B)this;
+      }
+   }
+
+   @NotNull
+   @Override
+   public List<Component> children() {
+      return Collections.unmodifiableList(this.children);
+   }
+
+   @NotNull
+   @Override
+   public B style(@NotNull Style var1) {
+      this.style = var1;
+      this.styleBuilder = null;
+      return (B)this;
+   }
+
+   @NotNull
+   @Override
+   public B style(@NotNull Consumer<Style$Builder> var1) {
+      var1.accept(this.styleBuilder());
+      return (B)this;
+   }
+
+   @NotNull
+   @Override
+   public B font(@Nullable Key var1) {
+      this.styleBuilder().font(var1);
+      return (B)this;
+   }
+
+   @NotNull
+   @Override
+   public B color(@Nullable TextColor var1) {
+      this.styleBuilder().color(var1);
+      return (B)this;
+   }
+
+   @NotNull
+   @Override
+   public B colorIfAbsent(@Nullable TextColor var1) {
+      this.styleBuilder().colorIfAbsent(var1);
+      return (B)this;
+   }
+
+   @NotNull
+   public B shadowColor(@Nullable ARGBLike var1) {
+      this.styleBuilder().shadowColor(var1);
+      return (B)this;
+   }
+
+   @NotNull
+   public B shadowColorIfAbsent(@Nullable ARGBLike var1) {
+      this.styleBuilder().shadowColorIfAbsent(var1);
+      return (B)this;
+   }
+
+   @NotNull
+   @Override
+   public B decoration(@NotNull TextDecoration var1, TextDecoration$State var2) {
+      this.styleBuilder().decoration(var1, var2);
+      return (B)this;
+   }
+
+   @NotNull
+   @Override
+   public B decorationIfAbsent(@NotNull TextDecoration var1, TextDecoration$State var2) {
+      this.styleBuilder().decorationIfAbsent(var1, var2);
+      return (B)this;
+   }
+
+   @NotNull
+   @Override
+   public B clickEvent(@Nullable ClickEvent var1) {
+      this.styleBuilder().clickEvent(var1);
+      return (B)this;
+   }
+
+   @NotNull
+   @Override
+   public B hoverEvent(@Nullable HoverEventSource<?> var1) {
+      this.styleBuilder().hoverEvent(var1);
+      return (B)this;
+   }
+
+   @NotNull
+   @Override
+   public B insertion(@Nullable String var1) {
+      this.styleBuilder().insertion(var1);
+      return (B)this;
+   }
+
+   @NotNull
+   @Override
+   public B mergeStyle(@NotNull Component var1, @NotNull Set<Style$Merge> var2) {
+      Style var3 = Objects.requireNonNull(var1, "that").style();
+      if (var3.isEmpty() && var2.isEmpty()) {
+         return (B)this;
+      } else {
+         this.styleBuilder().merge(var3, var2);
+         return (B)this;
+      }
+   }
+
+   @NotNull
+   @Override
+   public B resetStyle() {
+      this.style = null;
+      this.styleBuilder = null;
+      return (B)this;
+   }
+
+   private Style$Builder styleBuilder() {
+      if (this.styleBuilder == null) {
+         if (this.style != null) {
+            this.styleBuilder = this.style.toBuilder();
+            this.style = null;
+         } else {
+            this.styleBuilder = Style.style();
+         }
+      }
+
+      return this.styleBuilder;
+   }
+
+   protected final boolean hasStyle() {
+      return this.styleBuilder != null || this.style != null;
+   }
+
+   @NotNull
+   protected Style buildStyle() {
+      if (this.styleBuilder != null) {
+         return this.styleBuilder.build();
+      } else {
+         return this.style != null ? this.style : Style.empty();
+      }
+   }
 }
-

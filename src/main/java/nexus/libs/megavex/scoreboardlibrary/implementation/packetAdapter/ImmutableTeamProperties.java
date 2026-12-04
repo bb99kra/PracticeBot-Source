@@ -1,11 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.google.common.collect.ImmutableList
- *  org.jetbrains.annotations.NotNull
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.megavex.scoreboardlibrary.implementation.packetAdapter;
 
 import com.google.common.collect.ImmutableList;
@@ -17,52 +9,53 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 public interface ImmutableTeamProperties<T> {
-    @NotNull
-    default public Collection<String> syncedEntries() {
-        return ImmutableList.of();
-    }
+   @NotNull
+   default Collection<String> syncedEntries() {
+      return ImmutableList.of();
+   }
 
-    @NotNull
-    public T displayName();
+   @NotNull
+   T displayName();
 
-    @NotNull
-    public T prefix();
+   @NotNull
+   T prefix();
 
-    @NotNull
-    public T suffix();
+   @NotNull
+   T suffix();
 
-    default public boolean friendlyFire() {
-        return false;
-    }
+   default boolean friendlyFire() {
+      return false;
+   }
 
-    default public boolean canSeeFriendlyInvisibles() {
-        return false;
-    }
+   default boolean canSeeFriendlyInvisibles() {
+      return false;
+   }
 
-    @NotNull
-    default public NameTagVisibility nameTagVisibility() {
-        return NameTagVisibility.ALWAYS;
-    }
+   @NotNull
+   default NameTagVisibility nameTagVisibility() {
+      return NameTagVisibility.ALWAYS;
+   }
 
-    @NotNull
-    default public CollisionRule collisionRule() {
-        return CollisionRule.ALWAYS;
-    }
+   @NotNull
+   default CollisionRule collisionRule() {
+      return CollisionRule.ALWAYS;
+   }
 
-    @Nullable
-    default public NamedTextColor playerColor() {
-        return null;
-    }
+   @Nullable
+   default NamedTextColor playerColor() {
+      return null;
+   }
 
-    default public int packOptions() {
-        int n2 = 0;
-        if (this.friendlyFire()) {
-            n2 |= 1;
-        }
-        if (this.canSeeFriendlyInvisibles()) {
-            n2 |= 2;
-        }
-        return n2;
-    }
+   default int packOptions() {
+      byte var1 = 0;
+      if (this.friendlyFire()) {
+         var1 |= 1;
+      }
+
+      if (this.canSeeFriendlyInvisibles()) {
+         var1 |= 2;
+      }
+
+      return var1;
+   }
 }
-

@@ -1,12 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.viaversion.viaversion.api.Via
- *  com.viaversion.viaversion.api.connection.UserConnection
- *  org.jetbrains.annotations.NotNull
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.kyori.adventure.platform.viaversion;
 
 import com.viaversion.viaversion.api.Via;
@@ -20,64 +11,56 @@ import nexus.libs.kyori.adventure.text.serializer.gson.GsonComponentSerializer;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-public class ViaFacet<V>
-extends FacetBase<V>
-implements Facet$Message<V, String> {
-    private static final String PACKAGE = "com.viaversion.viaversion";
-    private static final int SUPPORTED_VIA_MAJOR_VERSION = 4;
-    private static final boolean SUPPORTED;
-    private final Function<V, UserConnection> connectionFunction;
-    private final int minProtocol;
+public class ViaFacet<V> extends FacetBase<V> implements Facet$Message<V, String> {
+   private static final String PACKAGE = "com.viaversion.viaversion";
+   private static final int SUPPORTED_VIA_MAJOR_VERSION = 4;
+   private static final boolean SUPPORTED;
+   private final Function<V, UserConnection> connectionFunction;
+   private final int minProtocol;
 
-    public ViaFacet(@NotNull Class<? extends V> clazz, @NotNull Function<V, UserConnection> function, int n2) {
-        super(clazz);
-        this.connectionFunction = function;
-        this.minProtocol = n2;
-    }
+   public ViaFacet(@NotNull Class<? extends V> var1, @NotNull Function<V, UserConnection> var2, int var3) {
+      super(var1);
+      this.connectionFunction = var2;
+      this.minProtocol = var3;
+   }
 
-    @Override
-    public boolean isSupported() {
-        return super.isSupported() && SUPPORTED && this.connectionFunction != null && this.minProtocol >= 0;
-    }
+   @Override
+   public boolean isSupported() {
+      return super.isSupported() && SUPPORTED && this.connectionFunction != null && this.minProtocol >= 0;
+   }
 
-    @Override
-    public boolean isApplicable(@NotNull V v2) {
-        return super.isApplicable(v2) && this.minProtocol > Via.getAPI().getServerVersion().lowestSupportedVersion() && this.findProtocol(v2) >= this.minProtocol;
-    }
+   @Override
+   public boolean isApplicable(@NotNull V var1) {
+      return super.isApplicable((V)var1)
+         && this.minProtocol > Via.getAPI().getServerVersion().lowestSupportedVersion()
+         && this.findProtocol((V)var1) >= this.minProtocol;
+   }
 
-    @Nullable
-    public UserConnection findConnection(@NotNull V v2) {
-        return this.connectionFunction.apply(v2);
-    }
+   @Nullable
+   public UserConnection findConnection(@NotNull V var1) {
+      return this.connectionFunction.apply((V)var1);
+   }
 
-    public int findProtocol(@NotNull V v2) {
-        UserConnection userConnection = this.findConnection(v2);
-        if (userConnection != null) {
-            return userConnection.getProtocolInfo().getProtocolVersion();
-        }
-        return -1;
-    }
+   public int findProtocol(@NotNull V var1) {
+      UserConnection var2 = this.findConnection((V)var1);
+      return var2 != null ? var2.getProtocolInfo().getProtocolVersion() : -1;
+   }
 
-    @Override
-    @NotNull
-    public String createMessage(@NotNull V v2, @NotNull Component component) {
-        int n2 = this.findProtocol(v2);
-        if (n2 >= 713) {
-            return (String)GsonComponentSerializer.gson().serialize(component);
-        }
-        return (String)GsonComponentSerializer.colorDownsamplingGson().serialize(component);
-    }
+   @NotNull
+   public String createMessage(@NotNull V var1, @NotNull Component var2) {
+      int var3 = this.findProtocol((V)var1);
+      return var3 >= 713 ? GsonComponentSerializer.gson().serialize(var2) : GsonComponentSerializer.colorDownsamplingGson().serialize(var2);
+   }
 
-    static {
-        boolean bl2 = false;
-        try {
-            Class.forName("com.viaversion.viaversion.api.ViaAPI").getDeclaredMethod("majorVersion", new Class[0]);
-            bl2 = Via.getAPI().majorVersion() == 4;
-        }
-        catch (Throwable throwable) {
-            // empty catch block
-        }
-        SUPPORTED = bl2 && Knob.isEnabled("viaversion", true);
-    }
+   static {
+      boolean var0 = false;
+
+      try {
+         Class.forName("com.viaversion.viaversion.api.ViaAPI").getDeclaredMethod("majorVersion");
+         var0 = Via.getAPI().majorVersion() == 4;
+      } catch (Throwable var2) {
+      }
+
+      SUPPORTED = var0 && Knob.isEnabled("viaversion", true);
+   }
 }
-

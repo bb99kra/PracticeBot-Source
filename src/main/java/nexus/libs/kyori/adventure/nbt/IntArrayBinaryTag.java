@@ -1,58 +1,46 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.ApiStatus$NonExtendable
- *  org.jetbrains.annotations.ApiStatus$ScheduledForRemoval
- *  org.jetbrains.annotations.NotNull
- */
 package nexus.libs.kyori.adventure.nbt;
 
-import java.util.PrimitiveIterator;
-import java.util.Spliterator;
+import java.util.PrimitiveIterator.OfInt;
 import java.util.function.IntConsumer;
 import java.util.stream.IntStream;
-import nexus.libs.kyori.adventure.nbt.ArrayBinaryTag;
-import nexus.libs.kyori.adventure.nbt.BinaryTagType;
-import nexus.libs.kyori.adventure.nbt.BinaryTagTypes;
-import nexus.libs.kyori.adventure.nbt.IntArrayBinaryTagImpl;
-import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.ApiStatus.NonExtendable;
+import org.jetbrains.annotations.ApiStatus.ScheduledForRemoval;
 
-@ApiStatus.NonExtendable
-public interface IntArrayBinaryTag
-extends Iterable<Integer>,
-ArrayBinaryTag {
-    @NotNull
-    public static IntArrayBinaryTag intArrayBinaryTag(int ... nArray) {
-        return new IntArrayBinaryTagImpl(nArray);
-    }
+@NonExtendable
+public interface IntArrayBinaryTag extends Iterable<Integer>, ArrayBinaryTag {
+   @NotNull
+   static IntArrayBinaryTag intArrayBinaryTag(int... var0) {
+      return new IntArrayBinaryTagImpl(var0);
+   }
 
-    @Deprecated
-    @ApiStatus.ScheduledForRemoval(inVersion="5.0.0")
-    @NotNull
-    public static IntArrayBinaryTag of(int ... nArray) {
-        return new IntArrayBinaryTagImpl(nArray);
-    }
+   @Deprecated
+   @ScheduledForRemoval(
+      inVersion = "5.0.0"
+   )
+   @NotNull
+   static IntArrayBinaryTag of(int... var0) {
+      return new IntArrayBinaryTagImpl(var0);
+   }
 
-    @NotNull
-    default public BinaryTagType<IntArrayBinaryTag> type() {
-        return BinaryTagTypes.INT_ARRAY;
-    }
+   @NotNull
+   @Override
+   default BinaryTagType<IntArrayBinaryTag> type() {
+      return BinaryTagTypes.INT_ARRAY;
+   }
 
-    public int[] value();
+   int[] value();
 
-    public int size();
+   int size();
 
-    public int get(int var1);
+   int get(int var1);
 
-    public PrimitiveIterator.OfInt iterator();
+   OfInt iterator();
 
-    public Spliterator.OfInt spliterator();
+   java.util.Spliterator.OfInt spliterator();
 
-    @NotNull
-    public IntStream stream();
+   @NotNull
+   IntStream stream();
 
-    public void forEachInt(@NotNull IntConsumer var1);
+   void forEachInt(@NotNull IntConsumer var1);
 }
-

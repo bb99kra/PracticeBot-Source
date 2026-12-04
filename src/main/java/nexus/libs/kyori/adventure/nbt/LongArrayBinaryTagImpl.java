@@ -1,100 +1,92 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.Debug$Renderer
- *  org.jetbrains.annotations.NotNull
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.kyori.adventure.nbt;
 
 import java.util.Arrays;
-import java.util.PrimitiveIterator;
-import java.util.Spliterator;
+import java.util.PrimitiveIterator.OfLong;
 import java.util.function.LongConsumer;
 import java.util.stream.LongStream;
 import java.util.stream.Stream;
-import nexus.libs.kyori.adventure.nbt.ArrayBinaryTagImpl;
-import nexus.libs.kyori.adventure.nbt.LongArrayBinaryTag;
-import nexus.libs.kyori.adventure.nbt.LongArrayBinaryTagImpl$1;
 import nexus.libs.kyori.examination.ExaminableProperty;
-import org.jetbrains.annotations.Debug;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import org.jetbrains.annotations.Debug.Renderer;
 
-@Debug.Renderer(text="\"long[\" + this.value.length + \"]\"", childrenArray="this.value", hasChildren="this.value.length > 0")
-final class LongArrayBinaryTagImpl
-extends ArrayBinaryTagImpl
-implements LongArrayBinaryTag {
-    final long[] value;
+@Renderer(
+   text = "\"long[\" + this.value.length + \"]\"",
+   childrenArray = "this.value",
+   hasChildren = "this.value.length > 0"
+)
+final class LongArrayBinaryTagImpl extends ArrayBinaryTagImpl implements LongArrayBinaryTag {
+   final long[] value;
 
-    LongArrayBinaryTagImpl(long[] lArray) {
-        this.value = Arrays.copyOf(lArray, lArray.length);
-    }
+   LongArrayBinaryTagImpl(long[] var1) {
+      this.value = Arrays.copyOf(var1, var1.length);
+   }
 
-    @Override
-    public long[] value() {
-        return Arrays.copyOf(this.value, this.value.length);
-    }
+   @Override
+   public long[] value() {
+      return Arrays.copyOf(this.value, this.value.length);
+   }
 
-    @Override
-    public int size() {
-        return this.value.length;
-    }
+   @Override
+   public int size() {
+      return this.value.length;
+   }
 
-    @Override
-    public long get(int n2) {
-        LongArrayBinaryTagImpl.checkIndex(n2, this.value.length);
-        return this.value[n2];
-    }
+   @Override
+   public long get(int var1) {
+      checkIndex(var1, this.value.length);
+      return this.value[var1];
+   }
 
-    @Override
-    public PrimitiveIterator.OfLong iterator() {
-        return new LongArrayBinaryTagImpl$1(this);
-    }
+   @Override
+   public OfLong iterator() {
+      return new LongArrayBinaryTagImpl$1(this);
+   }
 
-    @Override
-    public Spliterator.OfLong spliterator() {
-        return Arrays.spliterator(this.value);
-    }
+   @Override
+   public java.util.Spliterator.OfLong spliterator() {
+      return Arrays.spliterator(this.value);
+   }
 
-    @Override
-    @NotNull
-    public LongStream stream() {
-        return Arrays.stream(this.value);
-    }
+   @NotNull
+   @Override
+   public LongStream stream() {
+      return Arrays.stream(this.value);
+   }
 
-    @Override
-    public void forEachLong(@NotNull LongConsumer longConsumer) {
-        int n2 = this.value.length;
-        for (int i2 = 0; i2 < n2; ++i2) {
-            longConsumer.accept(this.value[i2]);
-        }
-    }
+   @Override
+   public void forEachLong(@NotNull LongConsumer var1) {
+      int var2 = 0;
 
-    static long[] value(LongArrayBinaryTag longArrayBinaryTag) {
-        return longArrayBinaryTag instanceof LongArrayBinaryTagImpl ? ((LongArrayBinaryTagImpl)longArrayBinaryTag).value : longArrayBinaryTag.value();
-    }
+      for (int var3 = this.value.length; var2 < var3; var2++) {
+         var1.accept(this.value[var2]);
+      }
+   }
 
-    public boolean equals(@Nullable Object object) {
-        if (this == object) {
-            return true;
-        }
-        if (object == null || this.getClass() != object.getClass()) {
-            return false;
-        }
-        LongArrayBinaryTagImpl longArrayBinaryTagImpl = (LongArrayBinaryTagImpl)object;
-        return Arrays.equals(this.value, longArrayBinaryTagImpl.value);
-    }
+   static long[] value(LongArrayBinaryTag var0) {
+      return var0 instanceof LongArrayBinaryTagImpl ? ((LongArrayBinaryTagImpl)var0).value : var0.value();
+   }
 
-    public int hashCode() {
-        return Arrays.hashCode(this.value);
-    }
+   @Override
+   public boolean equals(@Nullable Object var1) {
+      if (this == var1) {
+         return true;
+      } else if (var1 != null && this.getClass() == var1.getClass()) {
+         LongArrayBinaryTagImpl var2 = (LongArrayBinaryTagImpl)var1;
+         return Arrays.equals(this.value, var2.value);
+      } else {
+         return false;
+      }
+   }
 
-    @Override
-    @NotNull
-    public Stream<? extends ExaminableProperty> examinableProperties() {
-        return Stream.of(ExaminableProperty.of("value", this.value));
-    }
+   @Override
+   public int hashCode() {
+      return Arrays.hashCode(this.value);
+   }
+
+   @NotNull
+   @Override
+   public Stream<? extends ExaminableProperty> examinableProperties() {
+      return Stream.of(ExaminableProperty.of("value", this.value));
+   }
 }
-

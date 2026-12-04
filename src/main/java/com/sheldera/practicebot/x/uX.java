@@ -1,114 +1,106 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
 
-import com.sheldera.practicebot.x.nM;
-import com.sheldera.practicebot.x.uH;
-import com.sheldera.practicebot.x.uK;
-
 final class uX {
-    private boolean enabled;
-    int skillLevel;
-    int aggression;
-    int placeSuccessChancePercent;
-    int igniteTimingSuccessChancePercent;
-    boolean dro;
-    boolean usePearls;
-    boolean useGapples;
-    boolean useMeleePressure;
-    boolean useObsidianPlatform;
-    boolean drt;
-    boolean usePreCart;
-    boolean usePreRail;
-    boolean useInstaCart;
-    boolean useCrossbow;
-    boolean usePearlCart;
-    boolean useBlockCart;
-    boolean useLedgeCart;
-    int preCartFrequencyPercent;
-    int preRailFrequencyPercent;
-    int instaCartFrequencyPercent;
-    int crossbowFrequencyPercent;
-    int pearlCartFrequencyPercent;
-    int blockCartFrequencyPercent;
-    int ledgeCartFrequencyPercent;
-    int chainCartFrequencyPercent;
-    int defensiveAwarenessPercent;
-    boolean infiniteInventory;
-    boolean adaptiveMindGames;
-    int humanizationPercent;
+   private boolean enabled;
+   int skillLevel;
+   int aggression;
+   int placeSuccessChancePercent;
+   int igniteTimingSuccessChancePercent;
+   boolean dro;
+   boolean usePearls;
+   boolean useGapples;
+   boolean useMeleePressure;
+   boolean useObsidianPlatform;
+   boolean drt;
+   boolean usePreCart;
+   boolean usePreRail;
+   boolean useInstaCart;
+   boolean useCrossbow;
+   boolean usePearlCart;
+   boolean useBlockCart;
+   boolean useLedgeCart;
+   int preCartFrequencyPercent;
+   int preRailFrequencyPercent;
+   int instaCartFrequencyPercent;
+   int crossbowFrequencyPercent;
+   int pearlCartFrequencyPercent;
+   int blockCartFrequencyPercent;
+   int ledgeCartFrequencyPercent;
+   int chainCartFrequencyPercent;
+   int defensiveAwarenessPercent;
+   boolean infiniteInventory;
+   boolean adaptiveMindGames;
+   int humanizationPercent;
 
-    private uX() {
-    }
+   private uX() {
+   }
 
-    static uX c(uH uH2) {
-        uX uX2 = new uX();
-        uK uK2 = uH2.OS();
-        uX2.enabled = true;
-        uX2.skillLevel = uK2.Pc();
-        uX2.aggression = uK2.Pd();
-        uX2.placeSuccessChancePercent = uK2.Pe();
-        uX2.igniteTimingSuccessChancePercent = uK2.Pf();
-        uX2.dro = uK2.Pg();
-        uX2.usePearls = uK2.Hx();
-        uX2.useGapples = uK2.Ph();
-        uX2.useMeleePressure = uK2.Pi();
-        uX2.useObsidianPlatform = uK2.Pj();
-        uX2.drt = uK2.Pk();
-        uX2.usePreCart = uK2.Pl();
-        uX2.usePreRail = uK2.Pm();
-        uX2.useInstaCart = uK2.Pn();
-        uX2.useCrossbow = uK2.Po();
-        uX2.usePearlCart = uK2.Pp();
-        uX2.useBlockCart = uK2.Pq();
-        uX2.useLedgeCart = uK2.Pr();
-        uX2.preCartFrequencyPercent = uK2.Pt();
-        uX2.preRailFrequencyPercent = uK2.Pu();
-        uX2.instaCartFrequencyPercent = uK2.Pv();
-        uX2.crossbowFrequencyPercent = uK2.Pw();
-        uX2.pearlCartFrequencyPercent = uK2.Px();
-        uX2.blockCartFrequencyPercent = uK2.Py();
-        uX2.ledgeCartFrequencyPercent = uK2.Pz();
-        uX2.chainCartFrequencyPercent = uK2.PA();
-        uX2.defensiveAwarenessPercent = uK2.PB();
-        uX2.infiniteInventory = uK2.PC();
-        uX2.adaptiveMindGames = uK2.PD();
-        uX2.humanizationPercent = uK2.PE();
-        return uX2;
-    }
+   static uX c(uH var0) {
+      uX var1 = new uX();
+      uK var2 = var0.OS();
+      var1.enabled = true;
+      var1.skillLevel = var2.Pc();
+      var1.aggression = var2.Pd();
+      var1.placeSuccessChancePercent = var2.Pe();
+      var1.igniteTimingSuccessChancePercent = var2.Pf();
+      var1.dro = var2.Pg();
+      var1.usePearls = var2.Hx();
+      var1.useGapples = var2.Ph();
+      var1.useMeleePressure = var2.Pi();
+      var1.useObsidianPlatform = var2.Pj();
+      var1.drt = var2.Pk();
+      var1.usePreCart = var2.Pl();
+      var1.usePreRail = var2.Pm();
+      var1.useInstaCart = var2.Pn();
+      var1.useCrossbow = var2.Po();
+      var1.usePearlCart = var2.Pp();
+      var1.useBlockCart = var2.Pq();
+      var1.useLedgeCart = var2.Pr();
+      var1.preCartFrequencyPercent = var2.Pt();
+      var1.preRailFrequencyPercent = var2.Pu();
+      var1.instaCartFrequencyPercent = var2.Pv();
+      var1.crossbowFrequencyPercent = var2.Pw();
+      var1.pearlCartFrequencyPercent = var2.Px();
+      var1.blockCartFrequencyPercent = var2.Py();
+      var1.ledgeCartFrequencyPercent = var2.Pz();
+      var1.chainCartFrequencyPercent = var2.PA();
+      var1.defensiveAwarenessPercent = var2.PB();
+      var1.infiniteInventory = var2.PC();
+      var1.adaptiveMindGames = var2.PD();
+      var1.humanizationPercent = var2.PE();
+      return var1;
+   }
 
-    void bc(nM nM2) {
-        this.enabled = true;
-        this.skillLevel = nM2.uR();
-        this.aggression = nM2.uS();
-        this.placeSuccessChancePercent = nM2.uT();
-        this.igniteTimingSuccessChancePercent = nM2.uU();
-        this.dro = nM2.uW();
-        this.usePearls = nM2.uX();
-        this.useGapples = nM2.uY();
-        this.useMeleePressure = nM2.uZ();
-        this.useObsidianPlatform = nM2.va();
-        this.drt = nM2.vb();
-        this.usePreCart = nM2.vc();
-        this.usePreRail = nM2.vd();
-        this.useInstaCart = nM2.ve();
-        this.useCrossbow = nM2.vf();
-        this.usePearlCart = nM2.vg();
-        this.useBlockCart = nM2.vh();
-        this.useLedgeCart = nM2.vi();
-        this.preCartFrequencyPercent = nM2.vk();
-        this.preRailFrequencyPercent = nM2.vl();
-        this.instaCartFrequencyPercent = nM2.vm();
-        this.crossbowFrequencyPercent = nM2.vn();
-        this.pearlCartFrequencyPercent = nM2.vo();
-        this.blockCartFrequencyPercent = nM2.vp();
-        this.ledgeCartFrequencyPercent = nM2.vq();
-        this.chainCartFrequencyPercent = nM2.vr();
-        this.defensiveAwarenessPercent = nM2.vs();
-        this.infiniteInventory = nM2.vt();
-        this.adaptiveMindGames = nM2.vv();
-        this.humanizationPercent = nM2.vw();
-    }
+   void bc(nM var1) {
+      this.enabled = true;
+      this.skillLevel = var1.uR();
+      this.aggression = var1.uS();
+      this.placeSuccessChancePercent = var1.uT();
+      this.igniteTimingSuccessChancePercent = var1.uU();
+      this.dro = var1.uW();
+      this.usePearls = var1.uX();
+      this.useGapples = var1.uY();
+      this.useMeleePressure = var1.uZ();
+      this.useObsidianPlatform = var1.va();
+      this.drt = var1.vb();
+      this.usePreCart = var1.vc();
+      this.usePreRail = var1.vd();
+      this.useInstaCart = var1.ve();
+      this.useCrossbow = var1.vf();
+      this.usePearlCart = var1.vg();
+      this.useBlockCart = var1.vh();
+      this.useLedgeCart = var1.vi();
+      this.preCartFrequencyPercent = var1.vk();
+      this.preRailFrequencyPercent = var1.vl();
+      this.instaCartFrequencyPercent = var1.vm();
+      this.crossbowFrequencyPercent = var1.vn();
+      this.pearlCartFrequencyPercent = var1.vo();
+      this.blockCartFrequencyPercent = var1.vp();
+      this.ledgeCartFrequencyPercent = var1.vq();
+      this.chainCartFrequencyPercent = var1.vr();
+      this.defensiveAwarenessPercent = var1.vs();
+      this.infiniteInventory = var1.vt();
+      this.adaptiveMindGames = var1.vv();
+      this.humanizationPercent = var1.vw();
+   }
 }
-

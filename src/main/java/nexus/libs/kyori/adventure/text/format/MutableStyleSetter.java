@@ -1,55 +1,44 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.ApiStatus$NonExtendable
- *  org.jetbrains.annotations.Contract
- *  org.jetbrains.annotations.NotNull
- */
 package nexus.libs.kyori.adventure.text.format;
 
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
-import nexus.libs.kyori.adventure.text.format.StyleSetter;
-import nexus.libs.kyori.adventure.text.format.TextDecoration;
-import nexus.libs.kyori.adventure.text.format.TextDecoration$State;
-import org.jetbrains.annotations.ApiStatus;
+import java.util.Map.Entry;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.ApiStatus.NonExtendable;
 
-@ApiStatus.NonExtendable
-public interface MutableStyleSetter<T extends MutableStyleSetter<?>>
-extends StyleSetter<T> {
-    @Override
-    @Contract(value="_ -> this")
-    @NotNull
-    default public T decorate(TextDecoration ... textDecorationArray) {
-        int n2 = textDecorationArray.length;
-        for (int i2 = 0; i2 < n2; ++i2) {
-            this.decorate(textDecorationArray[i2]);
-        }
-        return (T)this;
-    }
+@NonExtendable
+public interface MutableStyleSetter<T extends MutableStyleSetter<?>> extends StyleSetter<T> {
+   @Contract("_ -> this")
+   @NotNull
+   default T decorate(@NotNull TextDecoration... var1) {
+      int var2 = 0;
 
-    @Override
-    @Contract(value="_ -> this")
-    @NotNull
-    default public T decorations(@NotNull Map<TextDecoration, TextDecoration$State> map) {
-        Objects.requireNonNull(map, "decorations");
-        for (Map.Entry<TextDecoration, TextDecoration$State> entry : map.entrySet()) {
-            this.decoration(entry.getKey(), entry.getValue());
-        }
-        return (T)this;
-    }
+      for (int var3 = var1.length; var2 < var3; var2++) {
+         this.decorate(var1[var2]);
+      }
 
-    @Override
-    @Contract(value="_, _ -> this")
-    @NotNull
-    default public T decorations(@NotNull Set<TextDecoration> set, boolean bl2) {
-        TextDecoration$State textDecoration$State = TextDecoration$State.byBoolean(bl2);
-        set.forEach(textDecoration -> this.decoration((TextDecoration)textDecoration, textDecoration$State));
-        return (T)this;
-    }
+      return (T)this;
+   }
+
+   @Contract("_ -> this")
+   @NotNull
+   default T decorations(@NotNull Map<TextDecoration, TextDecoration$State> var1) {
+      Objects.requireNonNull(var1, "decorations");
+
+      for (Entry var3 : var1.entrySet()) {
+         this.decoration((TextDecoration)var3.getKey(), (TextDecoration$State)var3.getValue());
+      }
+
+      return (T)this;
+   }
+
+   @Contract("_, _ -> this")
+   @NotNull
+   default T decorations(@NotNull Set<TextDecoration> var1, boolean var2) {
+      TextDecoration$State var3 = TextDecoration$State.byBoolean(var2);
+      var1.forEach(var2x -> this.decoration(var2x, var3));
+      return (T)this;
+   }
 }
-

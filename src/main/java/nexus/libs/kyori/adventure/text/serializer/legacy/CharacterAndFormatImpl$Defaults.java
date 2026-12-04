@@ -1,44 +1,39 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package nexus.libs.kyori.adventure.text.serializer.legacy;
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import nexus.libs.kyori.adventure.text.serializer.legacy.CharacterAndFormat;
 
 final class CharacterAndFormatImpl$Defaults {
-    static final List<CharacterAndFormat> DEFAULTS = CharacterAndFormatImpl$Defaults.createDefaults();
+   static final List<CharacterAndFormat> DEFAULTS = createDefaults();
 
-    private CharacterAndFormatImpl$Defaults() {
-    }
+   private CharacterAndFormatImpl$Defaults() {
+   }
 
-    static List<CharacterAndFormat> createDefaults() {
-        ArrayList<CharacterAndFormat> arrayList = new ArrayList<CharacterAndFormat>(22);
-        arrayList.add(CharacterAndFormat.BLACK);
-        arrayList.add(CharacterAndFormat.DARK_BLUE);
-        arrayList.add(CharacterAndFormat.DARK_GREEN);
-        arrayList.add(CharacterAndFormat.DARK_AQUA);
-        arrayList.add(CharacterAndFormat.DARK_RED);
-        arrayList.add(CharacterAndFormat.DARK_PURPLE);
-        arrayList.add(CharacterAndFormat.GOLD);
-        arrayList.add(CharacterAndFormat.GRAY);
-        arrayList.add(CharacterAndFormat.DARK_GRAY);
-        arrayList.add(CharacterAndFormat.BLUE);
-        arrayList.add(CharacterAndFormat.GREEN);
-        arrayList.add(CharacterAndFormat.AQUA);
-        arrayList.add(CharacterAndFormat.RED);
-        arrayList.add(CharacterAndFormat.LIGHT_PURPLE);
-        arrayList.add(CharacterAndFormat.YELLOW);
-        arrayList.add(CharacterAndFormat.WHITE);
-        arrayList.add(CharacterAndFormat.OBFUSCATED);
-        arrayList.add(CharacterAndFormat.BOLD);
-        arrayList.add(CharacterAndFormat.STRIKETHROUGH);
-        arrayList.add(CharacterAndFormat.UNDERLINED);
-        arrayList.add(CharacterAndFormat.ITALIC);
-        arrayList.add(CharacterAndFormat.RESET);
-        return Collections.unmodifiableList(arrayList);
-    }
+   static List<CharacterAndFormat> createDefaults() {
+      ArrayList var0 = new ArrayList(22);
+      var0.add(CharacterAndFormat.BLACK);
+      var0.add(CharacterAndFormat.DARK_BLUE);
+      var0.add(CharacterAndFormat.DARK_GREEN);
+      var0.add(CharacterAndFormat.DARK_AQUA);
+      var0.add(CharacterAndFormat.DARK_RED);
+      var0.add(CharacterAndFormat.DARK_PURPLE);
+      var0.add(CharacterAndFormat.GOLD);
+      var0.add(CharacterAndFormat.GRAY);
+      var0.add(CharacterAndFormat.DARK_GRAY);
+      var0.add(CharacterAndFormat.BLUE);
+      var0.add(CharacterAndFormat.GREEN);
+      var0.add(CharacterAndFormat.AQUA);
+      var0.add(CharacterAndFormat.RED);
+      var0.add(CharacterAndFormat.LIGHT_PURPLE);
+      var0.add(CharacterAndFormat.YELLOW);
+      var0.add(CharacterAndFormat.WHITE);
+      var0.add(CharacterAndFormat.OBFUSCATED);
+      var0.add(CharacterAndFormat.BOLD);
+      var0.add(CharacterAndFormat.STRIKETHROUGH);
+      var0.add(CharacterAndFormat.UNDERLINED);
+      var0.add(CharacterAndFormat.ITALIC);
+      var0.add(CharacterAndFormat.RESET);
+      return Collections.unmodifiableList(var0);
+   }
 }
-

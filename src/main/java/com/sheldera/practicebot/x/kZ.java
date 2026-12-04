@@ -1,11 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.google.common.collect.ImmutableList
- *  org.bukkit.inventory.Inventory
- *  org.bukkit.inventory.ItemStack
- */
 package com.sheldera.practicebot.x;
 
 import com.google.common.collect.ImmutableList;
@@ -15,42 +7,43 @@ import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 
 public class kZ {
-    private final ItemStack[] bzJ;
-    private final Collection<Inventory> bzK;
+   private final ItemStack[] bzJ;
+   private final Collection<Inventory> bzK;
 
-    public kZ(Collection<Inventory> collection) {
-        this.bzK = collection;
-        int n2 = collection.stream().mapToInt(Inventory::getSize).sum();
-        this.bzJ = new ItemStack[n2];
-        this.refresh();
-    }
+   public kZ(Collection<Inventory> var1) {
+      this.bzK = var1;
+      int var2 = var1.stream().mapToInt(Inventory::getSize).sum();
+      this.bzJ = new ItemStack[var2];
+      this.refresh();
+   }
 
-    public kZ(Inventory ... inventoryArray) {
-        this((Collection<Inventory>)ImmutableList.copyOf((Object[])inventoryArray));
-    }
+   public kZ(Inventory... var1) {
+      this(ImmutableList.copyOf(var1));
+   }
 
-    public ItemStack[] rd() {
-        return this.bzJ;
-    }
+   public ItemStack[] rd() {
+      return this.bzJ;
+   }
 
-    public void refresh() {
-        int n2 = 0;
-        for (Inventory inventory : this.bzK) {
-            ItemStack[] itemStackArray = inventory.getContents();
-            System.arraycopy(itemStackArray, 0, this.bzJ, n2, itemStackArray.length);
-            n2 += itemStackArray.length;
-        }
-    }
+   public void refresh() {
+      int var1 = 0;
 
-    public void e(Consumer<ItemStack[]> consumer) {
-        consumer.accept(this.bzJ);
-        int n2 = 0;
-        for (Inventory inventory : this.bzK) {
-            ItemStack[] itemStackArray = new ItemStack[inventory.getSize()];
-            System.arraycopy(this.bzJ, n2, itemStackArray, 0, itemStackArray.length);
-            inventory.setContents(itemStackArray);
-            n2 += itemStackArray.length;
-        }
-    }
+      for (Inventory var3 : this.bzK) {
+         ItemStack[] var4 = var3.getContents();
+         System.arraycopy(var4, 0, this.bzJ, var1, var4.length);
+         var1 += var4.length;
+      }
+   }
+
+   public void e(Consumer<ItemStack[]> var1) {
+      var1.accept(this.bzJ);
+      int var2 = 0;
+
+      for (Inventory var4 : this.bzK) {
+         ItemStack[] var5 = new ItemStack[var4.getSize()];
+         System.arraycopy(this.bzJ, var2, var5, 0, var5.length);
+         var4.setContents(var5);
+         var2 += var5.length;
+      }
+   }
 }
-

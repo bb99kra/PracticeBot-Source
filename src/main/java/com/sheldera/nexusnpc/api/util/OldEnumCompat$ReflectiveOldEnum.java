@@ -1,92 +1,84 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.nexusnpc.api.util;
 
-import com.sheldera.nexusnpc.api.util.OldEnumCompat;
-import com.sheldera.nexusnpc.api.util.OldEnumCompat$Methods;
 import java.lang.reflect.Array;
 import java.util.function.Function;
 
 abstract class OldEnumCompat$ReflectiveOldEnum<T> {
-    private final T aLq;
-    private final OldEnumCompat$Methods aLr;
+   private final T aLq;
+   private final OldEnumCompat$Methods aLr;
 
-    OldEnumCompat$ReflectiveOldEnum(T t2, OldEnumCompat$Methods oldEnumCompat$Methods) {
-        this.aLq = t2;
-        this.aLr = oldEnumCompat$Methods;
-    }
+   OldEnumCompat$ReflectiveOldEnum(T var1, OldEnumCompat$Methods var2) {
+      this.aLq = (T)var1;
+      this.aLr = var2;
+   }
 
-    public boolean equals(Object object) {
-        try {
-            return OldEnumCompat.aLb.invoke(object);
-        }
-        catch (Throwable throwable) {
-            throwable.printStackTrace();
-            return false;
-        }
-    }
+   @Override
+   public boolean equals(Object var1) {
+      try {
+         return (boolean)OldEnumCompat.aLb.invoke((Object)var1);
+      } catch (Throwable var3) {
+         var3.printStackTrace();
+         return false;
+      }
+   }
 
-    public T oy() {
-        return this.aLq;
-    }
+   public T oy() {
+      return this.aLq;
+   }
 
-    public int hashCode() {
-        try {
-            return OldEnumCompat.aLc.invoke(this.aLq);
-        }
-        catch (Throwable throwable) {
-            throwable.printStackTrace();
-            return 0;
-        }
-    }
+   @Override
+   public int hashCode() {
+      try {
+         return (int)OldEnumCompat.aLc.invoke((Object)this.aLq);
+      } catch (Throwable var2) {
+         var2.printStackTrace();
+         return 0;
+      }
+   }
 
-    public String name() {
-        try {
-            return this.aLr.aLk.invoke(this.aLq);
-        }
-        catch (Throwable throwable) {
-            throwable.printStackTrace();
-            return null;
-        }
-    }
+   public String name() {
+      try {
+         return (String)this.aLr.aLk.invoke((Object)this.aLq);
+      } catch (Throwable var2) {
+         var2.printStackTrace();
+         return null;
+      }
+   }
 
-    public String toString() {
-        try {
-            return OldEnumCompat.aLd.invoke(this.aLq);
-        }
-        catch (Throwable throwable) {
-            throwable.printStackTrace();
-            return "";
-        }
-    }
+   @Override
+   public String toString() {
+      try {
+         return (String)OldEnumCompat.aLd.invoke((Object)this.aLq);
+      } catch (Throwable var2) {
+         var2.printStackTrace();
+         return "";
+      }
+   }
 
-    protected static <T> T a(String string, OldEnumCompat$Methods oldEnumCompat$Methods, Function<Object, T> function) {
-        try {
-            return function.apply(oldEnumCompat$Methods.aLl.invoke(string));
-        }
-        catch (IllegalArgumentException illegalArgumentException) {
-            throw illegalArgumentException;
-        }
-        catch (Throwable throwable) {
-            throwable.printStackTrace();
-            return null;
-        }
-    }
+   protected static <T> T a(String var0, OldEnumCompat$Methods var1, Function<Object, T> var2) {
+      try {
+         return (T)var2.apply((Object)var1.aLl.invoke((String)var0));
+      } catch (IllegalArgumentException var4) {
+         throw var4;
+      } catch (Throwable var5) {
+         var5.printStackTrace();
+         return null;
+      }
+   }
 
-    protected static <T> T[] a(OldEnumCompat$Methods oldEnumCompat$Methods, Function<Object, T> function) {
-        try {
-            Object[] objectArray = oldEnumCompat$Methods.aLm.invoke();
-            Object[] objectArray2 = (Object[])Array.newInstance(function.apply(objectArray[0]).getClass(), objectArray.length);
-            for (int i2 = 0; i2 < objectArray.length; ++i2) {
-                objectArray2[i2] = function.apply(objectArray[i2]);
-            }
-            return objectArray2;
-        }
-        catch (Throwable throwable) {
-            throwable.printStackTrace();
-            return null;
-        }
-    }
+   protected static <T> T[] a(OldEnumCompat$Methods var0, Function<Object, T> var1) {
+      try {
+         Object[] var2 = (Object[])var0.aLm.invoke();
+         Object[] var3 = (Object[])Array.newInstance(var1.apply(var2[0]).getClass(), var2.length);
+
+         for (int var4 = 0; var4 < var2.length; var4++) {
+            var3[var4] = var1.apply(var2[var4]);
+         }
+
+         return (T[])var3;
+      } catch (Throwable var5) {
+         var5.printStackTrace();
+         return null;
+      }
+   }
 }
-

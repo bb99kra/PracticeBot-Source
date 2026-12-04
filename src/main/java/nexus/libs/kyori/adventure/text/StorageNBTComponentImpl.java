@@ -1,128 +1,108 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.NotNull
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.kyori.adventure.text;
 
 import java.util.List;
 import java.util.Objects;
 import nexus.libs.kyori.adventure.internal.Internals;
 import nexus.libs.kyori.adventure.key.Key;
-import nexus.libs.kyori.adventure.text.Component;
-import nexus.libs.kyori.adventure.text.ComponentLike;
-import nexus.libs.kyori.adventure.text.NBTComponentImpl;
-import nexus.libs.kyori.adventure.text.StorageNBTComponent;
-import nexus.libs.kyori.adventure.text.StorageNBTComponent$Builder;
-import nexus.libs.kyori.adventure.text.StorageNBTComponentImpl$BuilderImpl;
 import nexus.libs.kyori.adventure.text.format.Style;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-final class StorageNBTComponentImpl
-extends NBTComponentImpl<StorageNBTComponent, StorageNBTComponent$Builder>
-implements StorageNBTComponent {
-    private final Key storage;
+final class StorageNBTComponentImpl extends NBTComponentImpl<StorageNBTComponent, StorageNBTComponent$Builder> implements StorageNBTComponent {
+   private final Key storage;
 
-    @NotNull
-    static StorageNBTComponent create(@NotNull List<? extends ComponentLike> list, @NotNull Style style, String string, boolean bl2, @Nullable ComponentLike componentLike, @NotNull Key key) {
-        return new StorageNBTComponentImpl(ComponentLike.asComponents(list, IS_NOT_EMPTY), Objects.requireNonNull(style, "style"), Objects.requireNonNull(string, "nbtPath"), bl2, ComponentLike.unbox(componentLike), Objects.requireNonNull(key, "storage"));
-    }
+   @NotNull
+   static StorageNBTComponent create(
+      @NotNull List<? extends ComponentLike> var0, @NotNull Style var1, String var2, boolean var3, @Nullable ComponentLike var4, @NotNull Key var5
+   ) {
+      return new StorageNBTComponentImpl(
+         ComponentLike.asComponents(var0, IS_NOT_EMPTY),
+         Objects.requireNonNull(var1, "style"),
+         Objects.requireNonNull(var2, "nbtPath"),
+         var3,
+         ComponentLike.unbox(var4),
+         Objects.requireNonNull(var5, "storage")
+      );
+   }
 
-    StorageNBTComponentImpl(@NotNull List<Component> list, @NotNull Style style, String string, boolean bl2, @Nullable Component component, Key key) {
-        super(list, style, string, bl2, component);
-        this.storage = key;
-    }
+   StorageNBTComponentImpl(@NotNull List<Component> var1, @NotNull Style var2, String var3, boolean var4, @Nullable Component var5, Key var6) {
+      super(var1, var2, var3, var4, var5);
+      this.storage = var6;
+   }
 
-    @Override
-    @NotNull
-    public StorageNBTComponent nbtPath(@NotNull String string) {
-        if (Objects.equals(this.nbtPath, string)) {
-            return this;
-        }
-        return StorageNBTComponentImpl.create(this.children, this.style, string, this.interpret, this.separator, this.storage);
-    }
+   @NotNull
+   public StorageNBTComponent nbtPath(@NotNull String var1) {
+      return (StorageNBTComponent)(Objects.equals(this.nbtPath, var1)
+         ? this
+         : create(this.children, this.style, var1, this.interpret, this.separator, this.storage));
+   }
 
-    @Override
-    @NotNull
-    public StorageNBTComponent interpret(boolean bl2) {
-        if (this.interpret == bl2) {
-            return this;
-        }
-        return StorageNBTComponentImpl.create(this.children, this.style, this.nbtPath, bl2, this.separator, this.storage);
-    }
+   @NotNull
+   public StorageNBTComponent interpret(boolean var1) {
+      return (StorageNBTComponent)(this.interpret == var1 ? this : create(this.children, this.style, this.nbtPath, var1, this.separator, this.storage));
+   }
 
-    @Override
-    @Nullable
-    public Component separator() {
-        return this.separator;
-    }
+   @Nullable
+   @Override
+   public Component separator() {
+      return this.separator;
+   }
 
-    @Override
-    @NotNull
-    public StorageNBTComponent separator(@Nullable ComponentLike componentLike) {
-        return StorageNBTComponentImpl.create(this.children, this.style, this.nbtPath, this.interpret, componentLike, this.storage);
-    }
+   @NotNull
+   public StorageNBTComponent separator(@Nullable ComponentLike var1) {
+      return create(this.children, this.style, this.nbtPath, this.interpret, var1, this.storage);
+   }
 
-    @Override
-    @NotNull
-    public Key storage() {
-        return this.storage;
-    }
+   @NotNull
+   @Override
+   public Key storage() {
+      return this.storage;
+   }
 
-    @Override
-    @NotNull
-    public StorageNBTComponent storage(@NotNull Key key) {
-        if (Objects.equals(this.storage, key)) {
-            return this;
-        }
-        return StorageNBTComponentImpl.create(this.children, this.style, this.nbtPath, this.interpret, this.separator, key);
-    }
+   @NotNull
+   @Override
+   public StorageNBTComponent storage(@NotNull Key var1) {
+      return (StorageNBTComponent)(Objects.equals(this.storage, var1)
+         ? this
+         : create(this.children, this.style, this.nbtPath, this.interpret, this.separator, var1));
+   }
 
-    @Override
-    @NotNull
-    public StorageNBTComponent children(@NotNull List<? extends ComponentLike> list) {
-        return StorageNBTComponentImpl.create(list, this.style, this.nbtPath, this.interpret, this.separator, this.storage);
-    }
+   @NotNull
+   public StorageNBTComponent children(@NotNull List<? extends ComponentLike> var1) {
+      return create(var1, this.style, this.nbtPath, this.interpret, this.separator, this.storage);
+   }
 
-    @Override
-    @NotNull
-    public StorageNBTComponent style(@NotNull Style style) {
-        return StorageNBTComponentImpl.create(this.children, style, this.nbtPath, this.interpret, this.separator, this.storage);
-    }
+   @NotNull
+   public StorageNBTComponent style(@NotNull Style var1) {
+      return create(this.children, var1, this.nbtPath, this.interpret, this.separator, this.storage);
+   }
 
-    @Override
-    public boolean equals(@Nullable Object object) {
-        if (this == object) {
-            return true;
-        }
-        if (!(object instanceof StorageNBTComponent)) {
-            return false;
-        }
-        if (!super.equals(object)) {
-            return false;
-        }
-        StorageNBTComponentImpl storageNBTComponentImpl = (StorageNBTComponentImpl)object;
-        return Objects.equals(this.storage, storageNBTComponentImpl.storage());
-    }
+   @Override
+   public boolean equals(@Nullable Object var1) {
+      if (this == var1) {
+         return true;
+      } else if (!(var1 instanceof StorageNBTComponent)) {
+         return false;
+      } else if (!super.equals(var1)) {
+         return false;
+      } else {
+         StorageNBTComponentImpl var2 = (StorageNBTComponentImpl)var1;
+         return Objects.equals(this.storage, var2.storage());
+      }
+   }
 
-    @Override
-    public int hashCode() {
-        int n2 = super.hashCode();
-        n2 = 31 * n2 + this.storage.hashCode();
-        return n2;
-    }
+   @Override
+   public int hashCode() {
+      int var1 = super.hashCode();
+      return 31 * var1 + this.storage.hashCode();
+   }
 
-    @Override
-    public String toString() {
-        return Internals.toString(this);
-    }
+   @Override
+   public String toString() {
+      return Internals.toString(this);
+   }
 
-    @Override
-    public StorageNBTComponent$Builder toBuilder() {
-        return new StorageNBTComponentImpl$BuilderImpl(this);
-    }
+   public StorageNBTComponent$Builder toBuilder() {
+      return new StorageNBTComponentImpl$BuilderImpl(this);
+   }
 }
-

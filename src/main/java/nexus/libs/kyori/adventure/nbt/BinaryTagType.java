@@ -1,11 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.ApiStatus$ScheduledForRemoval
- *  org.jetbrains.annotations.NotNull
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.kyori.adventure.nbt;
 
 import java.io.DataInput;
@@ -13,68 +5,63 @@ import java.io.DataOutput;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Predicate;
-import nexus.libs.kyori.adventure.nbt.BinaryTag;
-import nexus.libs.kyori.adventure.nbt.BinaryTagType$Impl;
-import nexus.libs.kyori.adventure.nbt.BinaryTagType$Impl$Numeric;
-import nexus.libs.kyori.adventure.nbt.BinaryTagType$Reader;
-import nexus.libs.kyori.adventure.nbt.BinaryTagType$Writer;
-import nexus.libs.kyori.adventure.nbt.NumberBinaryTag;
-import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import org.jetbrains.annotations.ApiStatus.ScheduledForRemoval;
 
-public abstract class BinaryTagType<T extends BinaryTag>
-implements Predicate<BinaryTagType<? extends BinaryTag>> {
-    private static final List<BinaryTagType<? extends BinaryTag>> TYPES = new ArrayList<BinaryTagType<? extends BinaryTag>>();
+public abstract class BinaryTagType<T extends BinaryTag> implements Predicate<BinaryTagType<? extends BinaryTag>> {
+   private static final List<BinaryTagType<? extends BinaryTag>> TYPES = new ArrayList<>();
 
-    public abstract byte id();
+   public abstract byte id();
 
-    abstract boolean numeric();
+   abstract boolean numeric();
 
-    @NotNull
-    public abstract T read(@NotNull DataInput var1);
+   @NotNull
+   public abstract T read(@NotNull DataInput var1);
 
-    public abstract void write(@NotNull T var1, @NotNull DataOutput var2);
+   public abstract void write(@NotNull T var1, @NotNull DataOutput var2);
 
-    static <T extends BinaryTag> void writeUntyped(BinaryTagType<? extends BinaryTag> binaryTagType, T t2, DataOutput dataOutput) {
-        binaryTagType.write(t2, dataOutput);
-    }
+   static <T extends BinaryTag> void writeUntyped(BinaryTagType<? extends BinaryTag> var0, T var1, DataOutput var2) {
+      var0.write(var1, var2);
+   }
 
-    @NotNull
-    static BinaryTagType<? extends BinaryTag> binaryTagType(byte by2) {
-        for (int i2 = 0; i2 < TYPES.size(); ++i2) {
-            BinaryTagType<? extends BinaryTag> binaryTagType = TYPES.get(i2);
-            if (binaryTagType.id() != by2) continue;
-            return binaryTagType;
-        }
-        throw new IllegalArgumentException(String.valueOf(by2));
-    }
+   @NotNull
+   static BinaryTagType<? extends BinaryTag> binaryTagType(byte var0) {
+      for (int var1 = 0; var1 < TYPES.size(); var1++) {
+         BinaryTagType var2 = TYPES.get(var1);
+         if (var2.id() == var0) {
+            return var2;
+         }
+      }
 
-    @Deprecated
-    @ApiStatus.ScheduledForRemoval(inVersion="5.0.0")
-    @NotNull
-    static BinaryTagType<? extends BinaryTag> of(byte by2) {
-        return BinaryTagType.binaryTagType(by2);
-    }
+      throw new IllegalArgumentException(String.valueOf((int)var0));
+   }
 
-    @NotNull
-    static <T extends BinaryTag> BinaryTagType<T> register(Class<T> clazz, byte by2, BinaryTagType$Reader<T> binaryTagType$Reader, @Nullable BinaryTagType$Writer<T> binaryTagType$Writer) {
-        return BinaryTagType.register(new BinaryTagType$Impl<T>(clazz, by2, binaryTagType$Reader, binaryTagType$Writer));
-    }
+   @Deprecated
+   @ScheduledForRemoval(
+      inVersion = "5.0.0"
+   )
+   @NotNull
+   static BinaryTagType<? extends BinaryTag> of(byte var0) {
+      return binaryTagType(var0);
+   }
 
-    @NotNull
-    static <T extends NumberBinaryTag> BinaryTagType<T> registerNumeric(Class<T> clazz, byte by2, BinaryTagType$Reader<T> binaryTagType$Reader, BinaryTagType$Writer<T> binaryTagType$Writer) {
-        return BinaryTagType.register(new BinaryTagType$Impl$Numeric<T>(clazz, by2, binaryTagType$Reader, binaryTagType$Writer));
-    }
+   @NotNull
+   static <T extends BinaryTag> BinaryTagType<T> register(Class<T> var0, byte var1, BinaryTagType$Reader<T> var2, @Nullable BinaryTagType$Writer<T> var3) {
+      return register(new BinaryTagType$Impl<>(var0, var1, var2, var3));
+   }
 
-    private static <T extends BinaryTag, Y extends BinaryTagType<T>> Y register(Y y2) {
-        TYPES.add(y2);
-        return y2;
-    }
+   @NotNull
+   static <T extends NumberBinaryTag> BinaryTagType<T> registerNumeric(Class<T> var0, byte var1, BinaryTagType$Reader<T> var2, BinaryTagType$Writer<T> var3) {
+      return register(new BinaryTagType$Impl$Numeric<>(var0, var1, var2, var3));
+   }
 
-    @Override
-    public boolean test(BinaryTagType<? extends BinaryTag> binaryTagType) {
-        return this == binaryTagType || this.numeric() && binaryTagType.numeric();
-    }
+   private static <T extends BinaryTag, Y extends BinaryTagType<T>> Y register(Y var0) {
+      TYPES.add(var0);
+      return (Y)var0;
+   }
+
+   public boolean test(BinaryTagType<? extends BinaryTag> var1) {
+      return this == var1 || this.numeric() && var1.numeric();
+   }
 }
-

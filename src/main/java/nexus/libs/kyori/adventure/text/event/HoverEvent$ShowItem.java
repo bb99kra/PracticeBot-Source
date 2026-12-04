@@ -1,192 +1,192 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.ApiStatus$ScheduledForRemoval
- *  org.jetbrains.annotations.NotNull
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.kyori.adventure.text.event;
 
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Map.Entry;
 import java.util.stream.Stream;
 import nexus.libs.kyori.adventure.internal.Internals;
 import nexus.libs.kyori.adventure.key.Key;
 import nexus.libs.kyori.adventure.key.Keyed;
 import nexus.libs.kyori.adventure.nbt.api.BinaryTagHolder;
-import nexus.libs.kyori.adventure.text.event.DataComponentValue;
-import nexus.libs.kyori.adventure.text.event.DataComponentValueConverterRegistry;
 import nexus.libs.kyori.examination.Examinable;
 import nexus.libs.kyori.examination.ExaminableProperty;
-import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import org.jetbrains.annotations.ApiStatus.ScheduledForRemoval;
 
-public final class HoverEvent$ShowItem
-implements Examinable {
-    private final Key item;
-    private final int count;
-    @Nullable
-    private final BinaryTagHolder nbt;
-    private final Map<Key, DataComponentValue> dataComponents;
+public final class HoverEvent$ShowItem implements Examinable {
+   private final Key item;
+   private final int count;
+   @Nullable
+   private final BinaryTagHolder nbt;
+   private final Map<Key, DataComponentValue> dataComponents;
 
-    @NotNull
-    public static HoverEvent$ShowItem showItem(@NotNull Key key, int n2) {
-        return HoverEvent$ShowItem.showItem((Keyed)key, n2, Collections.emptyMap());
-    }
+   @NotNull
+   public static HoverEvent$ShowItem showItem(@NotNull Key var0, int var1) {
+      return showItem(var0, var1, Collections.emptyMap());
+   }
 
-    @Deprecated
-    @ApiStatus.ScheduledForRemoval(inVersion="5.0.0")
-    @NotNull
-    public static HoverEvent$ShowItem of(@NotNull Key key, int n2) {
-        return HoverEvent$ShowItem.showItem((Keyed)key, n2, Collections.emptyMap());
-    }
+   @Deprecated
+   @ScheduledForRemoval(
+      inVersion = "5.0.0"
+   )
+   @NotNull
+   public static HoverEvent$ShowItem of(@NotNull Key var0, int var1) {
+      return showItem(var0, var1, Collections.emptyMap());
+   }
 
-    @NotNull
-    public static HoverEvent$ShowItem showItem(@NotNull Keyed keyed, int n2) {
-        return HoverEvent$ShowItem.showItem(keyed, n2, Collections.emptyMap());
-    }
+   @NotNull
+   public static HoverEvent$ShowItem showItem(@NotNull Keyed var0, int var1) {
+      return showItem(var0, var1, Collections.emptyMap());
+   }
 
-    @Deprecated
-    @ApiStatus.ScheduledForRemoval(inVersion="5.0.0")
-    @NotNull
-    public static HoverEvent$ShowItem of(@NotNull Keyed keyed, int n2) {
-        return HoverEvent$ShowItem.of(keyed, n2, null);
-    }
+   @Deprecated
+   @ScheduledForRemoval(
+      inVersion = "5.0.0"
+   )
+   @NotNull
+   public static HoverEvent$ShowItem of(@NotNull Keyed var0, int var1) {
+      return of(var0, var1, null);
+   }
 
-    @Deprecated
-    @NotNull
-    public static HoverEvent$ShowItem showItem(@NotNull Key key, int n2, @Nullable BinaryTagHolder binaryTagHolder) {
-        return new HoverEvent$ShowItem(Objects.requireNonNull(key, "item"), n2, binaryTagHolder, Collections.emptyMap());
-    }
+   @Deprecated
+   @NotNull
+   public static HoverEvent$ShowItem showItem(@NotNull Key var0, int var1, @Nullable BinaryTagHolder var2) {
+      return new HoverEvent$ShowItem(Objects.requireNonNull(var0, "item"), var1, var2, Collections.emptyMap());
+   }
 
-    @Deprecated
-    @ApiStatus.ScheduledForRemoval(inVersion="5.0.0")
-    @NotNull
-    public static HoverEvent$ShowItem of(@NotNull Key key, int n2, @Nullable BinaryTagHolder binaryTagHolder) {
-        return new HoverEvent$ShowItem(Objects.requireNonNull(key, "item"), n2, binaryTagHolder, Collections.emptyMap());
-    }
+   @Deprecated
+   @ScheduledForRemoval(
+      inVersion = "5.0.0"
+   )
+   @NotNull
+   public static HoverEvent$ShowItem of(@NotNull Key var0, int var1, @Nullable BinaryTagHolder var2) {
+      return new HoverEvent$ShowItem(Objects.requireNonNull(var0, "item"), var1, var2, Collections.emptyMap());
+   }
 
-    @Deprecated
-    @NotNull
-    public static HoverEvent$ShowItem showItem(@NotNull Keyed keyed, int n2, @Nullable BinaryTagHolder binaryTagHolder) {
-        return new HoverEvent$ShowItem(Objects.requireNonNull(keyed, "item").key(), n2, binaryTagHolder, Collections.emptyMap());
-    }
+   @Deprecated
+   @NotNull
+   public static HoverEvent$ShowItem showItem(@NotNull Keyed var0, int var1, @Nullable BinaryTagHolder var2) {
+      return new HoverEvent$ShowItem(Objects.requireNonNull(var0, "item").key(), var1, var2, Collections.emptyMap());
+   }
 
-    @Deprecated
-    @ApiStatus.ScheduledForRemoval(inVersion="5.0.0")
-    @NotNull
-    public static HoverEvent$ShowItem of(@NotNull Keyed keyed, int n2, @Nullable BinaryTagHolder binaryTagHolder) {
-        return new HoverEvent$ShowItem(Objects.requireNonNull(keyed, "item").key(), n2, binaryTagHolder, Collections.emptyMap());
-    }
+   @Deprecated
+   @ScheduledForRemoval(
+      inVersion = "5.0.0"
+   )
+   @NotNull
+   public static HoverEvent$ShowItem of(@NotNull Keyed var0, int var1, @Nullable BinaryTagHolder var2) {
+      return new HoverEvent$ShowItem(Objects.requireNonNull(var0, "item").key(), var1, var2, Collections.emptyMap());
+   }
 
-    @NotNull
-    public static HoverEvent$ShowItem showItem(@NotNull Keyed keyed, int n2, @NotNull Map<Key, ? extends DataComponentValue> map) {
-        return new HoverEvent$ShowItem(Objects.requireNonNull(keyed, "item").key(), n2, null, map);
-    }
+   @NotNull
+   public static HoverEvent$ShowItem showItem(@NotNull Keyed var0, int var1, @NotNull Map<Key, ? extends DataComponentValue> var2) {
+      return new HoverEvent$ShowItem(Objects.requireNonNull(var0, "item").key(), var1, null, var2);
+   }
 
-    private HoverEvent$ShowItem(@NotNull Key key, int n2, @Nullable BinaryTagHolder binaryTagHolder, @NotNull Map<Key, ? extends DataComponentValue> map) {
-        this.item = key;
-        this.count = n2;
-        this.nbt = binaryTagHolder;
-        this.dataComponents = Collections.unmodifiableMap(new HashMap<Key, DataComponentValue>(map));
-    }
+   private HoverEvent$ShowItem(@NotNull Key var1, int var2, @Nullable BinaryTagHolder var3, @NotNull Map<Key, ? extends DataComponentValue> var4) {
+      this.item = var1;
+      this.count = var2;
+      this.nbt = var3;
+      this.dataComponents = Collections.unmodifiableMap(new HashMap<>(var4));
+   }
 
-    @NotNull
-    public Key item() {
-        return this.item;
-    }
+   @NotNull
+   public Key item() {
+      return this.item;
+   }
 
-    @NotNull
-    public HoverEvent$ShowItem item(@NotNull Key key) {
-        if (Objects.requireNonNull(key, "item").equals(this.item)) {
-            return this;
-        }
-        return new HoverEvent$ShowItem(key, this.count, this.nbt, this.dataComponents);
-    }
+   @NotNull
+   public HoverEvent$ShowItem item(@NotNull Key var1) {
+      return Objects.requireNonNull(var1, "item").equals(this.item) ? this : new HoverEvent$ShowItem(var1, this.count, this.nbt, this.dataComponents);
+   }
 
-    public int count() {
-        return this.count;
-    }
+   public int count() {
+      return this.count;
+   }
 
-    @NotNull
-    public HoverEvent$ShowItem count(int n2) {
-        if (n2 == this.count) {
-            return this;
-        }
-        return new HoverEvent$ShowItem(this.item, n2, this.nbt, this.dataComponents);
-    }
+   @NotNull
+   public HoverEvent$ShowItem count(int var1) {
+      return var1 == this.count ? this : new HoverEvent$ShowItem(this.item, var1, this.nbt, this.dataComponents);
+   }
 
-    @Deprecated
-    @Nullable
-    public BinaryTagHolder nbt() {
-        return this.nbt;
-    }
+   @Deprecated
+   @Nullable
+   public BinaryTagHolder nbt() {
+      return this.nbt;
+   }
 
-    @Deprecated
-    @NotNull
-    public HoverEvent$ShowItem nbt(@Nullable BinaryTagHolder binaryTagHolder) {
-        if (Objects.equals(binaryTagHolder, this.nbt)) {
-            return this;
-        }
-        return new HoverEvent$ShowItem(this.item, this.count, binaryTagHolder, Collections.emptyMap());
-    }
+   @Deprecated
+   @NotNull
+   public HoverEvent$ShowItem nbt(@Nullable BinaryTagHolder var1) {
+      return Objects.equals(var1, this.nbt) ? this : new HoverEvent$ShowItem(this.item, this.count, var1, Collections.emptyMap());
+   }
 
-    @NotNull
-    public Map<Key, DataComponentValue> dataComponents() {
-        return this.dataComponents;
-    }
+   @NotNull
+   public Map<Key, DataComponentValue> dataComponents() {
+      return this.dataComponents;
+   }
 
-    @NotNull
-    public HoverEvent$ShowItem dataComponents(@NotNull Map<Key, DataComponentValue> map) {
-        if (Objects.equals(this.dataComponents, map)) {
-            return this;
-        }
-        return new HoverEvent$ShowItem(this.item, this.count, null, map.isEmpty() ? Collections.emptyMap() : Collections.unmodifiableMap(new HashMap<Key, DataComponentValue>(map)));
-    }
+   @NotNull
+   public HoverEvent$ShowItem dataComponents(@NotNull Map<Key, DataComponentValue> var1) {
+      return Objects.equals(this.dataComponents, var1)
+         ? this
+         : new HoverEvent$ShowItem(this.item, this.count, null, var1.isEmpty() ? Collections.emptyMap() : Collections.unmodifiableMap(new HashMap<>(var1)));
+   }
 
-    @NotNull
-    public <V extends DataComponentValue> Map<Key, V> dataComponentsAs(@NotNull Class<V> clazz) {
-        if (this.dataComponents.isEmpty()) {
-            return Collections.emptyMap();
-        }
-        HashMap<Key, V> hashMap = new HashMap<Key, V>(this.dataComponents.size());
-        for (Map.Entry<Key, DataComponentValue> entry : this.dataComponents.entrySet()) {
-            hashMap.put(entry.getKey(), DataComponentValueConverterRegistry.convert(clazz, entry.getKey(), entry.getValue()));
-        }
-        return Collections.unmodifiableMap(hashMap);
-    }
+   @NotNull
+   public <V extends DataComponentValue> Map<Key, V> dataComponentsAs(@NotNull Class<V> var1) {
+      if (this.dataComponents.isEmpty()) {
+         return Collections.emptyMap();
+      } else {
+         HashMap var2 = new HashMap(this.dataComponents.size());
 
-    public boolean equals(@Nullable Object object) {
-        if (this == object) {
-            return true;
-        }
-        if (object == null || this.getClass() != object.getClass()) {
-            return false;
-        }
-        HoverEvent$ShowItem hoverEvent$ShowItem = (HoverEvent$ShowItem)object;
-        return this.item.equals(hoverEvent$ShowItem.item) && this.count == hoverEvent$ShowItem.count && Objects.equals(this.nbt, hoverEvent$ShowItem.nbt) && Objects.equals(this.dataComponents, hoverEvent$ShowItem.dataComponents);
-    }
+         for (Entry var4 : this.dataComponents.entrySet()) {
+            var2.put((Key)var4.getKey(), DataComponentValueConverterRegistry.convert(var1, (Key)var4.getKey(), (DataComponentValue)var4.getValue()));
+         }
 
-    public int hashCode() {
-        int n2 = this.item.hashCode();
-        n2 = 31 * n2 + Integer.hashCode(this.count);
-        n2 = 31 * n2 + Objects.hashCode(this.nbt);
-        n2 = 31 * n2 + Objects.hashCode(this.dataComponents);
-        return n2;
-    }
+         return Collections.unmodifiableMap(var2);
+      }
+   }
 
-    @Override
-    @NotNull
-    public Stream<? extends ExaminableProperty> examinableProperties() {
-        return Stream.of(ExaminableProperty.of("item", this.item), ExaminableProperty.of("count", this.count), ExaminableProperty.of("nbt", this.nbt), ExaminableProperty.of("dataComponents", this.dataComponents));
-    }
+   @Override
+   public boolean equals(@Nullable Object var1) {
+      if (this == var1) {
+         return true;
+      } else if (var1 != null && this.getClass() == var1.getClass()) {
+         HoverEvent$ShowItem var2 = (HoverEvent$ShowItem)var1;
+         return this.item.equals(var2.item)
+            && this.count == var2.count
+            && Objects.equals(this.nbt, var2.nbt)
+            && Objects.equals(this.dataComponents, var2.dataComponents);
+      } else {
+         return false;
+      }
+   }
 
-    public String toString() {
-        return Internals.toString(this);
-    }
+   @Override
+   public int hashCode() {
+      int var1 = this.item.hashCode();
+      var1 = 31 * var1 + Integer.hashCode(this.count);
+      var1 = 31 * var1 + Objects.hashCode(this.nbt);
+      return 31 * var1 + Objects.hashCode(this.dataComponents);
+   }
+
+   @NotNull
+   @Override
+   public Stream<? extends ExaminableProperty> examinableProperties() {
+      return Stream.of(
+         ExaminableProperty.of("item", this.item),
+         ExaminableProperty.of("count", this.count),
+         ExaminableProperty.of("nbt", this.nbt),
+         ExaminableProperty.of("dataComponents", this.dataComponents)
+      );
+   }
+
+   @Override
+   public String toString() {
+      return Internals.toString(this);
+   }
 }
-

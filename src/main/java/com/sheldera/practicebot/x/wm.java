@@ -1,74 +1,68 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
 
-import com.sheldera.practicebot.x.wl;
-import com.sheldera.practicebot.x.wp;
 import java.util.Objects;
 
 public class wm {
-    private final wp dKx;
-    private wl dKy = wl.dKt;
+   private final wp dKx;
+   private wl dKy = wl.dKt;
 
-    public wm(wp wp2) {
-        this.dKx = Objects.requireNonNull(wp2, "adapter");
-    }
+   public wm(wp var1) {
+      this.dKx = Objects.requireNonNull(var1, "adapter");
+   }
 
-    public wl RU() {
-        return this.dKy;
-    }
+   public wl RU() {
+      return this.dKy;
+   }
 
-    public void b(wl wl2) {
-        this.dKy = Objects.requireNonNull(wl2, "level");
-    }
+   public void b(wl var1) {
+      this.dKy = Objects.requireNonNull(var1, "level");
+   }
 
-    private boolean c(wl wl2) {
-        return Objects.requireNonNull(wl2, "level").compareTo(this.dKy) >= 0;
-    }
+   private boolean c(wl var1) {
+      return Objects.requireNonNull(var1, "level").compareTo(this.dKy) >= 0;
+   }
 
-    public void a(wl wl2, String string) {
-        if (this.c(wl2)) {
-            this.dKx.a(wl2, string);
-        }
-    }
+   public void a(wl var1, String var2) {
+      if (this.c(var1)) {
+         this.dKx.a(var1, var2);
+      }
+   }
 
-    public void a(wl wl2, String string, Throwable throwable) {
-        if (this.c(wl2)) {
-            this.dKx.a(wl2, string, throwable);
-        }
-    }
+   public void a(wl var1, String var2, Throwable var3) {
+      if (this.c(var1)) {
+         this.dKx.a(var1, var2, var3);
+      }
+   }
 
-    public void fQ(String string) {
-        this.a(wl.dKs, string);
-    }
+   public void fQ(String var1) {
+      this.a(wl.dKs, var1);
+   }
 
-    public void c(String string, Throwable throwable) {
-        this.a(wl.dKs, string, throwable);
-    }
+   public void c(String var1, Throwable var2) {
+      this.a(wl.dKs, var1, var2);
+   }
 
-    public void fR(String string) {
-        this.a(wl.dKt, string);
-    }
+   public void fR(String var1) {
+      this.a(wl.dKt, var1);
+   }
 
-    public void d(String string, Throwable throwable) {
-        this.a(wl.dKt, string, throwable);
-    }
+   public void d(String var1, Throwable var2) {
+      this.a(wl.dKt, var1, var2);
+   }
 
-    public void eP(String string) {
-        this.a(wl.dKu, string);
-    }
+   public void eP(String var1) {
+      this.a(wl.dKu, var1);
+   }
 
-    public void e(String string, Throwable throwable) {
-        this.a(wl.dKu, string, throwable);
-    }
+   public void e(String var1, Throwable var2) {
+      this.a(wl.dKu, var1, var2);
+   }
 
-    public void fS(String string) {
-        this.a(wl.dKv, string);
-    }
+   public void fS(String var1) {
+      this.a(wl.dKv, var1);
+   }
 
-    public void f(String string, Throwable throwable) {
-        this.a(wl.dKv, string, throwable);
-    }
+   public void f(String var1, Throwable var2) {
+      this.a(wl.dKv, var1, var2);
+   }
 }
-

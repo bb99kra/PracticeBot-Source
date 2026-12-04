@@ -1,30 +1,24 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package nexus.libs.kyori.option.value;
 
 import nexus.libs.kyori.option.Option;
-import nexus.libs.kyori.option.value.ValueSources$EnvironmentVariable;
-import nexus.libs.kyori.option.value.ValueSources$SystemProperty;
 
 @FunctionalInterface
 public interface ValueSource {
-    public static ValueSource environmentVariable() {
-        return ValueSource.environmentVariable("");
-    }
+   static ValueSource environmentVariable() {
+      return environmentVariable("");
+   }
 
-    public static ValueSource environmentVariable(String string) {
-        return new ValueSources$EnvironmentVariable(string);
-    }
+   static ValueSource environmentVariable(String var0) {
+      return new ValueSources$EnvironmentVariable(var0);
+   }
 
-    public static ValueSource systemProperty() {
-        return ValueSource.systemProperty("");
-    }
+   static ValueSource systemProperty() {
+      return systemProperty("");
+   }
 
-    public static ValueSource systemProperty(String string) {
-        return new ValueSources$SystemProperty(string);
-    }
+   static ValueSource systemProperty(String var0) {
+      return new ValueSources$SystemProperty(var0);
+   }
 
-    public <T> T value(Option<T> var1);
+   <T> T value(Option<T> var1);
 }
-

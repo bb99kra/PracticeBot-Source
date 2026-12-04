@@ -1,27 +1,8 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.Location
- *  org.bukkit.util.BlockVector
- *  org.bukkit.util.Vector
- */
 package com.sheldera.nexusnpc.api.astar.pathfinder;
 
 import com.sheldera.nexusnpc.api.ai.NavigatorParameters;
 import com.sheldera.nexusnpc.api.astar.AStarNode;
 import com.sheldera.nexusnpc.api.astar.Plan;
-import com.sheldera.nexusnpc.api.astar.pathfinder.BlockExaminer;
-import com.sheldera.nexusnpc.api.astar.pathfinder.BlockExaminer$AdditionalNeighbourGenerator;
-import com.sheldera.nexusnpc.api.astar.pathfinder.BlockExaminer$PassableState;
-import com.sheldera.nexusnpc.api.astar.pathfinder.BlockExaminer$ReplacementNeighbourGenerator;
-import com.sheldera.nexusnpc.api.astar.pathfinder.BlockExaminer$StandableState;
-import com.sheldera.nexusnpc.api.astar.pathfinder.BlockSource;
-import com.sheldera.nexusnpc.api.astar.pathfinder.Path;
-import com.sheldera.nexusnpc.api.astar.pathfinder.PathPoint;
-import com.sheldera.nexusnpc.api.astar.pathfinder.PathPoint$PathCallback;
-import com.sheldera.nexusnpc.api.astar.pathfinder.VectorGoal;
-import com.sheldera.nexusnpc.api.astar.pathfinder.VectorNode$PathInfo;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -29,197 +10,223 @@ import org.bukkit.Location;
 import org.bukkit.util.BlockVector;
 import org.bukkit.util.Vector;
 
-public class VectorNode
-extends AStarNode
-implements PathPoint {
-    private float awa = -1.0f;
-    List<PathPoint$PathCallback> aoP;
-    private final VectorNode$PathInfo awb;
-    Vector awc;
-    Vector awd;
-    List<Vector> awe;
-    private static final float awf = 1.01f;
+public class VectorNode extends AStarNode implements PathPoint {
+   private float awa = -1.0F;
+   List<PathPoint$PathCallback> aoP;
+   private final VectorNode$PathInfo awb;
+   Vector awc;
+   Vector awd;
+   List<Vector> awe;
+   private static final float awf = 1.01F;
 
-    public VectorNode(VectorGoal vectorGoal, Location location, BlockSource blockSource, NavigatorParameters navigatorParameters) {
-        this(null, (Vector)new BlockVector(location.getBlockX(), location.getBlockY(), location.getBlockZ()), new VectorNode$PathInfo(blockSource, navigatorParameters, vectorGoal));
-    }
+   public VectorNode(VectorGoal var1, Location var2, BlockSource var3, NavigatorParameters var4) {
+      this(null, new BlockVector(var2.getBlockX(), var2.getBlockY(), var2.getBlockZ()), new VectorNode$PathInfo(var3, var4, var1));
+   }
 
-    public VectorNode(VectorNode vectorNode, Vector vector, VectorNode$PathInfo vectorNode$PathInfo) {
-        super(vectorNode);
-        this.awc = vector;
-        this.awb = vectorNode$PathInfo;
-    }
+   public VectorNode(VectorNode var1, Vector var2, VectorNode$PathInfo var3) {
+      super(var1);
+      this.awc = var2;
+      this.awb = var3;
+   }
 
-    @Override
-    public void a(PathPoint$PathCallback pathPoint$PathCallback) {
-        if (this.aoP == null) {
-            this.aoP = new ArrayList<PathPoint$PathCallback>();
-        }
-        this.aoP.add(pathPoint$PathCallback);
-    }
+   @Override
+   public void a(PathPoint$PathCallback var1) {
+      if (this.aoP == null) {
+         this.aoP = new ArrayList<>();
+      }
 
-    @Override
-    public Plan jS() {
-        return new Path(this.jW(), this.awb.awh.kg());
-    }
+      this.aoP.add(var1);
+   }
 
-    public VectorNode s(int n2, int n3, int n4) {
-        return new VectorNode(this, (Vector)new BlockVector(n2, n3, n4), this.awb);
-    }
+   @Override
+   public Plan jS() {
+      return new Path(this.jW(), this.awb.awh.kg());
+   }
 
-    @Override
-    public PathPoint a(int n2, int n3, int n4, float f2) {
-        VectorNode vectorNode = this.s(n2, n3, n4);
-        vectorNode.awa = vectorNode.kh() + f2;
-        return vectorNode;
-    }
+   public VectorNode s(int var1, int var2, int var3) {
+      return new VectorNode(this, new BlockVector(var1, var2, var3), this.awb);
+   }
 
-    public float g(Vector vector) {
-        int n2 = Math.abs(this.awc.getBlockX() - vector.getBlockX());
-        int n3 = Math.abs(this.awc.getBlockY() - vector.getBlockY());
-        int n4 = Math.abs(this.awc.getBlockZ() - vector.getBlockZ());
-        return Math.max(n2, Math.max(n3, n4));
-    }
+   @Override
+   public PathPoint a(int var1, int var2, int var3, float var4) {
+      VectorNode var5 = this.s(var1, var2, var3);
+      var5.awa = var5.kh() + var4;
+      return var5;
+   }
 
-    public float e(VectorNode vectorNode) {
-        return this.g(vectorNode.awc);
-    }
+   public float g(Vector var1) {
+      int var2 = Math.abs(this.awc.getBlockX() - var1.getBlockX());
+      int var3 = Math.abs(this.awc.getBlockY() - var1.getBlockY());
+      int var4 = Math.abs(this.awc.getBlockZ() - var1.getBlockZ());
+      return Math.max(var2, Math.max(var3, var4));
+   }
 
-    @Override
-    public boolean equals(Object object) {
-        if (this == object) {
-            return true;
-        }
-        if (object == null || this.getClass() != object.getClass()) {
-            return false;
-        }
-        VectorNode vectorNode = (VectorNode)object;
-        return Objects.equals(this.awc, vectorNode.awc);
-    }
+   public float e(VectorNode var1) {
+      return this.g(var1.awc);
+   }
 
-    private float kh() {
-        if (this.awa == -1.0f) {
-            this.awa = 0.0f;
-            for (BlockExaminer blockExaminer : this.awb.awi.iZ()) {
-                this.awa += blockExaminer.b(this.awb.awg, this);
-            }
-        }
-        return this.awa;
-    }
+   @Override
+   public boolean equals(Object var1) {
+      if (this == var1) {
+         return true;
+      } else if (var1 != null && this.getClass() == var1.getClass()) {
+         VectorNode var2 = (VectorNode)var1;
+         return Objects.equals(this.awc, var2.awc);
+      } else {
+         return false;
+      }
+   }
 
-    @Override
-    public Vector kb() {
-        return this.awb.awh.kg();
-    }
+   private float kh() {
+      if (this.awa == -1.0F) {
+         this.awa = 0.0F;
 
-    @Override
-    public Iterable<AStarNode> jT() {
-        List<PathPoint> list = null;
-        for (BlockExaminer blockExaminer : this.awb.awi.iZ()) {
-            if (!(blockExaminer instanceof BlockExaminer$ReplacementNeighbourGenerator)) continue;
-            list = ((BlockExaminer$ReplacementNeighbourGenerator)blockExaminer).d(this.awb.awg, this);
+         for (BlockExaminer var4 : this.awb.awi.iZ()) {
+            this.awa = this.awa + var4.b(this.awb.awg, this);
+         }
+      }
+
+      return this.awa;
+   }
+
+   @Override
+   public Vector kb() {
+      return this.awb.awh.kg();
+   }
+
+   @Override
+   public Iterable<AStarNode> jT() {
+      List var1 = null;
+
+      for (BlockExaminer var5 : this.awb.awi.iZ()) {
+         if (var5 instanceof BlockExaminer$ReplacementNeighbourGenerator) {
+            var1 = ((BlockExaminer$ReplacementNeighbourGenerator)var5).d(this.awb.awg, this);
             break;
-        }
-        if (list == null) {
-            list = this.d(this.awb.awg, this);
-        }
-        for (BlockExaminer blockExaminer : this.awb.awi.iZ()) {
-            if (!(blockExaminer instanceof BlockExaminer$AdditionalNeighbourGenerator)) continue;
-            ((BlockExaminer$AdditionalNeighbourGenerator)blockExaminer).a(this.awb.awg, this, list);
-        }
-        ArrayList arrayList = new ArrayList(list.size());
-        for (PathPoint pathPoint : list) {
-            if (!this.a(pathPoint)) continue;
-            arrayList.add((AStarNode)((Object)pathPoint));
-        }
-        return arrayList;
-    }
+         }
+      }
 
-    public List<PathPoint> d(BlockSource blockSource, PathPoint pathPoint) {
-        return this.a(blockSource, pathPoint, true);
-    }
+      if (var1 == null) {
+         var1 = this.d(this.awb.awg, this);
+      }
 
-    public List<PathPoint> a(BlockSource blockSource, PathPoint pathPoint, boolean bl2) {
-        ArrayList<PathPoint> arrayList = new ArrayList<PathPoint>(26);
-        for (int i2 = -1; i2 <= 1; ++i2) {
-            for (int i3 = -1; i3 <= 1; ++i3) {
-                int n2 = this.awc.getBlockY() + i3;
-                if (!blockSource.B(n2)) continue;
-                for (int i4 = -1; i4 <= 1; ++i4) {
-                    if (i2 == 0 && i3 == 0 && i4 == 0 || bl2 && i2 != 0 && i4 != 0 && (!this.a(pathPoint.r(this.awc.getBlockX() + i2, n2, this.awc.getBlockZ())) || !this.a(pathPoint.r(this.awc.getBlockX(), n2, this.awc.getBlockZ() + i4)))) continue;
-                    arrayList.add(pathPoint.r(this.awc.getBlockX() + i2, n2, this.awc.getBlockZ() + i4));
-                }
+      for (BlockExaminer var12 : this.awb.awi.iZ()) {
+         if (var12 instanceof BlockExaminer$AdditionalNeighbourGenerator) {
+            ((BlockExaminer$AdditionalNeighbourGenerator)var12).a(this.awb.awg, this, var1);
+         }
+      }
+
+      ArrayList var7 = new ArrayList(var1.size());
+
+      for (PathPoint var11 : var1) {
+         if (this.a(var11)) {
+            var7.add((AStarNode)var11);
+         }
+      }
+
+      return var7;
+   }
+
+   public List<PathPoint> d(BlockSource var1, PathPoint var2) {
+      return this.a(var1, var2, true);
+   }
+
+   public List<PathPoint> a(BlockSource var1, PathPoint var2, boolean var3) {
+      ArrayList var4 = new ArrayList(26);
+
+      for (int var5 = -1; var5 <= 1; var5++) {
+         for (int var6 = -1; var6 <= 1; var6++) {
+            int var7 = this.awc.getBlockY() + var6;
+            if (var1.B(var7)) {
+               for (int var8 = -1; var8 <= 1; var8++) {
+                  if ((var5 != 0 || var6 != 0 || var8 != 0)
+                     && (
+                        !var3
+                           || var5 == 0
+                           || var8 == 0
+                           || this.a(var2.r(this.awc.getBlockX() + var5, var7, this.awc.getBlockZ()))
+                              && this.a(var2.r(this.awc.getBlockX(), var7, this.awc.getBlockZ() + var8))
+                     )) {
+                     var4.add(var2.r(this.awc.getBlockX() + var5, var7, this.awc.getBlockZ() + var8));
+                  }
+               }
             }
-        }
-        return arrayList;
-    }
+         }
+      }
 
-    @Override
-    public PathPoint kc() {
-        return (PathPoint)((Object)this.jU());
-    }
+      return var4;
+   }
 
-    @Override
-    public List<Vector> kd() {
-        return this.awe;
-    }
+   @Override
+   public PathPoint kc() {
+      return (PathPoint)this.jU();
+   }
 
-    @Override
-    public Vector ke() {
-        if (this.awd == null) {
-            this.awd = this.awc.clone();
-        }
-        return this.awd.setX(this.awc.getBlockX()).setY(this.awc.getBlockY()).setZ(this.awc.getBlockZ());
-    }
+   @Override
+   public List<Vector> kd() {
+      return this.awe;
+   }
 
-    @Override
-    public int hashCode() {
-        return 31 + (this.awc == null ? 0 : this.awc.hashCode());
-    }
+   @Override
+   public Vector ke() {
+      if (this.awd == null) {
+         this.awd = this.awc.clone();
+      }
 
-    public float h(Vector vector) {
-        return (this.g(vector) + this.kh()) * 1.01f;
-    }
+      return this.awd.setX(this.awc.getBlockX()).setY(this.awc.getBlockY()).setZ(this.awc.getBlockZ());
+   }
 
-    private boolean a(PathPoint pathPoint) {
-        boolean bl2 = false;
-        BlockExaminer blockExaminer = null;
-        for (BlockExaminer blockExaminer2 : this.awb.awi.iZ()) {
-            BlockExaminer$StandableState object = blockExaminer2.a(this.awb.awg, pathPoint);
-            if (object != BlockExaminer$StandableState.STANDABLE) continue;
-            bl2 = true;
-            if (blockExaminer2.c(this.awb.awg, pathPoint) == BlockExaminer$PassableState.PASSABLE) {
-                return true;
+   @Override
+   public int hashCode() {
+      return 31 + (this.awc == null ? 0 : this.awc.hashCode());
+   }
+
+   public float h(Vector var1) {
+      return (this.g(var1) + this.kh()) * 1.01F;
+   }
+
+   private boolean a(PathPoint var1) {
+      boolean var2 = false;
+      BlockExaminer var3 = null;
+
+      for (BlockExaminer var7 : this.awb.awi.iZ()) {
+         BlockExaminer$StandableState var8 = var7.a(this.awb.awg, var1);
+         if (var8 == BlockExaminer$StandableState.STANDABLE) {
+            var2 = true;
+            if (var7.c(this.awb.awg, var1) == BlockExaminer$PassableState.PASSABLE) {
+               return true;
             }
-            blockExaminer = blockExaminer2;
+
+            var3 = var7;
             break;
-        }
-        if (!bl2) {
-            return false;
-        }
-        boolean bl3 = false;
-        for (BlockExaminer blockExaminer2 : this.awb.awi.iZ()) {
-            BlockExaminer$PassableState blockExaminer$PassableState;
-            if (blockExaminer2 == blockExaminer || (blockExaminer$PassableState = blockExaminer2.c(this.awb.awg, pathPoint)) != BlockExaminer$PassableState.PASSABLE) continue;
-            bl3 = true;
-            break;
-        }
-        return bl3;
-    }
+         }
+      }
 
-    @Override
-    public void g(List<Vector> list) {
-        this.awe = list;
-    }
+      if (!var2) {
+         return false;
+      } else {
+         boolean var10 = false;
 
-    @Override
-    public void f(Vector vector) {
-        this.awc = vector;
-    }
+         for (BlockExaminer var14 : this.awb.awi.iZ()) {
+            if (var14 != var3) {
+               BlockExaminer$PassableState var9 = var14.c(this.awb.awg, var1);
+               if (var9 == BlockExaminer$PassableState.PASSABLE) {
+                  var10 = true;
+                  break;
+               }
+            }
+         }
 
-    @Override
-    public /* synthetic */ PathPoint r(int n2, int n3, int n4) {
-        return this.s(n2, n3, n4);
-    }
+         return var10;
+      }
+   }
+
+   @Override
+   public void g(List<Vector> var1) {
+      this.awe = var1;
+   }
+
+   @Override
+   public void f(Vector var1) {
+      this.awc = var1;
+   }
 }
-

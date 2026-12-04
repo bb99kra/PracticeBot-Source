@@ -1,10 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.NotNull
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.megavex.scoreboardlibrary.api.noop;
 
 import java.util.HashMap;
@@ -18,76 +11,74 @@ import nexus.libs.megavex.scoreboardlibrary.api.objective.ScoreboardObjective;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-public class NoopScoreboardObjective
-implements ScoreboardObjective {
-    private final Map<String, ObjectiveScore> scores = new HashMap<String, ObjectiveScore>();
-    private Component value = Component.empty();
-    private ObjectiveRenderType renderType;
-    private ScoreFormat defaultScoreFormat;
+public class NoopScoreboardObjective implements ScoreboardObjective {
+   private final Map<String, ObjectiveScore> scores = new HashMap<>();
+   private Component value = Component.empty();
+   private ObjectiveRenderType renderType;
+   private ScoreFormat defaultScoreFormat;
 
-    @Override
-    @NotNull
-    public Component value() {
-        return this.value;
-    }
+   @NotNull
+   @Override
+   public Component value() {
+      return this.value;
+   }
 
-    @Override
-    @NotNull
-    public ScoreboardObjective value(@NotNull ComponentLike componentLike) {
-        this.value = componentLike.asComponent();
-        return this;
-    }
+   @NotNull
+   @Override
+   public ScoreboardObjective value(@NotNull ComponentLike var1) {
+      this.value = var1.asComponent();
+      return this;
+   }
 
-    @Override
-    @NotNull
-    public ObjectiveRenderType renderType() {
-        return this.renderType;
-    }
+   @NotNull
+   @Override
+   public ObjectiveRenderType renderType() {
+      return this.renderType;
+   }
 
-    @Override
-    @NotNull
-    public ScoreboardObjective renderType(@NotNull ObjectiveRenderType objectiveRenderType) {
-        this.renderType = objectiveRenderType;
-        return this;
-    }
+   @NotNull
+   @Override
+   public ScoreboardObjective renderType(@NotNull ObjectiveRenderType var1) {
+      this.renderType = var1;
+      return this;
+   }
 
-    @Override
-    @Nullable
-    public ScoreFormat defaultScoreFormat() {
-        return this.defaultScoreFormat;
-    }
+   @Nullable
+   @Override
+   public ScoreFormat defaultScoreFormat() {
+      return this.defaultScoreFormat;
+   }
 
-    @Override
-    public void defaultScoreFormat(@Nullable ScoreFormat scoreFormat) {
-        this.defaultScoreFormat = scoreFormat;
-    }
+   @Override
+   public void defaultScoreFormat(@Nullable ScoreFormat var1) {
+      this.defaultScoreFormat = var1;
+   }
 
-    @Override
-    public void refreshProperties() {
-    }
+   @Override
+   public void refreshProperties() {
+   }
 
-    @Override
-    @Nullable
-    public ObjectiveScore scoreInfo(@NotNull String string) {
-        return this.scores.get(string);
-    }
+   @Nullable
+   @Override
+   public ObjectiveScore scoreInfo(@NotNull String var1) {
+      return this.scores.get(var1);
+   }
 
-    @Override
-    @NotNull
-    public ScoreboardObjective score(@NotNull String string, ObjectiveScore objectiveScore) {
-        this.scores.put(string, objectiveScore);
-        return this;
-    }
+   @NotNull
+   @Override
+   public ScoreboardObjective score(@NotNull String var1, ObjectiveScore var2) {
+      this.scores.put(var1, var2);
+      return this;
+   }
 
-    @Override
-    @NotNull
-    public ScoreboardObjective removeScore(@NotNull String string) {
-        this.scores.remove(string);
-        return this;
-    }
+   @NotNull
+   @Override
+   public ScoreboardObjective removeScore(@NotNull String var1) {
+      this.scores.remove(var1);
+      return this;
+   }
 
-    @Override
-    public void refreshScore(@NotNull String string) {
-    }
+   @Override
+   public void refreshScore(@NotNull String var1) {
+   }
 }
-

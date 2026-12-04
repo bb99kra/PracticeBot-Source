@@ -1,35 +1,29 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
 
-import com.sheldera.practicebot.x.ud;
-
 public final class ui {
-    private final ud doC;
+   private final ud doC;
 
-    ui(ud ud2) {
-        this.doC = ud2;
-    }
+   ui(ud var1) {
+      this.doC = var1;
+   }
 
-    public <T> T get(Object object) {
-        return (T)this.doC.NU().dataGet(this.doC, object);
-    }
+   public <T> T get(Object var1) {
+      return (T)this.doC.NU().dataGet(this.doC, var1);
+   }
 
-    public boolean ba(Object object) {
-        return this.doC.NU().dataHas(this.doC, object);
-    }
+   public boolean ba(Object var1) {
+      return this.doC.NU().dataHas(this.doC, var1);
+   }
 
-    public void bb(Object object) {
-        this.doC.NU().dataRemove(this.doC, object);
-    }
+   public void bb(Object var1) {
+      this.doC.NU().dataRemove(this.doC, var1);
+   }
 
-    public void set(Object object, Object object2) {
-        this.doC.NU().dataSet(this.doC, object, object2, false);
-    }
+   public void set(Object var1, Object var2) {
+      this.doC.NU().dataSet(this.doC, var1, var2, false);
+   }
 
-    public void b(Object object, Object object2) {
-        this.doC.NU().dataSet(this.doC, object, object2, true);
-    }
+   public void b(Object var1, Object var2) {
+      this.doC.NU().dataSet(this.doC, var1, var2, true);
+   }
 }
-

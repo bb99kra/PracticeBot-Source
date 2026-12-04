@@ -1,34 +1,12 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.google.common.collect.Iterables
- *  org.bukkit.Bukkit
- *  org.bukkit.GameMode
- *  org.bukkit.Location
- *  org.bukkit.World
- *  org.bukkit.entity.Entity
- *  org.bukkit.entity.Player
- *  org.bukkit.event.player.PlayerJoinEvent
- *  org.bukkit.event.player.PlayerQuitEvent
- *  org.bukkit.event.world.WorldUnloadEvent
- *  org.bukkit.potion.PotionEffectType
- */
 package com.sheldera.nexusnpc.api;
 
 import com.google.common.collect.Iterables;
-import com.sheldera.nexusnpc.api.LocationLookup$PerPlayerMetadata;
-import com.sheldera.nexusnpc.api.LocationLookup$PositionSnapshot;
-import com.sheldera.nexusnpc.api.LocationLookup$TreeFactory;
-import com.sheldera.nexusnpc.api.LocationLookup$TreeFactory$Node;
-import com.sheldera.nexusnpc.api.NexusCoreAPI;
 import com.sheldera.nexusnpc.api.npc.NPC;
 import com.sheldera.nexusnpc.api.npc.NPC$Metadata;
 import com.sheldera.nexusnpc.api.npc.NPCRegistry;
 import com.sheldera.nexusnpc.api.util.SpigotUtil;
 import com.sheldera.nexusnpc.api.util.schedulers.SchedulerRunnable;
 import com.sheldera.practicebot.x.ai;
-import com.sheldera.practicebot.x.nL;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
@@ -52,320 +30,324 @@ import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.event.world.WorldUnloadEvent;
 import org.bukkit.potion.PotionEffectType;
 
-public class LocationLookup
-extends SchedulerRunnable {
-    private final Map<String, LocationLookup$PerPlayerMetadata<?>> anI = new ConcurrentHashMap();
-    private final Map<UUID, Entity> anJ = new ConcurrentHashMap<UUID, Entity>();
-    private final Map<UUID, Entity> anK = new ConcurrentHashMap<UUID, Entity>();
-    private Future<Map<UUID, ai<NPC>>> anL = null;
-    private final Map<UUID, LocationLookup$PositionSnapshot<NPC>> anM = new ConcurrentHashMap<UUID, LocationLookup$PositionSnapshot<NPC>>();
-    private volatile Map<UUID, ai<NPC>> anN = new ConcurrentHashMap<UUID, ai<NPC>>();
-    private int anO;
-    private Future<Map<UUID, ai<Player>>> anP = null;
-    private final Map<UUID, LocationLookup$PositionSnapshot<Player>> anQ = new ConcurrentHashMap<UUID, LocationLookup$PositionSnapshot<Player>>();
-    private final NPCRegistry anR;
-    private volatile Map<UUID, ai<Player>> anS = new ConcurrentHashMap<UUID, ai<Player>>();
-    private static boolean anT;
-    private static final /* synthetic */ String anU;
+public class LocationLookup extends SchedulerRunnable {
+   private final Map<String, LocationLookup$PerPlayerMetadata<?>> anI = new ConcurrentHashMap<>();
+   private final Map<UUID, Entity> anJ = new ConcurrentHashMap<>();
+   private final Map<UUID, Entity> anK = new ConcurrentHashMap<>();
+   private Future<Map<UUID, ai<NPC>>> anL = null;
+   private final Map<UUID, LocationLookup$PositionSnapshot<NPC>> anM = new ConcurrentHashMap<>();
+   private volatile Map<UUID, ai<NPC>> anN = new ConcurrentHashMap<>();
+   private int anO;
+   private Future<Map<UUID, ai<Player>>> anP = null;
+   private final Map<UUID, LocationLookup$PositionSnapshot<Player>> anQ = new ConcurrentHashMap<>();
+   private final NPCRegistry anR;
+   private volatile Map<UUID, ai<Player>> anS = new ConcurrentHashMap<>();
+   private static boolean anT = true;
 
-    public LocationLookup() {
-        this(NexusCoreAPI.il());
-    }
+   public LocationLookup() {
+      this(NexusCoreAPI.il());
+   }
 
-    public LocationLookup(NPCRegistry nPCRegistry) {
-        this.anR = nPCRegistry;
-    }
+   public LocationLookup(NPCRegistry var1) {
+      this.anR = var1;
+   }
 
-    private Iterable<Player> a(Entity entity, Iterable<Player> iterable) {
-        Player player = entity instanceof Player ? (Player)entity : null;
-        return Iterables.filter(iterable, player2 -> {
-            boolean bl2 = true;
+   private Iterable<Player> a(Entity var1, Iterable<Player> var2) {
+      Player var3 = var1 instanceof Player ? (Player)var1 : null;
+      return Iterables.filter(
+         var2,
+         var2x -> {
+            boolean var3x = true;
             if (anT) {
-                try {
-                    bl2 = player2.canSee(entity);
-                }
-                catch (NoSuchMethodError noSuchMethodError) {
-                    anT = false;
-                    if (player != null) {
-                        bl2 = player2.canSee(player);
-                    }
-                }
-            } else if (player != null) {
-                bl2 = player2.canSee(player);
+               try {
+                  var3x = var2x.canSee(var1);
+               } catch (NoSuchMethodError var5) {
+                  anT = false;
+                  if (var3 != null) {
+                     var3x = var2x.canSee(var3);
+                  }
+               }
+            } else if (var3 != null) {
+               var3x = var2x.canSee(var3);
             }
-            return player2.getWorld() == entity.getWorld() && bl2 && !player2.hasPotionEffect(PotionEffectType.INVISIBILITY) && player2.getGameMode() != GameMode.SPECTATOR;
-        });
-    }
 
-    public LocationLookup$PerPlayerMetadata<?> bl(String string) {
-        return this.anI.get(string);
-    }
+            return var2x.getWorld() == var1.getWorld()
+               && var3x
+               && !var2x.hasPotionEffect(PotionEffectType.INVISIBILITY)
+               && var2x.getGameMode() != GameMode.SPECTATOR;
+         }
+      );
+   }
 
-    public Iterable<NPC> a(Location location, double d2) {
-        ai<NPC> ai2 = this.anN.get(location.getWorld().getUID());
-        if (ai2 == null) {
-            return Collections.emptyList();
-        }
-        return () -> ai2.a(d2, location.getX(), location.getY(), location.getZ());
-    }
+   public LocationLookup$PerPlayerMetadata<?> bl(String var1) {
+      return this.anI.get(var1);
+   }
 
-    public Iterable<NPC> x(NPC nPC) {
-        return this.a(nPC.nr(), (double)nPC.mU().a(NPC$Metadata.TRACKING_RANGE, 64).intValue());
-    }
+   public Iterable<NPC> a(Location var1, double var2) {
+      ai var4 = this.anN.get(var1.getWorld().getUID());
+      return (Iterable<NPC>)(var4 == null ? Collections.emptyList() : () -> var4.a(var2, var1.getX(), var1.getY(), var1.getZ()));
+   }
 
-    public Iterable<NPC> a(World world, double[] dArray, double[] dArray2) {
-        ai<NPC> ai2 = this.anN.get(world.getUID());
-        if (ai2 == null) {
-            return Collections.emptyList();
-        }
-        return () -> ai2.a(dArray, dArray2);
-    }
+   public Iterable<NPC> x(NPC var1) {
+      return this.a(var1.nr(), (double)var1.mU().a(NPC$Metadata.TRACKING_RANGE, 64).intValue());
+   }
 
-    public Iterable<Player> b(Location location, double d2) {
-        ai<Player> ai2 = this.anS.get(location.getWorld().getUID());
-        if (ai2 == null) {
-            return Collections.emptyList();
-        }
-        return () -> ai2.a(d2, location.getX(), location.getY(), location.getZ());
-    }
+   public Iterable<NPC> a(World var1, double[] var2, double[] var3) {
+      ai var4 = this.anN.get(var1.getUID());
+      return (Iterable<NPC>)(var4 == null ? Collections.emptyList() : () -> var4.a(var2, var3));
+   }
 
-    public Iterable<Player> y(NPC nPC) {
-        return this.b(nPC.nr(), (double)nPC.mU().a(NPC$Metadata.TRACKING_RANGE, 64).intValue());
-    }
+   public Iterable<Player> b(Location var1, double var2) {
+      ai var4 = this.anS.get(var1.getWorld().getUID());
+      return (Iterable<Player>)(var4 == null ? Collections.emptyList() : () -> var4.a(var2, var1.getX(), var1.getY(), var1.getZ()));
+   }
 
-    public Iterable<Player> b(World world, double[] dArray, double[] dArray2) {
-        ai<Player> ai2 = this.anS.get(world.getUID());
-        if (ai2 == null) {
-            return Collections.emptyList();
-        }
-        return () -> ai2.a(dArray, dArray2);
-    }
+   public Iterable<Player> y(NPC var1) {
+      return this.b(var1.nr(), var1.mU().a(NPC$Metadata.TRACKING_RANGE, 64).intValue());
+   }
 
-    public Iterable<Player> a(Entity entity, double d2) {
-        return this.a(entity, entity.getLocation(), d2);
-    }
+   public Iterable<Player> b(World var1, double[] var2, double[] var3) {
+      ai var4 = this.anS.get(var1.getUID());
+      return (Iterable<Player>)(var4 == null ? Collections.emptyList() : () -> var4.a(var2, var3));
+   }
 
-    public Iterable<Player> a(Entity entity, double[] dArray, double[] dArray2) {
-        return this.a(entity, this.b(entity.getWorld(), dArray, dArray2));
-    }
+   public Iterable<Player> a(Entity var1, double var2) {
+      return this.a(var1, var1.getLocation(), var2);
+   }
 
-    public Iterable<Player> a(Entity entity, Location location, double d2) {
-        return this.a(entity, this.b(location, d2));
-    }
+   public Iterable<Player> a(Entity var1, double[] var2, double[] var3) {
+      return this.a(var1, this.b(var1.getWorld(), var2, var3));
+   }
 
-    public void onJoin(PlayerJoinEvent playerJoinEvent) {
-        NexusCoreAPI.in().a((Entity)playerJoinEvent.getPlayer(), () -> {
-            if (SpigotUtil.oF()) {
-                this.l(playerJoinEvent.getPlayer());
-            } else {
-                this.a(playerJoinEvent.getPlayer().getWorld());
+   public Iterable<Player> a(Entity var1, Location var2, double var3) {
+      return this.a(var1, this.b(var2, var3));
+   }
+
+   public void onJoin(PlayerJoinEvent var1) {
+      NexusCoreAPI.in().a(var1.getPlayer(), () -> {
+         if (SpigotUtil.oF()) {
+            this.l(var1.getPlayer());
+         } else {
+            this.a(var1.getPlayer().getWorld());
+         }
+
+         for (LocationLookup$PerPlayerMetadata var3 : this.anI.values()) {
+            if (var3.anX != null) {
+               var3.anX.accept(var3, var1);
             }
-            for (LocationLookup$PerPlayerMetadata<?> locationLookup$PerPlayerMetadata : this.anI.values()) {
-                if (locationLookup$PerPlayerMetadata.anX == null) continue;
-                locationLookup$PerPlayerMetadata.anX.accept(locationLookup$PerPlayerMetadata, playerJoinEvent);
-            }
-        });
-    }
+         }
+      });
+   }
 
-    public void onQuit(PlayerQuitEvent playerQuitEvent) {
-        NexusCoreAPI.in().a((Entity)playerQuitEvent.getPlayer(), () -> {
-            UUID uUID = playerQuitEvent.getPlayer().getUniqueId();
-            this.anQ.remove(uUID);
-            this.anK.remove(uUID);
-            if (!SpigotUtil.oF()) {
-                this.a(playerQuitEvent.getPlayer().getWorld());
-            }
-            for (LocationLookup$PerPlayerMetadata<?> locationLookup$PerPlayerMetadata : this.anI.values()) {
-                locationLookup$PerPlayerMetadata.anY.remove(playerQuitEvent.getPlayer().getUniqueId());
-            }
-        });
-    }
+   public void onQuit(PlayerQuitEvent var1) {
+      NexusCoreAPI.in().a(var1.getPlayer(), () -> {
+         UUID var2 = var1.getPlayer().getUniqueId();
+         this.anQ.remove(var2);
+         this.anK.remove(var2);
+         if (!SpigotUtil.oF()) {
+            this.a(var1.getPlayer().getWorld());
+         }
 
-    public void onWorldUnload(WorldUnloadEvent worldUnloadEvent) {
-        ai<NPC> ai2;
-        UUID uUID = worldUnloadEvent.getWorld().getUID();
-        ai<Player> ai3 = this.anS.remove(uUID);
-        if (ai3 != null && !SpigotUtil.oF()) {
-            ai3.clear();
-        }
-        if ((ai2 = this.anN.remove(uUID)) != null && !SpigotUtil.oF()) {
-            ai2.clear();
-        }
-        this.anQ.entrySet().removeIf(entry -> ((LocationLookup$PositionSnapshot)entry.getValue()).aoc.equals(uUID));
-        this.anM.entrySet().removeIf(entry -> ((LocationLookup$PositionSnapshot)entry.getValue()).aoc.equals(uUID));
-    }
+         for (LocationLookup$PerPlayerMetadata var4 : this.anI.values()) {
+            var4.anY.remove(var1.getPlayer().getUniqueId());
+         }
+      });
+   }
 
-    public <T> LocationLookup$PerPlayerMetadata<T> a(String string2, BiConsumer<LocationLookup$PerPlayerMetadata<T>, PlayerJoinEvent> biConsumer) {
-        return this.anI.computeIfAbsent(string2, string -> new LocationLookup$PerPlayerMetadata(biConsumer));
-    }
+   public void onWorldUnload(WorldUnloadEvent var1) {
+      UUID var2 = var1.getWorld().getUID();
+      ai var3 = this.anS.remove(var2);
+      if (var3 != null && !SpigotUtil.oF()) {
+         var3.clear();
+      }
 
-    @Override
-    public void run() {
-        Map<UUID, Collection<LocationLookup$TreeFactory$Node<NPC>>> map;
-        int n2;
-        this.anO = Math.max(0, this.anO - 5);
-        if (this.anL != null && this.anL.isDone()) {
+      ai var4 = this.anN.remove(var2);
+      if (var4 != null && !SpigotUtil.oF()) {
+         var4.clear();
+      }
+
+      this.anQ.entrySet().removeIf(var1x -> var1x.getValue().aoc.equals(var2));
+      this.anM.entrySet().removeIf(var1x -> var1x.getValue().aoc.equals(var2));
+   }
+
+   public <T> LocationLookup$PerPlayerMetadata<T> a(String var1, BiConsumer<LocationLookup$PerPlayerMetadata<T>, PlayerJoinEvent> var2) {
+      return (LocationLookup$PerPlayerMetadata<T>)this.anI.computeIfAbsent(var1, var1x -> new LocationLookup$PerPlayerMetadata(var2));
+   }
+
+   @Override
+   public void run() {
+      this.anO = Math.max(0, this.anO - 5);
+      if (this.anL != null && this.anL.isDone()) {
+         try {
+            this.anN = this.anL.get();
+         } catch (ExecutionException | InterruptedException var4) {
+            var4.printStackTrace();
+         }
+
+         this.anL = null;
+      }
+
+      int var1 = SpigotUtil.oF() ? 20 : 5;
+      if (this.anL == null && this.anO == 0) {
+         Map var2 = SpigotUtil.oF() ? this.hR() : this.hT();
+         this.anL = ForkJoinPool.commonPool().submit(new LocationLookup$TreeFactory<>(var2));
+         this.anO = var1;
+      }
+
+      if (this.anP != null && this.anP.isDone()) {
+         try {
+            this.anS = this.anP.get();
+         } catch (ExecutionException | InterruptedException var3) {
+            var3.printStackTrace();
+         }
+
+         this.anP = null;
+      }
+
+      if (this.anP == null) {
+         Map var5 = SpigotUtil.oF() ? this.hS() : this.hU();
+         this.anP = ForkJoinPool.commonPool().submit(new LocationLookup$TreeFactory<>(var5));
+      }
+   }
+
+   private void a(UUID var1, NPC var2, Entity var3) {
+      try {
+         if (var2.jw() == var3 && var3.isValid()) {
+            Location var4 = var3.getLocation();
+            this.anM.put(var1, new LocationLookup$PositionSnapshot<>(var4.getWorld().getUID(), var4.getX(), var4.getY(), var4.getZ(), var2));
+            return;
+         }
+
+         this.anM.remove(var1);
+      } finally {
+         this.anJ.remove(var1, var3);
+      }
+   }
+
+   private void l(Player var1) {
+      UUID var2 = var1.getUniqueId();
+      if (var1.isOnline() && !var1.hasMetadata(anU)) {
+         Location var3 = var1.getLocation();
+         this.anQ.put(var2, new LocationLookup$PositionSnapshot<>(var3.getWorld().getUID(), var3.getX(), var3.getY(), var3.getZ(), var1));
+      } else {
+         this.anQ.remove(var2);
+      }
+   }
+
+   private static <T> Map<UUID, Collection<LocationLookup$TreeFactory$Node<T>>> a(Collection<LocationLookup$PositionSnapshot<T>> var0) {
+      HashMap var1 = new HashMap();
+
+      for (LocationLookup$PositionSnapshot var3 : var0) {
+         var1.computeIfAbsent(var3.aoc, var0x -> new ArrayList<>()).add(new LocationLookup$TreeFactory$Node(var3.aoa, var3.aob));
+      }
+
+      return var1;
+   }
+
+   private void b(UUID var1, NPC var2, Entity var3) {
+      if (this.anJ.putIfAbsent(var1, var3) == null) {
+         if (NexusCoreAPI.in().a(var3, () -> this.a(var1, var2, var3), () -> this.anJ.remove(var1, var3)) == null) {
+            this.anJ.remove(var1, var3);
+         }
+      }
+   }
+
+   private void m(Player var1) {
+      UUID var2 = var1.getUniqueId();
+      if (this.anK.putIfAbsent(var2, var1) == null) {
+         if (NexusCoreAPI.in().a(var1, () -> {
             try {
-                this.anN = this.anL.get();
+               this.l(var1);
+            } finally {
+               this.anK.remove(var2, var1);
             }
-            catch (InterruptedException | ExecutionException exception) {
-                exception.printStackTrace();
+         }, () -> this.anK.remove(var2, var1)) == null) {
+            this.anK.remove(var2, var1);
+         }
+      }
+   }
+
+   private Map<UUID, Collection<LocationLookup$TreeFactory$Node<NPC>>> hR() {
+      HashSet var1 = new HashSet();
+
+      for (NPC var3 : this.anR) {
+         Entity var4 = var3.jw();
+         if (var4 != null) {
+            UUID var5 = var3.iE();
+            var1.add(var5);
+            this.b(var5, var3, var4);
+         }
+      }
+
+      this.anM.keySet().retainAll(var1);
+      return a(this.anM.values());
+   }
+
+   private Map<UUID, Collection<LocationLookup$TreeFactory$Node<Player>>> hS() {
+      HashSet var1 = new HashSet();
+
+      for (Player var3 : Bukkit.getOnlinePlayers()) {
+         var1.add(var3.getUniqueId());
+         this.m(var3);
+      }
+
+      this.anQ.keySet().retainAll(var1);
+      return a(this.anQ.values());
+   }
+
+   private Map<UUID, Collection<LocationLookup$TreeFactory$Node<NPC>>> hT() {
+      HashMap var1 = new HashMap();
+      Location var2 = new Location(null, 0.0, 0.0, 0.0);
+
+      for (NPC var4 : this.anR) {
+         Entity var5 = var4.jw();
+         if (var5 != null) {
+            var5.getLocation(var2);
+            var1.computeIfAbsent(var2.getWorld().getUID(), var0 -> new ArrayList<>())
+               .add(new LocationLookup$TreeFactory$Node<>(new double[]{var2.getX(), var2.getY(), var2.getZ()}, var4));
+         }
+      }
+
+      return var1;
+   }
+
+   private Map<UUID, Collection<LocationLookup$TreeFactory$Node<Player>>> hU() {
+      HashMap var1 = new HashMap();
+      Location var2 = new Location(null, 0.0, 0.0, 0.0);
+
+      for (World var4 : Bukkit.getWorlds()) {
+         for (Player var6 : var4.getPlayers()) {
+            if (!var6.hasMetadata(anU)) {
+               var6.getLocation(var2);
+               var1.computeIfAbsent(var4.getUID(), var0 -> new ArrayList<>())
+                  .add(new LocationLookup$TreeFactory$Node<>(new double[]{var2.getX(), var2.getY(), var2.getZ()}, var6));
             }
-            this.anL = null;
-        }
-        int n3 = n2 = SpigotUtil.oF() ? 20 : 5;
-        if (this.anL == null && this.anO == 0) {
-            map = SpigotUtil.oF() ? this.hR() : this.hT();
-            this.anL = ForkJoinPool.commonPool().submit(new LocationLookup$TreeFactory<UUID, NPC>(map));
-            this.anO = n2;
-        }
-        if (this.anP != null && this.anP.isDone()) {
-            try {
-                this.anS = this.anP.get();
-            }
-            catch (InterruptedException | ExecutionException exception) {
-                exception.printStackTrace();
-            }
-            this.anP = null;
-        }
-        if (this.anP == null) {
-            map = SpigotUtil.oF() ? this.hS() : this.hU();
-            this.anP = ForkJoinPool.commonPool().submit(new LocationLookup$TreeFactory<UUID, NPC>(map));
-        }
-    }
+         }
+      }
 
-    /*
-     * WARNING - Removed try catching itself - possible behaviour change.
-     */
-    private void a(UUID uUID, NPC nPC, Entity entity) {
-        try {
-            if (nPC.jw() != entity || !entity.isValid()) {
-                this.anM.remove(uUID);
-                return;
-            }
-            Location location = entity.getLocation();
-            this.anM.put(uUID, new LocationLookup$PositionSnapshot<NPC>(location.getWorld().getUID(), location.getX(), location.getY(), location.getZ(), nPC));
-        }
-        finally {
-            this.anJ.remove(uUID, entity);
-        }
-    }
+      return var1;
+   }
 
-    private void l(Player player) {
-        UUID uUID = player.getUniqueId();
-        if (!player.isOnline() || player.hasMetadata(anU)) {
-            this.anQ.remove(uUID);
-            return;
-        }
-        Location location = player.getLocation();
-        this.anQ.put(uUID, new LocationLookup$PositionSnapshot<Player>(location.getWorld().getUID(), location.getX(), location.getY(), location.getZ(), player));
-    }
+   private void a(World var1) {
+      ArrayList var2 = new ArrayList();
 
-    private static <T> Map<UUID, Collection<LocationLookup$TreeFactory$Node<T>>> a(Collection<LocationLookup$PositionSnapshot<T>> collection) {
-        HashMap<UUID, Collection<LocationLookup$TreeFactory$Node<T>>> hashMap = new HashMap<UUID, Collection<LocationLookup$TreeFactory$Node<T>>>();
-        for (LocationLookup$PositionSnapshot<T> locationLookup$PositionSnapshot : collection) {
-            hashMap.computeIfAbsent(locationLookup$PositionSnapshot.aoc, uUID -> new ArrayList()).add(new LocationLookup$TreeFactory$Node(locationLookup$PositionSnapshot.aoa, locationLookup$PositionSnapshot.aob));
-        }
-        return hashMap;
-    }
+      for (Player var4 : var1.getPlayers()) {
+         if (!var4.hasMetadata(anU)) {
+            var2.add(var4);
+         }
+      }
 
-    private void b(UUID uUID, NPC nPC, Entity entity) {
-        if (this.anJ.putIfAbsent(uUID, entity) != null) {
-            return;
-        }
-        if (NexusCoreAPI.in().a(entity, () -> this.a(uUID, nPC, entity), () -> this.anJ.remove(uUID, entity)) == null) {
-            this.anJ.remove(uUID, entity);
-        }
-    }
+      if (var2.isEmpty()) {
+         this.anS.remove(var1.getUID());
+      } else {
+         ai var7 = this.anS.computeIfAbsent(var1.getUID(), var0 -> ai.g(3));
+         var7.clear();
+         Location var8 = new Location(null, 0.0, 0.0, 0.0);
 
-    private void m(Player player) {
-        UUID uUID = player.getUniqueId();
-        if (this.anK.putIfAbsent(uUID, (Entity)player) != null) {
-            return;
-        }
-        if (NexusCoreAPI.in().a((Entity)player, () -> {
-            try {
-                this.l(player);
-            }
-            finally {
-                this.anK.remove(uUID, player);
-            }
-        }, () -> this.anK.remove(uUID, player)) == null) {
-            this.anK.remove(uUID, player);
-        }
-    }
-
-    private Map<UUID, Collection<LocationLookup$TreeFactory$Node<NPC>>> hR() {
-        HashSet<UUID> hashSet = new HashSet<UUID>();
-        for (NPC nPC : this.anR) {
-            Entity entity = nPC.jw();
-            if (entity == null) continue;
-            UUID uUID = nPC.iE();
-            hashSet.add(uUID);
-            this.b(uUID, nPC, entity);
-        }
-        this.anM.keySet().retainAll(hashSet);
-        return LocationLookup.a(this.anM.values());
-    }
-
-    private Map<UUID, Collection<LocationLookup$TreeFactory$Node<Player>>> hS() {
-        HashSet<UUID> hashSet = new HashSet<UUID>();
-        for (Player player : Bukkit.getOnlinePlayers()) {
-            hashSet.add(player.getUniqueId());
-            this.m(player);
-        }
-        this.anQ.keySet().retainAll(hashSet);
-        return LocationLookup.a(this.anQ.values());
-    }
-
-    private Map<UUID, Collection<LocationLookup$TreeFactory$Node<NPC>>> hT() {
-        HashMap<UUID, Collection<LocationLookup$TreeFactory$Node<NPC>>> hashMap = new HashMap<UUID, Collection<LocationLookup$TreeFactory$Node<NPC>>>();
-        Location location = new Location(null, 0.0, 0.0, 0.0);
-        for (NPC nPC : this.anR) {
-            Entity entity = nPC.jw();
-            if (entity == null) continue;
-            entity.getLocation(location);
-            hashMap.computeIfAbsent(location.getWorld().getUID(), uUID -> new ArrayList()).add(new LocationLookup$TreeFactory$Node<NPC>(new double[]{location.getX(), location.getY(), location.getZ()}, nPC));
-        }
-        return hashMap;
-    }
-
-    private Map<UUID, Collection<LocationLookup$TreeFactory$Node<Player>>> hU() {
-        HashMap<UUID, Collection<LocationLookup$TreeFactory$Node<Player>>> hashMap = new HashMap<UUID, Collection<LocationLookup$TreeFactory$Node<Player>>>();
-        Location location = new Location(null, 0.0, 0.0, 0.0);
-        for (World world : Bukkit.getWorlds()) {
-            for (Player player : world.getPlayers()) {
-                if (player.hasMetadata(anU)) continue;
-                player.getLocation(location);
-                hashMap.computeIfAbsent(world.getUID(), uUID -> new ArrayList()).add(new LocationLookup$TreeFactory$Node<Player>(new double[]{location.getX(), location.getY(), location.getZ()}, player));
-            }
-        }
-        return hashMap;
-    }
-
-    private void a(World world) {
-        Player player2;
-        ArrayList<Player> arrayList = new ArrayList<Player>();
-        for (Player player2 : world.getPlayers()) {
-            if (player2.hasMetadata(anU)) continue;
-            arrayList.add(player2);
-        }
-        if (arrayList.isEmpty()) {
-            this.anS.remove(world.getUID());
-            return;
-        }
-        ai ai2 = this.anS.computeIfAbsent(world.getUID(), uUID -> ai.g(3));
-        ai2.clear();
-        player2 = new Location(null, 0.0, 0.0, 0.0);
-        for (Player player3 : arrayList) {
-            player3.getLocation((Location)player2);
-            ai2.b(new double[]{player2.getX(), player2.getY(), player2.getZ()}, player3);
-        }
-    }
-
-    static {
-        anU = nL.h("mg5S", 613602877);
-        anT = true;
-    }
+         for (Player var6 : var2) {
+            var6.getLocation(var8);
+            var7.b(new double[]{var8.getX(), var8.getY(), var8.getZ()}, var6);
+         }
+      }
+   }
 }
-

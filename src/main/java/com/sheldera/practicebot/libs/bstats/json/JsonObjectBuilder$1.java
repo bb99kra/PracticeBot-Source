@@ -1,8 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.libs.bstats.json;
 
+// $VF: synthetic class
 class JsonObjectBuilder$1 {
 }
-

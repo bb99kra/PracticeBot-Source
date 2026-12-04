@@ -1,10 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.command.CommandSender
- *  org.bukkit.entity.EntityType
- */
 package com.sheldera.nexusnpc.core.trait.versioned;
 
 import com.sheldera.nexusnpc.api.command.Command;
@@ -16,48 +9,51 @@ import com.sheldera.nexusnpc.api.persistence.Persist;
 import com.sheldera.nexusnpc.api.trait.Trait;
 import com.sheldera.nexusnpc.api.trait.TraitName;
 import com.sheldera.nexusnpc.api.util.Messaging;
-import com.sheldera.practicebot.x.nL;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.EntityType;
 
-@TraitName(value="pufferfishtrait")
-public class PufferFishTrait
-extends Trait {
-    @Persist
-    private int puffState = 0;
-    private static final /* synthetic */ String $e$0;
-    private static final /* synthetic */ String $e$1;
+@TraitName("pufferfishtrait")
+public class PufferFishTrait extends Trait {
+   @Persist
+   private int puffState = 0;
 
-    public PufferFishTrait() {
-        super($e$0);
-    }
+   public PufferFishTrait() {
+      super($e$0);
+   }
 
-    public int getPuffState() {
-        return this.puffState;
-    }
+   public int getPuffState() {
+      return this.puffState;
+   }
 
-    public void setPuffState(int n2) {
-        this.puffState = n2;
-    }
+   public void setPuffState(int var1) {
+      this.puffState = var1;
+   }
 
-    @Command(km={"npc"}, kv="pufferfish (--state state)", kn="", ks={"pufferfish"}, kr=1, kq=1, fO="nexusnpc.npc.pufferfish")
-    @Requirements(kQ=true, kP=true, kS={EntityType.PUFFERFISH})
-    public static void pufferfish(CommandContext commandContext, CommandSender commandSender, NPC nPC, @Flag(kL={"state"}) Integer n2) {
-        PufferFishTrait pufferFishTrait = nPC.l(PufferFishTrait.class);
-        String string = "";
-        if (n2 != null) {
-            n2 = Math.min(Math.max(n2, 0), 3);
-            pufferFishTrait.setPuffState(n2);
-            string = string + Messaging.c($e$1, n2);
-        }
-        if (!string.isEmpty()) {
-            Messaging.a(commandSender, string);
-        }
-    }
+   @Command(
+      km = {"npc"},
+      kv = "pufferfish (--state state)",
+      kn = "",
+      ks = {"pufferfish"},
+      kr = 1,
+      kq = 1,
+      fO = "nexusnpc.npc.pufferfish"
+   )
+   @Requirements(
+      kQ = true,
+      kP = true,
+      kS = {EntityType.PUFFERFISH}
+   )
+   public static void pufferfish(CommandContext var0, CommandSender var1, NPC var2, @Flag(kL = {"state"}) Integer var3) {
+      PufferFishTrait var4 = var2.l(PufferFishTrait.class);
+      String var5 = "";
+      if (var3 != null) {
+         var3 = Math.min(Math.max(var3, 0), 3);
+         var4.setPuffState(var3);
+         var5 = var5 + Messaging.c($e$1, var3);
+      }
 
-    static {
-        $e$0 = nL.h("XhrD57z08HFARCSPiA09", -1074094135);
-        $e$1 = nL.h("uY93yUznN+G4psLUDWWYOlSJK3ZU3gQDPY3vnVCK7fvwPxcE46owtfup", 111125942);
-    }
+      if (!var5.isEmpty()) {
+         Messaging.a(var1, var5);
+      }
+   }
 }
-

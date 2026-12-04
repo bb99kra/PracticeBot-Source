@@ -1,29 +1,21 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.inventory.Inventory
- *  org.bukkit.inventory.InventoryHolder
- */
 package com.sheldera.practicebot.x;
 
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.InventoryHolder;
 
-public class pA
-implements InventoryHolder {
-    private final int cEE;
+public class pA implements InventoryHolder {
+   private final int cEE;
 
-    public pA(int n2) {
-        this.cEE = n2;
-    }
+   public pA(int var1) {
+      this.cEE = var1;
+   }
 
-    public int Fq() {
-        return this.cEE;
-    }
+   public int Fq() {
+      return this.cEE;
+   }
 
-    public Inventory getInventory() {
-        return null;
-    }
+   @Override
+   public Inventory getInventory() {
+      return null;
+   }
 }
-

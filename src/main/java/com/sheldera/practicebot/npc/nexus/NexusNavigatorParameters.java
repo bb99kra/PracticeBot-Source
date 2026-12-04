@@ -1,129 +1,121 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.Location
- */
 package com.sheldera.practicebot.npc.nexus;
 
-import com.sheldera.nexusnpc.api.ai.Navigator;
 import com.sheldera.nexusnpc.api.ai.NavigatorParameters;
 import com.sheldera.nexusnpc.api.ai.PathfinderType;
 import com.sheldera.nexusnpc.api.ai.StuckAction;
 import com.sheldera.practicebot.x.ug;
 import com.sheldera.practicebot.x.um;
-import java.util.function.Function;
 import java.util.function.Supplier;
 import org.bukkit.Location;
 
-final class NexusNavigatorParameters
-implements ug {
-    private final NavigatorParameters delegate;
+final class NexusNavigatorParameters implements ug {
+   private final NavigatorParameters delegate;
 
-    NexusNavigatorParameters(NavigatorParameters navigatorParameters) {
-        this.delegate = navigatorParameters;
-    }
+   NexusNavigatorParameters(NavigatorParameters var1) {
+      this.delegate = var1;
+   }
 
-    @Override
-    public ug avoidWater(boolean bl2) {
-        this.delegate.r(bl2);
-        return this;
-    }
+   @Override
+   public ug avoidWater(boolean var1) {
+      this.delegate.r(var1);
+      return this;
+   }
 
-    @Override
-    public ug baseSpeed(float f2) {
-        this.delegate.c(f2);
-        return this;
-    }
+   @Override
+   public ug baseSpeed(float var1) {
+      this.delegate.c(var1);
+      return this;
+   }
 
-    @Override
-    public ug distanceMargin(double d2) {
-        this.delegate.j(d2);
-        return this;
-    }
+   @Override
+   public ug distanceMargin(double var1) {
+      this.delegate.j(var1);
+      return this;
+   }
 
-    @Override
-    public ug fallDistance(int n2) {
-        this.delegate.x1(n2);
-        return this;
-    }
+   @Override
+   public ug fallDistance(int var1) {
+      this.delegate.x1(var1);
+      return this;
+   }
 
-    @Override
-    public ug lookAt(Supplier<Location> supplier) {
-        this.delegate.c(supplier == null ? null : navigator -> (Location)supplier.get());
-        return this;
-    }
+   @Override
+   public ug lookAt(Supplier<Location> var1) {
+      this.delegate.c(var1 == null ? null : var1x -> (Location)var1.get());
+      return this;
+   }
 
-    @Override
-    public ug clearLookAt() {
-        this.delegate.c((Function<Navigator, Location>)null);
-        return this;
-    }
+   @Override
+   public ug clearLookAt() {
+      this.delegate.c(null);
+      return this;
+   }
 
-    @Override
-    public ug pathDistanceMargin(double d2) {
-        this.delegate.k(d2);
-        return this;
-    }
+   @Override
+   public ug pathDistanceMargin(double var1) {
+      this.delegate.k(var1);
+      return this;
+   }
 
-    @Override
-    public ug pathfinderType(um um2) {
-        if (um2 == null) {
-            throw new IllegalArgumentException("pathfinder type cannot be null");
-        }
-        switch (um2) {
-            default: {
-                throw new MatchException(null, null);
-            }
-            case MINECRAFT: 
-        }
-        this.delegate.a(PathfinderType.MINECRAFT);
-        return this;
-    }
+   @Override
+   public ug pathfinderType(um var1) {
+      if (var1 == null) {
+         throw new IllegalArgumentException("pathfinder type cannot be null");
+      } else {
+         NavigatorParameters var10000 = this.delegate;
+         switch (var1) {
+            case MINECRAFT:
+               var10000.a(PathfinderType.MINECRAFT);
+               return this;
+            default:
+               throw new MatchException(null, null);
+         }
+      }
+   }
 
-    @Override
-    public ug range(float f2) {
-        this.delegate.e(f2);
-        return this;
-    }
+   @Override
+   public ug range(float var1) {
+      this.delegate.e(var1);
+      return this;
+   }
 
-    @Override
-    public ug speedModifier(float f2) {
-        this.delegate.g(f2);
-        return this;
-    }
+   @Override
+   public ug speedModifier(float var1) {
+      this.delegate.g(var1);
+      return this;
+   }
 
-    @Override
-    public ug stationaryTicks(int n2) {
-        this.delegate.y0(n2);
-        return this;
-    }
+   @Override
+   public ug stationaryTicks(int var1) {
+      this.delegate.y0(var1);
+      return this;
+   }
 
-    @Override
-    public ug straightLineTargetingDistance(float f2) {
-        this.delegate.h(f2);
-        return this;
-    }
+   @Override
+   public ug straightLineTargetingDistance(float var1) {
+      this.delegate.h(var1);
+      return this;
+   }
 
-    @Override
-    public ug stuckAction(Object object) {
-        if (object == null || object instanceof StuckAction) {
-            this.delegate.a((StuckAction)object);
-            return this;
-        }
-        throw new IllegalArgumentException("unsupported stuck action: " + object.getClass().getName());
-    }
+   @Override
+   public ug stuckAction(Object var1) {
+      if (var1 != null && !(var1 instanceof StuckAction)) {
+         throw new IllegalArgumentException("unsupported stuck action: " + var1.getClass().getName());
+      } else {
+         this.delegate.a((StuckAction)var1);
+         return this;
+      }
+   }
 
-    @Override
-    public ug updatePathRate(int n2) {
-        this.delegate.y1(n2);
-        return this;
-    }
+   @Override
+   public ug updatePathRate(int var1) {
+      this.delegate.y1(var1);
+      return this;
+   }
 
-    @Override
-    public ug useNewPathfinder(boolean bl2) {
-        this.delegate.t(bl2);
-        return this;
-    }
+   @Override
+   public ug useNewPathfinder(boolean var1) {
+      this.delegate.t(var1);
+      return this;
+   }
 }
-

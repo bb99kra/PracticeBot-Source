@@ -1,10 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.NotNull
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.kyori.adventure.translation;
 
 import java.text.MessageFormat;
@@ -18,44 +11,37 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 public interface Translator {
-    @Nullable
-    public static Locale parseLocale(@NotNull String string) {
-        String[] stringArray = string.split("_", 3);
-        int n2 = stringArray.length;
-        if (n2 == 1) {
-            return new Locale(string);
-        }
-        if (n2 == 2) {
-            return new Locale(stringArray[0], stringArray[1]);
-        }
-        if (n2 == 3) {
-            return new Locale(stringArray[0], stringArray[1], stringArray[2]);
-        }
-        return null;
-    }
+   @Nullable
+   static Locale parseLocale(@NotNull String var0) {
+      String[] var1 = var0.split("_", 3);
+      int var2 = var1.length;
+      if (var2 == 1) {
+         return new Locale(var0);
+      } else if (var2 == 2) {
+         return new Locale(var1[0], var1[1]);
+      } else {
+         return var2 == 3 ? new Locale(var1[0], var1[1], var1[2]) : null;
+      }
+   }
 
-    @NotNull
-    public Key name();
+   @NotNull
+   Key name();
 
-    @NotNull
-    default public TriState hasAnyTranslations() {
-        return TriState.NOT_SET;
-    }
+   @NotNull
+   default TriState hasAnyTranslations() {
+      return TriState.NOT_SET;
+   }
 
-    default public boolean canTranslate(@NotNull String string, @NotNull Locale locale) {
-        Component component = this.translate(Component.translatable(Objects.requireNonNull(string, "key")), Objects.requireNonNull(locale, "locale"));
-        if (component != null) {
-            return true;
-        }
-        return this.translate(string, locale) != null;
-    }
+   default boolean canTranslate(@NotNull String var1, @NotNull Locale var2) {
+      Component var3 = this.translate(Component.translatable(Objects.requireNonNull(var1, "key")), Objects.requireNonNull(var2, "locale"));
+      return var3 != null ? true : this.translate(var1, var2) != null;
+   }
 
-    @Nullable
-    public MessageFormat translate(@NotNull String var1, @NotNull Locale var2);
+   @Nullable
+   MessageFormat translate(@NotNull String var1, @NotNull Locale var2);
 
-    @Nullable
-    default public Component translate(@NotNull TranslatableComponent translatableComponent, @NotNull Locale locale) {
-        return null;
-    }
+   @Nullable
+   default Component translate(@NotNull TranslatableComponent var1, @NotNull Locale var2) {
+      return null;
+   }
 }
-

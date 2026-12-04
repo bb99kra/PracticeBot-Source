@@ -1,80 +1,75 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
 
-import com.sheldera.practicebot.x.aO;
-import com.sheldera.practicebot.x.f;
+public class a<T> implements f {
+   private final long[] a;
+   private final aO<T> o;
+   private final int depth;
 
-public class a<T>
-implements f {
-    private final long[] a;
-    private final aO<T> o;
-    private final int depth;
+   private a(int var1, int var2) {
+      this.o = aO.be(var1 * var2);
+      this.a = new long[var1 * var2];
+      if (this.w() > 62) {
+         System.err.println("Warning: dims=" + this.w());
+      }
 
-    private a(int n2, int n3) {
-        this.o = aO.be(n2 * n3);
-        this.a = new long[n2 * n3];
-        if (this.w() > 62) {
-            System.err.println("Warning: dims=" + this.w());
-        }
-        this.depth = n3;
-    }
+      this.depth = var2;
+   }
 
-    public static <T> a<T> a(int n2, int n3) {
-        return new a<T>(n2, n3);
-    }
+   public static <T> a<T> a(int var0, int var1) {
+      return new a<>(var0, var1);
+   }
 
-    private long a(long[] lArray) {
-        long l2 = 0L;
-        for (int i2 = 0; i2 < lArray.length; ++i2) {
-            l2 <<= this.depth;
-            l2 |= lArray[i2];
-        }
-        return l2;
-    }
+   private long a(long[] var1) {
+      long var2 = 0L;
 
-    public T a(long[] lArray, T t2) {
-        return this.o.e(this.a(lArray), this.a, t2);
-    }
+      for (int var4 = 0; var4 < var1.length; var4++) {
+         var2 <<= this.depth;
+         var2 |= var1[var4];
+      }
 
-    public boolean b(long ... lArray) {
-        return this.o.d(this.a(lArray), this.a);
-    }
+      return var2;
+   }
 
-    public boolean c(long ... lArray) {
-        return this.o.e(this.a(lArray), this.a);
-    }
+   public T a(long[] var1, T var2) {
+      return this.o.e(this.a(var1), this.a, (T)var2);
+   }
 
-    public T d(long ... lArray) {
-        return this.o.f(this.a(lArray), this.a);
-    }
+   public boolean b(long... var1) {
+      return this.o.d(this.a(var1), this.a);
+   }
 
-    public T e(long ... lArray) {
-        return this.o.c(this.a(lArray));
-    }
+   public boolean c(long... var1) {
+      return this.o.e(this.a(var1), this.a);
+   }
 
-    public boolean f(long[] lArray) {
-        return this.o.l(this.a(lArray));
-    }
+   public T d(long... var1) {
+      return this.o.f(this.a(var1), this.a);
+   }
 
-    public String u() {
-        return this.o.u();
-    }
+   public T e(long... var1) {
+      return this.o.c(this.a(var1));
+   }
 
-    @Override
-    public int size() {
-        return this.o.size();
-    }
+   public boolean f(long[] var1) {
+      return this.o.l(this.a(var1));
+   }
 
-    @Override
-    public int w() {
-        return this.o.w();
-    }
+   public String u() {
+      return this.o.u();
+   }
 
-    @Override
-    public Object aa() {
-        return this.o.cz();
-    }
+   @Override
+   public int size() {
+      return this.o.size();
+   }
+
+   @Override
+   public int w() {
+      return this.o.w();
+   }
+
+   @Override
+   public Object aa() {
+      return this.o.cz();
+   }
 }
-

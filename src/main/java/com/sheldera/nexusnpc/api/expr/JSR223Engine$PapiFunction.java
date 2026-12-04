@@ -1,42 +1,25 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.OfflinePlayer
- *  org.bukkit.entity.Player
- */
 package com.sheldera.nexusnpc.api.expr;
 
 import com.sheldera.nexusnpc.api.util.Placeholders;
-import com.sheldera.practicebot.x.nL;
-import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;
 
 class JSR223Engine$PapiFunction {
-    private final Player aBl;
-    private static final /* synthetic */ String aBm;
+   private final Player aBl;
 
-    JSR223Engine$PapiFunction(Player player) {
-        this.aBl = player;
-    }
+   JSR223Engine$PapiFunction(Player var1) {
+      this.aBl = var1;
+   }
 
-    public Object n1(String string) {
-        return this.o0(string);
-    }
+   public Object n1(String var1) {
+      return this.o0(var1);
+   }
 
-    public Object o0(String string) {
-        if (string == null) {
-            return "";
-        }
-        return Placeholders.a(string, (OfflinePlayer)this.aBl);
-    }
+   public Object o0(String var1) {
+      return var1 == null ? "" : Placeholders.a(var1, this.aBl);
+   }
 
-    public String toString() {
-        return aBm;
-    }
-
-    static {
-        aBm = nL.h("VnTClEBLPEwGyvWmOXtG3Etf5lv3nG4nPA==", 2091629873);
-    }
+   @Override
+   public String toString() {
+      return aBm;
+   }
 }
-

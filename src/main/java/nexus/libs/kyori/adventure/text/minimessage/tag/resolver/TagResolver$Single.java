@@ -1,41 +1,27 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.ApiStatus$NonExtendable
- *  org.jetbrains.annotations.NotNull
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.kyori.adventure.text.minimessage.tag.resolver;
 
 import nexus.libs.kyori.adventure.text.minimessage.tag.Tag;
 import nexus.libs.kyori.adventure.text.minimessage.tag.TagPattern;
-import nexus.libs.kyori.adventure.text.minimessage.tag.resolver.TagResolver$WithoutArguments;
-import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import org.jetbrains.annotations.ApiStatus.NonExtendable;
 
-@ApiStatus.NonExtendable
-public interface TagResolver$Single
-extends TagResolver$WithoutArguments {
-    @NotNull
-    public String key();
+@NonExtendable
+public interface TagResolver$Single extends TagResolver$WithoutArguments {
+   @NotNull
+   String key();
 
-    @NotNull
-    public Tag tag();
+   @NotNull
+   Tag tag();
 
-    @Override
-    @Nullable
-    default public Tag resolve(@TagPattern @NotNull String string) {
-        if (this.has(string)) {
-            return this.tag();
-        }
-        return null;
-    }
+   @Nullable
+   @Override
+   default Tag resolve(@TagPattern @NotNull String var1) {
+      return this.has(var1) ? this.tag() : null;
+   }
 
-    @Override
-    default public boolean has(@NotNull String string) {
-        return string.equalsIgnoreCase(this.key());
-    }
+   @Override
+   default boolean has(@NotNull String var1) {
+      return var1.equalsIgnoreCase(this.key());
+   }
 }
-

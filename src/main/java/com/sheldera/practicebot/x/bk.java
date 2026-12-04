@@ -1,48 +1,36 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
 
-import com.sheldera.practicebot.x.ag;
-import com.sheldera.practicebot.x.bh;
-import com.sheldera.practicebot.x.bj;
-import com.sheldera.practicebot.x.g1;
 import java.util.Arrays;
 
-public class bk<T>
-extends bj<T> {
-    private final long[] aA;
-    private final long[] aB;
-    private final ag<T> aC;
-    private final long[] aD;
-    private final long[] aE;
-    private final boolean aF;
+public class bk<T> extends bj<T> {
+   private final long[] aA;
+   private final long[] aB;
+   private final ag<T> aC;
+   private final long[] aD;
+   private final long[] aE;
+   private final boolean aF;
 
-    private bk(ag<T> ag2, int n2, g1 g12, boolean bl2) {
-        super(ag2, n2, g12, null);
-        this.aC = ag2;
-        this.aD = new long[n2];
-        Arrays.fill(this.aD, Long.MIN_VALUE);
-        this.aE = new long[n2];
-        Arrays.fill(this.aE, Long.MAX_VALUE);
-        this.aF = bl2;
-        this.aA = new long[n2 * 2];
-        this.aB = new long[n2 * 2];
-    }
+   private bk(ag<T> var1, int var2, g1 var3, boolean var4) {
+      super(var1, var2, var3, null);
+      this.aC = var1;
+      this.aD = new long[var2];
+      Arrays.fill(this.aD, Long.MIN_VALUE);
+      this.aE = new long[var2];
+      Arrays.fill(this.aE, Long.MAX_VALUE);
+      this.aF = var4;
+      this.aA = new long[var2 * 2];
+      this.aB = new long[var2 * 2];
+   }
 
-    public void l(long[] lArray, long[] lArray2) {
-        if (this.aF) {
-            this.Y.b(this.aD, lArray, this.aA);
-            this.Y.b(lArray2, this.aE, this.aB);
-        } else {
-            this.Y.b(lArray, lArray, this.aA);
-            this.Y.b(lArray2, lArray2, this.aB);
-        }
-        this.aC.f(this.aA, this.aB);
-    }
+   public void l(long[] var1, long[] var2) {
+      if (this.aF) {
+         this.Y.b(this.aD, var1, this.aA);
+         this.Y.b(var2, this.aE, this.aB);
+      } else {
+         this.Y.b(var1, var1, this.aA);
+         this.Y.b(var2, var2, this.aB);
+      }
 
-    /* synthetic */ bk(ag ag2, int n2, g1 g12, boolean bl2, bh bh2) {
-        this(ag2, n2, g12, bl2);
-    }
+      this.aC.f(this.aA, this.aB);
+   }
 }
-

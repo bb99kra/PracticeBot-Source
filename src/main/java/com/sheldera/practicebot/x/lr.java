@@ -1,29 +1,22 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.entity.Player
- */
 package com.sheldera.practicebot.x;
 
 import java.util.function.BiConsumer;
 import org.bukkit.entity.Player;
 
 public final class lr {
-    private static volatile BiConsumer<String, Player> bNQ;
+   private static volatile BiConsumer<String, Player> bNQ;
 
-    private lr() {
-    }
+   private lr() {
+   }
 
-    public static void b(BiConsumer<String, Player> biConsumer) {
-        bNQ = biConsumer;
-    }
+   public static void b(BiConsumer<String, Player> var0) {
+      bNQ = var0;
+   }
 
-    public static void d(String string, Player player) {
-        BiConsumer<String, Player> biConsumer = bNQ;
-        if (biConsumer != null) {
-            biConsumer.accept(string, player);
-        }
-    }
+   public static void d(String var0, Player var1) {
+      BiConsumer var2 = bNQ;
+      if (var2 != null) {
+         var2.accept(var0, var1);
+      }
+   }
 }
-

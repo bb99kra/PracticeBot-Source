@@ -1,10 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
 
-import com.sheldera.practicebot.x.nL;
-import com.sheldera.practicebot.x.nV;
 import java.nio.charset.StandardCharsets;
 import java.security.KeyFactory;
 import java.security.MessageDigest;
@@ -16,227 +11,162 @@ import java.time.format.DateTimeParseException;
 import java.util.Base64;
 
 final class nU {
-    private static final long coZ = 300L;
-    private static final /* synthetic */ String cpa;
-    private static final /* synthetic */ String cpb;
-    private static final /* synthetic */ String cpc;
-    private static final /* synthetic */ String cpd;
-    private static final /* synthetic */ String cpe;
-    private static final /* synthetic */ String cpf;
-    private static final /* synthetic */ String cpg;
-    private static final /* synthetic */ String cph;
-    private static final /* synthetic */ String cpi;
-    private static final /* synthetic */ String cpj;
-    private static final /* synthetic */ String cpk;
-    private static final /* synthetic */ String cpl;
-    private static final /* synthetic */ String cpm;
-    private static final /* synthetic */ String cpn;
-    private static final /* synthetic */ String cpo;
-    private static final /* synthetic */ String cpp;
-    private static final /* synthetic */ String cpq;
-    private static final /* synthetic */ String cpr;
-    private static final /* synthetic */ String cps;
-    private static final /* synthetic */ String cpt;
-    private static final /* synthetic */ String cpu;
-    private static final /* synthetic */ String cpv;
-    private static final /* synthetic */ String cpw;
-    private static final /* synthetic */ String cpx;
-    private static final /* synthetic */ String cpy;
-    private static final /* synthetic */ String cpz;
-    private static final /* synthetic */ String cpA;
-    private static final /* synthetic */ String cpB;
-    private static final /* synthetic */ String cpC;
-    private static final /* synthetic */ String cpD;
+   private static final long coZ = 300L;
 
-    private nU() {
-    }
+   private nU() {
+   }
 
-    static nV a(String string, String string2, String string3, String string4, long l2, String string5, String string6, String string7, String string8, long l3) {
-        try {
-            boolean bl2;
-            int n2;
-            int n3;
-            int n4;
-            int n5;
-            int n6;
-            if (!nU.cG(string)) {
-                String string9 = nU.x(string, cpa);
-                return nV.cH(string9 != null ? string9 : cpb);
-            }
-            String string10 = nU.x(string, cpc);
-            String string11 = nU.x(string, cpd);
-            String string12 = nU.x(string, cpe);
-            if (string11 == null || string12 == null) {
-                return nV.cH(cpf);
-            }
-            if (!string7.equals(string10)) {
-                return nV.cH(cpg);
-            }
-            if (!nU.b(string12, string11, string8)) {
-                return nV.cH(cph);
-            }
-            String[] stringArray = string12.split(cpi, -1);
-            boolean bl3 = cpj.equals(string2);
-            int n7 = n6 = bl3 ? 9 : 7;
-            if (stringArray.length != n6 || !cpk.equals(stringArray[0]) || !string2.equals(stringArray[1])) {
-                return nV.cH(cpl);
-            }
-            if (!stringArray[2].equals(string3)) {
-                return nV.cH(cpm);
-            }
-            if (bl3) {
-                if (stringArray[3].isBlank()) {
-                    return nV.cH(cpn);
-                }
-                if (!stringArray[4].isBlank() && nU.d(stringArray[4], l3)) {
-                    return nV.cH(cpo);
-                }
-                n5 = 5;
-                n4 = 6;
-                n3 = 7;
-                n2 = 8;
+   static nV a(String var0, String var1, String var2, String var3, long var4, String var6, String var7, String var8, String var9, long var10) {
+      try {
+         if (!cG(var0)) {
+            String var27 = x(var0, cpa);
+            return nV.cH(var27 != null ? var27 : cpb);
+         } else {
+            String var12 = x(var0, cpc);
+            String var13 = x(var0, cpd);
+            String var14 = x(var0, cpe);
+            if (var13 == null || var14 == null) {
+               return nV.cH(cpf);
+            } else if (!var8.equals(var12)) {
+               return nV.cH(cpg);
+            } else if (!b(var14, var13, var9)) {
+               return nV.cH(cph);
             } else {
-                n2 = 3;
-                n5 = 4;
-                n4 = 5;
-                n3 = 6;
-            }
-            if (!stringArray[n2].equals(string6)) {
-                return nV.cH(cpp);
-            }
-            boolean bl4 = bl2 = !bl3 && cpq.equals(stringArray[n3]);
-            if (!bl2 && !stringArray[n3].equals(string5)) {
-                return nV.cH(cpr);
-            }
-            long l4 = nU.e(stringArray[n5], -1L);
-            if (l4 <= 0L) {
-                return nV.cH(cps);
-            }
-            String string13 = nU.x(string, cpt);
-            if (string13 != null && nU.e(string13, l4) != l4) {
-                return nV.cH(cpu);
-            }
-            if (l4 > l3 + 300L) {
-                return nV.cH(cpv);
-            }
-            if (l2 > 0L && l3 - l4 > l2) {
-                return nV.cH(cpw);
-            }
-            if (string4 != null && !string4.isBlank() && !stringArray[n4].equals(string4)) {
-                return nV.cH(cpx);
-            }
-            return nV.c(l4 * 1000L, nU.w(string12, string11));
-        }
-        catch (Exception exception) {
-            return nV.cH("parse_error:" + exception.getMessage());
-        }
-    }
+               String[] var15 = var14.split(cpi, -1);
+               boolean var16 = cpj.equals(var1);
+               int var17 = var16 ? 9 : 7;
+               if (var15.length == var17 && cpk.equals(var15[0]) && var1.equals(var15[1])) {
+                  if (!var15[2].equals(var2)) {
+                     return nV.cH(cpm);
+                  } else {
+                     byte var18;
+                     byte var19;
+                     byte var20;
+                     byte var21;
+                     if (var16) {
+                        if (var15[3].isBlank()) {
+                           return nV.cH(cpn);
+                        }
 
-    static boolean b(String string, String string2, String string3) {
-        try {
-            byte[] byArray = Base64.getDecoder().decode(string3.replaceAll(cpy, ""));
-            PublicKey publicKey = KeyFactory.getInstance(cpz).generatePublic(new X509EncodedKeySpec(byArray));
-            Signature signature = Signature.getInstance(cpA);
-            signature.initVerify(publicKey);
-            signature.update(string.getBytes(StandardCharsets.UTF_8));
-            return signature.verify(Base64.getDecoder().decode(string2));
-        }
-        catch (Exception exception) {
+                        if (!var15[4].isBlank() && d(var15[4], var10)) {
+                           return nV.cH(cpo);
+                        }
+
+                        var18 = 5;
+                        var19 = 6;
+                        var20 = 7;
+                        var21 = 8;
+                     } else {
+                        var21 = 3;
+                        var18 = 4;
+                        var19 = 5;
+                        var20 = 6;
+                     }
+
+                     if (!var15[var21].equals(var7)) {
+                        return nV.cH(cpp);
+                     } else {
+                        boolean var22 = !var16 && cpq.equals(var15[var20]);
+                        if (!var22 && !var15[var20].equals(var6)) {
+                           return nV.cH(cpr);
+                        } else {
+                           long var23 = e(var15[var18], -1L);
+                           if (var23 <= 0L) {
+                              return nV.cH(cps);
+                           } else {
+                              String var25 = x(var0, cpt);
+                              if (var25 != null && e(var25, var23) != var23) {
+                                 return nV.cH(cpu);
+                              } else if (var23 > var10 + 300L) {
+                                 return nV.cH(cpv);
+                              } else if (var4 > 0L && var10 - var23 > var4) {
+                                 return nV.cH(cpw);
+                              } else {
+                                 return var3 != null && !var3.isBlank() && !var15[var19].equals(var3) ? nV.cH(cpx) : nV.c(var23 * 1000L, w(var14, var13));
+                              }
+                           }
+                        }
+                     }
+                  }
+               } else {
+                  return nV.cH(cpl);
+               }
+            }
+         }
+      } catch (Exception var26) {
+         return nV.cH("parse_error:" + var26.getMessage());
+      }
+   }
+
+   static boolean b(String var0, String var1, String var2) {
+      try {
+         byte[] var3 = Base64.getDecoder().decode(var2.replaceAll(cpy, ""));
+         PublicKey var4 = KeyFactory.getInstance(cpz).generatePublic(new X509EncodedKeySpec(var3));
+         Signature var5 = Signature.getInstance(cpA);
+         var5.initVerify(var4);
+         var5.update(var0.getBytes(StandardCharsets.UTF_8));
+         return var5.verify(Base64.getDecoder().decode(var1));
+      } catch (Exception var6) {
+         return false;
+      }
+   }
+
+   private static String w(String var0, String var1) {
+      try {
+         MessageDigest var2 = MessageDigest.getInstance(cpB);
+         var2.update(var0.getBytes(StandardCharsets.UTF_8));
+         var2.update((byte)0);
+         var2.update(var1.getBytes(StandardCharsets.US_ASCII));
+         return Base64.getUrlEncoder().withoutPadding().encodeToString(var2.digest());
+      } catch (Exception var3) {
+         return "";
+      }
+   }
+
+   private static boolean cG(String var0) {
+      return var0 != null && (var0.contains(cpC) || var0.contains(cpD));
+   }
+
+   private static String x(String var0, String var1) {
+      if (var0 == null) {
+         return null;
+      } else {
+         String var2 = "\"" + var1 + "\":\"";
+         String var3 = "\"" + var1 + "\": \"";
+         int var4 = var0.indexOf(var2);
+         int var5 = var2.length();
+         if (var4 < 0) {
+            var4 = var0.indexOf(var3);
+            var5 = var3.length();
+         }
+
+         if (var4 < 0) {
+            return null;
+         } else {
+            int var6 = var4 + var5;
+            int var7 = var0.indexOf(34, var6);
+            return var7 < 0 ? null : var0.substring(var6, var7);
+         }
+      }
+   }
+
+   private static boolean d(String var0, long var1) {
+      try {
+         return Instant.ofEpochSecond(var1).isAfter(Instant.parse(var0));
+      } catch (DateTimeParseException var6) {
+         try {
+            return Instant.ofEpochSecond(var1).isAfter(Instant.parse(var0 + "T00:00:00Z"));
+         } catch (Exception var5) {
             return false;
-        }
-    }
+         }
+      }
+   }
 
-    private static String w(String string, String string2) {
-        try {
-            MessageDigest messageDigest = MessageDigest.getInstance(cpB);
-            messageDigest.update(string.getBytes(StandardCharsets.UTF_8));
-            messageDigest.update((byte)0);
-            messageDigest.update(string2.getBytes(StandardCharsets.US_ASCII));
-            return Base64.getUrlEncoder().withoutPadding().encodeToString(messageDigest.digest());
-        }
-        catch (Exception exception) {
-            return "";
-        }
-    }
-
-    private static boolean cG(String string) {
-        return string != null && (string.contains(cpC) || string.contains(cpD));
-    }
-
-    private static String x(String string, String string2) {
-        if (string == null) {
-            return null;
-        }
-        String string3 = "\"" + string2 + "\":\"";
-        String string4 = "\"" + string2 + "\": \"";
-        int n2 = string.indexOf(string3);
-        int n3 = string3.length();
-        if (n2 < 0) {
-            n2 = string.indexOf(string4);
-            n3 = string4.length();
-        }
-        if (n2 < 0) {
-            return null;
-        }
-        int n4 = n2 + n3;
-        int n5 = string.indexOf(34, n4);
-        return n5 < 0 ? null : string.substring(n4, n5);
-    }
-
-    private static boolean d(String string, long l2) {
-        try {
-            return Instant.ofEpochSecond(l2).isAfter(Instant.parse(string));
-        }
-        catch (DateTimeParseException dateTimeParseException) {
-            try {
-                return Instant.ofEpochSecond(l2).isAfter(Instant.parse(string + "T00:00:00Z"));
-            }
-            catch (Exception exception) {
-                return false;
-            }
-        }
-    }
-
-    private static long e(String string, long l2) {
-        try {
-            return Long.parseLong(string);
-        }
-        catch (Exception exception) {
-            return l2;
-        }
-    }
-
-    static {
-        cpa = nL.h("O48wdO8=", 2031112928);
-        cpb = nL.h("piizZP50PvYNAvTI4hXHWFQ=", 659169250);
-        cpc = nL.h("aP9bWbI=", 150912377);
-        cpd = nL.h("R61O/hTocnw3hpE=", -567914919);
-        cpe = nL.h("AG+z1twg81pJ", 91354354);
-        cpf = nL.h("MW72takZB3FPfn0IIUiom4k9Bu7ngCxSJ41SxUY0qg==", 1378444524);
-        cpg = nL.h("CHKPz3uxWQWmWUzRZKZpaTg=", -617838863);
-        cph = nL.h("RSg2XATVvPzkH7fXm92eP4c=", 449111088);
-        cpi = nL.h("dLY=", 416494919);
-        cpj = nL.h("71Gfv8W7", -1464455214);
-        cpk = nL.h("7Q2y", -1552652094);
-        cpl = nL.h("F6f69jlcD7OLhw2C9yVVERI4hgCP", 482724526);
-        cpm = nL.h("vrdIBzs5u4qTeN15dt1+HuqR3jBw", -1448975122);
-        cpn = nL.h("tStR7B/TZKdBACNmUTuZ6uY=", 1951292253);
-        cpo = nL.h("vAAivB9WK3/lXw3KFB4D", 845388265);
-        cpp = nL.h("Cvi6BBXeEWGlGZyth/yWdL5irF1/", -1731171920);
-        cpq = nL.h("TQ==", -1352402479);
-        cpr = nL.h("miDwjP+1nhAL8JqGTzYzbg==", 964792620);
-        cps = nL.h("QPL64FFNtrC4zP5dNKrinFlG3RQQq5/W", -1408669311);
-        cpt = nL.h("9w0C1FfNwX98", -190815473);
-        cpu = nL.h("88AxsKxlmMMosOiQAjCoGyMJHV31RBelzNw=", -1974835350);
-        cpv = nL.h("wlXNRJgLsHfJlT4WQBXSdgR+oxky", -1059508783);
-        cpw = nL.h("GlaJJXPLhfCKfEM03GoJt25LAnnr", -1206165763);
-        cpx = nL.h("IhG8G/ItfQ6DUT86omA=", 994134967);
-        cpy = nL.h("OhQ=", -603154636);
-        cpz = nL.h("JRBo", -560012702);
-        cpA = nL.h("h56PLFI7kkphnL8iCQ==", -1375908826);
-        cpB = nL.h("sOug2vy9oQ==", 1550133834);
-        cpC = nL.h("RfNoraQU/PTcilA3", 555477008);
-        cpD = nL.h("KOrktQfg8681gP2cvA==", -491127494);
-    }
+   private static long e(String var0, long var1) {
+      try {
+         return Long.parseLong(var0);
+      } catch (Exception var4) {
+         return var1;
+      }
+   }
 }
-

@@ -1,23 +1,7 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  io.papermc.paper.threadedregions.scheduler.AsyncScheduler
- *  io.papermc.paper.threadedregions.scheduler.GlobalRegionScheduler
- *  io.papermc.paper.threadedregions.scheduler.RegionScheduler
- *  io.papermc.paper.threadedregions.scheduler.ScheduledTask
- *  org.bukkit.Bukkit
- *  org.bukkit.Location
- *  org.bukkit.World
- *  org.bukkit.block.Block
- *  org.bukkit.entity.Entity
- *  org.bukkit.plugin.Plugin
- */
 package com.sheldera.nexusnpc.api.util.schedulers.adapter;
 
 import com.sheldera.nexusnpc.api.util.schedulers.SchedulerAdapter;
 import com.sheldera.nexusnpc.api.util.schedulers.SchedulerTask;
-import com.sheldera.nexusnpc.api.util.schedulers.adapter.FoliaSchedulerTask;
 import io.papermc.paper.threadedregions.scheduler.AsyncScheduler;
 import io.papermc.paper.threadedregions.scheduler.GlobalRegionScheduler;
 import io.papermc.paper.threadedregions.scheduler.RegionScheduler;
@@ -30,195 +14,210 @@ import org.bukkit.block.Block;
 import org.bukkit.entity.Entity;
 import org.bukkit.plugin.Plugin;
 
-public class FoliaScheduler
-implements SchedulerAdapter {
-    private final AsyncScheduler aOb;
-    private final GlobalRegionScheduler aOc;
-    private final Plugin aOd;
-    private final RegionScheduler aOe;
+public class FoliaScheduler implements SchedulerAdapter {
+   private final AsyncScheduler aOb;
+   private final GlobalRegionScheduler aOc;
+   private final Plugin aOd;
+   private final RegionScheduler aOe;
 
-    public FoliaScheduler(Plugin plugin) {
-        this.aOd = plugin;
-        this.aOc = Bukkit.getGlobalRegionScheduler();
-        this.aOb = Bukkit.getAsyncScheduler();
-        this.aOe = Bukkit.getRegionScheduler();
-    }
+   public FoliaScheduler(Plugin var1) {
+      this.aOd = var1;
+      this.aOc = Bukkit.getGlobalRegionScheduler();
+      this.aOb = Bukkit.getAsyncScheduler();
+      this.aOe = Bukkit.getRegionScheduler();
+   }
 
-    @Override
-    public boolean e(Block block) {
-        return Bukkit.isOwnedByCurrentRegion((Block)block);
-    }
+   @Override
+   public boolean e(Block var1) {
+      return Bukkit.isOwnedByCurrentRegion(var1);
+   }
 
-    @Override
-    public boolean i(Entity entity) {
-        return Bukkit.isOwnedByCurrentRegion((Entity)entity);
-    }
+   @Override
+   public boolean i(Entity var1) {
+      return Bukkit.isOwnedByCurrentRegion(var1);
+   }
 
-    @Override
-    public boolean k(Location location) {
-        return Bukkit.isOwnedByCurrentRegion((Location)location);
-    }
+   @Override
+   public boolean k(Location var1) {
+      return Bukkit.isOwnedByCurrentRegion(var1);
+   }
 
-    @Override
-    public boolean b(World world, int n2, int n3) {
-        return Bukkit.isOwnedByCurrentRegion((World)world, (int)n2, (int)n3);
-    }
+   @Override
+   public boolean b(World var1, int var2, int var3) {
+      return Bukkit.isOwnedByCurrentRegion(var1, var2, var3);
+   }
 
-    @Override
-    public SchedulerTask b(Entity entity, Runnable runnable) {
-        if (!this.aOd.isEnabled()) {
-            return null;
-        }
-        ScheduledTask scheduledTask2 = entity.getScheduler().run(this.aOd, scheduledTask -> runnable.run(), null);
-        return this.a(scheduledTask2);
-    }
+   @Override
+   public SchedulerTask b(Entity var1, Runnable var2) {
+      if (!this.aOd.isEnabled()) {
+         return null;
+      } else {
+         ScheduledTask var3 = var1.getScheduler().run(this.aOd, var1x -> var2.run(), null);
+         return this.a(var3);
+      }
+   }
 
-    @Override
-    public SchedulerTask a(Entity entity, Runnable runnable, Runnable runnable2) {
-        if (!this.aOd.isEnabled()) {
-            return null;
-        }
-        ScheduledTask scheduledTask2 = entity.getScheduler().run(this.aOd, scheduledTask -> runnable.run(), runnable2);
-        return scheduledTask2 == null ? null : this.a(scheduledTask2);
-    }
+   @Override
+   public SchedulerTask a(Entity var1, Runnable var2, Runnable var3) {
+      if (!this.aOd.isEnabled()) {
+         return null;
+      } else {
+         ScheduledTask var4 = var1.getScheduler().run(this.aOd, var1x -> var2.run(), var3);
+         return var4 == null ? null : this.a(var4);
+      }
+   }
 
-    @Override
-    public SchedulerTask a(Entity entity, Runnable runnable, long l2) {
-        if (!this.aOd.isEnabled()) {
-            return null;
-        }
-        ScheduledTask scheduledTask2 = entity.getScheduler().runDelayed(this.aOd, scheduledTask -> runnable.run(), null, Math.max(1L, l2));
-        return this.a(scheduledTask2);
-    }
+   @Override
+   public SchedulerTask a(Entity var1, Runnable var2, long var3) {
+      if (!this.aOd.isEnabled()) {
+         return null;
+      } else {
+         ScheduledTask var5 = var1.getScheduler().runDelayed(this.aOd, var1x -> var2.run(), null, Math.max(1L, var3));
+         return this.a(var5);
+      }
+   }
 
-    @Override
-    public SchedulerTask a(Entity entity, Runnable runnable, long l2, long l3) {
-        return this.a(entity, runnable, null, l2, l3);
-    }
+   @Override
+   public SchedulerTask a(Entity var1, Runnable var2, long var3, long var5) {
+      return this.a(var1, var2, null, var3, var5);
+   }
 
-    @Override
-    public SchedulerTask a(Entity entity, Runnable runnable, Runnable runnable2, long l2, long l3) {
-        if (!this.aOd.isEnabled()) {
-            return null;
-        }
-        ScheduledTask scheduledTask2 = entity.getScheduler().runAtFixedRate(this.aOd, scheduledTask -> runnable.run(), runnable2, Math.max(1L, l2), Math.max(1L, l3));
-        return scheduledTask2 == null ? null : this.a(scheduledTask2);
-    }
+   @Override
+   public SchedulerTask a(Entity var1, Runnable var2, Runnable var3, long var4, long var6) {
+      if (!this.aOd.isEnabled()) {
+         return null;
+      } else {
+         ScheduledTask var8 = var1.getScheduler().runAtFixedRate(this.aOd, var1x -> var2.run(), var3, Math.max(1L, var4), Math.max(1L, var6));
+         return var8 == null ? null : this.a(var8);
+      }
+   }
 
-    @Override
-    public SchedulerTask b(Location location, Runnable runnable) {
-        if (!this.aOd.isEnabled()) {
-            return null;
-        }
-        ScheduledTask scheduledTask2 = this.aOe.run(this.aOd, location, scheduledTask -> runnable.run());
-        return this.a(scheduledTask2);
-    }
+   @Override
+   public SchedulerTask b(Location var1, Runnable var2) {
+      if (!this.aOd.isEnabled()) {
+         return null;
+      } else {
+         ScheduledTask var3 = this.aOe.run(this.aOd, var1, var1x -> var2.run());
+         return this.a(var3);
+      }
+   }
 
-    @Override
-    public SchedulerTask a(World world, int n2, int n3, Runnable runnable) {
-        if (!this.aOd.isEnabled()) {
-            return null;
-        }
-        ScheduledTask scheduledTask2 = this.aOe.run(this.aOd, world, n2, n3, scheduledTask -> runnable.run());
-        return this.a(scheduledTask2);
-    }
+   @Override
+   public SchedulerTask a(World var1, int var2, int var3, Runnable var4) {
+      if (!this.aOd.isEnabled()) {
+         return null;
+      } else {
+         ScheduledTask var5 = this.aOe.run(this.aOd, var1, var2, var3, var1x -> var4.run());
+         return this.a(var5);
+      }
+   }
 
-    @Override
-    public SchedulerTask a(Location location, Runnable runnable, long l2) {
-        if (!this.aOd.isEnabled()) {
-            return null;
-        }
-        ScheduledTask scheduledTask2 = this.aOe.runDelayed(this.aOd, location, scheduledTask -> runnable.run(), Math.max(1L, l2));
-        return this.a(scheduledTask2);
-    }
+   @Override
+   public SchedulerTask a(Location var1, Runnable var2, long var3) {
+      if (!this.aOd.isEnabled()) {
+         return null;
+      } else {
+         ScheduledTask var5 = this.aOe.runDelayed(this.aOd, var1, var1x -> var2.run(), Math.max(1L, var3));
+         return this.a(var5);
+      }
+   }
 
-    @Override
-    public SchedulerTask a(World world, int n2, int n3, Runnable runnable, long l2) {
-        if (!this.aOd.isEnabled()) {
-            return null;
-        }
-        ScheduledTask scheduledTask2 = this.aOe.runDelayed(this.aOd, world, n2, n3, scheduledTask -> runnable.run(), Math.max(1L, l2));
-        return this.a(scheduledTask2);
-    }
+   @Override
+   public SchedulerTask a(World var1, int var2, int var3, Runnable var4, long var5) {
+      if (!this.aOd.isEnabled()) {
+         return null;
+      } else {
+         ScheduledTask var7 = this.aOe.runDelayed(this.aOd, var1, var2, var3, var1x -> var4.run(), Math.max(1L, var5));
+         return this.a(var7);
+      }
+   }
 
-    @Override
-    public SchedulerTask a(Location location, Runnable runnable, long l2, long l3) {
-        if (!this.aOd.isEnabled()) {
-            return null;
-        }
-        ScheduledTask scheduledTask2 = this.aOe.runAtFixedRate(this.aOd, location, scheduledTask -> runnable.run(), Math.max(1L, l2), Math.max(1L, l3));
-        return this.a(scheduledTask2);
-    }
+   @Override
+   public SchedulerTask a(Location var1, Runnable var2, long var3, long var5) {
+      if (!this.aOd.isEnabled()) {
+         return null;
+      } else {
+         ScheduledTask var7 = this.aOe.runAtFixedRate(this.aOd, var1, var1x -> var2.run(), Math.max(1L, var3), Math.max(1L, var5));
+         return this.a(var7);
+      }
+   }
 
-    @Override
-    public SchedulerTask a(World world, int n2, int n3, Runnable runnable, long l2, long l3) {
-        if (!this.aOd.isEnabled()) {
-            return null;
-        }
-        ScheduledTask scheduledTask2 = this.aOe.runAtFixedRate(this.aOd, world, n2, n3, scheduledTask -> runnable.run(), Math.max(1L, l2), Math.max(1L, l3));
-        return this.a(scheduledTask2);
-    }
+   @Override
+   public SchedulerTask a(World var1, int var2, int var3, Runnable var4, long var5, long var7) {
+      if (!this.aOd.isEnabled()) {
+         return null;
+      } else {
+         ScheduledTask var9 = this.aOe.runAtFixedRate(this.aOd, var1, var2, var3, var1x -> var4.run(), Math.max(1L, var5), Math.max(1L, var7));
+         return this.a(var9);
+      }
+   }
 
-    @Override
-    public SchedulerTask i(Runnable runnable) {
-        if (!this.aOd.isEnabled()) {
-            return null;
-        }
-        ScheduledTask scheduledTask2 = this.aOc.run(this.aOd, scheduledTask -> runnable.run());
-        return this.a(scheduledTask2);
-    }
+   @Override
+   public SchedulerTask i(Runnable var1) {
+      if (!this.aOd.isEnabled()) {
+         return null;
+      } else {
+         ScheduledTask var2 = this.aOc.run(this.aOd, var1x -> var1.run());
+         return this.a(var2);
+      }
+   }
 
-    @Override
-    public SchedulerTask j(Runnable runnable) {
-        if (!this.aOd.isEnabled()) {
-            return null;
-        }
-        ScheduledTask scheduledTask2 = this.aOb.runNow(this.aOd, scheduledTask -> runnable.run());
-        return this.a(scheduledTask2);
-    }
+   @Override
+   public SchedulerTask j(Runnable var1) {
+      if (!this.aOd.isEnabled()) {
+         return null;
+      } else {
+         ScheduledTask var2 = this.aOb.runNow(this.aOd, var1x -> var1.run());
+         return this.a(var2);
+      }
+   }
 
-    @Override
-    public SchedulerTask a(Runnable runnable, long l2) {
-        if (!this.aOd.isEnabled()) {
-            return null;
-        }
-        ScheduledTask scheduledTask2 = this.aOc.runDelayed(this.aOd, scheduledTask -> runnable.run(), Math.max(1L, l2));
-        return this.a(scheduledTask2);
-    }
+   @Override
+   public SchedulerTask a(Runnable var1, long var2) {
+      if (!this.aOd.isEnabled()) {
+         return null;
+      } else {
+         ScheduledTask var4 = this.aOc.runDelayed(this.aOd, var1x -> var1.run(), Math.max(1L, var2));
+         return this.a(var4);
+      }
+   }
 
-    @Override
-    public SchedulerTask b(Runnable runnable, long l2) {
-        if (!this.aOd.isEnabled()) {
-            return null;
-        }
-        ScheduledTask scheduledTask2 = this.aOb.runDelayed(this.aOd, scheduledTask -> runnable.run(), this.ab(Math.max(1L, l2)), TimeUnit.MILLISECONDS);
-        return this.a(scheduledTask2);
-    }
+   @Override
+   public SchedulerTask b(Runnable var1, long var2) {
+      if (!this.aOd.isEnabled()) {
+         return null;
+      } else {
+         ScheduledTask var4 = this.aOb.runDelayed(this.aOd, var1x -> var1.run(), this.ab(Math.max(1L, var2)), TimeUnit.MILLISECONDS);
+         return this.a(var4);
+      }
+   }
 
-    @Override
-    public SchedulerTask a(Runnable runnable, long l2, long l3) {
-        if (!this.aOd.isEnabled()) {
-            return null;
-        }
-        ScheduledTask scheduledTask2 = this.aOc.runAtFixedRate(this.aOd, scheduledTask -> runnable.run(), Math.max(1L, l2), Math.max(1L, l3));
-        return this.a(scheduledTask2);
-    }
+   @Override
+   public SchedulerTask a(Runnable var1, long var2, long var4) {
+      if (!this.aOd.isEnabled()) {
+         return null;
+      } else {
+         ScheduledTask var6 = this.aOc.runAtFixedRate(this.aOd, var1x -> var1.run(), Math.max(1L, var2), Math.max(1L, var4));
+         return this.a(var6);
+      }
+   }
 
-    @Override
-    public SchedulerTask b(Runnable runnable, long l2, long l3) {
-        if (!this.aOd.isEnabled()) {
-            return null;
-        }
-        ScheduledTask scheduledTask2 = this.aOb.runAtFixedRate(this.aOd, scheduledTask -> runnable.run(), this.ab(Math.max(1L, l2)), this.ab(Math.max(1L, l3)), TimeUnit.MILLISECONDS);
-        return this.a(scheduledTask2);
-    }
+   @Override
+   public SchedulerTask b(Runnable var1, long var2, long var4) {
+      if (!this.aOd.isEnabled()) {
+         return null;
+      } else {
+         ScheduledTask var6 = this.aOb
+            .runAtFixedRate(this.aOd, var1x -> var1.run(), this.ab(Math.max(1L, var2)), this.ab(Math.max(1L, var4)), TimeUnit.MILLISECONDS);
+         return this.a(var6);
+      }
+   }
 
-    private long ab(long l2) {
-        return l2 * 50L;
-    }
+   private long ab(long var1) {
+      return var1 * 50L;
+   }
 
-    private SchedulerTask a(ScheduledTask scheduledTask) {
-        return new FoliaSchedulerTask(scheduledTask);
-    }
+   private SchedulerTask a(ScheduledTask var1) {
+      return new FoliaSchedulerTask(var1);
+   }
 }
-

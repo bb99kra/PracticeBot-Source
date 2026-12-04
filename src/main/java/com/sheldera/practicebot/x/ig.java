@@ -1,15 +1,7 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.mojang.authlib.GameProfile
- *  javax.annotation.Nullable
- */
 package com.sheldera.practicebot.x;
 
 import com.mojang.authlib.GameProfile;
 import com.sheldera.nexusnpc.api.NexusCoreAPI;
-import com.sheldera.practicebot.x.ic;
 import java.util.ArrayDeque;
 import java.util.Deque;
 import java.util.Objects;
@@ -17,74 +9,83 @@ import java.util.function.Consumer;
 import javax.annotation.Nullable;
 
 public class ig {
-    private Deque<Consumer<ig>> bmZ;
-    private final String bna;
-    private GameProfile bnb;
-    private volatile ic bnc = ic.PENDING;
+   private Deque<Consumer<ig>> bmZ;
+   private final String bna;
+   private GameProfile bnb;
+   private volatile ic bnc = ic.PENDING;
 
-    public ig(String string, Consumer<ig> consumer) {
-        Objects.requireNonNull(string);
-        this.bna = string;
-        if (consumer != null) {
-            this.d(consumer);
-        }
-    }
+   public ig(String var1, Consumer<ig> var2) {
+      Objects.requireNonNull(var1);
+      this.bna = var1;
+      if (var2 != null) {
+         this.d(var2);
+      }
+   }
 
-    public void d(Consumer<ig> consumer) {
-        Objects.requireNonNull(consumer);
-        if (this.bnc != ic.PENDING) {
-            consumer.accept(this);
-            return;
-        }
-        if (this.bmZ == null) {
-            this.bmZ = new ArrayDeque<Consumer<ig>>();
-        }
-        this.bmZ.addLast(consumer);
-    }
+   public void d(Consumer<ig> var1) {
+      Objects.requireNonNull(var1);
+      if (this.bnc != ic.PENDING) {
+         var1.accept(this);
+      } else {
+         if (this.bmZ == null) {
+            this.bmZ = new ArrayDeque<>();
+         }
 
-    public boolean equals(Object object) {
-        if (this == object) {
-            return true;
-        }
-        if (object == null || this.getClass() != object.getClass()) {
+         this.bmZ.addLast(var1);
+      }
+   }
+
+   @Override
+   public boolean equals(Object var1) {
+      if (this == var1) {
+         return true;
+      } else if (var1 != null && this.getClass() == var1.getClass()) {
+         ig var2 = (ig)var1;
+         if (this.bna == null) {
+            if (var2.bna != null) {
+               return false;
+            }
+         } else if (!this.bna.equals(var2.bna)) {
             return false;
-        }
-        ig ig2 = (ig)object;
-        return !(this.bna == null ? ig2.bna != null : !this.bna.equals(ig2.bna));
-    }
+         }
 
-    public String qn() {
-        return this.bna;
-    }
+         return true;
+      } else {
+         return false;
+      }
+   }
 
-    @Nullable
-    public GameProfile qo() {
-        return this.bnb;
-    }
+   public String qn() {
+      return this.bna;
+   }
 
-    public ic qp() {
-        return this.bnc;
-    }
+   @Nullable
+   public GameProfile qo() {
+      return this.bnb;
+   }
 
-    public int hashCode() {
-        return 31 + (this.bna == null ? 0 : this.bna.hashCode());
-    }
+   public ic qp() {
+      return this.bnc;
+   }
 
-    void a(@Nullable GameProfile gameProfile, ic ic2) {
-        if (!NexusCoreAPI.ir()) {
-            return;
-        }
-        NexusCoreAPI.in().i(() -> {
-            this.bnb = gameProfile;
-            this.bnc = ic2;
-            if (this.bmZ == null) {
-                return;
+   @Override
+   public int hashCode() {
+      return 31 + (this.bna == null ? 0 : this.bna.hashCode());
+   }
+
+   void a(@Nullable GameProfile var1, ic var2) {
+      if (NexusCoreAPI.ir()) {
+         NexusCoreAPI.in().i(() -> {
+            this.bnb = var1;
+            this.bnc = var2;
+            if (this.bmZ != null) {
+               while (!this.bmZ.isEmpty()) {
+                  this.bmZ.removeFirst().accept(this);
+               }
+
+               this.bmZ = null;
             }
-            while (!this.bmZ.isEmpty()) {
-                this.bmZ.removeFirst().accept(this);
-            }
-            this.bmZ = null;
-        });
-    }
+         });
+      }
+   }
 }
-

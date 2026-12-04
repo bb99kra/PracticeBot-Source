@@ -1,48 +1,39 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.event.Cancellable
- *  org.bukkit.event.HandlerList
- */
 package com.sheldera.nexusnpc.api.event;
 
-import com.sheldera.nexusnpc.api.event.DespawnReason;
-import com.sheldera.nexusnpc.api.event.NPCEvent;
 import com.sheldera.nexusnpc.api.npc.NPC;
 import org.bukkit.event.Cancellable;
 import org.bukkit.event.HandlerList;
 
-public class NPCDespawnEvent
-extends NPCEvent
-implements Cancellable {
-    private boolean aqm;
-    private final DespawnReason aze;
-    private static final HandlerList azf = new HandlerList();
+public class NPCDespawnEvent extends NPCEvent implements Cancellable {
+   private boolean aqm;
+   private final DespawnReason aze;
+   private static final HandlerList azf = new HandlerList();
 
-    public NPCDespawnEvent(NPC nPC, DespawnReason despawnReason) {
-        super(nPC);
-        this.aze = despawnReason;
-    }
+   public NPCDespawnEvent(NPC var1, DespawnReason var2) {
+      super(var1);
+      this.aze = var2;
+   }
 
-    public HandlerList getHandlers() {
-        return azf;
-    }
+   @Override
+   public HandlerList getHandlers() {
+      return azf;
+   }
 
-    public DespawnReason lo() {
-        return this.aze;
-    }
+   public DespawnReason lo() {
+      return this.aze;
+   }
 
-    public boolean isCancelled() {
-        return this.aqm;
-    }
+   @Override
+   public boolean isCancelled() {
+      return this.aqm;
+   }
 
-    public void setCancelled(boolean bl2) {
-        this.aqm = bl2;
-    }
+   @Override
+   public void setCancelled(boolean var1) {
+      this.aqm = var1;
+   }
 
-    public static HandlerList getHandlerList() {
-        return azf;
-    }
+   public static HandlerList getHandlerList() {
+      return azf;
+   }
 }
-

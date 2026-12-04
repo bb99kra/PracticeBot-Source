@@ -1,36 +1,28 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
 
-import com.sheldera.practicebot.x.jp;
-import com.sheldera.practicebot.x.jq;
-import com.sheldera.practicebot.x.jz;
 import nexus.libs.megavex.scoreboardlibrary.api.team.ScoreboardTeam;
 import nexus.libs.megavex.scoreboardlibrary.api.team.TeamManager;
 
-public class jy
-implements jp {
-    private final TeamManager bsq;
+public class jy implements jp {
+   private final TeamManager bsq;
 
-    public jy(TeamManager teamManager) {
-        this.bsq = teamManager;
-    }
+   public jy(TeamManager var1) {
+      this.bsq = var1;
+   }
 
-    @Override
-    public jq aX(String string) {
-        return new jz(this.bsq.createIfAbsent(string));
-    }
+   @Override
+   public jq aX(String var1) {
+      return new jz(this.bsq.createIfAbsent(var1));
+   }
 
-    @Override
-    public jq aV(String string) {
-        ScoreboardTeam scoreboardTeam = this.bsq.team(string);
-        return scoreboardTeam != null ? new jz(scoreboardTeam) : null;
-    }
+   @Override
+   public jq aV(String var1) {
+      ScoreboardTeam var2 = this.bsq.team(var1);
+      return var2 != null ? new jz(var2) : null;
+   }
 
-    @Override
-    public void aW(String string) {
-        this.bsq.removeTeam(string);
-    }
+   @Override
+   public void aW(String var1) {
+      this.bsq.removeTeam(var1);
+   }
 }
-

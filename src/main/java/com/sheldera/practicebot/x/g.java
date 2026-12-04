@@ -1,63 +1,60 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
 
 import java.util.Arrays;
 
 public class g<T> {
-    private long w;
-    private long[] u;
-    private T value;
+   private long w;
+   private long[] u;
+   private T value;
 
-    public g(long l2, long[] lArray, T t2) {
-        this.w = l2;
-        this.u = lArray;
-        this.value = t2;
-    }
+   public g(long var1, long[] var3, T var4) {
+      this.w = var1;
+      this.u = var3;
+      this.value = (T)var4;
+   }
 
-    public g(g<T> g2) {
-        this.w = g2.an();
-        this.u = Arrays.copyOf(g2.af(), g2.af().length);
-        this.value = g2.ag();
-    }
+   public g(g<T> var1) {
+      this.w = var1.an();
+      this.u = Arrays.copyOf(var1.af(), var1.af().length);
+      this.value = (T)var1.ag();
+   }
 
-    public long an() {
-        return this.w;
-    }
+   public long an() {
+      return this.w;
+   }
 
-    public long[] af() {
-        return this.u;
-    }
+   public long[] af() {
+      return this.u;
+   }
 
-    public T ag() {
-        return this.value;
-    }
+   public T ag() {
+      return this.value;
+   }
 
-    protected void b(long l2, long[] lArray, T t2) {
-        this.w = l2;
-        this.u = lArray;
-        this.value = t2;
-    }
+   protected void b(long var1, long[] var3, T var4) {
+      this.w = var1;
+      this.u = var3;
+      this.value = (T)var4;
+   }
 
-    public void c(T t2) {
-        this.value = t2;
-    }
+   public void c(T var1) {
+      this.value = (T)var1;
+   }
 
-    public String toString() {
-        return Long.toString(this.w);
-    }
+   @Override
+   public String toString() {
+      return Long.toString(this.w);
+   }
 
-    public long ao() {
-        return this.an();
-    }
+   public long ao() {
+      return this.an();
+   }
 
-    public T value() {
-        return this.ag();
-    }
+   public T value() {
+      return this.ag();
+   }
 
-    public void e(long l2) {
-        this.w = l2;
-    }
+   public void e(long var1) {
+      this.w = var1;
+   }
 }
-

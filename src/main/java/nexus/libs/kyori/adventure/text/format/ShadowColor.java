@@ -1,17 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.intellij.lang.annotations.Pattern
- *  org.jetbrains.annotations.Contract
- *  org.jetbrains.annotations.NotNull
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.kyori.adventure.text.format;
 
-import nexus.libs.kyori.adventure.text.format.ShadowColorImpl;
-import nexus.libs.kyori.adventure.text.format.Style$Builder;
-import nexus.libs.kyori.adventure.text.format.StyleBuilderApplicable;
 import nexus.libs.kyori.adventure.util.ARGBLike;
 import nexus.libs.kyori.adventure.util.RGBLike;
 import org.intellij.lang.annotations.Pattern;
@@ -19,117 +7,117 @@ import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-public interface ShadowColor
-extends StyleBuilderApplicable,
-ARGBLike {
-    @NotNull
-    public static ShadowColor lerp(float f2, @NotNull ARGBLike aRGBLike, @NotNull ARGBLike aRGBLike2) {
-        float f3 = Math.min(1.0f, Math.max(0.0f, f2));
-        int n2 = aRGBLike.red();
-        int n3 = aRGBLike2.red();
-        int n4 = aRGBLike.green();
-        int n5 = aRGBLike2.green();
-        int n6 = aRGBLike.blue();
-        int n7 = aRGBLike2.blue();
-        int n8 = aRGBLike.alpha();
-        int n9 = aRGBLike2.alpha();
-        return ShadowColor.shadowColor(Math.round((float)n2 + f3 * (float)(n3 - n2)), Math.round((float)n4 + f3 * (float)(n5 - n4)), Math.round((float)n6 + f3 * (float)(n7 - n6)), Math.round((float)n8 + f3 * (float)(n9 - n8)));
-    }
+public interface ShadowColor extends StyleBuilderApplicable, ARGBLike {
+   @NotNull
+   static ShadowColor lerp(float var0, @NotNull ARGBLike var1, @NotNull ARGBLike var2) {
+      float var3 = Math.min(1.0F, Math.max(0.0F, var0));
+      int var4 = var1.red();
+      int var5 = var2.red();
+      int var6 = var1.green();
+      int var7 = var2.green();
+      int var8 = var1.blue();
+      int var9 = var2.blue();
+      int var10 = var1.alpha();
+      int var11 = var2.alpha();
+      return shadowColor(
+         Math.round(var4 + var3 * (var5 - var4)),
+         Math.round(var6 + var3 * (var7 - var6)),
+         Math.round(var8 + var3 * (var9 - var8)),
+         Math.round(var10 + var3 * (var11 - var10))
+      );
+   }
 
-    @NotNull
-    public static ShadowColor none() {
-        return ShadowColorImpl.NONE;
-    }
+   @NotNull
+   static ShadowColor none() {
+      return ShadowColorImpl.NONE;
+   }
 
-    @Contract(pure=true)
-    @NotNull
-    public static ShadowColor shadowColor(int n2) {
-        if (n2 == 0) {
-            return ShadowColor.none();
-        }
-        return new ShadowColorImpl(n2);
-    }
+   @Contract(
+      pure = true
+   )
+   @NotNull
+   static ShadowColor shadowColor(int var0) {
+      return (ShadowColor)(var0 == 0 ? none() : new ShadowColorImpl(var0));
+   }
 
-    @Contract(pure=true)
-    @NotNull
-    public static ShadowColor shadowColor(int n2, int n3, int n4, int n5) {
-        int n6 = (n5 & 0xFF) << 24 | (n2 & 0xFF) << 16 | (n3 & 0xFF) << 8 | n4 & 0xFF;
-        if (n6 == 0) {
-            return ShadowColor.none();
-        }
-        return new ShadowColorImpl(n6);
-    }
+   @Contract(
+      pure = true
+   )
+   @NotNull
+   static ShadowColor shadowColor(int var0, int var1, int var2, int var3) {
+      int var4 = (var3 & 0xFF) << 24 | (var0 & 0xFF) << 16 | (var1 & 0xFF) << 8 | var2 & 0xFF;
+      return (ShadowColor)(var4 == 0 ? none() : new ShadowColorImpl(var4));
+   }
 
-    @Contract(pure=true)
-    @NotNull
-    public static ShadowColor shadowColor(@NotNull RGBLike rGBLike, int n2) {
-        return ShadowColor.shadowColor(rGBLike.red(), rGBLike.green(), rGBLike.blue(), n2);
-    }
+   @Contract(
+      pure = true
+   )
+   @NotNull
+   static ShadowColor shadowColor(@NotNull RGBLike var0, int var1) {
+      return shadowColor(var0.red(), var0.green(), var0.blue(), var1);
+   }
 
-    @NotNull
-    public static ShadowColor shadowColor(@NotNull ARGBLike aRGBLike) {
-        if (aRGBLike instanceof ShadowColor) {
-            return (ShadowColor)aRGBLike;
-        }
-        return ShadowColor.shadowColor(aRGBLike.red(), aRGBLike.green(), aRGBLike.blue(), aRGBLike.alpha());
-    }
+   @NotNull
+   static ShadowColor shadowColor(@NotNull ARGBLike var0) {
+      return var0 instanceof ShadowColor ? (ShadowColor)var0 : shadowColor(var0.red(), var0.green(), var0.blue(), var0.alpha());
+   }
 
-    @Contract(pure=true)
-    @Nullable
-    public static ShadowColor fromHexString(@Pattern(value="#[0-9a-fA-F]{8}") @NotNull String string) {
-        if (string.length() != 9) {
+   @Contract(
+      pure = true
+   )
+   @Nullable
+   static ShadowColor fromHexString(@Pattern("#[0-9a-fA-F]{8}") @NotNull String var0) {
+      if (var0.length() != 9) {
+         return null;
+      } else if (!var0.startsWith("#")) {
+         return null;
+      } else {
+         try {
+            int var1 = Integer.parseInt(var0.substring(1, 3), 16);
+            int var2 = Integer.parseInt(var0.substring(3, 5), 16);
+            int var3 = Integer.parseInt(var0.substring(5, 7), 16);
+            int var4 = Integer.parseInt(var0.substring(7, 9), 16);
+            return new ShadowColorImpl(var4 << 24 | var1 << 16 | var2 << 8 | var3);
+         } catch (NumberFormatException var5) {
             return null;
-        }
-        if (!string.startsWith("#")) {
-            return null;
-        }
-        try {
-            int n2 = Integer.parseInt(string.substring(1, 3), 16);
-            int n3 = Integer.parseInt(string.substring(3, 5), 16);
-            int n4 = Integer.parseInt(string.substring(5, 7), 16);
-            int n5 = Integer.parseInt(string.substring(7, 9), 16);
-            return new ShadowColorImpl(n5 << 24 | n2 << 16 | n3 << 8 | n4);
-        }
-        catch (NumberFormatException numberFormatException) {
-            return null;
-        }
-    }
+         }
+      }
+   }
 
-    @NotNull
-    default public String asHexString() {
-        int n2 = this.value();
-        int n3 = n2 >> 24 & 0xFF;
-        int n4 = n2 >> 16 & 0xFF;
-        int n5 = n2 >> 8 & 0xFF;
-        int n6 = n2 & 0xFF;
-        return String.format("#%02X%02X%02X%02X", n4, n5, n6, n3);
-    }
+   @NotNull
+   default String asHexString() {
+      int var1 = this.value();
+      int var2 = var1 >> 24 & 0xFF;
+      int var3 = var1 >> 16 & 0xFF;
+      int var4 = var1 >> 8 & 0xFF;
+      int var5 = var1 & 0xFF;
+      return String.format("#%02X%02X%02X%02X", var3, var4, var5, var2);
+   }
 
-    @Override
-    default public int red() {
-        return this.value() >> 16 & 0xFF;
-    }
+   @Override
+   default int red() {
+      return this.value() >> 16 & 0xFF;
+   }
 
-    @Override
-    default public int green() {
-        return this.value() >> 8 & 0xFF;
-    }
+   @Override
+   default int green() {
+      return this.value() >> 8 & 0xFF;
+   }
 
-    @Override
-    default public int blue() {
-        return this.value() & 0xFF;
-    }
+   @Override
+   default int blue() {
+      return this.value() & 0xFF;
+   }
 
-    @Override
-    default public int alpha() {
-        return this.value() >> 24 & 0xFF;
-    }
+   @Override
+   default int alpha() {
+      return this.value() >> 24 & 0xFF;
+   }
 
-    public int value();
+   int value();
 
-    @Override
-    default public void styleApply(Style$Builder style$Builder) {
-        style$Builder.shadowColor(this);
-    }
+   @Override
+   default void styleApply(Style$Builder var1) {
+      var1.shadowColor(this);
+   }
 }
-

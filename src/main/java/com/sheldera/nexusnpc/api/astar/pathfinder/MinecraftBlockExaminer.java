@@ -1,36 +1,8 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.google.common.collect.Lists
- *  org.bukkit.Location
- *  org.bukkit.Material
- *  org.bukkit.block.Block
- *  org.bukkit.block.BlockFace
- *  org.bukkit.block.data.BlockData
- *  org.bukkit.block.data.Waterlogged
- *  org.bukkit.block.data.type.Fence
- *  org.bukkit.block.data.type.Slab
- *  org.bukkit.block.data.type.Slab$Type
- *  org.bukkit.block.data.type.TrapDoor
- *  org.bukkit.block.data.type.Wall
- *  org.bukkit.entity.Entity
- *  org.bukkit.entity.Squid
- *  org.bukkit.entity.WaterMob
- *  org.bukkit.util.Vector
- */
 package com.sheldera.nexusnpc.api.astar.pathfinder;
 
 import com.google.common.collect.Lists;
-import com.sheldera.nexusnpc.api.astar.pathfinder.BlockExaminer;
-import com.sheldera.nexusnpc.api.astar.pathfinder.BlockExaminer$PassableState;
-import com.sheldera.nexusnpc.api.astar.pathfinder.BlockExaminer$StandableState;
-import com.sheldera.nexusnpc.api.astar.pathfinder.BlockSource;
-import com.sheldera.nexusnpc.api.astar.pathfinder.MinecraftBlockExaminer$LadderClimber;
-import com.sheldera.nexusnpc.api.astar.pathfinder.PathPoint;
 import com.sheldera.nexusnpc.api.npc.NPC;
 import com.sheldera.nexusnpc.api.util.SpigotUtil;
-import com.sheldera.practicebot.x.nL;
 import java.util.EnumSet;
 import java.util.Random;
 import java.util.Set;
@@ -45,324 +17,299 @@ import org.bukkit.block.data.type.Fence;
 import org.bukkit.block.data.type.Slab;
 import org.bukkit.block.data.type.TrapDoor;
 import org.bukkit.block.data.type.Wall;
+import org.bukkit.block.data.type.Slab.Type;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Squid;
 import org.bukkit.entity.WaterMob;
 import org.bukkit.util.Vector;
 
-public class MinecraftBlockExaminer
-implements BlockExaminer {
-    private NPC npc;
-    private static final Set<Material> avd;
-    private static final Set<Material> ave;
-    private static final Set<Material> avf;
-    private static final Set<Material> avg;
-    private static final Material avh;
-    private static final /* synthetic */ String avi;
-    private static final /* synthetic */ String avj;
-    private static final /* synthetic */ String avk;
-    private static final /* synthetic */ String avl;
-    private static final /* synthetic */ String avm;
-    private static final /* synthetic */ String avn;
-    private static final /* synthetic */ String avo;
-    private static final /* synthetic */ String avp;
-    private static final /* synthetic */ String avq;
-    private static final /* synthetic */ String avr;
-    private static final /* synthetic */ String avs;
-    private static final /* synthetic */ String avt;
-    private static final /* synthetic */ String avu;
-    private static final /* synthetic */ String avv;
-    private static final /* synthetic */ String avw;
-    private static final /* synthetic */ String avx;
-    private static final /* synthetic */ String avy;
-    private static final /* synthetic */ String avz;
-    private static final /* synthetic */ String avA;
-    private static final /* synthetic */ String avB;
+public class MinecraftBlockExaminer implements BlockExaminer {
+   private NPC npc;
+   private static final Set<Material> avd = EnumSet.of(Material.LADDER, Material.VINE);
+   private static final Set<Material> ave = EnumSet.of(Material.WATER, Material.LAVA);
+   private static final Set<Material> avf = EnumSet.of(
+      Material.SPRUCE_FENCE, Material.BIRCH_FENCE, Material.JUNGLE_FENCE, Material.ACACIA_FENCE, Material.DARK_OAK_FENCE
+   );
+   private static final Set<Material> avg = EnumSet.of(Material.AIR, Material.CACTUS);
+   private static final Material avh = SpigotUtil.oG() ? Material.COBWEB : Material.valueOf(MinecraftBlockExaminer.avq);
 
-    public MinecraftBlockExaminer() {
-    }
+   public MinecraftBlockExaminer() {
+   }
 
-    public MinecraftBlockExaminer(NPC nPC) {
-        this.npc = nPC;
-    }
+   public MinecraftBlockExaminer(NPC var1) {
+      this.npc = var1;
+   }
 
-    @Override
-    public BlockExaminer$StandableState a(BlockSource blockSource, PathPoint pathPoint) {
-        boolean bl2;
-        Vector vector = pathPoint.ke();
-        if (!blockSource.B(vector.getBlockY())) {
+   @Override
+   public BlockExaminer$StandableState a(BlockSource var1, PathPoint var2) {
+      Vector var3 = var2.ke();
+      if (!var1.B(var3.getBlockY())) {
+         return BlockExaminer$StandableState.NOT_STANDABLE;
+      } else {
+         Material var4 = var1.q(var3.getBlockX(), var3.getBlockY() - 1, var3.getBlockZ());
+         Material var5 = var1.c(var3);
+         boolean var6 = b(var4, var1.o(var3.getBlockX(), var3.getBlockY() - 1, var3.getBlockZ())) || b(var5, var4) || this.c(var4);
+         if (!var6) {
             return BlockExaminer$StandableState.NOT_STANDABLE;
-        }
-        Material material = blockSource.q(vector.getBlockX(), vector.getBlockY() - 1, vector.getBlockZ());
-        Material material2 = blockSource.c(vector);
-        boolean bl3 = bl2 = MinecraftBlockExaminer.b(material, blockSource.o(vector.getBlockX(), vector.getBlockY() - 1, vector.getBlockZ())) || MinecraftBlockExaminer.b(material2, material) || this.c(material);
-        if (!bl2) {
-            return BlockExaminer$StandableState.NOT_STANDABLE;
-        }
-        if (!MinecraftBlockExaminer.d(material)) {
-            if (pathPoint.kc() == null) {
-                return BlockExaminer$StandableState.NOT_STANDABLE;
+         } else {
+            if (!d(var4)) {
+               if (var2.kc() == null) {
+                  return BlockExaminer$StandableState.NOT_STANDABLE;
+               }
+
+               Vector var7 = var2.kc().ke();
+               if ((var7.getX() != var3.getX() || var7.getZ() != var3.getZ()) && var3.clone().subtract(var2.kc().ke()).getY() == 1.0) {
+                  return BlockExaminer$StandableState.NOT_STANDABLE;
+               }
             }
-            Vector vector2 = pathPoint.kc().ke();
-            if ((vector2.getX() != vector.getX() || vector2.getZ() != vector.getZ()) && vector.clone().subtract(pathPoint.kc().ke()).getY() == 1.0) {
-                return BlockExaminer$StandableState.NOT_STANDABLE;
+
+            return BlockExaminer$StandableState.STANDABLE;
+         }
+      }
+   }
+
+   @Override
+   public float b(BlockSource var1, PathPoint var2) {
+      Vector var3 = var2.ke();
+      Material var4 = var1.q(var3.getBlockX(), var3.getBlockY() + 1, var3.getBlockZ());
+      Material var5 = var1.q(var3.getBlockX(), var3.getBlockY() - 1, var3.getBlockZ());
+      Material var6 = var1.c(var3);
+      if (var4 != avh && var6 != avh && var5 != Material.SOUL_SAND && var5 != Material.ICE) {
+         if ((this.npc == null || !d(this.npc.getCosmeticEntity())) && c(var1.c(var3), var1.a(var3))) {
+            return var6 != Material.LAVA && !var6.name().equals(avi) ? 2.0F : 4.0F;
+         } else {
+            return 0.0F;
+         }
+      } else {
+         return 2.0F;
+      }
+   }
+
+   boolean c(Material var1) {
+      return avd.contains(var1);
+   }
+
+   @Override
+   public BlockExaminer$PassableState c(BlockSource var1, PathPoint var2) {
+      Vector var3 = var2.ke();
+      Material var4 = var1.c(var3);
+      Material var5 = var1.q(var3.getBlockX(), var3.getBlockY() + 1, var3.getBlockZ());
+      Material var6 = var1.q(var3.getBlockX(), var3.getBlockY() - 1, var3.getBlockZ());
+      if (!this.c(var4) || !this.c(var5) && !this.c(var6)) {
+         return a(var4, var1.o(var3.getBlockX(), var3.getBlockY(), var3.getBlockZ()))
+               && a(var5, var1.o(var3.getBlockX(), var3.getBlockY() + 1, var3.getBlockZ()))
+            ? BlockExaminer$PassableState.PASSABLE
+            : BlockExaminer$PassableState.IMPASSABLE;
+      } else {
+         var2.a(new MinecraftBlockExaminer$LadderClimber(this));
+         return BlockExaminer$PassableState.PASSABLE;
+      }
+   }
+
+   private static boolean d(Material var0) {
+      return !avf.contains(var0);
+   }
+
+   public static boolean a(Block... var0) {
+      boolean var1 = true;
+
+      for (Block var5 : var0) {
+         var1 = a(var5.getType(), var5.getBlockData());
+         if (!var1) {
+            break;
+         }
+      }
+
+      return var1;
+   }
+
+   public static boolean a(Material... var0) {
+      boolean var1 = true;
+
+      for (Material var5 : var0) {
+         var1 &= !var5.isSolid();
+      }
+
+      return var1;
+   }
+
+   public static boolean a(Material var0, BlockData var1) {
+      boolean var2 = !var0.isSolid();
+      if (SpigotUtil.oG()) {
+         if (var1 instanceof Slab var3) {
+            if (var3.getType() != Type.BOTTOM) {
+               var2 = false;
             }
-        }
-        return BlockExaminer$StandableState.STANDABLE;
-    }
+         } else if (var1 instanceof TrapDoor var4) {
+            var2 &= var4.isOpen();
+         }
+      }
 
-    @Override
-    public float b(BlockSource blockSource, PathPoint pathPoint) {
-        Vector vector = pathPoint.ke();
-        Material material = blockSource.q(vector.getBlockX(), vector.getBlockY() + 1, vector.getBlockZ());
-        Material material2 = blockSource.q(vector.getBlockX(), vector.getBlockY() - 1, vector.getBlockZ());
-        Material material3 = blockSource.c(vector);
-        if (material == avh || material3 == avh || material2 == Material.SOUL_SAND || material2 == Material.ICE) {
-            return 2.0f;
-        }
-        if ((this.npc == null || !MinecraftBlockExaminer.d(this.npc.getCosmeticEntity())) && MinecraftBlockExaminer.c(blockSource.c(vector), blockSource.a(vector))) {
-            if (material3 == Material.LAVA || material3.name().equals(avi)) {
-                return 4.0f;
+      return var2;
+   }
+
+   public static boolean b(Block var0) {
+      boolean var1 = b(var0.getType(), var0.getBlockData());
+      if (!var1) {
+         return false;
+      } else {
+         Block var2 = var0.getRelative(BlockFace.UP);
+         return a(var2, var2.getRelative(BlockFace.UP));
+      }
+   }
+
+   public static boolean e(Material var0) {
+      return !avg.contains(var0) && var0.isSolid();
+   }
+
+   public static boolean b(Material var0, BlockData var1) {
+      boolean var2 = e(var0);
+      if (!var2 && SpigotUtil.oG() && var1 instanceof TrapDoor) {
+         var2 = !((TrapDoor)var1).isOpen();
+      }
+
+      return var2;
+   }
+
+   public static Location a(Location var0, int var1, int var2) {
+      return a(var0, var1, var2, null, new Random());
+   }
+
+   public static Location a(Location var0, int var1, int var2, Function<Block, Boolean> var3) {
+      return a(var0, var1, var2, var3, new Random());
+   }
+
+   public static Location a(Location var0, int var1, int var2, Function<Block, Boolean> var3, Random var4) {
+      for (int var5 = 0; var5 < 10; var5++) {
+         int var6 = var0.getBlockX() + var4.nextInt(2 * var1 + 1) - var1;
+         int var7 = var0.getBlockY() + var4.nextInt(2 * var2 + 1) - var2;
+         int var8 = var0.getBlockZ() + var4.nextInt(2 * var1 + 1) - var1;
+         if (var0.getWorld().isChunkLoaded(var6 >> 4, var8 >> 4)) {
+            Block var9 = var0.getWorld().getBlockAt(var6, var7, var8);
+            if (b(var9) && (var3 == null || (Boolean)var3.apply(var9))) {
+               return var9.getLocation().add(0.0, 1.0, 0.0);
             }
-            return 2.0f;
-        }
-        return 0.0f;
-    }
+         }
+      }
 
-    boolean c(Material material) {
-        return avd.contains(material);
-    }
+      return null;
+   }
 
-    @Override
-    public BlockExaminer$PassableState c(BlockSource blockSource, PathPoint pathPoint) {
-        Vector vector = pathPoint.ke();
-        Material material = blockSource.c(vector);
-        Material material2 = blockSource.q(vector.getBlockX(), vector.getBlockY() + 1, vector.getBlockZ());
-        Material material3 = blockSource.q(vector.getBlockX(), vector.getBlockY() - 1, vector.getBlockZ());
-        if (this.c(material) && (this.c(material2) || this.c(material3))) {
-            pathPoint.a(new MinecraftBlockExaminer$LadderClimber(this));
-            return BlockExaminer$PassableState.PASSABLE;
-        }
-        if (!MinecraftBlockExaminer.a(material, blockSource.o(vector.getBlockX(), vector.getBlockY(), vector.getBlockZ())) || !MinecraftBlockExaminer.a(material2, blockSource.o(vector.getBlockX(), vector.getBlockY() + 1, vector.getBlockZ()))) {
-            return BlockExaminer$PassableState.IMPASSABLE;
-        }
-        return BlockExaminer$PassableState.PASSABLE;
-    }
+   public static Location a(Location var0, int var1) {
+      return b(var0, var1, var1);
+   }
 
-    private static boolean d(Material material) {
-        return !avf.contains(material);
-    }
+   public static Location b(Location var0, int var1, int var2) {
+      return b(var0, var1, var2, var0x -> true);
+   }
 
-    public static boolean a(Block ... blockArray) {
-        Block block;
-        boolean bl2 = true;
-        Block[] blockArray2 = blockArray;
-        int n2 = blockArray2.length;
-        for (int i2 = 0; i2 < n2 && (bl2 = MinecraftBlockExaminer.a((block = blockArray2[i2]).getType(), block.getBlockData())); ++i2) {
-        }
-        return bl2;
-    }
-
-    public static boolean a(Material ... materialArray) {
-        boolean bl2 = true;
-        for (Material material : materialArray) {
-            bl2 &= !material.isSolid();
-        }
-        return bl2;
-    }
-
-    public static boolean a(Material material, BlockData blockData) {
-        boolean bl2;
-        boolean bl3 = bl2 = !material.isSolid();
-        if (SpigotUtil.oG()) {
-            if (blockData instanceof Slab) {
-                Slab slab = (Slab)blockData;
-                if (slab.getType() != Slab.Type.BOTTOM) {
-                    bl2 = false;
-                }
-            } else if (blockData instanceof TrapDoor) {
-                TrapDoor trapDoor = (TrapDoor)blockData;
-                bl2 &= trapDoor.isOpen();
+   public static Location b(Location var0, int var1, int var2, Function<Block, Boolean> var3) {
+      Block var4 = var0.getBlock();
+      if ((Boolean)var3.apply(var4) && b(var4.getRelative(BlockFace.DOWN))) {
+         return var0;
+      } else {
+         for (int var5 = -var2; var5 <= var2; var5++) {
+            for (int var6 = -var1; var6 <= var1; var6++) {
+               for (int var7 = -var1; var7 <= var1; var7++) {
+                  if (var4.getWorld().isChunkLoaded(var4.getX() + var6 >> 4, var4.getZ() + var7 >> 4)) {
+                     Block var8 = var4.getRelative(var6, var5, var7);
+                     if ((Boolean)var3.apply(var8) && b(var8.getRelative(BlockFace.DOWN))) {
+                        return var8.getLocation();
+                     }
+                  }
+               }
             }
-        }
-        return bl2;
-    }
+         }
 
-    public static boolean b(Block block) {
-        boolean bl2 = MinecraftBlockExaminer.b(block.getType(), block.getBlockData());
-        if (!bl2) {
-            return false;
-        }
-        Block block2 = block.getRelative(BlockFace.UP);
-        return MinecraftBlockExaminer.a(block2, block2.getRelative(BlockFace.UP));
-    }
+         return var0;
+      }
+   }
 
-    public static boolean e(Material material) {
-        return !avg.contains(material) && material.isSolid();
-    }
-
-    public static boolean b(Material material, BlockData blockData) {
-        boolean bl2 = MinecraftBlockExaminer.e(material);
-        if (!bl2 && SpigotUtil.oG() && blockData instanceof TrapDoor) {
-            bl2 = !((TrapDoor)blockData).isOpen();
-        }
-        return bl2;
-    }
-
-    public static Location a(Location location, int n2, int n3) {
-        return MinecraftBlockExaminer.a(location, n2, n3, null, new Random());
-    }
-
-    public static Location a(Location location, int n2, int n3, Function<Block, Boolean> function) {
-        return MinecraftBlockExaminer.a(location, n2, n3, function, new Random());
-    }
-
-    public static Location a(Location location, int n2, int n3, Function<Block, Boolean> function, Random random) {
-        for (int i2 = 0; i2 < 10; ++i2) {
-            Block block;
-            int n4 = location.getBlockX() + random.nextInt(2 * n2 + 1) - n2;
-            int n5 = location.getBlockY() + random.nextInt(2 * n3 + 1) - n3;
-            int n6 = location.getBlockZ() + random.nextInt(2 * n2 + 1) - n2;
-            if (!location.getWorld().isChunkLoaded(n4 >> 4, n6 >> 4) || !MinecraftBlockExaminer.b(block = location.getWorld().getBlockAt(n4, n5, n6)) || function != null && !function.apply(block).booleanValue()) continue;
-            return block.getLocation().add(0.0, 1.0, 0.0);
-        }
-        return null;
-    }
-
-    public static Location a(Location location, int n2) {
-        return MinecraftBlockExaminer.b(location, n2, n2);
-    }
-
-    public static Location b(Location location, int n2, int n3) {
-        return MinecraftBlockExaminer.b(location, n2, n3, (Block block) -> true);
-    }
-
-    public static Location b(Location location, int n2, int n3, Function<Block, Boolean> function) {
-        Block block = location.getBlock();
-        if (function.apply(block).booleanValue() && MinecraftBlockExaminer.b(block.getRelative(BlockFace.DOWN))) {
-            return location;
-        }
-        for (int i2 = -n3; i2 <= n3; ++i2) {
-            for (int i3 = -n2; i3 <= n2; ++i3) {
-                for (int i4 = -n2; i4 <= n2; ++i4) {
-                    Block block2;
-                    if (!block.getWorld().isChunkLoaded(block.getX() + i3 >> 4, block.getZ() + i4 >> 4) || !function.apply(block2 = block.getRelative(i3, i2, i4)).booleanValue() || !MinecraftBlockExaminer.b(block2.getRelative(BlockFace.DOWN))) continue;
-                    return block2.getLocation();
-                }
+   public static Location b(Location var0, int var1) {
+      Block var2 = var0.getBlock();
+      if (b(var2.getRelative(BlockFace.DOWN))) {
+         return var0;
+      } else {
+         for (int var3 = 0; var3 <= var1; var3++) {
+            Block var4 = var2.getRelative(0, var3, 0);
+            if (b(var4.getRelative(BlockFace.DOWN))) {
+               return var0.clone().add(0.0, var3, 0.0);
             }
-        }
-        return location;
-    }
+         }
 
-    public static Location b(Location location, int n2) {
-        Block block = location.getBlock();
-        if (MinecraftBlockExaminer.b(block.getRelative(BlockFace.DOWN))) {
-            return location;
-        }
-        for (int i2 = 0; i2 <= n2; ++i2) {
-            Block block2 = block.getRelative(0, i2, 0);
-            if (!MinecraftBlockExaminer.b(block2.getRelative(BlockFace.DOWN))) continue;
-            return location.clone().add(0.0, (double)i2, 0.0);
-        }
-        return location;
-    }
+         return var0;
+      }
+   }
 
-    public static boolean f(Material material) {
-        return material.name().contains(avj) && !material.name().contains(avk);
-    }
+   public static boolean f(Material var0) {
+      return var0.name().contains(avj) && !var0.name().contains(avk);
+   }
 
-    public static boolean g(Material material) {
-        return material.name().contains(avl) && !material.name().contains(avm);
-    }
+   public static boolean g(Material var0) {
+      return var0.name().contains(avl) && !var0.name().contains(avm);
+   }
 
-    public static boolean b(Material ... materialArray) {
-        for (Material material : materialArray) {
-            if (!ave.contains(material)) continue;
+   public static boolean b(Material... var0) {
+      for (Material var4 : var0) {
+         if (ave.contains(var4)) {
             return true;
-        }
-        return false;
-    }
+         }
+      }
 
-    public static boolean c(Block block) {
-        return MinecraftBlockExaminer.c(block.getType(), block.getBlockData());
-    }
+      return false;
+   }
 
-    public static boolean c(Material material, BlockData blockData) {
-        if (MinecraftBlockExaminer.b(material)) {
-            return true;
-        }
-        if (!SpigotUtil.oG()) {
-            return false;
-        }
-        return blockData instanceof Waterlogged && ((Waterlogged)blockData).isWaterlogged();
-    }
+   public static boolean c(Block var0) {
+      return c(var0.getType(), var0.getBlockData());
+   }
 
-    public static boolean d(Entity entity) {
-        if (entity == null) {
-            return false;
-        }
-        if (!SpigotUtil.oG()) {
-            return entity instanceof Squid;
-        }
-        return entity instanceof WaterMob || entity.getType().name().equals(avn) || entity.getType().name().equals(avo) || entity.getType().name().equals(avp);
-    }
+   public static boolean c(Material var0, BlockData var1) {
+      if (b(var0)) {
+         return true;
+      } else {
+         return !SpigotUtil.oG() ? false : var1 instanceof Waterlogged && ((Waterlogged)var1).isWaterlogged();
+      }
+   }
 
-    static {
-        avi = nL.h("GSOEyMjthIROFkOuTmxz", -1151535823);
-        avj = nL.h("uvSWNQ==", -1690521653);
-        avk = nL.h("C7nYPgoOXsk=", -1188596746);
-        avl = nL.h("rYLcKg==", 1734468825);
-        avm = nL.h("4QU2dqi8og==", -1362359159);
-        avn = nL.h("9RGMwwAb", 1748801398);
-        avo = nL.h("veEegw==", -602333487);
-        avp = nL.h("ARL2wr/+FA==", -1464376764);
-        avq = nL.h("iyrg", -1866524910);
-        avr = nL.h("LGHbKQ11jodahoclPkxKyw==", -1148067523);
-        avs = nL.h("Ww4LvM0=", -1747638456);
-        avt = nL.h("mK1R/C6IrS/Srw==", 1950176479);
-        avu = nL.h("jt3U0qkUe8QLhkhd", -1420274766);
-        avv = nL.h("axZOnIJkIRLbcH8=", 956136365);
-        avw = nL.h("YzmUl0y00Jw=", 263997309);
-        avx = nL.h("RrngVM/4P6PPCzY=", -814289454);
-        avy = nL.h("4AK+cc0aWAc7", 1260367503);
-        avz = nL.h("fSzZDPObCGV9phCIle9wOzJ5", -2097454048);
-        avA = nL.h("WtAKc89TXoDdOYu9oW70vA==", 482490075);
-        avB = nL.h("aAVh6yV0", 1905110377);
-        avd = EnumSet.of(Material.LADDER, Material.VINE);
-        ave = EnumSet.of(Material.WATER, Material.LAVA);
-        avf = EnumSet.of(Material.SPRUCE_FENCE, Material.BIRCH_FENCE, Material.JUNGLE_FENCE, Material.ACACIA_FENCE, Material.DARK_OAK_FENCE);
-        avg = EnumSet.of(Material.AIR, Material.CACTUS);
-        Material material = avh = SpigotUtil.oG() ? Material.COBWEB : Material.valueOf((String)avq);
-        if (!SpigotUtil.oG()) {
-            ave.add(Material.valueOf((String)avi));
-            ave.add(Material.valueOf((String)avr));
-            avg.add(Material.valueOf((String)avi));
-            avf.addAll(Lists.newArrayList((Object[])new Material[]{Material.valueOf((String)avs), Material.valueOf((String)avt), Material.valueOf((String)avu), Material.valueOf((String)avv)}));
-        } else {
-            try {
-                avg.add(Material.valueOf((String)avw));
+   public static boolean d(Entity var0) {
+      if (var0 == null) {
+         return false;
+      } else {
+         return !SpigotUtil.oG()
+            ? var0 instanceof Squid
+            : var0 instanceof WaterMob || var0.getType().name().equals(avn) || var0.getType().name().equals(avo) || var0.getType().name().equals(avp);
+      }
+   }
+
+   static {
+      if (!SpigotUtil.oG()) {
+         ave.add(Material.valueOf(avi));
+         ave.add(Material.valueOf(avr));
+         avg.add(Material.valueOf(avi));
+         avf.addAll(Lists.newArrayList(new Material[]{Material.valueOf(avs), Material.valueOf(avt), Material.valueOf(avu), Material.valueOf(avv)}));
+      } else {
+         try {
+            avg.add(Material.valueOf(avw));
+         } catch (IllegalArgumentException var6) {
+         }
+
+         try {
+            avd.add(Material.valueOf(avx));
+         } catch (IllegalArgumentException var5) {
+         }
+
+         avf.addAll(Lists.newArrayList(new Material[]{Material.valueOf(avy), Material.valueOf(avz), Material.valueOf(avA)}));
+
+         for (Material var3 : Material.values()) {
+            if (!var3.name().startsWith(avB) && var3.isBlock()) {
+               try {
+                  if (var3.createBlockData() instanceof Wall || var3.createBlockData() instanceof Fence) {
+                     avf.add(var3);
+                  }
+               } catch (Throwable var7) {
+               }
             }
-            catch (IllegalArgumentException illegalArgumentException) {
-                // empty catch block
-            }
-            try {
-                avd.add(Material.valueOf((String)avx));
-            }
-            catch (IllegalArgumentException illegalArgumentException) {
-                // empty catch block
-            }
-            avf.addAll(Lists.newArrayList((Object[])new Material[]{Material.valueOf((String)avy), Material.valueOf((String)avz), Material.valueOf((String)avA)}));
-            for (Material material2 : Material.values()) {
-                if (material2.name().startsWith(avB) || !material2.isBlock()) continue;
-                try {
-                    if (!(material2.createBlockData() instanceof Wall) && !(material2.createBlockData() instanceof Fence)) continue;
-                    avf.add(material2);
-                }
-                catch (Throwable throwable) {
-                    // empty catch block
-                }
-            }
-        }
-    }
+         }
+      }
+   }
 }
-

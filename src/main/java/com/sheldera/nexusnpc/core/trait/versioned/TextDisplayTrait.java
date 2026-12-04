@@ -1,14 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.Color
- *  org.bukkit.command.CommandSender
- *  org.bukkit.entity.Entity
- *  org.bukkit.entity.EntityType
- *  org.bukkit.entity.TextDisplay
- *  org.bukkit.entity.TextDisplay$TextAlignment
- */
 package com.sheldera.nexusnpc.core.trait.versioned;
 
 import com.sheldera.nexusnpc.api.command.Command;
@@ -21,153 +10,177 @@ import com.sheldera.nexusnpc.api.trait.Trait;
 import com.sheldera.nexusnpc.api.trait.TraitName;
 import com.sheldera.nexusnpc.api.util.Messaging;
 import com.sheldera.practicebot.x.lc;
-import com.sheldera.practicebot.x.nL;
 import org.bukkit.Color;
 import org.bukkit.command.CommandSender;
-import org.bukkit.entity.Entity;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.TextDisplay;
+import org.bukkit.entity.TextDisplay.TextAlignment;
 
-@TraitName(value="textdisplaytrait")
-public class TextDisplayTrait
-extends Trait
-implements Cloneable {
-    @Persist
-    private TextDisplay.TextAlignment alignment;
-    @Persist
-    private Color bgcolor;
-    @Persist
-    private Integer lineWidth;
-    @Persist
-    private Boolean seeThrough;
-    @Persist
-    private Boolean shadowed;
-    @Persist
-    private String text;
-    private static final /* synthetic */ String $e$0;
+@TraitName("textdisplaytrait")
+public class TextDisplayTrait extends Trait implements Cloneable {
+   @Persist
+   private TextAlignment alignment;
+   @Persist
+   private Color bgcolor;
+   @Persist
+   private Integer lineWidth;
+   @Persist
+   private Boolean seeThrough;
+   @Persist
+   private Boolean shadowed;
+   @Persist
+   private String text;
 
-    public TextDisplayTrait() {
-        super($e$0);
-    }
+   public TextDisplayTrait() {
+      super($e$0);
+   }
 
-    public TextDisplayTrait clone() {
-        TextDisplayTrait textDisplayTrait = new TextDisplayTrait();
-        textDisplayTrait.alignment = this.alignment;
-        textDisplayTrait.bgcolor = this.bgcolor;
-        textDisplayTrait.lineWidth = this.lineWidth;
-        textDisplayTrait.shadowed = this.shadowed;
-        textDisplayTrait.seeThrough = this.seeThrough;
-        textDisplayTrait.text = this.text;
-        return textDisplayTrait;
-    }
+   public TextDisplayTrait clone() {
+      TextDisplayTrait var1 = new TextDisplayTrait();
+      var1.alignment = this.alignment;
+      var1.bgcolor = this.bgcolor;
+      var1.lineWidth = this.lineWidth;
+      var1.shadowed = this.shadowed;
+      var1.seeThrough = this.seeThrough;
+      var1.text = this.text;
+      return var1;
+   }
 
-    public TextDisplay.TextAlignment getAlignment() {
-        return this.alignment;
-    }
+   public TextAlignment getAlignment() {
+      return this.alignment;
+   }
 
-    public Color getBackgroundColor() {
-        return this.bgcolor;
-    }
+   public Color getBackgroundColor() {
+      return this.bgcolor;
+   }
 
-    public Integer getLineWidth() {
-        return this.lineWidth;
-    }
+   public Integer getLineWidth() {
+      return this.lineWidth;
+   }
 
-    public String getText() {
-        return this.text;
-    }
+   public String getText() {
+      return this.text;
+   }
 
-    public Boolean isSeeThrough() {
-        return this.seeThrough;
-    }
+   public Boolean isSeeThrough() {
+      return this.seeThrough;
+   }
 
-    public Boolean isShadowed() {
-        return this.shadowed;
-    }
+   public Boolean isShadowed() {
+      return this.shadowed;
+   }
 
-    @Override
-    public void onSpawn() {
-        if (!(this.npc.getCosmeticEntity() instanceof TextDisplay)) {
-            return;
-        }
-        TextDisplay textDisplay = (TextDisplay)this.npc.jw();
-        if (this.text != null) {
-            lc.setTextDisplayComponent((Entity)textDisplay, Messaging.G(this.text));
-        }
-        if (this.shadowed != null) {
-            textDisplay.setShadowed(this.shadowed.booleanValue());
-        }
-        if (this.seeThrough != null) {
-            textDisplay.setSeeThrough(this.seeThrough.booleanValue());
-        }
-        if (this.lineWidth != null) {
-            textDisplay.setLineWidth(this.lineWidth.intValue());
-        }
-        if (this.alignment != null) {
-            textDisplay.setAlignment(this.alignment);
-        }
-        if (this.bgcolor != null) {
-            textDisplay.setBackgroundColor(this.bgcolor);
-        }
-    }
+   @Override
+   public void onSpawn() {
+      if (this.npc.getCosmeticEntity() instanceof TextDisplay) {
+         TextDisplay var1 = (TextDisplay)this.npc.jw();
+         if (this.text != null) {
+            lc.setTextDisplayComponent(var1, Messaging.G(this.text));
+         }
 
-    public void setAlignment(TextDisplay.TextAlignment textAlignment) {
-        this.alignment = textAlignment;
-    }
+         if (this.shadowed != null) {
+            var1.setShadowed(this.shadowed);
+         }
 
-    public void setBackgroundColor(Color color) {
-        this.bgcolor = color;
-    }
+         if (this.seeThrough != null) {
+            var1.setSeeThrough(this.seeThrough);
+         }
 
-    public void setLineWidth(Integer n2) {
-        this.lineWidth = n2;
-    }
+         if (this.lineWidth != null) {
+            var1.setLineWidth(this.lineWidth);
+         }
 
-    public void setSeeThrough(Boolean bl2) {
-        this.seeThrough = bl2;
-    }
+         if (this.alignment != null) {
+            var1.setAlignment(this.alignment);
+         }
 
-    public void setShadowed(Boolean bl2) {
-        this.shadowed = bl2;
-    }
+         if (this.bgcolor != null) {
+            var1.setBackgroundColor(this.bgcolor);
+         }
+      }
+   }
 
-    public void setText(String string) {
-        this.text = string;
-    }
+   public void setAlignment(TextAlignment var1) {
+      this.alignment = var1;
+   }
 
-    @Command(km={"npc"}, kv="textdisplay --shadowed [true|false] --seethrough [true|false] --line_width [width] --text [text]", kn="", ks={"textdisplay"}, kr=1, kq=1, fO="nexusnpc.npc.textdisplay")
-    @Requirements(kQ=true, kP=true, kM={EntityType.TEXT_DISPLAY})
-    public static void display(CommandContext commandContext, CommandSender commandSender, NPC nPC, @Flag(kL={"shadowed"}) Boolean bl2, @Flag(kL={"seethrough"}) Boolean bl3, @Flag(kL={"line_width"}) Integer n2, @Flag(kL={"text"}) String string, @Flag(kL={"bgcolor"}) Color color, @Flag(kL={"alignment"}) TextDisplay.TextAlignment textAlignment) {
-        TextDisplayTrait textDisplayTrait = nPC.l(TextDisplayTrait.class);
-        String string2 = "";
-        if (bl2 != null) {
-            textDisplayTrait.setShadowed(bl2);
-        }
-        if (bl3 != null) {
-            textDisplayTrait.setSeeThrough(bl3);
-        }
-        if (n2 != null) {
-            textDisplayTrait.setLineWidth(n2);
-        }
-        if (textAlignment != null) {
-            textDisplayTrait.setAlignment(textAlignment);
-        }
-        if (color != null) {
-            textDisplayTrait.setBackgroundColor(color);
-        }
-        if (string != null) {
-            textDisplayTrait.setText(string);
-        }
-        if (nPC.nv()) {
-            textDisplayTrait.onSpawn();
-        }
-        if (!string2.isEmpty()) {
-            Messaging.a(commandSender, string2.trim());
-        }
-    }
+   public void setBackgroundColor(Color var1) {
+      this.bgcolor = var1;
+   }
 
-    static {
-        $e$0 = nL.h("FqCTMDt82S/93d7xGNw9Yw==", 1653357985);
-    }
+   public void setLineWidth(Integer var1) {
+      this.lineWidth = var1;
+   }
+
+   public void setSeeThrough(Boolean var1) {
+      this.seeThrough = var1;
+   }
+
+   public void setShadowed(Boolean var1) {
+      this.shadowed = var1;
+   }
+
+   public void setText(String var1) {
+      this.text = var1;
+   }
+
+   @Command(
+      km = {"npc"},
+      kv = "textdisplay --shadowed [true|false] --seethrough [true|false] --line_width [width] --text [text]",
+      kn = "",
+      ks = {"textdisplay"},
+      kr = 1,
+      kq = 1,
+      fO = "nexusnpc.npc.textdisplay"
+   )
+   @Requirements(
+      kQ = true,
+      kP = true,
+      kM = {EntityType.TEXT_DISPLAY}
+   )
+   public static void display(
+      CommandContext var0,
+      CommandSender var1,
+      NPC var2,
+      @Flag(kL = {"shadowed"}) Boolean var3,
+      @Flag(kL = {"seethrough"}) Boolean var4,
+      @Flag(kL = {"line_width"}) Integer var5,
+      @Flag(kL = {"text"}) String var6,
+      @Flag(kL = {"bgcolor"}) Color var7,
+      @Flag(kL = {"alignment"}) TextAlignment var8
+   ) {
+      TextDisplayTrait var9 = var2.l(TextDisplayTrait.class);
+      String var10 = "";
+      if (var3 != null) {
+         var9.setShadowed(var3);
+      }
+
+      if (var4 != null) {
+         var9.setSeeThrough(var4);
+      }
+
+      if (var5 != null) {
+         var9.setLineWidth(var5);
+      }
+
+      if (var8 != null) {
+         var9.setAlignment(var8);
+      }
+
+      if (var7 != null) {
+         var9.setBackgroundColor(var7);
+      }
+
+      if (var6 != null) {
+         var9.setText(var6);
+      }
+
+      if (var2.nv()) {
+         var9.onSpawn();
+      }
+
+      if (!var10.isEmpty()) {
+         Messaging.a(var1, var10.trim());
+      }
+   }
 }
-

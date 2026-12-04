@@ -1,78 +1,57 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.Material
- *  org.bukkit.util.Vector
- */
 package com.sheldera.nexusnpc.api.astar.pathfinder;
 
-import com.sheldera.nexusnpc.api.astar.pathfinder.BlockExaminer$PassableState;
-import com.sheldera.nexusnpc.api.astar.pathfinder.BlockExaminer$ReplacementNeighbourGenerator;
-import com.sheldera.nexusnpc.api.astar.pathfinder.BlockExaminer$StandableState;
-import com.sheldera.nexusnpc.api.astar.pathfinder.BlockSource;
-import com.sheldera.nexusnpc.api.astar.pathfinder.MinecraftBlockExaminer;
-import com.sheldera.nexusnpc.api.astar.pathfinder.PathPoint;
 import com.sheldera.nexusnpc.api.util.SpigotUtil;
-import com.sheldera.practicebot.x.nL;
 import java.util.ArrayList;
 import java.util.List;
 import org.bukkit.Material;
 import org.bukkit.util.Vector;
 
-public class FlyingBlockExaminer
-implements BlockExaminer$ReplacementNeighbourGenerator {
-    private static final Vector auQ;
-    private static final Material auR;
-    private static final /* synthetic */ String auS;
+public class FlyingBlockExaminer implements BlockExaminer$ReplacementNeighbourGenerator {
+   private static final Vector auQ = new Vector(0, 1, 0);
+   private static final Material auR = SpigotUtil.oG() ? Material.COBWEB : Material.valueOf(FlyingBlockExaminer.auS);
 
-    @Override
-    public BlockExaminer$StandableState a(BlockSource blockSource, PathPoint pathPoint) {
-        return BlockExaminer$StandableState.STANDABLE;
-    }
+   @Override
+   public BlockExaminer$StandableState a(BlockSource var1, PathPoint var2) {
+      return BlockExaminer$StandableState.STANDABLE;
+   }
 
-    @Override
-    public float b(BlockSource blockSource, PathPoint pathPoint) {
-        Vector vector = pathPoint.ke();
-        Material material = blockSource.c(vector.clone().add(auQ));
-        Material material2 = blockSource.c(vector);
-        if (material == auR || material2 == auR) {
-            return 2.0f;
-        }
-        return 0.0f;
-    }
+   @Override
+   public float b(BlockSource var1, PathPoint var2) {
+      Vector var3 = var2.ke();
+      Material var4 = var1.c(var3.clone().add(auQ));
+      Material var5 = var1.c(var3);
+      return var4 != auR && var5 != auR ? 0.0F : 2.0F;
+   }
 
-    @Override
-    public List<PathPoint> d(BlockSource blockSource, PathPoint pathPoint) {
-        ArrayList<PathPoint> arrayList = new ArrayList<PathPoint>(26);
-        Vector vector = pathPoint.ke();
-        for (int i2 = -1; i2 <= 1; ++i2) {
-            for (int i3 = -1; i3 <= 1; ++i3) {
-                if (!blockSource.B(vector.getBlockY() + i3)) continue;
-                for (int i4 = -1; i4 <= 1; ++i4) {
-                    if (i2 == 0 && i3 == 0 && i4 == 0) continue;
-                    arrayList.add(pathPoint.r(vector.getBlockX() + i2, vector.getBlockY() + i3, vector.getBlockZ() + i4));
-                }
+   @Override
+   public List<PathPoint> d(BlockSource var1, PathPoint var2) {
+      ArrayList var3 = new ArrayList(26);
+      Vector var4 = var2.ke();
+
+      for (int var5 = -1; var5 <= 1; var5++) {
+         for (int var6 = -1; var6 <= 1; var6++) {
+            if (var1.B(var4.getBlockY() + var6)) {
+               for (int var7 = -1; var7 <= 1; var7++) {
+                  if (var5 != 0 || var6 != 0 || var7 != 0) {
+                     var3.add(var2.r(var4.getBlockX() + var5, var4.getBlockY() + var6, var4.getBlockZ() + var7));
+                  }
+               }
             }
-        }
-        return arrayList;
-    }
+         }
+      }
 
-    @Override
-    public BlockExaminer$PassableState c(BlockSource blockSource, PathPoint pathPoint) {
-        Material material;
-        Vector vector = pathPoint.ke();
-        Material material2 = blockSource.c(vector.clone().add(auQ));
-        if (MinecraftBlockExaminer.b(material2, material = blockSource.c(vector))) {
-            return BlockExaminer$PassableState.IMPASSABLE;
-        }
-        return MinecraftBlockExaminer.a(material2, material) ? BlockExaminer$PassableState.PASSABLE : BlockExaminer$PassableState.IMPASSABLE;
-    }
+      return var3;
+   }
 
-    static {
-        auS = nL.h("cuMx", -1862364464);
-        auQ = new Vector(0, 1, 0);
-        auR = SpigotUtil.oG() ? Material.COBWEB : Material.valueOf((String)auS);
-    }
+   @Override
+   public BlockExaminer$PassableState c(BlockSource var1, PathPoint var2) {
+      Vector var3 = var2.ke();
+      Material var4 = var1.c(var3.clone().add(auQ));
+      Material var5 = var1.c(var3);
+      if (MinecraftBlockExaminer.b(var4, var5)) {
+         return BlockExaminer$PassableState.IMPASSABLE;
+      } else {
+         return MinecraftBlockExaminer.a(var4, var5) ? BlockExaminer$PassableState.PASSABLE : BlockExaminer$PassableState.IMPASSABLE;
+      }
+   }
 }
-

@@ -1,124 +1,109 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.NotNull
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.kyori.adventure.text;
 
 import java.util.List;
 import java.util.Objects;
 import nexus.libs.kyori.adventure.internal.Internals;
-import nexus.libs.kyori.adventure.text.BlockNBTComponent;
-import nexus.libs.kyori.adventure.text.BlockNBTComponent$Builder;
-import nexus.libs.kyori.adventure.text.BlockNBTComponent$Pos;
-import nexus.libs.kyori.adventure.text.BlockNBTComponentImpl$BuilderImpl;
-import nexus.libs.kyori.adventure.text.Component;
-import nexus.libs.kyori.adventure.text.ComponentLike;
-import nexus.libs.kyori.adventure.text.NBTComponentImpl;
 import nexus.libs.kyori.adventure.text.format.Style;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-final class BlockNBTComponentImpl
-extends NBTComponentImpl<BlockNBTComponent, BlockNBTComponent$Builder>
-implements BlockNBTComponent {
-    private final BlockNBTComponent$Pos pos;
+final class BlockNBTComponentImpl extends NBTComponentImpl<BlockNBTComponent, BlockNBTComponent$Builder> implements BlockNBTComponent {
+   private final BlockNBTComponent$Pos pos;
 
-    static BlockNBTComponent create(@NotNull List<? extends ComponentLike> list, @NotNull Style style, String string, boolean bl2, @Nullable ComponentLike componentLike, @NotNull BlockNBTComponent$Pos blockNBTComponent$Pos) {
-        return new BlockNBTComponentImpl(ComponentLike.asComponents(list, IS_NOT_EMPTY), Objects.requireNonNull(style, "style"), Objects.requireNonNull(string, "nbtPath"), bl2, ComponentLike.unbox(componentLike), Objects.requireNonNull(blockNBTComponent$Pos, "pos"));
-    }
+   static BlockNBTComponent create(
+      @NotNull List<? extends ComponentLike> var0,
+      @NotNull Style var1,
+      String var2,
+      boolean var3,
+      @Nullable ComponentLike var4,
+      @NotNull BlockNBTComponent$Pos var5
+   ) {
+      return new BlockNBTComponentImpl(
+         ComponentLike.asComponents(var0, IS_NOT_EMPTY),
+         Objects.requireNonNull(var1, "style"),
+         Objects.requireNonNull(var2, "nbtPath"),
+         var3,
+         ComponentLike.unbox(var4),
+         Objects.requireNonNull(var5, "pos")
+      );
+   }
 
-    BlockNBTComponentImpl(@NotNull List<Component> list, @NotNull Style style, String string, boolean bl2, @Nullable Component component, @NotNull BlockNBTComponent$Pos blockNBTComponent$Pos) {
-        super(list, style, string, bl2, component);
-        this.pos = blockNBTComponent$Pos;
-    }
+   BlockNBTComponentImpl(
+      @NotNull List<Component> var1, @NotNull Style var2, String var3, boolean var4, @Nullable Component var5, @NotNull BlockNBTComponent$Pos var6
+   ) {
+      super(var1, var2, var3, var4, var5);
+      this.pos = var6;
+   }
 
-    @Override
-    @NotNull
-    public BlockNBTComponent nbtPath(@NotNull String string) {
-        if (Objects.equals(this.nbtPath, string)) {
-            return this;
-        }
-        return BlockNBTComponentImpl.create(this.children, this.style, string, this.interpret, this.separator, this.pos);
-    }
+   @NotNull
+   public BlockNBTComponent nbtPath(@NotNull String var1) {
+      return (BlockNBTComponent)(Objects.equals(this.nbtPath, var1) ? this : create(this.children, this.style, var1, this.interpret, this.separator, this.pos));
+   }
 
-    @Override
-    @NotNull
-    public BlockNBTComponent interpret(boolean bl2) {
-        if (this.interpret == bl2) {
-            return this;
-        }
-        return BlockNBTComponentImpl.create(this.children, this.style, this.nbtPath, bl2, this.separator, this.pos);
-    }
+   @NotNull
+   public BlockNBTComponent interpret(boolean var1) {
+      return (BlockNBTComponent)(this.interpret == var1 ? this : create(this.children, this.style, this.nbtPath, var1, this.separator, this.pos));
+   }
 
-    @Override
-    @Nullable
-    public Component separator() {
-        return this.separator;
-    }
+   @Nullable
+   @Override
+   public Component separator() {
+      return this.separator;
+   }
 
-    @Override
-    @NotNull
-    public BlockNBTComponent separator(@Nullable ComponentLike componentLike) {
-        return BlockNBTComponentImpl.create(this.children, this.style, this.nbtPath, this.interpret, componentLike, this.pos);
-    }
+   @NotNull
+   public BlockNBTComponent separator(@Nullable ComponentLike var1) {
+      return create(this.children, this.style, this.nbtPath, this.interpret, var1, this.pos);
+   }
 
-    @Override
-    @NotNull
-    public BlockNBTComponent$Pos pos() {
-        return this.pos;
-    }
+   @NotNull
+   @Override
+   public BlockNBTComponent$Pos pos() {
+      return this.pos;
+   }
 
-    @Override
-    @NotNull
-    public BlockNBTComponent pos(@NotNull BlockNBTComponent$Pos blockNBTComponent$Pos) {
-        return BlockNBTComponentImpl.create(this.children, this.style, this.nbtPath, this.interpret, this.separator, blockNBTComponent$Pos);
-    }
+   @NotNull
+   @Override
+   public BlockNBTComponent pos(@NotNull BlockNBTComponent$Pos var1) {
+      return create(this.children, this.style, this.nbtPath, this.interpret, this.separator, var1);
+   }
 
-    @Override
-    @NotNull
-    public BlockNBTComponent children(@NotNull List<? extends ComponentLike> list) {
-        return BlockNBTComponentImpl.create(list, this.style, this.nbtPath, this.interpret, this.separator, this.pos);
-    }
+   @NotNull
+   public BlockNBTComponent children(@NotNull List<? extends ComponentLike> var1) {
+      return create(var1, this.style, this.nbtPath, this.interpret, this.separator, this.pos);
+   }
 
-    @Override
-    @NotNull
-    public BlockNBTComponent style(@NotNull Style style) {
-        return BlockNBTComponentImpl.create(this.children, style, this.nbtPath, this.interpret, this.separator, this.pos);
-    }
+   @NotNull
+   public BlockNBTComponent style(@NotNull Style var1) {
+      return create(this.children, var1, this.nbtPath, this.interpret, this.separator, this.pos);
+   }
 
-    @Override
-    public boolean equals(@Nullable Object object) {
-        if (this == object) {
-            return true;
-        }
-        if (!(object instanceof BlockNBTComponent)) {
-            return false;
-        }
-        if (!super.equals(object)) {
-            return false;
-        }
-        BlockNBTComponent blockNBTComponent = (BlockNBTComponent)object;
-        return Objects.equals(this.pos, blockNBTComponent.pos());
-    }
+   @Override
+   public boolean equals(@Nullable Object var1) {
+      if (this == var1) {
+         return true;
+      } else if (!(var1 instanceof BlockNBTComponent)) {
+         return false;
+      } else if (!super.equals(var1)) {
+         return false;
+      } else {
+         BlockNBTComponent var2 = (BlockNBTComponent)var1;
+         return Objects.equals(this.pos, var2.pos());
+      }
+   }
 
-    @Override
-    public int hashCode() {
-        int n2 = super.hashCode();
-        n2 = 31 * n2 + this.pos.hashCode();
-        return n2;
-    }
+   @Override
+   public int hashCode() {
+      int var1 = super.hashCode();
+      return 31 * var1 + this.pos.hashCode();
+   }
 
-    @Override
-    public String toString() {
-        return Internals.toString(this);
-    }
+   @Override
+   public String toString() {
+      return Internals.toString(this);
+   }
 
-    @Override
-    public BlockNBTComponent$Builder toBuilder() {
-        return new BlockNBTComponentImpl$BuilderImpl(this);
-    }
+   public BlockNBTComponent$Builder toBuilder() {
+      return new BlockNBTComponentImpl$BuilderImpl(this);
+   }
 }
-

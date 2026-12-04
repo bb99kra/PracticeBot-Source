@@ -1,49 +1,14 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.core.BlockPos
- *  net.minecraft.server.level.ServerPlayer
- *  net.minecraft.sounds.SoundEvent
- *  net.minecraft.world.damagesource.DamageSource
- *  net.minecraft.world.entity.Entity
- *  net.minecraft.world.entity.EntityType
- *  net.minecraft.world.entity.LivingEntity
- *  net.minecraft.world.entity.Mob
- *  net.minecraft.world.entity.ai.control.MoveControl
- *  net.minecraft.world.entity.monster.cubemob.Slime
- *  net.minecraft.world.entity.player.Player
- *  net.minecraft.world.entity.vehicle.boat.AbstractBoat
- *  net.minecraft.world.entity.vehicle.minecart.AbstractMinecart
- *  net.minecraft.world.level.Level
- *  net.minecraft.world.level.block.state.BlockState
- *  net.minecraft.world.level.material.PushReaction
- *  net.minecraft.world.level.portal.TeleportTransition
- *  net.minecraft.world.level.storage.ValueOutput
- *  net.minecraft.world.phys.AABB
- *  net.minecraft.world.phys.Vec3
- *  org.bukkit.craftbukkit.entity.CraftEntity
- *  org.bukkit.entity.Entity
- */
 package com.sheldera.practicebot.x;
 
 import com.sheldera.nexusnpc.api.npc.NPC;
 import com.sheldera.nexusnpc.api.npc.NPC$Metadata;
 import com.sheldera.nexusnpc.nms.v26_2_R1.util.NMSImpl;
-import com.sheldera.practicebot.x.he;
-import com.sheldera.practicebot.x.hz;
-import com.sheldera.practicebot.x.lc;
-import com.sheldera.practicebot.x.lp;
-import com.sheldera.practicebot.x.nb;
-import com.sheldera.practicebot.x.nj;
-import com.sheldera.practicebot.x.nv;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.control.MoveControl;
 import net.minecraft.world.entity.monster.cubemob.Slime;
 import net.minecraft.world.entity.player.Player;
@@ -57,169 +22,156 @@ import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.bukkit.craftbukkit.entity.CraftEntity;
-import org.bukkit.entity.Entity;
 
-public class na
-extends Slime
-implements hz {
-    private final he bWw;
-    private MoveControl bSn;
+public class na extends Slime implements hz {
+   private final he bWw;
+   private MoveControl bSn;
 
-    public na(EntityType<? extends Slime> entityType, Level level) {
-        this(entityType, level, null);
-    }
+   public na(EntityType<? extends Slime> var1, Level var2) {
+      this(var1, var2, null);
+   }
 
-    public na(EntityType<? extends Slime> entityType, Level level, NPC nPC) {
-        super(entityType, level);
-        this.bWw = (he)nPC;
-        if (nPC != null) {
-            this.setSize(3, true);
-            this.bSn = this.moveControl;
-            this.moveControl = new nj((LivingEntity)this);
-        }
-    }
+   public na(EntityType<? extends Slime> var1, Level var2, NPC var3) {
+      super(var1, var2);
+      this.bWw = (he)var3;
+      if (var3 != null) {
+         this.setSize(3, true);
+         this.bSn = this.moveControl;
+         this.moveControl = new nj(this);
+      }
+   }
 
-    public boolean broadcastToPlayer(ServerPlayer serverPlayer) {
-        return lc.a((NPC)this.bWw, () -> super.broadcastToPlayer(serverPlayer));
-    }
+   public boolean broadcastToPlayer(ServerPlayer var1) {
+      return lc.a(this.bWw, () -> super.broadcastToPlayer(var1));
+   }
 
-    protected boolean canRide(net.minecraft.world.entity.Entity entity) {
-        if (this.bWw != null && (entity instanceof AbstractBoat || entity instanceof AbstractMinecart)) {
-            return !this.bWw.nt();
-        }
-        return super.canRide(entity);
-    }
+   protected boolean canRide(Entity var1) {
+      return this.bWw != null && (var1 instanceof AbstractBoat || var1 instanceof AbstractMinecart) ? !this.bWw.nt() : super.canRide(var1);
+   }
 
-    public boolean causeFallDamage(double d2, float f2, DamageSource damageSource) {
-        if (this.bWw == null || !this.bWw.ns()) {
-            return super.causeFallDamage(d2, f2, damageSource);
-        }
-        return false;
-    }
+   public boolean causeFallDamage(double var1, float var3, DamageSource var4) {
+      return this.bWw != null && this.bWw.ns() ? false : super.causeFallDamage(var1, var3, var4);
+   }
 
-    public void checkDespawn() {
-        if (this.bWw == null) {
-            super.checkDespawn();
-        }
-    }
+   public void checkDespawn() {
+      if (this.bWw == null) {
+         super.checkDespawn();
+      }
+   }
 
-    protected void checkFallDamage(double d2, boolean bl2, BlockState blockState, BlockPos blockPos) {
-        if (this.bWw == null || !this.bWw.ns()) {
-            super.checkFallDamage(d2, bl2, blockState, blockPos);
-        }
-    }
+   protected void checkFallDamage(double var1, boolean var3, BlockState var4, BlockPos var5) {
+      if (this.bWw == null || !this.bWw.ns()) {
+         super.checkFallDamage(var1, var3, var4, var5);
+      }
+   }
 
-    protected SoundEvent getAmbientSound() {
-        return NMSImpl.getSoundEffect(this.bWw, super.getAmbientSound(), NPC$Metadata.AMBIENT_SOUND);
-    }
+   protected SoundEvent getAmbientSound() {
+      return NMSImpl.getSoundEffect(this.bWw, super.getAmbientSound(), NPC$Metadata.AMBIENT_SOUND);
+   }
 
-    public CraftEntity getBukkitEntity() {
-        if (this.bWw != null && !(super.getBukkitEntity() instanceof hz)) {
-            NMSImpl.setBukkitEntity((net.minecraft.world.entity.Entity)this, (CraftEntity)new nb(this));
-        }
-        return super.getBukkitEntity();
-    }
+   public CraftEntity getBukkitEntity() {
+      if (this.bWw != null && !(super.getBukkitEntity() instanceof hz)) {
+         NMSImpl.setBukkitEntity(this, new nb(this));
+      }
 
-    protected SoundEvent getDeathSound() {
-        return NMSImpl.getSoundEffect(this.bWw, super.getDeathSound(), NPC$Metadata.DEATH_SOUND);
-    }
+      return super.getBukkitEntity();
+   }
 
-    protected SoundEvent getHurtSound(DamageSource damageSource) {
-        return NMSImpl.getSoundEffect(this.bWw, super.getHurtSound(damageSource), NPC$Metadata.HURT_SOUND);
-    }
+   protected SoundEvent getDeathSound() {
+      return NMSImpl.getSoundEffect(this.bWw, super.getDeathSound(), NPC$Metadata.DEATH_SOUND);
+   }
 
-    public float getJumpPower() {
-        return lc.a((NPC)this.bWw, super.getJumpPower());
-    }
+   protected SoundEvent getHurtSound(DamageSource var1) {
+      return NMSImpl.getSoundEffect(this.bWw, super.getHurtSound(var1), NPC$Metadata.HURT_SOUND);
+   }
 
-    public int getMaxFallDistance() {
-        return lc.c(this.bWw, super.getMaxFallDistance());
-    }
+   public float getJumpPower() {
+      return lc.a(this.bWw, super.getJumpPower());
+   }
 
-    @Override
-    public NPC getNPC() {
-        return this.bWw;
-    }
+   public int getMaxFallDistance() {
+      return lc.c(this.bWw, super.getMaxFallDistance());
+   }
 
-    public PushReaction getPistonPushReaction() {
-        return lp.c0(this.bWw) ? PushReaction.IGNORE : super.getPistonPushReaction();
-    }
+   @Override
+   public NPC getNPC() {
+      return this.bWw;
+   }
 
-    public boolean isLeashed() {
-        return NMSImpl.isLeashed(this.bWw, () -> super.isLeashed(), (Mob)this);
-    }
+   public PushReaction getPistonPushReaction() {
+      return lp.c0(this.bWw) ? PushReaction.IGNORE : super.getPistonPushReaction();
+   }
 
-    public boolean isPushable() {
-        return this.bWw == null ? super.isPushable() : this.bWw.mU().a(NPC$Metadata.COLLIDABLE, !this.bWw.nt()).booleanValue();
-    }
+   public boolean isLeashed() {
+      return NMSImpl.isLeashed(this.bWw, () -> super.isLeashed(), this);
+   }
 
-    public void knockback(double d2, double d3, double d4, DamageSource damageSource, float f2, boolean bl2) {
-        lc.a(this.bWw, (float)d2, d3, d4, nPCKnockbackEvent -> super.knockback((double)((float)nPCKnockbackEvent.getStrength()), nPCKnockbackEvent.lp().getX(), nPCKnockbackEvent.lp().getZ(), damageSource, f2, bl2));
-    }
+   public boolean isPushable() {
+      return this.bWw == null ? super.isPushable() : this.bWw.mU().a(NPC$Metadata.COLLIDABLE, !this.bWw.nt());
+   }
 
-    protected AABB makeBoundingBox(Vec3 vec3) {
-        return nv.makeBB(this.bWw, super.makeBoundingBox(vec3));
-    }
+   public void knockback(double var1, double var3, double var5, DamageSource var7, float var8, boolean var9) {
+      lc.a(this.bWw, (float)var1, var3, var5, var4 -> super.knockback((float)var4.getStrength(), var4.lp().getX(), var4.lp().getZ(), var7, var8, var9));
+   }
 
-    public boolean onClimbable() {
-        if (this.bWw == null || !this.bWw.ns()) {
-            return super.onClimbable();
-        }
-        return false;
-    }
+   protected AABB makeBoundingBox(Vec3 var1) {
+      return nv.makeBB(this.bWw, super.makeBoundingBox(var1));
+   }
 
-    public void playerTouch(Player player) {
-        if (this.bWw == null) {
-            super.playerTouch(player);
-        }
-    }
+   public boolean onClimbable() {
+      return this.bWw != null && this.bWw.ns() ? false : super.onClimbable();
+   }
 
-    public void push(net.minecraft.world.entity.Entity entity) {
-        super.push(entity);
-        if (this.bWw != null) {
-            lp.d(this.bWw, (Entity)entity.getBukkitEntity());
-        }
-    }
+   public void playerTouch(Player var1) {
+      if (this.bWw == null) {
+         super.playerTouch(var1);
+      }
+   }
 
-    public void refreshDimensions() {
-        if (this.bWw == null) {
-            super.refreshDimensions();
-        } else {
-            NMSImpl.setSize((net.minecraft.world.entity.Entity)this, this.firstTick);
-        }
-    }
+   public void push(Entity var1) {
+      super.push(var1);
+      if (this.bWw != null) {
+         lp.d(this.bWw, var1.getBukkitEntity());
+      }
+   }
 
-    public boolean save(ValueOutput valueOutput) {
-        return this.bWw == null ? super.save(valueOutput) : false;
-    }
+   public void refreshDimensions() {
+      if (this.bWw == null) {
+         super.refreshDimensions();
+      } else {
+         NMSImpl.setSize(this, this.firstTick);
+      }
+   }
 
-    public net.minecraft.world.entity.Entity teleport(TeleportTransition teleportTransition) {
-        if (this.bWw == null || teleportTransition.newLevel().dimension().equals(this.level().dimension())) {
-            return super.teleport(teleportTransition);
-        }
-        return NMSImpl.teleportAcrossWorld((net.minecraft.world.entity.Entity)this, teleportTransition);
-    }
+   public boolean save(ValueOutput var1) {
+      return this.bWw == null ? super.save(var1) : false;
+   }
 
-    public void tick() {
-        super.tick();
-        if (this.bWw != null) {
-            NMSImpl.updateMinecraftAIState(this.bWw, (Mob)this);
-            if (this.bWw.ny() && this.moveControl != this.bSn) {
-                this.moveControl = this.bSn;
-            }
-            if (!this.bWw.ny() && this.moveControl == this.bSn) {
-                this.moveControl = new nj((LivingEntity)this);
-            }
-            this.bWw.update();
-        }
-    }
+   public Entity teleport(TeleportTransition var1) {
+      return this.bWw != null && !var1.newLevel().dimension().equals(this.level().dimension()) ? NMSImpl.teleportAcrossWorld(this, var1) : super.teleport(var1);
+   }
 
-    public void travel(Vec3 vec3) {
-        if (this.bWw == null || !this.bWw.ns()) {
-            super.travel(vec3);
-        } else {
-            NMSImpl.moveLogic((LivingEntity)this, vec3);
-        }
-    }
+   public void tick() {
+      super.tick();
+      if (this.bWw != null) {
+         NMSImpl.updateMinecraftAIState(this.bWw, this);
+         if (this.bWw.ny() && this.moveControl != this.bSn) {
+            this.moveControl = this.bSn;
+         }
+
+         if (!this.bWw.ny() && this.moveControl == this.bSn) {
+            this.moveControl = new nj(this);
+         }
+
+         this.bWw.update();
+      }
+   }
+
+   public void travel(Vec3 var1) {
+      if (this.bWw != null && this.bWw.ns()) {
+         NMSImpl.moveLogic(this, var1);
+      } else {
+         super.travel(var1);
+      }
+   }
 }
-

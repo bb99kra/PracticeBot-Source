@@ -1,12 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.google.common.base.Preconditions
- *  org.bukkit.entity.Player
- *  org.jetbrains.annotations.NotNull
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.megavex.scoreboardlibrary.implementation.team;
 
 import com.google.common.base.Preconditions;
@@ -31,275 +22,263 @@ import nexus.libs.megavex.scoreboardlibrary.implementation.ScoreboardLibraryImpl
 import nexus.libs.megavex.scoreboardlibrary.implementation.packetAdapter.PropertiesPacketType;
 import nexus.libs.megavex.scoreboardlibrary.implementation.player.PlayerDisplayable;
 import nexus.libs.megavex.scoreboardlibrary.implementation.player.ScoreboardLibraryPlayer;
-import nexus.libs.megavex.scoreboardlibrary.implementation.team.ScoreboardTeamImpl;
-import nexus.libs.megavex.scoreboardlibrary.implementation.team.TeamDisplayImpl;
-import nexus.libs.megavex.scoreboardlibrary.implementation.team.TeamManagerTask;
-import nexus.libs.megavex.scoreboardlibrary.implementation.team.TeamManagerTask$AddEntries;
-import nexus.libs.megavex.scoreboardlibrary.implementation.team.TeamManagerTask$AddPlayer;
-import nexus.libs.megavex.scoreboardlibrary.implementation.team.TeamManagerTask$AddTeam;
-import nexus.libs.megavex.scoreboardlibrary.implementation.team.TeamManagerTask$ChangeTeamDisplay;
-import nexus.libs.megavex.scoreboardlibrary.implementation.team.TeamManagerTask$Close;
-import nexus.libs.megavex.scoreboardlibrary.implementation.team.TeamManagerTask$ReloadPlayer;
-import nexus.libs.megavex.scoreboardlibrary.implementation.team.TeamManagerTask$RemoveEntries;
-import nexus.libs.megavex.scoreboardlibrary.implementation.team.TeamManagerTask$RemovePlayer;
-import nexus.libs.megavex.scoreboardlibrary.implementation.team.TeamManagerTask$RemoveTeam;
-import nexus.libs.megavex.scoreboardlibrary.implementation.team.TeamManagerTask$UpdateTeamDisplay;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-public final class TeamManagerImpl
-implements TeamManager,
-PlayerDisplayable {
-    private final ScoreboardLibraryImpl scoreboardLibrary;
-    private final Set<Player> players = new HashSet<Player>(8);
-    private final List<Player> internalPlayers = new ArrayList<Player>(8);
-    private final Map<String, ScoreboardTeamImpl> teams = new ConcurrentHashMap<String, ScoreboardTeamImpl>();
-    private final Queue<TeamManagerTask> taskQueue = new ConcurrentLinkedQueue<TeamManagerTask>();
-    private boolean closed;
+public final class TeamManagerImpl implements TeamManager, PlayerDisplayable {
+   private final ScoreboardLibraryImpl scoreboardLibrary;
+   private final Set<Player> players = new HashSet<>(8);
+   private final List<Player> internalPlayers = new ArrayList<>(8);
+   private final Map<String, ScoreboardTeamImpl> teams = new ConcurrentHashMap<>();
+   private final Queue<TeamManagerTask> taskQueue = new ConcurrentLinkedQueue<>();
+   private boolean closed;
 
-    public TeamManagerImpl(@NotNull ScoreboardLibraryImpl scoreboardLibraryImpl) {
-        this.scoreboardLibrary = scoreboardLibraryImpl;
-    }
+   public TeamManagerImpl(@NotNull ScoreboardLibraryImpl var1) {
+      this.scoreboardLibrary = var1;
+   }
 
-    @Override
-    public void close() {
-        if (!this.closed) {
-            this.closed = true;
-            this.taskQueue.add(TeamManagerTask$Close.INSTANCE);
-        }
-    }
+   @Override
+   public void close() {
+      if (!this.closed) {
+         this.closed = true;
+         this.taskQueue.add(TeamManagerTask$Close.INSTANCE);
+      }
+   }
 
-    @Override
-    public boolean closed() {
-        return this.closed;
-    }
+   @Override
+   public boolean closed() {
+      return this.closed;
+   }
 
-    @Override
-    @NotNull
-    public Collection<Player> players() {
-        return this.closed ? Collections.emptySet() : Collections.unmodifiableSet(this.players);
-    }
+   @NotNull
+   @Override
+   public Collection<Player> players() {
+      return this.closed ? Collections.emptySet() : Collections.unmodifiableSet(this.players);
+   }
 
-    @Override
-    @NotNull
-    public Collection<ScoreboardTeam> teams() {
-        return this.closed ? Collections.emptySet() : Collections.unmodifiableCollection(this.teams.values());
-    }
+   @NotNull
+   @Override
+   public Collection<ScoreboardTeam> teams() {
+      return (Collection<ScoreboardTeam>)(this.closed ? Collections.emptySet() : Collections.unmodifiableCollection(this.teams.values()));
+   }
 
-    @Override
-    @Nullable
-    public ScoreboardTeam team(@NotNull String string) {
-        return this.teams.get(string.toLowerCase());
-    }
+   @Nullable
+   @Override
+   public ScoreboardTeam team(@NotNull String var1) {
+      return this.teams.get(var1.toLowerCase());
+   }
 
-    @Override
-    public boolean teamExists(@NotNull String string) {
-        return this.teams.containsKey(string.toLowerCase());
-    }
+   @Override
+   public boolean teamExists(@NotNull String var1) {
+      return this.teams.containsKey(var1.toLowerCase());
+   }
 
-    @Override
-    @NotNull
-    public ScoreboardTeam createIfAbsent(@NotNull String string, @Nullable BiFunction<Player, ScoreboardTeam, TeamDisplay> biFunction) {
-        Preconditions.checkNotNull((Object)string);
-        this.checkClosed();
-        string = string.toLowerCase();
-        ScoreboardTeamImpl scoreboardTeamImpl = this.teams.get(string);
-        if (scoreboardTeamImpl != null) {
-            return scoreboardTeamImpl;
-        }
-        scoreboardTeamImpl = new ScoreboardTeamImpl(this, string);
-        this.teams.put(string, scoreboardTeamImpl);
-        for (Player player : this.players) {
-            TeamDisplayImpl teamDisplayImpl = biFunction == null ? scoreboardTeamImpl.defaultDisplay() : biFunction.apply(player, scoreboardTeamImpl);
-            this.validateTeamDisplay(scoreboardTeamImpl, teamDisplayImpl);
-            scoreboardTeamImpl.displayMap().put(player, teamDisplayImpl);
-        }
-        TeamManagerTask$AddTeam teamManagerTask$AddTeam = new TeamManagerTask$AddTeam(scoreboardTeamImpl);
-        this.taskQueue.add(teamManagerTask$AddTeam);
-        return scoreboardTeamImpl;
-    }
+   @NotNull
+   @Override
+   public ScoreboardTeam createIfAbsent(@NotNull String var1, @Nullable BiFunction<Player, ScoreboardTeam, TeamDisplay> var2) {
+      Preconditions.checkNotNull(var1);
+      this.checkClosed();
+      var1 = var1.toLowerCase();
+      ScoreboardTeamImpl var3 = this.teams.get(var1);
+      if (var3 != null) {
+         return var3;
+      } else {
+         var3 = new ScoreboardTeamImpl(this, var1);
+         this.teams.put(var1, var3);
 
-    @Override
-    public boolean removeTeam(@NotNull String string) {
-        Preconditions.checkNotNull((Object)string);
-        this.checkClosed();
-        ScoreboardTeamImpl scoreboardTeamImpl = this.teams.remove(string.toLowerCase());
-        if (scoreboardTeamImpl != null) {
-            this.taskQueue.add(new TeamManagerTask$RemoveTeam(scoreboardTeamImpl));
+         for (Player var5 : this.players) {
+            Object var6 = var2 == null ? var3.defaultDisplay() : (TeamDisplay)var2.apply(var5, var3);
+            this.validateTeamDisplay(var3, (TeamDisplay)var6);
+            var3.displayMap().put(var5, (TeamDisplayImpl)var6);
+         }
+
+         TeamManagerTask$AddTeam var9 = new TeamManagerTask$AddTeam(var3);
+         this.taskQueue.add(var9);
+         return var3;
+      }
+   }
+
+   @Override
+   public boolean removeTeam(@NotNull String var1) {
+      Preconditions.checkNotNull(var1);
+      this.checkClosed();
+      ScoreboardTeamImpl var2 = this.teams.remove(var1.toLowerCase());
+      if (var2 != null) {
+         this.taskQueue.add(new TeamManagerTask$RemoveTeam(var2));
+         return true;
+      } else {
+         return false;
+      }
+   }
+
+   @Override
+   public void removeTeam(@NotNull ScoreboardTeam var1) {
+      Preconditions.checkNotNull(var1);
+      Preconditions.checkArgument(var1.teamManager() == this);
+      this.checkClosed();
+      if (this.teams.remove(var1.name(), (ScoreboardTeamImpl)var1)) {
+         this.taskQueue.add(new TeamManagerTask$RemoveTeam((ScoreboardTeamImpl)var1));
+      }
+   }
+
+   @Override
+   public boolean addPlayer(@NotNull Player var1, @Nullable Function<ScoreboardTeam, TeamDisplay> var2) {
+      Preconditions.checkNotNull(var1);
+      this.checkClosed();
+      if (!this.players.add(var1)) {
+         return false;
+      } else {
+         for (ScoreboardTeamImpl var4 : this.teams.values()) {
+            Object var5 = var2 == null ? var4.defaultDisplay() : (TeamDisplay)var2.apply(var4);
+            this.validateTeamDisplay(var4, (TeamDisplay)var5);
+            var4.displayMap().put(var1, (TeamDisplayImpl)var5);
+         }
+
+         this.taskQueue.add(new TeamManagerTask$AddPlayer(var1));
+         return true;
+      }
+   }
+
+   @Override
+   public boolean removePlayer(@NotNull Player var1) {
+      Preconditions.checkNotNull(var1);
+      this.checkClosed();
+      if (!this.players.remove(var1)) {
+         return false;
+      } else {
+         TeamManagerTask$RemovePlayer var2 = new TeamManagerTask$RemovePlayer(var1, null);
+         this.taskQueue.add(var2);
+         return true;
+      }
+   }
+
+   @Override
+   public CompletableFuture<Void> removePlayerFuture(@NotNull Player var1) {
+      Preconditions.checkNotNull(var1);
+      this.checkClosed();
+      if (!this.players.remove(var1)) {
+         return CompletableFuture.completedFuture(null);
+      } else {
+         CompletableFuture var2 = new CompletableFuture();
+         TeamManagerTask$RemovePlayer var3 = new TeamManagerTask$RemovePlayer(var1, var2);
+         this.taskQueue.add(var3);
+         return var2;
+      }
+   }
+
+   @NotNull
+   public ScoreboardLibraryImpl scoreboardLibrary() {
+      return this.scoreboardLibrary;
+   }
+
+   @NotNull
+   public Queue<TeamManagerTask> taskQueue() {
+      return this.taskQueue;
+   }
+
+   @Override
+   public void display(@NotNull Player var1) {
+      for (ScoreboardTeamImpl var3 : this.teams.values()) {
+         var3.addPlayer(var1);
+      }
+   }
+
+   public boolean tick() {
+      while (true) {
+         TeamManagerTask var1 = this.taskQueue.poll();
+         if (var1 == null) {
             return true;
-        }
-        return false;
-    }
+         }
 
-    @Override
-    public void removeTeam(@NotNull ScoreboardTeam scoreboardTeam) {
-        Preconditions.checkNotNull((Object)scoreboardTeam);
-        Preconditions.checkArgument((scoreboardTeam.teamManager() == this ? 1 : 0) != 0);
-        this.checkClosed();
-        if (this.teams.remove(scoreboardTeam.name(), (ScoreboardTeamImpl)scoreboardTeam)) {
-            this.taskQueue.add(new TeamManagerTask$RemoveTeam((ScoreboardTeamImpl)scoreboardTeam));
-        }
-    }
+         if (var1 instanceof TeamManagerTask$Close) {
+            for (ScoreboardTeamImpl var24 : this.teams.values()) {
+               for (TeamDisplayImpl var31 : var24.displayMap().values()) {
+                  var31.packetAdapter().removeTeam(var31.players());
+               }
+            }
 
-    @Override
-    public boolean addPlayer(@NotNull Player player, @Nullable Function<ScoreboardTeam, TeamDisplay> function) {
-        Preconditions.checkNotNull((Object)player);
-        this.checkClosed();
-        if (!this.players.add(player)) {
+            for (Player var25 : this.internalPlayers) {
+               Objects.requireNonNull(this.scoreboardLibrary.getPlayer(var25)).teamManagerQueue().remove(this);
+            }
+
             return false;
-        }
-        for (ScoreboardTeamImpl scoreboardTeamImpl : this.teams.values()) {
-            TeamDisplayImpl teamDisplayImpl = function == null ? scoreboardTeamImpl.defaultDisplay() : function.apply(scoreboardTeamImpl);
-            this.validateTeamDisplay(scoreboardTeamImpl, teamDisplayImpl);
-            scoreboardTeamImpl.displayMap().put(player, teamDisplayImpl);
-        }
-        this.taskQueue.add(new TeamManagerTask$AddPlayer(player));
-        return true;
-    }
+         }
 
-    @Override
-    public boolean removePlayer(@NotNull Player player) {
-        Preconditions.checkNotNull((Object)player);
-        this.checkClosed();
-        if (!this.players.remove(player)) {
-            return false;
-        }
-        TeamManagerTask$RemovePlayer teamManagerTask$RemovePlayer = new TeamManagerTask$RemovePlayer(player, null);
-        this.taskQueue.add(teamManagerTask$RemovePlayer);
-        return true;
-    }
+         if (var1 instanceof TeamManagerTask$AddPlayer) {
+            TeamManagerTask$AddPlayer var14 = (TeamManagerTask$AddPlayer)var1;
+            ScoreboardLibraryPlayer var23 = this.scoreboardLibrary.getOrCreatePlayer(var14.player());
+            var23.teamManagerQueue().add(this);
+            this.internalPlayers.add(var14.player());
+         } else if (!(var1 instanceof TeamManagerTask$RemovePlayer)) {
+            if (var1 instanceof TeamManagerTask$ReloadPlayer) {
+               TeamManagerTask$ReloadPlayer var13 = (TeamManagerTask$ReloadPlayer)var1;
 
-    @Override
-    public CompletableFuture<Void> removePlayerFuture(@NotNull Player player) {
-        Preconditions.checkNotNull((Object)player);
-        this.checkClosed();
-        if (!this.players.remove(player)) {
-            return CompletableFuture.completedFuture(null);
-        }
-        CompletableFuture<Void> completableFuture = new CompletableFuture<Void>();
-        TeamManagerTask$RemovePlayer teamManagerTask$RemovePlayer = new TeamManagerTask$RemovePlayer(player, completableFuture);
-        this.taskQueue.add(teamManagerTask$RemovePlayer);
-        return completableFuture;
-    }
+               for (ScoreboardTeamImpl var28 : this.teams.values()) {
+                  TeamDisplayImpl var30 = var28.displayMap().get(var13.player());
+                  if (var30 != null) {
+                     var30.packetAdapter().sendProperties(PropertiesPacketType.UPDATE, Collections.singleton(var13.player()));
+                  }
+               }
+            } else if (var1 instanceof TeamManagerTask$AddTeam) {
+               TeamManagerTask$AddTeam var12 = (TeamManagerTask$AddTeam)var1;
+               ScoreboardTeamImpl var21 = var12.team();
 
-    @NotNull
-    public ScoreboardLibraryImpl scoreboardLibrary() {
-        return this.scoreboardLibrary;
-    }
+               for (Player var5 : var21.displayMap().keySet()) {
+                  ScoreboardLibraryPlayer var6 = this.scoreboardLibrary.getPlayer(var5);
+                  if (var6 != null && var6.teamManagerQueue().current() == this) {
+                     var21.addPlayer(var5);
+                  }
+               }
+            } else if (var1 instanceof TeamManagerTask$RemoveTeam) {
+               TeamManagerTask$RemoveTeam var11 = (TeamManagerTask$RemoveTeam)var1;
 
-    @NotNull
-    public Queue<TeamManagerTask> taskQueue() {
-        return this.taskQueue;
-    }
+               for (TeamDisplayImpl var26 : var11.team().displayMap().values()) {
+                  var26.packetAdapter().removeTeam(var26.players());
+               }
+            } else if (var1 instanceof TeamManagerTask$UpdateTeamDisplay) {
+               TeamManagerTask$UpdateTeamDisplay var10 = (TeamManagerTask$UpdateTeamDisplay)var1;
+               TeamDisplayImpl var19 = var10.teamDisplay();
+               var19.handleUpdateDisplay();
+            } else if (var1 instanceof TeamManagerTask$AddEntries) {
+               TeamManagerTask$AddEntries var9 = (TeamManagerTask$AddEntries)var1;
+               TeamDisplayImpl var18 = var9.teamDisplay();
+               var18.handleAddEntries(var9.entries());
+            } else if (var1 instanceof TeamManagerTask$RemoveEntries) {
+               TeamManagerTask$RemoveEntries var8 = (TeamManagerTask$RemoveEntries)var1;
+               TeamDisplayImpl var17 = var8.teamDisplay();
+               var17.handleRemoveEntries(var8.entries());
+            } else if (var1 instanceof TeamManagerTask$ChangeTeamDisplay) {
+               TeamManagerTask$ChangeTeamDisplay var7 = (TeamManagerTask$ChangeTeamDisplay)var1;
+               var7.team().changeTeamDisplay(var7.player(), var7.oldTeamDisplay(), var7.newTeamDisplay());
+            }
+         } else {
+            TeamManagerTask$RemovePlayer var2 = (TeamManagerTask$RemovePlayer)var1;
 
-    @Override
-    public void display(@NotNull Player player) {
-        for (ScoreboardTeamImpl scoreboardTeamImpl : this.teams.values()) {
-            scoreboardTeamImpl.addPlayer(player);
-        }
-    }
+            for (ScoreboardTeamImpl var4 : this.teams.values()) {
+               var4.removePlayer(var2.player());
+            }
 
-    public boolean tick() {
-        TeamManagerTask teamManagerTask;
-        while ((teamManagerTask = this.taskQueue.poll()) != null) {
-            Object object2;
-            if (teamManagerTask instanceof TeamManagerTask$Close) {
-                for (ScoreboardTeamImpl scoreboardTeamImpl : this.teams.values()) {
-                    for (TeamDisplayImpl teamDisplayImpl : scoreboardTeamImpl.displayMap().values()) {
-                        teamDisplayImpl.packetAdapter().removeTeam(teamDisplayImpl.players());
-                    }
-                }
-                for (Player player : this.internalPlayers) {
-                    Objects.requireNonNull(this.scoreboardLibrary.getPlayer(player)).teamManagerQueue().remove(this);
-                }
-                return false;
+            this.internalPlayers.remove(var2.player());
+            Objects.requireNonNull(this.scoreboardLibrary.getPlayer(var2.player())).teamManagerQueue().remove(this);
+            if (var2.future() != null) {
+               var2.future().complete(null);
             }
-            if (teamManagerTask instanceof TeamManagerTask$AddPlayer) {
-                object2 = (TeamManagerTask$AddPlayer)teamManagerTask;
-                ScoreboardLibraryPlayer scoreboardLibraryPlayer = this.scoreboardLibrary.getOrCreatePlayer(((TeamManagerTask$AddPlayer)object2).player());
-                scoreboardLibraryPlayer.teamManagerQueue().add(this);
-                this.internalPlayers.add(((TeamManagerTask$AddPlayer)object2).player());
-                continue;
-            }
-            if (teamManagerTask instanceof TeamManagerTask$RemovePlayer) {
-                object2 = (TeamManagerTask$RemovePlayer)teamManagerTask;
-                for (Object object : this.teams.values()) {
-                    ((ScoreboardTeamImpl)object).removePlayer(((TeamManagerTask$RemovePlayer)object2).player());
-                }
-                this.internalPlayers.remove(((TeamManagerTask$RemovePlayer)object2).player());
-                Objects.requireNonNull(this.scoreboardLibrary.getPlayer(((TeamManagerTask$RemovePlayer)object2).player())).teamManagerQueue().remove(this);
-                if (((TeamManagerTask$RemovePlayer)object2).future() == null) continue;
-                ((TeamManagerTask$RemovePlayer)object2).future().complete(null);
-                continue;
-            }
-            if (teamManagerTask instanceof TeamManagerTask$ReloadPlayer) {
-                object2 = (TeamManagerTask$ReloadPlayer)teamManagerTask;
-                for (Object object : this.teams.values()) {
-                    TeamDisplayImpl teamDisplayImpl = ((ScoreboardTeamImpl)object).displayMap().get(((TeamManagerTask$ReloadPlayer)object2).player());
-                    if (teamDisplayImpl == null) continue;
-                    teamDisplayImpl.packetAdapter().sendProperties(PropertiesPacketType.UPDATE, Collections.singleton(((TeamManagerTask$ReloadPlayer)object2).player()));
-                }
-                continue;
-            }
-            if (teamManagerTask instanceof TeamManagerTask$AddTeam) {
-                Object object;
-                object2 = (TeamManagerTask$AddTeam)teamManagerTask;
-                ScoreboardTeamImpl scoreboardTeamImpl = ((TeamManagerTask$AddTeam)object2).team();
-                object = scoreboardTeamImpl.displayMap().keySet().iterator();
-                while (object.hasNext()) {
-                    Player player = (Player)object.next();
-                    ScoreboardLibraryPlayer scoreboardLibraryPlayer = this.scoreboardLibrary.getPlayer(player);
-                    if (scoreboardLibraryPlayer == null || scoreboardLibraryPlayer.teamManagerQueue().current() != this) continue;
-                    scoreboardTeamImpl.addPlayer(player);
-                }
-                continue;
-            }
-            if (teamManagerTask instanceof TeamManagerTask$RemoveTeam) {
-                object2 = (TeamManagerTask$RemoveTeam)teamManagerTask;
-                for (Object object : ((TeamManagerTask$RemoveTeam)object2).team().displayMap().values()) {
-                    ((TeamDisplayImpl)object).packetAdapter().removeTeam(((TeamDisplayImpl)object).players());
-                }
-                continue;
-            }
-            if (teamManagerTask instanceof TeamManagerTask$UpdateTeamDisplay) {
-                object2 = (TeamManagerTask$UpdateTeamDisplay)teamManagerTask;
-                TeamDisplayImpl teamDisplayImpl = ((TeamManagerTask$UpdateTeamDisplay)object2).teamDisplay();
-                teamDisplayImpl.handleUpdateDisplay();
-                continue;
-            }
-            if (teamManagerTask instanceof TeamManagerTask$AddEntries) {
-                object2 = (TeamManagerTask$AddEntries)teamManagerTask;
-                TeamDisplayImpl teamDisplayImpl = ((TeamManagerTask$AddEntries)object2).teamDisplay();
-                teamDisplayImpl.handleAddEntries(((TeamManagerTask$AddEntries)object2).entries());
-                continue;
-            }
-            if (teamManagerTask instanceof TeamManagerTask$RemoveEntries) {
-                object2 = (TeamManagerTask$RemoveEntries)teamManagerTask;
-                TeamDisplayImpl teamDisplayImpl = ((TeamManagerTask$RemoveEntries)object2).teamDisplay();
-                teamDisplayImpl.handleRemoveEntries(((TeamManagerTask$RemoveEntries)object2).entries());
-                continue;
-            }
-            if (!(teamManagerTask instanceof TeamManagerTask$ChangeTeamDisplay)) continue;
-            object2 = (TeamManagerTask$ChangeTeamDisplay)teamManagerTask;
-            ((TeamManagerTask$ChangeTeamDisplay)object2).team().changeTeamDisplay(((TeamManagerTask$ChangeTeamDisplay)object2).player(), ((TeamManagerTask$ChangeTeamDisplay)object2).oldTeamDisplay(), ((TeamManagerTask$ChangeTeamDisplay)object2).newTeamDisplay());
-        }
-        return true;
-    }
+         }
+      }
+   }
 
-    private void checkClosed() {
-        if (this.closed) {
-            throw new IllegalStateException("TeamManager is closed");
-        }
-    }
+   private void checkClosed() {
+      if (this.closed) {
+         throw new IllegalStateException("TeamManager is closed");
+      }
+   }
 
-    private void validateTeamDisplay(@NotNull ScoreboardTeam scoreboardTeam, @Nullable TeamDisplay teamDisplay) {
-        if (teamDisplay == null || teamDisplay.team() != scoreboardTeam) {
-            throw new IllegalArgumentException("invalid TeamDisplay");
-        }
-        if (!(teamDisplay instanceof TeamDisplayImpl)) {
-            throw new IllegalArgumentException("must be TeamDisplayImpl");
-        }
-    }
+   private void validateTeamDisplay(@NotNull ScoreboardTeam var1, @Nullable TeamDisplay var2) {
+      if (var2 == null || var2.team() != var1) {
+         throw new IllegalArgumentException("invalid TeamDisplay");
+      } else if (!(var2 instanceof TeamDisplayImpl)) {
+         throw new IllegalArgumentException("must be TeamDisplayImpl");
+      }
+   }
 }
-

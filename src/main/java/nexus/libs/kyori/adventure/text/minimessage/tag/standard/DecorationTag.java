@@ -1,18 +1,12 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.NotNull
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.kyori.adventure.text.minimessage.tag.standard;
 
-import java.util.AbstractMap;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
+import java.util.AbstractMap.SimpleImmutableEntry;
+import java.util.Map.Entry;
 import java.util.function.BiConsumer;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
@@ -29,51 +23,77 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 final class DecorationTag {
-    private static final String B = "b";
-    private static final String I = "i";
-    private static final String EM = "em";
-    private static final String OBF = "obf";
-    private static final String ST = "st";
-    private static final String U = "u";
-    public static final String REVERT = "!";
-    static final Map<TextDecoration, TagResolver> RESOLVERS = Stream.of(DecorationTag.resolvers(TextDecoration.OBFUSCATED, "obf", new String[0]), DecorationTag.resolvers(TextDecoration.BOLD, "b", new String[0]), DecorationTag.resolvers(TextDecoration.STRIKETHROUGH, "st", new String[0]), DecorationTag.resolvers(TextDecoration.UNDERLINED, "u", new String[0]), DecorationTag.resolvers(TextDecoration.ITALIC, "em", "i")).collect(Collectors.toMap(Map.Entry::getKey, entry -> ((Stream)entry.getValue()).collect(TagResolver.toTagResolver()), (tagResolver, tagResolver2) -> TagResolver.builder().resolver((TagResolver)tagResolver).resolver((TagResolver)tagResolver2).build(), LinkedHashMap::new));
-    static final TagResolver RESOLVER = TagResolver.resolver(RESOLVERS.values());
+   private static final String B = "b";
+   private static final String I = "i";
+   private static final String EM = "em";
+   private static final String OBF = "obf";
+   private static final String ST = "st";
+   private static final String U = "u";
+   public static final String REVERT = "!";
+   static final Map<TextDecoration, TagResolver> RESOLVERS = Stream.of(
+         resolvers(TextDecoration.OBFUSCATED, "obf"),
+         resolvers(TextDecoration.BOLD, "b"),
+         resolvers(TextDecoration.STRIKETHROUGH, "st"),
+         resolvers(TextDecoration.UNDERLINED, "u"),
+         resolvers(TextDecoration.ITALIC, "em", "i")
+      )
+      .collect(
+         Collectors.toMap(
+            Entry::getKey,
+            var0 -> ((Stream)var0.getValue()).collect(TagResolver.toTagResolver()),
+            (var0, var1) -> TagResolver.builder().resolver(var0).resolver(var1).build(),
+            LinkedHashMap::new
+         )
+      );
+   static final TagResolver RESOLVER = TagResolver.resolver(RESOLVERS.values());
 
-    static Map.Entry<TextDecoration, Stream<TagResolver>> resolvers(TextDecoration textDecoration, @Nullable String string2, String ... stringArray) {
-        String string3 = TextDecoration.NAMES.key(textDecoration);
-        HashSet<String> hashSet = new HashSet<String>();
-        hashSet.add(string3);
-        if (string2 != null) {
-            hashSet.add(string2);
-        }
-        Collections.addAll(hashSet, stringArray);
-        return new AbstractMap.SimpleImmutableEntry<TextDecoration, Stream<TagResolver>>(textDecoration, Stream.concat(Stream.of(SerializableResolver.claimingStyle(hashSet, (argumentQueue, context) -> DecorationTag.create(textDecoration, argumentQueue, context), DecorationTag.claim(textDecoration, (textDecoration$State, tokenEmitter) -> DecorationTag.emit(string3, string2 == null ? string3 : string2, textDecoration$State, tokenEmitter)))), hashSet.stream().map(string -> TagResolver.resolver(REVERT + string, DecorationTag.createNegated(textDecoration)))));
-    }
+   static Entry<TextDecoration, Stream<TagResolver>> resolvers(TextDecoration var0, @Nullable String var1, @NotNull String... var2) {
+      String var3 = TextDecoration.NAMES.key(var0);
+      HashSet var4 = new HashSet();
+      var4.add(var3);
+      if (var1 != null) {
+         var4.add(var1);
+      }
 
-    private DecorationTag() {
-    }
+      Collections.addAll(var4, var2);
+      return new SimpleImmutableEntry<>(
+         var0,
+         Stream.concat(
+            Stream.of(
+               SerializableResolver.claimingStyle(
+                  var4, (var1x, var2x) -> create(var0, var1x, var2x), claim(var0, (var2x, var3x) -> emit(var3, var1 == null ? var3 : var1, var2x, var3x))
+               )
+            ),
+            var4.stream().map(var1x -> TagResolver.resolver("!" + var1x, createNegated(var0)))
+         )
+      );
+   }
 
-    static Tag create(TextDecoration textDecoration, ArgumentQueue argumentQueue, Context context) {
-        boolean bl2 = !argumentQueue.hasNext() || !argumentQueue.pop().isFalse();
-        return Tag.styling(textDecoration.withState(bl2));
-    }
+   private DecorationTag() {
+   }
 
-    static Tag createNegated(TextDecoration textDecoration) {
-        return Tag.styling(textDecoration.withState(false));
-    }
+   static Tag create(TextDecoration var0, ArgumentQueue var1, Context var2) {
+      boolean var3 = !var1.hasNext() || !var1.pop().isFalse();
+      return Tag.styling(var0.withState(var3));
+   }
 
-    @NotNull
-    static StyleClaim<TextDecoration$State> claim(@NotNull TextDecoration textDecoration, @NotNull BiConsumer<TextDecoration$State, TokenEmitter> biConsumer) {
-        Objects.requireNonNull(textDecoration, "decoration");
-        return StyleClaim.claim("decoration_" + TextDecoration.NAMES.key(textDecoration), style -> style.decoration(textDecoration), textDecoration$State -> textDecoration$State != TextDecoration$State.NOT_SET, biConsumer);
-    }
+   static Tag createNegated(TextDecoration var0) {
+      return Tag.styling(var0.withState(false));
+   }
 
-    static void emit(@NotNull String string, @NotNull String string2, TextDecoration$State textDecoration$State, @NotNull TokenEmitter tokenEmitter) {
-        if (textDecoration$State == TextDecoration$State.FALSE) {
-            tokenEmitter.tag(REVERT + string);
-        } else {
-            tokenEmitter.tag(string);
-        }
-    }
+   @NotNull
+   static StyleClaim<TextDecoration$State> claim(@NotNull TextDecoration var0, @NotNull BiConsumer<TextDecoration$State, TokenEmitter> var1) {
+      Objects.requireNonNull(var0, "decoration");
+      return StyleClaim.claim(
+         "decoration_" + TextDecoration.NAMES.key(var0), var1x -> var1x.decoration(var0), var0x -> var0x != TextDecoration$State.NOT_SET, var1
+      );
+   }
+
+   static void emit(@NotNull String var0, @NotNull String var1, TextDecoration$State var2, @NotNull TokenEmitter var3) {
+      if (var2 == TextDecoration$State.FALSE) {
+         var3.tag("!" + var0);
+      } else {
+         var3.tag(var0);
+      }
+   }
 }
-

@@ -1,11 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.Contract
- *  org.jetbrains.annotations.NotNull
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.kyori.adventure.util;
 
 import java.util.Arrays;
@@ -14,7 +6,6 @@ import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.NoSuchElementException;
 import java.util.Set;
 import java.util.function.Function;
 import java.util.function.IntFunction;
@@ -23,116 +14,111 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 public final class Index<K, V> {
-    private final Map<K, V> keyToValue;
-    private final Map<V, K> valueToKey;
+   private final Map<K, V> keyToValue;
+   private final Map<V, K> valueToKey;
 
-    private Index(Map<K, V> map, Map<V, K> map2) {
-        this.keyToValue = map;
-        this.valueToKey = map2;
-    }
+   private Index(Map<K, V> var1, Map<V, K> var2) {
+      this.keyToValue = var1;
+      this.valueToKey = var2;
+   }
 
-    @NotNull
-    public static <K, V extends Enum<V>> Index<K, V> create(Class<V> clazz, @NotNull Function<? super V, ? extends K> function) {
-        return Index.create(clazz, function, (Enum[])((Enum[])clazz.getEnumConstants()));
-    }
+   @NotNull
+   public static <K, V extends Enum<V>> Index<K, V> create(Class<V> var0, @NotNull Function<? super V, ? extends K> var1) {
+      return create(var0, var1, (V[])var0.getEnumConstants());
+   }
 
-    @SafeVarargs
-    @NotNull
-    public static <K, V extends Enum<V>> Index<K, V> create(Class<V> clazz, @NotNull Function<? super V, ? extends K> function, V ... VArray) {
-        return Index.create(VArray, (int n2) -> new EnumMap(clazz), function);
-    }
+   @SafeVarargs
+   @NotNull
+   public static <K, V extends Enum<V>> Index<K, V> create(Class<V> var0, @NotNull Function<? super V, ? extends K> var1, @NotNull V... var2) {
+      return create((V[])var2, var1x -> new EnumMap<>(var0), var1);
+   }
 
-    @SafeVarargs
-    @NotNull
-    public static <K, V> Index<K, V> create(@NotNull Function<? super V, ? extends K> function, V ... VArray) {
-        return Index.create(VArray, HashMap::new, function);
-    }
+   @SafeVarargs
+   @NotNull
+   public static <K, V> Index<K, V> create(@NotNull Function<? super V, ? extends K> var0, @NotNull V... var1) {
+      return create((V[])var1, (IntFunction<Map<V, K>>)(HashMap::new), var0);
+   }
 
-    @NotNull
-    public static <K, V> Index<K, V> create(@NotNull Function<? super V, ? extends K> function, @NotNull List<V> list) {
-        return Index.create(list, HashMap::new, function);
-    }
+   @NotNull
+   public static <K, V> Index<K, V> create(@NotNull Function<? super V, ? extends K> var0, @NotNull List<V> var1) {
+      return create(var1, (IntFunction<Map<V, K>>)(HashMap::new), var0);
+   }
 
-    @NotNull
-    private static <K, V> Index<K, V> create(V[] VArray, IntFunction<Map<V, K>> intFunction, @NotNull Function<? super V, ? extends K> function) {
-        return Index.create(Arrays.asList(VArray), intFunction, function);
-    }
+   @NotNull
+   private static <K, V> Index<K, V> create(V[] var0, IntFunction<Map<V, K>> var1, @NotNull Function<? super V, ? extends K> var2) {
+      return create(Arrays.asList((V[])var0), var1, var2);
+   }
 
-    @NotNull
-    private static <K, V> Index<K, V> create(List<V> list, IntFunction<Map<V, K>> intFunction, @NotNull Function<? super V, ? extends K> function) {
-        int n2 = list.size();
-        HashMap<K, V> hashMap = new HashMap<K, V>(n2);
-        Map<K, V> map = intFunction.apply(n2);
-        for (int i2 = 0; i2 < n2; ++i2) {
-            V v2 = list.get(i2);
-            K k2 = function.apply(v2);
-            if (hashMap.putIfAbsent(k2, v2) != null) {
-                throw new IllegalStateException(String.format("Key %s already mapped to value %s", k2, hashMap.get(k2)));
-            }
-            if (map.putIfAbsent(v2, k2) == null) continue;
-            throw new IllegalStateException(String.format("Value %s already mapped to key %s", v2, map.get(v2)));
-        }
-        return new Index(Collections.unmodifiableMap(hashMap), Collections.unmodifiableMap(map));
-    }
+   @NotNull
+   private static <K, V> Index<K, V> create(List<V> var0, IntFunction<Map<V, K>> var1, @NotNull Function<? super V, ? extends K> var2) {
+      int var3 = var0.size();
+      HashMap var4 = new HashMap(var3);
+      Map var5 = (Map)var1.apply(var3);
 
-    @NotNull
-    public Set<K> keys() {
-        return Collections.unmodifiableSet(this.keyToValue.keySet());
-    }
+      for (int var6 = 0; var6 < var3; var6++) {
+         Object var7 = var0.get(var6);
+         Object var8 = var2.apply(var7);
+         if (var4.putIfAbsent(var8, var7) != null) {
+            throw new IllegalStateException(String.format("Key %s already mapped to value %s", var8, var4.get(var8)));
+         }
 
-    @Nullable
-    public K key(@NotNull V v2) {
-        return this.valueToKey.get(v2);
-    }
+         if (var5.putIfAbsent(var7, var8) != null) {
+            throw new IllegalStateException(String.format("Value %s already mapped to key %s", var7, var5.get(var7)));
+         }
+      }
 
-    @NotNull
-    public K keyOrThrow(@NotNull V v2) {
-        K k2 = this.key(v2);
-        if (k2 == null) {
-            throw new NoSuchElementException("There is no key for value " + v2);
-        }
-        return k2;
-    }
+      return new Index<>(Collections.unmodifiableMap(var4), Collections.unmodifiableMap(var5));
+   }
 
-    @Contract(value="_, null -> null; _, !null -> !null")
-    public K keyOr(@NotNull V v2, @Nullable K k2) {
-        K k3 = this.key(v2);
-        return k3 == null ? k2 : k3;
-    }
+   @NotNull
+   public Set<K> keys() {
+      return Collections.unmodifiableSet(this.keyToValue.keySet());
+   }
 
-    @NotNull
-    public Set<V> values() {
-        return Collections.unmodifiableSet(this.valueToKey.keySet());
-    }
+   @Nullable
+   public K key(@NotNull V var1) {
+      return this.valueToKey.get(var1);
+   }
 
-    @Nullable
-    public V value(@NotNull K k2) {
-        return this.keyToValue.get(k2);
-    }
+   @NotNull
+   public K keyOrThrow(@NotNull V var1) {
+      return this.key((V)var1);
+   }
 
-    @NotNull
-    public V valueOrThrow(@NotNull K k2) {
-        V v2 = this.value(k2);
-        if (v2 == null) {
-            throw new NoSuchElementException("There is no value for key " + k2);
-        }
-        return v2;
-    }
+   @Contract("_, null -> null; _, !null -> !null")
+   public K keyOr(@NotNull V var1, @Nullable K var2) {
+      Object var3 = this.key((V)var1);
+      return (K)(var3 == null ? var2 : var3);
+   }
 
-    @Contract(value="_, null -> null; _, !null -> !null")
-    public V valueOr(@NotNull K k2, @Nullable V v2) {
-        V v3 = this.value(k2);
-        return v3 == null ? v2 : v3;
-    }
+   @NotNull
+   public Set<V> values() {
+      return Collections.unmodifiableSet(this.valueToKey.keySet());
+   }
 
-    @NotNull
-    public Map<K, V> keyToValue() {
-        return Collections.unmodifiableMap(this.keyToValue);
-    }
+   @Nullable
+   public V value(@NotNull K var1) {
+      return this.keyToValue.get(var1);
+   }
 
-    @NotNull
-    public Map<V, K> valueToKey() {
-        return Collections.unmodifiableMap(this.valueToKey);
-    }
+   @NotNull
+   public V valueOrThrow(@NotNull K var1) {
+      return this.value((K)var1);
+   }
+
+   @Contract("_, null -> null; _, !null -> !null")
+   public V valueOr(@NotNull K var1, @Nullable V var2) {
+      Object var3 = this.value((K)var1);
+      return (V)(var3 == null ? var2 : var3);
+   }
+
+   @NotNull
+   public Map<K, V> keyToValue() {
+      return Collections.unmodifiableMap(this.keyToValue);
+   }
+
+   @NotNull
+   public Map<V, K> valueToKey() {
+      return Collections.unmodifiableMap(this.valueToKey);
+   }
 }
-

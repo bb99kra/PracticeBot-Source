@@ -1,46 +1,34 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
 
-import com.sheldera.practicebot.x.fX;
-import com.sheldera.practicebot.x.fZ;
-import com.sheldera.practicebot.x.ga;
-import com.sheldera.practicebot.x.nL;
 import java.util.Map;
+import java.util.Map.Entry;
 import java.util.concurrent.Callable;
 
-public class gc
-extends fX {
-    private final Callable<Map<String, Integer>> aRj;
-    private static final /* synthetic */ String aRk;
+public class gc extends fX {
+   private final Callable<Map<String, Integer>> aRj;
 
-    public gc(String string, Callable<Map<String, Integer>> callable) {
-        super(string);
-        this.aRj = callable;
-    }
+   public gc(String var1, Callable<Map<String, Integer>> var2) {
+      super(var1);
+      this.aRj = var2;
+   }
 
-    @Override
-    protected ga oU() {
-        fZ fZ2 = new fZ();
-        Map<String, Integer> map = this.aRj.call();
-        if (map == null || map.isEmpty()) {
-            return null;
-        }
-        boolean bl2 = true;
-        for (Map.Entry<String, Integer> entry : map.entrySet()) {
-            if (entry.getValue() == 0) continue;
-            bl2 = false;
-            fZ2.g(entry.getKey(), entry.getValue());
-        }
-        if (bl2) {
-            return null;
-        }
-        return new fZ().a(aRk, fZ2.oV()).oV();
-    }
+   @Override
+   protected ga oU() {
+      fZ var1 = new fZ();
+      Map var2 = this.aRj.call();
+      if (var2 != null && !var2.isEmpty()) {
+         boolean var3 = true;
 
-    static {
-        aRk = nL.h("6l+g6amd", -252643917);
-    }
+         for (Entry var5 : var2.entrySet()) {
+            if ((Integer)var5.getValue() != 0) {
+               var3 = false;
+               var1.g((String)var5.getKey(), (Integer)var5.getValue());
+            }
+         }
+
+         return var3 ? null : new fZ().a(aRk, var1.oV()).oV();
+      } else {
+         return null;
+      }
+   }
 }
-

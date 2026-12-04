@@ -1,61 +1,52 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package nexus.libs.kyori.option;
 
 import java.util.IdentityHashMap;
 import java.util.Objects;
-import nexus.libs.kyori.option.Option;
-import nexus.libs.kyori.option.OptionSchema;
-import nexus.libs.kyori.option.OptionState;
 
-final class OptionStateImpl
-implements OptionState {
-    private final OptionSchema schema;
-    private final IdentityHashMap<Option<?>, Object> values;
+final class OptionStateImpl implements OptionState {
+   private final OptionSchema schema;
+   private final IdentityHashMap<Option<?>, Object> values;
 
-    OptionStateImpl(OptionSchema optionSchema, IdentityHashMap<Option<?>, Object> identityHashMap) {
-        this.schema = optionSchema;
-        this.values = new IdentityHashMap(identityHashMap);
-    }
+   OptionStateImpl(OptionSchema var1, IdentityHashMap<Option<?>, Object> var2) {
+      this.schema = var1;
+      this.values = new IdentityHashMap<>(var2);
+   }
 
-    @Override
-    public OptionSchema schema() {
-        return this.schema;
-    }
+   @Override
+   public OptionSchema schema() {
+      return this.schema;
+   }
 
-    @Override
-    public boolean has(Option<?> option) {
-        return this.values.containsKey(Objects.requireNonNull(option, "flag"));
-    }
+   @Override
+   public boolean has(Option<?> var1) {
+      return this.values.containsKey(Objects.requireNonNull(var1, "flag"));
+   }
 
-    @Override
-    public <V> V value(Option<V> option) {
-        V v2 = option.valueType().type().cast(this.values.get(Objects.requireNonNull(option, "flag")));
-        return v2 == null ? option.defaultValue() : v2;
-    }
+   @Override
+   public <V> V value(Option<V> var1) {
+      Object var2 = var1.valueType().type().cast(this.values.get(Objects.requireNonNull(var1, "flag")));
+      return (V)(var2 == null ? var1.defaultValue() : var2);
+   }
 
-    public boolean equals(Object object) {
-        if (this == object) {
-            return true;
-        }
-        if (object == null || this.getClass() != object.getClass()) {
-            return false;
-        }
-        OptionStateImpl optionStateImpl = (OptionStateImpl)object;
-        return Objects.equals(this.values, optionStateImpl.values);
-    }
+   @Override
+   public boolean equals(Object var1) {
+      if (this == var1) {
+         return true;
+      } else if (var1 != null && this.getClass() == var1.getClass()) {
+         OptionStateImpl var2 = (OptionStateImpl)var1;
+         return Objects.equals(this.values, var2.values);
+      } else {
+         return false;
+      }
+   }
 
-    public int hashCode() {
-        return Objects.hash(this.values);
-    }
+   @Override
+   public int hashCode() {
+      return Objects.hash(this.values);
+   }
 
-    public String toString() {
-        return this.getClass().getSimpleName() + "{values=" + this.values + '}';
-    }
-
-    static /* synthetic */ IdentityHashMap access$000(OptionStateImpl optionStateImpl) {
-        return optionStateImpl.values;
-    }
+   @Override
+   public String toString() {
+      return this.getClass().getSimpleName() + "{values=" + this.values + '}';
+   }
 }
-

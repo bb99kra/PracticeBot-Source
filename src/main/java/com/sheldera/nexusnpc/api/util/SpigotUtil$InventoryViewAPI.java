@@ -1,14 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.entity.Player
- *  org.bukkit.inventory.Inventory
- *  org.bukkit.inventory.InventoryView
- */
 package com.sheldera.nexusnpc.api.util;
 
-import com.sheldera.practicebot.x.nL;
 import java.lang.invoke.MethodHandle;
 import java.lang.invoke.MethodHandles;
 import java.lang.reflect.Method;
@@ -17,119 +8,100 @@ import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.InventoryView;
 
 public class SpigotUtil$InventoryViewAPI {
-    private final InventoryView aMX;
-    private static final MethodHandle aMY;
-    private static final MethodHandle aMZ;
-    private static final MethodHandle aNa;
-    private static final MethodHandle aNb;
-    private static final MethodHandle aNc;
-    private static final /* synthetic */ String aNd;
-    private static final /* synthetic */ String aNe;
-    private static final /* synthetic */ String aNf;
-    private static final /* synthetic */ String aNg;
-    private static final /* synthetic */ String aNh;
+   private final InventoryView aMX;
+   private static final MethodHandle aMY = a(InventoryView.class, SpigotUtil$InventoryViewAPI.aNd);
+   private static final MethodHandle aMZ = a(Object.class, SpigotUtil$InventoryViewAPI.aNe, Object.class);
+   private static final MethodHandle aNa = a(InventoryView.class, SpigotUtil$InventoryViewAPI.aNf);
+   private static final MethodHandle aNb = a(Object.class, SpigotUtil$InventoryViewAPI.aNg);
+   private static final MethodHandle aNc = a(InventoryView.class, SpigotUtil$InventoryViewAPI.aNh);
 
-    public SpigotUtil$InventoryViewAPI(InventoryView inventoryView) {
-        this.aMX = inventoryView;
-    }
+   public SpigotUtil$InventoryViewAPI(InventoryView var1) {
+      this.aMX = var1;
+   }
 
-    public void close() {
-        try {
-            aMY.invoke(this.aMX);
-        }
-        catch (Throwable throwable) {
-            throwable.printStackTrace();
-        }
-    }
+   public void close() {
+      try {
+         aMY.invoke((InventoryView)this.aMX);
+      } catch (Throwable var2) {
+         var2.printStackTrace();
+      }
+   }
 
-    public boolean equals(Object object) {
-        if (this == object || object == null) {
-            return true;
-        }
-        if (this.getClass() != object.getClass()) {
+   @Override
+   public boolean equals(Object var1) {
+      if (this != var1 && var1 != null) {
+         if (this.getClass() != var1.getClass()) {
             return false;
-        }
-        SpigotUtil$InventoryViewAPI spigotUtil$InventoryViewAPI = (SpigotUtil$InventoryViewAPI)object;
-        if (this.aMX == null) {
-            if (spigotUtil$InventoryViewAPI.aMX != null) {
-                return false;
+         } else {
+            SpigotUtil$InventoryViewAPI var2 = (SpigotUtil$InventoryViewAPI)var1;
+            if (this.aMX == null) {
+               if (var2.aMX != null) {
+                  return false;
+               }
+            } else {
+               try {
+                  if (!(boolean)aMZ.invoke((InventoryView)this.aMX, (InventoryView)var2.aMX)) {
+                     return false;
+                  }
+               } catch (Throwable var4) {
+                  var4.printStackTrace();
+                  return false;
+               }
             }
-        } else {
-            try {
-                if (!aMZ.invoke(this.aMX, spigotUtil$InventoryViewAPI.aMX)) {
-                    return false;
-                }
-            }
-            catch (Throwable throwable) {
-                throwable.printStackTrace();
-                return false;
-            }
-        }
-        return true;
-    }
 
-    public Player le() {
-        try {
-            return aNa.invoke(this.aMX);
-        }
-        catch (Throwable throwable) {
-            throwable.printStackTrace();
-            return null;
-        }
-    }
+            return true;
+         }
+      } else {
+         return true;
+      }
+   }
 
-    public Inventory oH() {
-        try {
-            return aNc.invoke(this.aMX);
-        }
-        catch (Throwable throwable) {
-            throwable.printStackTrace();
-            return null;
-        }
-    }
+   public Player le() {
+      try {
+         return (Player)aNa.invoke((InventoryView)this.aMX);
+      } catch (Throwable var2) {
+         var2.printStackTrace();
+         return null;
+      }
+   }
 
-    public InventoryView oI() {
-        return this.aMX;
-    }
+   public Inventory oH() {
+      try {
+         return (Inventory)aNc.invoke((InventoryView)this.aMX);
+      } catch (Throwable var2) {
+         var2.printStackTrace();
+         return null;
+      }
+   }
 
-    public int hashCode() {
-        try {
-            return 31 + (this.aMX == null ? 0 : aNb.invoke(this.aMX));
-        }
-        catch (Throwable throwable) {
-            throwable.printStackTrace();
-            return 31;
-        }
-    }
+   public InventoryView oI() {
+      return this.aMX;
+   }
 
-    private static MethodHandle a(Class<?> clazz, String string, Class<?> ... classArray) {
-        try {
-            Method method = null;
-            try {
-                method = clazz.getMethod(string, classArray);
-            }
-            catch (Exception exception) {
-                exception.printStackTrace();
-            }
-            return MethodHandles.publicLookup().unreflect(method);
-        }
-        catch (Exception exception) {
-            exception.printStackTrace();
-            return null;
-        }
-    }
+   @Override
+   public int hashCode() {
+      try {
+         return 31 + (this.aMX == null ? 0 : (int)aNb.invoke((InventoryView)this.aMX));
+      } catch (Throwable var2) {
+         var2.printStackTrace();
+         return 31;
+      }
+   }
 
-    static {
-        aNd = nL.h("+Qbh/3k=", -582148517);
-        aNe = nL.h("p3SiK0n4", 578672057);
-        aNf = nL.h("qHI/z1k1IpZn", -1338995084);
-        aNg = nL.h("sP8cVmcLvYo=", 1176847002);
-        aNh = nL.h("p+Yow2Rgi2/aMVvKG1GB", 1612670744);
-        aMY = SpigotUtil$InventoryViewAPI.a(InventoryView.class, aNd, new Class[0]);
-        aMZ = SpigotUtil$InventoryViewAPI.a(Object.class, aNe, Object.class);
-        aNa = SpigotUtil$InventoryViewAPI.a(InventoryView.class, aNf, new Class[0]);
-        aNb = SpigotUtil$InventoryViewAPI.a(Object.class, aNg, new Class[0]);
-        aNc = SpigotUtil$InventoryViewAPI.a(InventoryView.class, aNh, new Class[0]);
-    }
+   private static MethodHandle a(Class<?> var0, String var1, Class<?>... var2) {
+      try {
+         Method var3 = null;
+
+         try {
+            var3 = var0.getMethod(var1, var2);
+         } catch (Exception var5) {
+            var5.printStackTrace();
+         }
+
+         return MethodHandles.publicLookup().unreflect(var3);
+      } catch (Exception var6) {
+         var6.printStackTrace();
+         return null;
+      }
+   }
 }
-

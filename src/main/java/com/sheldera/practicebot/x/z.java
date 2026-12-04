@@ -1,56 +1,50 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
 
-import com.sheldera.practicebot.x.k;
-import com.sheldera.practicebot.x.y;
+public class z implements y {
+   private static final long av = 1L;
+   private long[] aw;
+   private k ax;
+   private double ay;
 
-public class z
-implements y {
-    private static final long av = 1L;
-    private long[] aw;
-    private k ax;
-    private double ay;
+   public void a(long[] var1, k var2, double var3) {
+      this.aw = var1;
+      this.ax = var2;
+      this.ay = var3;
+   }
 
-    public void a(long[] lArray, k k2, double d2) {
-        this.aw = lArray;
-        this.ax = k2;
-        this.ay = d2;
-    }
+   public void c(double var1) {
+      this.ay = var1;
+   }
 
-    public void c(double d2) {
-        this.ay = d2;
-    }
+   @Override
+   public boolean j(long[] var1) {
+      return this.ax.a(this.aw, var1) <= this.ay;
+   }
 
-    @Override
-    public boolean j(long[] lArray) {
-        return this.ax.a(this.aw, lArray) <= this.ay;
-    }
+   @Override
+   public boolean a(int var1, long[] var2) {
+      long var3 = -1L << var1;
+      long var5 = ~var3;
+      long[] var7 = new long[var2.length];
 
-    @Override
-    public boolean a(int n2, long[] lArray) {
-        long l2 = -1L << n2;
-        long l3 = l2 ^ 0xFFFFFFFFFFFFFFFFL;
-        long[] lArray2 = new long[lArray.length];
-        for (int i2 = 0; i2 < lArray2.length; ++i2) {
-            long l4 = lArray[i2] & l2;
-            long l5 = lArray[i2] | l3;
-            lArray2[i2] = l4 > this.aw[i2] ? l4 : (l5 < this.aw[i2] ? l5 : this.aw[i2]);
-        }
-        return this.ax.a(this.aw, lArray2) <= this.ay;
-    }
+      for (int var8 = 0; var8 < var7.length; var8++) {
+         long var9 = var2[var8] & var3;
+         long var11 = var2[var8] | var5;
+         var7[var8] = var9 > this.aw[var8] ? var9 : (var11 < this.aw[var8] ? var11 : this.aw[var8]);
+      }
 
-    public k bd() {
-        return this.ax;
-    }
+      return this.ax.a(this.aw, var7) <= this.ay;
+   }
 
-    public long[] be() {
-        return this.aw;
-    }
+   public k bd() {
+      return this.ax;
+   }
 
-    public double bf() {
-        return this.ay;
-    }
+   public long[] be() {
+      return this.aw;
+   }
+
+   public double bf() {
+      return this.ay;
+   }
 }
-

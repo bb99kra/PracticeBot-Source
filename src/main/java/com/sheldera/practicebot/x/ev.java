@@ -1,10 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
 
-import com.sheldera.practicebot.x.ew;
-import com.sheldera.practicebot.x.nL;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -14,443 +9,101 @@ import java.util.Locale;
 import java.util.Map;
 
 final class ev {
-    private final Map<String, ew> qb;
-    private final List<ew> commands;
-    private static final /* synthetic */ String qc;
-    private static final /* synthetic */ String qd;
-    private static final /* synthetic */ String qe;
-    private static final /* synthetic */ String qf;
-    private static final /* synthetic */ String qg;
-    private static final /* synthetic */ String qh;
-    private static final /* synthetic */ String qi;
-    private static final /* synthetic */ String qj;
-    private static final /* synthetic */ String qk;
-    private static final /* synthetic */ String ql;
-    private static final /* synthetic */ String qm;
-    private static final /* synthetic */ String qn;
-    private static final /* synthetic */ String qo;
-    private static final /* synthetic */ String qp;
-    private static final /* synthetic */ String qq;
-    private static final /* synthetic */ String qr;
-    private static final /* synthetic */ String qs;
-    private static final /* synthetic */ String qt;
-    private static final /* synthetic */ String qu;
-    private static final /* synthetic */ String qv;
-    private static final /* synthetic */ String qw;
-    private static final /* synthetic */ String qx;
-    private static final /* synthetic */ String qy;
-    private static final /* synthetic */ String qz;
-    private static final /* synthetic */ String qA;
-    private static final /* synthetic */ String qB;
-    private static final /* synthetic */ String qC;
-    private static final /* synthetic */ String qD;
-    private static final /* synthetic */ String qE;
-    private static final /* synthetic */ String qF;
-    private static final /* synthetic */ String qG;
-    private static final /* synthetic */ String qH;
-    private static final /* synthetic */ String qI;
-    private static final /* synthetic */ String qJ;
-    private static final /* synthetic */ String qK;
-    private static final /* synthetic */ String qL;
-    private static final /* synthetic */ String qM;
-    private static final /* synthetic */ String qN;
-    private static final /* synthetic */ String qO;
-    private static final /* synthetic */ String qP;
-    private static final /* synthetic */ String qQ;
-    private static final /* synthetic */ String qR;
-    private static final /* synthetic */ String qS;
-    private static final /* synthetic */ String qT;
-    private static final /* synthetic */ String qU;
-    private static final /* synthetic */ String qV;
-    private static final /* synthetic */ String qW;
-    private static final /* synthetic */ String qX;
-    private static final /* synthetic */ String qY;
-    private static final /* synthetic */ String qZ;
-    private static final /* synthetic */ String ra;
-    private static final /* synthetic */ String rb;
-    private static final /* synthetic */ String rc;
-    private static final /* synthetic */ String rd;
-    private static final /* synthetic */ String re;
-    private static final /* synthetic */ String rf;
-    private static final /* synthetic */ String rg;
-    private static final /* synthetic */ String rh;
-    private static final /* synthetic */ String ri;
-    private static final /* synthetic */ String rj;
-    private static final /* synthetic */ String rk;
-    private static final /* synthetic */ String rl;
-    private static final /* synthetic */ String rm;
-    private static final /* synthetic */ String rn;
-    private static final /* synthetic */ String ro;
-    private static final /* synthetic */ String rp;
-    private static final /* synthetic */ String rq;
-    private static final /* synthetic */ String rr;
-    private static final /* synthetic */ String rs;
-    private static final /* synthetic */ String rt;
-    private static final /* synthetic */ String ru;
-    private static final /* synthetic */ String rv;
-    private static final /* synthetic */ String rw;
-    private static final /* synthetic */ String rx;
-    private static final /* synthetic */ String ry;
-    private static final /* synthetic */ String rz;
-    private static final /* synthetic */ String rA;
-    private static final /* synthetic */ String rB;
-    private static final /* synthetic */ String rC;
-    private static final /* synthetic */ String rD;
-    private static final /* synthetic */ String rE;
-    private static final /* synthetic */ String rF;
-    private static final /* synthetic */ String rG;
-    private static final /* synthetic */ String rH;
-    private static final /* synthetic */ String rI;
-    private static final /* synthetic */ String rJ;
-    private static final /* synthetic */ String rK;
-    private static final /* synthetic */ String rL;
-    private static final /* synthetic */ String rM;
-    private static final /* synthetic */ String rN;
-    private static final /* synthetic */ String rO;
-    private static final /* synthetic */ String rP;
-    private static final /* synthetic */ String rQ;
-    private static final /* synthetic */ String rR;
-    private static final /* synthetic */ String rS;
-    private static final /* synthetic */ String rT;
-    private static final /* synthetic */ String rU;
-    private static final /* synthetic */ String rV;
-    private static final /* synthetic */ String rW;
-    private static final /* synthetic */ String rX;
-    private static final /* synthetic */ String rY;
-    private static final /* synthetic */ String rZ;
-    private static final /* synthetic */ String sa;
-    private static final /* synthetic */ String sc;
-    private static final /* synthetic */ String sd;
-    private static final /* synthetic */ String se;
-    private static final /* synthetic */ String sf;
-    private static final /* synthetic */ String sg;
-    private static final /* synthetic */ String sh;
-    private static final /* synthetic */ String si;
-    private static final /* synthetic */ String sj;
-    private static final /* synthetic */ String sk;
-    private static final /* synthetic */ String sl;
-    private static final /* synthetic */ String sm;
-    private static final /* synthetic */ String sn;
-    private static final /* synthetic */ String so;
-    private static final /* synthetic */ String sp;
-    private static final /* synthetic */ String sq;
-    private static final /* synthetic */ String sr;
-    private static final /* synthetic */ String ss;
-    private static final /* synthetic */ String st;
-    private static final /* synthetic */ String su;
-    private static final /* synthetic */ String sv;
-    private static final /* synthetic */ String sw;
-    private static final /* synthetic */ String sx;
-    private static final /* synthetic */ String sy;
-    private static final /* synthetic */ String sz;
-    private static final /* synthetic */ String sA;
-    private static final /* synthetic */ String sB;
-    private static final /* synthetic */ String sC;
-    private static final /* synthetic */ String sD;
-    private static final /* synthetic */ String sE;
-    private static final /* synthetic */ String sF;
-    private static final /* synthetic */ String sG;
-    private static final /* synthetic */ String sH;
-    private static final /* synthetic */ String sI;
-    private static final /* synthetic */ String sJ;
-    private static final /* synthetic */ String sK;
-    private static final /* synthetic */ String sL;
-    private static final /* synthetic */ String sM;
-    private static final /* synthetic */ String sN;
-    private static final /* synthetic */ String sO;
-    private static final /* synthetic */ String sP;
-    private static final /* synthetic */ String sQ;
-    private static final /* synthetic */ String sR;
-    private static final /* synthetic */ String sS;
-    private static final /* synthetic */ String sT;
-    private static final /* synthetic */ String sU;
-    private static final /* synthetic */ String sV;
-    private static final /* synthetic */ String sW;
-    private static final /* synthetic */ String sX;
-    private static final /* synthetic */ String sY;
-    private static final /* synthetic */ String sZ;
-    private static final /* synthetic */ String ta;
-    private static final /* synthetic */ String tb;
-    private static final /* synthetic */ String tc;
-    private static final /* synthetic */ String td;
-    private static final /* synthetic */ String te;
-    private static final /* synthetic */ String tf;
-    private static final /* synthetic */ String tg;
-    private static final /* synthetic */ String th;
-    private static final /* synthetic */ String ti;
-    private static final /* synthetic */ String tj;
-    private static final /* synthetic */ String tk;
-    private static final /* synthetic */ String tl;
-    private static final /* synthetic */ String tm;
-    private static final /* synthetic */ String tn;
-    private static final /* synthetic */ String to;
-    private static final /* synthetic */ String tp;
-    private static final /* synthetic */ String tq;
-    private static final /* synthetic */ String tr;
-    private static final /* synthetic */ String ts;
-    private static final /* synthetic */ String tt;
-    private static final /* synthetic */ String tu;
-    private static final /* synthetic */ String tv;
-    private static final /* synthetic */ String tw;
-    private static final /* synthetic */ String tA;
-    private static final /* synthetic */ String tB;
-    private static final /* synthetic */ String tC;
-    private static final /* synthetic */ String tD;
-    private static final /* synthetic */ String tE;
-    private static final /* synthetic */ String tF;
-    private static final /* synthetic */ String tG;
-    private static final /* synthetic */ String tH;
-    private static final /* synthetic */ String tI;
-    private static final /* synthetic */ String tJ;
-    private static final /* synthetic */ String tK;
-    private static final /* synthetic */ String tL;
-    private static final /* synthetic */ String tM;
-    private static final /* synthetic */ String tN;
-    private static final /* synthetic */ String tO;
-    private static final /* synthetic */ String tP;
-    private static final /* synthetic */ String tQ;
-    private static final /* synthetic */ String tR;
-    private static final /* synthetic */ String tS;
-    private static final /* synthetic */ String tT;
-    private static final /* synthetic */ String tU;
-    private static final /* synthetic */ String tV;
+   private final Map<String, ew> qb;
+   private final List<ew> commands;
 
-    ev() {
-        List<ew> list = Arrays.asList(ev.a(qc, qd, qe, qf, new String[0]), ev.a(qg, qh, qi, qj, new String[0]), ev.a(qk, ql, qm, qn, new String[0]), ev.a(qo, qp, qq, qr, new String[0]), ev.a(qs, qt, qu, qv, new String[0]), ev.a(qw, qx, qy, qz, new String[0]), ev.a(qA, qB, qC, qD, new String[0]), ev.a(qE, qF, qG, qH, new String[0]), ev.a(qI, qJ, qK, qL, new String[0]), ev.a(qM, qN, qO, qP, new String[0]), ev.a(qQ, qR, qS, qT, new String[0]), ev.a(qU, qV, qW, qX, new String[0]), ev.a(qY, qZ, ra, rb, new String[0]), ev.a(rc, rd, re, rf, new String[0]), ev.a(rg, rh, ri, rj, new String[0]), ev.a(rk, rl, rm, rn, new String[0]), ev.a(ro, rp, rq, qf, new String[0]), ev.a(rr, rs, rt, ru, new String[0]), ev.a(rv, rw, rx, ry, new String[0]), ev.a(rz, rA, rB, rC, new String[0]), ev.a(rD, rE, rF, rG, new String[0]), ev.a(rH, rI, rJ, rK, new String[0]), ev.a(rL, rM, rN, qL, new String[0]), ev.a(rO, rP, rQ, qj, new String[0]), ev.a(rR, rS, rT, qf, new String[0]), ev.a(rU, rV, rW, rX, new String[0]), ev.a(rY, rZ, sa, sc, new String[0]), ev.a(sd, se, sf, sc, new String[0]), ev.a(sg, sh, si, sj, new String[0]), ev.a(sk, sl, sm, qv, new String[0]), ev.a(sn, so, sp, sq, new String[0]), ev.a(sr, ss, st, sc, new String[0]), ev.a(su, sv, sw, sx, new String[0]), ev.a(sy, sz, sA, sB, new String[0]), ev.a(sC, sD, sE, sF, new String[0]), ev.a(sG, sH, sI, sJ, new String[0]), ev.a(sK, sL, sM, sN, new String[0]), ev.a(sO, sP, sQ, qn, new String[0]), ev.a(sR, sS, sT, sU, new String[0]), ev.a(sV, sW, sX, sY, new String[0]), ev.a(sZ, ta, tb, tc, new String[0]), ev.a(td, te, tf, tg, new String[0]), ev.a(th, ti, tj, qP, new String[0]), ev.a(tk, tl, tm, tn, new String[0]), ev.a(to, tp, tq, tr, new String[0]), ev.a(ts, tt, tu, tr, new String[0]), ev.a(tv, tw, tA, tB, new String[0]), ev.a(tC, tD, tE, tF, new String[0]), ev.a(tG, tH, tI, tJ, new String[0]), ev.a(tK, tL, tM, rC, new String[0]), ev.a(tN, tO, tP, tQ, new String[0]), ev.a(tR, tS, tT, tU, new String[0]));
-        LinkedHashMap<String, ew> linkedHashMap = new LinkedHashMap<String, ew>();
-        for (ew ew2 : list) {
-            linkedHashMap.put(ev.normalize(ew2.name()), ew2);
-            for (String string : ew2.fL()) {
-                linkedHashMap.put(ev.normalize(string), ew2);
-            }
-        }
-        this.commands = Collections.unmodifiableList(new ArrayList<ew>(list));
-        this.qb = Collections.unmodifiableMap(linkedHashMap);
-    }
+   ev() {
+      List var1 = Arrays.asList(
+         a(qc, qd, qe, qf),
+         a(qg, qh, qi, qj),
+         a(qk, ql, qm, qn),
+         a(qo, qp, qq, qr),
+         a(qs, qt, qu, qv),
+         a(qw, qx, qy, qz),
+         a(qA, qB, qC, qD),
+         a(qE, qF, qG, qH),
+         a(qI, qJ, qK, qL),
+         a(qM, qN, qO, qP),
+         a(qQ, qR, qS, qT),
+         a(qU, qV, qW, qX),
+         a(qY, qZ, ra, rb),
+         a(rc, rd, re, rf),
+         a(rg, rh, ri, rj),
+         a(rk, rl, rm, rn),
+         a(ro, rp, rq, qf),
+         a(rr, rs, rt, ru),
+         a(rv, rw, rx, ry),
+         a(rz, rA, rB, rC),
+         a(rD, rE, rF, rG),
+         a(rH, rI, rJ, rK),
+         a(rL, rM, rN, qL),
+         a(rO, rP, rQ, qj),
+         a(rR, rS, rT, qf),
+         a(rU, rV, rW, rX),
+         a(rY, rZ, sa, sc),
+         a(sd, se, sf, sc),
+         a(sg, sh, si, sj),
+         a(sk, sl, sm, qv),
+         a(sn, so, sp, sq),
+         a(sr, ss, st, sc),
+         a(su, sv, sw, sx),
+         a(sy, sz, sA, sB),
+         a(sC, sD, sE, sF),
+         a(sG, sH, sI, sJ),
+         a(sK, sL, sM, sN),
+         a(sO, sP, sQ, qn),
+         a(sR, sS, sT, sU),
+         a(sV, sW, sX, sY),
+         a(sZ, ta, tb, tc),
+         a(td, te, tf, tg),
+         a(th, ti, tj, qP),
+         a(tk, tl, tm, tn),
+         a(to, tp, tq, tr),
+         a(ts, tt, tu, tr),
+         a(tv, tw, tA, tB),
+         a(tC, tD, tE, tF),
+         a(tG, tH, tI, tJ),
+         a(tK, tL, tM, rC),
+         a(tN, tO, tP, tQ),
+         a(tR, tS, tT, tU)
+      );
+      LinkedHashMap var2 = new LinkedHashMap();
 
-    List<ew> fJ() {
-        return this.commands;
-    }
+      for (ew var4 : var1) {
+         var2.put(normalize(var4.name()), var4);
 
-    ew g(String string) {
-        return string == null ? null : this.qb.get(ev.normalize(string));
-    }
+         for (String var6 : var4.fL()) {
+            var2.put(normalize(var6), var4);
+         }
+      }
 
-    List<String> fK() {
-        ArrayList<String> arrayList = new ArrayList<String>();
-        for (ew ew2 : this.commands) {
-            arrayList.add(ew2.name());
-        }
-        return arrayList;
-    }
+      this.commands = Collections.unmodifiableList(new ArrayList<>(var1));
+      this.qb = Collections.unmodifiableMap(var2);
+   }
 
-    private static String normalize(String string) {
-        return string.toLowerCase(Locale.ROOT);
-    }
+   List<ew> fJ() {
+      return this.commands;
+   }
 
-    private static ew a(String string, String string2, String string3, String string4, String ... stringArray) {
-        return new ew(string, string2, string3, tV + string, string4, Arrays.asList(stringArray));
-    }
+   ew g(String var1) {
+      return var1 == null ? null : this.qb.get(normalize(var1));
+   }
 
-    static {
-        qc = nL.h("Zz0yhcxI", 1943089211);
-        qd = nL.h("1Jf5TD3ACVVLCq4zvn5phC/HzhDkApkrF6AZfFejfYT0GhGJTQJbJU6xLA==", -1921816055);
-        qe = nL.h("xiRPTojOyD35fMPLlKBgszhFQKjbfCQIloMNiOQ=", 1761504601);
-        qf = nL.h("txILsxhnVc+Iyj9ritByISk4oQw=", -1848211984);
-        qg = nL.h("KGlt3rLLuKqb", 373774681);
-        qh = nL.h("KfEcXYBYKCVIPrpcoy7+8MWyXuk=", -112262453);
-        qi = nL.h("36tOICHKXsDNe6+mPAX3zlGg5c3xOIzUvu8WLYGZigGCXPU5tMyhvjr2vWtrPaY=", 994212046);
-        qj = nL.h("HLwTsYDgRX7UYIQkGVF0RwE=", 721710232);
-        qk = nL.h("HodnFRPtbGBh", 150869149);
-        ql = nL.h("HjwtcoRFaNq2ZYAGzdnV80AypB5F3K/JYc0GFTZjLRgVcG4=", -1283054743);
-        qm = nL.h("wPOkqVv314sL88KNGOmih0S9ekTQ6ux6cw9KP/YjNPRs", 91784697);
-        qn = nL.h("tu6dlkAgjJFMVpAB09kGc0Sa+aIDmg==", 1926085990);
-        qo = nL.h("gZ4x810MQg7v", 433093433);
-        qp = nL.h("Ze2PMloE4cBjZBg4OLUjbtl/oLcFhwtg+TzfLNqz/hY4ehnJ9akAwcB+KyPo", 1994045451);
-        qq = nL.h("esfesqjGtvZTu5v/WmPrgMymfAmzzRt8k1rfxfP9V9b8lB4+XhU=", 2026938133);
-        qr = nL.h("EI+dwi0izABNT/W+UzPHgVN6nlpEgZ5u", -822526741);
-        qs = nL.h("MPhvJdxB", -1863885867);
-        qt = nL.h("RMerGtkI18Y6oBjj5XvMW7o=", 1543504551);
-        qu = nL.h("v4tZUFEOG2K7bh0n/oAWL6nyPCmBiIDTRRyz1WeFev4RsO0=", -333272283);
-        qv = nL.h("Xv152vaZpbCIzUxKnmYi0Q3+jw==", -893589142);
-        qw = nL.h("4Eo3S+1mXwsPpw==", 608787502);
-        qx = nL.h("iez00ieMhJkv6+mSZ6Iebz6WoPoUw3dy0xtzprw=", -1818180233);
-        qy = nL.h("at1FI5yfFdPin/pJTQE2lM1N4I+R", -1147341187);
-        qz = nL.h("D0N2hPWJGZBi9mgMc/QgcgVddGdX2Uc=", -1347030049);
-        qA = nL.h("sJhuYg==", -430962221);
-        qB = nL.h("JNFjcKxamf5APKQ02QLOf3FUJW2W5juH", -801863920);
-        qC = nL.h("7Pmou9C3cI0HbnD32nnpXoeGRQqAQlPXLmnsusY=", 1832374637);
-        qD = nL.h("yQjwqjODdtWayP8lNuwQG1Y=", -1092598402);
-        qE = nL.h("WYxF2S35", 1605693998);
-        qF = nL.h("MZ2AJ956yfg/mwURyi+OwcLN1WfgUXs=", -854980191);
-        qG = nL.h("T5vWUP0fQEBvXXFONohMwNUQMaesbnurDvgLSdOfsw==", 1971238450);
-        qH = nL.h("VSqbiYQe8G+XWeMyuvYrtvgGEA==", 827264394);
-        qI = nL.h("a9m+4L1y7XE4HSrw", -123321928);
-        qJ = nL.h("75qUYx9ZwwxrDycGbT8O0cY0RDwEIfIj06VNqTscPdq9bPkV", 49065732);
-        qK = nL.h("rfzQ7Fl9kJGiehkjEZ7JWA0xHzWpV1NOhDJExzv6D8B5j5mlYYoqehCIUfxA2bHMkw==", -1029102610);
-        qL = nL.h("90y3Fmi7PxOZPOu+8HZ+LFwFFA==", 831820246);
-        qM = nL.h("PnxAkosqKX0=", 1942081529);
-        qN = nL.h("kDwhK81pg16HR1d0WXA4xgXRONe0/bqYpZLuNsqWZ9f/x9h9h5AYcW5SUVZrxm8dnUmuv5Y2jQKlffEA", -165134304);
-        qO = nL.h("rwA0I6Tku76VZ6WlzvlR82ptZM4ew4l+chMRlMesF4nDW4W6OiypKdx/J5hgWEMX", 1767067845);
-        qP = nL.h("dBbw3fHD/4YG959B30CvDmtn", 52032922);
-        qQ = nL.h("zP9Lqg==", 1825651380);
-        qR = nL.h("HgCur5fmX9d3Hrfxy80z", -234693527);
-        qS = nL.h("1RCw/USJjwAQsVQnncpUITpedBGOFT5PfyIAJcA=", -455691578);
-        qT = nL.h("XeHQoyO8pZDrNGVhN0xHDkj9fVFQGw==", -1246105887);
-        qU = nL.h("YF/LcQ6Mtwwk", 454339906);
-        qV = nL.h("Q/eHVCjBjZ3ph2mtlomLQ1mozKg=", -845078172);
-        qW = nL.h("jzpXr67/pIzSIteblAcQH9FnuAq8GqKBGmURP3FiRyU2", 1762262120);
-        qX = nL.h("dE61lx11HkszqR5FX6e5xICAbKmVaxxYkA==", 1235493032);
-        qY = nL.h("32oG", 931413432);
-        qZ = nL.h("sLzhbTzOJPQPL6Vp2XQ=", -1910119434);
-        ra = nL.h("Y/hVetkavFJ96M6PrpvPTAR2DiF4fLh+a4dLn6o=", 826404151);
-        rb = nL.h("t92yMbHntIj5h9rDvVfRDS/L", -1432873924);
-        rc = nL.h("RiaYmZP7", -145380240);
-        rd = nL.h("9syWh9kWoz5ocwLKYrUqJIpFJzOJ9zbiwAEr/h/mlJQ9d1O68UFK+cjJSo20JfxKpAHcvC1GBmM0Zik=", -1383500491);
-        re = nL.h("FzsP7j3JFo6O7avcbS3cLVJHYXjYoVardd6twjC3h38octWQf+5xh/5mt0mn+TiRud8V", 1654162722);
-        rf = nL.h("RsCqXWYd9wVqdh6eWAARthUi/g==", 359681035);
-        rg = nL.h("8sDVow+MXjXz+A==", -1980680150);
-        rh = nL.h("J2FcUn3XLGaf+h0dgqNmgrYJRUXFGRHIyQvqNLYuI0Gj1leX/qEe+0xi00UFEyxr6j6J+4xK3TpGYId1MJyexnFsM06/mjYb50Ubx4Bl4N5GNIlo1fd4lvE=", 991350345);
-        ri = nL.h("jfj+mN83FkMUpammcGZjGza1yztZmMq4s5wF4L5gkP+C8D8TT6vmQzng", -1739129703);
-        rj = nL.h("0QkuuyhQ6x0Xir5P4IySsgTOoox9nXg=", 1811102839);
-        rk = nL.h("kyYnqG8scA==", -937864963);
-        rl = nL.h("VI1VfEWZ57HcTJY8pzZXn0Qseo2hl50VU+Dq7EdUw0w=", -1976927530);
-        rm = nL.h("vmw7JM4SleHeI42V1KlDPSQ4GD2sUcHJ4CZXdcMNpUE=", 1232865439);
-        rn = nL.h("fIviZN6RrzPHUXrWtFE/ca2LMz8=", -763370161);
-        ro = nL.h("pM0OIHw=", 935414227);
-        rp = nL.h("y3ju2u5ELlYMaQesN8ssm6MaC1IrOqoL0oZOjU4lYMUtxVe62jYsW+HYh6LMlMTc3sD5FKAH5brScWg99UjvZDDAg/XvSuDD", -1140840637);
-        rq = nL.h("bj/9ACFy+aAhPU8sM05s/kGoXQgdAhlUFjPfTLJUHGDGQ2OON/yw", -1071282490);
-        rr = nL.h("892ESC8Mq8o=", 1563013207);
-        rs = nL.h("eDP2LCKkHQg3nDPgjAuXiY8XWGqq6NPFCkwiVpuwtQ6rgfJT/kiKOoVeYipRYCZoUKRMYYPAK7TNKQ5b25GZvJTVZMkWnYfH6cbwjjzOY7uwrZwF", -1977148172);
-        rt = nL.h("vfXWnwzNuN1RLWt0X4gYbkJryW9oKoilkKnhKPVMdtvP", 2133607293);
-        ru = nL.h("cHUWpLD+sec7mpPvgIdLJ9spGn2B", -1311396155);
-        rv = nL.h("Bb8sJQ==", 1374806363);
-        rw = nL.h("wE8+meAcur03p9V6SIVBj/+e9BV7YSSgtyk+BaobltoTv6cIUEl0n9+ZBRtfG9axnGhI03lH9ebf7y6buoGv9Tc9EGjPRqLidlupqgh9", -646320485);
-        rx = nL.h("9Y4ocDQhe98eNjSFrfeD1a2tUtwbaErSeUttd6TNFw6/053b7SDdZeBQSIJrGGKmgoT2", 780241613);
-        ry = nL.h("P1a5Bp74F/gm7976urjeiTM=", 1146071454);
-        rz = nL.h("j/mrh23cUQ==", -1949346170);
-        rA = nL.h("CRxS/EM0PAkSbTsNitGYiI0ZUBLec12d3zn7opdMagvB4tXF2Z+RfdkmdlmGTEeCTkJa1pixRzALhX6rRWcm", -766726817);
-        rB = nL.h("uSDfIhP0tlUCYuVqZvKuxZPbZMe81XGFhiEWZP9zdxFZCPqbIysJhigv/LjBSkjF", -1233111315);
-        rC = nL.h("NqMfSElEW04jXI3i7uljq8Y=", -1477735795);
-        rD = nL.h("FDBRSQ4G", -2081450092);
-        rE = nL.h("18rdvFXrq2GE3uwk7ACLhqORqiQJc/nnEhd2LQyu5932Gi37KDI8K1U54NtqbUnTgOajID6VKfCOliSy2eSzKd3g/2wLMShYPA136KM=", 1089724810);
-        rF = nL.h("BzrmH6H4twDyVRELMNaessoPpegAmnjnjbBKADWHXAYCz3Ipfnw3", -493078376);
-        rG = nL.h("PS32cU1DmZqS8tnIkDP2vy1zwLKeXYtu", -323856755);
-        rH = nL.h("lcm5Nw==", -663334221);
-        rI = nL.h("q1Q1vHA21dZioLCWk4Zk1o89R0lwnck6", -1590769609);
-        rJ = nL.h("xUhG4KYWMKvyOX0R02wuizGKd+XOSo6VVw==", -931147662);
-        rK = nL.h("3Vt0Avh4u1rfIzfGxo1fwbY=", -707210469);
-        rL = nL.h("/EE=", -961202338);
-        rM = nL.h("hq5o/zBPWl+LUpUScYr+Qayae7VALQ==", -956963252);
-        rN = nL.h("PjvJggSjqNsH1+ggDTedR9q6wzCij8dVIFLV0XiDl6Lj7VnkZuaFUGAYM7amCvZZnvmKwSfvUQ==", 1994285648);
-        rO = nL.h("gt0gpA==", -1049370102);
-        rP = nL.h("sPuNDxHgvidvegDaB47c", -1653759302);
-        rQ = nL.h("f8jZnynqgs/68Qiwm66MWVISQRdRMpA/Z7dQ2s16", -116112621);
-        rR = nL.h("1H0ks/ZIXbfWxz61zw/Zfadk+YA=", -1849294056);
-        rS = nL.h("+MCC3XyEWK5BGyq5F92QIZ7/UOfPlby79pdg2K7SY0h94+GwtPso+QTppXx2gWXjfgym", -1873273227);
-        rT = nL.h("DSQjgHGKgvo1q9qK8HghC+FsWZwj9Gf93dbdsPAc", 682849713);
-        rU = nL.h("OzmOErkxs34N", -1127395203);
-        rV = nL.h("vog0gbYsXCNo8z0KR+4rhlewNugiKmYNWLhkqXOzHyu9uQXoJg6Wsh59TBcUnk7Xlmp5gzh30eAetEzQwrQ=", 1283697036);
-        rW = nL.h("FuvOf+HhPybM3+Odt5+kwfe02wBsKGXGQIOIO7rxzx261wbzbRrJjQw=", -94869391);
-        rX = nL.h("kiCwLrwd9sH5Dgo+MVLnp4ZT33E=", -939254330);
-        rY = nL.h("JabCOA==", -160314848);
-        rZ = nL.h("IuUvugGoeRH6PJs5nhLg6R3dYksYmOUIjPu/KLhx", 487959044);
-        sa = nL.h("yYuyTwtd1v/+t/7E/QG1SQNifa3GwXRjtxc=", 1740554000);
-        sc = nL.h("AtVvGJIcHYTe0VB9n+QaUmA=", -330195124);
-        sd = nL.h("i904IA==", 1898538395);
-        se = nL.h("82GNTdUjjXJc", -1725498015);
-        sf = nL.h("12lJRxB/2Y6dbtGy07rrOeoLKCX4qzSJ+orsw1I6", -409978552);
-        sg = nL.h("1axyZpFN+XIg", 400996291);
-        sh = nL.h("0l0R34B1RNo2eFw+REfAfRvZaDSh5cL4rRPaMVd52aL9C7W3yEamifwegx3308jUeuc=", -429178966);
-        si = nL.h("Ukng5xgwPxCaUHUCeBW96oVCdNLJSIFghdwQ5++sEaBpwH0cIHejWaSmXfQIfQ==", -1558720407);
-        sj = nL.h("6rP5NmQsGchh2TwQe7P4", -2104798731);
-        sk = nL.h("IxPhX7aWdFj7", 435271223);
-        sl = nL.h("6L/CInyfRo4KDS7aGz10HUbeKdo=", -116184394);
-        sm = nL.h("0rkQqvBr9J+thC2bbO91Sve8m3mQfMkuRWjOO74=", -1205581744);
-        sn = nL.h("ynLXbB0seQ==", 10602583);
-        so = nL.h("DBp5F+NcTYrCl1Um1r2oiM70kaP73rwgGD6Spju/+B0HQo7fKKw6/6Wt1fmSC6gj", 79767728);
-        sp = nL.h("I4O+gYPE2bQdkwL953KfjdSNvMQqAyhKgqBXP93/hbuK", 424473375);
-        sq = nL.h("jG/z5XwD4aSW8x0Vvu7NXVycRg==", -1419199466);
-        sr = nL.h("XgOHYa6m", -1904008201);
-        ss = nL.h("EcNuVBZ5p8EpEduDInUFx5k1K07w0olzXM/LmiBdQEBuTg==", -18298905);
-        st = nL.h("2kx0KrXOvbEXuoNWNAAm71w=", -487174325);
-        su = nL.h("oGPi6yY=", 757052385);
-        sv = nL.h("z9jyPCAyOLcHRqU55iPL4fkppviXVON1J7ZdD2EsdRIAkJEAgedlSeoLYi3uSlF9q7U=", -751725391);
-        sw = nL.h("NzPzNTI4GK9cOpR4icijxpdbfujQg36I1serMYzRXu0=", -796042919);
-        sx = nL.h("3HdfotONcY6gVvBBvdx4ty2f", 845114522);
-        sy = nL.h("WqLjWw==", -1554852249);
-        sz = nL.h("hmvbACnWaiz7T1JDuoZBc2eBFrqtT1gOQ/rnHgWGLIw9JLypguw5vchcdxRdBtJoR6Mw0Rc=", -596876974);
-        sA = nL.h("+s7YLU/stBrbReM3rAY4egXNYYEIKu4IqA==", -1262182801);
-        sB = nL.h("1/jIMZKtne9IOB7tQrXS8lU=", 1779770970);
-        sC = nL.h("fYzM4g==", 2056085341);
-        sD = nL.h("kNgMTwfB7MZLFv1Lv/cIPcUOuPYHyg2lJe0X3/tZ", -1795971918);
-        sE = nL.h("0QgcGFHghm36tR5igiScFHW9ZZymfkHfMKQBdgE=", -764580750);
-        sF = nL.h("5vI7kUWSYpyNLSWH4qk2mOc=", -2002085959);
-        sG = nL.h("1xvTC4Lw", 2128168642);
-        sH = nL.h("VpOy1ifC3JB3kg4cl0RVeK0=", 373099263);
-        sI = nL.h("xdz5SMK8PPnOK7qr2QQBUHT7nzbEX3TKY5w=", 1925925679);
-        sJ = nL.h("w3FtCGVlKR5+Vgl+dTHn2V8Z/w==", 275827469);
-        sK = nL.h("SlpBe0Ua", 861230969);
-        sL = nL.h("TRglROSl/uaKoW5Rrr2fXu9j+QB+4Uy3+VkFlUv/5g==", 1570113473);
-        sM = nL.h("Z4Lcy8b+hx6/e5ouvums4TbD0+mNfec=", 285948416);
-        sN = nL.h("OEpibUMJv1uqYS5JjeFa4xXYxA==", 75599720);
-        sO = nL.h("xXVP2go=", 624187547);
-        sP = nL.h("rQPIJan8wDZcK464qQaSaUM//d2bxyXogW38e48fFfWY", -796016668);
-        sQ = nL.h("S7ZoDmo4BYZykgWmqtevjZPJOtHBZPrxYLGyalg4dA==", 1663659516);
-        sR = nL.h("w+8jpHd6zGvJBhA=", 1236502997);
-        sS = nL.h("O7PAfyBR3p1HnCA6CIlr0Z9KRCyD3PnKzWbjTtdI", 1357192570);
-        sT = nL.h("7sTyydaU/OEeDkRAVcPzn+Gbr2BBw+vUT4yPki+YWG620Sx740fH", -1427302830);
-        sU = nL.h("ND+y2+mufqW1xN+7Xx9QLN//Ooq+H8A=", -524261673);
-        sV = nL.h("FXKgrg==", 2036596416);
-        sW = nL.h("Sy7Iu+v4qCCrXy8eYnNJ9AaxuqccUlt2JpCUyEBhLoWBog==", 192668079);
-        sX = nL.h("JDRyOiChCMssMln552vcgV84Rqw5FlvhtJ0m/mzYkw==", -1311604123);
-        sY = nL.h("Zf7MuTr+qEtfTEEm2X9xCu4=", -754918756);
-        sZ = nL.h("dUzUEQ==", -902173554);
-        ta = nL.h("5Zvu/GBBJSwMpkSgF4lpDtcMjP+mikXw/3kM0xCqmKg/APOGHM+PyuS36KkORH0PbBr6ReDv6CGCTFY=", 542255693);
-        tb = nL.h("Gy6iTocMxZPlPve+e2Zca619AUE1/PSGOFFWVNJVPxVsio3A1sj2tCYXkQgueZ/r", -802744674);
-        tc = nL.h("p+fpxXRfgYCJdyP8xzhYiw8=", -807177793);
-        td = nL.h("tqMFaNw=", 1187340862);
-        te = nL.h("uMyKJjr+UqRtwtZ1tMMvIYxbJJJnvZE0Hel4vXKGuXonwZNtGk8/s0ZP0KUxw46TavmvsN7vZt0Z3ktZqw==", 1542133923);
-        tf = nL.h("7sDgrye3ORpN+DxGhqiqlQe0VudgkqU4mNY=", 500678065);
-        tg = nL.h("gPm6sxKNWLcy5oS0UB754hdk", -1975931347);
-        th = nL.h("bw7SUmM=", 2134811232);
-        ti = nL.h("genVVHAWNG6vCgp8AOAH5jm1mAjM0O5+KtSYTQgoAetLFyWuhCGvn5fiOaE677xMpBqIy9W4vynMu68=", -944868758);
-        tj = nL.h("C8MSrqHNU8gu5ciwAit6B1ojXIC6Ufggkr0exzn+vlOfNiOuAqFfuC6KuVNV+mTTxtl8BVhA68UAXaBk", 703837574);
-        tk = nL.h("Mcf8XUJbkT0=", 1469619320);
-        tl = nL.h("8qYT1YfVvMgGgPyck2Lwqss8YA==", -786961769);
-        tm = nL.h("yIV9JwlkgMW88KkCUW8jzeobzvcMF/QEt3EgXw==", 1930279958);
-        tn = nL.h("PAKTJzt24DnfL2437v9x", 716028354);
-        to = nL.h("CDe+Y625lLpxOS2DbRE=", 921920382);
-        tp = nL.h("auOc4xBWTIdq2Wy19DKYMQCcDbiRo+Ah3F0fLMLUU+19", 199760168);
-        tq = nL.h("IZfsGW72OuunqR6dVhWFLsCdFhS3vfDiFruJr0ju", 1931559891);
-        tr = nL.h("B+Ipw4uSR3HKHlvQmkFlmBbnTm6K5Q==", -336252180);
-        ts = nL.h("NnuwfS/WED1Ch7K5Gk3xAJqpAyenHWU=", 360099149);
-        tt = nL.h("lH01w8JtfV//KbEWhVp3rNlo/9GsNUFyQnYo3vKC2UnqDQ4zORA1pFZW6uENgX4bU8Z+qMI=", 1268174581);
-        tu = nL.h("bmi55LxIO0G9OhOd5u4rNtRzYmCjn2x/Up/bZJCSFx0iq1J1", 21572098);
-        tv = nL.h("V2MaNQ==", 1048355642);
-        tw = nL.h("QQauWQPzUQcmE6jGsr/taErOz2zFWIqw7fsAGJ0=", 1645211449);
-        tA = nL.h("OAU/KPLcLhkhOovq+g94Hz20ci1TYL/dmuQG", 1754788066);
-        tB = nL.h("BOVOXWMp4GyOSYFqBaIjX6s=", 1167293658);
-        tC = nL.h("mxOh2e6WrG6wXw==", -681347915);
-        tD = nL.h("gQ3QvMZbvrKd3Nb0DT/AYnfXuhyDyoFTDVfxSrgMSgsUOPCg9skLwyUjZNmB+vEf+kzWrz8Mfug5Gmze0BKgRrYgy37O+rjRWdveeg==", 1928718813);
-        tE = nL.h("QvUD2rE6nnNqLEYnIboiP+eubzAI4Kc=", -1976647436);
-        tF = nL.h("2GRf5R0vCxQWih9RglX5CCEVR4KGmFdGfA==", 1885544647);
-        tG = nL.h("jY58LH6Of4qJdhrlBsFIebTMYA==", 892048990);
-        tH = nL.h("IArXwrNMDv0KGRKtdx8h00Ni8MXNjPrpWm2rgJMa9g3UtrAZDCtKMunRYBeHfTA+LQ0xuJnmAJlUzsIyQ+2Cns1/c6ArtzjFn4eFyw==", -1655156612);
-        tI = nL.h("+l5lyRldosuyPk36tss6VEu8riuxWcCsz3z6vSfF", 1074090004);
-        tJ = nL.h("SLaVOuvSQLAsC84hM3/PIGi9zfl3hcWVF9g=", -1269536515);
-        tK = nL.h("CZ4xRddz", -2107297792);
-        tL = nL.h("KPdD+DKxvsAITXFVIafxEbn+19y7MQJg1u23ze71tWVjG1Sr+b0SeNPMR9/FguQ=", -342998755);
-        tM = nL.h("soh3aga+AAhwfAr39cl3NjyLAT3dQMiot/YqgaQOGLzW/pUd7IoERBp99M3HdP/3hIQ8UqaL", 632661697);
-        tN = nL.h("ef/0JKIi", 1480442638);
-        tO = nL.h("sfgrAKkdJBQ42yA5l7hf7xc78gFgPt/2wcOJghYXzjFWI1QBqpHLboEfffWzV7A7nrZ60HH4zT+f66Px2jo4W+sc1OMhMqMDSQIfP/kKuQ==", -1899267779);
-        tP = nL.h("uhIZhZ20DB1IOn9VvYCi2vC7IK8gVig1MBeOyjs9i9vr+aGp6E0=", -783146213);
-        tQ = nL.h("9A7Mm/dNhYqQK4EumWMAwO+C1A==", -899438798);
-        tR = nL.h("CzMRIIpO/lM=", -870113572);
-        tS = nL.h("flNpBg6hIPzR0bN1tY7a3a2nIBIj4xn5Vn6+olg7bvzur5TtX2B8aXi3URC6Xc4mxLR/d15yHXf1XUVOCtI=", -294224535);
-        tT = nL.h("NhAZjuIidO5BXjyHEp8wfvRakrcVo0v04a5rn2s97n3Dtg==", 920582015);
-        tU = nL.h("j2VWqyvBRZKgd17JXk2jnUEFPw60AZU=", 1654826089);
-        tV = nL.h("+eR/0erFTaG41ygb28wlr0eZm1JX", -931509547);
-    }
+   List<String> fK() {
+      ArrayList var1 = new ArrayList();
+
+      for (ew var3 : this.commands) {
+         var1.add(var3.name());
+      }
+
+      return var1;
+   }
+
+   private static String normalize(String var0) {
+      return var0.toLowerCase(Locale.ROOT);
+   }
+
+   private static ew a(String var0, String var1, String var2, String var3, String... var4) {
+      return new ew(var0, var1, var2, tV + var0, var3, Arrays.asList(var4));
+   }
 }
-

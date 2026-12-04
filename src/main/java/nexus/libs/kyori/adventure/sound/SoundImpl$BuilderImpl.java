@@ -1,124 +1,111 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.NotNull
- */
 package nexus.libs.kyori.adventure.sound;
 
 import java.util.Objects;
 import java.util.OptionalLong;
 import java.util.function.Supplier;
 import nexus.libs.kyori.adventure.key.Key;
-import nexus.libs.kyori.adventure.sound.Sound;
-import nexus.libs.kyori.adventure.sound.Sound$Builder;
-import nexus.libs.kyori.adventure.sound.Sound$Source;
-import nexus.libs.kyori.adventure.sound.Sound$Source$Provider;
-import nexus.libs.kyori.adventure.sound.Sound$Type;
-import nexus.libs.kyori.adventure.sound.SoundImpl$Eager;
-import nexus.libs.kyori.adventure.sound.SoundImpl$Lazy;
 import org.jetbrains.annotations.NotNull;
 
-final class SoundImpl$BuilderImpl
-implements Sound$Builder {
-    private static final float DEFAULT_VOLUME = 1.0f;
-    private static final float DEFAULT_PITCH = 1.0f;
-    private Key eagerType;
-    private Supplier<? extends Sound$Type> lazyType;
-    private Sound$Source source = Sound$Source.MASTER;
-    private float volume = 1.0f;
-    private float pitch = 1.0f;
-    private OptionalLong seed = OptionalLong.empty();
+final class SoundImpl$BuilderImpl implements Sound$Builder {
+   private static final float DEFAULT_VOLUME = 1.0F;
+   private static final float DEFAULT_PITCH = 1.0F;
+   private Key eagerType;
+   private Supplier<? extends Sound$Type> lazyType;
+   private Sound$Source source = Sound$Source.MASTER;
+   private float volume = 1.0F;
+   private float pitch = 1.0F;
+   private OptionalLong seed = OptionalLong.empty();
 
-    SoundImpl$BuilderImpl() {
-    }
+   SoundImpl$BuilderImpl() {
+   }
 
-    SoundImpl$BuilderImpl(@NotNull Sound sound) {
-        if (sound instanceof SoundImpl$Eager) {
-            this.type(((SoundImpl$Eager)sound).name);
-        } else if (sound instanceof SoundImpl$Lazy) {
-            this.type(((SoundImpl$Lazy)sound).supplier);
-        } else {
-            throw new IllegalArgumentException("Unknown sound type " + sound + ", must be Eager or Lazy");
-        }
-        this.source(sound.source()).volume(sound.volume()).pitch(sound.pitch()).seed(sound.seed());
-    }
+   SoundImpl$BuilderImpl(@NotNull Sound var1) {
+      if (var1 instanceof SoundImpl$Eager) {
+         this.type(((SoundImpl$Eager)var1).name);
+      } else {
+         if (!(var1 instanceof SoundImpl$Lazy)) {
+            throw new IllegalArgumentException("Unknown sound type " + var1 + ", must be Eager or Lazy");
+         }
 
-    @Override
-    @NotNull
-    public Sound$Builder type(@NotNull Key key) {
-        this.eagerType = Objects.requireNonNull(key, "type");
-        this.lazyType = null;
-        return this;
-    }
+         this.type(((SoundImpl$Lazy)var1).supplier);
+      }
 
-    @Override
-    @NotNull
-    public Sound$Builder type(@NotNull Sound$Type sound$Type) {
-        this.eagerType = Objects.requireNonNull(Objects.requireNonNull(sound$Type, "type").key(), "type.key()");
-        this.lazyType = null;
-        return this;
-    }
+      this.source(var1.source()).volume(var1.volume()).pitch(var1.pitch()).seed(var1.seed());
+   }
 
-    @Override
-    @NotNull
-    public Sound$Builder type(@NotNull Supplier<? extends Sound$Type> supplier) {
-        this.lazyType = Objects.requireNonNull(supplier, "typeSupplier");
-        this.eagerType = null;
-        return this;
-    }
+   @NotNull
+   @Override
+   public Sound$Builder type(@NotNull Key var1) {
+      this.eagerType = Objects.requireNonNull(var1, "type");
+      this.lazyType = null;
+      return this;
+   }
 
-    @Override
-    @NotNull
-    public Sound$Builder source(@NotNull Sound$Source sound$Source) {
-        this.source = Objects.requireNonNull(sound$Source, "source");
-        return this;
-    }
+   @NotNull
+   @Override
+   public Sound$Builder type(@NotNull Sound$Type var1) {
+      this.eagerType = Objects.requireNonNull(Objects.requireNonNull(var1, "type").key(), "type.key()");
+      this.lazyType = null;
+      return this;
+   }
 
-    @Override
-    @NotNull
-    public Sound$Builder source(Sound$Source$Provider sound$Source$Provider) {
-        return this.source(sound$Source$Provider.soundSource());
-    }
+   @NotNull
+   @Override
+   public Sound$Builder type(@NotNull Supplier<? extends Sound$Type> var1) {
+      this.lazyType = Objects.requireNonNull(var1, "typeSupplier");
+      this.eagerType = null;
+      return this;
+   }
 
-    @Override
-    @NotNull
-    public Sound$Builder volume(float f2) {
-        this.volume = f2;
-        return this;
-    }
+   @NotNull
+   @Override
+   public Sound$Builder source(@NotNull Sound$Source var1) {
+      this.source = Objects.requireNonNull(var1, "source");
+      return this;
+   }
 
-    @Override
-    @NotNull
-    public Sound$Builder pitch(float f2) {
-        this.pitch = f2;
-        return this;
-    }
+   @NotNull
+   @Override
+   public Sound$Builder source(Sound$Source$Provider var1) {
+      return this.source(var1.soundSource());
+   }
 
-    @Override
-    @NotNull
-    public Sound$Builder seed(long l2) {
-        this.seed = OptionalLong.of(l2);
-        return this;
-    }
+   @NotNull
+   @Override
+   public Sound$Builder volume(float var1) {
+      this.volume = var1;
+      return this;
+   }
 
-    @Override
-    @NotNull
-    public Sound$Builder seed(@NotNull OptionalLong optionalLong) {
-        this.seed = Objects.requireNonNull(optionalLong, "seed");
-        return this;
-    }
+   @NotNull
+   @Override
+   public Sound$Builder pitch(float var1) {
+      this.pitch = var1;
+      return this;
+   }
 
-    @Override
-    @NotNull
-    public Sound build() {
-        if (this.eagerType != null) {
-            return new SoundImpl$Eager(this.eagerType, this.source, this.volume, this.pitch, this.seed);
-        }
-        if (this.lazyType != null) {
-            return new SoundImpl$Lazy(this.lazyType, this.source, this.volume, this.pitch, this.seed);
-        }
-        throw new IllegalStateException("A sound type must be provided to build a sound");
-    }
+   @NotNull
+   @Override
+   public Sound$Builder seed(long var1) {
+      this.seed = OptionalLong.of(var1);
+      return this;
+   }
+
+   @NotNull
+   @Override
+   public Sound$Builder seed(@NotNull OptionalLong var1) {
+      this.seed = Objects.requireNonNull(var1, "seed");
+      return this;
+   }
+
+   @NotNull
+   public Sound build() {
+      if (this.eagerType != null) {
+         return new SoundImpl$Eager(this.eagerType, this.source, this.volume, this.pitch, this.seed);
+      } else if (this.lazyType != null) {
+         return new SoundImpl$Lazy(this.lazyType, this.source, this.volume, this.pitch, this.seed);
+      } else {
+         throw new IllegalStateException("A sound type must be provided to build a sound");
+      }
+   }
 }
-

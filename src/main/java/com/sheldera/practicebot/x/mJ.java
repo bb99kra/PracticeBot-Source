@@ -1,32 +1,9 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.google.common.collect.Lists
- *  com.mojang.datafixers.util.Pair
- *  net.minecraft.network.protocol.Packet
- *  net.minecraft.network.protocol.game.ClientboundSetEquipmentPacket
- *  net.minecraft.server.level.ServerEntity
- *  net.minecraft.server.level.ServerPlayer
- *  net.minecraft.server.network.ServerPlayerConnection
- *  net.minecraft.world.entity.Entity
- *  net.minecraft.world.entity.Entity$RemovalReason
- *  net.minecraft.world.entity.EquipmentSlot
- *  net.minecraft.world.entity.LivingEntity
- *  net.minecraft.world.item.ItemStack
- *  org.bukkit.craftbukkit.entity.CraftPlayer
- *  org.bukkit.entity.LivingEntity
- *  org.bukkit.entity.Player
- */
 package com.sheldera.practicebot.x;
 
 import com.google.common.collect.Lists;
 import com.mojang.datafixers.util.Pair;
 import com.sheldera.nexusnpc.nms.v26_1_R1.util.NMSImpl;
-import com.sheldera.practicebot.x.kV;
-import com.sheldera.practicebot.x.kW;
 import java.util.ArrayList;
-import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.function.Consumer;
@@ -37,81 +14,80 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.network.ServerPlayerConnection;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Entity.RemovalReason;
 import net.minecraft.world.item.ItemStack;
 import org.bukkit.craftbukkit.entity.CraftPlayer;
-import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 
-public class mJ
-implements kV {
-    final /* synthetic */ Entity bVn;
-    final /* synthetic */ ServerEntity bVo;
-    final /* synthetic */ Set bVp;
-    final /* synthetic */ kW bVq;
-    final /* synthetic */ Map bVr;
+public class mJ implements kV {
+   public mJ(NMSImpl var1, Entity var2, ServerEntity var3, Set var4, kW var5, Map var6) {
+      this.bVn = var2;
+      this.bVo = var3;
+      this.bVp = var4;
+      this.bVq = var5;
+      this.bVr = var6;
+   }
 
-    /*
-     * Ignored method signature, as it can't be verified against descriptor
-     */
-    public mJ(NMSImpl nMSImpl, Entity entity, ServerEntity serverEntity, Set set, kW kW2, Map map) {
-        this.bVn = entity;
-        this.bVo = serverEntity;
-        this.bVp = set;
-        this.bVq = kW2;
-        this.bVr = map;
-    }
+   @Override
+   public void link(Player var1) {
+      ServerPlayer var2 = (ServerPlayer)NMSImpl.b(var1);
+      this.bVn.unsetRemoved();
+      this.bVo.addPairing(var2);
+      this.bVp.add(var2.connection);
+      this.bVq.a(var2.getUUID(), var1x -> var2.connection.send((Packet)var1x));
+   }
 
-    @Override
-    public void link(Player player) {
-        ServerPlayer serverPlayer = (ServerPlayer)NMSImpl.b((LivingEntity)player);
-        this.bVn.unsetRemoved();
-        this.bVo.addPairing(serverPlayer);
-        this.bVp.add(serverPlayer.connection);
-        this.bVq.a(serverPlayer.getUUID(), object -> serverPlayer.connection.send((Packet)object));
-    }
+   @Override
+   public void run() {
+      if (this.bVn instanceof LivingEntity) {
+         boolean var1 = false;
+         LivingEntity var2 = (LivingEntity)this.bVn;
 
-    @Override
-    public void run() {
-        if (this.bVn instanceof net.minecraft.world.entity.LivingEntity) {
-            boolean bl2 = false;
-            net.minecraft.world.entity.LivingEntity livingEntity = (net.minecraft.world.entity.LivingEntity)this.bVn;
-            for (EquipmentSlot equipmentSlot : EquipmentSlot.values()) {
-                ItemStack itemStack = this.bVr.getOrDefault(equipmentSlot, ItemStack.EMPTY);
-                ItemStack itemStack2 = livingEntity.getItemBySlot(equipmentSlot);
-                if (!bl2 && livingEntity.equipmentHasChanged(itemStack, itemStack2)) {
-                    bl2 = true;
-                }
-                this.bVr.put(equipmentSlot, itemStack2);
+         for (EquipmentSlot var6 : EquipmentSlot.values()) {
+            ItemStack var7 = this.bVr.getOrDefault(var6, ItemStack.EMPTY);
+            ItemStack var8 = var2.getItemBySlot(var6);
+            if (!var1 && var2.equipmentHasChanged(var7, var8)) {
+               var1 = true;
             }
-            if (bl2) {
-                ArrayList arrayList = new ArrayList();
-                for (EquipmentSlot equipmentSlot : EquipmentSlot.values()) {
-                    arrayList.add(Pair.of((Object)equipmentSlot, (Object)((ItemStack)this.bVr.get(equipmentSlot))));
-                }
-                this.bVq.ao(new ClientboundSetEquipmentPacket(this.bVn.getId(), (List)arrayList));
+
+            this.bVr.put(var6, var8);
+         }
+
+         if (var1) {
+            ArrayList var9 = new ArrayList();
+
+            for (EquipmentSlot var13 : EquipmentSlot.values()) {
+               var9.add(Pair.of(var13, (ItemStack)this.bVr.get(var13)));
             }
-        }
-        this.bVo.sendChanges();
-    }
 
-    @Override
-    public void unlink(Player player) {
-        ServerPlayer serverPlayer = (ServerPlayer)NMSImpl.b((LivingEntity)player);
-        this.bVo.removePairing(serverPlayer);
-        this.bVp.remove(serverPlayer.connection);
-        this.bVq.q(serverPlayer.getUUID());
-    }
+            this.bVq.ao(new ClientboundSetEquipmentPacket(this.bVn.getId(), var9));
+         }
+      }
 
-    @Override
-    public void unlinkAll(Consumer<Player> consumer) {
-        this.bVn.remove(Entity.RemovalReason.DISCARDED);
-        for (ServerPlayerConnection serverPlayerConnection : Lists.newArrayList((Iterable)this.bVp)) {
-            CraftPlayer craftPlayer = serverPlayerConnection.getPlayer().getBukkitEntity();
-            this.unlink((Player)craftPlayer);
-            if (consumer == null) continue;
-            consumer.accept((Player)craftPlayer);
-        }
-        this.bVp.clear();
-    }
+      this.bVo.sendChanges();
+   }
+
+   @Override
+   public void unlink(Player var1) {
+      ServerPlayer var2 = (ServerPlayer)NMSImpl.b(var1);
+      this.bVo.removePairing(var2);
+      this.bVp.remove(var2.connection);
+      this.bVq.q(var2.getUUID());
+   }
+
+   @Override
+   public void unlinkAll(Consumer<Player> var1) {
+      this.bVn.remove(RemovalReason.DISCARDED);
+
+      for (ServerPlayerConnection var3 : Lists.newArrayList(this.bVp)) {
+         CraftPlayer var4 = var3.getPlayer().getBukkitEntity();
+         this.unlink(var4);
+         if (var1 != null) {
+            var1.accept(var4);
+         }
+      }
+
+      this.bVp.clear();
+   }
 }
-

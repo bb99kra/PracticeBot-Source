@@ -1,10 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.NotNull
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.kyori.adventure.text.format;
 
 import java.util.Objects;
@@ -13,194 +6,207 @@ import nexus.libs.kyori.adventure.key.Key;
 import nexus.libs.kyori.adventure.text.event.ClickEvent;
 import nexus.libs.kyori.adventure.text.event.HoverEvent;
 import nexus.libs.kyori.adventure.text.event.HoverEventSource;
-import nexus.libs.kyori.adventure.text.format.DecorationMap;
-import nexus.libs.kyori.adventure.text.format.ShadowColor;
-import nexus.libs.kyori.adventure.text.format.Style;
-import nexus.libs.kyori.adventure.text.format.Style$Builder;
-import nexus.libs.kyori.adventure.text.format.Style$Merge;
-import nexus.libs.kyori.adventure.text.format.Style$Merge$Strategy;
-import nexus.libs.kyori.adventure.text.format.StyleBuilderApplicable;
-import nexus.libs.kyori.adventure.text.format.StyleImpl;
-import nexus.libs.kyori.adventure.text.format.TextColor;
-import nexus.libs.kyori.adventure.text.format.TextDecoration;
-import nexus.libs.kyori.adventure.text.format.TextDecoration$State;
 import nexus.libs.kyori.adventure.util.ARGBLike;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-final class StyleImpl$BuilderImpl
-implements Style$Builder {
-    @Nullable
-    Key font;
-    @Nullable
-    TextColor color;
-    @Nullable
-    ShadowColor shadowColor;
-    DecorationMap decorations;
-    @Nullable
-    ClickEvent clickEvent;
-    @Nullable
-    HoverEvent<?> hoverEvent;
-    @Nullable
-    String insertion;
+final class StyleImpl$BuilderImpl implements Style$Builder {
+   @Nullable
+   Key font;
+   @Nullable
+   TextColor color;
+   @Nullable
+   ShadowColor shadowColor;
+   DecorationMap decorations;
+   @Nullable
+   ClickEvent clickEvent;
+   @Nullable
+   HoverEvent<?> hoverEvent;
+   @Nullable
+   String insertion;
 
-    StyleImpl$BuilderImpl() {
-        this.decorations = DecorationMap.EMPTY;
-    }
+   StyleImpl$BuilderImpl() {
+      this.decorations = DecorationMap.EMPTY;
+   }
 
-    StyleImpl$BuilderImpl(@NotNull StyleImpl styleImpl) {
-        this.color = styleImpl.color;
-        this.shadowColor = styleImpl.shadowColor;
-        this.decorations = styleImpl.decorations;
-        this.clickEvent = styleImpl.clickEvent;
-        this.hoverEvent = styleImpl.hoverEvent;
-        this.insertion = styleImpl.insertion;
-        this.font = styleImpl.font;
-    }
+   StyleImpl$BuilderImpl(@NotNull StyleImpl var1) {
+      this.color = var1.color;
+      this.shadowColor = var1.shadowColor;
+      this.decorations = var1.decorations;
+      this.clickEvent = var1.clickEvent;
+      this.hoverEvent = var1.hoverEvent;
+      this.insertion = var1.insertion;
+      this.font = var1.font;
+   }
 
-    @Override
-    @NotNull
-    public Style$Builder font(@Nullable Key key) {
-        this.font = key;
-        return this;
-    }
+   @NotNull
+   @Override
+   public Style$Builder font(@Nullable Key var1) {
+      this.font = var1;
+      return this;
+   }
 
-    @Override
-    @NotNull
-    public Style$Builder color(@Nullable TextColor textColor) {
-        this.color = textColor;
-        return this;
-    }
+   @NotNull
+   @Override
+   public Style$Builder color(@Nullable TextColor var1) {
+      this.color = var1;
+      return this;
+   }
 
-    @Override
-    @NotNull
-    public Style$Builder colorIfAbsent(@Nullable TextColor textColor) {
-        if (this.color == null) {
-            this.color = textColor;
-        }
-        return this;
-    }
+   @NotNull
+   @Override
+   public Style$Builder colorIfAbsent(@Nullable TextColor var1) {
+      if (this.color == null) {
+         this.color = var1;
+      }
 
-    @Override
-    @NotNull
-    public Style$Builder shadowColor(@Nullable ARGBLike aRGBLike) {
-        this.shadowColor = aRGBLike == null ? null : ShadowColor.shadowColor(aRGBLike);
-        return this;
-    }
+      return this;
+   }
 
-    @Override
-    @NotNull
-    public Style$Builder shadowColorIfAbsent(@Nullable ARGBLike aRGBLike) {
-        if (this.shadowColor == null) {
-            this.shadowColor = aRGBLike == null ? null : ShadowColor.shadowColor(aRGBLike);
-        }
-        return this;
-    }
+   @NotNull
+   public Style$Builder shadowColor(@Nullable ARGBLike var1) {
+      this.shadowColor = var1 == null ? null : ShadowColor.shadowColor(var1);
+      return this;
+   }
 
-    @Override
-    @NotNull
-    public Style$Builder decoration(@NotNull TextDecoration textDecoration, TextDecoration$State textDecoration$State) {
-        Objects.requireNonNull(textDecoration$State, "state");
-        Objects.requireNonNull(textDecoration, "decoration");
-        this.decorations = this.decorations.with(textDecoration, textDecoration$State);
-        return this;
-    }
+   @NotNull
+   public Style$Builder shadowColorIfAbsent(@Nullable ARGBLike var1) {
+      if (this.shadowColor == null) {
+         this.shadowColor = var1 == null ? null : ShadowColor.shadowColor(var1);
+      }
 
-    @Override
-    @NotNull
-    public Style$Builder decorationIfAbsent(@NotNull TextDecoration textDecoration, TextDecoration$State textDecoration$State) {
-        Objects.requireNonNull(textDecoration$State, "state");
-        TextDecoration$State textDecoration$State2 = this.decorations.get(textDecoration);
-        if (textDecoration$State2 == TextDecoration$State.NOT_SET) {
-            this.decorations = this.decorations.with(textDecoration, textDecoration$State);
-        }
-        if (textDecoration$State2 != null) {
-            return this;
-        }
-        throw new IllegalArgumentException(String.format("unknown decoration '%s'", textDecoration));
-    }
+      return this;
+   }
 
-    @Override
-    @NotNull
-    public Style$Builder clickEvent(@Nullable ClickEvent clickEvent) {
-        this.clickEvent = clickEvent;
-        return this;
-    }
+   @NotNull
+   @Override
+   public Style$Builder decoration(@NotNull TextDecoration var1, TextDecoration$State var2) {
+      Objects.requireNonNull(var2, "state");
+      Objects.requireNonNull(var1, "decoration");
+      this.decorations = this.decorations.with(var1, var2);
+      return this;
+   }
 
-    @Override
-    @NotNull
-    public Style$Builder hoverEvent(@Nullable HoverEventSource<?> hoverEventSource) {
-        this.hoverEvent = HoverEventSource.unbox(hoverEventSource);
-        return this;
-    }
+   @NotNull
+   @Override
+   public Style$Builder decorationIfAbsent(@NotNull TextDecoration var1, TextDecoration$State var2) {
+      Objects.requireNonNull(var2, "state");
+      TextDecoration$State var3 = this.decorations.get(var1);
+      if (var3 == TextDecoration$State.NOT_SET) {
+         this.decorations = this.decorations.with(var1, var2);
+      }
 
-    @Override
-    @NotNull
-    public Style$Builder insertion(@Nullable String string) {
-        this.insertion = string;
-        return this;
-    }
+      if (var3 != null) {
+         return this;
+      } else {
+         throw new IllegalArgumentException(String.format("unknown decoration '%s'", var1));
+      }
+   }
 
-    @Override
-    @NotNull
-    public Style$Builder merge(@NotNull Style style, Style$Merge$Strategy style$Merge$Strategy, @NotNull Set<Style$Merge> set) {
-        Key key;
-        String string;
-        StyleBuilderApplicable styleBuilderApplicable;
-        Objects.requireNonNull(style, "style");
-        Objects.requireNonNull(style$Merge$Strategy, "strategy");
-        Objects.requireNonNull(set, "merges");
-        if (StyleImpl.nothingToMerge(style, style$Merge$Strategy, set)) {
-            return this;
-        }
-        if (set.contains((Object)Style$Merge.COLOR) && (styleBuilderApplicable = style.color()) != null && (style$Merge$Strategy == Style$Merge$Strategy.ALWAYS || style$Merge$Strategy == Style$Merge$Strategy.IF_ABSENT_ON_TARGET && this.color == null)) {
-            this.color((TextColor)styleBuilderApplicable);
-        }
-        if (set.contains((Object)Style$Merge.SHADOW_COLOR) && (styleBuilderApplicable = style.shadowColor()) != null && (style$Merge$Strategy == Style$Merge$Strategy.ALWAYS || style$Merge$Strategy == Style$Merge$Strategy.IF_ABSENT_ON_TARGET && this.shadowColor == null)) {
-            this.shadowColor((ARGBLike)((Object)styleBuilderApplicable));
-        }
-        if (set.contains((Object)Style$Merge.DECORATIONS)) {
-            for (TextDecoration textDecoration : DecorationMap.DECORATIONS) {
-                TextDecoration$State textDecoration$State = style.decoration(textDecoration);
-                if (textDecoration$State == TextDecoration$State.NOT_SET) continue;
-                if (style$Merge$Strategy == Style$Merge$Strategy.ALWAYS) {
-                    this.decoration(textDecoration, textDecoration$State);
-                    continue;
-                }
-                if (style$Merge$Strategy != Style$Merge$Strategy.IF_ABSENT_ON_TARGET) continue;
-                this.decorationIfAbsent(textDecoration, textDecoration$State);
+   @NotNull
+   @Override
+   public Style$Builder clickEvent(@Nullable ClickEvent var1) {
+      this.clickEvent = var1;
+      return this;
+   }
+
+   @NotNull
+   @Override
+   public Style$Builder hoverEvent(@Nullable HoverEventSource<?> var1) {
+      this.hoverEvent = HoverEventSource.unbox(var1);
+      return this;
+   }
+
+   @NotNull
+   @Override
+   public Style$Builder insertion(@Nullable String var1) {
+      this.insertion = var1;
+      return this;
+   }
+
+   @NotNull
+   @Override
+   public Style$Builder merge(@NotNull Style var1, Style$Merge$Strategy var2, @NotNull Set<Style$Merge> var3) {
+      Objects.requireNonNull(var1, "style");
+      Objects.requireNonNull(var2, "strategy");
+      Objects.requireNonNull(var3, "merges");
+      if (StyleImpl.nothingToMerge(var1, var2, var3)) {
+         return this;
+      } else {
+         if (var3.contains(Style$Merge.COLOR)) {
+            TextColor var4 = var1.color();
+            if (var4 != null && (var2 == Style$Merge$Strategy.ALWAYS || var2 == Style$Merge$Strategy.IF_ABSENT_ON_TARGET && this.color == null)) {
+               this.color(var4);
             }
-        }
-        if (set.contains((Object)Style$Merge.EVENTS)) {
-            HoverEvent<?> hoverEvent;
-            ClickEvent clickEvent = style.clickEvent();
-            if (clickEvent != null && (style$Merge$Strategy == Style$Merge$Strategy.ALWAYS || style$Merge$Strategy == Style$Merge$Strategy.IF_ABSENT_ON_TARGET && this.clickEvent == null)) {
-                this.clickEvent(clickEvent);
-            }
-            if ((hoverEvent = style.hoverEvent()) != null && (style$Merge$Strategy == Style$Merge$Strategy.ALWAYS || style$Merge$Strategy == Style$Merge$Strategy.IF_ABSENT_ON_TARGET && this.hoverEvent == null)) {
-                this.hoverEvent(hoverEvent);
-            }
-        }
-        if (set.contains((Object)Style$Merge.INSERTION) && (string = style.insertion()) != null && (style$Merge$Strategy == Style$Merge$Strategy.ALWAYS || style$Merge$Strategy == Style$Merge$Strategy.IF_ABSENT_ON_TARGET && this.insertion == null)) {
-            this.insertion(string);
-        }
-        if (set.contains((Object)Style$Merge.FONT) && (key = style.font()) != null && (style$Merge$Strategy == Style$Merge$Strategy.ALWAYS || style$Merge$Strategy == Style$Merge$Strategy.IF_ABSENT_ON_TARGET && this.font == null)) {
-            this.font(key);
-        }
-        return this;
-    }
+         }
 
-    @Override
-    @NotNull
-    public StyleImpl build() {
-        if (this.isEmpty()) {
-            return StyleImpl.EMPTY;
-        }
-        return new StyleImpl(this.font, this.color, this.shadowColor, this.decorations, this.clickEvent, this.hoverEvent, this.insertion);
-    }
+         if (var3.contains(Style$Merge.SHADOW_COLOR)) {
+            ShadowColor var8 = var1.shadowColor();
+            if (var8 != null && (var2 == Style$Merge$Strategy.ALWAYS || var2 == Style$Merge$Strategy.IF_ABSENT_ON_TARGET && this.shadowColor == null)) {
+               this.shadowColor(var8);
+            }
+         }
 
-    private boolean isEmpty() {
-        return this.color == null && this.shadowColor == null && this.decorations == DecorationMap.EMPTY && this.clickEvent == null && this.hoverEvent == null && this.insertion == null && this.font == null;
-    }
+         if (var3.contains(Style$Merge.DECORATIONS)) {
+            int var9 = 0;
+
+            for (int var5 = DecorationMap.DECORATIONS.length; var9 < var5; var9++) {
+               TextDecoration var6 = DecorationMap.DECORATIONS[var9];
+               TextDecoration$State var7 = var1.decoration(var6);
+               if (var7 != TextDecoration$State.NOT_SET) {
+                  if (var2 == Style$Merge$Strategy.ALWAYS) {
+                     this.decoration(var6, var7);
+                  } else if (var2 == Style$Merge$Strategy.IF_ABSENT_ON_TARGET) {
+                     this.decorationIfAbsent(var6, var7);
+                  }
+               }
+            }
+         }
+
+         if (var3.contains(Style$Merge.EVENTS)) {
+            ClickEvent var10 = var1.clickEvent();
+            if (var10 != null && (var2 == Style$Merge$Strategy.ALWAYS || var2 == Style$Merge$Strategy.IF_ABSENT_ON_TARGET && this.clickEvent == null)) {
+               this.clickEvent(var10);
+            }
+
+            HoverEvent var13 = var1.hoverEvent();
+            if (var13 != null && (var2 == Style$Merge$Strategy.ALWAYS || var2 == Style$Merge$Strategy.IF_ABSENT_ON_TARGET && this.hoverEvent == null)) {
+               this.hoverEvent(var13);
+            }
+         }
+
+         if (var3.contains(Style$Merge.INSERTION)) {
+            String var11 = var1.insertion();
+            if (var11 != null && (var2 == Style$Merge$Strategy.ALWAYS || var2 == Style$Merge$Strategy.IF_ABSENT_ON_TARGET && this.insertion == null)) {
+               this.insertion(var11);
+            }
+         }
+
+         if (var3.contains(Style$Merge.FONT)) {
+            Key var12 = var1.font();
+            if (var12 != null && (var2 == Style$Merge$Strategy.ALWAYS || var2 == Style$Merge$Strategy.IF_ABSENT_ON_TARGET && this.font == null)) {
+               this.font(var12);
+            }
+         }
+
+         return this;
+      }
+   }
+
+   @NotNull
+   public StyleImpl build() {
+      return this.isEmpty()
+         ? StyleImpl.EMPTY
+         : new StyleImpl(this.font, this.color, this.shadowColor, this.decorations, this.clickEvent, this.hoverEvent, this.insertion);
+   }
+
+   private boolean isEmpty() {
+      return this.color == null
+         && this.shadowColor == null
+         && this.decorations == DecorationMap.EMPTY
+         && this.clickEvent == null
+         && this.hoverEvent == null
+         && this.insertion == null
+         && this.font == null;
+   }
 }
-

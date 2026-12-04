@@ -1,46 +1,8 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.Bukkit
- *  org.bukkit.ChatColor
- *  org.bukkit.Material
- *  org.bukkit.OfflinePlayer
- *  org.bukkit.Sound
- *  org.bukkit.command.CommandSender
- *  org.bukkit.enchantments.Enchantment
- *  org.bukkit.entity.Entity
- *  org.bukkit.entity.Player
- *  org.bukkit.event.EventHandler
- *  org.bukkit.event.EventPriority
- *  org.bukkit.event.Listener
- *  org.bukkit.event.inventory.InventoryClickEvent
- *  org.bukkit.event.inventory.InventoryCloseEvent
- *  org.bukkit.event.inventory.InventoryDragEvent
- *  org.bukkit.event.player.PlayerQuitEvent
- *  org.bukkit.inventory.Inventory
- *  org.bukkit.inventory.InventoryHolder
- *  org.bukkit.inventory.ItemFlag
- *  org.bukkit.inventory.ItemStack
- *  org.bukkit.inventory.meta.ItemMeta
- */
 package com.sheldera.practicebot.x;
 
 import com.sheldera.nexusnpc.api.NexusCoreAPI;
 import com.sheldera.nexusnpc.api.util.Messaging;
 import com.sheldera.nexusnpc.api.util.Placeholders;
-import com.sheldera.practicebot.x.eZ;
-import com.sheldera.practicebot.x.fE;
-import com.sheldera.practicebot.x.fG;
-import com.sheldera.practicebot.x.fu;
-import com.sheldera.practicebot.x.jO;
-import com.sheldera.practicebot.x.ja;
-import com.sheldera.practicebot.x.jc;
-import com.sheldera.practicebot.x.je;
-import com.sheldera.practicebot.x.jg;
-import com.sheldera.practicebot.x.jj;
-import com.sheldera.practicebot.x.lu;
-import com.sheldera.practicebot.x.nL;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -49,11 +11,8 @@ import java.util.concurrent.ConcurrentHashMap;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
-import org.bukkit.OfflinePlayer;
 import org.bukkit.Sound;
-import org.bukkit.command.CommandSender;
 import org.bukkit.enchantments.Enchantment;
-import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -63,276 +22,261 @@ import org.bukkit.event.inventory.InventoryCloseEvent;
 import org.bukkit.event.inventory.InventoryDragEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.Inventory;
-import org.bukkit.inventory.InventoryHolder;
 import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 
-final class fF
-implements Listener {
-    private static final long ame = 120000000L;
-    private final eZ amf;
-    private final fu amg;
-    private final Map<UUID, fG> amh = new ConcurrentHashMap<UUID, fG>();
-    private static final /* synthetic */ String ami;
-    private static final /* synthetic */ String amj;
-    private static final /* synthetic */ String amk;
-    private static final /* synthetic */ String aml;
-    private static final /* synthetic */ String amm;
-    private static final /* synthetic */ String amn;
-    private static final /* synthetic */ String amo;
-    private static final /* synthetic */ String amp;
-    private static final /* synthetic */ String amq;
-    private static final /* synthetic */ String amr;
-    private static final /* synthetic */ String ams;
-    private static final /* synthetic */ String amt;
+final class fF implements Listener {
+   private static final long ame = 120000000L;
+   private final eZ amf;
+   private final fu amg;
+   private final Map<UUID, fG> amh = new ConcurrentHashMap<>();
 
-    fF(eZ eZ2, fu fu2) {
-        this.amf = eZ2;
-        this.amg = fu2;
-    }
+   fF(eZ var1, fu var2) {
+      this.amf = var1;
+      this.amg = var2;
+   }
 
-    void fR() {
-        lu.a(this::open);
-    }
+   void fR() {
+      lu.a(this::open);
+   }
 
-    void fQ() {
-        lu.a(null);
-        this.amh.clear();
-    }
+   void fQ() {
+      lu.a(null);
+      this.amh.clear();
+   }
 
-    private boolean open(ja ja2, jj jj2, Player player) {
-        if (ja2 == null || jj2 == null || player == null) {
-            return false;
-        }
-        NexusCoreAPI.in().b((Entity)player, () -> {
-            if (!player.isOnline()) {
-                return;
+   private boolean open(ja var1, jj var2, Player var3) {
+      if (var1 != null && var2 != null && var3 != null) {
+         NexusCoreAPI.in().b(var3, () -> {
+            if (var3.isOnline()) {
+               fG var4 = new fG(var1, var2);
+               this.amh.put(var3.getUniqueId(), var4);
+               this.a(var3, var4, 0, true);
             }
-            fG fG2 = new fG(ja2, jj2);
-            this.amh.put(player.getUniqueId(), fG2);
-            this.a(player, fG2, 0, true);
-        });
-        return true;
-    }
+         });
+         return true;
+      } else {
+         return false;
+      }
+   }
 
-    @EventHandler(priority=EventPriority.HIGHEST)
-    public void onClick(InventoryClickEvent inventoryClickEvent) {
-        Inventory inventory = inventoryClickEvent.getView().getTopInventory();
-        if (!(inventory.getHolder() instanceof fE)) {
-            return;
-        }
-        inventoryClickEvent.setCancelled(true);
-        fE fE2 = (fE)inventory.getHolder();
-        if (!(inventoryClickEvent.getWhoClicked() instanceof Player) || !fE2.gE().equals(inventoryClickEvent.getWhoClicked().getUniqueId())) {
-            return;
-        }
-        Player player = (Player)inventoryClickEvent.getWhoClicked();
-        if (inventoryClickEvent.getRawSlot() < 0 || inventoryClickEvent.getRawSlot() >= inventory.getSize() || this.amf.a(player, inventory)) {
-            return;
-        }
-        fG fG2 = this.amh.get(player.getUniqueId());
-        if (fG2 == null || !fG2.amw.jx().equals(fE2.hC()) || fG2.QH != fE2.gB() || !this.a(fG2)) {
-            return;
-        }
-        int n2 = inventoryClickEvent.getRawSlot();
-        int n3 = fG2.amw.qN().getPreviousSlotIndex();
-        int n4 = fG2.amw.qN().getNextSlotIndex();
-        if (n2 == n3 && fG2.QH > 0) {
-            fG2.amu = null;
-            this.a(player, fG2, fG2.QH - 1, true);
-            return;
-        }
-        if (n2 == n4 && fG2.QH + 1 < fG2.amw.qL().size()) {
-            fG2.amu = null;
-            this.a(player, fG2, fG2.QH + 1, true);
-            return;
-        }
-        jc jc2 = fG2.amw.qL().get(fG2.QH).aF(n2);
-        if (jc2 == null || jc2.ad(player) == null) {
-            return;
-        }
-        boolean bl2 = fG2.amu == jc2;
-        jc2.a(fG2.amw, fG2.storage, player, inventoryClickEvent.isShiftClick(), bl2);
-        if (jc2.qS() && !bl2) {
-            fG2.amu = jc2;
-            this.a(player, fG2, fG2.QH, false);
-        } else {
-            fG2.amu = null;
-        }
-    }
-
-    @EventHandler(priority=EventPriority.HIGHEST)
-    public void onDrag(InventoryDragEvent inventoryDragEvent) {
-        if (inventoryDragEvent.getView().getTopInventory().getHolder() instanceof fE) {
-            inventoryDragEvent.setCancelled(true);
-        }
-    }
-
-    @EventHandler(priority=EventPriority.MONITOR)
-    public void onPurchase(jg jg2) {
-        Player player = jg2.le();
-        fG fG2 = this.amh.get(player.getUniqueId());
-        if (fG2 == null || fG2.amw != jg2.qZ()) {
-            return;
-        }
-        fG2.amu = null;
-        player.playSound(player.getLocation(), Sound.ENTITY_PLAYER_LEVELUP, 0.35f, 1.65f);
-        NexusCoreAPI.in().a((Entity)player, () -> {
-            if (player.isOnline() && player.getOpenInventory().getTopInventory().getHolder() instanceof fE) {
-                this.a(player, fG2, fG2.QH, false);
+   @EventHandler(
+      priority = EventPriority.HIGHEST
+   )
+   public void onClick(InventoryClickEvent var1) {
+      Inventory var2 = var1.getView().getTopInventory();
+      if (var2.getHolder() instanceof fE) {
+         var1.setCancelled(true);
+         fE var3 = (fE)var2.getHolder();
+         if (var1.getWhoClicked() instanceof Player && var3.gE().equals(var1.getWhoClicked().getUniqueId())) {
+            Player var4 = (Player)var1.getWhoClicked();
+            if (var1.getRawSlot() >= 0 && var1.getRawSlot() < var2.getSize() && !this.amf.a(var4, var2)) {
+               fG var5 = this.amh.get(var4.getUniqueId());
+               if (var5 != null && var5.amw.jx().equals(var3.hC()) && var5.QH == var3.gB() && this.a(var5)) {
+                  int var6 = var1.getRawSlot();
+                  int var7 = var5.amw.qN().getPreviousSlotIndex();
+                  int var8 = var5.amw.qN().getNextSlotIndex();
+                  if (var6 == var7 && var5.QH > 0) {
+                     var5.amu = null;
+                     this.a(var4, var5, var5.QH - 1, true);
+                  } else if (var6 == var8 && var5.QH + 1 < var5.amw.qL().size()) {
+                     var5.amu = null;
+                     this.a(var4, var5, var5.QH + 1, true);
+                  } else {
+                     jc var9 = var5.amw.qL().get(var5.QH).aF(var6);
+                     if (var9 != null && var9.ad(var4) != null) {
+                        boolean var10 = var5.amu == var9;
+                        var9.a(var5.amw, var5.storage, var4, var1.isShiftClick(), var10);
+                        if (var9.qS() && !var10) {
+                           var5.amu = var9;
+                           this.a(var4, var5, var5.QH, false);
+                        } else {
+                           var5.amu = null;
+                        }
+                     }
+                  }
+               }
             }
-        }, 1L);
-    }
+         }
+      }
+   }
 
-    @EventHandler(priority=EventPriority.MONITOR)
-    public void onClose(InventoryCloseEvent inventoryCloseEvent) {
-        if (!(inventoryCloseEvent.getInventory().getHolder() instanceof fE) || !(inventoryCloseEvent.getPlayer() instanceof Player)) {
-            return;
-        }
-        Player player = (Player)inventoryCloseEvent.getPlayer();
-        this.amf.a(player.getUniqueId(), inventoryCloseEvent.getInventory());
-        NexusCoreAPI.in().a((Entity)player, () -> {
-            if (!(player.getOpenInventory().getTopInventory().getHolder() instanceof fE)) {
-                this.amh.remove(player.getUniqueId());
-                this.amf.a(player);
+   @EventHandler(
+      priority = EventPriority.HIGHEST
+   )
+   public void onDrag(InventoryDragEvent var1) {
+      if (var1.getView().getTopInventory().getHolder() instanceof fE) {
+         var1.setCancelled(true);
+      }
+   }
+
+   @EventHandler(
+      priority = EventPriority.MONITOR
+   )
+   public void onPurchase(jg var1) {
+      Player var2 = var1.le();
+      fG var3 = this.amh.get(var2.getUniqueId());
+      if (var3 != null && var3.amw == var1.qZ()) {
+         var3.amu = null;
+         var2.playSound(var2.getLocation(), Sound.ENTITY_PLAYER_LEVELUP, 0.35F, 1.65F);
+         NexusCoreAPI.in().a(var2, () -> {
+            if (var2.isOnline() && var2.getOpenInventory().getTopInventory().getHolder() instanceof fE) {
+               this.a(var2, var3, var3.QH, false);
             }
-        }, 1L);
-    }
+         }, 1L);
+      }
+   }
 
-    @EventHandler
-    public void onQuit(PlayerQuitEvent playerQuitEvent) {
-        this.amh.remove(playerQuitEvent.getPlayer().getUniqueId());
-        this.amf.a(playerQuitEvent.getPlayer().getUniqueId(), null);
-    }
+   @EventHandler(
+      priority = EventPriority.MONITOR
+   )
+   public void onClose(InventoryCloseEvent var1) {
+      if (var1.getInventory().getHolder() instanceof fE && var1.getPlayer() instanceof Player) {
+         Player var2 = (Player)var1.getPlayer();
+         this.amf.a(var2.getUniqueId(), var1.getInventory());
+         NexusCoreAPI.in().a(var2, () -> {
+            if (!(var2.getOpenInventory().getTopInventory().getHolder() instanceof fE)) {
+               this.amh.remove(var2.getUniqueId());
+               this.amf.a(var2);
+            }
+         }, 1L);
+      }
+   }
 
-    private boolean a(fG fG2) {
-        long l2 = System.nanoTime();
-        if (l2 - fG2.amv < 120000000L) {
-            return false;
-        }
-        fG2.amv = l2;
-        return true;
-    }
+   @EventHandler
+   public void onQuit(PlayerQuitEvent var1) {
+      this.amh.remove(var1.getPlayer().getUniqueId());
+      this.amf.a(var1.getPlayer().getUniqueId(), null);
+   }
 
-    private ItemStack a(jc jc2, Player player, boolean bl2) {
-        ArrayList<String> arrayList;
-        ItemStack itemStack = jc2.ad(player);
-        if (itemStack == null || itemStack.getType().isAir()) {
-            return null;
-        }
-        ItemMeta itemMeta = (itemStack = itemStack.clone()).getItemMeta();
-        if (itemMeta == null) {
-            return itemStack;
-        }
-        ArrayList<String> arrayList2 = arrayList = itemMeta.hasLore() && itemMeta.getLore() != null ? new ArrayList<String>(itemMeta.getLore()) : new ArrayList<String>();
-        if (!jc2.qP().isEmpty() || !jc2.qQ().isEmpty()) {
-            arrayList.add("");
-        }
-        this.a(arrayList, ChatColor.RED + ami, jc2.qP());
-        this.a(arrayList, ChatColor.GREEN + amj, jc2.qQ());
-        arrayList.add("");
-        if (bl2) {
-            arrayList.add(ChatColor.GOLD + amk);
-            itemMeta.addEnchant(Enchantment.UNBREAKING, 1, true);
-            itemMeta.addItemFlags(new ItemFlag[]{ItemFlag.HIDE_ENCHANTS});
-        } else {
-            arrayList.add(ChatColor.YELLOW + aml);
-        }
-        if (jc2.qR()) {
-            arrayList.add(ChatColor.DARK_GRAY + amm);
-        }
-        itemMeta.setLore(arrayList);
-        itemStack.setItemMeta(itemMeta);
-        return itemStack;
-    }
+   private boolean a(fG var1) {
+      long var2 = System.nanoTime();
+      if (var2 - var1.amv < 120000000L) {
+         return false;
+      } else {
+         var1.amv = var2;
+         return true;
+      }
+   }
 
-    private void a(List<String> list, String string, List<jO> list2) {
-        if (list2.isEmpty()) {
-            return;
-        }
-        for (int i2 = 0; i2 < list2.size(); ++i2) {
-            String string2 = list2.get(i2).qF();
-            list.add((i2 == 0 ? string : ChatColor.DARK_GRAY + amn) + string2);
-        }
-    }
+   private ItemStack a(jc var1, Player var2, boolean var3) {
+      ItemStack var4 = var1.ad(var2);
+      if (var4 != null && !var4.getType().isAir()) {
+         var4 = var4.clone();
+         ItemMeta var5 = var4.getItemMeta();
+         if (var5 == null) {
+            return var4;
+         } else {
+            ArrayList var6 = var5.hasLore() && var5.getLore() != null ? new ArrayList<>(var5.getLore()) : new ArrayList();
+            if (!var1.qP().isEmpty() || !var1.qQ().isEmpty()) {
+               var6.add("");
+            }
 
-    private ItemStack hD() {
-        ItemStack itemStack = new ItemStack(Material.BLACK_STAINED_GLASS_PANE);
-        ItemMeta itemMeta = itemStack.getItemMeta();
-        if (itemMeta != null) {
-            itemMeta.setHideTooltip(true);
-            itemStack.setItemMeta(itemMeta);
-        }
-        return itemStack;
-    }
+            this.a(var6, ChatColor.RED + ami, var1.qP());
+            this.a(var6, ChatColor.GREEN + amj, var1.qQ());
+            var6.add("");
+            if (var3) {
+               var6.add(ChatColor.GOLD + amk);
+               var5.addEnchant(Enchantment.UNBREAKING, 1, true);
+               var5.addItemFlags(ItemFlag.HIDE_ENCHANTS);
+            } else {
+               var6.add(ChatColor.YELLOW + aml);
+            }
 
-    private ItemStack b(Material material, String string, String string2) {
-        ItemStack itemStack = new ItemStack(material);
-        ItemMeta itemMeta = itemStack.getItemMeta();
-        if (itemMeta != null) {
-            itemMeta.setDisplayName(ChatColor.AQUA + string);
-            ArrayList<String> arrayList = new ArrayList<String>();
-            arrayList.add(ChatColor.GRAY + string2);
-            itemMeta.setLore(arrayList);
-            itemStack.setItemMeta(itemMeta);
-        }
-        return itemStack;
-    }
+            if (var1.qR()) {
+               var6.add(ChatColor.DARK_GRAY + amm);
+            }
 
-    private void a(Player player, fG fG2, int n2, boolean bl2) {
-        int n3;
-        int n4;
-        if (fG2.amw.qL().isEmpty()) {
-            player.closeInventory();
-            this.amg.a((CommandSender)player, amo);
-            return;
-        }
-        fG2.QH = n4 = Math.max(0, Math.min(n2, fG2.amw.qL().size() - 1));
-        je je2 = fG2.amw.qL().get(n4);
-        int n5 = fG2.amw.qN().getInventorySize();
-        fE fE2 = new fE(player.getUniqueId(), fG2.amw.jx(), n4);
-        String string = je2.getTitle().isEmpty() ? fG2.amw.getTitle() : je2.getTitle();
-        String string2 = string.isEmpty() ? amp : Placeholders.a(string, (OfflinePlayer)player);
-        if ((string2 = Messaging.H(string2)).length() > 32) {
-            string2 = string2.substring(0, 32);
-        }
-        Inventory inventory = Bukkit.createInventory((InventoryHolder)fE2, (int)n5, (String)string2);
-        fE2.a(inventory);
-        ItemStack itemStack = this.hD();
-        for (n3 = 0; n3 < n5; ++n3) {
-            inventory.setItem(n3, itemStack);
-        }
-        for (n3 = 0; n3 < n5; ++n3) {
-            ItemStack itemStack2;
-            jc jc2 = je2.aF(n3);
-            if (jc2 == null || (itemStack2 = this.a(jc2, player, fG2.amu == jc2)) == null) continue;
-            inventory.setItem(n3, itemStack2);
-        }
-        n3 = fG2.amw.qN().getPreviousSlotIndex();
-        int n6 = fG2.amw.qN().getNextSlotIndex();
-        if (n4 > 0) {
-            inventory.setItem(n3, this.b(Material.ARROW, amq, amr + n4 + ams + fG2.amw.qL().size()));
-        }
-        if (n4 + 1 < fG2.amw.qL().size()) {
-            inventory.setItem(n6, this.b(Material.ARROW, amt, amr + (n4 + 2) + ams + fG2.amw.qL().size()));
-        }
-        this.amf.a(player, inventory, bl2);
-    }
+            var5.setLore(var6);
+            var4.setItemMeta(var5);
+            return var4;
+         }
+      } else {
+         return null;
+      }
+   }
 
-    static {
-        ami = nL.h("XRvLXfbO", -351311719);
-        amj = nL.h("2aMksLRGgd0U", -2099115505);
-        amk = nL.h("yUO/DoC+Icfm1tTYZorigoXGnJ+GAA==", 1629723674);
-        aml = nL.h("+dmxJTmN8UZBodE8wlMouno=", 1363705777);
-        amm = nL.h("sjNhXPaTZdGj5M8hsZOQ8swa0nYCkPXiUrhxGQk2FnVjpOE8EQ==", 1841716865);
-        amn = nL.h("/W0=", 1440319641);
-        amo = nL.h("tesJ5/85XUgIpg==", 2025492443);
-        amp = nL.h("v+d/ZX8RQkQg2A==", -832414096);
-        amq = nL.h("EV+zb0q91ADanFdRag==", -1104472029);
-        amr = nL.h("3TVZuwU=", 1886335467);
-        ams = nL.h("j1hVwQ==", -1598455577);
-        amt = nL.h("IJFwWKHAXXRi", -306521966);
-    }
+   private void a(List<String> var1, String var2, List<jO> var3) {
+      if (!var3.isEmpty()) {
+         for (int var4 = 0; var4 < var3.size(); var4++) {
+            String var5 = ((jO)var3.get(var4)).qF();
+            var1.add((var4 == 0 ? var2 : ChatColor.DARK_GRAY + amn) + var5);
+         }
+      }
+   }
+
+   private ItemStack hD() {
+      ItemStack var1 = new ItemStack(Material.BLACK_STAINED_GLASS_PANE);
+      ItemMeta var2 = var1.getItemMeta();
+      if (var2 != null) {
+         var2.setHideTooltip(true);
+         var1.setItemMeta(var2);
+      }
+
+      return var1;
+   }
+
+   private ItemStack b(Material var1, String var2, String var3) {
+      ItemStack var4 = new ItemStack(var1);
+      ItemMeta var5 = var4.getItemMeta();
+      if (var5 != null) {
+         var5.setDisplayName(ChatColor.AQUA + var2);
+         ArrayList var6 = new ArrayList();
+         var6.add(ChatColor.GRAY + var3);
+         var5.setLore(var6);
+         var4.setItemMeta(var5);
+      }
+
+      return var4;
+   }
+
+   private void a(Player var1, fG var2, int var3, boolean var4) {
+      if (var2.amw.qL().isEmpty()) {
+         var1.closeInventory();
+         this.amg.a(var1, amo);
+      } else {
+         int var5 = Math.max(0, Math.min(var3, var2.amw.qL().size() - 1));
+         var2.QH = var5;
+         je var6 = var2.amw.qL().get(var5);
+         int var7 = var2.amw.qN().getInventorySize();
+         fE var8 = new fE(var1.getUniqueId(), var2.amw.jx(), var5);
+         String var9 = var6.getTitle().isEmpty() ? var2.amw.getTitle() : var6.getTitle();
+         String var10 = var9.isEmpty() ? amp : Placeholders.a(var9, var1);
+         var10 = Messaging.H(var10);
+         if (var10.length() > 32) {
+            var10 = var10.substring(0, 32);
+         }
+
+         Inventory var11 = Bukkit.createInventory(var8, var7, var10);
+         var8.a(var11);
+         ItemStack var12 = this.hD();
+
+         for (int var13 = 0; var13 < var7; var13++) {
+            var11.setItem(var13, var12);
+         }
+
+         for (int var17 = 0; var17 < var7; var17++) {
+            jc var14 = var6.aF(var17);
+            if (var14 != null) {
+               ItemStack var15 = this.a(var14, var1, var2.amu == var14);
+               if (var15 != null) {
+                  var11.setItem(var17, var15);
+               }
+            }
+         }
+
+         int var18 = var2.amw.qN().getPreviousSlotIndex();
+         int var19 = var2.amw.qN().getNextSlotIndex();
+         if (var5 > 0) {
+            var11.setItem(var18, this.b(Material.ARROW, amq, amr + var5 + ams + var2.amw.qL().size()));
+         }
+
+         if (var5 + 1 < var2.amw.qL().size()) {
+            var11.setItem(var19, this.b(Material.ARROW, amt, amr + (var5 + 2) + ams + var2.amw.qL().size()));
+         }
+
+         this.amf.a(var1, var11, var4);
+      }
+   }
 }
-

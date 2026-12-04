@@ -1,29 +1,19 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.entity.Villager$Type
- */
 package com.sheldera.nexusnpc.api.util;
 
-import com.sheldera.nexusnpc.api.util.OldEnumCompat$Methods;
-import com.sheldera.nexusnpc.api.util.OldEnumCompat$ReflectiveOldEnum;
-import org.bukkit.entity.Villager;
+import org.bukkit.entity.Villager.Type;
 
-public class OldEnumCompat$VillagerTypeEnum
-extends OldEnumCompat$ReflectiveOldEnum<Villager.Type> {
-    private static final OldEnumCompat$Methods aLt = new OldEnumCompat$Methods(Villager.Type.class);
+public class OldEnumCompat$VillagerTypeEnum extends OldEnumCompat$ReflectiveOldEnum<Type> {
+   private static final OldEnumCompat$Methods aLt = new OldEnumCompat$Methods(Type.class);
 
-    public OldEnumCompat$VillagerTypeEnum(Villager.Type type) {
-        super(type, aLt);
-    }
+   public OldEnumCompat$VillagerTypeEnum(Type var1) {
+      super(var1, aLt);
+   }
 
-    public static OldEnumCompat$VillagerTypeEnum Q(String string) {
-        return OldEnumCompat$VillagerTypeEnum.a(string, aLt, object -> new OldEnumCompat$VillagerTypeEnum((Villager.Type)object));
-    }
+   public static OldEnumCompat$VillagerTypeEnum Q(String var0) {
+      return (OldEnumCompat$VillagerTypeEnum)a(var0, aLt, var0x -> new OldEnumCompat$VillagerTypeEnum((Type)var0x));
+   }
 
-    public static OldEnumCompat$VillagerTypeEnum[] oB() {
-        return OldEnumCompat$VillagerTypeEnum.a(aLt, object -> new OldEnumCompat$VillagerTypeEnum((Villager.Type)object));
-    }
+   public static OldEnumCompat$VillagerTypeEnum[] oB() {
+      return (OldEnumCompat$VillagerTypeEnum[])a(aLt, var0 -> new OldEnumCompat$VillagerTypeEnum((Type)var0));
+   }
 }
-

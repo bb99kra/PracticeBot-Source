@@ -1,15 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.viaversion.viaversion.api.connection.UserConnection
- *  com.viaversion.viaversion.api.protocol.Protocol
- *  com.viaversion.viaversion.api.protocol.packet.ClientboundPacketType
- *  com.viaversion.viaversion.api.protocol.packet.PacketWrapper
- *  com.viaversion.viaversion.libs.gson.JsonElement
- *  com.viaversion.viaversion.libs.gson.JsonParser
- *  org.jetbrains.annotations.NotNull
- */
 package nexus.libs.kyori.adventure.platform.viaversion;
 
 import com.viaversion.viaversion.api.connection.UserConnection;
@@ -21,63 +9,62 @@ import com.viaversion.viaversion.libs.gson.JsonParser;
 import java.text.MessageFormat;
 import java.util.function.Function;
 import nexus.libs.kyori.adventure.platform.facet.Knob;
-import nexus.libs.kyori.adventure.platform.viaversion.ViaFacet;
 import org.jetbrains.annotations.NotNull;
 
-public class ViaFacet$ProtocolBased<V>
-extends ViaFacet<V> {
-    private final Class<? extends Protocol<?, ?, ?, ?>> protocolClass;
-    private final Class<? extends ClientboundPacketType> packetClass;
-    private final int packetId;
+public class ViaFacet$ProtocolBased<V> extends ViaFacet<V> {
+   private final Class<? extends Protocol<?, ?, ?, ?>> protocolClass;
+   private final Class<? extends ClientboundPacketType> packetClass;
+   private final int packetId;
 
-    protected ViaFacet$ProtocolBased(@NotNull String string, @NotNull String string2, int n2, @NotNull String string3, @NotNull Class<? extends V> clazz, @NotNull Function<V, UserConnection> function) {
-        super(clazz, function, n2);
-        String string4 = MessageFormat.format("{0}.protocols.protocol{1}to{2}.Protocol{1}To{2}", "com.viaversion.viaversion", string, string2);
-        String string5 = MessageFormat.format("{0}.protocols.protocol{1}to{2}.ClientboundPackets{1}", "com.viaversion.viaversion", string, string2);
-        Class<?> clazz2 = null;
-        Class<?> clazz3 = null;
-        int n3 = -1;
-        try {
-            clazz2 = Class.forName(string4);
-            clazz3 = Class.forName(string5);
-            for (ClientboundPacketType clientboundPacketType : (ClientboundPacketType[])clazz3.getEnumConstants()) {
-                if (!clientboundPacketType.getName().equals(string3)) continue;
-                n3 = clientboundPacketType.getId();
-                break;
+   protected ViaFacet$ProtocolBased(
+      @NotNull String var1, @NotNull String var2, int var3, @NotNull String var4, @NotNull Class<? extends V> var5, @NotNull Function<V, UserConnection> var6
+   ) {
+      super(var5, var6, var3);
+      String var7 = MessageFormat.format("{0}.protocols.protocol{1}to{2}.Protocol{1}To{2}", "com.viaversion.viaversion", var1, var2);
+      String var8 = MessageFormat.format("{0}.protocols.protocol{1}to{2}.ClientboundPackets{1}", "com.viaversion.viaversion", var1, var2);
+      Class var9 = null;
+      Class var10 = null;
+      int var11 = -1;
+
+      try {
+         var9 = Class.forName(var7);
+         var10 = Class.forName(var8);
+
+         for (ClientboundPacketType var15 : (ClientboundPacketType[])var10.getEnumConstants()) {
+            if (var15.getName().equals(var4)) {
+               var11 = var15.getId();
+               break;
             }
-        }
-        catch (Throwable throwable) {
-            // empty catch block
-        }
-        this.protocolClass = clazz2;
-        this.packetClass = clazz3;
-        this.packetId = n3;
-    }
+         }
+      } catch (Throwable var16) {
+      }
 
-    @Override
-    public boolean isSupported() {
-        return super.isSupported() && this.protocolClass != null && this.packetClass != null && this.packetId >= 0;
-    }
+      this.protocolClass = var9;
+      this.packetClass = var10;
+      this.packetId = var11;
+   }
 
-    public PacketWrapper createPacket(@NotNull V v2) {
-        return PacketWrapper.create((int)this.packetId, null, (UserConnection)this.findConnection(v2));
-    }
+   @Override
+   public boolean isSupported() {
+      return super.isSupported() && this.protocolClass != null && this.packetClass != null && this.packetId >= 0;
+   }
 
-    public void sendPacket(@NotNull PacketWrapper packetWrapper) {
-        if (packetWrapper.user() == null) {
-            return;
-        }
-        try {
-            packetWrapper.scheduleSend(this.protocolClass);
-        }
-        catch (Throwable throwable) {
-            Knob.logError(throwable, "Failed to send ViaVersion packet: %s %s", packetWrapper.user(), packetWrapper);
-        }
-    }
+   public PacketWrapper createPacket(@NotNull V var1) {
+      return PacketWrapper.create(this.packetId, null, this.findConnection((V)var1));
+   }
 
-    @NotNull
-    public JsonElement parse(@NotNull String string) {
-        return JsonParser.parseString((String)string);
-    }
+   public void sendPacket(@NotNull PacketWrapper var1) {
+      if (var1.user() != null) {
+         try {
+            var1.scheduleSend(this.protocolClass);
+         } catch (Throwable var3) {
+            Knob.logError(var3, "Failed to send ViaVersion packet: %s %s", var1.user(), var1);
+         }
+      }
+   }
+
+   @NotNull
+   public JsonElement parse(@NotNull String var1) {
+      return JsonParser.parseString(var1);
+   }
 }
-

@@ -1,43 +1,33 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.ApiStatus$OverrideOnly
- *  org.jetbrains.annotations.ApiStatus$ScheduledForRemoval
- *  org.jetbrains.annotations.NotNull
- */
 package nexus.libs.kyori.adventure.bossbar;
 
 import java.util.Set;
-import nexus.libs.kyori.adventure.bossbar.BossBar;
-import nexus.libs.kyori.adventure.bossbar.BossBar$Color;
-import nexus.libs.kyori.adventure.bossbar.BossBar$Flag;
-import nexus.libs.kyori.adventure.bossbar.BossBar$Overlay;
 import nexus.libs.kyori.adventure.text.Component;
-import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.ApiStatus.OverrideOnly;
+import org.jetbrains.annotations.ApiStatus.ScheduledForRemoval;
 
-@ApiStatus.OverrideOnly
+@OverrideOnly
 public interface BossBar$Listener {
-    default public void bossBarNameChanged(@NotNull BossBar bossBar, @NotNull Component component, @NotNull Component component2) {
-    }
+   default void bossBarNameChanged(@NotNull BossBar var1, @NotNull Component var2, @NotNull Component var3) {
+   }
 
-    default public void bossBarProgressChanged(@NotNull BossBar bossBar, float f2, float f3) {
-        this.bossBarPercentChanged(bossBar, f2, f3);
-    }
+   default void bossBarProgressChanged(@NotNull BossBar var1, float var2, float var3) {
+      this.bossBarPercentChanged(var1, var2, var3);
+   }
 
-    @Deprecated
-    @ApiStatus.ScheduledForRemoval(inVersion="5.0.0")
-    default public void bossBarPercentChanged(@NotNull BossBar bossBar, float f2, float f3) {
-    }
+   @Deprecated
+   @ScheduledForRemoval(
+      inVersion = "5.0.0"
+   )
+   default void bossBarPercentChanged(@NotNull BossBar var1, float var2, float var3) {
+   }
 
-    default public void bossBarColorChanged(@NotNull BossBar bossBar, @NotNull BossBar$Color bossBar$Color, @NotNull BossBar$Color bossBar$Color2) {
-    }
+   default void bossBarColorChanged(@NotNull BossBar var1, @NotNull BossBar$Color var2, @NotNull BossBar$Color var3) {
+   }
 
-    default public void bossBarOverlayChanged(@NotNull BossBar bossBar, @NotNull BossBar.Overlay overlay, @NotNull BossBar.Overlay overlay2) {
-    }
+   default void bossBarOverlayChanged(@NotNull BossBar var1, @NotNull BossBar$Overlay var2, @NotNull BossBar$Overlay var3) {
+   }
 
-    default public void bossBarFlagsChanged(@NotNull BossBar bossBar, @NotNull Set<BossBar$Flag> set, @NotNull Set<BossBar$Flag> set2) {
-    }
+   default void bossBarFlagsChanged(@NotNull BossBar var1, @NotNull Set<BossBar$Flag> var2, @NotNull Set<BossBar$Flag> var3) {
+   }
 }
-

@@ -1,37 +1,23 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.world.entity.ai.Brain$Visitor
- *  net.minecraft.world.entity.ai.memory.MemoryModuleType
- */
 package com.sheldera.practicebot.x;
 
 import java.util.Set;
-import net.minecraft.world.entity.ai.Brain;
+import net.minecraft.world.entity.ai.Brain.Visitor;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 
-public class nA
-implements Brain.Visitor {
-    final /* synthetic */ Set bZL;
+public class nA implements Visitor {
+   public nA(Set var1) {
+      this.bZL = var1;
+   }
 
-    /*
-     * Ignored method signature, as it can't be verified against descriptor
-     */
-    public nA(Set set) {
-        this.bZL = set;
-    }
+   public <U> void accept(MemoryModuleType<U> var1, U var2) {
+      this.bZL.add(var1);
+   }
 
-    public <U> void accept(MemoryModuleType<U> memoryModuleType, U u2) {
-        this.bZL.add(memoryModuleType);
-    }
+   public <U> void accept(MemoryModuleType<U> var1, U var2, long var3) {
+      this.bZL.add(var1);
+   }
 
-    public <U> void accept(MemoryModuleType<U> memoryModuleType, U u2, long l2) {
-        this.bZL.add(memoryModuleType);
-    }
-
-    public <U> void acceptEmpty(MemoryModuleType<U> memoryModuleType) {
-        this.bZL.add(memoryModuleType);
-    }
+   public <U> void acceptEmpty(MemoryModuleType<U> var1) {
+      this.bZL.add(var1);
+   }
 }
-

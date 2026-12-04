@@ -1,74 +1,59 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.nexusnpc.api.hpastar;
 
-import com.sheldera.nexusnpc.api.hpastar.HPAGraphEdge;
-import com.sheldera.nexusnpc.api.hpastar.HPAGraphNode;
-import com.sheldera.practicebot.x.nL;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-public class HPAGraphAStarNode
-implements Comparable<HPAGraphAStarNode> {
-    private final HPAGraphEdge aEb;
-    float atf;
-    float atg;
-    final HPAGraphNode aEc;
-    HPAGraphAStarNode aEd;
-    private static final /* synthetic */ String aEe;
+public class HPAGraphAStarNode implements Comparable<HPAGraphAStarNode> {
+   private final HPAGraphEdge aEb;
+   float atf;
+   float atg;
+   final HPAGraphNode aEc;
+   HPAGraphAStarNode aEd;
 
-    public HPAGraphAStarNode(HPAGraphNode hPAGraphNode, HPAGraphEdge hPAGraphEdge) {
-        this.aEc = hPAGraphNode;
-        this.aEb = hPAGraphEdge;
-    }
+   public HPAGraphAStarNode(HPAGraphNode var1, HPAGraphEdge var2) {
+      this.aEc = var1;
+      this.aEb = var2;
+   }
 
-    public int a(HPAGraphAStarNode hPAGraphAStarNode) {
-        return Float.compare(this.atf + this.atg, hPAGraphAStarNode.atf + hPAGraphAStarNode.atg);
-    }
+   public int a(HPAGraphAStarNode var1) {
+      return Float.compare(this.atf + this.atg, var1.atf + var1.atg);
+   }
 
-    public boolean equals(Object object) {
-        if (this == object) {
-            return true;
-        }
-        if (object == null || this.getClass() != object.getClass()) {
-            return false;
-        }
-        HPAGraphAStarNode hPAGraphAStarNode = (HPAGraphAStarNode)object;
-        return this.aEc.aEk == hPAGraphAStarNode.aEc.aEk && this.aEc.aEl == hPAGraphAStarNode.aEc.aEl && this.aEc.aEm == hPAGraphAStarNode.aEc.aEm;
-    }
+   @Override
+   public boolean equals(Object var1) {
+      if (this == var1) {
+         return true;
+      } else if (var1 != null && this.getClass() == var1.getClass()) {
+         HPAGraphAStarNode var2 = (HPAGraphAStarNode)var1;
+         return this.aEc.aEk == var2.aEc.aEk && this.aEc.aEl == var2.aEc.aEl && this.aEc.aEm == var2.aEc.aEm;
+      } else {
+         return false;
+      }
+   }
 
-    public int hashCode() {
-        return 31 * (31 * (31 + this.aEc.aEk) + this.aEc.aEl) + this.aEc.aEm;
-    }
+   @Override
+   public int hashCode() {
+      return 31 * (31 * (31 + this.aEc.aEk) + this.aEc.aEl) + this.aEc.aEm;
+   }
 
-    HPAGraphEdge mP() {
-        return this.aEb;
-    }
+   HPAGraphEdge mP() {
+      return this.aEb;
+   }
 
-    public List<HPAGraphAStarNode> mQ() {
-        ArrayList<HPAGraphAStarNode> arrayList = new ArrayList<HPAGraphAStarNode>();
-        HPAGraphAStarNode hPAGraphAStarNode = this;
-        while (hPAGraphAStarNode != null) {
-            arrayList.add(hPAGraphAStarNode);
-            hPAGraphAStarNode = hPAGraphAStarNode.aEd;
-        }
-        Collections.reverse(arrayList);
-        return arrayList;
-    }
+   public List<HPAGraphAStarNode> mQ() {
+      ArrayList var1 = new ArrayList();
 
-    public String toString() {
-        return (this.aEb != null ? this.aEb.aEf.toString() : "") + aEe + this.aEc.toString();
-    }
+      for (HPAGraphAStarNode var2 = this; var2 != null; var2 = var2.aEd) {
+         var1.add(var2);
+      }
 
-    @Override
-    public /* synthetic */ int compareTo(Object object) {
-        return this.a((HPAGraphAStarNode)object);
-    }
+      Collections.reverse(var1);
+      return var1;
+   }
 
-    static {
-        aEe = nL.h("mZo=", 414166258);
-    }
+   @Override
+   public String toString() {
+      return (this.aEb != null ? this.aEb.aEf.toString() : "") + aEe + this.aEc.toString();
+   }
 }
-

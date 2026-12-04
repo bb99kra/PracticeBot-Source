@@ -1,20 +1,11 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.ApiStatus$NonExtendable
- */
 package nexus.libs.kyori.option;
 
 import java.util.Map;
-import nexus.libs.kyori.option.OptionState;
-import org.jetbrains.annotations.ApiStatus;
+import org.jetbrains.annotations.ApiStatus.NonExtendable;
 
-@ApiStatus.NonExtendable
-public interface OptionState$Versioned
-extends OptionState {
-    public Map<Integer, OptionState> childStates();
+@NonExtendable
+public interface OptionState$Versioned extends OptionState {
+   Map<Integer, OptionState> childStates();
 
-    public OptionState$Versioned at(int var1);
+   OptionState$Versioned at(int var1);
 }
-

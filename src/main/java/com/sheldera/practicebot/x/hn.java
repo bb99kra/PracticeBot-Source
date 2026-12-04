@@ -1,10 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.Material
- *  org.bukkit.util.Vector
- */
 package com.sheldera.practicebot.x;
 
 import com.sheldera.nexusnpc.api.ai.NavigatorParameters;
@@ -13,31 +6,23 @@ import com.sheldera.nexusnpc.api.astar.pathfinder.BlockExaminer$PassableState;
 import com.sheldera.nexusnpc.api.astar.pathfinder.BlockSource;
 import com.sheldera.nexusnpc.api.astar.pathfinder.MinecraftBlockExaminer;
 import com.sheldera.nexusnpc.api.astar.pathfinder.PathPoint;
-import com.sheldera.practicebot.x.hm;
 import org.bukkit.Material;
 import org.bukkit.util.Vector;
 
-class hn
-implements BlockExaminer {
-    final /* synthetic */ NavigatorParameters bic;
+class hn implements BlockExaminer {
+   hn(hm var1, NavigatorParameters var2) {
+      this.bic = var2;
+   }
 
-    /*
-     * Ignored method signature, as it can't be verified against descriptor
-     */
-    hn(hm hm2, NavigatorParameters navigatorParameters) {
-        this.bic = navigatorParameters;
-    }
+   @Override
+   public float b(BlockSource var1, PathPoint var2) {
+      Vector var3 = var2.ke();
+      Material var4 = var1.q(var3.getBlockX(), var3.getBlockY() + 1, var3.getBlockZ());
+      return !this.bic.iP() || !MinecraftBlockExaminer.b(var4) && !MinecraftBlockExaminer.c(var1.c(var3), var1.a(var3)) ? 0.0F : 2.0F;
+   }
 
-    @Override
-    public float b(BlockSource blockSource, PathPoint pathPoint) {
-        Vector vector = pathPoint.ke();
-        Material material = blockSource.q(vector.getBlockX(), vector.getBlockY() + 1, vector.getBlockZ());
-        return this.bic.iP() && (MinecraftBlockExaminer.b(material) || MinecraftBlockExaminer.c(blockSource.c(vector), blockSource.a(vector))) ? 2.0f : 0.0f;
-    }
-
-    @Override
-    public BlockExaminer$PassableState c(BlockSource blockSource, PathPoint pathPoint) {
-        return BlockExaminer$PassableState.IGNORE;
-    }
+   @Override
+   public BlockExaminer$PassableState c(BlockSource var1, PathPoint var2) {
+      return BlockExaminer$PassableState.IGNORE;
+   }
 }
-

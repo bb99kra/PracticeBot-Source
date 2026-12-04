@@ -1,41 +1,33 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.ApiStatus$NonExtendable
- *  org.jetbrains.annotations.ApiStatus$ScheduledForRemoval
- *  org.jetbrains.annotations.NotNull
- */
 package nexus.libs.kyori.adventure.title;
 
 import java.time.Duration;
-import nexus.libs.kyori.adventure.title.TitleImpl$TimesImpl;
 import nexus.libs.kyori.examination.Examinable;
-import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.ApiStatus.NonExtendable;
+import org.jetbrains.annotations.ApiStatus.ScheduledForRemoval;
 
-@ApiStatus.NonExtendable
-public interface Title$Times
-extends Examinable {
-    @Deprecated
-    @ApiStatus.ScheduledForRemoval(inVersion="5.0.0")
-    @NotNull
-    public static Title$Times of(@NotNull Duration duration, @NotNull Duration duration2, @NotNull Duration duration3) {
-        return Title$Times.times(duration, duration2, duration3);
-    }
+@NonExtendable
+public interface Title$Times extends Examinable {
+   @Deprecated
+   @ScheduledForRemoval(
+      inVersion = "5.0.0"
+   )
+   @NotNull
+   static Title$Times of(@NotNull Duration var0, @NotNull Duration var1, @NotNull Duration var2) {
+      return times(var0, var1, var2);
+   }
 
-    @NotNull
-    public static Title$Times times(@NotNull Duration duration, @NotNull Duration duration2, @NotNull Duration duration3) {
-        return new TitleImpl$TimesImpl(duration, duration2, duration3);
-    }
+   @NotNull
+   static Title$Times times(@NotNull Duration var0, @NotNull Duration var1, @NotNull Duration var2) {
+      return new TitleImpl$TimesImpl(var0, var1, var2);
+   }
 
-    @NotNull
-    public Duration fadeIn();
+   @NotNull
+   Duration fadeIn();
 
-    @NotNull
-    public Duration stay();
+   @NotNull
+   Duration stay();
 
-    @NotNull
-    public Duration fadeOut();
+   @NotNull
+   Duration fadeOut();
 }
-

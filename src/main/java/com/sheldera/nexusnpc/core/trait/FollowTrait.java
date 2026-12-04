@@ -1,15 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.Bukkit
- *  org.bukkit.Location
- *  org.bukkit.entity.Entity
- *  org.bukkit.entity.Projectile
- *  org.bukkit.event.EventHandler
- *  org.bukkit.event.entity.EntityDamageByEntityEvent
- *  org.bukkit.event.player.PlayerTeleportEvent$TeleportCause
- */
 package com.sheldera.nexusnpc.core.trait;
 
 import com.sheldera.nexusnpc.api.NexusCoreAPI;
@@ -22,7 +10,6 @@ import com.sheldera.nexusnpc.api.trait.TraitName;
 import com.sheldera.nexusnpc.api.util.SpigotUtil;
 import com.sheldera.practicebot.x.gw;
 import com.sheldera.practicebot.x.lp;
-import com.sheldera.practicebot.x.nL;
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicBoolean;
 import org.bukkit.Bukkit;
@@ -31,272 +18,267 @@ import org.bukkit.entity.Entity;
 import org.bukkit.entity.Projectile;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
-import org.bukkit.event.player.PlayerTeleportEvent;
+import org.bukkit.event.player.PlayerTeleportEvent.TeleportCause;
 
-@TraitName(value="followtrait")
-public class FollowTrait
-extends Trait {
-    private Entity entity;
-    private Flocker flock;
-    private volatile Location followingLocation;
-    @Persist
-    private UUID followingUUID;
-    private Location lastNavigationTarget;
-    @Persist
-    private double margin = -1.0;
-    @Persist
-    private boolean protect;
-    private final AtomicBoolean snapshotPending = new AtomicBoolean();
-    private int snapshotTicks;
-    private static final /* synthetic */ String $e$0;
+@TraitName("followtrait")
+public class FollowTrait extends Trait {
+   private Entity entity;
+   private Flocker flock;
+   private volatile Location followingLocation;
+   @Persist
+   private UUID followingUUID;
+   private Location lastNavigationTarget;
+   @Persist
+   private double margin = -1.0;
+   @Persist
+   private boolean protect;
+   private final AtomicBoolean snapshotPending = new AtomicBoolean();
+   private int snapshotTicks;
 
-    public FollowTrait() {
-        super($e$0);
-    }
+   public FollowTrait() {
+      super($e$0);
+   }
 
-    private void cancelNavigationIfActive() {
-        if (SpigotUtil.oF() && this.npc.jn().isNavigating() && this.followingUUID != null) {
-            this.npc.jn().cancelNavigation();
-        } else if (this.npc.jn().isNavigating() && this.entity != null && this.npc.jn().iJ() != null && this.entity == this.npc.jn().iJ().getTarget()) {
-            this.npc.jn().cancelNavigation();
-        }
-        this.lastNavigationTarget = null;
-    }
+   private void cancelNavigationIfActive() {
+      if (SpigotUtil.oF() && this.npc.jn().isNavigating() && this.followingUUID != null) {
+         this.npc.jn().cancelNavigation();
+      } else if (this.npc.jn().isNavigating() && this.entity != null && this.npc.jn().iJ() != null && this.entity == this.npc.jn().iJ().getTarget()) {
+         this.npc.jn().cancelNavigation();
+      }
 
-    public void follow(Entity entity) {
-        this.cancelNavigationIfActive();
-        this.followingUUID = entity == null ? null : entity.getUniqueId();
-        this.entity = entity;
-        this.followingLocation = null;
-        this.snapshotPending.set(false);
-        this.snapshotTicks = 0;
-    }
+      this.lastNavigationTarget = null;
+   }
 
-    public Entity getFollowing() {
-        return this.entity;
-    }
+   public void follow(Entity var1) {
+      this.cancelNavigationIfActive();
+      this.followingUUID = var1 == null ? null : var1.getUniqueId();
+      this.entity = var1;
+      this.followingLocation = null;
+      this.snapshotPending.set(false);
+      this.snapshotTicks = 0;
+   }
 
-    public double getFollowingMargin() {
-        return this.margin;
-    }
+   public Entity getFollowing() {
+      return this.entity;
+   }
 
-    public UUID getFollowingUUID() {
-        return this.followingUUID;
-    }
+   public double getFollowingMargin() {
+      return this.margin;
+   }
 
-    public boolean isActive() {
-        return this.npc.nv() && this.entity != null;
-    }
+   public UUID getFollowingUUID() {
+      return this.followingUUID;
+   }
 
-    public boolean isEnabled() {
-        return this.followingUUID != null;
-    }
+   public boolean isActive() {
+      return this.npc.nv() && this.entity != null;
+   }
 
-    public boolean isProtecting() {
-        return this.protect;
-    }
+   public boolean isEnabled() {
+      return this.followingUUID != null;
+   }
 
-    @Override
-    public void onDespawn() {
-        this.flock = null;
-        this.lastNavigationTarget = null;
-        this.snapshotPending.set(false);
-    }
+   public boolean isProtecting() {
+      return this.protect;
+   }
 
-    @EventHandler
-    private void onEntityDamage(EntityDamageByEntityEvent entityDamageByEntityEvent) {
-        Entity entity;
-        if (!this.protect || this.followingUUID == null || !entityDamageByEntityEvent.getEntity().getUniqueId().equals(this.followingUUID)) {
-            return;
-        }
-        Entity entity2 = entityDamageByEntityEvent.getDamager();
-        if (entity2 instanceof Projectile && (entity = (Projectile)entity2).getShooter() instanceof Entity) {
-            entity2 = (Entity)entity.getShooter();
-        }
-        entity = entity2;
-        Entity entity3 = this.npc.jw();
-        if (entity3 == null) {
-            return;
-        }
-        if (SpigotUtil.oF()) {
-            NexusCoreAPI.in().a(entity, () -> {
-                Location location = entity.getLocation().clone();
-                NexusCoreAPI.in().a(entity3, () -> {
-                    if (!this.npc.nv()) {
-                        return;
-                    }
-                    if (NexusCoreAPI.in().i(entity)) {
-                        this.npc.jn().b(entity, true);
-                    } else if (this.npc.nr() != null && this.npc.nr().getWorld() == location.getWorld()) {
-                        this.npc.jn().setTarget(location);
-                    }
-                });
-            });
-            return;
-        }
-        NexusCoreAPI.in().a(entity3, () -> {
-            if (this.npc.nv()) {
-                this.npc.jn().b(entity, true);
+   @Override
+   public void onDespawn() {
+      this.flock = null;
+      this.lastNavigationTarget = null;
+      this.snapshotPending.set(false);
+   }
+
+   @EventHandler
+   private void onEntityDamage(EntityDamageByEntityEvent var1) {
+      if (this.protect && this.followingUUID != null && var1.getEntity().getUniqueId().equals(this.followingUUID)) {
+         Entity var2 = var1.getDamager();
+         if (var2 instanceof Projectile var3 && var3.getShooter() instanceof Entity) {
+            var2 = (Entity)var3.getShooter();
+         }
+
+         Entity var5 = var2;
+         Entity var4 = this.npc.jw();
+         if (var4 != null) {
+            if (SpigotUtil.oF()) {
+               NexusCoreAPI.in().a(var5, () -> {
+                  Location var3x = var5.getLocation().clone();
+                  NexusCoreAPI.in().a(var4, () -> {
+                     if (this.npc.nv()) {
+                        if (NexusCoreAPI.in().i(var5)) {
+                           this.npc.jn().b(var5, true);
+                        } else if (this.npc.nr() != null && this.npc.nr().getWorld() == var3x.getWorld()) {
+                           this.npc.jn().setTarget(var3x);
+                        }
+                     }
+                  });
+               });
+            } else {
+               NexusCoreAPI.in().a(var4, () -> {
+                  if (this.npc.nv()) {
+                     this.npc.jn().b(var5, true);
+                  }
+               });
             }
-        });
-    }
+         }
+      }
+   }
 
-    @Override
-    public void onSpawn() {
-        if (!SpigotUtil.oF()) {
-            this.flock = new Flocker(this.npc, new RadiusNPCFlock(4.0, 4), new SeparationBehavior(1.0));
-        }
-    }
+   @Override
+   public void onSpawn() {
+      if (!SpigotUtil.oF()) {
+         this.flock = new Flocker(this.npc, new RadiusNPCFlock(4.0, 4), new SeparationBehavior(1.0));
+      }
+   }
 
-    @Override
-    public void run() {
-        if (SpigotUtil.oF()) {
-            this.runRegionSafe();
-            return;
-        }
-        if (this.entity == null || !this.entity.isValid()) {
+   @Override
+   public void run() {
+      if (SpigotUtil.oF()) {
+         this.runRegionSafe();
+      } else {
+         if (this.entity == null || !this.entity.isValid()) {
             if (this.followingUUID == null) {
-                return;
+               return;
             }
-            this.entity = Bukkit.getPlayer((UUID)this.followingUUID);
-            if (this.entity == null) {
-                this.entity = lp.r(this.followingUUID);
-            }
-            if (this.entity == null) {
-                return;
-            }
-        }
-        if (!this.isActive()) {
-            return;
-        }
-        if (!this.npc.jw().getWorld().equals((Object)this.entity.getWorld())) {
-            if (gw.FOLLOW_ACROSS_WORLDS.asBoolean()) {
-                this.npc.a(this.entity.getLocation(), PlayerTeleportEvent.TeleportCause.PLUGIN);
-            }
-            return;
-        }
-        if (!this.npc.jn().isNavigating()) {
-            this.npc.jn().b(this.entity, false);
-            if (this.margin > 0.0) {
-                this.npc.jn().iK().j(this.margin);
-            }
-        } else {
-            this.flock.run();
-        }
-    }
 
-    private void runRegionSafe() {
-        double d2;
-        Location location;
-        Entity entity;
-        if (this.followingUUID == null || !this.npc.nv()) {
-            return;
-        }
-        if (this.entity == null) {
-            this.entity = Bukkit.getPlayer((UUID)this.followingUUID);
+            this.entity = Bukkit.getPlayer(this.followingUUID);
             if (this.entity == null) {
-                this.entity = Bukkit.getEntity((UUID)this.followingUUID);
+               this.entity = lp.r(this.followingUUID);
             }
-        }
-        if ((entity = this.entity) != null && entity.isValid() && entity.getUniqueId().equals(this.followingUUID) && NexusCoreAPI.in().i(entity)) {
-            this.runSameRegionFollow(entity);
-            return;
-        }
-        if (entity != null && (--this.snapshotTicks <= 0 || this.followingLocation == null) && this.snapshotPending.compareAndSet(false, true)) {
-            this.snapshotTicks = 4;
-            if (NexusCoreAPI.in().b(entity, () -> {
-                try {
-                    if (!entity.isValid() || !entity.getUniqueId().equals(this.followingUUID)) {
-                        this.entity = null;
-                        this.followingLocation = null;
+
+            if (this.entity == null) {
+               return;
+            }
+         }
+
+         if (this.isActive()) {
+            if (!this.npc.jw().getWorld().equals(this.entity.getWorld())) {
+               if (gw.FOLLOW_ACROSS_WORLDS.asBoolean()) {
+                  this.npc.a(this.entity.getLocation(), TeleportCause.PLUGIN);
+               }
+            } else {
+               if (!this.npc.jn().isNavigating()) {
+                  this.npc.jn().b(this.entity, false);
+                  if (this.margin > 0.0) {
+                     this.npc.jn().iK().j(this.margin);
+                  }
+               } else {
+                  this.flock.run();
+               }
+            }
+         }
+      }
+   }
+
+   private void runRegionSafe() {
+      if (this.followingUUID != null && this.npc.nv()) {
+         if (this.entity == null) {
+            this.entity = Bukkit.getPlayer(this.followingUUID);
+            if (this.entity == null) {
+               this.entity = Bukkit.getEntity(this.followingUUID);
+            }
+         }
+
+         Entity var1 = this.entity;
+         if (var1 != null && var1.isValid() && var1.getUniqueId().equals(this.followingUUID) && NexusCoreAPI.in().i(var1)) {
+            this.runSameRegionFollow(var1);
+         } else {
+            if (var1 != null && (--this.snapshotTicks <= 0 || this.followingLocation == null) && this.snapshotPending.compareAndSet(false, true)) {
+               this.snapshotTicks = 4;
+               if (NexusCoreAPI.in().b(var1, () -> {
+                  try {
+                     if (var1.isValid() && var1.getUniqueId().equals(this.followingUUID)) {
+                        this.followingLocation = var1.getLocation().clone();
                         return;
-                    }
-                    this.followingLocation = entity.getLocation().clone();
-                }
-                finally {
-                    this.snapshotPending.set(false);
-                }
-            }) == null) {
-                this.snapshotPending.set(false);
-                this.entity = null;
+                     }
+
+                     this.entity = null;
+                     this.followingLocation = null;
+                  } finally {
+                     this.snapshotPending.set(false);
+                  }
+               }) == null) {
+                  this.snapshotPending.set(false);
+                  this.entity = null;
+               }
             }
-        }
-        if ((location = this.followingLocation) == null || location.getWorld() == null) {
-            return;
-        }
-        Location location2 = this.npc.nr();
-        if (location2 == null || location2.getWorld() == null) {
-            return;
-        }
-        if (location2.getWorld() != location.getWorld()) {
+
+            Location var2 = this.followingLocation;
+            if (var2 != null && var2.getWorld() != null) {
+               Location var3 = this.npc.nr();
+               if (var3 != null && var3.getWorld() != null) {
+                  if (var3.getWorld() != var2.getWorld()) {
+                     if (gw.FOLLOW_ACROSS_WORLDS.asBoolean()) {
+                        this.npc.a(var2, TeleportCause.PLUGIN);
+                        this.lastNavigationTarget = null;
+                     }
+                  } else {
+                     double var4 = this.margin > 0.0 ? this.margin : 1.5;
+                     if (var3.distanceSquared(var2) <= var4 * var4) {
+                        if (this.npc.jn().isNavigating()) {
+                           this.npc.jn().cancelNavigation();
+                        }
+
+                        this.lastNavigationTarget = null;
+                     } else {
+                        if (this.lastNavigationTarget == null
+                           || this.lastNavigationTarget.getWorld() != var2.getWorld()
+                           || this.lastNavigationTarget.distanceSquared(var2) >= 1.0
+                           || !this.npc.jn().isNavigating()) {
+                           Location var6 = var2.clone();
+                           this.npc.jn().setTarget(var6);
+                           this.npc.jn().iK().j(var4);
+                           this.lastNavigationTarget = var6;
+                        }
+                     }
+                  }
+               }
+            }
+         }
+      }
+   }
+
+   private void runSameRegionFollow(Entity var1) {
+      Location var2 = var1.getLocation();
+      Location var3 = this.npc.nr();
+      if (var3 != null && var3.getWorld() != null && var2.getWorld() != null) {
+         this.followingLocation = var2.clone();
+         this.snapshotPending.set(false);
+         this.snapshotTicks = 4;
+         if (var3.getWorld() != var2.getWorld()) {
             if (gw.FOLLOW_ACROSS_WORLDS.asBoolean()) {
-                this.npc.a(location, PlayerTeleportEvent.TeleportCause.PLUGIN);
-                this.lastNavigationTarget = null;
+               this.npc.a(var2, TeleportCause.PLUGIN);
             }
-            return;
-        }
-        double d3 = d2 = this.margin > 0.0 ? this.margin : 1.5;
-        if (location2.distanceSquared(location) <= d2 * d2) {
-            if (this.npc.jn().isNavigating()) {
-                this.npc.jn().cancelNavigation();
-            }
+
             this.lastNavigationTarget = null;
-            return;
-        }
-        if (this.lastNavigationTarget == null || this.lastNavigationTarget.getWorld() != location.getWorld() || this.lastNavigationTarget.distanceSquared(location) >= 1.0 || !this.npc.jn().isNavigating()) {
-            Location location3 = location.clone();
-            this.npc.jn().setTarget(location3);
-            this.npc.jn().iK().j(d2);
-            this.lastNavigationTarget = location3;
-        }
-    }
+         } else {
+            double var4 = this.margin > 0.0 ? this.margin : 1.5;
+            if (var3.distanceSquared(var2) <= var4 * var4) {
+               if (this.npc.jn().isNavigating()) {
+                  this.npc.jn().cancelNavigation();
+               }
 
-    private void runSameRegionFollow(Entity entity) {
-        boolean bl2;
-        double d2;
-        Location location = entity.getLocation();
-        Location location2 = this.npc.nr();
-        if (location2 == null || location2.getWorld() == null || location.getWorld() == null) {
-            return;
-        }
-        this.followingLocation = location.clone();
-        this.snapshotPending.set(false);
-        this.snapshotTicks = 4;
-        if (location2.getWorld() != location.getWorld()) {
-            if (gw.FOLLOW_ACROSS_WORLDS.asBoolean()) {
-                this.npc.a(location, PlayerTeleportEvent.TeleportCause.PLUGIN);
+               this.lastNavigationTarget = null;
+            } else {
+               boolean var6 = this.npc.jn().isNavigating() && this.npc.jn().iJ() != null && var1.equals(this.npc.jn().iJ().getTarget());
+               if (!var6) {
+                  this.npc.jn().b(var1, false);
+                  this.npc.jn().iK().j(var4);
+               }
+
+               this.lastNavigationTarget = null;
             }
-            this.lastNavigationTarget = null;
-            return;
-        }
-        double d3 = d2 = this.margin > 0.0 ? this.margin : 1.5;
-        if (location2.distanceSquared(location) <= d2 * d2) {
-            if (this.npc.jn().isNavigating()) {
-                this.npc.jn().cancelNavigation();
-            }
-            this.lastNavigationTarget = null;
-            return;
-        }
-        boolean bl3 = bl2 = this.npc.jn().isNavigating() && this.npc.jn().iJ() != null && entity.equals((Object)this.npc.jn().iJ().getTarget());
-        if (!bl2) {
-            this.npc.jn().b(entity, false);
-            this.npc.jn().iK().j(d2);
-        }
-        this.lastNavigationTarget = null;
-    }
+         }
+      }
+   }
 
-    public void setFollowingMargin(double d2) {
-        this.margin = d2;
-        this.cancelNavigationIfActive();
-    }
+   public void setFollowingMargin(double var1) {
+      this.margin = var1;
+      this.cancelNavigationIfActive();
+   }
 
-    public void setProtect(boolean bl2) {
-        this.protect = bl2;
-        this.cancelNavigationIfActive();
-    }
-
-    static {
-        $e$0 = nL.h("f6fCoY65HWpK3u0=", 32943423);
-    }
+   public void setProtect(boolean var1) {
+      this.protect = var1;
+      this.cancelNavigationIfActive();
+   }
 }
-

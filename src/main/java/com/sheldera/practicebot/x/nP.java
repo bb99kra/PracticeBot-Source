@@ -1,32 +1,29 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
 
 import java.text.Normalizer;
+import java.text.Normalizer.Form;
 import java.util.Locale;
 
 final class nP {
-    private nP() {
-    }
+   private nP() {
+   }
 
-    static String normalize(String string) {
-        if (string == null || string.isBlank()) {
-            return "";
-        }
-        String string2 = Normalizer.normalize(string, Normalizer.Form.NFKC);
-        StringBuilder stringBuilder = new StringBuilder(string2.length());
-        string2.codePoints().forEach(n2 -> {
-            if (Character.isWhitespace(n2) || Character.getType(n2) == 16) {
-                return;
+   static String normalize(String var0) {
+      if (var0 != null && !var0.isBlank()) {
+         String var1 = Normalizer.normalize(var0, Form.NFKC);
+         StringBuilder var2 = new StringBuilder(var1.length());
+         var1.codePoints().forEach(var1x -> {
+            if (!Character.isWhitespace(var1x) && Character.getType(var1x) != 16) {
+               var2.appendCodePoint(ci(var1x) ? 45 : var1x);
             }
-            stringBuilder.appendCodePoint(nP.ci(n2) ? 45 : n2);
-        });
-        return stringBuilder.toString().toUpperCase(Locale.ROOT);
-    }
+         });
+         return var2.toString().toUpperCase(Locale.ROOT);
+      } else {
+         return "";
+      }
+   }
 
-    private static boolean ci(int n2) {
-        return n2 == 8208 || n2 == 8209 || n2 == 8210 || n2 == 8211 || n2 == 8212 || n2 == 8213 || n2 == 8722 || n2 == 65123 || n2 == 65293;
-    }
+   private static boolean ci(int var0) {
+      return var0 == 8208 || var0 == 8209 || var0 == 8210 || var0 == 8211 || var0 == 8212 || var0 == 8213 || var0 == 8722 || var0 == 65123 || var0 == 65293;
+   }
 }
-

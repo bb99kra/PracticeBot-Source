@@ -1,12 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.milkbowl.vault.permission.Permission
- *  org.bukkit.Bukkit
- *  org.bukkit.entity.Entity
- *  org.bukkit.entity.Player
- */
 package com.sheldera.nexusnpc.api.util;
 
 import java.util.Collection;
@@ -17,24 +8,23 @@ import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 
 public class PermissionUtil {
-    private static boolean aLK = true;
+   private static boolean aLK = true;
 
-    public static boolean b(Set<String> set, Entity entity) {
-        return set.stream().anyMatch(string -> entity.hasPermission(string));
-    }
+   public static boolean b(Set<String> var0, Entity var1) {
+      return var0.stream().anyMatch(var1x -> var1.hasPermission(var1x));
+   }
 
-    public static Boolean a(Collection<String> collection, Player player) {
-        if (!aLK) {
-            return null;
-        }
-        try {
-            Permission permission = (Permission)Bukkit.getServicesManager().getRegistration(Permission.class).getProvider();
-            return collection.stream().anyMatch(string -> permission.playerInGroup(player, string));
-        }
-        catch (Throwable throwable) {
+   public static Boolean a(Collection<String> var0, Player var1) {
+      if (!aLK) {
+         return null;
+      } else {
+         try {
+            Permission var2 = Bukkit.getServicesManager().getRegistration(Permission.class).getProvider();
+            return var0.stream().anyMatch(var2x -> var2.playerInGroup(var1, var2x));
+         } catch (Throwable var3) {
             aLK = false;
             return null;
-        }
-    }
+         }
+      }
+   }
 }
-

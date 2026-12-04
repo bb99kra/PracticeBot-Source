@@ -1,12 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.Bukkit
- *  org.bukkit.Location
- *  org.bukkit.event.EventHandler
- *  org.bukkit.event.world.WorldLoadEvent
- */
 package com.sheldera.nexusnpc.core.trait;
 
 import com.sheldera.nexusnpc.api.trait.Trait;
@@ -14,7 +5,6 @@ import com.sheldera.nexusnpc.api.trait.TraitName;
 import com.sheldera.nexusnpc.api.util.DataKey;
 import com.sheldera.nexusnpc.api.util.Messaging;
 import com.sheldera.practicebot.x.kR;
-import com.sheldera.practicebot.x.nL;
 import java.util.ArrayList;
 import java.util.List;
 import org.bukkit.Bukkit;
@@ -22,83 +12,76 @@ import org.bukkit.Location;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.world.WorldLoadEvent;
 
-@TraitName(value="anchors")
-public class Anchors
-extends Trait {
-    private final List<kR> anchors = new ArrayList<kR>();
-    private static final /* synthetic */ String $e$0;
-    private static final /* synthetic */ String $e$1;
-    private static final /* synthetic */ String $e$2;
-    private static final /* synthetic */ String $e$3;
+@TraitName("anchors")
+public class Anchors extends Trait {
+   private final List<kR> anchors = new ArrayList<>();
 
-    public Anchors() {
-        super($e$0);
-    }
+   public Anchors() {
+      super($e$0);
+   }
 
-    public boolean addAnchor(String string, Location location) {
-        kR kR2 = new kR(string, location);
-        if (this.anchors.contains(kR2)) {
-            return false;
-        }
-        this.anchors.add(kR2);
-        return true;
-    }
+   public boolean addAnchor(String var1, Location var2) {
+      kR var3 = new kR(var1, var2);
+      if (this.anchors.contains(var3)) {
+         return false;
+      } else {
+         this.anchors.add(var3);
+         return true;
+      }
+   }
 
-    @EventHandler
-    private void checkWorld(WorldLoadEvent worldLoadEvent) {
-        for (kR kR2 : this.anchors) {
-            if (kR2.sA()) continue;
-            kR2.oJ();
-        }
-    }
+   @EventHandler
+   private void checkWorld(WorldLoadEvent var1) {
+      for (kR var3 : this.anchors) {
+         if (!var3.sA()) {
+            var3.oJ();
+         }
+      }
+   }
 
-    public kR getAnchor(String string) {
-        for (kR kR2 : this.anchors) {
-            if (!kR2.jx().equalsIgnoreCase(string)) continue;
-            return kR2;
-        }
-        return null;
-    }
+   public kR getAnchor(String var1) {
+      for (kR var3 : this.anchors) {
+         if (var3.jx().equalsIgnoreCase(var1)) {
+            return var3;
+         }
+      }
 
-    public List<kR> getAnchors() {
-        return this.anchors;
-    }
+      return null;
+   }
 
-    @Override
-    public void load(DataKey dataKey) {
-        for (DataKey dataKey2 : dataKey.z1($e$1).ok()) {
-            String[] stringArray = dataKey2.getString("").split($e$2);
-            try {
-                Location location = new Location(Bukkit.getServer().getWorld(stringArray[1]), Double.parseDouble(stringArray[2]), Double.parseDouble(stringArray[3]), Double.parseDouble(stringArray[4]));
-                this.anchors.add(new kR(stringArray[0], location));
-            }
-            catch (NumberFormatException numberFormatException) {
-                Messaging.a($e$3, dataKey2.name(), numberFormatException.getMessage());
-            }
-            catch (NullPointerException nullPointerException) {
-                this.anchors.add(new kR(stringArray[0], dataKey2.getString("").split($e$2, 2)[1]));
-            }
-        }
-    }
+   public List<kR> getAnchors() {
+      return this.anchors;
+   }
 
-    public boolean removeAnchor(kR kR2) {
-        return this.anchors.remove(kR2);
-    }
+   @Override
+   public void load(DataKey var1) {
+      for (DataKey var3 : var1.z1($e$1).ok()) {
+         String[] var4 = var3.getString("").split($e$2);
 
-    @Override
-    public void save(DataKey dataKey) {
-        dataKey.B($e$1);
-        dataKey = dataKey.z1($e$1);
-        for (int i2 = 0; i2 < this.anchors.size(); ++i2) {
-            dataKey.setString(String.valueOf(i2), this.anchors.get(i2).sB());
-        }
-    }
+         try {
+            Location var5 = new Location(
+               Bukkit.getServer().getWorld(var4[1]), Double.parseDouble(var4[2]), Double.parseDouble(var4[3]), Double.parseDouble(var4[4])
+            );
+            this.anchors.add(new kR(var4[0], var5));
+         } catch (NumberFormatException var7) {
+            Messaging.a($e$3, var3.name(), var7.getMessage());
+         } catch (NullPointerException var8) {
+            this.anchors.add(new kR(var4[0], var3.getString("").split($e$2, 2)[1]));
+         }
+      }
+   }
 
-    static {
-        $e$0 = nL.h("Fwplc96Feg==", 2099293037);
-        $e$1 = nL.h("1v8dhg==", 26961255);
-        $e$2 = nL.h("UA==", -784856149);
-        $e$3 = nL.h("voN257tk7LiAZwdc5kfO58aexyA4URUEdSkw/NAUDBZwtsQXPKdiQoFAonZLMQ==", -1195681865);
-    }
+   public boolean removeAnchor(kR var1) {
+      return this.anchors.remove(var1);
+   }
+
+   @Override
+   public void save(DataKey var1) {
+      var1.B($e$1);
+      var1 = var1.z1($e$1);
+
+      for (int var2 = 0; var2 < this.anchors.size(); var2++) {
+         var1.setString(String.valueOf(var2), this.anchors.get(var2).sB());
+      }
+   }
 }
-

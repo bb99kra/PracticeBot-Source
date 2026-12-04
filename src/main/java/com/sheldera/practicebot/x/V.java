@@ -1,8 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
 
+// $VF: synthetic class
 class V {
 }
-

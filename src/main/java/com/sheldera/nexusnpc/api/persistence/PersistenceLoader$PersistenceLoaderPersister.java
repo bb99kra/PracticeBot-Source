@@ -1,28 +1,21 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.nexusnpc.api.persistence;
 
-import com.sheldera.nexusnpc.api.persistence.PersistenceLoader;
-import com.sheldera.nexusnpc.api.persistence.Persister;
 import com.sheldera.nexusnpc.api.util.DataKey;
 
-class PersistenceLoader$PersistenceLoaderPersister
-implements Persister<Object> {
-    private final Class<?> aHy;
+class PersistenceLoader$PersistenceLoaderPersister implements Persister<Object> {
+   private final Class<?> aHy;
 
-    PersistenceLoader$PersistenceLoaderPersister(Class<?> clazz) {
-        this.aHy = clazz;
-    }
+   PersistenceLoader$PersistenceLoaderPersister(Class<?> var1) {
+      this.aHy = var1;
+   }
 
-    @Override
-    public Object f(DataKey dataKey) {
-        return PersistenceLoader.a(this.aHy, dataKey);
-    }
+   @Override
+   public Object f(DataKey var1) {
+      return PersistenceLoader.a(this.aHy, var1);
+   }
 
-    @Override
-    public void a(Object object, DataKey dataKey) {
-        PersistenceLoader.a(object, dataKey);
-    }
+   @Override
+   public void a(Object var1, DataKey var2) {
+      PersistenceLoader.a(var1, var2);
+   }
 }
-

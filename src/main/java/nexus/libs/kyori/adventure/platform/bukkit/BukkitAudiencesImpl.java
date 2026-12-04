@@ -1,37 +1,13 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.Bukkit
- *  org.bukkit.block.Block
- *  org.bukkit.command.CommandSender
- *  org.bukkit.command.ConsoleCommandSender
- *  org.bukkit.command.ProxiedCommandSender
- *  org.bukkit.entity.Entity
- *  org.bukkit.entity.Player
- *  org.bukkit.event.Event
- *  org.bukkit.event.EventPriority
- *  org.bukkit.event.Listener
- *  org.bukkit.event.player.PlayerJoinEvent
- *  org.bukkit.event.player.PlayerQuitEvent
- *  org.bukkit.plugin.Plugin
- *  org.jetbrains.annotations.NotNull
- */
 package nexus.libs.kyori.adventure.platform.bukkit;
 
 import java.util.Collection;
 import java.util.Collections;
 import java.util.HashMap;
-import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import java.util.function.Consumer;
 import java.util.logging.Level;
 import nexus.libs.kyori.adventure.audience.Audience;
-import nexus.libs.kyori.adventure.platform.bukkit.BukkitAudience;
-import nexus.libs.kyori.adventure.platform.bukkit.BukkitAudiences;
-import nexus.libs.kyori.adventure.platform.bukkit.BukkitAudiencesImpl$Builder;
-import nexus.libs.kyori.adventure.platform.bukkit.BukkitComponentSerializer;
 import nexus.libs.kyori.adventure.platform.facet.FacetAudienceProvider;
 import nexus.libs.kyori.adventure.platform.facet.Knob;
 import nexus.libs.kyori.adventure.pointer.Pointered;
@@ -52,92 +28,76 @@ import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.plugin.Plugin;
 import org.jetbrains.annotations.NotNull;
 
-final class BukkitAudiencesImpl
-extends FacetAudienceProvider<CommandSender, BukkitAudience>
-implements BukkitAudiences,
-Listener {
-    private static final Map<String, BukkitAudiences> INSTANCES;
-    private final Plugin plugin;
+final class BukkitAudiencesImpl extends FacetAudienceProvider<CommandSender, BukkitAudience> implements BukkitAudiences, Listener {
+   private static final Map<String, BukkitAudiences> INSTANCES = Collections.synchronizedMap(new HashMap<>(4));
+   private final Plugin plugin;
 
-    static BukkitAudiencesImpl$Builder builder(@NotNull Plugin plugin) {
-        return new BukkitAudiencesImpl$Builder(plugin);
-    }
+   static BukkitAudiencesImpl$Builder builder(@NotNull Plugin var0) {
+      return new BukkitAudiencesImpl$Builder(var0);
+   }
 
-    static BukkitAudiences instanceFor(@NotNull Plugin plugin) {
-        return BukkitAudiencesImpl.builder(plugin).build();
-    }
+   static BukkitAudiences instanceFor(@NotNull Plugin var0) {
+      return builder(var0).build();
+   }
 
-    BukkitAudiencesImpl(@NotNull Plugin plugin, @NotNull ComponentRenderer<Pointered> componentRenderer) {
-        super(componentRenderer);
-        this.plugin = Objects.requireNonNull(plugin, "plugin");
-        ConsoleCommandSender consoleCommandSender = this.plugin.getServer().getConsoleSender();
-        this.addViewer(consoleCommandSender);
-        for (Player player : this.plugin.getServer().getOnlinePlayers()) {
-            this.addViewer(player);
-        }
-        this.registerEvent(PlayerJoinEvent.class, EventPriority.LOWEST, playerJoinEvent -> this.addViewer(playerJoinEvent.getPlayer()));
-        this.registerEvent(PlayerQuitEvent.class, EventPriority.MONITOR, playerQuitEvent -> this.removeViewer(playerQuitEvent.getPlayer()));
-    }
+   BukkitAudiencesImpl(@NotNull Plugin var1, @NotNull ComponentRenderer<Pointered> var2) {
+      super(var2);
+      this.plugin = Objects.requireNonNull(var1, "plugin");
+      ConsoleCommandSender var3 = this.plugin.getServer().getConsoleSender();
+      this.addViewer(var3);
 
-    @Override
-    @NotNull
-    public Audience sender(@NotNull CommandSender commandSender) {
-        if (commandSender instanceof Player) {
-            return this.player((Player)commandSender);
-        }
-        if (commandSender instanceof ConsoleCommandSender) {
-            return this.console();
-        }
-        if (commandSender instanceof ProxiedCommandSender) {
-            return this.sender(((ProxiedCommandSender)commandSender).getCallee());
-        }
-        if (commandSender instanceof Entity || commandSender instanceof Block) {
-            return Audience.empty();
-        }
-        return this.createAudience(Collections.singletonList(commandSender));
-    }
+      for (Player var5 : this.plugin.getServer().getOnlinePlayers()) {
+         this.addViewer(var5);
+      }
 
-    @Override
-    @NotNull
-    public Audience player(@NotNull Player player) {
-        return super.player(player.getUniqueId());
-    }
+      this.registerEvent(PlayerJoinEvent.class, EventPriority.LOWEST, var1x -> this.addViewer(var1x.getPlayer()));
+      this.registerEvent(PlayerQuitEvent.class, EventPriority.MONITOR, var1x -> this.removeViewer(var1x.getPlayer()));
+   }
 
-    @Override
-    @NotNull
-    protected BukkitAudience createAudience(@NotNull Collection<CommandSender> collection) {
-        return new BukkitAudience(this.plugin, this, collection);
-    }
+   @NotNull
+   @Override
+   public Audience sender(@NotNull CommandSender var1) {
+      if (var1 instanceof Player) {
+         return this.player((Player)var1);
+      } else if (var1 instanceof ConsoleCommandSender) {
+         return this.console();
+      } else if (var1 instanceof ProxiedCommandSender) {
+         return this.sender(((ProxiedCommandSender)var1).getCallee());
+      } else {
+         return (Audience)(!(var1 instanceof Entity) && !(var1 instanceof Block) ? this.createAudience(Collections.singletonList(var1)) : Audience.empty());
+      }
+   }
 
-    @Override
-    public void close() {
-        INSTANCES.remove(this.plugin.getName());
-        super.close();
-    }
+   @NotNull
+   @Override
+   public Audience player(@NotNull Player var1) {
+      return super.player(var1.getUniqueId());
+   }
 
-    @Override
-    @NotNull
-    public ComponentFlattener flattener() {
-        return BukkitComponentSerializer.FLATTENER;
-    }
+   @NotNull
+   protected BukkitAudience createAudience(@NotNull Collection<CommandSender> var1) {
+      return new BukkitAudience(this.plugin, this, var1);
+   }
 
-    private <T extends Event> void registerEvent(@NotNull Class<T> clazz, @NotNull EventPriority eventPriority, @NotNull Consumer<T> consumer) {
-        Objects.requireNonNull(consumer, "callback");
-        this.plugin.getServer().getPluginManager().registerEvent(clazz, (Listener)this, eventPriority, (listener, event) -> consumer.accept(event), this.plugin, true);
-    }
+   @Override
+   public void close() {
+      INSTANCES.remove(this.plugin.getName());
+      super.close();
+   }
 
-    static /* synthetic */ Map access$000() {
-        return INSTANCES;
-    }
+   @NotNull
+   @Override
+   public ComponentFlattener flattener() {
+      return BukkitComponentSerializer.FLATTENER;
+   }
 
-    static /* synthetic */ Locale access$100() {
-        return DEFAULT_LOCALE;
-    }
+   private <T extends Event> void registerEvent(@NotNull Class<T> var1, @NotNull EventPriority var2, @NotNull Consumer<T> var3) {
+      Objects.requireNonNull(var3, "callback");
+      this.plugin.getServer().getPluginManager().registerEvent(var1, this, var2, (var1x, var2x) -> var3.accept(var2x), this.plugin, true);
+   }
 
-    static {
-        Knob.OUT = string -> Bukkit.getLogger().log(Level.INFO, (String)string);
-        Knob.ERR = (string, throwable) -> Bukkit.getLogger().log(Level.WARNING, (String)string, (Throwable)throwable);
-        INSTANCES = Collections.synchronizedMap(new HashMap(4));
-    }
+   static {
+      Knob.OUT = var0 -> Bukkit.getLogger().log(Level.INFO, var0);
+      Knob.ERR = (var0, var1) -> Bukkit.getLogger().log(Level.WARNING, var0, var1);
+   }
 }
-

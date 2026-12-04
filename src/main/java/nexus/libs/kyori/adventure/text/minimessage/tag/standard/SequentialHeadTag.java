@@ -1,9 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.kyori.adventure.text.minimessage.tag.standard;
 
 import java.util.UUID;
@@ -18,100 +12,109 @@ import nexus.libs.kyori.adventure.text.minimessage.tag.Tag;
 import nexus.libs.kyori.adventure.text.minimessage.tag.Tag$Argument;
 import nexus.libs.kyori.adventure.text.minimessage.tag.resolver.ArgumentQueue;
 import nexus.libs.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
-import nexus.libs.kyori.adventure.text.minimessage.tag.standard.SequentialHeadTag$PresentType;
 import nexus.libs.kyori.adventure.text.object.ObjectContents;
 import nexus.libs.kyori.adventure.text.object.PlayerHeadObjectContents;
 import nexus.libs.kyori.adventure.util.TriState;
 import org.jetbrains.annotations.Nullable;
 
 final class SequentialHeadTag {
-    private static final String HEAD = "head";
-    private static final Pattern UUIDv4_PATTERN = Pattern.compile("[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ABCD][0-9a-f]{3}-[0-9a-f]{12}", 2);
-    static final TagResolver RESOLVER = SerializableResolver.claimingComponent("head", SequentialHeadTag::create, SequentialHeadTag::claimComponent);
+   private static final String HEAD = "head";
+   private static final Pattern UUIDv4_PATTERN = Pattern.compile("[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ABCD][0-9a-f]{3}-[0-9a-f]{12}", 2);
+   static final TagResolver RESOLVER = SerializableResolver.claimingComponent("head", SequentialHeadTag::create, SequentialHeadTag::claimComponent);
 
-    private SequentialHeadTag() {
-    }
+   private SequentialHeadTag() {
+   }
 
-    static Tag create(ArgumentQueue argumentQueue, Context context) {
-        TriState triState;
-        if (!argumentQueue.hasNext()) {
-            return Tag.selfClosingInserting(Component.object(ObjectContents.playerHead().build()));
-        }
-        Tag$Argument tag$Argument = argumentQueue.pop();
-        String string = tag$Argument.value();
-        if (!argumentQueue.hasNext()) {
-            triState = SequentialHeadTag.argumentToTriState(tag$Argument);
-            if (triState != TriState.NOT_SET) {
-                return Tag.selfClosingInserting(Component.object(ObjectContents.playerHead().hat(triState.toBooleanOrElse(true)).build()));
+   static Tag create(ArgumentQueue var0, Context var1) {
+      if (!var0.hasNext()) {
+         return Tag.selfClosingInserting((Component)Component.object(ObjectContents.playerHead().build()));
+      } else {
+         Tag$Argument var2 = var0.pop();
+         String var3 = var2.value();
+         TriState var4;
+         if (!var0.hasNext()) {
+            var4 = argumentToTriState(var2);
+            if (var4 != TriState.NOT_SET) {
+               return Tag.selfClosingInserting((Component)Component.object(ObjectContents.playerHead().hat(var4.toBooleanOrElse(true)).build()));
             }
-        } else {
-            triState = SequentialHeadTag.argumentToTriState(argumentQueue.pop());
-        }
-        if (argumentQueue.hasNext()) {
-            throw context.newException("Too many arguments present", argumentQueue);
-        }
-        if (UUIDv4_PATTERN.matcher(string).matches()) {
-            return Tag.selfClosingInserting(Component.object(ObjectContents.playerHead().id(UUID.fromString(string)).hat(triState.toBooleanOrElse(true)).build()));
-        }
-        if (string.contains("/") && Key.parseable(string)) {
-            return Tag.selfClosingInserting(Component.object(ObjectContents.playerHead().texture(Key.key(string)).hat(triState.toBooleanOrElse(true)).build()));
-        }
-        return Tag.selfClosingInserting(Component.object(ObjectContents.playerHead().name(string).hat(triState.toBooleanOrElse(true)).build()));
-    }
+         } else {
+            var4 = argumentToTriState(var0.pop());
+         }
 
-    @Nullable
-    static Emitable claimComponent(Component component) {
-        if (!(component instanceof ObjectComponent)) {
+         if (var0.hasNext()) {
+            throw var1.newException("Too many arguments present", var0);
+         } else if (UUIDv4_PATTERN.matcher(var3).matches()) {
+            return Tag.selfClosingInserting(
+               (Component)Component.object(ObjectContents.playerHead().id(UUID.fromString(var3)).hat(var4.toBooleanOrElse(true)).build())
+            );
+         } else {
+            return var3.contains("/") && Key.parseable(var3)
+               ? Tag.selfClosingInserting(
+                  (Component)Component.object(ObjectContents.playerHead().texture(Key.key(var3)).hat(var4.toBooleanOrElse(true)).build())
+               )
+               : Tag.selfClosingInserting((Component)Component.object(ObjectContents.playerHead().name(var3).hat(var4.toBooleanOrElse(true)).build()));
+         }
+      }
+   }
+
+   @Nullable
+   static Emitable claimComponent(Component var0) {
+      if (!(var0 instanceof ObjectComponent)) {
+         return null;
+      } else {
+         ObjectContents var1 = ((ObjectComponent)var0).contents();
+         if (!(var1 instanceof PlayerHeadObjectContents)) {
             return null;
-        }
-        ObjectContents objectContents = ((ObjectComponent)component).contents();
-        if (!(objectContents instanceof PlayerHeadObjectContents)) {
-            return null;
-        }
-        PlayerHeadObjectContents playerHeadObjectContents = (PlayerHeadObjectContents)objectContents;
-        SequentialHeadTag$PresentType sequentialHeadTag$PresentType = null;
-        if (playerHeadObjectContents.name() != null) {
-            sequentialHeadTag$PresentType = SequentialHeadTag$PresentType.NAME;
-        }
-        if (playerHeadObjectContents.id() != null) {
-            if (sequentialHeadTag$PresentType != null) {
-                return null;
+         } else {
+            PlayerHeadObjectContents var2 = (PlayerHeadObjectContents)var1;
+            SequentialHeadTag$PresentType var3 = null;
+            if (var2.name() != null) {
+               var3 = SequentialHeadTag$PresentType.NAME;
             }
-            sequentialHeadTag$PresentType = SequentialHeadTag$PresentType.ID;
-        }
-        if (playerHeadObjectContents.texture() != null) {
-            if (sequentialHeadTag$PresentType != null) {
-                return null;
-            }
-            sequentialHeadTag$PresentType = SequentialHeadTag$PresentType.TEXTURE;
-        }
-        if (sequentialHeadTag$PresentType == null) {
-            return tokenEmitter -> {
-                tokenEmitter.tag(HEAD);
-                if (!playerHeadObjectContents.hat()) {
-                    tokenEmitter.argument(Boolean.toString(playerHeadObjectContents.hat()));
-                }
-            };
-        }
-        SequentialHeadTag$PresentType sequentialHeadTag$PresentType2 = sequentialHeadTag$PresentType;
-        return tokenEmitter -> {
-            tokenEmitter.tag(HEAD);
-            String string = sequentialHeadTag$PresentType2.map(playerHeadObjectContents);
-            tokenEmitter.argument(string);
-            if (!playerHeadObjectContents.hat()) {
-                tokenEmitter.argument(Boolean.toString(playerHeadObjectContents.hat()));
-            }
-        };
-    }
 
-    private static TriState argumentToTriState(Tag$Argument tag$Argument) {
-        if (tag$Argument.isTrue()) {
-            return TriState.TRUE;
-        }
-        if (tag$Argument.isFalse()) {
-            return TriState.FALSE;
-        }
-        return TriState.NOT_SET;
-    }
+            if (var2.id() != null) {
+               if (var3 != null) {
+                  return null;
+               }
+
+               var3 = SequentialHeadTag$PresentType.ID;
+            }
+
+            if (var2.texture() != null) {
+               if (var3 != null) {
+                  return null;
+               }
+
+               var3 = SequentialHeadTag$PresentType.TEXTURE;
+            }
+
+            if (var3 == null) {
+               return var1x -> {
+                  var1x.tag("head");
+                  if (!var2.hat()) {
+                     var1x.argument(Boolean.toString(var2.hat()));
+                  }
+               };
+            } else {
+               SequentialHeadTag$PresentType var4 = var3;
+               return var2x -> {
+                  var2x.tag("head");
+                  String var3x = var4.map(var2);
+                  var2x.argument(var3x);
+                  if (!var2.hat()) {
+                     var2x.argument(Boolean.toString(var2.hat()));
+                  }
+               };
+            }
+         }
+      }
+   }
+
+   private static TriState argumentToTriState(Tag$Argument var0) {
+      if (var0.isTrue()) {
+         return TriState.TRUE;
+      } else {
+         return var0.isFalse() ? TriState.FALSE : TriState.NOT_SET;
+      }
+   }
 }
-

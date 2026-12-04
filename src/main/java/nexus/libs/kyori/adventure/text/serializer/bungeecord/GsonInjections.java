@@ -1,13 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.google.gson.Gson
- *  com.google.gson.GsonBuilder
- *  com.google.gson.TypeAdapterFactory
- *  com.google.gson.internal.Excluder
- *  org.jetbrains.annotations.NotNull
- */
 package nexus.libs.kyori.adventure.text.serializer.bungeecord;
 
 import com.google.gson.Gson;
@@ -22,49 +12,52 @@ import java.util.function.Consumer;
 import org.jetbrains.annotations.NotNull;
 
 final class GsonInjections {
-    private GsonInjections() {
-    }
+   private GsonInjections() {
+   }
 
-    public static Field field(@NotNull Class<?> clazz, @NotNull String string) {
-        Field field = clazz.getDeclaredField(string);
-        field.setAccessible(true);
-        return field;
-    }
+   public static Field field(@NotNull Class<?> var0, @NotNull String var1) {
+      Field var2 = var0.getDeclaredField(var1);
+      var2.setAccessible(true);
+      return var2;
+   }
 
-    public static boolean injectGson(@NotNull Gson gson, @NotNull Consumer<GsonBuilder> consumer) {
-        try {
-            Field field = GsonInjections.field(Gson.class, "factories");
-            Field field2 = GsonInjections.field(GsonBuilder.class, "factories");
-            Field field3 = GsonInjections.field(GsonBuilder.class, "hierarchyFactories");
-            GsonBuilder gsonBuilder = new GsonBuilder();
-            consumer.accept(gsonBuilder);
-            List list = (List)field.get(gson);
-            ArrayList arrayList = new ArrayList();
-            arrayList.addAll((List)field2.get(gsonBuilder));
-            Collections.reverse(arrayList);
-            arrayList.addAll((List)field3.get(gsonBuilder));
-            ArrayList<TypeAdapterFactory> arrayList2 = new ArrayList<TypeAdapterFactory>(list);
-            int n2 = GsonInjections.findExcluderIndex(arrayList2);
-            Collections.reverse(arrayList);
-            for (TypeAdapterFactory typeAdapterFactory : arrayList) {
-                arrayList2.add(n2, typeAdapterFactory);
-            }
-            field.set(gson, arrayList2);
-            return true;
-        }
-        catch (IllegalAccessException | NoSuchFieldException reflectiveOperationException) {
-            return false;
-        }
-    }
+   public static boolean injectGson(@NotNull Gson var0, @NotNull Consumer<GsonBuilder> var1) {
+      try {
+         Field var2 = field(Gson.class, "factories");
+         Field var3 = field(GsonBuilder.class, "factories");
+         Field var4 = field(GsonBuilder.class, "hierarchyFactories");
+         GsonBuilder var5 = new GsonBuilder();
+         var1.accept(var5);
+         List var6 = (List)var2.get(var0);
+         ArrayList var7 = new ArrayList();
+         var7.addAll((List)var3.get(var5));
+         Collections.reverse(var7);
+         var7.addAll((List)var4.get(var5));
+         ArrayList var8 = new ArrayList(var6);
+         int var9 = findExcluderIndex(var8);
+         Collections.reverse(var7);
 
-    private static int findExcluderIndex(@NotNull List<TypeAdapterFactory> list) {
-        int n2 = list.size();
-        for (int i2 = 0; i2 < n2; ++i2) {
-            TypeAdapterFactory typeAdapterFactory = list.get(i2);
-            if (!(typeAdapterFactory instanceof Excluder)) continue;
-            return i2 + 1;
-        }
-        return 0;
-    }
+         for (TypeAdapterFactory var11 : var7) {
+            var8.add(var9, var11);
+         }
+
+         var2.set(var0, var8);
+         return true;
+      } catch (IllegalAccessException | NoSuchFieldException var12) {
+         return false;
+      }
+   }
+
+   private static int findExcluderIndex(@NotNull List<TypeAdapterFactory> var0) {
+      int var1 = 0;
+
+      for (int var2 = var0.size(); var1 < var2; var1++) {
+         TypeAdapterFactory var3 = (TypeAdapterFactory)var0.get(var1);
+         if (var3 instanceof Excluder) {
+            return var1 + 1;
+         }
+      }
+
+      return 0;
+   }
 }
-

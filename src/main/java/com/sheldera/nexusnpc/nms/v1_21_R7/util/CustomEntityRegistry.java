@@ -1,30 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.google.common.collect.BiMap
- *  com.google.common.collect.HashBiMap
- *  com.mojang.serialization.Codec
- *  com.mojang.serialization.Lifecycle
- *  net.minecraft.core.DefaultedMappedRegistry
- *  net.minecraft.core.Holder
- *  net.minecraft.core.Holder$c
- *  net.minecraft.core.HolderGetter
- *  net.minecraft.core.HolderOwner
- *  net.minecraft.core.HolderSet$Named
- *  net.minecraft.core.IRegistry
- *  net.minecraft.core.IRegistry$a
- *  net.minecraft.core.RegistrationInfo
- *  net.minecraft.core.Registry
- *  net.minecraft.core.RegistryBlocks
- *  net.minecraft.core.RegistryMaterials
- *  net.minecraft.resources.MinecraftKey
- *  net.minecraft.resources.ResourceKey
- *  net.minecraft.tags.TagDataPack$c
- *  net.minecraft.tags.TagKey
- *  net.minecraft.util.RandomSource
- *  net.minecraft.world.entity.EntityTypes
- */
 package com.sheldera.nexusnpc.nms.v1_21_R7.util;
 
 import com.google.common.collect.BiMap;
@@ -39,254 +12,205 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
+import java.util.Map.Entry;
 import java.util.function.Supplier;
 import java.util.stream.Stream;
 import net.minecraft.core.DefaultedMappedRegistry;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderOwner;
-import net.minecraft.core.HolderSet;
 import net.minecraft.core.IRegistry;
 import net.minecraft.core.RegistrationInfo;
 import net.minecraft.core.Registry;
 import net.minecraft.core.RegistryBlocks;
 import net.minecraft.core.RegistryMaterials;
+import net.minecraft.core.Holder.c;
+import net.minecraft.core.HolderSet.Named;
+import net.minecraft.core.IRegistry.a;
 import net.minecraft.resources.MinecraftKey;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.tags.TagDataPack;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.EntityTypes;
 
-public class CustomEntityRegistry
-extends DefaultedMappedRegistry<EntityTypes<?>>
-implements Supplier<RegistryMaterials<EntityTypes<?>>> {
-    private final Holder.c<EntityTypes<?>> bOv;
-    private final BiMap<MinecraftKey, Holder.c<EntityTypes<?>>> bOw = HashBiMap.create();
-    private final BiMap<Holder.c<EntityTypes<?>>, MinecraftKey> bOx = this.bOw.inverse();
-    private final Map<EntityTypes, Integer> bOy = new HashMap<EntityTypes, Integer>();
-    private final RegistryMaterials<EntityTypes<?>> bOz;
-    private static final MethodHandle bOA = lc.d(RegistryMaterials.class, Lifecycle.class);
-    private static final MethodHandle bOB = lc.d(RegistryMaterials.class, ResourceKey.class);
+public class CustomEntityRegistry extends DefaultedMappedRegistry<EntityTypes<?>> implements Supplier<RegistryMaterials<EntityTypes<?>>> {
+   private final c<EntityTypes<?>> bOv;
+   private final BiMap<MinecraftKey, c<EntityTypes<?>>> bOw = HashBiMap.create();
+   private final BiMap<c<EntityTypes<?>>, MinecraftKey> bOx = this.bOw.inverse();
+   private final Map<EntityTypes, Integer> bOy = new HashMap<>();
+   private final RegistryMaterials<EntityTypes<?>> bOz;
+   private static final MethodHandle bOA = lc.d(RegistryMaterials.class, Lifecycle.class);
+   private static final MethodHandle bOB = lc.d(RegistryMaterials.class, ResourceKey.class);
 
-    public CustomEntityRegistry(RegistryBlocks<EntityTypes<?>> registryBlocks) {
-        super(registryBlocks.b().b(), bOB.invoke(registryBlocks), bOA.invoke(registryBlocks), true);
-        this.bOv = EntityTypes.aY.r();
-        this.bOz = (RegistryMaterials)registryBlocks;
-    }
+   public CustomEntityRegistry(RegistryBlocks<EntityTypes<?>> var1) {
+      super(var1.b().b(), (ResourceKey)bOB.invoke((RegistryBlocks)var1), (Lifecycle)bOA.invoke((RegistryBlocks)var1), true);
+      this.bOv = EntityTypes.aY.r();
+      this.bOz = (RegistryMaterials<EntityTypes<?>>)var1;
+   }
 
-    public Registry<Holder<EntityTypes<?>>> t() {
-        return this.bOz.t();
-    }
+   public Registry<Holder<EntityTypes<?>>> t() {
+      return this.bOz.t();
+   }
 
-    public void o() {
-        this.bOz.o();
-    }
+   public void o() {
+      this.bOz.o();
+   }
 
-    public void a(TagKey<EntityTypes<?>> tagKey, List<Holder<EntityTypes<?>>> list) {
-        this.bOz.a(tagKey, list);
-    }
+   public void a(TagKey<EntityTypes<?>> var1, List<Holder<EntityTypes<?>>> var2) {
+      this.bOz.a(var1, var2);
+   }
 
-    public EntityTypes byId(int n2) {
-        return (EntityTypes)this.bOz.a(n2);
-    }
+   public EntityTypes byId(int var1) {
+      return (EntityTypes)this.bOz.a(var1);
+   }
 
-    public EntityTypes byIdOrThrow(int n2) {
-        return (EntityTypes)this.bOz.b(n2);
-    }
+   public EntityTypes byIdOrThrow(int var1) {
+      return (EntityTypes)this.bOz.b(var1);
+   }
 
-    public boolean a(HolderOwner<EntityTypes<?>> holderOwner) {
-        return this.bOz.a(holderOwner);
-    }
+   public boolean a(HolderOwner<EntityTypes<?>> var1) {
+      return this.bOz.a(var1);
+   }
 
-    public boolean d(MinecraftKey minecraftKey) {
-        return this.bOz.d(minecraftKey);
-    }
+   public boolean d(MinecraftKey var1) {
+      return this.bOz.d(var1);
+   }
 
-    public boolean e(ResourceKey<EntityTypes<?>> resourceKey) {
-        return this.bOz.e(resourceKey);
-    }
+   public boolean e(ResourceKey<EntityTypes<?>> var1) {
+      return this.bOz.e(var1);
+   }
 
-    public Holder.c<EntityTypes<?>> createIntrusiveHolder(EntityTypes<?> entityTypes) {
-        return this.bOz.f(entityTypes);
-    }
+   public c<EntityTypes<?>> createIntrusiveHolder(EntityTypes<?> var1) {
+      return this.bOz.f(var1);
+   }
 
-    public HolderGetter<EntityTypes<?>> p() {
-        return this.bOz.p();
-    }
+   public HolderGetter<EntityTypes<?>> p() {
+      return this.bOz.p();
+   }
 
-    public Set<Map.Entry<ResourceKey<EntityTypes<?>>, EntityTypes<?>>> k() {
-        return this.bOz.k();
-    }
+   public Set<Entry<ResourceKey<EntityTypes<?>>, EntityTypes<?>>> k() {
+      return this.bOz.k();
+   }
 
-    public IRegistry<EntityTypes<?>> n() {
-        return this.bOz.n();
-    }
+   public IRegistry<EntityTypes<?>> n() {
+      return this.bOz.n();
+   }
 
-    @Override
-    public RegistryMaterials<EntityTypes<?>> get() {
-        return this.bOz;
-    }
+   public RegistryMaterials<EntityTypes<?>> get() {
+      return this.bOz;
+   }
 
-    public Optional<Holder.c<EntityTypes<?>>> c(MinecraftKey minecraftKey) {
-        if (this.bOw.containsKey((Object)minecraftKey)) {
-            return Optional.ofNullable((Holder.c)this.bOw.get((Object)minecraftKey));
-        }
-        return this.bOz.c(minecraftKey);
-    }
+   public Optional<c<EntityTypes<?>>> c(MinecraftKey var1) {
+      return this.bOw.containsKey(var1) ? Optional.ofNullable((c<EntityTypes<?>>)this.bOw.get(var1)) : this.bOz.c(var1);
+   }
 
-    public Optional<Holder.c<EntityTypes<?>>> a(ResourceKey<EntityTypes<?>> resourceKey) {
-        return this.bOz.a(resourceKey);
-    }
+   public Optional<c<EntityTypes<?>>> a(ResourceKey<EntityTypes<?>> var1) {
+      return this.bOz.a(var1);
+   }
 
-    public Optional<HolderSet.Named<EntityTypes<?>>> a(TagKey<EntityTypes<?>> tagKey) {
-        return this.bOz.a(tagKey);
-    }
+   public Optional<Named<EntityTypes<?>>> a(TagKey<EntityTypes<?>> var1) {
+      return this.bOz.a(var1);
+   }
 
-    public Optional<Holder.c<EntityTypes<?>>> a() {
-        return this.bOz.a();
-    }
+   public Optional<c<EntityTypes<?>>> a() {
+      return this.bOz.a();
+   }
 
-    public int getId(EntityTypes<?> entityTypes) {
-        if (this.bOy.containsKey(entityTypes)) {
-            return this.bOy.get(entityTypes);
-        }
-        return this.bOz.a(entityTypes);
-    }
+   public int getId(EntityTypes<?> var1) {
+      return this.bOy.containsKey(var1) ? this.bOy.get(var1) : this.bOz.a(var1);
+   }
 
-    public MinecraftKey getKey(EntityTypes<?> entityTypes) {
-        return this.bOz.b(entityTypes);
-    }
+   public MinecraftKey getKey(EntityTypes<?> var1) {
+      return this.bOz.b(var1);
+   }
 
-    public Optional<EntityTypes<?>> b(MinecraftKey minecraftKey) {
-        if (this.bOw.containsKey((Object)minecraftKey)) {
-            return Optional.ofNullable(this.getValue(minecraftKey));
-        }
-        return this.bOz.b(minecraftKey);
-    }
+   public Optional<EntityTypes<?>> b(MinecraftKey var1) {
+      return this.bOw.containsKey(var1) ? Optional.ofNullable(this.getValue(var1)) : this.bOz.b(var1);
+   }
 
-    public Optional<EntityTypes<?>> f(ResourceKey<EntityTypes<?>> resourceKey) {
-        return this.bOz.f(resourceKey);
-    }
+   public Optional<EntityTypes<?>> f(ResourceKey<EntityTypes<?>> var1) {
+      return this.bOz.f(var1);
+   }
 
-    public Optional<Holder.c<EntityTypes<?>>> a(RandomSource randomSource) {
-        return this.bOz.a(randomSource);
-    }
+   public Optional<c<EntityTypes<?>>> a(RandomSource var1) {
+      return this.bOz.a(var1);
+   }
 
-    public Optional<ResourceKey<EntityTypes<?>>> getResourceKey(EntityTypes<?> entityTypes) {
-        return this.bOz.d(entityTypes);
-    }
+   public Optional<ResourceKey<EntityTypes<?>>> getResourceKey(EntityTypes<?> var1) {
+      return this.bOz.d(var1);
+   }
 
-    public Stream<HolderSet.Named<EntityTypes<?>>> l() {
-        return this.bOz.l();
-    }
+   public Stream<Named<EntityTypes<?>>> l() {
+      return this.bOz.l();
+   }
 
-    public EntityTypes<?> getValue(MinecraftKey minecraftKey) {
-        if (this.bOw.containsKey((Object)minecraftKey)) {
-            return (EntityTypes)((Holder.c)this.bOw.getOrDefault((Object)minecraftKey, this.bOv)).a();
-        }
-        return (EntityTypes)this.bOz.a(minecraftKey);
-    }
+   public EntityTypes<?> getValue(MinecraftKey var1) {
+      return this.bOw.containsKey(var1) ? (EntityTypes)((c)this.bOw.getOrDefault(var1, this.bOv)).a() : (EntityTypes)this.bOz.a(var1);
+   }
 
-    public EntityTypes<?> getValue(ResourceKey<EntityTypes<?>> resourceKey) {
-        return (EntityTypes)this.bOz.c(resourceKey);
-    }
+   public EntityTypes<?> getValue(ResourceKey<EntityTypes<?>> var1) {
+      return (EntityTypes<?>)this.bOz.c(var1);
+   }
 
-    public Codec<Holder<EntityTypes<?>>> r() {
-        return this.bOz.r();
-    }
+   public Codec<Holder<EntityTypes<?>>> r() {
+      return this.bOz.r();
+   }
 
-    public boolean m() {
-        return this.bOz.m();
-    }
+   public boolean m() {
+      return this.bOz.m();
+   }
 
-    public Iterator<EntityTypes<?>> iterator() {
-        return this.bOz.iterator();
-    }
+   public Iterator<EntityTypes<?>> iterator() {
+      return this.bOz.iterator();
+   }
 
-    public ResourceKey<? extends IRegistry<EntityTypes<?>>> g() {
-        return this.bOz.g();
-    }
+   public ResourceKey<? extends IRegistry<EntityTypes<?>>> g() {
+      return this.bOz.g();
+   }
 
-    public Set<MinecraftKey> i() {
-        return this.bOz.i();
-    }
+   public Set<MinecraftKey> i() {
+      return this.bOz.i();
+   }
 
-    public Stream<Holder.c<EntityTypes<?>>> c() {
-        return this.bOz.c();
-    }
+   public Stream<c<EntityTypes<?>>> c() {
+      return this.bOz.c();
+   }
 
-    public Stream<HolderSet.Named<EntityTypes<?>>> e() {
-        return this.bOz.e();
-    }
+   public Stream<Named<EntityTypes<?>>> e() {
+      return this.bOz.e();
+   }
 
-    public IRegistry.a<EntityTypes<?>> a(TagDataPack.c<EntityTypes<?>> c2) {
-        return this.bOz.a(c2);
-    }
+   public a<EntityTypes<?>> a(net.minecraft.tags.TagDataPack.c<EntityTypes<?>> var1) {
+      return this.bOz.a(var1);
+   }
 
-    public void put(int n2, MinecraftKey minecraftKey, EntityTypes entityTypes) {
-        this.bOw.put((Object)minecraftKey, (Object)entityTypes.r());
-        this.bOy.put(entityTypes, n2);
-    }
+   public void put(int var1, MinecraftKey var2, EntityTypes var3) {
+      this.bOw.put(var2, var3.r());
+      this.bOy.put(var3, var1);
+   }
 
-    public Optional<RegistrationInfo> d(ResourceKey<EntityTypes<?>> resourceKey) {
-        return this.bOz.d(resourceKey);
-    }
+   public Optional<RegistrationInfo> d(ResourceKey<EntityTypes<?>> var1) {
+      return this.bOz.d(var1);
+   }
 
-    public Set<ResourceKey<EntityTypes<?>>> j() {
-        return this.bOz.j();
-    }
+   public Set<ResourceKey<EntityTypes<?>>> j() {
+      return this.bOz.j();
+   }
 
-    public Lifecycle h() {
-        return this.bOz.h();
-    }
+   public Lifecycle h() {
+      return this.bOz.h();
+   }
 
-    public int d() {
-        return this.bOz.d();
-    }
+   public int d() {
+      return this.bOz.d();
+   }
 
-    public String toString() {
-        return this.bOz.toString();
-    }
+   @Override
+   public String toString() {
+      return this.bOz.toString();
+   }
 
-    public Holder<EntityTypes<?>> wrapAsHolder(EntityTypes<?> entityTypes) {
-        return this.bOz.e(entityTypes);
-    }
-
-    public /* synthetic */ Object a(int n2) {
-        return this.byId(n2);
-    }
-
-    public /* synthetic */ Object a(MinecraftKey minecraftKey) {
-        return this.getValue(minecraftKey);
-    }
-
-    public /* synthetic */ MinecraftKey b(Object object) {
-        return this.getKey((EntityTypes)object);
-    }
-
-    public /* synthetic */ int a(Object object) {
-        return this.getId((EntityTypes)object);
-    }
-
-    public /* synthetic */ Holder e(Object object) {
-        return this.wrapAsHolder((EntityTypes)object);
-    }
-
-    public /* synthetic */ Holder.c f(Object object) {
-        return this.createIntrusiveHolder((EntityTypes)object);
-    }
-
-    public /* synthetic */ Object c(ResourceKey resourceKey) {
-        return this.getValue(resourceKey);
-    }
-
-    public /* synthetic */ Optional d(Object object) {
-        return this.getResourceKey((EntityTypes)object);
-    }
-
-    public /* synthetic */ Object b(int n2) {
-        return this.byIdOrThrow(n2);
-    }
+   public Holder<EntityTypes<?>> wrapAsHolder(EntityTypes<?> var1) {
+      return this.bOz.e(var1);
+   }
 }
-

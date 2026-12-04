@@ -1,24 +1,23 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.Material
- *  org.bukkit.block.Block
- */
 package com.sheldera.practicebot.x;
 
 import org.bukkit.Material;
 import org.bukkit.block.Block;
 
 public final class sK {
-    public boolean ab(Block block) {
-        Material material = block.getType();
-        return material == Material.WATER || material == Material.LAVA || material == Material.BUBBLE_COLUMN || block.isLiquid();
-    }
+   public boolean ab(Block var1) {
+      Material var2 = var1.getType();
+      return var2 == Material.WATER || var2 == Material.LAVA || var2 == Material.BUBBLE_COLUMN || var1.isLiquid();
+   }
 
-    public boolean ac(Block block) {
-        Material material = block.getType();
-        return material == Material.LAVA || material == Material.FIRE || material == Material.SOUL_FIRE || material == Material.MAGMA_BLOCK || material == Material.CACTUS || material == Material.SWEET_BERRY_BUSH || material == Material.WITHER_ROSE || material == Material.POWDER_SNOW;
-    }
+   public boolean ac(Block var1) {
+      Material var2 = var1.getType();
+      return var2 == Material.LAVA
+         || var2 == Material.FIRE
+         || var2 == Material.SOUL_FIRE
+         || var2 == Material.MAGMA_BLOCK
+         || var2 == Material.CACTUS
+         || var2 == Material.SWEET_BERRY_BUSH
+         || var2 == Material.WITHER_ROSE
+         || var2 == Material.POWDER_SNOW;
+   }
 }
-

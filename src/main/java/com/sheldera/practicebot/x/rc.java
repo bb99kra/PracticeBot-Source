@@ -1,21 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.Location
- *  org.bukkit.Material
- *  org.bukkit.attribute.Attribute
- *  org.bukkit.block.Block
- *  org.bukkit.entity.Player
- */
 package com.sheldera.practicebot.x;
 
-import com.sheldera.practicebot.x.qQ;
-import com.sheldera.practicebot.x.rd;
-import com.sheldera.practicebot.x.rl;
-import com.sheldera.practicebot.x.sR;
-import com.sheldera.practicebot.x.sb;
-import com.sheldera.practicebot.x.ud;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.attribute.Attribute;
@@ -23,374 +7,413 @@ import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
 
 final class rc {
-    private static final int[] cMV = new int[]{0, 1, -1, 2, 3};
-    private final rd cMW;
+   private static final int[] cMV = new int[]{0, 1, -1, 2, 3};
+   private final rd cMW;
 
-    rc(rd rd2) {
-        this.cMW = rd2;
-    }
+   rc(rd var1) {
+      this.cMW = var1;
+   }
 
-    private boolean b(sR sR2, Block block, long l2) {
-        if (sR2 == null || block == null || sR2.dbO == null) {
-            return false;
-        }
-        if (l2 > sR2.dbP || sR2.dbO.getWorld() == null || block.getWorld() == null || !sR2.dbO.getWorld().equals((Object)block.getWorld())) {
-            return false;
-        }
-        return sR2.dbO.getBlockX() == block.getX() && sR2.dbO.getBlockY() == block.getY() && sR2.dbO.getBlockZ() == block.getZ();
-    }
+   private boolean b(sR var1, Block var2, long var3) {
+      if (var1 != null && var2 != null && var1.dbO != null) {
+         return var3 <= var1.dbP && var1.dbO.getWorld() != null && var2.getWorld() != null && var1.dbO.getWorld().equals(var2.getWorld())
+            ? var1.dbO.getBlockX() == var2.getX() && var1.dbO.getBlockY() == var2.getY() && var1.dbO.getBlockZ() == var2.getZ()
+            : false;
+      } else {
+         return false;
+      }
+   }
 
-    private boolean a(sR sR2, Block block, long l2) {
-        if (sR2 == null || block == null || sR2.dbQ == null) {
-            return false;
-        }
-        if (l2 > sR2.dbR || sR2.dbQ.getWorld() == null || block.getWorld() == null || !sR2.dbQ.getWorld().equals((Object)block.getWorld())) {
-            return false;
-        }
-        return sR2.dbQ.getBlockX() == block.getX() && sR2.dbQ.getBlockY() == block.getY() && sR2.dbQ.getBlockZ() == block.getZ();
-    }
+   private boolean a(sR var1, Block var2, long var3) {
+      if (var1 != null && var2 != null && var1.dbQ != null) {
+         return var3 <= var1.dbR && var1.dbQ.getWorld() != null && var2.getWorld() != null && var1.dbQ.getWorld().equals(var2.getWorld())
+            ? var1.dbQ.getBlockX() == var2.getX() && var1.dbQ.getBlockY() == var2.getY() && var1.dbQ.getBlockZ() == var2.getZ()
+            : false;
+      } else {
+         return false;
+      }
+   }
 
-    private boolean a(Player player, Player player2, sR sR2, Block block, long l2) {
-        return (this.b(sR2, block, l2) || this.a(sR2, block, l2)) && this.cMW.c(player, player2, block);
-    }
+   private boolean a(Player var1, Player var2, sR var3, Block var4, long var5) {
+      return (this.b(var3, var4, var5) || this.a(var3, var4, var5)) && this.cMW.c(var1, var2, var4);
+   }
 
-    boolean a(ud ud2, Player player, Player player2, qQ qQ2, sR sR2, long l2) {
-        long l3;
-        boolean bl2;
-        boolean bl3;
-        rl rl2 = this.cMW.HZ();
-        if (!rl2.k(qQ2)) {
+   boolean a(ud var1, Player var2, Player var3, qQ var4, sR var5, long var6) {
+      rl var8 = this.cMW.HZ();
+      if (!var8.k(var4)) {
+         return false;
+      } else if (!var5.dbS && !var5.dbT) {
+         if (!this.cMW.i(var2.getWorld())) {
             return false;
-        }
-        if (sR2.dbS || sR2.dbT) {
-            return false;
-        }
-        if (!this.cMW.i(player.getWorld())) {
-            return false;
-        }
-        boolean bl4 = this.e(player, player2, sR2, l2);
-        boolean bl5 = bl3 = sR2 != null && (sR2.dcf >= 3 || l2 <= sR2.dci || bl4);
-        if (!bl3) {
-            if (rl2.r(sR2, l2)) {
-                return false;
+         } else {
+            boolean var9 = this.e(var2, var3, var5, var6);
+            boolean var10 = var5 != null && (var5.dcf >= 3 || var6 <= var5.dci || var9);
+            if (!var10) {
+               if (var8.r(var5, var6)) {
+                  return false;
+               }
+
+               if (var8.s(var2, var3, var4, var5, var6)) {
+                  return false;
+               }
+
+               if (var8.n(var5, var6)) {
+                  return false;
+               }
+            } else {
+               var8.q(var5);
+               var8.o(var5);
+               var8.n(var5);
+               var5.daB = false;
+               var5.dbC = false;
             }
-            if (rl2.s(player, player2, qQ2, sR2, l2)) {
-                return false;
-            }
-            if (rl2.n(sR2, l2)) {
-                return false;
-            }
-        } else {
-            rl2.q(sR2);
-            rl2.o(sR2);
-            rl2.n(sR2);
-            sR2.daB = false;
-            sR2.dbC = false;
-        }
-        rl2.E(player);
-        boolean bl6 = bl2 = rl2.l(player, Material.RESPAWN_ANCHOR) >= 1 && rl2.l(player, Material.GLOWSTONE) >= 1;
-        if (!bl2 && !this.f(player, player2, sR2, l2)) {
-            return false;
-        }
-        long l4 = l3 = bl4 ? 35L : Math.max(110L, rl2.a(qQ2, rl2.y1(player2)));
-        if (l2 - sR2.dbK < l3) {
-            return false;
-        }
-        if (!bl3 && !rl2.b(player, "anchor-plan", false)) {
-            return false;
-        }
-        sb sb2 = this.cMW.b(player, player2, qQ2, sR2, l2);
-        if (sb2 == null) {
-            return false;
-        }
-        double d2 = this.cMW.a(player, player2, qQ2, sR2, l2);
-        if (!bl3 && !this.cMW.a(sb2, d2, player, player2, qQ2, sR2, l2)) {
-            return false;
-        }
-        return this.cMW.a(ud2, player, player2, qQ2, sR2, sb2, l2);
-    }
 
-    boolean b(ud ud2, Player player, Player player2, qQ qQ2, sR sR2, long l2) {
-        boolean bl2;
-        rl rl2 = this.cMW.HZ();
-        if (!rl2.k(qQ2)) {
-            return false;
-        }
-        if (sR2 == null || sR2.dbS || sR2.dbT) {
-            return false;
-        }
-        if (!this.cMW.i(player.getWorld())) {
-            return false;
-        }
-        boolean bl3 = this.e(player, player2, sR2, l2);
-        boolean bl4 = bl2 = bl3 || l2 <= sR2.dci;
-        if (!bl2 && l2 - sR2.dbK < 35L) {
-            return false;
-        }
-        if (!bl2 && !rl2.b(player, "charged-anchor", false)) {
-            return false;
-        }
-        sb sb2 = this.c(player, player2, qQ2, sR2, l2);
-        if (sb2 == null) {
-            return false;
-        }
-        rl2.q(sR2);
-        rl2.o(sR2);
-        rl2.n(sR2);
-        sR2.daB = false;
-        sR2.dbC = false;
-        return this.cMW.a(ud2, player, player2, qQ2, sR2, sb2, l2);
-    }
+            var8.E(var2);
+            boolean var11 = var8.l(var2, Material.RESPAWN_ANCHOR) >= 1 && var8.l(var2, Material.GLOWSTONE) >= 1;
+            if (!var11 && !this.f(var2, var3, var5, var6)) {
+               return false;
+            } else {
+               long var12 = var9 ? 35L : Math.max(110L, var8.a(var4, var8.y1(var3)));
+               if (var6 - var5.dbK < var12) {
+                  return false;
+               } else if (!var10 && !var8.b(var2, "anchor-plan", false)) {
+                  return false;
+               } else {
+                  sb var14 = this.cMW.b(var2, var3, var4, var5, var6);
+                  if (var14 == null) {
+                     return false;
+                  } else {
+                     double var15 = this.cMW.a(var2, var3, var4, var5, var6);
+                     return !var10 && !this.cMW.a(var14, var15, var2, var3, var4, var5, var6) ? false : this.cMW.a(var1, var2, var3, var4, var5, var14, var6);
+                  }
+               }
+            }
+         }
+      } else {
+         return false;
+      }
+   }
 
-    sb b(Player player, Player player2, qQ qQ2, sR sR2, long l2) {
-        boolean bl2;
-        rl rl2 = this.cMW.HZ();
-        boolean bl3 = bl2 = sR2 != null && (sR2.dcf >= 3 || l2 <= sR2.dci);
-        if (!bl2 && !this.h(player, player2, sR2, l2)) {
-            return null;
-        }
-        Location location = player2.getLocation();
-        int n2 = location.getBlockX();
-        int n3 = (int)Math.floor(location.getY());
-        int n4 = location.getBlockZ();
-        boolean bl4 = this.cMW.q1(player2) || this.cMW.r0(player2);
-        boolean bl5 = this.cMW.t(player, player2);
-        boolean bl6 = rl2.g(player, sR2) || player.getHealth() <= player.getAttribute(Attribute.MAX_HEALTH).getValue() * 0.38;
-        boolean bl7 = l2 < sR2.dbM;
-        sb sb2 = null;
-        double d2 = -999.0;
-        sb sb3 = this.a(player, player2, qQ2, sR2, l2, bl4, bl5, bl6, bl7);
-        if (sb3 != null && (bl2 || sb3.Dk() > -25.0)) {
-            return sb3;
-        }
-        boolean bl8 = bl2 || bl4 || bl5 || bl6 || bl7 || rl2.h(player.getLocation(), location) <= 3.2;
-        int n5 = this.d(bl8, bl2);
-        int n6 = 0;
-        for (int i2 = 0; i2 <= 3; ++i2) {
-            for (int i3 = -i2; i3 <= i2; ++i3) {
-                for (int i4 = -i2; i4 <= i2; ++i4) {
-                    if (Math.max(Math.abs(i3), Math.abs(i4)) != i2) continue;
-                    for (int n7 : cMV) {
-                        double d3;
-                        boolean bl9;
-                        Block block = rl2.c(player2.getWorld(), n2 + i3, n3 + n7, n4 + i4);
-                        Location location2 = block.getLocation().add(0.5, 0.5, 0.5);
-                        double d4 = player.getEyeLocation().distance(location2);
-                        if (d4 > 4.15 || d4 < 0.95 || !rl2.a(player, location2, qQ2) || ++n6 > n5) continue;
-                        boolean bl10 = block.getType() == Material.RESPAWN_ANCHOR;
-                        int n8 = 0;
-                        if (bl10) {
-                            if (!this.a(player, player2, sR2, block, l2)) continue;
-                            n8 = this.cMW.a(player2, block, 1, 1);
-                        } else if (!this.cMW.a(player, player2, block, false) || this.cMW.a(player2, block, 3, 2) >= 1) continue;
-                        double d5 = this.cMW.b(location2, player2);
-                        double d6 = this.cMW.b(location2, player);
-                        Block block2 = this.cMW.e(player, player2, block);
-                        boolean bl11 = this.cMW.a(d6, player.getHealth(), d5, bl6);
-                        double d7 = d6 * 0.48;
-                        boolean bl12 = block2 != null && this.cMW.a(d7, player.getHealth(), d5, bl6);
-                        boolean bl13 = this.cMW.a(player, player2, qQ2, sR2, l2, block, d5);
-                        boolean bl14 = bl9 = !bl2 && this.cMW.a(d6, d7, d5, bl11, bl12, bl6, bl13);
-                        if (!bl2 && !bl11 && !bl12 || bl9 && block2 == null || bl9 && !rl2.a(player, block2.getLocation().add(0.5, 0.5, 0.5), qQ2)) continue;
-                        double d8 = d3 = bl13 || bl4 || rl2.h(player.getLocation(), location) <= 3.1 ? 1.25 : 1.9;
-                        if (!bl2 && d5 < d3) continue;
-                        double d9 = bl9 ? d7 : d6;
-                        double d10 = rl2.h(location2, location);
-                        double d11 = d5 * qQ2.Hv() * 2.4 - d9 * qQ2.Hw() * 2.1 - d10 * 0.45;
-                        if (bl4) {
-                            d11 += 6.5;
+   boolean b(ud var1, Player var2, Player var3, qQ var4, sR var5, long var6) {
+      rl var8 = this.cMW.HZ();
+      if (!var8.k(var4)) {
+         return false;
+      } else if (var5 != null && !var5.dbS && !var5.dbT) {
+         if (!this.cMW.i(var2.getWorld())) {
+            return false;
+         } else {
+            boolean var9 = this.e(var2, var3, var5, var6);
+            boolean var10 = var9 || var6 <= var5.dci;
+            if (!var10 && var6 - var5.dbK < 35L) {
+               return false;
+            } else if (!var10 && !var8.b(var2, "charged-anchor", false)) {
+               return false;
+            } else {
+               sb var11 = this.c(var2, var3, var4, var5, var6);
+               if (var11 == null) {
+                  return false;
+               } else {
+                  var8.q(var5);
+                  var8.o(var5);
+                  var8.n(var5);
+                  var5.daB = false;
+                  var5.dbC = false;
+                  return this.cMW.a(var1, var2, var3, var4, var5, var11, var6);
+               }
+            }
+         }
+      } else {
+         return false;
+      }
+   }
+
+   sb b(Player var1, Player var2, qQ var3, sR var4, long var5) {
+      rl var7 = this.cMW.HZ();
+      boolean var8 = var4 != null && (var4.dcf >= 3 || var5 <= var4.dci);
+      if (!var8 && !this.h(var1, var2, var4, var5)) {
+         return null;
+      } else {
+         Location var9 = var2.getLocation();
+         int var10 = var9.getBlockX();
+         int var11 = (int)Math.floor(var9.getY());
+         int var12 = var9.getBlockZ();
+         boolean var13 = this.cMW.q1(var2) || this.cMW.r0(var2);
+         boolean var14 = this.cMW.t(var1, var2);
+         boolean var15 = var7.g(var1, var4) || var1.getHealth() <= var1.getAttribute(Attribute.MAX_HEALTH).getValue() * 0.38;
+         boolean var16 = var5 < var4.dbM;
+         sb var17 = null;
+         double var18 = -999.0;
+         sb var20 = this.a(var1, var2, var3, var4, var5, var13, var14, var15, var16);
+         if (var20 == null || !var8 && !(var20.Dk() > -25.0)) {
+            boolean var21 = var8 || var13 || var14 || var15 || var16 || var7.h(var1.getLocation(), var9) <= 3.2;
+            int var22 = this.d(var21, var8);
+            int var23 = 0;
+
+            for (int var24 = 0; var24 <= 3; var24++) {
+               for (int var25 = -var24; var25 <= var24; var25++) {
+                  for (int var26 = -var24; var26 <= var24; var26++) {
+                     if (Math.max(Math.abs(var25), Math.abs(var26)) == var24) {
+                        for (int var30 : cMV) {
+                           Block var31 = var7.c(var2.getWorld(), var10 + var25, var11 + var30, var12 + var26);
+                           Location var32 = var31.getLocation().add(0.5, 0.5, 0.5);
+                           double var33 = var1.getEyeLocation().distance(var32);
+                           if (!(var33 > 4.15) && !(var33 < 0.95) && var7.a(var1, var32, var3)) {
+                              if (++var23 <= var22) {
+                                 boolean var35 = var31.getType() == Material.RESPAWN_ANCHOR;
+                                 int var36 = 0;
+                                 if (var35) {
+                                    if (!this.a(var1, var2, var4, var31, var5)) {
+                                       continue;
+                                    }
+
+                                    var36 = this.cMW.a(var2, var31, 1, 1);
+                                 } else if (!this.cMW.a(var1, var2, var31, false) || this.cMW.a(var2, var31, 3, 2) >= 1) {
+                                    continue;
+                                 }
+
+                                 double var37 = this.cMW.b(var32, var2);
+                                 double var39 = this.cMW.b(var32, var1);
+                                 Block var41 = this.cMW.e(var1, var2, var31);
+                                 boolean var42 = this.cMW.a(var39, var1.getHealth(), var37, var15);
+                                 double var43 = var39 * 0.48;
+                                 boolean var45 = var41 != null && this.cMW.a(var43, var1.getHealth(), var37, var15);
+                                 boolean var46 = this.cMW.a(var1, var2, var3, var4, var5, var31, var37);
+                                 boolean var47 = !var8 && this.cMW.a(var39, var43, var37, var42, var45, var15, var46);
+                                 if ((var8 || var42 || var45)
+                                    && (!var47 || var41 != null)
+                                    && (!var47 || var7.a(var1, var41.getLocation().add(0.5, 0.5, 0.5), var3))) {
+                                    double var48 = !var46 && !var13 && !(var7.h(var1.getLocation(), var9) <= 3.1) ? 1.9 : 1.25;
+                                    if (var8 || !(var37 < var48)) {
+                                       double var50 = var47 ? var43 : var39;
+                                       double var52 = var7.h(var32, var9);
+                                       double var54 = var37 * var3.Hv() * 2.4 - var50 * var3.Hw() * 2.1 - var52 * 0.45;
+                                       if (var13) {
+                                          var54 += 6.5;
+                                       }
+
+                                       if (var14) {
+                                          var54 += 5.5;
+                                       }
+
+                                       if (var7.h(var1.getLocation(), var9) <= 3.1) {
+                                          var54 += 3.0;
+                                       }
+
+                                       if (var16) {
+                                          var54 += 2.75;
+                                       }
+
+                                       if (var15 && var47 && var50 <= 3.5) {
+                                          var54 += 3.0;
+                                       }
+
+                                       if (var15 && !var47 && var50 <= 4.5) {
+                                          var54++;
+                                       }
+
+                                       if (var46) {
+                                          var54 += 6.0;
+                                       }
+
+                                       if (!var47) {
+                                          var54++;
+                                       }
+
+                                       if (var35) {
+                                          var54 += this.cMW.z(var31) ? 24.0 : 14.0;
+                                       }
+
+                                       if (var35 && var36 >= 2) {
+                                          var54 += 4.0;
+                                       }
+
+                                       if (var31.getY() >= var11 && var31.getY() <= var11 + 1) {
+                                          var54++;
+                                       }
+
+                                       if (var37 >= var2.getHealth()) {
+                                          var54 += 180.0;
+                                       }
+
+                                       if (var54 > var18) {
+                                          var18 = var54;
+                                          var17 = new sb(var41, var31, var32, var37, var50, var54, var15, var16, var13, var47, var46);
+                                       }
+                                    }
+                                 }
+                              }
+                           }
                         }
-                        if (bl5) {
-                            d11 += 5.5;
-                        }
-                        if (rl2.h(player.getLocation(), location) <= 3.1) {
-                            d11 += 3.0;
-                        }
-                        if (bl7) {
-                            d11 += 2.75;
-                        }
-                        if (bl6 && bl9 && d9 <= 3.5) {
-                            d11 += 3.0;
-                        }
-                        if (bl6 && !bl9 && d9 <= 4.5) {
-                            d11 += 1.25;
-                        }
-                        if (bl13) {
-                            d11 += 6.0;
-                        }
-                        if (!bl9) {
-                            d11 += 1.0;
-                        }
-                        if (bl10) {
-                            d11 += this.cMW.z(block) ? 24.0 : 14.0;
-                        }
-                        if (bl10 && n8 >= 2) {
-                            d11 += 4.0;
-                        }
-                        if (block.getY() >= n3 && block.getY() <= n3 + 1) {
-                            d11 += 1.25;
-                        }
-                        if (d5 >= player2.getHealth()) {
-                            d11 += 180.0;
-                        }
-                        if (!(d11 > d2)) continue;
-                        d2 = d11;
-                        sb2 = new sb(block2, block, location2, d5, d9, d11, bl6, bl7, bl4, bl9, bl13);
-                    }
-                }
+                     }
+                  }
+               }
             }
-        }
-        if (sb2 == null) {
-            return null;
-        }
-        double d12 = sb2.Ks() ? 0.75 : (bl5 || sb2.Kq() || sb2.Ko() || sb2.Kp() ? 1.0 : 2.0);
-        return bl2 || sb2.Dk() > d12 ? sb2 : null;
-    }
 
-    private boolean e(Player player, Player player2, sR sR2, long l2) {
-        if (player == null || player2 == null || sR2 == null || sR2.dbO == null) {
+            if (var17 == null) {
+               return null;
+            } else {
+               double var56 = var17.Ks() ? 0.75 : (!var14 && !var17.Kq() && !var17.Ko() && !var17.Kp() ? 2.0 : 1.0);
+               return !var8 && !(var17.Dk() > var56) ? null : var17;
+            }
+         } else {
+            return var20;
+         }
+      }
+   }
+
+   private boolean e(Player var1, Player var2, sR var3, long var4) {
+      if (var1 != null && var2 != null && var3 != null && var3.dbO != null) {
+         if (var4 <= var3.dbP && var3.dbO.getWorld() != null && var1.getWorld().equals(var3.dbO.getWorld())) {
+            Block var6 = this.cMW.HZ().ak(var3.dbO);
+            return var6.getType() == Material.RESPAWN_ANCHOR && this.a(var1, var2, var3, var6, var4);
+         } else {
             return false;
-        }
-        if (l2 > sR2.dbP || sR2.dbO.getWorld() == null || !player.getWorld().equals((Object)sR2.dbO.getWorld())) {
-            return false;
-        }
-        Block block = this.cMW.HZ().ak(sR2.dbO);
-        return block.getType() == Material.RESPAWN_ANCHOR && this.a(player, player2, sR2, block, l2);
-    }
+         }
+      } else {
+         return false;
+      }
+   }
 
-    private boolean f(Player player, Player player2, sR sR2, long l2) {
-        if (player == null || player2 == null || player2.getWorld() == null || !player.getWorld().equals((Object)player2.getWorld())) {
-            return false;
-        }
-        for (Block block : this.cMW.s1(player2)) {
-            if (block.getType() != Material.RESPAWN_ANCHOR || !this.a(player, player2, sR2, block, l2)) continue;
-            return true;
-        }
-        return false;
-    }
+   private boolean f(Player var1, Player var2, sR var3, long var4) {
+      if (var1 != null && var2 != null && var2.getWorld() != null && var1.getWorld().equals(var2.getWorld())) {
+         for (Block var7 : this.cMW.s1(var2)) {
+            if (var7.getType() == Material.RESPAWN_ANCHOR && this.a(var1, var2, var3, var7, var4)) {
+               return true;
+            }
+         }
 
-    private boolean g(Player player, Player player2, sR sR2, long l2) {
-        if (player == null || player2 == null || player2.getWorld() == null || !player.getWorld().equals((Object)player2.getWorld())) {
-            return false;
-        }
-        for (Block block : this.cMW.s1(player2)) {
-            if (block.getType() != Material.RESPAWN_ANCHOR || !this.cMW.z(block) || !this.a(player, player2, sR2, block, l2)) continue;
-            return true;
-        }
-        return false;
-    }
+         return false;
+      } else {
+         return false;
+      }
+   }
 
-    private sb c(Player player, Player player2, qQ qQ2, sR sR2, long l2) {
-        boolean bl2 = this.cMW.q1(player2) || this.cMW.r0(player2);
-        boolean bl3 = this.cMW.t(player, player2);
-        boolean bl4 = this.cMW.HZ().g(player, sR2) || player.getHealth() <= player.getAttribute(Attribute.MAX_HEALTH).getValue() * 0.38;
-        return this.a(player, player2, qQ2, sR2, l2, bl2, bl3, bl4, true);
-    }
+   private boolean g(Player var1, Player var2, sR var3, long var4) {
+      if (var1 != null && var2 != null && var2.getWorld() != null && var1.getWorld().equals(var2.getWorld())) {
+         for (Block var7 : this.cMW.s1(var2)) {
+            if (var7.getType() == Material.RESPAWN_ANCHOR && this.cMW.z(var7) && this.a(var1, var2, var3, var7, var4)) {
+               return true;
+            }
+         }
 
-    private sb a(Player player, Player player2, qQ qQ2, sR sR2, long l2, boolean bl2, boolean bl3, boolean bl4, boolean bl5) {
-        boolean bl6 = sR2 != null && (sR2.dcf >= 3 || l2 <= sR2.dci);
-        Location location = player2.getLocation();
-        sb sb2 = null;
-        double d2 = -999.0;
-        for (Block block : this.cMW.s1(player2)) {
-            double d3;
-            boolean bl7;
-            boolean bl8;
-            if (block.getType() != Material.RESPAWN_ANCHOR || !this.a(player, player2, sR2, block, l2)) continue;
-            Location location2 = block.getLocation().add(0.5, 0.5, 0.5);
-            boolean bl9 = this.b(sR2, block, l2);
-            double d4 = this.cMW.b(location2, player2);
-            double d5 = this.cMW.b(location2, player);
-            boolean bl10 = this.cMW.z(block);
-            boolean bl11 = this.cMW.a(d5, player.getHealth(), d4, bl4);
-            Block block2 = bl10 ? null : this.cMW.e(player, player2, block);
-            double d6 = d5 * 0.48;
-            boolean bl12 = bl8 = !bl10 && block2 != null && this.cMW.a(d6, player.getHealth(), d4, bl4);
-            if (!bl6 && !bl11 && !bl8) continue;
-            boolean bl13 = this.cMW.a(player, player2, qQ2, sR2, l2, block, d4);
-            boolean bl14 = bl7 = !bl6 && !bl10 && this.cMW.a(d5, d6, d4, bl11, bl8, bl4, bl13);
-            if (bl7 && block2 == null) continue;
-            double d7 = d3 = bl13 || bl2 || this.cMW.HZ().h(player.getLocation(), location) <= 3.1 ? 0.9375 : 1.25;
-            if (!bl6 && !bl9 && d4 < d3 && !bl10) continue;
-            double d8 = bl7 ? d6 : d5;
-            double d9 = this.cMW.HZ().h(location2, location);
-            double d10 = d4 * qQ2.Hv() * 2.4 - d8 * qQ2.Hw() * 2.1 - d9 * 0.45 + (bl10 ? 96.0 : 20.0) + (bl9 ? 140.0 : 0.0);
-            if (bl2) {
-                d10 += 6.5;
-            }
-            if (bl3) {
-                d10 += 5.5;
-            }
-            if (bl5) {
-                d10 += 4.0;
-            }
-            if (bl4 && d8 <= 4.5) {
-                d10 += 2.5;
-            }
-            if (bl13) {
-                d10 += 6.0;
-            }
-            if (d4 >= player2.getHealth()) {
-                d10 += 180.0;
-            }
-            if (!(d10 > d2)) continue;
-            d2 = d10;
-            sb2 = new sb(block2, block, location2, d4, d8, d10, bl4, bl5, bl2, bl7, bl13);
-        }
-        return sb2;
-    }
+         return false;
+      } else {
+         return false;
+      }
+   }
 
-    private int d(boolean bl2, boolean bl3) {
-        int n2 = this.cMW.HZ().Cu();
-        if (bl3) {
-            if (n2 >= 150) {
-                return 96;
-            }
-            if (n2 >= 100) {
-                return 128;
-            }
-            if (n2 >= 35) {
-                return 180;
-            }
-            return 245;
-        }
-        if (n2 < 10) {
-            return 245;
-        }
-        if (bl2) {
-            if (n2 >= 150) {
-                return 42;
-            }
-            if (n2 >= 100) {
-                return 54;
-            }
-            if (n2 >= 35) {
-                return 80;
-            }
-            if (n2 >= 20) {
-                return 120;
-            }
-            return 245;
-        }
-        if (n2 >= 150) {
-            return 18;
-        }
-        if (n2 >= 100) {
-            return 24;
-        }
-        if (n2 >= 35) {
-            return 36;
-        }
-        if (n2 >= 20) {
-            return 56;
-        }
-        return 112;
-    }
+   private sb c(Player var1, Player var2, qQ var3, sR var4, long var5) {
+      boolean var7 = this.cMW.q1(var2) || this.cMW.r0(var2);
+      boolean var8 = this.cMW.t(var1, var2);
+      boolean var9 = this.cMW.HZ().g(var1, var4) || var1.getHealth() <= var1.getAttribute(Attribute.MAX_HEALTH).getValue() * 0.38;
+      return this.a(var1, var2, var3, var4, var5, var7, var8, var9, true);
+   }
 
-    boolean h(Player player, Player player2, sR sR2, long l2) {
-        rl rl2 = this.cMW.HZ();
-        double d2 = rl2.h(player.getLocation(), player2.getLocation());
-        return d2 <= 4.6 || this.cMW.q1(player2) || this.cMW.r0(player2) || this.cMW.t(player, player2) || rl2.g(player, sR2) || l2 < sR2.dbM || player2.getHealth() <= 10.0;
-    }
+   private sb a(Player var1, Player var2, qQ var3, sR var4, long var5, boolean var7, boolean var8, boolean var9, boolean var10) {
+      boolean var11 = var4 != null && (var4.dcf >= 3 || var5 <= var4.dci);
+      Location var12 = var2.getLocation();
+      sb var13 = null;
+      double var14 = -999.0;
+
+      for (Block var17 : this.cMW.s1(var2)) {
+         if (var17.getType() == Material.RESPAWN_ANCHOR && this.a(var1, var2, var4, var17, var5)) {
+            Location var18 = var17.getLocation().add(0.5, 0.5, 0.5);
+            boolean var19 = this.b(var4, var17, var5);
+            double var20 = this.cMW.b(var18, var2);
+            double var22 = this.cMW.b(var18, var1);
+            boolean var24 = this.cMW.z(var17);
+            boolean var25 = this.cMW.a(var22, var1.getHealth(), var20, var9);
+            Block var26 = var24 ? null : this.cMW.e(var1, var2, var17);
+            double var27 = var22 * 0.48;
+            boolean var29 = !var24 && var26 != null && this.cMW.a(var27, var1.getHealth(), var20, var9);
+            if (var11 || var25 || var29) {
+               boolean var30 = this.cMW.a(var1, var2, var3, var4, var5, var17, var20);
+               boolean var31 = !var11 && !var24 && this.cMW.a(var22, var27, var20, var25, var29, var9, var30);
+               if (!var31 || var26 != null) {
+                  double var32 = !var30 && !var7 && !(this.cMW.HZ().h(var1.getLocation(), var12) <= 3.1) ? 1.25 : 0.9375;
+                  if (var11 || var19 || !(var20 < var32) || var24) {
+                     double var34 = var31 ? var27 : var22;
+                     double var36 = this.cMW.HZ().h(var18, var12);
+                     double var38 = var20 * var3.Hv() * 2.4 - var34 * var3.Hw() * 2.1 - var36 * 0.45 + (var24 ? 96.0 : 20.0) + (var19 ? 140.0 : 0.0);
+                     if (var7) {
+                        var38 += 6.5;
+                     }
+
+                     if (var8) {
+                        var38 += 5.5;
+                     }
+
+                     if (var10) {
+                        var38 += 4.0;
+                     }
+
+                     if (var9 && var34 <= 4.5) {
+                        var38 += 2.5;
+                     }
+
+                     if (var30) {
+                        var38 += 6.0;
+                     }
+
+                     if (var20 >= var2.getHealth()) {
+                        var38 += 180.0;
+                     }
+
+                     if (var38 > var14) {
+                        var14 = var38;
+                        var13 = new sb(var26, var17, var18, var20, var34, var38, var9, var10, var7, var31, var30);
+                     }
+                  }
+               }
+            }
+         }
+      }
+
+      return var13;
+   }
+
+   private int d(boolean var1, boolean var2) {
+      int var3 = this.cMW.HZ().Cu();
+      if (var2) {
+         if (var3 >= 150) {
+            return 96;
+         } else if (var3 >= 100) {
+            return 128;
+         } else {
+            return var3 >= 35 ? 180 : 245;
+         }
+      } else if (var3 < 10) {
+         return 245;
+      } else if (var1) {
+         if (var3 >= 150) {
+            return 42;
+         } else if (var3 >= 100) {
+            return 54;
+         } else if (var3 >= 35) {
+            return 80;
+         } else {
+            return var3 >= 20 ? 120 : 245;
+         }
+      } else if (var3 >= 150) {
+         return 18;
+      } else if (var3 >= 100) {
+         return 24;
+      } else if (var3 >= 35) {
+         return 36;
+      } else {
+         return var3 >= 20 ? 56 : 112;
+      }
+   }
+
+   boolean h(Player var1, Player var2, sR var3, long var4) {
+      rl var6 = this.cMW.HZ();
+      double var7 = var6.h(var1.getLocation(), var2.getLocation());
+      return var7 <= 4.6
+         || this.cMW.q1(var2)
+         || this.cMW.r0(var2)
+         || this.cMW.t(var1, var2)
+         || var6.g(var1, var3)
+         || var4 < var3.dbM
+         || var2.getHealth() <= 10.0;
+   }
 }
-

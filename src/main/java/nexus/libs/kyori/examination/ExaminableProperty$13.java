@@ -1,36 +1,23 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.NotNull
- */
 package nexus.libs.kyori.examination;
 
-import nexus.libs.kyori.examination.ExaminableProperty;
-import nexus.libs.kyori.examination.Examiner;
 import org.jetbrains.annotations.NotNull;
 
-class ExaminableProperty$13
-extends ExaminableProperty {
-    final /* synthetic */ String val$name;
-    final /* synthetic */ int val$value;
+class ExaminableProperty$13 extends ExaminableProperty {
+   ExaminableProperty$13(String var1, int var2) {
+      super(null);
+      this.val$name = var1;
+      this.val$value = var2;
+   }
 
-    ExaminableProperty$13(String string, int n2) {
-        this.val$name = string;
-        this.val$value = n2;
-        super(null);
-    }
+   @NotNull
+   @Override
+   public String name() {
+      return this.val$name;
+   }
 
-    @Override
-    @NotNull
-    public String name() {
-        return this.val$name;
-    }
-
-    @Override
-    @NotNull
-    public <R> R examine(@NotNull Examiner<? extends R> examiner) {
-        return examiner.examine(this.val$value);
-    }
+   @NotNull
+   @Override
+   public <R> R examine(@NotNull Examiner<? extends R> var1) {
+      return (R)var1.examine(this.val$value);
+   }
 }
-

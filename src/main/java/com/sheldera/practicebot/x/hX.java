@@ -1,91 +1,81 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.Location
- *  org.bukkit.entity.Player
- */
 package com.sheldera.practicebot.x;
 
-import com.sheldera.practicebot.x.gw;
-import com.sheldera.practicebot.x.hT;
-import com.sheldera.practicebot.x.hZ;
-import com.sheldera.practicebot.x.lp;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 
 class hX {
-    final Set<hZ> bmB = ConcurrentHashMap.newKeySet();
-    boolean bmC;
-    Location location = new Location(null, 0.0, 0.0, 0.0);
-    float bmD;
-    int bmE;
-    float bmF;
-    float bmG;
+   final Set<hZ> bmB = ConcurrentHashMap.newKeySet();
+   boolean bmC;
+   Location location = new Location(null, 0.0, 0.0, 0.0);
+   float bmD;
+   int bmE;
+   float bmF;
+   float bmG;
 
-    hX(Player player) {
-        this.y(player);
-    }
+   hX(Player var1) {
+      this.y(var1);
+   }
 
-    synchronized void y(Player player) {
-        this.bmC = false;
-        this.bmE = 0;
-        this.bmF = 0.0f;
-        this.bmG = 0.0f;
-        this.bmD = 0.0f;
-        this.bmB.clear();
-        this.z(player);
-    }
+   synchronized void y(Player var1) {
+      this.bmC = false;
+      this.bmE = 0;
+      this.bmD = this.bmG = this.bmF = 0.0F;
+      this.bmB.clear();
+      this.z(var1);
+   }
 
-    synchronized void z(Player player) {
-        player.getLocation(this.location);
-        if (this.bmE < 3) {
-            float f2;
-            float f3 = gw.NPC_SKIN_ROTATION_UPDATE_DEGREES.asFloat();
-            this.bmF = f2 = lp.o(this.location.getYaw());
-            this.bmG = lp.o(f2 + f3);
-            this.bmD = lp.o(f2 - f3);
-            if ((double)this.bmG == -180.0 && this.bmF > 0.0f) {
-                this.bmG = 0.0f;
-            }
-        }
-    }
+   synchronized void z(Player var1) {
+      var1.getLocation(this.location);
+      if (this.bmE < 3) {
+         float var2 = gw.NPC_SKIN_ROTATION_UPDATE_DEGREES.asFloat();
+         float var3 = lp.o(this.location.getYaw());
+         this.bmF = var3;
+         this.bmG = lp.o(var3 + var2);
+         this.bmD = lp.o(var3 - var2);
+         if (this.bmG == -180.0 && this.bmF > 0.0F) {
+            this.bmG = 0.0F;
+         }
+      }
+   }
 
-    synchronized boolean aa(Player player) {
-        if (hT.bml && !this.location.isWorldLoaded()) {
-            this.y(player);
+   synchronized boolean aa(Player var1) {
+      if (hT.bml && !this.location.isWorldLoaded()) {
+         this.y(var1);
+         return true;
+      } else {
+         Location var2 = var1.getLocation();
+         if (!var2.getWorld().equals(this.location.getWorld())) {
+            this.y(var1);
             return true;
-        }
-        Location location = player.getLocation();
-        if (!location.getWorld().equals((Object)this.location.getWorld())) {
-            this.y(player);
-            return true;
-        }
-        if (!this.bmC) {
+         } else if (!this.bmC) {
             this.bmC = true;
             return true;
-        }
-        if (this.bmE < 3) {
-            boolean bl2;
-            float f2 = lp.o(location.getYaw());
-            if (this.bmF - 90.0f < -180.0f || this.bmF + 90.0f > 180.0f) {
-                bl2 = f2 > this.bmD && f2 < this.bmG;
-            } else {
-                boolean bl3 = bl2 = f2 < this.bmD || f2 > this.bmG;
-            }
-            if (bl2) {
-                ++this.bmE;
-                this.z(player);
-                return true;
-            }
-        }
-        if (location.distance(this.location) > 25.0) {
-            this.z(player);
-            return true;
-        }
-        return false;
-    }
-}
+         } else {
+            if (this.bmE < 3) {
+               float var3 = lp.o(var2.getYaw());
+               boolean var4;
+               if (!(this.bmF - 90.0F < -180.0F) && !(this.bmF + 90.0F > 180.0F)) {
+                  var4 = var3 < this.bmD || var3 > this.bmG;
+               } else {
+                  var4 = var3 > this.bmD && var3 < this.bmG;
+               }
 
+               if (var4) {
+                  this.bmE++;
+                  this.z(var1);
+                  return true;
+               }
+            }
+
+            if (var2.distance(this.location) > 25.0) {
+               this.z(var1);
+               return true;
+            } else {
+               return false;
+            }
+         }
+      }
+   }
+}

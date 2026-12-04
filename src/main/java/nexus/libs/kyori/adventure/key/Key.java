@@ -1,147 +1,132 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.NotNull
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.kyori.adventure.key;
 
 import java.util.Comparator;
 import java.util.Objects;
 import java.util.OptionalInt;
 import java.util.stream.Stream;
-import nexus.libs.kyori.adventure.key.KeyImpl;
-import nexus.libs.kyori.adventure.key.KeyPattern;
-import nexus.libs.kyori.adventure.key.KeyPattern$Namespace;
-import nexus.libs.kyori.adventure.key.KeyPattern$Value;
-import nexus.libs.kyori.adventure.key.Keyed;
-import nexus.libs.kyori.adventure.key.Namespaced;
 import nexus.libs.kyori.examination.Examinable;
 import nexus.libs.kyori.examination.ExaminableProperty;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-public interface Key
-extends Comparable<Key>,
-Keyed,
-Namespaced,
-Examinable {
-    public static final String MINECRAFT_NAMESPACE = "minecraft";
-    public static final char DEFAULT_SEPARATOR = ':';
+public interface Key extends Comparable<Key>, Keyed, Namespaced, Examinable {
+   String MINECRAFT_NAMESPACE = "minecraft";
+   char DEFAULT_SEPARATOR = ':';
 
-    @NotNull
-    public static Key key(@KeyPattern @NotNull String string) {
-        return Key.key(string, ':');
-    }
+   @NotNull
+   static Key key(@KeyPattern @NotNull String var0) {
+      return key(var0, ':');
+   }
 
-    @NotNull
-    public static Key key(@NotNull String string, char c2) {
-        Objects.requireNonNull(string, "string");
-        int n2 = string.indexOf(c2);
-        String string2 = n2 >= 1 ? string.substring(0, n2) : MINECRAFT_NAMESPACE;
-        String string3 = n2 >= 0 ? string.substring(n2 + 1) : string;
-        return Key.key(string2, string3);
-    }
+   @NotNull
+   static Key key(@NotNull String var0, char var1) {
+      Objects.requireNonNull(var0, "string");
+      int var2 = var0.indexOf(var1);
+      String var3 = var2 >= 1 ? var0.substring(0, var2) : "minecraft";
+      String var4 = var2 >= 0 ? var0.substring(var2 + 1) : var0;
+      return key(var3, var4);
+   }
 
-    @NotNull
-    public static Key key(@NotNull Namespaced namespaced, @KeyPattern.Value @NotNull String string) {
-        return Key.key(Objects.requireNonNull(namespaced, "namespaced").namespace(), string);
-    }
+   @NotNull
+   static Key key(@NotNull Namespaced var0, @KeyPattern$Value @NotNull String var1) {
+      return key(Objects.requireNonNull(var0, "namespaced").namespace(), var1);
+   }
 
-    @NotNull
-    public static Key key(@KeyPattern.Namespace @NotNull String string, @KeyPattern.Value @NotNull String string2) {
-        return new KeyImpl(string, string2);
-    }
+   @NotNull
+   static Key key(@KeyPattern$Namespace @NotNull String var0, @KeyPattern$Value @NotNull String var1) {
+      return new KeyImpl(var0, var1);
+   }
 
-    @NotNull
-    public static Comparator<? super Key> comparator() {
-        return KeyImpl.COMPARATOR;
-    }
+   @NotNull
+   static Comparator<? super Key> comparator() {
+      return KeyImpl.COMPARATOR;
+   }
 
-    public static boolean parseable(@Nullable String string) {
-        if (string == null) {
-            return false;
-        }
-        int n2 = string.indexOf(58);
-        String string2 = n2 >= 1 ? string.substring(0, n2) : MINECRAFT_NAMESPACE;
-        String string3 = n2 >= 0 ? string.substring(n2 + 1) : string;
-        return Key.parseableNamespace(string2) && Key.parseableValue(string3);
-    }
+   static boolean parseable(@Nullable String var0) {
+      if (var0 == null) {
+         return false;
+      } else {
+         int var1 = var0.indexOf(58);
+         String var2 = var1 >= 1 ? var0.substring(0, var1) : "minecraft";
+         String var3 = var1 >= 0 ? var0.substring(var1 + 1) : var0;
+         return parseableNamespace(var2) && parseableValue(var3);
+      }
+   }
 
-    public static boolean parseableNamespace(@NotNull String string) {
-        return !Key.checkNamespace(string).isPresent();
-    }
+   static boolean parseableNamespace(@NotNull String var0) {
+      return !checkNamespace(var0).isPresent();
+   }
 
-    @NotNull
-    public static OptionalInt checkNamespace(@NotNull String string) {
-        Objects.requireNonNull(string, "namespace");
-        int n2 = string.length();
-        for (int i2 = 0; i2 < n2; ++i2) {
-            if (Key.allowedInNamespace(string.charAt(i2))) continue;
-            return OptionalInt.of(i2);
-        }
-        return OptionalInt.empty();
-    }
+   @NotNull
+   static OptionalInt checkNamespace(@NotNull String var0) {
+      Objects.requireNonNull(var0, "namespace");
+      int var1 = 0;
 
-    public static boolean parseableValue(@NotNull String string) {
-        return !Key.checkValue(string).isPresent();
-    }
+      for (int var2 = var0.length(); var1 < var2; var1++) {
+         if (!allowedInNamespace(var0.charAt(var1))) {
+            return OptionalInt.of(var1);
+         }
+      }
 
-    @NotNull
-    public static OptionalInt checkValue(@NotNull String string) {
-        Objects.requireNonNull(string, "value");
-        int n2 = string.length();
-        for (int i2 = 0; i2 < n2; ++i2) {
-            if (Key.allowedInValue(string.charAt(i2))) continue;
-            return OptionalInt.of(i2);
-        }
-        return OptionalInt.empty();
-    }
+      return OptionalInt.empty();
+   }
 
-    public static boolean allowedInNamespace(char c2) {
-        return KeyImpl.allowedInNamespace(c2);
-    }
+   static boolean parseableValue(@NotNull String var0) {
+      return !checkValue(var0).isPresent();
+   }
 
-    public static boolean allowedInValue(char c2) {
-        return KeyImpl.allowedInValue(c2);
-    }
+   @NotNull
+   static OptionalInt checkValue(@NotNull String var0) {
+      Objects.requireNonNull(var0, "value");
+      int var1 = 0;
 
-    @Override
-    @KeyPattern.Namespace
-    @NotNull
-    public String namespace();
+      for (int var2 = var0.length(); var1 < var2; var1++) {
+         if (!allowedInValue(var0.charAt(var1))) {
+            return OptionalInt.of(var1);
+         }
+      }
 
-    @KeyPattern.Value
-    @NotNull
-    public String value();
+      return OptionalInt.empty();
+   }
 
-    @NotNull
-    public String asString();
+   static boolean allowedInNamespace(char var0) {
+      return KeyImpl.allowedInNamespace(var0);
+   }
 
-    @NotNull
-    default public String asMinimalString() {
-        if (this.namespace().equals(MINECRAFT_NAMESPACE)) {
-            return this.value();
-        }
-        return this.asString();
-    }
+   static boolean allowedInValue(char var0) {
+      return KeyImpl.allowedInValue(var0);
+   }
 
-    @Override
-    @NotNull
-    default public Stream<? extends ExaminableProperty> examinableProperties() {
-        return Stream.of(ExaminableProperty.of("namespace", this.namespace()), ExaminableProperty.of("value", this.value()));
-    }
+   @KeyPattern$Namespace
+   @NotNull
+   @Override
+   String namespace();
 
-    @Override
-    default public int compareTo(@NotNull Key key) {
-        return Key.comparator().compare(this, key);
-    }
+   @KeyPattern$Value
+   @NotNull
+   String value();
 
-    @Override
-    @NotNull
-    default public Key key() {
-        return this;
-    }
+   @NotNull
+   String asString();
+
+   @NotNull
+   default String asMinimalString() {
+      return this.namespace().equals("minecraft") ? this.value() : this.asString();
+   }
+
+   @NotNull
+   @Override
+   default Stream<? extends ExaminableProperty> examinableProperties() {
+      return Stream.of(ExaminableProperty.of("namespace", this.namespace()), ExaminableProperty.of("value", this.value()));
+   }
+
+   default int compareTo(@NotNull Key var1) {
+      return comparator().compare(this, var1);
+   }
+
+   @NotNull
+   @Override
+   default Key key() {
+      return this;
+   }
 }
-

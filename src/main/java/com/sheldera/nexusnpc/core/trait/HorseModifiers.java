@@ -1,136 +1,116 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.entity.ChestedHorse
- *  org.bukkit.entity.Entity
- *  org.bukkit.entity.Horse
- *  org.bukkit.entity.Horse$Color
- *  org.bukkit.entity.Horse$Style
- *  org.bukkit.inventory.ItemStack
- */
 package com.sheldera.nexusnpc.core.trait;
 
 import com.sheldera.nexusnpc.api.persistence.Persist;
 import com.sheldera.nexusnpc.api.trait.Trait;
 import com.sheldera.nexusnpc.api.trait.TraitName;
-import com.sheldera.practicebot.x.nL;
 import org.bukkit.entity.ChestedHorse;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Horse;
+import org.bukkit.entity.Horse.Color;
+import org.bukkit.entity.Horse.Style;
 import org.bukkit.inventory.ItemStack;
 
-@TraitName(value="horsemodifiers")
-public class HorseModifiers
-extends Trait {
-    @Persist(value="armor")
-    private ItemStack armor = null;
-    @Persist(value="carryingChest")
-    private boolean carryingChest;
-    @Persist(value="color")
-    private Horse.Color color = Horse.Color.CREAMY;
-    @Persist(value="saddle")
-    private ItemStack saddle = null;
-    @Persist(value="style")
-    private Horse.Style style = Horse.Style.NONE;
-    @Persist(value="tamed")
-    private boolean tamed;
-    private static boolean SUPPORTS_CARRYING_CHEST;
-    private static final /* synthetic */ String $e$0;
-    private static final /* synthetic */ String $e$1;
-    private static final /* synthetic */ String $e$2;
+@TraitName("horsemodifiers")
+public class HorseModifiers extends Trait {
+   @Persist("armor")
+   private ItemStack armor = null;
+   @Persist("carryingChest")
+   private boolean carryingChest;
+   @Persist("color")
+   private Color color = Color.CREAMY;
+   @Persist("saddle")
+   private ItemStack saddle = null;
+   @Persist("style")
+   private Style style = Style.NONE;
+   @Persist("tamed")
+   private boolean tamed;
+   private static boolean SUPPORTS_CARRYING_CHEST;
 
-    public HorseModifiers() {
-        super($e$0);
-    }
+   public HorseModifiers() {
+      super($e$0);
+   }
 
-    public ItemStack getArmor() {
-        return this.armor;
-    }
+   public ItemStack getArmor() {
+      return this.armor;
+   }
 
-    public Horse.Color getColor() {
-        return this.color;
-    }
+   public Color getColor() {
+      return this.color;
+   }
 
-    public ItemStack getSaddle() {
-        return this.saddle;
-    }
+   public ItemStack getSaddle() {
+      return this.saddle;
+   }
 
-    public Horse.Style getStyle() {
-        return this.style;
-    }
+   public Style getStyle() {
+      return this.style;
+   }
 
-    public boolean isTamed() {
-        return this.tamed;
-    }
+   public boolean isTamed() {
+      return this.tamed;
+   }
 
-    @Override
-    public void onSpawn() {
-        this.updateModifiers();
-    }
+   @Override
+   public void onSpawn() {
+      this.updateModifiers();
+   }
 
-    @Override
-    public void run() {
-        if (this.npc.getCosmeticEntity() instanceof Horse) {
-            Horse horse = (Horse)this.npc.getCosmeticEntity();
-            this.saddle = horse.getInventory().getSaddle();
-            this.armor = horse.getInventory().getArmor();
-        }
-    }
+   @Override
+   public void run() {
+      if (this.npc.getCosmeticEntity() instanceof Horse) {
+         Horse var1 = (Horse)this.npc.getCosmeticEntity();
+         this.saddle = var1.getInventory().getSaddle();
+         this.armor = var1.getInventory().getArmor();
+      }
+   }
 
-    public void setArmor(ItemStack itemStack) {
-        this.armor = itemStack;
-    }
+   public void setArmor(ItemStack var1) {
+      this.armor = var1;
+   }
 
-    public void setCarryingChest(boolean bl2) {
-        this.carryingChest = bl2;
-        this.updateModifiers();
-    }
+   public void setCarryingChest(boolean var1) {
+      this.carryingChest = var1;
+      this.updateModifiers();
+   }
 
-    public void setColor(Horse.Color color) {
-        this.color = color;
-        this.updateModifiers();
-    }
+   public void setColor(Color var1) {
+      this.color = var1;
+      this.updateModifiers();
+   }
 
-    public void setSaddle(ItemStack itemStack) {
-        this.saddle = itemStack;
-    }
+   public void setSaddle(ItemStack var1) {
+      this.saddle = var1;
+   }
 
-    public void setStyle(Horse.Style style) {
-        this.style = style;
-        this.updateModifiers();
-    }
+   public void setStyle(Style var1) {
+      this.style = var1;
+      this.updateModifiers();
+   }
 
-    public void setTamed(boolean bl2) {
-        this.tamed = bl2;
-        this.updateModifiers();
-    }
+   public void setTamed(boolean var1) {
+      this.tamed = var1;
+      this.updateModifiers();
+   }
 
-    private void updateModifiers() {
-        Entity entity = this.npc.getCosmeticEntity();
-        if (entity instanceof Horse) {
-            Horse horse = (Horse)entity;
-            horse.setColor(this.color);
-            horse.setStyle(this.style);
-            horse.getInventory().setArmor(this.armor);
-            horse.getInventory().setSaddle(this.saddle);
-        }
-        if (SUPPORTS_CARRYING_CHEST && entity instanceof ChestedHorse) {
-            ((ChestedHorse)entity).setCarryingChest(this.carryingChest);
-        }
-    }
+   private void updateModifiers() {
+      Entity var1 = this.npc.getCosmeticEntity();
+      if (var1 instanceof Horse var2) {
+         var2.setColor(this.color);
+         var2.setStyle(this.style);
+         var2.getInventory().setArmor(this.armor);
+         var2.getInventory().setSaddle(this.saddle);
+      }
 
-    static {
-        $e$0 = nL.h("XHtx/XLcekZwjC2FL4k=", -2127992415);
-        $e$1 = nL.h("4bygMSfO5TFFHv5/Yf0OILU3nfJAr38pH0dvy+p+", -1432333492);
-        $e$2 = nL.h("G8hf6Iqkshoxy9U14psTrA==", -664856747);
-        try {
-            Class.forName($e$1).getMethod($e$2, Boolean.TYPE);
-            SUPPORTS_CARRYING_CHEST = true;
-        }
-        catch (Throwable throwable) {
-            // empty catch block
-        }
-    }
+      if (SUPPORTS_CARRYING_CHEST && var1 instanceof ChestedHorse) {
+         ((ChestedHorse)var1).setCarryingChest(this.carryingChest);
+      }
+   }
+
+   static {
+      try {
+         Class.forName($e$1).getMethod($e$2, boolean.class);
+         SUPPORTS_CARRYING_CHEST = true;
+      } catch (Throwable var1) {
+      }
+   }
 }
-

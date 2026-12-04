@@ -1,29 +1,9 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.google.common.collect.Iterables
- *  javax.annotation.Nullable
- *  org.bukkit.Bukkit
- *  org.bukkit.Location
- *  org.bukkit.entity.Entity
- *  org.bukkit.entity.LivingEntity
- *  org.bukkit.entity.Player
- */
 package com.sheldera.practicebot.x;
 
 import com.google.common.collect.Iterables;
 import com.sheldera.nexusnpc.api.NexusCoreAPI;
 import com.sheldera.nexusnpc.api.npc.NPC;
 import com.sheldera.nexusnpc.api.npc.NPC$Metadata;
-import com.sheldera.practicebot.x.gw;
-import com.sheldera.practicebot.x.hU;
-import com.sheldera.practicebot.x.hV;
-import com.sheldera.practicebot.x.hW;
-import com.sheldera.practicebot.x.hX;
-import com.sheldera.practicebot.x.hZ;
-import com.sheldera.practicebot.x.lp;
-import com.sheldera.practicebot.x.nL;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
@@ -41,188 +21,188 @@ import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 
 public class hT {
-    final Map<hZ, Void> bmg = Collections.synchronizedMap(new WeakHashMap(25));
-    final Map<UUID, hX> bmh = new ConcurrentHashMap<UUID, hX>(Math.max(128, Math.min(1024, Bukkit.getMaxPlayers() / 2)));
-    final hW bmi = new hW();
-    private static final float bmj = 70.0f;
-    private static final int bmk = 25;
-    static boolean bml;
-    private static final /* synthetic */ String bmm;
-    private static final /* synthetic */ String bmn;
-    private static final /* synthetic */ String bmo;
+   final Map<hZ, Void> bmg = Collections.synchronizedMap(new WeakHashMap<>(25));
+   final Map<UUID, hX> bmh = new ConcurrentHashMap<>(Math.max(128, Math.min(1024, Bukkit.getMaxPlayers() / 2)));
+   final hW bmi = new hW();
+   private static final float bmj = 70.0F;
+   private static final int bmk = 25;
+   static boolean bml = false;
 
-    public hT() {
-        this.bmi.a(NexusCoreAPI.im(), 1L, 1L);
-        new hV(this).a(NexusCoreAPI.im(), 3L, 7L);
-    }
+   public hT() {
+      this.bmi.a(NexusCoreAPI.im(), 1L, 1L);
+      new hV(this).a(NexusCoreAPI.im(), 3L, 7L);
+   }
 
-    private boolean a(Player player, hZ hZ2, boolean bl2) {
-        Location location;
-        LivingEntity livingEntity = hZ2.getBukkitEntity();
-        if (livingEntity == null || !player.canSee((Entity)livingEntity) || !player.getWorld().equals((Object)livingEntity.getWorld())) {
+   private boolean a(Player var1, hZ var2, boolean var3) {
+      LivingEntity var4 = var2.getBukkitEntity();
+      if (var4 != null && var1.canSee(var4) && var1.getWorld().equals(var4.getWorld())) {
+         Location var5 = var1.getLocation();
+         Location var6 = var4.getLocation();
+         if (var5.distance(var6) > var2.getNPC().mU().a(NPC$Metadata.TRACKING_RANGE, gw.NPC_SKIN_VIEW_DISTANCE.asInt()).intValue()) {
             return false;
-        }
-        Location location2 = player.getLocation();
-        if (location2.distance(location = livingEntity.getLocation()) > (double)hZ2.getNPC().mU().a(NPC$Metadata.TRACKING_RANGE, gw.NPC_SKIN_VIEW_DISTANCE.asInt()).intValue()) {
-            return false;
-        }
-        if (bl2) {
-            double d2 = location.getX() - location2.getX();
-            double d3 = location.getZ() - location2.getZ();
-            double d4 = Math.atan2(d2, d3);
-            float f2 = lp.o(-((float)Math.toDegrees(d4)));
-            float f3 = lp.o(location2.getYaw());
-            float f4 = lp.o(f3 + 70.0f);
-            float f5 = lp.o(f3 - 70.0f);
-            if ((double)f4 == -180.0 && f3 > 0.0f) {
-                f4 = 0.0f;
+         } else if (var3) {
+            double var7 = var6.getX() - var5.getX();
+            double var9 = var6.getZ() - var5.getZ();
+            double var11 = Math.atan2(var7, var9);
+            float var13 = lp.o(-((float)Math.toDegrees(var11)));
+            float var14 = lp.o(var5.getYaw());
+            float var15 = lp.o(var14 + 70.0F);
+            float var16 = lp.o(var14 - 70.0F);
+            if (var15 == -180.0 && var14 > 0.0F) {
+               var15 = 0.0F;
             }
-            boolean bl3 = f3 - 90.0f < -180.0f || f3 + 90.0f > 180.0f ? f2 > f5 && f2 < f4 : f2 < f5 || f2 > f4;
-            return bl3;
-        }
-        return true;
-    }
 
-    private Iterable<NPC> oT() {
-        return Iterables.filter((Iterable)Iterables.concat(NexusCoreAPI.ik()), Objects::nonNull);
-    }
+            boolean var17;
+            if (!(var14 - 90.0F < -180.0F) && !(var14 + 90.0F > 180.0F)) {
+               var17 = var13 < var16 || var13 > var15;
+            } else {
+               var17 = var13 > var16 && var13 < var15;
+            }
 
-    List<hZ> a(Player player, boolean bl2, boolean bl3) {
-        ArrayList<hZ> arrayList = new ArrayList<hZ>();
-        hX hX2 = this.a(player, bl2);
-        for (NPC nPC : this.oT()) {
-            hZ hZ2 = this.bq(nPC);
-            if (hZ2 == null || bl3 && hX2.bmB.contains(hZ2) || !this.a(player, hZ2, bl3)) continue;
-            arrayList.add(hZ2);
-        }
-        return arrayList;
-    }
+            return var17;
+         } else {
+            return true;
+         }
+      } else {
+         return false;
+      }
+   }
 
-    /*
-     * WARNING - Removed try catching itself - possible behaviour change.
-     */
-    void a(Player player, Collection<hZ> collection) {
-        ArrayList<hZ> arrayList;
-        hX hX2 = this.a(player, false);
-        Map<hZ, Void> map = this.bmg;
-        synchronized (map) {
-            arrayList = new ArrayList<hZ>(this.bmg.keySet());
-        }
-        for (hZ hZ2 : arrayList) {
-            if (hX2.bmB.contains(hZ2) || !this.a(player, hZ2, true)) continue;
-            collection.add(hZ2);
-        }
-    }
+   private Iterable<NPC> oT() {
+      return Iterables.filter(Iterables.concat(NexusCoreAPI.ik()), Objects::nonNull);
+   }
 
-    @Nullable
-    private hZ bq(NPC nPC) {
-        Entity entity = nPC.getCosmeticEntity();
-        if (entity == null || entity.getType().name().equals(bmm)) {
-            return null;
-        }
-        return entity instanceof hZ ? (hZ)entity : null;
-    }
+   List<hZ> a(Player var1, boolean var2, boolean var3) {
+      ArrayList var4 = new ArrayList();
+      hX var5 = this.a(var1, var2);
 
-    hX a(Player player, boolean bl2) {
-        hX hX2 = this.bmh.computeIfAbsent(player.getUniqueId(), uUID -> new hX(player));
-        if (bl2) {
-            hX2.y(player);
-        }
-        return hX2;
-    }
+      for (NPC var7 : this.oT()) {
+         hZ var8 = this.bq(var7);
+         if (var8 != null && (!var3 || !var5.bmB.contains(var8)) && this.a(var1, var8, var3)) {
+            var4.add(var8);
+         }
+      }
 
-    public void br(NPC nPC) {
-        Objects.requireNonNull(nPC);
-        this.bmh.remove(nPC.iE());
-        hZ hZ2 = this.bq(nPC);
-        if (hZ2 == null) {
-            return;
-        }
-        this.bmg.remove(hZ2);
-        for (hX hX2 : this.bmh.values()) {
-            hX2.bmB.remove(hZ2);
-        }
-    }
+      return var4;
+   }
 
-    public void bs(NPC nPC) {
-        Objects.requireNonNull(nPC);
-        hZ hZ2 = this.bq(nPC);
-        if (hZ2 == null) {
-            return;
-        }
-        this.bmg.put(hZ2, null);
-    }
+   void a(Player var1, Collection<hZ> var2) {
+      hX var3 = this.a(var1, false);
+      ArrayList var4;
+      synchronized (this.bmg) {
+         var4 = new ArrayList<>(this.bmg.keySet());
+      }
 
-    public void bt(NPC nPC) {
-        Objects.requireNonNull(nPC);
-        hZ hZ2 = this.bq(nPC);
-        if (hZ2 == null) {
-            return;
-        }
-        this.bmg.remove(hZ2);
-    }
+      for (hZ var6 : var4) {
+         if (!var3.bmB.contains(var6) && this.a(var1, var6, true)) {
+            var2.add(var6);
+         }
+      }
+   }
 
-    public void bu(NPC nPC) {
-        hZ hZ2 = this.bq(nPC);
-        if (hZ2 == null) {
-            return;
-        }
-        this.e(hZ2);
-    }
+   @Nullable
+   private hZ bq(NPC var1) {
+      Entity var2 = var1.getCosmeticEntity();
+      if (var2 != null && !var2.getType().name().equals(bmm)) {
+         return var2 instanceof hZ ? (hZ)var2 : null;
+      } else {
+         return null;
+      }
+   }
 
-    public void x(Player player) {
-        hX hX2 = this.bmh.get(player.getUniqueId());
-        if (hX2 == null || !hX2.aa(player)) {
-            return;
-        }
-        this.a(player, 10L, false);
-    }
+   hX a(Player var1, boolean var2) {
+      hX var3 = this.bmh.computeIfAbsent(var1.getUniqueId(), var1x -> new hX(var1));
+      if (var2) {
+         var3.y(var1);
+      }
 
-    public void removePlayer(UUID uUID) {
-        Objects.requireNonNull(uUID);
-        this.bmh.remove(uUID);
-    }
+      return var3;
+   }
 
-    public void reset() {
-        this.bmg.clear();
-        this.bmh.clear();
-    }
+   public void br(NPC var1) {
+      Objects.requireNonNull(var1);
+      this.bmh.remove(var1.iE());
+      hZ var2 = this.bq(var1);
+      if (var2 != null) {
+         this.bmg.remove(var2);
 
-    private void e(hZ hZ2) {
-        LivingEntity livingEntity = hZ2.getBukkitEntity();
-        if (livingEntity == null || !livingEntity.isValid()) {
-            return;
-        }
-        double d2 = hZ2.getNPC().mU().a(NPC$Metadata.TRACKING_RANGE, gw.NPC_SKIN_VIEW_DISTANCE.asInt()).intValue();
-        Location location = livingEntity.getLocation();
-        List list = livingEntity.getWorld().getPlayers();
-        for (Player player : list) {
-            hX hX2;
-            Location location2;
-            if (player.hasMetadata(bmn) || (location2 = player.getLocation()).getWorld() != location.getWorld() || location2.distance(location) > d2 || (hX2 = this.bmh.get(player.getUniqueId())) == null) continue;
-            hX2.y(player);
-        }
-    }
+         for (hX var4 : this.bmh.values()) {
+            var4.bmB.remove(var2);
+         }
+      }
+   }
 
-    public void a(Player player, long l2, boolean bl2) {
-        if (player.hasMetadata(bmn)) {
-            return;
-        }
-        new hU(this, player, bl2, l2).a(NexusCoreAPI.im(), (Entity)player, null, l2);
-    }
+   public void bs(NPC var1) {
+      Objects.requireNonNull(var1);
+      hZ var2 = this.bq(var1);
+      if (var2 != null) {
+         this.bmg.put(var2, null);
+      }
+   }
 
-    static {
-        bmm = nL.h("lAOOJNOho5dA", -647674574);
-        bmn = nL.h("rxhB", 2099972127);
-        bmo = nL.h("9Oq6rUrXGFb92raOBw==", -479219451);
-        bml = false;
-        try {
-            Location.class.getMethod(bmo, new Class[0]);
-            bml = true;
-        }
-        catch (NoSuchMethodException | SecurityException exception) {
-            // empty catch block
-        }
-    }
+   public void bt(NPC var1) {
+      Objects.requireNonNull(var1);
+      hZ var2 = this.bq(var1);
+      if (var2 != null) {
+         this.bmg.remove(var2);
+      }
+   }
+
+   public void bu(NPC var1) {
+      hZ var2 = this.bq(var1);
+      if (var2 != null) {
+         this.e(var2);
+      }
+   }
+
+   public void x(Player var1) {
+      hX var2 = this.bmh.get(var1.getUniqueId());
+      if (var2 != null && var2.aa(var1)) {
+         this.a(var1, 10L, false);
+      }
+   }
+
+   public void removePlayer(UUID var1) {
+      Objects.requireNonNull(var1);
+      this.bmh.remove(var1);
+   }
+
+   public void reset() {
+      this.bmg.clear();
+      this.bmh.clear();
+   }
+
+   private void e(hZ var1) {
+      LivingEntity var2 = var1.getBukkitEntity();
+      if (var2 != null && var2.isValid()) {
+         double var3 = var1.getNPC().mU().a(NPC$Metadata.TRACKING_RANGE, gw.NPC_SKIN_VIEW_DISTANCE.asInt()).intValue();
+         Location var5 = var2.getLocation();
+
+         for (Player var8 : var2.getWorld().getPlayers()) {
+            if (!var8.hasMetadata(bmn)) {
+               Location var9 = var8.getLocation();
+               if (var9.getWorld() == var5.getWorld() && !(var9.distance(var5) > var3)) {
+                  hX var10 = this.bmh.get(var8.getUniqueId());
+                  if (var10 != null) {
+                     var10.y(var8);
+                  }
+               }
+            }
+         }
+      }
+   }
+
+   public void a(Player var1, long var2, boolean var4) {
+      if (!var1.hasMetadata(bmn)) {
+         new hU(this, var1, var4, var2).a(NexusCoreAPI.im(), var1, null, var2);
+      }
+   }
+
+   static {
+      try {
+         Location.class.getMethod(bmo);
+         bml = true;
+      } catch (SecurityException | NoSuchMethodException var1) {
+      }
+   }
 }
-

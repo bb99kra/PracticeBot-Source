@@ -1,103 +1,74 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.mojang.authlib.GameProfile
- *  com.mojang.authlib.properties.Property
- */
 package com.sheldera.practicebot.x;
 
 import com.mojang.authlib.GameProfile;
 import com.mojang.authlib.properties.Property;
-import com.sheldera.practicebot.x.kY;
-import com.sheldera.practicebot.x.lc;
-import com.sheldera.practicebot.x.nL;
 import java.lang.invoke.MethodHandle;
 import java.util.Collection;
 
 public class ln {
-    public final String bMz;
-    public final String bMA;
-    public final String bMB;
-    private static MethodHandle bzz;
-    private static MethodHandle bMC;
-    private static MethodHandle bMD;
-    private static MethodHandle bzA;
-    private static final /* synthetic */ String bME;
-    private static final /* synthetic */ String bMF;
-    private static final /* synthetic */ String bMG;
-    private static final /* synthetic */ String bMH;
-    private static final /* synthetic */ String bMI;
-    private static final /* synthetic */ String bMJ;
-    private static final /* synthetic */ String bMK;
-    private static final /* synthetic */ String bML;
-    private static final /* synthetic */ String bMM;
+   public final String bMz;
+   public final String bMA;
+   public final String bMB;
+   private static MethodHandle bzz = null;
+   private static MethodHandle bMC = null;
+   private static MethodHandle bMD = null;
+   private static MethodHandle bzA = null;
 
-    public ln(String string, String string2, String string3) {
-        this.bMz = string;
-        this.bMB = string2;
-        this.bMA = string3;
-    }
+   public ln(String var1, String var2, String var3) {
+      this.bMz = var1;
+      this.bMB = var2;
+      this.bMA = var3;
+   }
 
-    public GameProfile ap(Object object) {
-        kY kY2 = kY.aq(object);
-        kY2.bzu.removeAll((Object)bME);
-        kY2.bzu.put((Object)bME, (Object)this);
-        return kY2.ap(object);
-    }
+   public GameProfile ap(Object var1) {
+      kY var2 = kY.aq(var1);
+      var2.bzu.removeAll(bME);
+      var2.bzu.put(bME, this);
+      return var2.ap(var1);
+   }
 
-    public static ln av(Object object) {
-        if (object == null) {
+   public static ln av(Object var0) {
+      if (var0 == null) {
+         return null;
+      } else {
+         try {
+            return new ln((String)bzz.invoke((Object)var0), (String)bMD.invoke((Object)var0), (String)bMC.invoke((Object)var0));
+         } catch (Throwable var2) {
+            var2.printStackTrace();
             return null;
-        }
-        try {
-            return new ln(bzz.invoke(object), bMD.invoke(object), bMC.invoke(object));
-        }
-        catch (Throwable throwable) {
-            throwable.printStackTrace();
-            return null;
-        }
-    }
+         }
+      }
+   }
 
-    public static ln aw(Object object) {
-        if (object == null) {
-            return null;
-        }
-        kY kY2 = kY.aq(object);
-        Collection collection = kY2.bzu.get((Object)bME);
-        if (collection.size() == 0) {
-            return null;
-        }
-        return (ln)kY2.bzu.get((Object)bME).iterator().next();
-    }
+   public static ln aw(Object var0) {
+      if (var0 == null) {
+         return null;
+      } else {
+         kY var1 = kY.aq(var0);
+         Collection var2 = var1.bzu.get(bME);
+         return var2.size() == 0 ? null : (ln)var1.bzu.get(bME).iterator().next();
+      }
+   }
 
-    static {
-        bME = nL.h("73hX3opyEi8=", 745719429);
-        bMF = nL.h("/TRqpslSmvqki1mV2A==", 625905570);
-        bMG = nL.h("YuWzP4geawaZHQ==", -1512043116);
-        bMH = nL.h("yD84VG7SvA==", 44775732);
-        bMI = nL.h("vOVMbw==", -131003485);
-        bMJ = nL.h("1pxCenWhCVwqjf6J", -1723866108);
-        bMK = nL.h("ix8RwsHS9fy2", 111096712);
-        bML = nL.h("cg87N8wSlmw=", -86980512);
-        bMM = nL.h("JwG0nQQ=", -432365231);
-        bzz = null;
-        bMC = null;
-        bMD = null;
-        bzA = null;
-        bzA = lc.a(GameProfile.class, bMF, false, new Class[0]);
-        if (bzA == null) {
-            bzA = lc.a(GameProfile.class, bMG, false, new Class[0]);
-        }
-        if ((bzz = lc.a(Property.class, bMH, false, new Class[0])) == null) {
-            bzz = lc.a(Property.class, bMI, false, new Class[0]);
-        }
-        if ((bMC = lc.a(Property.class, bMJ, false, new Class[0])) == null) {
-            bMC = lc.a(Property.class, bMK, false, new Class[0]);
-        }
-        if ((bMD = lc.a(Property.class, bML, false, new Class[0])) == null) {
-            bMD = lc.a(Property.class, bMM, false, new Class[0]);
-        }
-    }
+   static {
+      bzA = lc.a(GameProfile.class, ln.bMF, false);
+      if (bzA == null) {
+         bzA = lc.a(GameProfile.class, bMG, false);
+      }
+
+      bzz = lc.a(Property.class, bMH, false);
+      if (bzz == null) {
+         bzz = lc.a(Property.class, bMI, false);
+      }
+
+      bMC = lc.a(Property.class, bMJ, false);
+      if (bMC == null) {
+         bMC = lc.a(Property.class, bMK, false);
+      }
+
+      bMD = lc.a(Property.class, bML, false);
+      if (bMD == null) {
+         bMD = lc.a(Property.class, bMM, false);
+      }
+   }
 }
-

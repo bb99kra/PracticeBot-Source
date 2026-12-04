@@ -1,102 +1,107 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
 
-import com.sheldera.practicebot.x.cG;
-import com.sheldera.practicebot.x.dn;
 import java.util.NoSuchElementException;
 
 public class dk {
-    private dn mi = null;
-    private int db = 0;
-    private long gM;
-    private long gN;
-    private cG mj;
+   private dn mi = null;
+   private int db = 0;
+   private long gM;
+   private long gN;
+   private cG mj;
 
-    public dk a(dn dn2, long l2, long l3, int n2) {
-        this.gM = l2;
-        this.gN = l3;
-        this.mi = dn2;
-        this.db = 0;
-        if (n2 > 4 && Long.bitCount(l2 ^ l3) == 0) {
-            dn dn3;
-            long l4 = l2;
-            for (dn3 = dn2; dn3 != null && !dn3.el(); dn3 = dn3.o(l4)) {
-            }
-            if (dn3 != null) {
-                this.db = dn3.r(l4);
-                if (this.db >= 0) {
-                    this.mj = dn3.eg()[this.db];
-                    this.mi = dn3;
-                } else {
-                    this.mi = null;
-                }
-                this.db = Integer.MAX_VALUE;
+   public dk a(dn var1, long var2, long var4, int var6) {
+      this.gM = var2;
+      this.gN = var4;
+      this.mi = var1;
+      this.db = 0;
+      if (var6 > 4 && Long.bitCount(var2 ^ var4) == 0) {
+         long var7 = var2;
+         dn var9 = var1;
+
+         while (var9 != null && !var9.el()) {
+            var9 = var9.o(var7);
+         }
+
+         if (var9 != null) {
+            this.db = var9.r(var7);
+            if (this.db >= 0) {
+               this.mj = var9.eg()[this.db];
+               this.mi = var9;
             } else {
-                this.mi = null;
+               this.mi = null;
             }
-            return this;
-        }
-        if (this.dV()) {
+
+            this.db = Integer.MAX_VALUE;
+         } else {
+            this.mi = null;
+         }
+
+         return this;
+      } else {
+         if (this.dV()) {
             this.l1();
-        }
-        return this;
-    }
+         }
 
-    private boolean dV() {
-        while (!this.mi.el()) {
-            if (this.mi.ee() == -1) {
-                this.mi = null;
-                return false;
+         return this;
+      }
+   }
+
+   private boolean dV() {
+      while (!this.mi.el()) {
+         if (this.mi.ee() == -1) {
+            this.mi = null;
+            return false;
+         }
+
+         this.mi = this.mi.k1(0);
+      }
+
+      return true;
+   }
+
+   private void l1() {
+      while (this.mi != null) {
+         int var1 = this.mi.ee();
+
+         for (long[] var2 = this.mi.ef(); this.db < var1; this.db++) {
+            long var3 = var2[this.db];
+            if (this.n(var3)) {
+               this.mj = this.mi.eg()[this.db];
+               this.db++;
+               return;
             }
-            this.mi = this.mi.k1(0);
-        }
-        return true;
-    }
 
-    private void l1() {
-        while (this.mi != null) {
-            int n2 = this.mi.ee();
-            long[] lArray = this.mi.ef();
-            while (this.db < n2) {
-                long l2 = lArray[this.db];
-                if (this.n(l2)) {
-                    this.mj = this.mi.eg()[this.db];
-                    ++this.db;
-                    return;
-                }
-                if (l2 > this.gN) {
-                    this.mi = null;
-                    return;
-                }
-                ++this.db;
+            if (var3 > this.gN) {
+               this.mi = null;
+               return;
             }
-            this.mi = this.mi.eq();
-            this.db = 0;
-        }
-    }
+         }
 
-    public boolean dX() {
-        return this.mi != null;
-    }
+         this.mi = this.mi.eq();
+         this.db = 0;
+      }
+   }
 
-    public cG dY() {
-        if (!this.dX()) {
-            throw new NoSuchElementException();
-        }
-        cG cG2 = this.mj;
-        this.l1();
-        return cG2;
-    }
+   public boolean dX() {
+      return this.mi != null;
+   }
 
-    public void d(long l2, long l3) {
-        this.gM = l2;
-        this.gN = l3;
-    }
+   public cG dY() {
+      if (!this.dX()) {
+         throw new NoSuchElementException();
+      } else {
+         cG var1 = this.mj;
+         this.l1();
+         return var1;
+      }
+   }
 
-    private boolean n(long l2) {
-        return ((l2 | this.gM) & this.gN) == l2;
-    }
+   public void d(long var1, long var3) {
+      this.gM = var1;
+      this.gN = var3;
+   }
+
+   private boolean n(long var1) {
+      return ((var1 | this.gM) & this.gN) == var1;
+   }
 }
-

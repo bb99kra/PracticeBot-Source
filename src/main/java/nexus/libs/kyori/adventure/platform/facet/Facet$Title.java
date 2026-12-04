@@ -1,48 +1,36 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.NotNull
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.kyori.adventure.platform.facet;
 
 import java.time.Duration;
-import nexus.libs.kyori.adventure.platform.facet.Facet$Message;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-public interface Facet$Title<V, M, C, T>
-extends Facet$Message<V, M> {
-    public static final int PROTOCOL_ACTION_BAR = 310;
-    public static final long MAX_SECONDS = 0x666666666666666L;
+public interface Facet$Title<V, M, C, T> extends Facet$Message<V, M> {
+   int PROTOCOL_ACTION_BAR = 310;
+   long MAX_SECONDS = 461168601842738790L;
 
-    @NotNull
-    public C createTitleCollection();
+   @NotNull
+   C createTitleCollection();
 
-    public void contributeTitle(@NotNull C var1, @NotNull M var2);
+   void contributeTitle(@NotNull C var1, @NotNull M var2);
 
-    public void contributeSubtitle(@NotNull C var1, @NotNull M var2);
+   void contributeSubtitle(@NotNull C var1, @NotNull M var2);
 
-    public void contributeTimes(@NotNull C var1, int var2, int var3, int var4);
+   void contributeTimes(@NotNull C var1, int var2, int var3, int var4);
 
-    @Nullable
-    public T completeTitle(@NotNull C var1);
+   @Nullable
+   T completeTitle(@NotNull C var1);
 
-    public void showTitle(@NotNull V var1, @NotNull T var2);
+   void showTitle(@NotNull V var1, @NotNull T var2);
 
-    public void clearTitle(@NotNull V var1);
+   void clearTitle(@NotNull V var1);
 
-    public void resetTitle(@NotNull V var1);
+   void resetTitle(@NotNull V var1);
 
-    default public int toTicks(@Nullable Duration duration) {
-        if (duration == null || duration.isNegative()) {
-            return -1;
-        }
-        if (duration.getSeconds() > 0x666666666666666L) {
-            return Integer.MAX_VALUE;
-        }
-        return (int)(duration.getSeconds() * 20L + (long)(duration.getNano() / 50000000));
-    }
+   default int toTicks(@Nullable Duration var1) {
+      if (var1 != null && !var1.isNegative()) {
+         return var1.getSeconds() > 461168601842738790L ? Integer.MAX_VALUE : (int)(var1.getSeconds() * 20L + var1.getNano() / 50000000);
+      } else {
+         return -1;
+      }
+   }
 }
-

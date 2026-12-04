@@ -1,65 +1,67 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.NotNull
- *  org.jetbrains.annotations.Nullable
- *  org.jetbrains.annotations.VisibleForTesting
- */
 package nexus.libs.kyori.adventure.internal.properties;
 
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.Files;
-import java.nio.file.LinkOption;
-import java.nio.file.OpenOption;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.Optional;
 import java.util.Properties;
 import java.util.function.Function;
-import nexus.libs.kyori.adventure.internal.properties.AdventureProperties$Property;
-import nexus.libs.kyori.adventure.internal.properties.AdventurePropertiesImpl$PropertyImpl;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.jetbrains.annotations.VisibleForTesting;
 
 final class AdventurePropertiesImpl {
-    private static final String FILESYSTEM_DIRECTORY_NAME = "config";
-    private static final String FILESYSTEM_FILE_NAME = "adventure.properties";
-    private static final Properties PROPERTIES = new Properties();
+   private static final String FILESYSTEM_DIRECTORY_NAME = "config";
+   private static final String FILESYSTEM_FILE_NAME = "adventure.properties";
+   private static final Properties PROPERTIES = new Properties();
 
-    private static void print(Throwable throwable) {
-        throwable.printStackTrace();
-    }
+   private static void print(Throwable var0) {
+      var0.printStackTrace();
+   }
 
-    private AdventurePropertiesImpl() {
-    }
+   private AdventurePropertiesImpl() {
+   }
 
-    @VisibleForTesting
-    @NotNull
-    static String systemPropertyName(String string) {
-        return String.join((CharSequence)".", "net", "kyori", "adventure", string);
-    }
+   @VisibleForTesting
+   @NotNull
+   static String systemPropertyName(String var0) {
+      return String.join(".", "net", "kyori", "adventure", var0);
+   }
 
-    static <T> AdventureProperties$Property<T> property(@NotNull String string, @NotNull Function<String, T> function, @Nullable T t2, boolean bl2) {
-        return new AdventurePropertiesImpl$PropertyImpl<T>(string, function, t2, bl2);
-    }
+   static <T> AdventureProperties$Property<T> property(@NotNull String var0, @NotNull Function<String, T> var1, @Nullable T var2, boolean var3) {
+      return new AdventurePropertiesImpl$PropertyImpl<>(var0, var1, (T)var2, var3);
+   }
 
-    static /* synthetic */ Properties access$000() {
-        return PROPERTIES;
-    }
+   static {
+      Path var0 = Optional.ofNullable(System.getProperty(systemPropertyName("config")))
+         .map(var0x -> Paths.get(var0x))
+         .orElseGet(() -> Paths.get("config", "adventure.properties"));
+      if (Files.isRegularFile(var0)) {
+         try {
+            InputStream var1 = Files.newInputStream(var0);
 
-    static {
-        Path path = Optional.ofNullable(System.getProperty(AdventurePropertiesImpl.systemPropertyName(FILESYSTEM_DIRECTORY_NAME))).map(string -> Paths.get(string, new String[0])).orElseGet(() -> Paths.get(FILESYSTEM_DIRECTORY_NAME, FILESYSTEM_FILE_NAME));
-        if (Files.isRegularFile(path, new LinkOption[0])) {
-            try (InputStream inputStream = Files.newInputStream(path, new OpenOption[0]);){
-                PROPERTIES.load(inputStream);
+            try {
+               PROPERTIES.load(var1);
+            } catch (Throwable var5) {
+               if (var1 != null) {
+                  try {
+                     var1.close();
+                  } catch (Throwable var4) {
+                     var5.addSuppressed(var4);
+                  }
+               }
+
+               throw var5;
             }
-            catch (IOException iOException) {
-                AdventurePropertiesImpl.print(iOException);
+
+            if (var1 != null) {
+               var1.close();
             }
-        }
-    }
+         } catch (IOException var6) {
+            print(var6);
+         }
+      }
+   }
 }
-

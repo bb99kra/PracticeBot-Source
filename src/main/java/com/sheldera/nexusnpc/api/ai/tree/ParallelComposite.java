@@ -1,31 +1,24 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.nexusnpc.api.ai.tree;
 
-import com.sheldera.nexusnpc.api.ai.tree.Behavior;
-import com.sheldera.nexusnpc.api.ai.tree.BehaviorStatus;
-import com.sheldera.nexusnpc.api.ai.tree.Composite;
 import java.util.Collection;
 
-public class ParallelComposite
-extends Composite {
-    public ParallelComposite(Collection<Behavior> collection) {
-        super(collection);
-    }
+public class ParallelComposite extends Composite {
+   public ParallelComposite(Collection<Behavior> var1) {
+      super(var1);
+   }
 
-    @Override
-    public BehaviorStatus run() {
-        if (this.ase.isEmpty()) {
-            return BehaviorStatus.SUCCESS;
-        }
-        this.jH();
-        return BehaviorStatus.RUNNING;
-    }
+   @Override
+   public BehaviorStatus run() {
+      if (this.ase.isEmpty()) {
+         return BehaviorStatus.SUCCESS;
+      } else {
+         this.jH();
+         return BehaviorStatus.RUNNING;
+      }
+   }
 
-    @Override
-    public boolean shouldExecute() {
-        return true;
-    }
+   @Override
+   public boolean shouldExecute() {
+      return true;
+   }
 }
-

@@ -1,51 +1,36 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
 
-import com.sheldera.practicebot.x.nN;
-
+// $VF: synthetic class
 class uB {
-    static final /* synthetic */ int[] dqf;
+   static {
+      try {
+         dqf[nN.NORMAL.ordinal()] = 1;
+      } catch (NoSuchFieldError var6) {
+      }
 
-    static {
-        dqf = new int[nN.values().length];
-        try {
-            uB.dqf[nN.NORMAL.ordinal()] = 1;
-        }
-        catch (NoSuchFieldError noSuchFieldError) {
-            // empty catch block
-        }
-        try {
-            uB.dqf[nN.CPVP.ordinal()] = 2;
-        }
-        catch (NoSuchFieldError noSuchFieldError) {
-            // empty catch block
-        }
-        try {
-            uB.dqf[nN.MACE.ordinal()] = 3;
-        }
-        catch (NoSuchFieldError noSuchFieldError) {
-            // empty catch block
-        }
-        try {
-            uB.dqf[nN.CART.ordinal()] = 4;
-        }
-        catch (NoSuchFieldError noSuchFieldError) {
-            // empty catch block
-        }
-        try {
-            uB.dqf[nN.UHC.ordinal()] = 5;
-        }
-        catch (NoSuchFieldError noSuchFieldError) {
-            // empty catch block
-        }
-        try {
-            uB.dqf[nN.DUMMY.ordinal()] = 6;
-        }
-        catch (NoSuchFieldError noSuchFieldError) {
-            // empty catch block
-        }
-    }
+      try {
+         dqf[nN.CPVP.ordinal()] = 2;
+      } catch (NoSuchFieldError var5) {
+      }
+
+      try {
+         dqf[nN.MACE.ordinal()] = 3;
+      } catch (NoSuchFieldError var4) {
+      }
+
+      try {
+         dqf[nN.CART.ordinal()] = 4;
+      } catch (NoSuchFieldError var3) {
+      }
+
+      try {
+         dqf[nN.UHC.ordinal()] = 5;
+      } catch (NoSuchFieldError var2) {
+      }
+
+      try {
+         dqf[nN.DUMMY.ordinal()] = 6;
+      } catch (NoSuchFieldError var1) {
+      }
+   }
 }
-

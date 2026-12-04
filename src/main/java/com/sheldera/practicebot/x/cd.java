@@ -1,47 +1,35 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
 
-import com.sheldera.practicebot.x.E;
-import com.sheldera.practicebot.x.bT;
-import com.sheldera.practicebot.x.bU;
-import com.sheldera.practicebot.x.cc;
+class cd<T> {
+   private final bU<T>[] jo;
+   private int size;
 
-class cd {
-    private final bU<T>[] jo = E.a(bU.class, 64);
-    private int size = 0;
-    final /* synthetic */ cc jp;
+   public cd(cc var1) {
+      this.jp = var1;
+      this.size = 0;
+      this.jo = (bU<T>[])E.a(bU.class, 64);
+   }
 
-    public cd(cc cc2) {
-        this.jp = cc2;
-    }
+   public boolean isEmpty() {
+      return this.size == 0;
+   }
 
-    public boolean isEmpty() {
-        return this.size == 0;
-    }
+   public bU<T> d(bT var1) {
+      bU var2 = this.jo[this.size++];
+      if (var2 == null) {
+         var2 = new bU(cc.a(this.jp), cc.b(this.jp));
+         this.jo[this.size - 1] = var2;
+      }
 
-    public bU<T> d(bT bT2) {
-        bU bU2;
-        if ((bU2 = this.jo[this.size++]) == null) {
-            bU2 = new bU(cc.a(this.jp), cc.b(this.jp));
-            this.jo[this.size - 1] = bU2;
-        }
-        bU2.b(bT2, cc.c(this.jp));
-        return bU2;
-    }
+      var2.b(var1, cc.c(this.jp));
+      return var2;
+   }
 
-    public bU<T> dp() {
-        return this.jo[this.size - 1];
-    }
+   public bU<T> dp() {
+      return this.jo[this.size - 1];
+   }
 
-    public bU<T> dq() {
-        return this.jo[--this.size];
-    }
-
-    static /* synthetic */ int a(cd cd2, int n2) {
-        cd2.size = n2;
-        return cd2.size;
-    }
+   public bU<T> dq() {
+      return this.jo[--this.size];
+   }
 }
-

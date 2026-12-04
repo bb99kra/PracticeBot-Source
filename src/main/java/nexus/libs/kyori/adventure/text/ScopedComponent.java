@@ -1,10 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.NotNull
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.kyori.adventure.text;
 
 import java.util.List;
@@ -12,9 +5,6 @@ import java.util.Map;
 import java.util.Set;
 import java.util.function.Consumer;
 import nexus.libs.kyori.adventure.key.Key;
-import nexus.libs.kyori.adventure.text.Component;
-import nexus.libs.kyori.adventure.text.ComponentBuilder;
-import nexus.libs.kyori.adventure.text.ComponentLike;
 import nexus.libs.kyori.adventure.text.event.ClickEvent;
 import nexus.libs.kyori.adventure.text.event.HoverEventSource;
 import nexus.libs.kyori.adventure.text.format.Style;
@@ -29,170 +19,186 @@ import nexus.libs.kyori.adventure.util.ARGBLike;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-public interface ScopedComponent<C extends Component>
-extends Component {
-    @NotNull
-    default public C asComponent() {
-        return (C)Component.super.asComponent();
-    }
+public interface ScopedComponent<C extends Component> extends Component {
+   @NotNull
+   @Override
+   default C asComponent() {
+      return (C)Component.super.asComponent();
+   }
 
-    @NotNull
-    public C children(@NotNull List<? extends ComponentLike> var1);
+   @NotNull
+   @Override
+   C children(@NotNull List<? extends ComponentLike> var1);
 
-    @NotNull
-    public C style(@NotNull Style var1);
+   @NotNull
+   @Override
+   C style(@NotNull Style var1);
 
-    @NotNull
-    default public C style(@NotNull Consumer<Style$Builder> consumer) {
-        return (C)Component.super.style(consumer);
-    }
+   @NotNull
+   @Override
+   default C style(@NotNull Consumer<Style$Builder> var1) {
+      return (C)Component.super.style(var1);
+   }
 
-    @NotNull
-    default public C style(Style$Builder style$Builder) {
-        return (C)Component.super.style(style$Builder);
-    }
+   @NotNull
+   @Override
+   default C style(Style$Builder var1) {
+      return (C)Component.super.style(var1);
+   }
 
-    @NotNull
-    default public C style(@NotNull Consumer<Style$Builder> consumer, Style$Merge$Strategy style$Merge$Strategy) {
-        return (C)Component.super.style(consumer, style$Merge$Strategy);
-    }
+   @NotNull
+   @Override
+   default C style(@NotNull Consumer<Style$Builder> var1, Style$Merge$Strategy var2) {
+      return (C)Component.super.style(var1, var2);
+   }
 
-    @NotNull
-    default public C mergeStyle(@NotNull Component component) {
-        return (C)Component.super.mergeStyle(component);
-    }
+   @NotNull
+   @Override
+   default C mergeStyle(@NotNull Component var1) {
+      return (C)Component.super.mergeStyle(var1);
+   }
 
-    @NotNull
-    default public C mergeStyle(@NotNull Component component, Style$Merge ... style$MergeArray) {
-        return (C)Component.super.mergeStyle(component, style$MergeArray);
-    }
+   @NotNull
+   @Override
+   default C mergeStyle(@NotNull Component var1, Style$Merge... var2) {
+      return (C)Component.super.mergeStyle(var1, var2);
+   }
 
-    @NotNull
-    default public C append(@NotNull Component component) {
-        return (C)Component.super.append(component);
-    }
+   @NotNull
+   @Override
+   default C append(@NotNull Component var1) {
+      return (C)Component.super.append(var1);
+   }
 
-    @NotNull
-    default public C append(@NotNull ComponentLike componentLike) {
-        return (C)Component.super.append(componentLike);
-    }
+   @NotNull
+   @Override
+   default C append(@NotNull ComponentLike var1) {
+      return (C)Component.super.append(var1);
+   }
 
-    @NotNull
-    default public C append(@NotNull ComponentBuilder<?, ?> componentBuilder) {
-        return (C)Component.super.append(componentBuilder);
-    }
+   @NotNull
+   @Override
+   default C append(@NotNull ComponentBuilder<?, ?> var1) {
+      return (C)Component.super.append(var1);
+   }
 
-    @NotNull
-    default public C append(@NotNull List<? extends ComponentLike> list) {
-        return (C)Component.super.append(list);
-    }
+   @NotNull
+   @Override
+   default C append(@NotNull List<? extends ComponentLike> var1) {
+      return (C)Component.super.append(var1);
+   }
 
-    @NotNull
-    default public C append(ComponentLike ... componentLikeArray) {
-        return (C)Component.super.append(componentLikeArray);
-    }
+   @NotNull
+   @Override
+   default C append(@NotNull ComponentLike... var1) {
+      return (C)Component.super.append(var1);
+   }
 
-    @NotNull
-    default public C appendNewline() {
-        return (C)Component.super.appendNewline();
-    }
+   @NotNull
+   @Override
+   default C appendNewline() {
+      return (C)Component.super.appendNewline();
+   }
 
-    @NotNull
-    default public C appendSpace() {
-        return (C)Component.super.appendSpace();
-    }
+   @NotNull
+   @Override
+   default C appendSpace() {
+      return (C)Component.super.appendSpace();
+   }
 
-    @NotNull
-    default public C applyFallbackStyle(StyleBuilderApplicable ... styleBuilderApplicableArray) {
-        return (C)Component.super.applyFallbackStyle(styleBuilderApplicableArray);
-    }
+   @NotNull
+   @Override
+   default C applyFallbackStyle(@NotNull StyleBuilderApplicable... var1) {
+      return (C)Component.super.applyFallbackStyle(var1);
+   }
 
-    @NotNull
-    default public C applyFallbackStyle(@NotNull Style style) {
-        return (C)Component.super.applyFallbackStyle(style);
-    }
+   @NotNull
+   @Override
+   default C applyFallbackStyle(@NotNull Style var1) {
+      return (C)Component.super.applyFallbackStyle(var1);
+   }
 
-    @NotNull
-    default public C mergeStyle(@NotNull Component component, @NotNull Set<Style$Merge> set) {
-        return (C)Component.super.mergeStyle(component, set);
-    }
+   @NotNull
+   @Override
+   default C mergeStyle(@NotNull Component var1, @NotNull Set<Style$Merge> var2) {
+      return (C)Component.super.mergeStyle(var1, var2);
+   }
 
-    @Override
-    @NotNull
-    default public C color(@Nullable TextColor textColor) {
-        return (C)Component.super.color(textColor);
-    }
+   @NotNull
+   @Override
+   default C color(@Nullable TextColor var1) {
+      return (C)Component.super.color(var1);
+   }
 
-    @Override
-    @NotNull
-    default public C colorIfAbsent(@Nullable TextColor textColor) {
-        return (C)Component.super.colorIfAbsent(textColor);
-    }
+   @NotNull
+   @Override
+   default C colorIfAbsent(@Nullable TextColor var1) {
+      return (C)Component.super.colorIfAbsent(var1);
+   }
 
-    @Override
-    @NotNull
-    default public C shadowColor(@Nullable ARGBLike aRGBLike) {
-        return (C)Component.super.shadowColor(aRGBLike);
-    }
+   @NotNull
+   @Override
+   default C shadowColor(@Nullable ARGBLike var1) {
+      return (C)Component.super.shadowColor(var1);
+   }
 
-    @Override
-    @NotNull
-    default public C shadowColorIfAbsent(@Nullable ARGBLike aRGBLike) {
-        return (C)Component.super.shadowColorIfAbsent(aRGBLike);
-    }
+   @NotNull
+   @Override
+   default C shadowColorIfAbsent(@Nullable ARGBLike var1) {
+      return (C)Component.super.shadowColorIfAbsent(var1);
+   }
 
-    @Override
-    @NotNull
-    default public C decorate(@NotNull TextDecoration textDecoration) {
-        return (C)Component.super.decorate(textDecoration);
-    }
+   @NotNull
+   @Override
+   default C decorate(@NotNull TextDecoration var1) {
+      return (C)Component.super.decorate(var1);
+   }
 
-    @Override
-    @NotNull
-    default public C decoration(@NotNull TextDecoration textDecoration, boolean bl2) {
-        return (C)Component.super.decoration(textDecoration, bl2);
-    }
+   @NotNull
+   @Override
+   default C decoration(@NotNull TextDecoration var1, boolean var2) {
+      return (C)Component.super.decoration(var1, var2);
+   }
 
-    @Override
-    @NotNull
-    default public C decoration(@NotNull TextDecoration textDecoration, TextDecoration$State textDecoration$State) {
-        return (C)Component.super.decoration(textDecoration, textDecoration$State);
-    }
+   @NotNull
+   @Override
+   default C decoration(@NotNull TextDecoration var1, TextDecoration$State var2) {
+      return (C)Component.super.decoration(var1, var2);
+   }
 
-    @Override
-    @NotNull
-    default public C decorationIfAbsent(@NotNull TextDecoration textDecoration, TextDecoration$State textDecoration$State) {
-        return (C)Component.super.decorationIfAbsent(textDecoration, textDecoration$State);
-    }
+   @NotNull
+   @Override
+   default C decorationIfAbsent(@NotNull TextDecoration var1, TextDecoration$State var2) {
+      return (C)Component.super.decorationIfAbsent(var1, var2);
+   }
 
-    @Override
-    @NotNull
-    default public C decorations(@NotNull Map<TextDecoration, TextDecoration$State> map) {
-        return (C)Component.super.decorations((Map)map);
-    }
+   @NotNull
+   @Override
+   default C decorations(@NotNull Map<TextDecoration, TextDecoration$State> var1) {
+      return (C)Component.super.decorations(var1);
+   }
 
-    @Override
-    @NotNull
-    default public C clickEvent(@Nullable ClickEvent clickEvent) {
-        return (C)Component.super.clickEvent(clickEvent);
-    }
+   @NotNull
+   @Override
+   default C clickEvent(@Nullable ClickEvent var1) {
+      return (C)Component.super.clickEvent(var1);
+   }
 
-    @Override
-    @NotNull
-    default public C hoverEvent(@Nullable HoverEventSource<?> hoverEventSource) {
-        return (C)Component.super.hoverEvent((HoverEventSource)hoverEventSource);
-    }
+   @NotNull
+   @Override
+   default C hoverEvent(@Nullable HoverEventSource<?> var1) {
+      return (C)Component.super.hoverEvent(var1);
+   }
 
-    @Override
-    @NotNull
-    default public C insertion(@Nullable String string) {
-        return (C)Component.super.insertion(string);
-    }
+   @NotNull
+   @Override
+   default C insertion(@Nullable String var1) {
+      return (C)Component.super.insertion(var1);
+   }
 
-    @Override
-    @NotNull
-    default public C font(@Nullable Key key) {
-        return (C)Component.super.font(key);
-    }
+   @NotNull
+   @Override
+   default C font(@Nullable Key var1) {
+      return (C)Component.super.font(var1);
+   }
 }
-

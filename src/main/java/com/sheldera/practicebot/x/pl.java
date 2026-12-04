@@ -1,63 +1,46 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
 
-import com.sheldera.practicebot.x.pO;
-
+// $VF: synthetic class
 class pl {
-    static final /* synthetic */ int[] cDQ;
+   static {
+      try {
+         cDQ[pO.PRE_CART.ordinal()] = 1;
+      } catch (NoSuchFieldError var8) {
+      }
 
-    static {
-        cDQ = new int[pO.values().length];
-        try {
-            pl.cDQ[pO.PRE_CART.ordinal()] = 1;
-        }
-        catch (NoSuchFieldError noSuchFieldError) {
-            // empty catch block
-        }
-        try {
-            pl.cDQ[pO.PRE_RAIL.ordinal()] = 2;
-        }
-        catch (NoSuchFieldError noSuchFieldError) {
-            // empty catch block
-        }
-        try {
-            pl.cDQ[pO.INSTA.ordinal()] = 3;
-        }
-        catch (NoSuchFieldError noSuchFieldError) {
-            // empty catch block
-        }
-        try {
-            pl.cDQ[pO.XBOW.ordinal()] = 4;
-        }
-        catch (NoSuchFieldError noSuchFieldError) {
-            // empty catch block
-        }
-        try {
-            pl.cDQ[pO.PEARL_CART.ordinal()] = 5;
-        }
-        catch (NoSuchFieldError noSuchFieldError) {
-            // empty catch block
-        }
-        try {
-            pl.cDQ[pO.BLOCK_CART.ordinal()] = 6;
-        }
-        catch (NoSuchFieldError noSuchFieldError) {
-            // empty catch block
-        }
-        try {
-            pl.cDQ[pO.LEDGE.ordinal()] = 7;
-        }
-        catch (NoSuchFieldError noSuchFieldError) {
-            // empty catch block
-        }
-        try {
-            pl.cDQ[pO.CHAIN.ordinal()] = 8;
-        }
-        catch (NoSuchFieldError noSuchFieldError) {
-            // empty catch block
-        }
-    }
+      try {
+         cDQ[pO.PRE_RAIL.ordinal()] = 2;
+      } catch (NoSuchFieldError var7) {
+      }
+
+      try {
+         cDQ[pO.INSTA.ordinal()] = 3;
+      } catch (NoSuchFieldError var6) {
+      }
+
+      try {
+         cDQ[pO.XBOW.ordinal()] = 4;
+      } catch (NoSuchFieldError var5) {
+      }
+
+      try {
+         cDQ[pO.PEARL_CART.ordinal()] = 5;
+      } catch (NoSuchFieldError var4) {
+      }
+
+      try {
+         cDQ[pO.BLOCK_CART.ordinal()] = 6;
+      } catch (NoSuchFieldError var3) {
+      }
+
+      try {
+         cDQ[pO.LEDGE.ordinal()] = 7;
+      } catch (NoSuchFieldError var2) {
+      }
+
+      try {
+         cDQ[pO.CHAIN.ordinal()] = 8;
+      } catch (NoSuchFieldError var1) {
+      }
+   }
 }
-

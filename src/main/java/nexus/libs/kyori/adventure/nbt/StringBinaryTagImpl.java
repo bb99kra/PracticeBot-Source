@@ -1,56 +1,48 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.Debug$Renderer
- *  org.jetbrains.annotations.NotNull
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.kyori.adventure.nbt;
 
 import java.util.stream.Stream;
-import nexus.libs.kyori.adventure.nbt.AbstractBinaryTag;
-import nexus.libs.kyori.adventure.nbt.StringBinaryTag;
 import nexus.libs.kyori.examination.ExaminableProperty;
-import org.jetbrains.annotations.Debug;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import org.jetbrains.annotations.Debug.Renderer;
 
-@Debug.Renderer(text="\"\\\"\" + this.value + \"\\\"\"", hasChildren="false")
-final class StringBinaryTagImpl
-extends AbstractBinaryTag
-implements StringBinaryTag {
-    private final String value;
+@Renderer(
+   text = "\"\\\"\" + this.value + \"\\\"\"",
+   hasChildren = "false"
+)
+final class StringBinaryTagImpl extends AbstractBinaryTag implements StringBinaryTag {
+   private final String value;
 
-    StringBinaryTagImpl(String string) {
-        this.value = string;
-    }
+   StringBinaryTagImpl(String var1) {
+      this.value = var1;
+   }
 
-    @Override
-    @NotNull
-    public String value() {
-        return this.value;
-    }
+   @NotNull
+   @Override
+   public String value() {
+      return this.value;
+   }
 
-    public boolean equals(@Nullable Object object) {
-        if (this == object) {
-            return true;
-        }
-        if (object == null || this.getClass() != object.getClass()) {
-            return false;
-        }
-        StringBinaryTagImpl stringBinaryTagImpl = (StringBinaryTagImpl)object;
-        return this.value.equals(stringBinaryTagImpl.value);
-    }
+   @Override
+   public boolean equals(@Nullable Object var1) {
+      if (this == var1) {
+         return true;
+      } else if (var1 != null && this.getClass() == var1.getClass()) {
+         StringBinaryTagImpl var2 = (StringBinaryTagImpl)var1;
+         return this.value.equals(var2.value);
+      } else {
+         return false;
+      }
+   }
 
-    public int hashCode() {
-        return this.value.hashCode();
-    }
+   @Override
+   public int hashCode() {
+      return this.value.hashCode();
+   }
 
-    @Override
-    @NotNull
-    public Stream<? extends ExaminableProperty> examinableProperties() {
-        return Stream.of(ExaminableProperty.of("value", this.value));
-    }
+   @NotNull
+   @Override
+   public Stream<? extends ExaminableProperty> examinableProperties() {
+      return Stream.of(ExaminableProperty.of("value", this.value));
+   }
 }
-

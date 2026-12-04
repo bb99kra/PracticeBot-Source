@@ -1,49 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  io.papermc.paper.threadedregions.scheduler.ScheduledTask
- *  org.bukkit.Bukkit
- *  org.bukkit.Location
- *  org.bukkit.Material
- *  org.bukkit.World
- *  org.bukkit.block.Block
- *  org.bukkit.command.Command
- *  org.bukkit.command.CommandExecutor
- *  org.bukkit.command.CommandSender
- *  org.bukkit.command.TabCompleter
- *  org.bukkit.entity.Entity
- *  org.bukkit.entity.Player
- *  org.bukkit.event.EventHandler
- *  org.bukkit.event.EventPriority
- *  org.bukkit.event.Listener
- *  org.bukkit.event.player.PlayerCommandSendEvent
- *  org.bukkit.plugin.Plugin
- *  org.bukkit.util.BoundingBox
- */
 package com.sheldera.practicebot.x;
 
 import com.sheldera.practicebot.PracticeBotPlugin;
-import com.sheldera.practicebot.x.nN;
-import com.sheldera.practicebot.x.nY;
-import com.sheldera.practicebot.x.oi;
-import com.sheldera.practicebot.x.oj;
-import com.sheldera.practicebot.x.om;
-import com.sheldera.practicebot.x.op;
-import com.sheldera.practicebot.x.qB;
-import com.sheldera.practicebot.x.qF;
-import com.sheldera.practicebot.x.qI;
-import com.sheldera.practicebot.x.qJ;
-import com.sheldera.practicebot.x.qN;
-import com.sheldera.practicebot.x.qO;
-import com.sheldera.practicebot.x.qs;
-import com.sheldera.practicebot.x.qy;
-import com.sheldera.practicebot.x.uH;
-import com.sheldera.practicebot.x.uJ;
-import com.sheldera.practicebot.x.uR;
-import com.sheldera.practicebot.x.uT;
-import com.sheldera.practicebot.x.uU;
-import com.sheldera.practicebot.x.ud;
 import io.papermc.paper.threadedregions.scheduler.ScheduledTask;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -56,6 +13,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
+import java.util.Map.Entry;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.stream.Collectors;
 import org.bukkit.Bukkit;
@@ -67,7 +25,6 @@ import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.TabCompleter;
-import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -76,1196 +33,1417 @@ import org.bukkit.event.player.PlayerCommandSendEvent;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.util.BoundingBox;
 
-public class qH
-implements CommandExecutor,
-TabCompleter,
-Listener {
-    private static final String cKh = "practicebot.admin";
-    private static final String cKi = "practicebot.admin.license";
-    private static final String cKj = "practicebot.admin.status";
-    private static final String cKk = "practicebot.admin.trim";
-    private static final String cKl = "practicebot.admin.egui";
-    private static final String cKm = "practicebot.admin.config";
-    private static final String cKn = "practicebot.admin.bot";
-    private static final String cKo = "practicebot.admin.reload";
-    private static final String cKp = "practicebot.admin.cleanup";
-    private static final String cKq = "practicebot.admin.stats";
-    private static final String cKr = "practicebot.admin.template.spawn";
-    private static final String cKs = "practicebot.admin.despawn";
-    private static final String cKt = "practicebot.admin.template.create";
-    private static final String cKu = "practicebot.admin.template.edit";
-    private static final String cKv = "practicebot.admin.template.cancel";
-    private static final String cKw = "practicebot.admin.template.delete";
-    private static final String cKx = "practicebot.admin.template.list";
-    private static final String cKy = "practicebot.admin.template.info";
-    private static final String cKz = "practicebot.admin.template.clone";
-    private static final String cKA = "practicebot.admin.template.validate";
-    private static final String cKB = "practicebot.admin.template.despawn";
-    private static final int cKC = 8;
-    private static final int cKD = 48;
-    private static final int cKE = 8;
-    private static final long cKF = 30000L;
-    private static final int[] cKG = new int[]{0, 1, -1, 2, -2, 3, -3, 4, -4};
-    private final PracticeBotPlugin cKH;
-    private final qB cKI;
-    private final qs cKJ;
-    private final qF cKK;
-    private final qy cKL;
-    private final Map<UUID, UUID> cKM = new ConcurrentHashMap<UUID, UUID>();
+public class qH implements CommandExecutor, TabCompleter, Listener {
+   private static final String cKh = "practicebot.admin";
+   private static final String cKi = "practicebot.admin.license";
+   private static final String cKj = "practicebot.admin.status";
+   private static final String cKk = "practicebot.admin.trim";
+   private static final String cKl = "practicebot.admin.egui";
+   private static final String cKm = "practicebot.admin.config";
+   private static final String cKn = "practicebot.admin.bot";
+   private static final String cKo = "practicebot.admin.reload";
+   private static final String cKp = "practicebot.admin.cleanup";
+   private static final String cKq = "practicebot.admin.stats";
+   private static final String cKr = "practicebot.admin.template.spawn";
+   private static final String cKs = "practicebot.admin.despawn";
+   private static final String cKt = "practicebot.admin.template.create";
+   private static final String cKu = "practicebot.admin.template.edit";
+   private static final String cKv = "practicebot.admin.template.cancel";
+   private static final String cKw = "practicebot.admin.template.delete";
+   private static final String cKx = "practicebot.admin.template.list";
+   private static final String cKy = "practicebot.admin.template.info";
+   private static final String cKz = "practicebot.admin.template.clone";
+   private static final String cKA = "practicebot.admin.template.validate";
+   private static final String cKB = "practicebot.admin.template.despawn";
+   private static final int cKC = 8;
+   private static final int cKD = 48;
+   private static final int cKE = 8;
+   private static final long cKF = 30000L;
+   private static final int[] cKG = new int[]{0, 1, -1, 2, -2, 3, -3, 4, -4};
+   private final PracticeBotPlugin cKH;
+   private final qB cKI;
+   private final qs cKJ;
+   private final qF cKK;
+   private final qy cKL;
+   private final Map<UUID, UUID> cKM = new ConcurrentHashMap<>();
 
-    public qH(PracticeBotPlugin practiceBotPlugin) {
-        this.cKH = practiceBotPlugin;
-        this.cKI = new qB(practiceBotPlugin.Bs());
-        this.cKJ = new qs(practiceBotPlugin);
-        this.cKK = new qF(practiceBotPlugin);
-        this.cKL = new qy(practiceBotPlugin);
-    }
+   public qH(PracticeBotPlugin var1) {
+      this.cKH = var1;
+      this.cKI = new qB(var1.Bs());
+      this.cKJ = new qs(var1);
+      this.cKK = new qF(var1);
+      this.cKL = new qy(var1);
+   }
 
-    public boolean onCommand(CommandSender commandSender, Command command, String string, String[] stringArray) {
-        if (!this.ag(commandSender)) {
-            commandSender.sendMessage(nY.cK("no-permission"));
+   @Override
+   public boolean onCommand(CommandSender var1, Command var2, String var3, String[] var4) {
+      if (!this.ag(var1)) {
+         var1.sendMessage(nY.cK("no-permission"));
+         return true;
+      } else if (var4.length == 0) {
+         return !this.cKH.Bf() ? this.af(var1, new String[]{"license"}) : this.ad(var1);
+      } else {
+         String var5 = var4[0].toLowerCase(Locale.ROOT);
+         if (var5.equals("license")) {
+            return this.af(var1, var4);
+         } else if (var5.equals("status")) {
+            return this.ag(var1, var4);
+         } else if (!this.cKH.Bf()) {
+            var1.sendMessage(this.cKH.Bo());
             return true;
-        }
-        if (stringArray.length == 0) {
-            if (!this.cKH.Bf()) {
-                return this.af(commandSender, new String[]{"license"});
-            }
-            return this.ad(commandSender);
-        }
-        String string2 = stringArray[0].toLowerCase(Locale.ROOT);
-        if (string2.equals("license")) {
-            return this.af(commandSender, stringArray);
-        }
-        if (string2.equals("status")) {
-            return this.ag(commandSender, stringArray);
-        }
-        if (!this.cKH.Bf()) {
-            commandSender.sendMessage(this.cKH.Bo());
-            return true;
-        }
-        return switch (string2) {
-            case "help" -> this.ad(commandSender);
-            case "trim", "inventory" -> this.a(commandSender, this::k1);
-            case "egui" -> this.a(commandSender, this::l0);
-            case "config" -> this.ah(commandSender, stringArray);
-            case "bot" -> this.ai(commandSender, stringArray);
-            case "stats" -> this.aj(commandSender, stringArray);
-            case "cleanup" -> this.ak(commandSender, stringArray);
-            case "reload" -> this.al(commandSender, stringArray);
-            case "template" -> this.am(commandSender, stringArray);
-            case "despawn" -> this.au(commandSender, stringArray);
-            default -> {
-                commandSender.sendMessage(nY.cK("invalid-usage.practicebot-admin"));
-                yield true;
-            }
-        };
-    }
+         } else {
+            return switch (var5) {
+               case "help" -> this.ad(var1);
+               case "trim", "inventory" -> this.a(var1, this::k1);
+               case "egui" -> this.a(var1, this::l0);
+               case "config" -> this.ah(var1, var4);
+               case "bot" -> this.ai(var1, var4);
+               case "stats" -> this.aj(var1, var4);
+               case "cleanup" -> this.ak(var1, var4);
+               case "reload" -> this.al(var1, var4);
+               case "template" -> this.am(var1, var4);
+               case "despawn" -> this.au(var1, var4);
+               default -> {
+                  var1.sendMessage(nY.cK("invalid-usage.practicebot-admin"));
+                  yield true;
+               }
+            };
+         }
+      }
+   }
 
-    private boolean af(CommandSender commandSender, String[] stringArray) {
-        if (!this.r(commandSender, cKi)) {
-            commandSender.sendMessage(nY.cK("no-permission"));
+   private boolean af(CommandSender var1, String[] var2) {
+      if (!this.r(var1, "practicebot.admin.license")) {
+         var1.sendMessage(nY.cK("no-permission"));
+         return true;
+      } else if (var2.length == 1) {
+         String var5 = this.cKH.Bf() ? "&aVALID" : "&cLOCKED";
+         String var4 = this.cKH.Bm() != null ? this.cKH.Bm().zU() : "not_initialized";
+         var1.sendMessage(nY.d("license-status", "{status}", var5, "{last}", var4));
+         var1.sendMessage(nY.cK("license-usage"));
+         return true;
+      } else {
+         String var3 = var2[1].toLowerCase(Locale.ROOT);
+         if (var3.equals("status")) {
+            return this.af(var1, new String[]{"license"});
+         } else if (var3.equals("refresh")) {
+            this.cKH.Bm().r(var1);
             return true;
-        }
-        if (stringArray.length == 1) {
-            String string = this.cKH.Bf() ? "&aVALID" : "&cLOCKED";
-            String string2 = this.cKH.Bm() != null ? this.cKH.Bm().zU() : "not_initialized";
-            commandSender.sendMessage(nY.d("license-status", "{status}", string, "{last}", string2));
-            commandSender.sendMessage(nY.cK("license-usage"));
-            return true;
-        }
-        String string = stringArray[1].toLowerCase(Locale.ROOT);
-        if (string.equals("status")) {
-            return this.af(commandSender, new String[]{"license"});
-        }
-        if (string.equals("refresh")) {
-            this.cKH.Bm().r(commandSender);
-            return true;
-        }
-        if (string.equals("set")) {
-            if (stringArray.length != 3) {
-                commandSender.sendMessage(nY.cK("invalid-usage.license-set"));
-                return true;
-            }
-            this.cKH.Bm().j(commandSender, stringArray[2]);
-            return true;
-        }
-        if (string.equals("request")) {
-            if (stringArray.length != 2) {
-                commandSender.sendMessage(nY.cK("invalid-usage.license"));
-                return true;
-            }
-            this.cKH.Bm().s(commandSender);
-            return true;
-        }
-        if (string.equals("import")) {
-            if (stringArray.length != 3) {
-                commandSender.sendMessage(nY.cK("invalid-usage.license-import"));
-                return true;
-            }
-            this.cKH.Bm().k(commandSender, stringArray[2]);
-            return true;
-        }
-        commandSender.sendMessage(nY.cK("invalid-usage.license"));
-        return true;
-    }
-
-    private boolean ag(CommandSender commandSender, String[] stringArray) {
-        if (!this.r(commandSender, cKj)) {
-            commandSender.sendMessage(nY.cK("no-permission"));
-            return true;
-        }
-        if (stringArray.length != 1) {
-            commandSender.sendMessage(nY.cK("invalid-usage.status-admin"));
-            return true;
-        }
-        oj oj2 = this.cKH.BE() == null ? new oj(0, 0, 0, 0, Map.of(), Map.of()) : this.cKH.BE().Cq();
-        String string2 = this.cKH.Bm() == null ? "not initialized" : this.cKH.Bm().zU();
-        boolean bl2 = Bukkit.getPluginManager().isPluginEnabled("PlaceholderAPI");
-        boolean bl3 = Arrays.stream(Bukkit.getPluginManager().getPlugins()).map(Plugin::getName).map(string -> string.replaceAll("[^A-Za-z0-9]", "").toLowerCase(Locale.ROOT)).anyMatch(string -> string.contains("angleguard"));
-        String string3 = this.cKH.BD() != null && this.cKH.BD().Og() ? "Folia / " + Bukkit.getName() : Bukkit.getName();
-        commandSender.sendMessage(nY.cK("status-admin.header"));
-        commandSender.sendMessage(nY.e("status-admin.plugin", "{version}", this.cKH.getDescription().getVersion(), "{platform}", string3, "{server}", Bukkit.getMinecraftVersion()));
-        commandSender.sendMessage(nY.e("status-admin.license", "{status}", this.cKH.Bf() ? "VALID" : "LOCKED", "{last}", string2));
-        commandSender.sendMessage(nY.e("status-admin.engine", "{status}", this.cKH.Br() ? "READY" : "NOT READY", "{debug}", this.cKH.Bq() ? "ON" : "OFF"));
-        commandSender.sendMessage(nY.e("status-admin.hooks", "{papi}", bl2 ? "ON" : "OFF", "{anticheat}", bl3 ? "ON" : "OFF"));
-        commandSender.sendMessage(nY.e("status-admin.runtime", "{active}", String.valueOf(oj2.CC()), "{controllers}", String.valueOf(oj2.CD()), "{pending}", String.valueOf(oj2.CE()), "{previews}", String.valueOf(oj2.CF())));
-        commandSender.sendMessage(nY.e("status-admin.types", "{types}", this.a(oj2)));
-        commandSender.sendMessage(nY.e("status-admin.data", "{templates}", String.valueOf(this.cKH.BJ() == null ? 0 : this.cKH.BJ().Qy().size()), "{players}", String.valueOf(this.cKH.BK() == null ? 0 : this.cKH.BK().Ot()), "{counters}", String.valueOf(this.cKH.BK() == null ? 0 : this.cKH.BK().Ou())));
-        return true;
-    }
-
-    private String a(oj oj2) {
-        if (oj2.CG().isEmpty()) {
-            return "none";
-        }
-        return oj2.CG().entrySet().stream().sorted(Map.Entry.comparingByKey()).map(entry -> ((nN)((Object)((Object)entry.getKey()))).name() + "=" + String.valueOf(entry.getValue())).collect(Collectors.joining(", "));
-    }
-
-    private boolean ad(CommandSender commandSender) {
-        commandSender.sendMessage(nY.cL("help.admin-header"));
-        for (String string : nY.cM("help.admin-commands")) {
-            commandSender.sendMessage(string);
-        }
-        commandSender.sendMessage(nY.cL("help.footer"));
-        return true;
-    }
-
-    private boolean k1(Player player) {
-        if (!this.r((CommandSender)player, cKk)) {
-            player.sendMessage(nY.cK("no-permission"));
-            return true;
-        }
-        this.cKH.BH().aM(player);
-        return true;
-    }
-
-    private boolean l0(Player player) {
-        if (!this.r((CommandSender)player, cKl)) {
-            player.sendMessage(nY.cK("no-permission"));
-            return true;
-        }
-        this.cKH.Bu().aC(player);
-        return true;
-    }
-
-    private boolean ah(CommandSender commandSender, String[] stringArray) {
-        if (!this.r(commandSender, cKm)) {
-            commandSender.sendMessage(nY.cK("no-permission"));
-            return true;
-        }
-        return this.cKI.f(commandSender, stringArray);
-    }
-
-    private boolean ai(CommandSender commandSender, String[] stringArray) {
-        if (!this.r(commandSender, cKn)) {
-            commandSender.sendMessage(nY.cK("no-permission"));
-            return true;
-        }
-        return this.cKJ.f(commandSender, stringArray);
-    }
-
-    private boolean aj(CommandSender commandSender, String[] stringArray) {
-        if (!this.r(commandSender, cKq)) {
-            commandSender.sendMessage(nY.cK("no-permission"));
-            return true;
-        }
-        return this.cKK.f(commandSender, stringArray);
-    }
-
-    private boolean ak(CommandSender commandSender, String[] stringArray) {
-        if (!this.r(commandSender, cKp)) {
-            commandSender.sendMessage(nY.cK("no-permission"));
-            return true;
-        }
-        return this.cKL.f(commandSender, stringArray);
-    }
-
-    private boolean al(CommandSender commandSender, String[] stringArray) {
-        if (!this.r(commandSender, cKo)) {
-            commandSender.sendMessage(nY.cK("no-permission"));
-            return true;
-        }
-        if (stringArray.length > 2) {
-            commandSender.sendMessage(nY.cK("invalid-usage.reload-admin"));
-            return true;
-        }
-        String string = stringArray.length == 2 ? stringArray[1].toLowerCase(Locale.ROOT) : "all";
-        try {
-            switch (string) {
-                case "config": {
-                    this.cKH.Bs().rJ();
-                    break;
-                }
-                case "guis": {
-                    this.cKH.Bt().LN();
-                    break;
-                }
-                case "templates": {
-                    this.cKH.BJ().rJ();
-                    break;
-                }
-                case "messages": {
-                    nY.hs();
-                    break;
-                }
-                case "all": {
-                    this.cKH.Bs().rJ();
-                    nY.hs();
-                    this.cKH.Bt().LN();
-                    this.cKH.Bc();
-                    this.cKH.BJ().rJ();
-                    break;
-                }
-                default: {
-                    commandSender.sendMessage(nY.cK("invalid-usage.reload-admin"));
-                    return true;
-                }
-            }
-        }
-        catch (RuntimeException runtimeException) {
-            this.cKH.getLogger().warning("Admin reload failed for '" + string + "': " + runtimeException.getMessage());
-            commandSender.sendMessage(nY.d("reload-admin.failed", "{target}", string, "{error}", runtimeException.getClass().getSimpleName()));
-            return true;
-        }
-        commandSender.sendMessage(nY.d("reload-admin.success", "{target}", string));
-        return true;
-    }
-
-    private boolean am(CommandSender commandSender, String[] stringArray) {
-        String string;
-        if (stringArray.length < 2) {
-            commandSender.sendMessage(nY.cK("invalid-usage.template"));
-            return true;
-        }
-        return switch (string = stringArray[1].toLowerCase(Locale.ROOT)) {
-            case "list" -> this.an(commandSender, stringArray);
-            case "info" -> this.ao(commandSender, stringArray);
-            case "create" -> this.a(commandSender, (Player player) -> this.a(player, stringArray));
-            case "edit" -> this.a(commandSender, (Player player) -> this.b(player, stringArray));
-            case "cancel" -> this.a(commandSender, (Player player) -> this.c(player, stringArray));
-            case "delete" -> this.as(commandSender, stringArray);
-            case "clone" -> this.ap(commandSender, stringArray);
-            case "validate" -> this.aq(commandSender, stringArray);
-            case "despawn" -> this.ar(commandSender, stringArray);
-            case "spawn" -> this.at(commandSender, stringArray);
-            default -> {
-                commandSender.sendMessage(nY.cK("invalid-usage.template"));
-                yield true;
-            }
-        };
-    }
-
-    private boolean an(CommandSender commandSender, String[] stringArray) {
-        if (!this.r(commandSender, cKx)) {
-            commandSender.sendMessage(nY.cK("no-permission"));
-            return true;
-        }
-        if (stringArray.length < 2 || stringArray.length > 3) {
-            commandSender.sendMessage(nY.cK("invalid-usage.template-list"));
-            return true;
-        }
-        Integer n2 = stringArray.length == 3 ? this.dF(stringArray[2]) : 1;
-        if (n2 == null) {
-            commandSender.sendMessage(nY.cK("invalid-usage.template-list"));
-            return true;
-        }
-        List list = this.cKH.BJ().Qy().stream().sorted().toList();
-        int n3 = 8;
-        int n4 = Math.max(1, (list.size() + n3 - 1) / n3);
-        int n5 = Math.min(n2, n4);
-        int n6 = Math.min((n5 - 1) * n3, list.size());
-        int n7 = Math.min(n6 + n3, list.size());
-        commandSender.sendMessage(nY.d("template-admin.list-header", "{page}", String.valueOf(n5), "{pages}", String.valueOf(n4), "{total}", String.valueOf(list.size())));
-        if (list.isEmpty()) {
-            commandSender.sendMessage(nY.cL("template-admin.none"));
-        } else {
-            for (String string : list.subList(n6, n7)) {
-                uH uH2 = this.cKH.BJ().eS(string);
-                commandSender.sendMessage(nY.e("template-admin.list-entry", "{key}", string, "{type}", uH2 == null ? "INVALID" : uH2.tp().name(), "{display}", uH2 == null ? "-" : uH2.iA()));
-            }
-        }
-        return true;
-    }
-
-    private boolean ao(CommandSender commandSender, String[] stringArray) {
-        if (!this.r(commandSender, cKy)) {
-            commandSender.sendMessage(nY.cK("no-permission"));
-            return true;
-        }
-        if (stringArray.length != 3) {
-            commandSender.sendMessage(nY.cK("invalid-usage.template-info"));
-            return true;
-        }
-        uH uH2 = this.cKH.BJ().eS(stringArray[2]);
-        if (uH2 == null) {
-            commandSender.sendMessage(nY.d("errors.template-not-found", "{template}", stringArray[2]));
-            return true;
-        }
-        commandSender.sendMessage(nY.d("template-admin.info-header", "{key}", uH2.getKey()));
-        commandSender.sendMessage(nY.e("template-admin.info-identity", "{name}", uH2.jx(), "{display}", uH2.iA(), "{type}", uH2.tp().name()));
-        commandSender.sendMessage(nY.e("template-admin.info-lifecycle", "{target}", uH2.OI().name(), "{death}", uH2.OJ().name(), "{kill}", uH2.OK().name(), "{respawn}", this.bm(uH2.OL()), "{warmup}", this.bm(uH2.OM())));
-        uJ uJ2 = uH2.ON();
-        commandSender.sendMessage(nY.e("template-admin.info-behavior", "{pvp}", this.F(uJ2.tO()), "{follow}", this.F(uJ2.OY()), "{random}", this.F(uJ2.tY()), "{frozen}", this.F(uJ2.uc()), "{gui}", this.F(uH2.OG())));
-        return true;
-    }
-
-    private boolean ap(CommandSender commandSender, String[] stringArray) {
-        if (!this.r(commandSender, cKz)) {
-            commandSender.sendMessage(nY.cK("no-permission"));
-            return true;
-        }
-        if (stringArray.length != 4) {
-            commandSender.sendMessage(nY.cK("invalid-usage.template-clone"));
-            return true;
-        }
-        uT uT2 = this.cKH.BJ();
-        String string = uT2.normalizeTemplateKey(stringArray[2]);
-        String string2 = uT2.normalizeTemplateKey(stringArray[3]);
-        if (!uT2.eT(string)) {
-            commandSender.sendMessage(nY.d("errors.template-not-found", "{template}", stringArray[2]));
-            return true;
-        }
-        if (!uT2.eV(string2)) {
-            commandSender.sendMessage(nY.d("template-editor.invalid-key", "{key}", stringArray[3]));
-            return true;
-        }
-        if (uT2.eT(string2)) {
-            commandSender.sendMessage(nY.d("template-admin.clone-exists", "{template}", string2));
-            return true;
-        }
-        if (!uT2.al(string, string2)) {
-            commandSender.sendMessage(nY.cK("template-admin.clone-failed"));
-            return true;
-        }
-        commandSender.sendMessage(nY.d("template-admin.cloned", "{source}", string, "{destination}", string2));
-        return true;
-    }
-
-    private boolean aq(CommandSender commandSender, String[] stringArray) {
-        List<Object> list;
-        if (!this.r(commandSender, cKA)) {
-            commandSender.sendMessage(nY.cK("no-permission"));
-            return true;
-        }
-        if (stringArray.length != 3) {
-            commandSender.sendMessage(nY.cK("invalid-usage.template-validate"));
-            return true;
-        }
-        uT uT2 = this.cKH.BJ();
-        List<Object> list2 = list = stringArray[2].equals("*") ? uT2.Qz().stream().sorted().toList() : List.of(uT2.normalizeTemplateKey(stringArray[2]));
-        if (list.isEmpty()) {
-            commandSender.sendMessage(nY.cK("template-admin.none"));
-            return true;
-        }
-        int n2 = 0;
-        int n3 = 0;
-        for (String string2 : list) {
-            uU uU2 = uT2.eY(string2);
-            if (uU2.Ao()) {
-                ++n2;
+         } else if (var3.equals("set")) {
+            if (var2.length != 3) {
+               var1.sendMessage(nY.cK("invalid-usage.license-set"));
+               return true;
             } else {
-                ++n3;
+               this.cKH.Bm().j(var1, var2[2]);
+               return true;
             }
-            commandSender.sendMessage(nY.e(uU2.Ao() ? "template-admin.validation-valid" : "template-admin.validation-invalid", "{template}", string2, "{errors}", String.valueOf(uU2.gq().size()), "{warnings}", String.valueOf(uU2.gr().size())));
-            uU2.gq().forEach(string -> commandSender.sendMessage(nY.e("template-admin.validation-error", "{message}", string)));
-            uU2.gr().forEach(string -> commandSender.sendMessage(nY.e("template-admin.validation-warning", "{message}", string)));
-        }
-        commandSender.sendMessage(nY.d("template-admin.validation-summary", "{valid}", String.valueOf(n2), "{invalid}", String.valueOf(n3)));
-        return true;
-    }
-
-    private boolean ar(CommandSender commandSender, String[] stringArray) {
-        if (!this.r(commandSender, cKB)) {
-            commandSender.sendMessage(nY.cK("no-permission"));
-            return true;
-        }
-        if (stringArray.length != 3) {
-            commandSender.sendMessage(nY.cK("invalid-usage.template-despawn"));
-            return true;
-        }
-        String string = this.cKH.BJ().normalizeTemplateKey(stringArray[2]);
-        if (!this.cKH.BJ().eT(string)) {
-            commandSender.sendMessage(nY.d("errors.template-not-found", "{template}", stringArray[2]));
-            return true;
-        }
-        om om2 = this.cKH.BE().a(string, oi.TEMPLATE_DESPAWN);
-        commandSender.sendMessage(nY.d("template-admin.despawned", "{template}", string, "{count}", String.valueOf(om2.CS()), "{respawns}", String.valueOf(om2.CT())));
-        return true;
-    }
-
-    private boolean a(Player player, String[] stringArray) {
-        if (!this.r((CommandSender)player, cKt)) {
-            player.sendMessage(nY.cK("no-permission"));
-            return true;
-        }
-        if (stringArray.length != 3) {
-            player.sendMessage(nY.cK("invalid-usage.template-create"));
-            return true;
-        }
-        return this.cKH.BL().r(player, stringArray[2]);
-    }
-
-    private boolean b(Player player, String[] stringArray) {
-        if (!this.r((CommandSender)player, cKu)) {
-            player.sendMessage(nY.cK("no-permission"));
-            return true;
-        }
-        if (stringArray.length != 3) {
-            player.sendMessage(nY.cK("invalid-usage.template-edit"));
-            return true;
-        }
-        return this.cKH.BL().s(player, stringArray[2]);
-    }
-
-    private boolean c(Player player, String[] stringArray) {
-        if (!this.r((CommandSender)player, cKv)) {
-            player.sendMessage(nY.cK("no-permission"));
-            return true;
-        }
-        if (stringArray.length != 2) {
-            player.sendMessage(nY.cK("invalid-usage.template-cancel"));
-            return true;
-        }
-        return this.cKH.BL().g(player, true);
-    }
-
-    private boolean as(CommandSender commandSender, String[] stringArray) {
-        if (!this.r(commandSender, cKw)) {
-            commandSender.sendMessage(nY.cK("no-permission"));
-            return true;
-        }
-        if (stringArray.length != 3) {
-            commandSender.sendMessage(nY.cK("invalid-usage.template-delete"));
-            return true;
-        }
-        return this.cKH.BL().v(commandSender, stringArray[2]);
-    }
-
-    private boolean at(CommandSender commandSender, String[] stringArray) {
-        Player player;
-        boolean bl2;
-        if (!this.r(commandSender, cKr)) {
-            commandSender.sendMessage(nY.cK("no-permission"));
-            return true;
-        }
-        if (!this.cKH.Br()) {
-            commandSender.sendMessage(nY.cK("npc-engine-not-ready"));
-            return true;
-        }
-        if (stringArray.length != 3 && stringArray.length != 4 && stringArray.length != 9 && stringArray.length != 10) {
-            commandSender.sendMessage(nY.cK("invalid-usage.template-spawn"));
-            return true;
-        }
-        uH uH2 = this.cKH.BJ().eS(stringArray[2]);
-        if (uH2 == null) {
-            commandSender.sendMessage(nY.d("errors.template-not-found", "{template}", stringArray[2]));
-            return true;
-        }
-        uR uR2 = uH2.OI();
-        if (stringArray.length == 4 && stringArray[3].matches("[+-]?\\d+")) {
-            if (!(commandSender instanceof Player)) {
-                commandSender.sendMessage(nY.cL("player-only"));
-                return true;
-            }
-            Player player2 = (Player)commandSender;
-            Integer n2 = qN.dI(stringArray[3]);
-            if (n2 == null || !qN.cF(n2)) {
-                commandSender.sendMessage(nY.d("errors.template-bulk-amount", "{max}", String.valueOf(500)));
-                return true;
-            }
-            return this.a(player2, uH2, n2);
-        }
-        if (stringArray.length == 3 || stringArray.length == 4) {
-            boolean bl3;
-            if (!(commandSender instanceof Player)) {
-                commandSender.sendMessage(nY.cK("invalid-usage.template-spawn"));
-                return true;
-            }
-            Player player3 = (Player)commandSender;
-            Player player4 = null;
-            boolean bl4 = bl3 = stringArray.length == 4;
-            if (bl3) {
-                if (uR2 == uR.NONE || uR2 == uR.BOT) {
-                    commandSender.sendMessage(nY.d("errors.template-target-not-allowed", "{template}", uH2.getKey()));
-                    return true;
-                }
-                player4 = this.dm(stringArray[3]);
-                if (player4 == null) {
-                    commandSender.sendMessage(nY.d("errors.player-not-found", "{player}", stringArray[3]));
-                    return true;
-                }
-            } else if (uR2 == uR.REQUIRED) {
-                player4 = player3;
-            }
-            if (uR2 == uR.REQUIRED && player4 == null) {
-                commandSender.sendMessage(nY.d("errors.template-target-required", "{template}", uH2.getKey()));
-                return true;
-            }
-            Location location = player3.getLocation();
-            if (this.cKH.BE().a(uH2, location, player4) == null) {
-                commandSender.sendMessage(nY.d("errors.template-spawn-failed", "{template}", uH2.getKey()));
-                return true;
-            }
-            commandSender.sendMessage(nY.d(player4 != null ? "template-spawned-bound" : "template-spawned", "{template}", uH2.getKey(), "{world}", location.getWorld().getName(), "{target}", player4 != null ? player4.getName() : ""));
-            return true;
-        }
-        boolean bl5 = bl2 = stringArray.length == 10;
-        if ((uR2 == uR.NONE || uR2 == uR.BOT) && bl2) {
-            commandSender.sendMessage(nY.d("errors.template-target-not-allowed", "{template}", uH2.getKey()));
-            return true;
-        }
-        Player player5 = null;
-        int n3 = 3;
-        if (bl2) {
-            player5 = this.dm(stringArray[3]);
-            if (player5 == null) {
-                commandSender.sendMessage(nY.d("errors.player-not-found", "{player}", stringArray[3]));
-                return true;
-            }
-            n3 = 4;
-        } else if (uR2 == uR.REQUIRED) {
-            if (commandSender instanceof Player) {
-                player5 = player = (Player)commandSender;
+         } else if (var3.equals("request")) {
+            if (var2.length != 2) {
+               var1.sendMessage(nY.cK("invalid-usage.license"));
+               return true;
             } else {
-                commandSender.sendMessage(nY.d("errors.template-target-required", "{template}", uH2.getKey()));
-                return true;
+               this.cKH.Bm().s(var1);
+               return true;
             }
-        }
-        player = this.dl(stringArray[n3]);
-        if (player == null) {
-            commandSender.sendMessage(nY.d("errors.world-not-found", "{world}", stringArray[n3]));
+         } else if (var3.equals("import")) {
+            if (var2.length != 3) {
+               var1.sendMessage(nY.cK("invalid-usage.license-import"));
+               return true;
+            } else {
+               this.cKH.Bm().k(var1, var2[2]);
+               return true;
+            }
+         } else {
+            var1.sendMessage(nY.cK("invalid-usage.license"));
             return true;
-        }
-        Double d2 = this.dD(stringArray[n3 + 1]);
-        Double d3 = this.dD(stringArray[n3 + 2]);
-        Double d4 = this.dD(stringArray[n3 + 3]);
-        Float f2 = this.dE(stringArray[n3 + 4]);
-        Float f3 = this.dE(stringArray[n3 + 5]);
-        if (d2 == null || d3 == null || d4 == null || f2 == null || f3 == null) {
-            commandSender.sendMessage(nY.cK("errors.invalid-coordinates"));
-            return true;
-        }
-        Location location = new Location((World)player, d2.doubleValue(), d3.doubleValue(), d4.doubleValue(), f2.floatValue(), f3.floatValue());
-        if (!(Double.isFinite(location.getX()) && Double.isFinite(location.getY()) && Double.isFinite(location.getZ()) && Float.isFinite(location.getPitch()) && Float.isFinite(location.getYaw()))) {
-            commandSender.sendMessage(nY.cK("errors.invalid-coordinates"));
-            return true;
-        }
-        Player player6 = player5;
-        String string = player5 != null ? player5.getName() : "";
-        this.cKH.BD().c(location, () -> this.a(uH2, location, player6, commandSender, (World)player, string));
-        return true;
-    }
+         }
+      }
+   }
 
-    private void q(CommandSender commandSender, String string) {
-        if (commandSender instanceof Player) {
-            Player player = (Player)commandSender;
-            this.cKH.BD().c((Entity)player, () -> player.sendMessage(string));
-        } else {
-            this.cKH.BD().n(() -> commandSender.sendMessage(string));
-        }
-    }
+   private boolean ag(CommandSender var1, String[] var2) {
+      if (!this.r(var1, "practicebot.admin.status")) {
+         var1.sendMessage(nY.cK("no-permission"));
+         return true;
+      } else if (var2.length != 1) {
+         var1.sendMessage(nY.cK("invalid-usage.status-admin"));
+         return true;
+      } else {
+         oj var3 = this.cKH.BE() == null ? new oj(0, 0, 0, 0, Map.of(), Map.of()) : this.cKH.BE().Cq();
+         String var4 = this.cKH.Bm() == null ? "not initialized" : this.cKH.Bm().zU();
+         boolean var5 = Bukkit.getPluginManager().isPluginEnabled("PlaceholderAPI");
+         boolean var6 = Arrays.stream(Bukkit.getPluginManager().getPlugins())
+            .map(Plugin::getName)
+            .map(var0 -> var0.replaceAll("[^A-Za-z0-9]", "").toLowerCase(Locale.ROOT))
+            .anyMatch(var0 -> var0.contains("angleguard"));
+         String var7 = this.cKH.BD() != null && this.cKH.BD().Og() ? "Folia / " + Bukkit.getName() : Bukkit.getName();
+         var1.sendMessage(nY.cK("status-admin.header"));
+         var1.sendMessage(
+            nY.e("status-admin.plugin", "{version}", this.cKH.getDescription().getVersion(), "{platform}", var7, "{server}", Bukkit.getMinecraftVersion())
+         );
+         var1.sendMessage(nY.e("status-admin.license", "{status}", this.cKH.Bf() ? "VALID" : "LOCKED", "{last}", var4));
+         var1.sendMessage(nY.e("status-admin.engine", "{status}", this.cKH.Br() ? "READY" : "NOT READY", "{debug}", this.cKH.Bq() ? "ON" : "OFF"));
+         var1.sendMessage(nY.e("status-admin.hooks", "{papi}", var5 ? "ON" : "OFF", "{anticheat}", var6 ? "ON" : "OFF"));
+         var1.sendMessage(
+            nY.e(
+               "status-admin.runtime",
+               "{active}",
+               String.valueOf(var3.CC()),
+               "{controllers}",
+               String.valueOf(var3.CD()),
+               "{pending}",
+               String.valueOf(var3.CE()),
+               "{previews}",
+               String.valueOf(var3.CF())
+            )
+         );
+         var1.sendMessage(nY.e("status-admin.types", "{types}", this.a(var3)));
+         var1.sendMessage(
+            nY.e(
+               "status-admin.data",
+               "{templates}",
+               String.valueOf(this.cKH.BJ() == null ? 0 : this.cKH.BJ().Qy().size()),
+               "{players}",
+               String.valueOf(this.cKH.BK() == null ? 0 : this.cKH.BK().Ot()),
+               "{counters}",
+               String.valueOf(this.cKH.BK() == null ? 0 : this.cKH.BK().Ou())
+            )
+         );
+         return true;
+      }
+   }
 
-    private boolean a(Player player, uH uH2, int n2) {
-        ScheduledTask[] scheduledTaskArray;
-        Object object;
-        Object object2;
-        UUID uUID = player.getUniqueId();
-        if (this.cKM.containsKey(uUID)) {
-            player.sendMessage(nY.cK("errors.template-bulk-active"));
-            return true;
-        }
-        Location location = player.getLocation().clone();
-        Player player2 = uH2.OI() == uR.REQUIRED ? player : null;
-        HashSet<String> hashSet = new HashSet<String>();
-        ArrayList<Location> arrayList = new ArrayList<Location>(n2);
-        for (qO qO2 : qN.cG(n2)) {
-            object2 = location.clone().add(qO2.x(), 0.0, qO2.z());
-            object = this.a((Location)object2, (Set<String>)hashSet);
-            if (object == null) continue;
-            arrayList.add((Location)object);
-        }
-        if (arrayList.isEmpty()) {
-            player.sendMessage(nY.cK("errors.template-bulk-no-space"));
-            return true;
-        }
-        UUID uUID2 = UUID.randomUUID();
-        this.cKM.put(uUID, uUID2);
-        player.sendMessage(nY.d("template-bulk-spawn-started", "{amount}", String.valueOf(n2), "{template}", uH2.getKey()));
-        int n3 = n2 - arrayList.size();
-        object2 = new int[]{0};
-        object = new int[]{0};
-        int[] nArray = new int[]{n3};
-        long[] lArray = new long[]{0L};
-        HashMap hashMap = new HashMap();
-        scheduledTaskArray = new ScheduledTask[]{this.cKH.BD().b(location, () -> this.a(uUID2, uUID, scheduledTaskArray, hashMap, (int[])object, nArray, player2, arrayList, (int[])object2, hashSet, uH2, lArray, n2), 1L, 1L)};
-        return true;
-    }
+   private String a(oj var1) {
+      return var1.CG().isEmpty()
+         ? "none"
+         : var1.CG()
+            .entrySet()
+            .stream()
+            .sorted(Entry.comparingByKey())
+            .map(var0 -> var0.getKey().name() + "=" + var0.getValue())
+            .collect(Collectors.joining(", "));
+   }
 
-    private boolean ah(Location location) {
-        World world = location.getWorld();
-        if (world == null) {
+   private boolean ad(CommandSender var1) {
+      var1.sendMessage(nY.cL("help.admin-header"));
+
+      for (String var3 : nY.cM("help.admin-commands")) {
+         var1.sendMessage(var3);
+      }
+
+      var1.sendMessage(nY.cL("help.footer"));
+      return true;
+   }
+
+   private boolean k1(Player var1) {
+      if (!this.r(var1, "practicebot.admin.trim")) {
+         var1.sendMessage(nY.cK("no-permission"));
+         return true;
+      } else {
+         this.cKH.BH().aM(var1);
+         return true;
+      }
+   }
+
+   private boolean l0(Player var1) {
+      if (!this.r(var1, "practicebot.admin.egui")) {
+         var1.sendMessage(nY.cK("no-permission"));
+         return true;
+      } else {
+         this.cKH.Bu().aC(var1);
+         return true;
+      }
+   }
+
+   private boolean ah(CommandSender var1, String[] var2) {
+      if (!this.r(var1, "practicebot.admin.config")) {
+         var1.sendMessage(nY.cK("no-permission"));
+         return true;
+      } else {
+         return this.cKI.f(var1, var2);
+      }
+   }
+
+   private boolean ai(CommandSender var1, String[] var2) {
+      if (!this.r(var1, "practicebot.admin.bot")) {
+         var1.sendMessage(nY.cK("no-permission"));
+         return true;
+      } else {
+         return this.cKJ.f(var1, var2);
+      }
+   }
+
+   private boolean aj(CommandSender var1, String[] var2) {
+      if (!this.r(var1, "practicebot.admin.stats")) {
+         var1.sendMessage(nY.cK("no-permission"));
+         return true;
+      } else {
+         return this.cKK.f(var1, var2);
+      }
+   }
+
+   private boolean ak(CommandSender var1, String[] var2) {
+      if (!this.r(var1, "practicebot.admin.cleanup")) {
+         var1.sendMessage(nY.cK("no-permission"));
+         return true;
+      } else {
+         return this.cKL.f(var1, var2);
+      }
+   }
+
+   private boolean al(CommandSender var1, String[] var2) {
+      if (!this.r(var1, "practicebot.admin.reload")) {
+         var1.sendMessage(nY.cK("no-permission"));
+         return true;
+      } else if (var2.length > 2) {
+         var1.sendMessage(nY.cK("invalid-usage.reload-admin"));
+         return true;
+      } else {
+         String var3 = var2.length == 2 ? var2[1].toLowerCase(Locale.ROOT) : "all";
+
+         try {
+            switch (var3) {
+               case "config":
+                  this.cKH.Bs().rJ();
+                  break;
+               case "guis":
+                  this.cKH.Bt().LN();
+                  break;
+               case "templates":
+                  this.cKH.BJ().rJ();
+                  break;
+               case "messages":
+                  nY.hs();
+                  break;
+               case "all":
+                  this.cKH.Bs().rJ();
+                  nY.hs();
+                  this.cKH.Bt().LN();
+                  this.cKH.Bc();
+                  this.cKH.BJ().rJ();
+                  break;
+               default:
+                  var1.sendMessage(nY.cK("invalid-usage.reload-admin"));
+                  return true;
+            }
+         } catch (RuntimeException var6) {
+            this.cKH.getLogger().warning("Admin reload failed for '" + var3 + "': " + var6.getMessage());
+            var1.sendMessage(nY.d("reload-admin.failed", "{target}", var3, "{error}", var6.getClass().getSimpleName()));
+            return true;
+         }
+
+         var1.sendMessage(nY.d("reload-admin.success", "{target}", var3));
+         return true;
+      }
+   }
+
+   private boolean am(CommandSender var1, String[] var2) {
+      if (var2.length < 2) {
+         var1.sendMessage(nY.cK("invalid-usage.template"));
+         return true;
+      } else {
+         String var3 = var2[1].toLowerCase(Locale.ROOT);
+
+         return switch (var3) {
+            case "list" -> this.an(var1, var2);
+            case "info" -> this.ao(var1, var2);
+            case "create" -> this.a(var1, var2x -> this.a(var2x, var2));
+            case "edit" -> this.a(var1, var2x -> this.b(var2x, var2));
+            case "cancel" -> this.a(var1, var2x -> this.c(var2x, var2));
+            case "delete" -> this.as(var1, var2);
+            case "clone" -> this.ap(var1, var2);
+            case "validate" -> this.aq(var1, var2);
+            case "despawn" -> this.ar(var1, var2);
+            case "spawn" -> this.at(var1, var2);
+            default -> {
+               var1.sendMessage(nY.cK("invalid-usage.template"));
+               yield true;
+            }
+         };
+      }
+   }
+
+   private boolean an(CommandSender var1, String[] var2) {
+      if (!this.r(var1, "practicebot.admin.template.list")) {
+         var1.sendMessage(nY.cK("no-permission"));
+         return true;
+      } else if (var2.length >= 2 && var2.length <= 3) {
+         Integer var3 = var2.length == 3 ? this.dF(var2[2]) : 1;
+         if (var3 == null) {
+            var1.sendMessage(nY.cK("invalid-usage.template-list"));
+            return true;
+         } else {
+            List var4 = this.cKH.BJ().Qy().stream().sorted().toList();
+            byte var5 = 8;
+            int var6 = Math.max(1, (var4.size() + var5 - 1) / var5);
+            int var7 = Math.min(var3, var6);
+            int var8 = Math.min((var7 - 1) * var5, var4.size());
+            int var9 = Math.min(var8 + var5, var4.size());
+            var1.sendMessage(
+               nY.d("template-admin.list-header", "{page}", String.valueOf(var7), "{pages}", String.valueOf(var6), "{total}", String.valueOf(var4.size()))
+            );
+            if (var4.isEmpty()) {
+               var1.sendMessage(nY.cL("template-admin.none"));
+            } else {
+               for (String var11 : var4.subList(var8, var9)) {
+                  uH var12 = this.cKH.BJ().eS(var11);
+                  var1.sendMessage(
+                     nY.e(
+                        "template-admin.list-entry",
+                        "{key}",
+                        var11,
+                        "{type}",
+                        var12 == null ? "INVALID" : var12.tp().name(),
+                        "{display}",
+                        var12 == null ? "-" : var12.iA()
+                     )
+                  );
+               }
+            }
+
+            return true;
+         }
+      } else {
+         var1.sendMessage(nY.cK("invalid-usage.template-list"));
+         return true;
+      }
+   }
+
+   private boolean ao(CommandSender var1, String[] var2) {
+      if (!this.r(var1, "practicebot.admin.template.info")) {
+         var1.sendMessage(nY.cK("no-permission"));
+         return true;
+      } else if (var2.length != 3) {
+         var1.sendMessage(nY.cK("invalid-usage.template-info"));
+         return true;
+      } else {
+         uH var3 = this.cKH.BJ().eS(var2[2]);
+         if (var3 == null) {
+            var1.sendMessage(nY.d("errors.template-not-found", "{template}", var2[2]));
+            return true;
+         } else {
+            var1.sendMessage(nY.d("template-admin.info-header", "{key}", var3.getKey()));
+            var1.sendMessage(nY.e("template-admin.info-identity", "{name}", var3.jx(), "{display}", var3.iA(), "{type}", var3.tp().name()));
+            var1.sendMessage(
+               nY.e(
+                  "template-admin.info-lifecycle",
+                  "{target}",
+                  var3.OI().name(),
+                  "{death}",
+                  var3.OJ().name(),
+                  "{kill}",
+                  var3.OK().name(),
+                  "{respawn}",
+                  this.bm(var3.OL()),
+                  "{warmup}",
+                  this.bm(var3.OM())
+               )
+            );
+            uJ var4 = var3.ON();
+            var1.sendMessage(
+               nY.e(
+                  "template-admin.info-behavior",
+                  "{pvp}",
+                  this.F(var4.tO()),
+                  "{follow}",
+                  this.F(var4.OY()),
+                  "{random}",
+                  this.F(var4.tY()),
+                  "{frozen}",
+                  this.F(var4.uc()),
+                  "{gui}",
+                  this.F(var3.OG())
+               )
+            );
+            return true;
+         }
+      }
+   }
+
+   private boolean ap(CommandSender var1, String[] var2) {
+      if (!this.r(var1, "practicebot.admin.template.clone")) {
+         var1.sendMessage(nY.cK("no-permission"));
+         return true;
+      } else if (var2.length != 4) {
+         var1.sendMessage(nY.cK("invalid-usage.template-clone"));
+         return true;
+      } else {
+         uT var3 = this.cKH.BJ();
+         String var4 = var3.normalizeTemplateKey(var2[2]);
+         String var5 = var3.normalizeTemplateKey(var2[3]);
+         if (!var3.eT(var4)) {
+            var1.sendMessage(nY.d("errors.template-not-found", "{template}", var2[2]));
+            return true;
+         } else if (!var3.eV(var5)) {
+            var1.sendMessage(nY.d("template-editor.invalid-key", "{key}", var2[3]));
+            return true;
+         } else if (var3.eT(var5)) {
+            var1.sendMessage(nY.d("template-admin.clone-exists", "{template}", var5));
+            return true;
+         } else if (!var3.al(var4, var5)) {
+            var1.sendMessage(nY.cK("template-admin.clone-failed"));
+            return true;
+         } else {
+            var1.sendMessage(nY.d("template-admin.cloned", "{source}", var4, "{destination}", var5));
+            return true;
+         }
+      }
+   }
+
+   private boolean aq(CommandSender var1, String[] var2) {
+      if (!this.r(var1, "practicebot.admin.template.validate")) {
+         var1.sendMessage(nY.cK("no-permission"));
+         return true;
+      } else if (var2.length != 3) {
+         var1.sendMessage(nY.cK("invalid-usage.template-validate"));
+         return true;
+      } else {
+         uT var3 = this.cKH.BJ();
+         List var4 = var2[2].equals("*") ? var3.Qz().stream().sorted().toList() : List.of(var3.normalizeTemplateKey(var2[2]));
+         if (var4.isEmpty()) {
+            var1.sendMessage(nY.cK("template-admin.none"));
+            return true;
+         } else {
+            int var5 = 0;
+            int var6 = 0;
+
+            for (String var8 : var4) {
+               uU var9 = var3.eY(var8);
+               if (var9.Ao()) {
+                  var5++;
+               } else {
+                  var6++;
+               }
+
+               var1.sendMessage(
+                  nY.e(
+                     var9.Ao() ? "template-admin.validation-valid" : "template-admin.validation-invalid",
+                     "{template}",
+                     var8,
+                     "{errors}",
+                     String.valueOf(var9.gq().size()),
+                     "{warnings}",
+                     String.valueOf(var9.gr().size())
+                  )
+               );
+               var9.gq().forEach(var1x -> var1.sendMessage(nY.e("template-admin.validation-error", "{message}", var1x)));
+               var9.gr().forEach(var1x -> var1.sendMessage(nY.e("template-admin.validation-warning", "{message}", var1x)));
+            }
+
+            var1.sendMessage(nY.d("template-admin.validation-summary", "{valid}", String.valueOf(var5), "{invalid}", String.valueOf(var6)));
+            return true;
+         }
+      }
+   }
+
+   private boolean ar(CommandSender var1, String[] var2) {
+      if (!this.r(var1, "practicebot.admin.template.despawn")) {
+         var1.sendMessage(nY.cK("no-permission"));
+         return true;
+      } else if (var2.length != 3) {
+         var1.sendMessage(nY.cK("invalid-usage.template-despawn"));
+         return true;
+      } else {
+         String var3 = this.cKH.BJ().normalizeTemplateKey(var2[2]);
+         if (!this.cKH.BJ().eT(var3)) {
+            var1.sendMessage(nY.d("errors.template-not-found", "{template}", var2[2]));
+            return true;
+         } else {
+            om var4 = this.cKH.BE().a(var3, oi.TEMPLATE_DESPAWN);
+            var1.sendMessage(
+               nY.d("template-admin.despawned", "{template}", var3, "{count}", String.valueOf(var4.CS()), "{respawns}", String.valueOf(var4.CT()))
+            );
+            return true;
+         }
+      }
+   }
+
+   private boolean a(Player var1, String[] var2) {
+      if (!this.r(var1, "practicebot.admin.template.create")) {
+         var1.sendMessage(nY.cK("no-permission"));
+         return true;
+      } else if (var2.length != 3) {
+         var1.sendMessage(nY.cK("invalid-usage.template-create"));
+         return true;
+      } else {
+         return this.cKH.BL().r(var1, var2[2]);
+      }
+   }
+
+   private boolean b(Player var1, String[] var2) {
+      if (!this.r(var1, "practicebot.admin.template.edit")) {
+         var1.sendMessage(nY.cK("no-permission"));
+         return true;
+      } else if (var2.length != 3) {
+         var1.sendMessage(nY.cK("invalid-usage.template-edit"));
+         return true;
+      } else {
+         return this.cKH.BL().s(var1, var2[2]);
+      }
+   }
+
+   private boolean c(Player var1, String[] var2) {
+      if (!this.r(var1, "practicebot.admin.template.cancel")) {
+         var1.sendMessage(nY.cK("no-permission"));
+         return true;
+      } else if (var2.length != 2) {
+         var1.sendMessage(nY.cK("invalid-usage.template-cancel"));
+         return true;
+      } else {
+         return this.cKH.BL().g(var1, true);
+      }
+   }
+
+   private boolean as(CommandSender var1, String[] var2) {
+      if (!this.r(var1, "practicebot.admin.template.delete")) {
+         var1.sendMessage(nY.cK("no-permission"));
+         return true;
+      } else if (var2.length != 3) {
+         var1.sendMessage(nY.cK("invalid-usage.template-delete"));
+         return true;
+      } else {
+         return this.cKH.BL().v(var1, var2[2]);
+      }
+   }
+
+   private boolean at(CommandSender var1, String[] var2) {
+      if (!this.r(var1, "practicebot.admin.template.spawn")) {
+         var1.sendMessage(nY.cK("no-permission"));
+         return true;
+      } else if (!this.cKH.Br()) {
+         var1.sendMessage(nY.cK("npc-engine-not-ready"));
+         return true;
+      } else if (var2.length != 3 && var2.length != 4 && var2.length != 9 && var2.length != 10) {
+         var1.sendMessage(nY.cK("invalid-usage.template-spawn"));
+         return true;
+      } else {
+         uH var3 = this.cKH.BJ().eS(var2[2]);
+         if (var3 == null) {
+            var1.sendMessage(nY.d("errors.template-not-found", "{template}", var2[2]));
+            return true;
+         } else {
+            uR var4 = var3.OI();
+            if (var2.length == 4 && var2[3].matches("[+-]?\\d+")) {
+               if (var1 instanceof Player var18) {
+                  Integer var20 = qN.dI(var2[3]);
+                  if (var20 != null && qN.cF(var20)) {
+                     return this.a(var18, var3, var20);
+                  } else {
+                     var1.sendMessage(nY.d("errors.template-bulk-amount", "{max}", String.valueOf(500)));
+                     return true;
+                  }
+               } else {
+                  var1.sendMessage(nY.cL("player-only"));
+                  return true;
+               }
+            } else if (var2.length != 3 && var2.length != 4) {
+               boolean var17 = var2.length == 10;
+               if ((var4 == uR.NONE || var4 == uR.BOT) && var17) {
+                  var1.sendMessage(nY.d("errors.template-target-not-allowed", "{template}", var3.getKey()));
+                  return true;
+               } else {
+                  Player var19 = null;
+                  byte var21 = 3;
+                  if (var17) {
+                     var19 = this.dm(var2[3]);
+                     if (var19 == null) {
+                        var1.sendMessage(nY.d("errors.player-not-found", "{player}", var2[3]));
+                        return true;
+                     }
+
+                     var21 = 4;
+                  } else if (var4 == uR.REQUIRED) {
+                     if (!(var1 instanceof Player var22)) {
+                        var1.sendMessage(nY.d("errors.template-target-required", "{template}", var3.getKey()));
+                        return true;
+                     }
+
+                     var19 = var22;
+                  }
+
+                  World var23 = this.dl(var2[var21]);
+                  if (var23 == null) {
+                     var1.sendMessage(nY.d("errors.world-not-found", "{world}", var2[var21]));
+                     return true;
+                  } else {
+                     Double var9 = this.dD(var2[var21 + 1]);
+                     Double var10 = this.dD(var2[var21 + 2]);
+                     Double var11 = this.dD(var2[var21 + 3]);
+                     Float var12 = this.dE(var2[var21 + 4]);
+                     Float var13 = this.dE(var2[var21 + 5]);
+                     if (var9 != null && var10 != null && var11 != null && var12 != null && var13 != null) {
+                        Location var14 = new Location(var23, var9, var10, var11, var12, var13);
+                        if (Double.isFinite(var14.getX())
+                           && Double.isFinite(var14.getY())
+                           && Double.isFinite(var14.getZ())
+                           && Float.isFinite(var14.getPitch())
+                           && Float.isFinite(var14.getYaw())) {
+                           Player var15 = var19;
+                           String var16 = var19 != null ? var19.getName() : "";
+                           this.cKH
+                              .BD()
+                              .c(
+                                 var14,
+                                 () -> {
+                                    if (this.cKH.BE().a(var3, var14, var15) == null) {
+                                       this.q(var1, nY.d("errors.template-spawn-failed", "{template}", var3.getKey()));
+                                    } else {
+                                       this.q(
+                                          var1,
+                                          nY.d(
+                                             var15 != null ? "template-spawned-bound" : "template-spawned",
+                                             "{template}",
+                                             var3.getKey(),
+                                             "{world}",
+                                             var23.getName(),
+                                             "{target}",
+                                             var16
+                                          )
+                                       );
+                                    }
+                                 }
+                              );
+                           return true;
+                        } else {
+                           var1.sendMessage(nY.cK("errors.invalid-coordinates"));
+                           return true;
+                        }
+                     } else {
+                        var1.sendMessage(nY.cK("errors.invalid-coordinates"));
+                        return true;
+                     }
+                  }
+               }
+            } else if (var1 instanceof Player var5) {
+               Player var6 = null;
+               boolean var7 = var2.length == 4;
+               if (var7) {
+                  if (var4 == uR.NONE || var4 == uR.BOT) {
+                     var1.sendMessage(nY.d("errors.template-target-not-allowed", "{template}", var3.getKey()));
+                     return true;
+                  }
+
+                  var6 = this.dm(var2[3]);
+                  if (var6 == null) {
+                     var1.sendMessage(nY.d("errors.player-not-found", "{player}", var2[3]));
+                     return true;
+                  }
+               } else if (var4 == uR.REQUIRED) {
+                  var6 = var5;
+               }
+
+               if (var4 == uR.REQUIRED && var6 == null) {
+                  var1.sendMessage(nY.d("errors.template-target-required", "{template}", var3.getKey()));
+                  return true;
+               } else {
+                  Location var8 = var5.getLocation();
+                  if (this.cKH.BE().a(var3, var8, var6) == null) {
+                     var1.sendMessage(nY.d("errors.template-spawn-failed", "{template}", var3.getKey()));
+                     return true;
+                  } else {
+                     var1.sendMessage(
+                        nY.d(
+                           var6 != null ? "template-spawned-bound" : "template-spawned",
+                           "{template}",
+                           var3.getKey(),
+                           "{world}",
+                           var8.getWorld().getName(),
+                           "{target}",
+                           var6 != null ? var6.getName() : ""
+                        )
+                     );
+                     return true;
+                  }
+               }
+            } else {
+               var1.sendMessage(nY.cK("invalid-usage.template-spawn"));
+               return true;
+            }
+         }
+      }
+   }
+
+   private void q(CommandSender var1, String var2) {
+      if (var1 instanceof Player var3) {
+         this.cKH.BD().c(var3, () -> var3.sendMessage(var2));
+      } else {
+         this.cKH.BD().n(() -> var1.sendMessage(var2));
+      }
+   }
+
+   private boolean a(Player var1, uH var2, int var3) {
+      UUID var4 = var1.getUniqueId();
+      if (this.cKM.containsKey(var4)) {
+         var1.sendMessage(nY.cK("errors.template-bulk-active"));
+         return true;
+      } else {
+         Location var5 = var1.getLocation().clone();
+         Player var6 = var2.OI() == uR.REQUIRED ? var1 : null;
+         HashSet var7 = new HashSet();
+         ArrayList var8 = new ArrayList(var3);
+
+         for (qO var10 : qN.cG(var3)) {
+            Location var11 = var5.clone().add(var10.x(), 0.0, var10.z());
+            Location var12 = this.a(var11, var7);
+            if (var12 != null) {
+               var8.add(var12);
+            }
+         }
+
+         if (var8.isEmpty()) {
+            var1.sendMessage(nY.cK("errors.template-bulk-no-space"));
+            return true;
+         } else {
+            UUID var17 = UUID.randomUUID();
+            this.cKM.put(var4, var17);
+            var1.sendMessage(nY.d("template-bulk-spawn-started", "{amount}", String.valueOf(var3), "{template}", var2.getKey()));
+            int var18 = var3 - var8.size();
+            int[] var19 = new int[]{0};
+            int[] var20 = new int[]{0};
+            int[] var13 = new int[]{var18};
+            long[] var14 = new long[]{0L};
+            HashMap var15 = new HashMap();
+            ScheduledTask[] var16 = new ScheduledTask[1];
+            var16[0] = this.cKH
+               .BD()
+               .b(
+                  var5,
+                  () -> {
+                     if (var17.equals(this.cKM.get(var4)) && this.cKH.isEnabled() && this.cKH.Br()) {
+                        long var14x = System.currentTimeMillis();
+                        Iterator var16x = var15.entrySet().iterator();
+
+                        while (var16x.hasNext()) {
+                           qI var17x = (qI)((Entry)var16x.next()).getValue();
+                           ud var18x = var17x.Hn();
+                           if (var18x.nv()) {
+                              var20[0]++;
+                              var16x.remove();
+                           } else if (var14x >= var17x.Ho()) {
+                              var13[0]++;
+                              var16x.remove();
+                              this.cKH.BE().a(var18x, oi.TEMPLATE_DESPAWN);
+                           }
+                        }
+
+                        if (var6 != null && !Bukkit.isOwnedByCurrentRegion(var6)) {
+                           var13[0] += var8.size() - var19[0];
+                           var19[0] = var8.size();
+                        }
+
+                        for (int var22 = 0; var19[0] < var8.size() && var22 < 8 && var15.size() < 48; var22++) {
+                           Location var23 = (Location)var8.get((int)(var19[0]++));
+                           World var19x = var23.getWorld();
+                           Location var20x = null;
+                           if (var19x != null && this.ah(var23)) {
+                              var20x = var23;
+                           } else if (var19x != null) {
+                              var7.remove(this.b(var19x, var23.getBlockX(), var23.getBlockY(), var23.getBlockZ()));
+                              var20x = this.a(var23, var7);
+                           }
+
+                           ud var21 = var20x == null ? null : this.cKH.BE().a(var2, var20x, var6, var17);
+                           if (var21 == null) {
+                              if (var20x != null && var20x.getWorld() != null) {
+                                 var7.remove(this.b(var20x.getWorld(), var20x.getBlockX(), var20x.getBlockY(), var20x.getBlockZ()));
+                              }
+
+                              if (var14[0] == 0L) {
+                                 var14[0] = var14x + 30000L;
+                              }
+
+                              if (var14x < var14[0]) {
+                                 var19[0]--;
+                                 break;
+                              }
+
+                              var13[0]++;
+                              var14[0] = 0L;
+                           } else if (var21.nv()) {
+                              var14[0] = 0L;
+                              var20[0]++;
+                           } else {
+                              var14[0] = 0L;
+                              var15.put(var21.mY(), new qI(var21, var14x + 30000L));
+                           }
+                        }
+
+                        if (var19[0] >= var8.size() && var15.isEmpty()) {
+                           this.cKM.remove(var4, var17);
+                           this.cKH.BE().w(var17);
+                           Player var24 = Bukkit.getPlayer(var4);
+                           if (var24 != null) {
+                              this.cKH
+                                 .BD()
+                                 .c(
+                                    var24,
+                                    () -> var24.sendMessage(
+                                       nY.d(
+                                          "template-bulk-spawn-complete",
+                                          "{template}",
+                                          var2.getKey(),
+                                          "{spawned}",
+                                          String.valueOf(var20[0]),
+                                          "{requested}",
+                                          String.valueOf(var3),
+                                          "{failed}",
+                                          String.valueOf(var13[0])
+                                       )
+                                    )
+                                 );
+                           }
+
+                           if (var16[0] != null) {
+                              var16[0].cancel();
+                           }
+                        }
+                     } else {
+                        this.cKM.remove(var4, var17);
+                        this.cKH.BE().w(var17);
+                        if (var16[0] != null) {
+                           var16[0].cancel();
+                        }
+                     }
+                  },
+                  1L,
+                  1L
+               );
+            return true;
+         }
+      }
+   }
+
+   private boolean ah(Location var1) {
+      World var2 = var1.getWorld();
+      if (var2 == null) {
+         return false;
+      } else {
+         int var3 = var1.getBlockX();
+         int var4 = var1.getBlockY();
+         int var5 = var1.getBlockZ();
+         if (var4 > var2.getMinHeight() && var4 + 1 < var2.getMaxHeight()) {
+            Block var6 = var2.getBlockAt(var3, var4, var5);
+            Block var7 = var6.getRelative(0, 1, 0);
+            Block var8 = var6.getRelative(0, -1, 0);
+            return var2.getWorldBorder().isInside(var1) && this.q(var6) && this.q(var7) && this.r(var8) && !this.a(var2, var3, var4, var5);
+         } else {
             return false;
-        }
-        int n2 = location.getBlockX();
-        int n3 = location.getBlockY();
-        int n4 = location.getBlockZ();
-        if (n3 <= world.getMinHeight() || n3 + 1 >= world.getMaxHeight()) {
-            return false;
-        }
-        Block block = world.getBlockAt(n2, n3, n4);
-        Block block2 = block.getRelative(0, 1, 0);
-        Block block3 = block.getRelative(0, -1, 0);
-        return world.getWorldBorder().isInside(location) && this.q(block) && this.q(block2) && this.r(block3) && !this.a(world, n2, n3, n4);
-    }
+         }
+      }
+   }
 
-    private Location a(Location location, Set<String> set) {
-        World world = location.getWorld();
-        if (world == null) {
-            return null;
-        }
-        int n2 = location.getBlockX();
-        int n3 = location.getBlockY();
-        int n4 = location.getBlockZ();
-        for (int i2 = 0; i2 <= 8; ++i2) {
-            for (int i3 = -i2; i3 <= i2; ++i3) {
-                for (int i4 = -i2; i4 <= i2; ++i4) {
-                    if (i2 > 0 && Math.max(Math.abs(i3), Math.abs(i4)) != i2) continue;
-                    int n5 = n2 + i3;
-                    int n6 = n4 + i4;
-                    for (int n7 : cKG) {
-                        String string;
-                        int n8 = n3 + n7;
-                        if (n8 <= world.getMinHeight() || n8 + 1 >= world.getMaxHeight() || set.contains(string = this.b(world, n5, n8, n6))) continue;
-                        Block block = world.getBlockAt(n5, n8, n6);
-                        Block block2 = block.getRelative(0, 1, 0);
-                        Block block3 = block.getRelative(0, -1, 0);
-                        Location location2 = new Location(world, (double)n5 + 0.5, (double)n8, (double)n6 + 0.5, location.getYaw(), location.getPitch());
-                        if (!world.getWorldBorder().isInside(location2) || !this.q(block) || !this.q(block2) || !this.r(block3) || this.a(world, n5, n8, n6)) continue;
-                        set.add(string);
-                        return location2;
-                    }
-                }
+   private Location a(Location var1, Set<String> var2) {
+      World var3 = var1.getWorld();
+      if (var3 == null) {
+         return null;
+      } else {
+         int var4 = var1.getBlockX();
+         int var5 = var1.getBlockY();
+         int var6 = var1.getBlockZ();
+
+         for (int var7 = 0; var7 <= 8; var7++) {
+            for (int var8 = -var7; var8 <= var7; var8++) {
+               for (int var9 = -var7; var9 <= var7; var9++) {
+                  if (var7 <= 0 || Math.max(Math.abs(var8), Math.abs(var9)) == var7) {
+                     int var10 = var4 + var8;
+                     int var11 = var6 + var9;
+
+                     for (int var15 : cKG) {
+                        int var16 = var5 + var15;
+                        if (var16 > var3.getMinHeight() && var16 + 1 < var3.getMaxHeight()) {
+                           String var17 = this.b(var3, var10, var16, var11);
+                           if (!var2.contains(var17)) {
+                              Block var18 = var3.getBlockAt(var10, var16, var11);
+                              Block var19 = var18.getRelative(0, 1, 0);
+                              Block var20 = var18.getRelative(0, -1, 0);
+                              Location var21 = new Location(var3, var10 + 0.5, var16, var11 + 0.5, var1.getYaw(), var1.getPitch());
+                              if (var3.getWorldBorder().isInside(var21)
+                                 && this.q(var18)
+                                 && this.q(var19)
+                                 && this.r(var20)
+                                 && !this.a(var3, var10, var16, var11)) {
+                                 var2.add(var17);
+                                 return var21;
+                              }
+                           }
+                        }
+                     }
+                  }
+               }
             }
-        }
-        return null;
-    }
+         }
 
-    private boolean a(World world, int n2, int n3, int n4) {
-        if (!Bukkit.isOwnedByCurrentRegion((World)world, (int)(n2 >> 4), (int)(n4 >> 4), (int)1)) {
-            return true;
-        }
-        BoundingBox boundingBox = new BoundingBox((double)n2 + 0.2, (double)n3, (double)n4 + 0.2, (double)n2 + 0.8, (double)n3 + 1.8, (double)n4 + 0.8);
-        return !world.getNearbyEntities(boundingBox, entity -> entity instanceof Player).isEmpty();
-    }
+         return null;
+      }
+   }
 
-    private String b(World world, int n2, int n3, int n4) {
-        return String.valueOf(world.getUID()) + ":" + n2 + ":" + n3 + ":" + n4;
-    }
+   private boolean a(World var1, int var2, int var3, int var4) {
+      if (!Bukkit.isOwnedByCurrentRegion(var1, var2 >> 4, var4 >> 4, 1)) {
+         return true;
+      } else {
+         BoundingBox var5 = new BoundingBox(var2 + 0.2, var3, var4 + 0.2, var2 + 0.8, var3 + 1.8, var4 + 0.8);
+         return !var1.getNearbyEntities(var5, var0 -> var0 instanceof Player).isEmpty();
+      }
+   }
 
-    private boolean q(Block block) {
-        Material material = block.getType();
-        return block.isPassable() && !block.isLiquid() && material != Material.COBWEB && material != Material.FIRE && material != Material.SOUL_FIRE && material != Material.POWDER_SNOW && material != Material.SWEET_BERRY_BUSH && material != Material.WITHER_ROSE;
-    }
+   private String b(World var1, int var2, int var3, int var4) {
+      return var1.getUID() + ":" + var2 + ":" + var3 + ":" + var4;
+   }
 
-    private boolean r(Block block) {
-        Material material = block.getType();
-        return material.isSolid() && !block.isLiquid() && material != Material.MAGMA_BLOCK && material != Material.CACTUS && material != Material.CAMPFIRE && material != Material.SOUL_CAMPFIRE && material != Material.POINTED_DRIPSTONE;
-    }
+   private boolean q(Block var1) {
+      Material var2 = var1.getType();
+      return var1.isPassable()
+         && !var1.isLiquid()
+         && var2 != Material.COBWEB
+         && var2 != Material.FIRE
+         && var2 != Material.SOUL_FIRE
+         && var2 != Material.POWDER_SNOW
+         && var2 != Material.SWEET_BERRY_BUSH
+         && var2 != Material.WITHER_ROSE;
+   }
 
-    private boolean au(CommandSender commandSender, String[] stringArray) {
-        if (!this.r(commandSender, cKs)) {
-            commandSender.sendMessage(nY.cK("no-permission"));
+   private boolean r(Block var1) {
+      Material var2 = var1.getType();
+      return var2.isSolid()
+         && !var1.isLiquid()
+         && var2 != Material.MAGMA_BLOCK
+         && var2 != Material.CACTUS
+         && var2 != Material.CAMPFIRE
+         && var2 != Material.SOUL_CAMPFIRE
+         && var2 != Material.POINTED_DRIPSTONE;
+   }
+
+   private boolean au(CommandSender var1, String[] var2) {
+      if (!this.r(var1, "practicebot.admin.despawn")) {
+         var1.sendMessage(nY.cK("no-permission"));
+         return true;
+      } else if (!this.cKH.Br()) {
+         var1.sendMessage(nY.cK("npc-engine-not-ready"));
+         return true;
+      } else if (var2.length < 2) {
+         var1.sendMessage(nY.cK("invalid-usage.despawn"));
+         return true;
+      } else {
+         World var3 = this.dl(var2[1]);
+         if (var3 == null) {
+            var1.sendMessage(nY.d("errors.world-not-found", "{world}", var2[1]));
             return true;
-        }
-        if (!this.cKH.Br()) {
-            commandSender.sendMessage(nY.cK("npc-engine-not-ready"));
-            return true;
-        }
-        if (stringArray.length < 2) {
-            commandSender.sendMessage(nY.cK("invalid-usage.despawn"));
-            return true;
-        }
-        World world = this.dl(stringArray[1]);
-        if (world == null) {
-            commandSender.sendMessage(nY.d("errors.world-not-found", "{world}", stringArray[1]));
-            return true;
-        }
-        if (stringArray.length >= 3) {
-            String string = String.join((CharSequence)" ", Arrays.copyOfRange(stringArray, 2, stringArray.length)).trim();
-            if (string.isEmpty()) {
-                commandSender.sendMessage(nY.cK("invalid-usage.despawn"));
-                return true;
+         } else if (var2.length >= 3) {
+            String var5 = String.join(" ", Arrays.copyOfRange(var2, 2, var2.length)).trim();
+            if (var5.isEmpty()) {
+               var1.sendMessage(nY.cK("invalid-usage.despawn"));
+               return true;
+            } else if (!this.cKH.BE().a(var3, var5, oi.MANUAL)) {
+               var1.sendMessage(nY.d("errors.bot-not-found-in-world", "{bot}", var5, "{world}", var3.getName()));
+               return true;
+            } else {
+               var1.sendMessage(nY.d("world-despawned-one", "{world}", var3.getName(), "{bot}", var5));
+               return true;
             }
-            if (!this.cKH.BE().a(world, string, oi.MANUAL)) {
-                commandSender.sendMessage(nY.d("errors.bot-not-found-in-world", "{bot}", string, "{world}", world.getName()));
-                return true;
-            }
-            commandSender.sendMessage(nY.d("world-despawned-one", "{world}", world.getName(), "{bot}", string));
+         } else {
+            op var4 = this.cKH.BE().a(var3, oi.MANUAL);
+            var1.sendMessage(nY.d("world-despawned", "{world}", var3.getName(), "{count}", String.valueOf(var4.CS()), "{respawns}", String.valueOf(var4.CT())));
             return true;
-        }
-        op op2 = this.cKH.BE().a(world, oi.MANUAL);
-        commandSender.sendMessage(nY.d("world-despawned", "{world}", world.getName(), "{count}", String.valueOf(op2.CS()), "{respawns}", String.valueOf(op2.CT())));
-        return true;
-    }
+         }
+      }
+   }
 
-    public List<String> onTabComplete(CommandSender commandSender, Command command, String string, String[] stringArray) {
-        if (!this.ag(commandSender)) {
-            return Collections.emptyList();
-        }
-        if (stringArray.length == 0) {
-            return Collections.emptyList();
-        }
-        String string2 = stringArray[0].toLowerCase(Locale.ROOT);
-        if (stringArray.length == 1) {
-            ArrayList<String> arrayList = new ArrayList<String>();
-            if (this.r(commandSender, cKi)) {
-                this.a(arrayList, "license", stringArray[0]);
+   @Override
+   public List<String> onTabComplete(CommandSender var1, Command var2, String var3, String[] var4) {
+      if (!this.ag(var1)) {
+         return Collections.emptyList();
+      } else if (var4.length == 0) {
+         return Collections.emptyList();
+      } else {
+         String var5 = var4[0].toLowerCase(Locale.ROOT);
+         if (var4.length == 1) {
+            ArrayList var9 = new ArrayList();
+            if (this.r(var1, "practicebot.admin.license")) {
+               this.a(var9, "license", var4[0]);
             }
-            if (this.r(commandSender, cKj)) {
-                this.a(arrayList, "status", stringArray[0]);
+
+            if (this.r(var1, "practicebot.admin.status")) {
+               this.a(var9, "status", var4[0]);
             }
+
             if (!this.cKH.Bf()) {
-                return arrayList;
+               return var9;
+            } else {
+               if (this.r(var1, "practicebot.admin.trim")) {
+                  this.a(var9, "trim", var4[0]);
+               }
+
+               if (this.r(var1, "practicebot.admin.egui")) {
+                  this.a(var9, "egui", var4[0]);
+               }
+
+               if (this.r(var1, "practicebot.admin.config")) {
+                  this.a(var9, "config", var4[0]);
+               }
+
+               if (this.r(var1, "practicebot.admin.bot")) {
+                  this.a(var9, "bot", var4[0]);
+               }
+
+               if (this.r(var1, "practicebot.admin.stats")) {
+                  this.a(var9, "stats", var4[0]);
+               }
+
+               if (this.r(var1, "practicebot.admin.cleanup")) {
+                  this.a(var9, "cleanup", var4[0]);
+               }
+
+               if (this.r(var1, "practicebot.admin.reload")) {
+                  this.a(var9, "reload", var4[0]);
+               }
+
+               if (this.ae(var1)) {
+                  this.a(var9, "template", var4[0]);
+               }
+
+               if (this.r(var1, "practicebot.admin.despawn")) {
+                  this.a(var9, "despawn", var4[0]);
+               }
+
+               this.a(var9, "help", var4[0]);
+               return var9;
             }
-            if (this.r(commandSender, cKk)) {
-                this.a(arrayList, "trim", stringArray[0]);
+         } else if (var5.equals("license") && this.r(var1, "practicebot.admin.license")) {
+            if (var4.length == 2) {
+               ArrayList var8 = new ArrayList();
+               this.a(var8, "status", var4[1]);
+               this.a(var8, "refresh", var4[1]);
+               this.a(var8, "set", var4[1]);
+               this.a(var8, "request", var4[1]);
+               this.a(var8, "import", var4[1]);
+               return var8;
+            } else {
+               return Collections.emptyList();
             }
-            if (this.r(commandSender, cKl)) {
-                this.a(arrayList, "egui", stringArray[0]);
-            }
-            if (this.r(commandSender, cKm)) {
-                this.a(arrayList, "config", stringArray[0]);
-            }
-            if (this.r(commandSender, cKn)) {
-                this.a(arrayList, "bot", stringArray[0]);
-            }
-            if (this.r(commandSender, cKq)) {
-                this.a(arrayList, "stats", stringArray[0]);
-            }
-            if (this.r(commandSender, cKp)) {
-                this.a(arrayList, "cleanup", stringArray[0]);
-            }
-            if (this.r(commandSender, cKo)) {
-                this.a(arrayList, "reload", stringArray[0]);
-            }
-            if (this.ae(commandSender)) {
-                this.a(arrayList, "template", stringArray[0]);
-            }
-            if (this.r(commandSender, cKs)) {
-                this.a(arrayList, "despawn", stringArray[0]);
-            }
-            this.a(arrayList, "help", stringArray[0]);
-            return arrayList;
-        }
-        if (string2.equals("license") && this.r(commandSender, cKi)) {
-            if (stringArray.length == 2) {
-                ArrayList<String> arrayList = new ArrayList<String>();
-                this.a(arrayList, "status", stringArray[1]);
-                this.a(arrayList, "refresh", stringArray[1]);
-                this.a(arrayList, "set", stringArray[1]);
-                this.a(arrayList, "request", stringArray[1]);
-                this.a(arrayList, "import", stringArray[1]);
-                return arrayList;
-            }
+         } else if (!this.cKH.Bf()) {
             return Collections.emptyList();
-        }
-        if (!this.cKH.Bf()) {
+         } else if (var5.equals("config") && this.r(var1, "practicebot.admin.config")) {
+            return this.cKI.h(var4);
+         } else if (var5.equals("bot") && this.r(var1, "practicebot.admin.bot")) {
+            return this.cKJ.h(var4);
+         } else if (var5.equals("stats") && this.r(var1, "practicebot.admin.stats")) {
+            return this.cKK.h(var4);
+         } else if (var5.equals("cleanup") && this.r(var1, "practicebot.admin.cleanup")) {
+            return this.cKL.h(var4);
+         } else if (var5.equals("reload") && this.r(var1, "practicebot.admin.reload") && var4.length == 2) {
+            return this.b(List.of("all", "config", "guis", "templates", "messages"), var4[1]);
+         } else if (var5.equals("template")) {
+            return this.av(var1, var4);
+         } else {
+            if (var5.equals("despawn") && this.r(var1, "practicebot.admin.despawn")) {
+               if (var4.length == 2) {
+                  return this.dB(var4[1]);
+               }
+
+               if (var4.length >= 3) {
+                  World var6 = this.dl(var4[1]);
+                  if (var6 == null) {
+                     return Collections.emptyList();
+                  }
+
+                  String var7 = var4[var4.length - 1];
+                  return this.b(var6, var7);
+               }
+            }
+
             return Collections.emptyList();
-        }
-        if (string2.equals("config") && this.r(commandSender, cKm)) {
-            return this.cKI.h(stringArray);
-        }
-        if (string2.equals("bot") && this.r(commandSender, cKn)) {
-            return this.cKJ.h(stringArray);
-        }
-        if (string2.equals("stats") && this.r(commandSender, cKq)) {
-            return this.cKK.h(stringArray);
-        }
-        if (string2.equals("cleanup") && this.r(commandSender, cKp)) {
-            return this.cKL.h(stringArray);
-        }
-        if (string2.equals("reload") && this.r(commandSender, cKo) && stringArray.length == 2) {
-            return this.b(List.of("all", "config", "guis", "templates", "messages"), stringArray[1]);
-        }
-        if (string2.equals("template")) {
-            return this.av(commandSender, stringArray);
-        }
-        if (string2.equals("despawn") && this.r(commandSender, cKs)) {
-            if (stringArray.length == 2) {
-                return this.dB(stringArray[1]);
-            }
-            if (stringArray.length >= 3) {
-                World world = this.dl(stringArray[1]);
-                if (world == null) {
-                    return Collections.emptyList();
-                }
-                String string3 = stringArray[stringArray.length - 1];
-                return this.b(world, string3);
-            }
-        }
-        return Collections.emptyList();
-    }
+         }
+      }
+   }
 
-    @EventHandler(priority=EventPriority.LOWEST)
-    public void onPlayerCommandSend(PlayerCommandSendEvent playerCommandSendEvent) {
-        if (this.ag((CommandSender)playerCommandSendEvent.getPlayer())) {
-            return;
-        }
-        playerCommandSendEvent.getCommands().removeIf(qH::dz);
-    }
+   @EventHandler(
+      priority = EventPriority.LOWEST
+   )
+   public void onPlayerCommandSend(PlayerCommandSendEvent var1) {
+      if (!this.ag(var1.getPlayer())) {
+         var1.getCommands().removeIf(qH::dz);
+      }
+   }
 
-    static boolean dz(String string) {
-        if (string == null) {
-            return false;
-        }
-        String string2 = string.toLowerCase(Locale.ROOT);
-        return string2.equals("practicebot-admin") || string2.equals("pbadmin") || string2.equals("practicebot:practicebot-admin") || string2.equals("practicebot:pbadmin");
-    }
+   static boolean dz(String var0) {
+      if (var0 == null) {
+         return false;
+      } else {
+         String var1 = var0.toLowerCase(Locale.ROOT);
+         return var1.equals("practicebot-admin")
+            || var1.equals("pbadmin")
+            || var1.equals("practicebot:practicebot-admin")
+            || var1.equals("practicebot:pbadmin");
+      }
+   }
 
-    private List<String> av(CommandSender commandSender, String[] stringArray) {
-        if (stringArray.length == 2) {
-            ArrayList<String> arrayList = new ArrayList<String>();
-            if (this.r(commandSender, cKx)) {
-                this.a(arrayList, "list", stringArray[1]);
-            }
-            if (this.r(commandSender, cKy)) {
-                this.a(arrayList, "info", stringArray[1]);
-            }
-            if (this.r(commandSender, cKt)) {
-                this.a(arrayList, "create", stringArray[1]);
-            }
-            if (this.r(commandSender, cKu)) {
-                this.a(arrayList, "edit", stringArray[1]);
-            }
-            if (this.r(commandSender, cKv)) {
-                this.a(arrayList, "cancel", stringArray[1]);
-            }
-            if (this.r(commandSender, cKw)) {
-                this.a(arrayList, "delete", stringArray[1]);
-            }
-            if (this.r(commandSender, cKz)) {
-                this.a(arrayList, "clone", stringArray[1]);
-            }
-            if (this.r(commandSender, cKA)) {
-                this.a(arrayList, "validate", stringArray[1]);
-            }
-            if (this.r(commandSender, cKB)) {
-                this.a(arrayList, "despawn", stringArray[1]);
-            }
-            if (this.r(commandSender, cKr)) {
-                this.a(arrayList, "spawn", stringArray[1]);
-            }
-            return arrayList;
-        }
-        String string = stringArray[1].toLowerCase(Locale.ROOT);
-        if (string.equals("list") && stringArray.length == 3) {
-            return this.b(List.of("1", "2", "3"), stringArray[2]);
-        }
-        if ((string.equals("edit") || string.equals("delete") || string.equals("spawn") || string.equals("info") || string.equals("clone") || string.equals("despawn")) && stringArray.length == 3) {
-            return this.dA(stringArray[2]);
-        }
-        if (string.equals("validate") && stringArray.length == 3) {
-            ArrayList<String> arrayList = new ArrayList<String>(List.of("*"));
-            arrayList.addAll(this.cKH.BJ().Qz());
-            return this.b(arrayList, stringArray[2]);
-        }
-        if (string.equals("spawn") && this.r(commandSender, cKr)) {
-            return this.k(stringArray);
-        }
-        return Collections.emptyList();
-    }
+   private List<String> av(CommandSender var1, String[] var2) {
+      if (var2.length == 2) {
+         ArrayList var5 = new ArrayList();
+         if (this.r(var1, "practicebot.admin.template.list")) {
+            this.a(var5, "list", var2[1]);
+         }
 
-    private List<String> k(String[] stringArray) {
-        int n2;
-        if (stringArray.length < 3) {
+         if (this.r(var1, "practicebot.admin.template.info")) {
+            this.a(var5, "info", var2[1]);
+         }
+
+         if (this.r(var1, "practicebot.admin.template.create")) {
+            this.a(var5, "create", var2[1]);
+         }
+
+         if (this.r(var1, "practicebot.admin.template.edit")) {
+            this.a(var5, "edit", var2[1]);
+         }
+
+         if (this.r(var1, "practicebot.admin.template.cancel")) {
+            this.a(var5, "cancel", var2[1]);
+         }
+
+         if (this.r(var1, "practicebot.admin.template.delete")) {
+            this.a(var5, "delete", var2[1]);
+         }
+
+         if (this.r(var1, "practicebot.admin.template.clone")) {
+            this.a(var5, "clone", var2[1]);
+         }
+
+         if (this.r(var1, "practicebot.admin.template.validate")) {
+            this.a(var5, "validate", var2[1]);
+         }
+
+         if (this.r(var1, "practicebot.admin.template.despawn")) {
+            this.a(var5, "despawn", var2[1]);
+         }
+
+         if (this.r(var1, "practicebot.admin.template.spawn")) {
+            this.a(var5, "spawn", var2[1]);
+         }
+
+         return var5;
+      } else {
+         String var3 = var2[1].toLowerCase(Locale.ROOT);
+         if (var3.equals("list") && var2.length == 3) {
+            return this.b(List.of("1", "2", "3"), var2[2]);
+         } else if ((
+               var3.equals("edit") || var3.equals("delete") || var3.equals("spawn") || var3.equals("info") || var3.equals("clone") || var3.equals("despawn")
+            )
+            && var2.length == 3) {
+            return this.dA(var2[2]);
+         } else if (var3.equals("validate") && var2.length == 3) {
+            ArrayList var4 = new ArrayList<>(List.of("*"));
+            var4.addAll(this.cKH.BJ().Qz());
+            return this.b(var4, var2[2]);
+         } else {
+            return var3.equals("spawn") && this.r(var1, "practicebot.admin.template.spawn") ? this.k(var2) : Collections.emptyList();
+         }
+      }
+   }
+
+   private List<String> k(String[] var1) {
+      if (var1.length < 3) {
+         return Collections.emptyList();
+      } else {
+         uH var2 = this.cKH.BJ().eS(var1[2]);
+         if (var2 == null) {
             return Collections.emptyList();
-        }
-        uH uH2 = this.cKH.BJ().eS(stringArray[2]);
-        if (uH2 == null) {
-            return Collections.emptyList();
-        }
-        boolean bl2 = this.a(uH2, stringArray);
-        if (stringArray.length == 4) {
-            ArrayList<String> arrayList = new ArrayList<String>();
-            this.a(arrayList, "10", stringArray[3]);
-            this.a(arrayList, "50", stringArray[3]);
-            this.a(arrayList, "100", stringArray[3]);
-            this.a(arrayList, "200", stringArray[3]);
-            this.a(arrayList, "400", stringArray[3]);
-            this.a(arrayList, "500", stringArray[3]);
-            if (uH2.OI() == uR.REQUIRED) {
-                arrayList.addAll(this.dC(stringArray[3]));
-                return arrayList;
+         } else {
+            boolean var3 = this.a(var2, var1);
+            if (var1.length == 4) {
+               ArrayList var5 = new ArrayList();
+               this.a(var5, "10", var1[3]);
+               this.a(var5, "50", var1[3]);
+               this.a(var5, "100", var1[3]);
+               this.a(var5, "200", var1[3]);
+               this.a(var5, "400", var1[3]);
+               this.a(var5, "500", var1[3]);
+               if (var2.OI() == uR.REQUIRED) {
+                  var5.addAll(this.dC(var1[3]));
+                  return var5;
+               } else if (var2.OI() != uR.NONE && var2.OI() != uR.BOT) {
+                  var5.addAll(this.dC(var1[3]));
+                  var5.addAll(this.dB(var1[3]));
+                  return var5;
+               } else {
+                  var5.addAll(this.dB(var1[3]));
+                  return var5;
+               }
+            } else {
+               int var4 = var3 ? 4 : 3;
+               return var1.length == var4 + 1 ? this.dB(var1[var4]) : Collections.emptyList();
             }
-            if (uH2.OI() == uR.NONE || uH2.OI() == uR.BOT) {
-                arrayList.addAll(this.dB(stringArray[3]));
-                return arrayList;
+         }
+      }
+   }
+
+   private boolean a(uH var1, String[] var2) {
+      if (var1.OI() == uR.REQUIRED) {
+         return true;
+      } else if (var1.OI() == uR.NONE || var1.OI() == uR.BOT) {
+         return false;
+      } else if (var2.length <= 4) {
+         return false;
+      } else {
+         World var3 = Bukkit.getWorld(var2[3]);
+         return var3 == null;
+      }
+   }
+
+   private boolean ae(CommandSender var1) {
+      return this.r(var1, "practicebot.admin.template.list")
+         || this.r(var1, "practicebot.admin.template.info")
+         || this.r(var1, "practicebot.admin.template.create")
+         || this.r(var1, "practicebot.admin.template.edit")
+         || this.r(var1, "practicebot.admin.template.cancel")
+         || this.r(var1, "practicebot.admin.template.delete")
+         || this.r(var1, "practicebot.admin.template.clone")
+         || this.r(var1, "practicebot.admin.template.validate")
+         || this.r(var1, "practicebot.admin.template.despawn")
+         || this.r(var1, "practicebot.admin.template.spawn");
+   }
+
+   private List<String> b(List<String> var1, String var2) {
+      return var1.stream().filter(var1x -> var1x.toLowerCase(Locale.ROOT).startsWith(var2.toLowerCase(Locale.ROOT))).toList();
+   }
+
+   private List<String> dA(String var1) {
+      ArrayList var2 = new ArrayList();
+
+      for (String var4 : this.cKH.BJ().Qy()) {
+         this.a(var2, var4, var1);
+      }
+
+      return var2;
+   }
+
+   private List<String> dB(String var1) {
+      ArrayList var2 = new ArrayList();
+
+      for (World var4 : Bukkit.getWorlds()) {
+         this.a(var2, var4.getName(), var1);
+      }
+
+      return var2;
+   }
+
+   private List<String> dC(String var1) {
+      ArrayList var2 = new ArrayList();
+
+      for (Player var4 : Bukkit.getOnlinePlayers()) {
+         this.a(var2, var4.getName(), var1);
+      }
+
+      return var2;
+   }
+
+   private List<String> b(World var1, String var2) {
+      ArrayList var3 = new ArrayList();
+
+      for (String var5 : this.cKH.BE().c(var1)) {
+         this.a(var3, var5, var2);
+      }
+
+      return var3;
+   }
+
+   private World dl(String var1) {
+      World var2 = Bukkit.getWorld(var1);
+      if (var2 != null) {
+         return var2;
+      } else {
+         for (World var4 : Bukkit.getWorlds()) {
+            if (var4.getName().equalsIgnoreCase(var1)) {
+               return var4;
             }
-            arrayList.addAll(this.dC(stringArray[3]));
-            arrayList.addAll(this.dB(stringArray[3]));
-            return arrayList;
-        }
-        int n3 = n2 = bl2 ? 4 : 3;
-        if (stringArray.length == n2 + 1) {
-            return this.dB(stringArray[n2]);
-        }
-        return Collections.emptyList();
-    }
+         }
 
-    private boolean a(uH uH2, String[] stringArray) {
-        if (uH2.OI() == uR.REQUIRED) {
-            return true;
-        }
-        if (uH2.OI() == uR.NONE || uH2.OI() == uR.BOT) {
-            return false;
-        }
-        if (stringArray.length <= 4) {
-            return false;
-        }
-        World world = Bukkit.getWorld((String)stringArray[3]);
-        return world == null;
-    }
+         return null;
+      }
+   }
 
-    private boolean ae(CommandSender commandSender) {
-        return this.r(commandSender, cKx) || this.r(commandSender, cKy) || this.r(commandSender, cKt) || this.r(commandSender, cKu) || this.r(commandSender, cKv) || this.r(commandSender, cKw) || this.r(commandSender, cKz) || this.r(commandSender, cKA) || this.r(commandSender, cKB) || this.r(commandSender, cKr);
-    }
-
-    private List<String> b(List<String> list, String string) {
-        return list.stream().filter(string2 -> string2.toLowerCase(Locale.ROOT).startsWith(string.toLowerCase(Locale.ROOT))).toList();
-    }
-
-    private List<String> dA(String string) {
-        ArrayList<String> arrayList = new ArrayList<String>();
-        for (String string2 : this.cKH.BJ().Qy()) {
-            this.a(arrayList, string2, string);
-        }
-        return arrayList;
-    }
-
-    private List<String> dB(String string) {
-        ArrayList<String> arrayList = new ArrayList<String>();
-        for (World world : Bukkit.getWorlds()) {
-            this.a(arrayList, world.getName(), string);
-        }
-        return arrayList;
-    }
-
-    private List<String> dC(String string) {
-        ArrayList<String> arrayList = new ArrayList<String>();
-        for (Player player : Bukkit.getOnlinePlayers()) {
-            this.a(arrayList, player.getName(), string);
-        }
-        return arrayList;
-    }
-
-    private List<String> b(World world, String string) {
-        ArrayList<String> arrayList = new ArrayList<String>();
-        for (String string2 : this.cKH.BE().c(world)) {
-            this.a(arrayList, string2, string);
-        }
-        return arrayList;
-    }
-
-    private World dl(String string) {
-        World world = Bukkit.getWorld((String)string);
-        if (world != null) {
-            return world;
-        }
-        for (World world2 : Bukkit.getWorlds()) {
-            if (!world2.getName().equalsIgnoreCase(string)) continue;
-            return world2;
-        }
-        return null;
-    }
-
-    private Player dm(String string) {
-        Player player = Bukkit.getPlayerExact((String)string);
-        if (player != null) {
-            return player;
-        }
-        for (Player player2 : Bukkit.getOnlinePlayers()) {
-            if (!player2.getName().equalsIgnoreCase(string)) continue;
-            return player2;
-        }
-        return null;
-    }
-
-    private Double dD(String string) {
-        try {
-            return Double.parseDouble(string);
-        }
-        catch (NumberFormatException numberFormatException) {
-            return null;
-        }
-    }
-
-    private Float dE(String string) {
-        try {
-            return Float.valueOf(Float.parseFloat(string));
-        }
-        catch (NumberFormatException numberFormatException) {
-            return null;
-        }
-    }
-
-    private Integer dF(String string) {
-        try {
-            int n2 = Integer.parseInt(string);
-            return n2 > 0 ? Integer.valueOf(n2) : null;
-        }
-        catch (NumberFormatException numberFormatException) {
-            return null;
-        }
-    }
-
-    private String bm(long l2) {
-        return String.format(Locale.ROOT, "%.2fs", (double)Math.max(0L, l2) / 20.0);
-    }
-
-    private String F(boolean bl2) {
-        return bl2 ? "yes" : "no";
-    }
-
-    private boolean a(CommandSender commandSender, qJ qJ2) {
-        if (!(commandSender instanceof Player)) {
-            commandSender.sendMessage(nY.cL("player-only"));
-            return true;
-        }
-        Player player = (Player)commandSender;
-        return qJ2.handle(player);
-    }
-
-    private boolean af(CommandSender commandSender) {
-        return !(commandSender instanceof Player) || commandSender.hasPermission(cKh) || commandSender.hasPermission(this.cKH.Bs().yJ());
-    }
-
-    private boolean ag(CommandSender commandSender) {
-        if (this.af(commandSender)) {
-            return true;
-        }
-        return commandSender.hasPermission(cKi) || commandSender.hasPermission(cKj) || commandSender.hasPermission(cKk) || commandSender.hasPermission(cKl) || commandSender.hasPermission(cKm) || commandSender.hasPermission(cKn) || commandSender.hasPermission(cKo) || commandSender.hasPermission(cKp) || commandSender.hasPermission(cKq) || commandSender.hasPermission(cKs) || this.ae(commandSender);
-    }
-
-    private boolean r(CommandSender commandSender, String string) {
-        return !(commandSender instanceof Player) || commandSender.hasPermission(string) || this.af(commandSender);
-    }
-
-    private void a(List<String> list, String string, String string2) {
-        if (string.toLowerCase(Locale.ROOT).startsWith(string2.toLowerCase(Locale.ROOT))) {
-            list.add(string);
-        }
-    }
-
-    private /* synthetic */ void a(UUID uUID, UUID uUID2, ScheduledTask[] scheduledTaskArray, Map map, int[] nArray, int[] nArray2, Player player, List list, int[] nArray3, Set set, uH uH2, long[] lArray, int n2) {
-        ud ud2;
-        if (!(uUID.equals(this.cKM.get(uUID2)) && this.cKH.isEnabled() && this.cKH.Br())) {
-            this.cKM.remove(uUID2, uUID);
-            this.cKH.BE().w(uUID);
-            if (scheduledTaskArray[0] != null) {
-                scheduledTaskArray[0].cancel();
+   private Player dm(String var1) {
+      Player var2 = Bukkit.getPlayerExact(var1);
+      if (var2 != null) {
+         return var2;
+      } else {
+         for (Player var4 : Bukkit.getOnlinePlayers()) {
+            if (var4.getName().equalsIgnoreCase(var1)) {
+               return var4;
             }
-            return;
-        }
-        long l2 = System.currentTimeMillis();
-        Iterator iterator = map.entrySet().iterator();
-        while (iterator.hasNext()) {
-            qI qI2 = (qI)iterator.next().getValue();
-            ud2 = qI2.Hn();
-            if (ud2.nv()) {
-                nArray[0] = nArray[0] + 1;
-                iterator.remove();
-                continue;
-            }
-            if (l2 < qI2.Ho()) continue;
-            nArray2[0] = nArray2[0] + 1;
-            iterator.remove();
-            this.cKH.BE().a(ud2, oi.TEMPLATE_DESPAWN);
-        }
-        if (player != null && !Bukkit.isOwnedByCurrentRegion((Entity)player)) {
-            nArray2[0] = nArray2[0] + (list.size() - nArray3[0]);
-            nArray3[0] = list.size();
-        }
-        for (int i2 = 0; nArray3[0] < list.size() && i2 < 8 && map.size() < 48; ++i2) {
-            ud ud3;
-            int n3 = nArray3[0];
-            nArray3[0] = n3 + 1;
-            ud2 = (Location)list.get(n3);
-            World world = ud2.getWorld();
-            ud ud4 = null;
-            if (world != null && this.ah((Location)ud2)) {
-                ud4 = ud2;
-            } else if (world != null) {
-                set.remove(this.b(world, ud2.getBlockX(), ud2.getBlockY(), ud2.getBlockZ()));
-                ud4 = this.a((Location)ud2, set);
-            }
-            ud ud5 = ud3 = ud4 == null ? null : this.cKH.BE().a(uH2, (Location)ud4, player, uUID);
-            if (ud3 == null) {
-                if (ud4 != null && ud4.getWorld() != null) {
-                    set.remove(this.b(ud4.getWorld(), ud4.getBlockX(), ud4.getBlockY(), ud4.getBlockZ()));
-                }
-                if (lArray[0] == 0L) {
-                    lArray[0] = l2 + 30000L;
-                }
-                if (l2 < lArray[0]) {
-                    nArray3[0] = nArray3[0] - 1;
-                    break;
-                }
-                nArray2[0] = nArray2[0] + 1;
-                lArray[0] = 0L;
-                continue;
-            }
-            if (ud3.nv()) {
-                lArray[0] = 0L;
-                nArray[0] = nArray[0] + 1;
-                continue;
-            }
-            lArray[0] = 0L;
-            map.put(ud3.mY(), new qI(ud3, l2 + 30000L));
-        }
-        if (nArray3[0] < list.size() || !map.isEmpty()) {
-            return;
-        }
-        this.cKM.remove(uUID2, uUID);
-        this.cKH.BE().w(uUID);
-        ud2 = Bukkit.getPlayer((UUID)uUID2);
-        if (ud2 != null) {
-            this.cKH.BD().c((Entity)ud2, () -> qH.a((Player)ud2, uH2, nArray, n2, nArray2));
-        }
-        if (scheduledTaskArray[0] != null) {
-            scheduledTaskArray[0].cancel();
-        }
-    }
+         }
 
-    private static /* synthetic */ void a(Player player, uH uH2, int[] nArray, int n2, int[] nArray2) {
-        player.sendMessage(nY.d("template-bulk-spawn-complete", "{template}", uH2.getKey(), "{spawned}", String.valueOf(nArray[0]), "{requested}", String.valueOf(n2), "{failed}", String.valueOf(nArray2[0])));
-    }
+         return null;
+      }
+   }
 
-    private /* synthetic */ void a(uH uH2, Location location, Player player, CommandSender commandSender, World world, String string) {
-        if (this.cKH.BE().a(uH2, location, player) == null) {
-            this.q(commandSender, nY.d("errors.template-spawn-failed", "{template}", uH2.getKey()));
-            return;
-        }
-        this.q(commandSender, nY.d(player != null ? "template-spawned-bound" : "template-spawned", "{template}", uH2.getKey(), "{world}", world.getName(), "{target}", string));
-    }
+   private Double dD(String var1) {
+      try {
+         return Double.parseDouble(var1);
+      } catch (NumberFormatException var3) {
+         return null;
+      }
+   }
+
+   private Float dE(String var1) {
+      try {
+         return Float.parseFloat(var1);
+      } catch (NumberFormatException var3) {
+         return null;
+      }
+   }
+
+   private Integer dF(String var1) {
+      try {
+         int var2 = Integer.parseInt(var1);
+         return var2 > 0 ? var2 : null;
+      } catch (NumberFormatException var3) {
+         return null;
+      }
+   }
+
+   private String bm(long var1) {
+      return String.format(Locale.ROOT, "%.2fs", Math.max(0L, var1) / 20.0);
+   }
+
+   private String F(boolean var1) {
+      return var1 ? "yes" : "no";
+   }
+
+   private boolean a(CommandSender var1, qJ var2) {
+      if (var1 instanceof Player var3) {
+         return var2.handle(var3);
+      } else {
+         var1.sendMessage(nY.cL("player-only"));
+         return true;
+      }
+   }
+
+   private boolean af(CommandSender var1) {
+      return !(var1 instanceof Player) || var1.hasPermission("practicebot.admin") || var1.hasPermission(this.cKH.Bs().yJ());
+   }
+
+   private boolean ag(CommandSender var1) {
+      return this.af(var1)
+         ? true
+         : var1.hasPermission("practicebot.admin.license")
+            || var1.hasPermission("practicebot.admin.status")
+            || var1.hasPermission("practicebot.admin.trim")
+            || var1.hasPermission("practicebot.admin.egui")
+            || var1.hasPermission("practicebot.admin.config")
+            || var1.hasPermission("practicebot.admin.bot")
+            || var1.hasPermission("practicebot.admin.reload")
+            || var1.hasPermission("practicebot.admin.cleanup")
+            || var1.hasPermission("practicebot.admin.stats")
+            || var1.hasPermission("practicebot.admin.despawn")
+            || this.ae(var1);
+   }
+
+   private boolean r(CommandSender var1, String var2) {
+      return !(var1 instanceof Player) || var1.hasPermission(var2) || this.af(var1);
+   }
+
+   private void a(List<String> var1, String var2, String var3) {
+      if (var2.toLowerCase(Locale.ROOT).startsWith(var3.toLowerCase(Locale.ROOT))) {
+         var1.add(var2);
+      }
+   }
 }
-

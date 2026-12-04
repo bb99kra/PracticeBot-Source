@@ -1,59 +1,51 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.NotNull
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.kyori.adventure.pointer;
 
 import nexus.libs.kyori.adventure.internal.Internals;
 import nexus.libs.kyori.adventure.key.Key;
-import nexus.libs.kyori.adventure.pointer.Pointer;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-final class PointerImpl<T>
-implements Pointer<T> {
-    private final Class<T> type;
-    private final Key key;
+final class PointerImpl<T> implements Pointer<T> {
+   private final Class<T> type;
+   private final Key key;
 
-    PointerImpl(Class<T> clazz, Key key) {
-        this.type = clazz;
-        this.key = key;
-    }
+   PointerImpl(Class<T> var1, Key var2) {
+      this.type = var1;
+      this.key = var2;
+   }
 
-    @Override
-    @NotNull
-    public Class<T> type() {
-        return this.type;
-    }
+   @NotNull
+   @Override
+   public Class<T> type() {
+      return this.type;
+   }
 
-    @Override
-    @NotNull
-    public Key key() {
-        return this.key;
-    }
+   @NotNull
+   @Override
+   public Key key() {
+      return this.key;
+   }
 
-    public String toString() {
-        return Internals.toString(this);
-    }
+   @Override
+   public String toString() {
+      return Internals.toString(this);
+   }
 
-    public boolean equals(@Nullable Object object) {
-        if (this == object) {
-            return true;
-        }
-        if (object == null || this.getClass() != object.getClass()) {
-            return false;
-        }
-        PointerImpl pointerImpl = (PointerImpl)object;
-        return this.type.equals(pointerImpl.type) && this.key.equals(pointerImpl.key);
-    }
+   @Override
+   public boolean equals(@Nullable Object var1) {
+      if (this == var1) {
+         return true;
+      } else if (var1 != null && this.getClass() == var1.getClass()) {
+         PointerImpl var2 = (PointerImpl)var1;
+         return this.type.equals(var2.type) && this.key.equals(var2.key);
+      } else {
+         return false;
+      }
+   }
 
-    public int hashCode() {
-        int n2 = this.type.hashCode();
-        n2 = 31 * n2 + this.key.hashCode();
-        return n2;
-    }
+   @Override
+   public int hashCode() {
+      int var1 = this.type.hashCode();
+      return 31 * var1 + this.key.hashCode();
+   }
 }
-

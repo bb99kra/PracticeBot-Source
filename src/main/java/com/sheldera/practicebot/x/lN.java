@@ -1,30 +1,7 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.google.common.collect.ImmutableSet
- *  com.google.common.collect.Sets
- *  net.minecraft.core.BlockPosition
- *  net.minecraft.util.profiling.GameProfilerFiller
- *  net.minecraft.util.profiling.Profiler
- *  net.minecraft.util.profiling.metrics.MetricCategory
- *  net.minecraft.world.entity.EntityInsentient
- *  net.minecraft.world.entity.EntityLiving
- *  net.minecraft.world.level.ChunkCache
- *  net.minecraft.world.level.pathfinder.Path
- *  net.minecraft.world.level.pathfinder.PathDestination
- *  net.minecraft.world.level.pathfinder.PathEntity
- *  net.minecraft.world.level.pathfinder.PathPoint
- *  net.minecraft.world.level.pathfinder.Pathfinder
- *  net.minecraft.world.level.pathfinder.PathfinderAbstract
- */
 package com.sheldera.practicebot.x;
 
 import com.google.common.collect.ImmutableSet;
 import com.google.common.collect.Sets;
-import com.sheldera.practicebot.x.gw;
-import com.sheldera.practicebot.x.lK;
-import com.sheldera.practicebot.x.nL;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashSet;
@@ -45,129 +22,141 @@ import net.minecraft.world.level.pathfinder.PathDestination;
 import net.minecraft.world.level.pathfinder.PathEntity;
 import net.minecraft.world.level.pathfinder.PathPoint;
 import net.minecraft.world.level.pathfinder.Pathfinder;
-import net.minecraft.world.level.pathfinder.PathfinderAbstract;
 
-public class lN
-extends Pathfinder {
-    private final int bOU;
-    private final PathPoint[] bOV = new PathPoint[32];
-    private final lK bOW;
-    private final Path bOX = new Path();
-    private static final /* synthetic */ String bOY;
+public class lN extends Pathfinder {
+   private final int bOU;
+   private final PathPoint[] bOV = new PathPoint[32];
+   private final lK bOW;
+   private final Path bOX = new Path();
 
-    public lN(lK lK2, int n2) {
-        super((PathfinderAbstract)lK2, n2);
-        this.bOW = lK2;
-        this.bOU = n2;
-    }
+   public lN(lK var1, int var2) {
+      super(var1, var2);
+      this.bOW = var1;
+      this.bOU = var2;
+   }
 
-    private PathEntity a(PathPoint pathPoint, Map<PathDestination, BlockPosition> map, float f2, int n2, float f3) {
-        Object object;
-        GameProfilerFiller gameProfilerFiller = Profiler.a();
-        gameProfilerFiller.a(bOY);
-        gameProfilerFiller.a(MetricCategory.a);
-        Set<PathDestination> set = map.keySet();
-        pathPoint.e = 0.0f;
-        pathPoint.g = pathPoint.f = this.a(pathPoint, set);
-        this.bOX.a();
-        this.bOX.a(pathPoint);
-        ImmutableSet immutableSet = ImmutableSet.of();
-        int n3 = 0;
-        HashSet hashSet = Sets.newHashSetWithExpectedSize((int)set.size());
-        int n4 = (int)((float)this.bOU * f3);
-        while (!this.bOX.e() && ++n3 < n4) {
-            object = this.bOX.c();
-            ((PathPoint)object).i = true;
-            for (PathDestination pathDestination2 : set) {
-                if (!(object.d((PathPoint)pathDestination2) <= (float)n2)) continue;
-                pathDestination2.e();
-                hashSet.add(pathDestination2);
+   private PathEntity a(PathPoint var1, Map<PathDestination, BlockPosition> var2, float var3, int var4, float var5) {
+      GameProfilerFiller var6 = Profiler.a();
+      var6.a(bOY);
+      var6.a(MetricCategory.a);
+      Set var7 = var2.keySet();
+      var1.e = 0.0F;
+      var1.f = this.a(var1, var7);
+      var1.g = var1.f;
+      this.bOX.a();
+      this.bOX.a(var1);
+      ImmutableSet var8 = ImmutableSet.of();
+      int var9 = 0;
+      HashSet var10 = Sets.newHashSetWithExpectedSize(var7.size());
+      int var11 = (int)(this.bOU * var5);
+
+      while (!this.bOX.e()) {
+         if (++var9 >= var11) {
+            break;
+         }
+
+         PathPoint var12 = this.bOX.c();
+         var12.i = true;
+
+         for (PathDestination var14 : var7) {
+            if (var12.d(var14) <= var4) {
+               var14.e();
+               var10.add(var14);
             }
-            if (!hashSet.isEmpty()) break;
-            if (object.a(pathPoint) >= f2) continue;
-            int n5 = this.bOW.a(this.bOV, (PathPoint)object);
-            for (int i2 = 0; i2 < n5; ++i2) {
-                PathPoint pathPoint2 = this.bOV[i2];
-                float f4 = this.a((PathPoint)object, pathPoint2);
-                pathPoint2.j = ((PathPoint)object).j + f4;
-                float f5 = ((PathPoint)object).e + f4 + pathPoint2.k;
-                if (!(pathPoint2.j < f2) || pathPoint2.c() && !(f5 < pathPoint2.e)) continue;
-                pathPoint2.h = object;
-                pathPoint2.e = f5;
-                pathPoint2.f = this.a(pathPoint2, set) * 1.5f;
-                if (pathPoint2.c()) {
-                    this.bOX.a(pathPoint2, pathPoint2.e + pathPoint2.f);
-                    continue;
-                }
-                pathPoint2.g = pathPoint2.e + pathPoint2.f;
-                this.bOX.a(pathPoint2);
+         }
+
+         if (!var10.isEmpty()) {
+            break;
+         }
+
+         if (!(var12.a(var1) >= var3)) {
+            int var20 = this.bOW.a(this.bOV, var12);
+
+            for (int var15 = 0; var15 < var20; var15++) {
+               PathPoint var16 = this.bOV[var15];
+               float var17 = this.a(var12, var16);
+               var16.j = var12.j + var17;
+               float var18 = var12.e + var17 + var16.k;
+               if (var16.j < var3 && (!var16.c() || var18 < var16.e)) {
+                  var16.h = var12;
+                  var16.e = var18;
+                  var16.f = this.a(var16, var7) * 1.5F;
+                  if (var16.c()) {
+                     this.bOX.a(var16, var16.e + var16.f);
+                  } else {
+                     var16.g = var16.e + var16.f;
+                     this.bOX.a(var16);
+                  }
+               }
             }
-        }
-        object = !hashSet.isEmpty() ? hashSet.stream().map(pathDestination -> this.a(pathDestination.d(), (BlockPosition)map.get(pathDestination), true)).min(Comparator.comparingInt(PathEntity::e)) : this.getFallbackDestinations(map, set);
-        gameProfilerFiller.c();
-        if (((Optional)object).isEmpty()) {
-            return null;
-        }
-        PathEntity pathEntity = (PathEntity)((Optional)object).get();
-        return pathEntity;
-    }
+         }
+      }
 
-    public PathEntity findPath(ChunkCache chunkCache, EntityLiving entityLiving, Set<BlockPosition> set, float f2, int n2, float f3) {
-        this.bOX.a();
-        this.bOW.prepare(chunkCache, entityLiving);
-        PathPoint pathPoint = this.bOW.a();
-        if (pathPoint == null) {
-            return null;
-        }
-        Map<PathDestination, BlockPosition> map = set.stream().collect(Collectors.toMap(blockPosition -> this.bOW.a(blockPosition.u(), blockPosition.v(), blockPosition.w()), Function.identity()));
-        PathEntity pathEntity = this.a(pathPoint, map, f2, n2, f3);
-        this.bOW.b();
-        return pathEntity;
-    }
+      Optional var19 = !var10.isEmpty()
+         ? var10.stream().map(var2x -> this.a(var2x.d(), (BlockPosition)var2.get(var2x), true)).min(Comparator.comparingInt(PathEntity::e))
+         : this.getFallbackDestinations(var2, var7);
+      var6.c();
+      return var19.isEmpty() ? null : (PathEntity)var19.get();
+   }
 
-    public PathEntity a(ChunkCache chunkCache, EntityInsentient entityInsentient, Set<BlockPosition> set, float f2, int n2, float f3) {
-        this.bOX.a();
-        this.bOW.a(chunkCache, entityInsentient);
-        PathPoint pathPoint = this.bOW.a();
-        if (pathPoint == null) {
-            return null;
-        }
-        Map<PathDestination, BlockPosition> map = set.stream().collect(Collectors.toMap(blockPosition -> this.bOW.a(blockPosition.u(), blockPosition.v(), blockPosition.w()), Function.identity()));
-        PathEntity pathEntity = this.a(pathPoint, map, f2, n2, f3);
-        this.bOW.b();
-        return pathEntity;
-    }
+   public PathEntity findPath(ChunkCache var1, EntityLiving var2, Set<BlockPosition> var3, float var4, int var5, float var6) {
+      this.bOX.a();
+      this.bOW.prepare(var1, var2);
+      PathPoint var7 = this.bOW.a();
+      if (var7 == null) {
+         return null;
+      } else {
+         Map var8 = var3.stream().collect(Collectors.toMap(var1x -> this.bOW.a(var1x.u(), var1x.v(), var1x.w()), Function.identity()));
+         PathEntity var9 = this.a(var7, var8, var4, var5, var6);
+         this.bOW.b();
+         return var9;
+      }
+   }
 
-    private float a(PathPoint pathPoint, Set<PathDestination> set) {
-        float f2 = Float.MAX_VALUE;
-        for (PathDestination pathDestination : set) {
-            float f3 = pathPoint.a((PathPoint)pathDestination);
-            pathDestination.a(f3, pathPoint);
-            f2 = Math.min(f3, f2);
-        }
-        return f2;
-    }
+   public PathEntity a(ChunkCache var1, EntityInsentient var2, Set<BlockPosition> var3, float var4, int var5, float var6) {
+      this.bOX.a();
+      this.bOW.a(var1, var2);
+      PathPoint var7 = this.bOW.a();
+      if (var7 == null) {
+         return null;
+      } else {
+         Map var8 = var3.stream().collect(Collectors.toMap(var1x -> this.bOW.a(var1x.u(), var1x.v(), var1x.w()), Function.identity()));
+         PathEntity var9 = this.a(var7, var8, var4, var5, var6);
+         this.bOW.b();
+         return var9;
+      }
+   }
 
-    public Optional<PathEntity> getFallbackDestinations(Map<PathDestination, BlockPosition> map, Set<PathDestination> set) {
-        if (gw.DISABLE_MC_NAVIGATION_FALLBACK.asBoolean()) {
-            return Optional.empty();
-        }
-        return set.stream().map(pathDestination -> this.a(pathDestination.d(), (BlockPosition)map.get(pathDestination), false)).min(Comparator.comparingDouble(PathEntity::m).thenComparingInt(PathEntity::e));
-    }
+   private float a(PathPoint var1, Set<PathDestination> var2) {
+      float var3 = Float.MAX_VALUE;
 
-    private PathEntity a(PathPoint pathPoint, BlockPosition blockPosition, boolean bl2) {
-        ArrayList<PathPoint> arrayList = new ArrayList<PathPoint>();
-        PathPoint pathPoint2 = pathPoint;
-        arrayList.add(0, pathPoint);
-        while (pathPoint2.h != null) {
-            pathPoint2 = pathPoint2.h;
-            arrayList.add(0, pathPoint2);
-        }
-        return new PathEntity(arrayList, blockPosition, bl2);
-    }
+      for (PathDestination var6 : var2) {
+         float var4 = var1.a(var6);
+         var6.a(var4, var1);
+         var3 = Math.min(var4, var3);
+      }
 
-    static {
-        bOY = nL.h("494GhZNY9so4", -1993601533);
-    }
+      return var3;
+   }
+
+   public Optional<PathEntity> getFallbackDestinations(Map<PathDestination, BlockPosition> var1, Set<PathDestination> var2) {
+      return gw.DISABLE_MC_NAVIGATION_FALLBACK.asBoolean()
+         ? Optional.empty()
+         : var2.stream()
+            .map(var2x -> this.a(var2x.d(), (BlockPosition)var1.get(var2x), false))
+            .min(Comparator.comparingDouble(PathEntity::m).thenComparingInt(PathEntity::e));
+   }
+
+   private PathEntity a(PathPoint var1, BlockPosition var2, boolean var3) {
+      ArrayList var4 = new ArrayList();
+      PathPoint var5 = var1;
+      var4.add(0, var1);
+
+      while (var5.h != null) {
+         var5 = var5.h;
+         var4.add(0, var5);
+      }
+
+      return new PathEntity(var4, var2, var3);
+   }
 }
-

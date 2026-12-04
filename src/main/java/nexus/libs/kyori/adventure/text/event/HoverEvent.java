@@ -1,10 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.NotNull
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.kyori.adventure.text.event;
 
 import java.util.Collections;
@@ -19,11 +12,6 @@ import nexus.libs.kyori.adventure.key.Keyed;
 import nexus.libs.kyori.adventure.nbt.api.BinaryTagHolder;
 import nexus.libs.kyori.adventure.text.Component;
 import nexus.libs.kyori.adventure.text.ComponentLike;
-import nexus.libs.kyori.adventure.text.event.DataComponentValue;
-import nexus.libs.kyori.adventure.text.event.HoverEvent$Action;
-import nexus.libs.kyori.adventure.text.event.HoverEvent$ShowEntity;
-import nexus.libs.kyori.adventure.text.event.HoverEvent$ShowItem;
-import nexus.libs.kyori.adventure.text.event.HoverEventSource;
 import nexus.libs.kyori.adventure.text.format.Style$Builder;
 import nexus.libs.kyori.adventure.text.format.StyleBuilderApplicable;
 import nexus.libs.kyori.adventure.text.renderer.ComponentRenderer;
@@ -32,166 +20,158 @@ import nexus.libs.kyori.examination.ExaminableProperty;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-public final class HoverEvent<V>
-implements HoverEventSource<V>,
-StyleBuilderApplicable,
-Examinable {
-    private final HoverEvent$Action<V> action;
-    private final V value;
+public final class HoverEvent<V> implements HoverEventSource<V>, StyleBuilderApplicable, Examinable {
+   private final HoverEvent$Action<V> action;
+   private final V value;
 
-    @NotNull
-    public static HoverEvent<Component> showText(@NotNull ComponentLike componentLike) {
-        return HoverEvent.showText(componentLike.asComponent());
-    }
+   @NotNull
+   public static HoverEvent<Component> showText(@NotNull ComponentLike var0) {
+      return showText(var0.asComponent());
+   }
 
-    @NotNull
-    public static HoverEvent<Component> showText(@NotNull Component component) {
-        return new HoverEvent<Component>(HoverEvent$Action.SHOW_TEXT, component);
-    }
+   @NotNull
+   public static HoverEvent<Component> showText(@NotNull Component var0) {
+      return new HoverEvent<>(HoverEvent$Action.SHOW_TEXT, var0);
+   }
 
-    @NotNull
-    public static HoverEvent<HoverEvent$ShowItem> showItem(@NotNull Key key, int n2) {
-        return HoverEvent.showItem((Keyed)key, n2, Collections.emptyMap());
-    }
+   @NotNull
+   public static HoverEvent<HoverEvent$ShowItem> showItem(@NotNull Key var0, int var1) {
+      return showItem(var0, var1, Collections.emptyMap());
+   }
 
-    @NotNull
-    public static HoverEvent<HoverEvent$ShowItem> showItem(@NotNull Keyed keyed, int n2) {
-        return HoverEvent.showItem(keyed, n2, Collections.emptyMap());
-    }
+   @NotNull
+   public static HoverEvent<HoverEvent$ShowItem> showItem(@NotNull Keyed var0, int var1) {
+      return showItem(var0, var1, Collections.emptyMap());
+   }
 
-    @Deprecated
-    @NotNull
-    public static HoverEvent<HoverEvent$ShowItem> showItem(@NotNull Key key, int n2, @Nullable BinaryTagHolder binaryTagHolder) {
-        return HoverEvent.showItem(HoverEvent$ShowItem.showItem(key, n2, binaryTagHolder));
-    }
+   @Deprecated
+   @NotNull
+   public static HoverEvent<HoverEvent$ShowItem> showItem(@NotNull Key var0, int var1, @Nullable BinaryTagHolder var2) {
+      return showItem(HoverEvent$ShowItem.showItem(var0, var1, var2));
+   }
 
-    @Deprecated
-    @NotNull
-    public static HoverEvent<HoverEvent$ShowItem> showItem(@NotNull Keyed keyed, int n2, @Nullable BinaryTagHolder binaryTagHolder) {
-        return HoverEvent.showItem(HoverEvent$ShowItem.showItem(keyed, n2, binaryTagHolder));
-    }
+   @Deprecated
+   @NotNull
+   public static HoverEvent<HoverEvent$ShowItem> showItem(@NotNull Keyed var0, int var1, @Nullable BinaryTagHolder var2) {
+      return showItem(HoverEvent$ShowItem.showItem(var0, var1, var2));
+   }
 
-    @NotNull
-    public static HoverEvent<HoverEvent$ShowItem> showItem(@NotNull Keyed keyed, int n2, @NotNull Map<Key, ? extends DataComponentValue> map) {
-        return HoverEvent.showItem(HoverEvent$ShowItem.showItem(keyed, n2, map));
-    }
+   @NotNull
+   public static HoverEvent<HoverEvent$ShowItem> showItem(@NotNull Keyed var0, int var1, @NotNull Map<Key, ? extends DataComponentValue> var2) {
+      return showItem(HoverEvent$ShowItem.showItem(var0, var1, var2));
+   }
 
-    @NotNull
-    public static HoverEvent<HoverEvent$ShowItem> showItem(@NotNull HoverEvent$ShowItem hoverEvent$ShowItem) {
-        return new HoverEvent<HoverEvent$ShowItem>(HoverEvent$Action.SHOW_ITEM, hoverEvent$ShowItem);
-    }
+   @NotNull
+   public static HoverEvent<HoverEvent$ShowItem> showItem(@NotNull HoverEvent$ShowItem var0) {
+      return new HoverEvent<>(HoverEvent$Action.SHOW_ITEM, var0);
+   }
 
-    @NotNull
-    public static HoverEvent<HoverEvent$ShowEntity> showEntity(@NotNull Key key, @NotNull UUID uUID) {
-        return HoverEvent.showEntity(key, uUID, null);
-    }
+   @NotNull
+   public static HoverEvent<HoverEvent$ShowEntity> showEntity(@NotNull Key var0, @NotNull UUID var1) {
+      return showEntity(var0, var1, null);
+   }
 
-    @NotNull
-    public static HoverEvent<HoverEvent$ShowEntity> showEntity(@NotNull Keyed keyed, @NotNull UUID uUID) {
-        return HoverEvent.showEntity(keyed, uUID, null);
-    }
+   @NotNull
+   public static HoverEvent<HoverEvent$ShowEntity> showEntity(@NotNull Keyed var0, @NotNull UUID var1) {
+      return showEntity(var0, var1, null);
+   }
 
-    @NotNull
-    public static HoverEvent<HoverEvent$ShowEntity> showEntity(@NotNull Key key, @NotNull UUID uUID, @Nullable Component component) {
-        return HoverEvent.showEntity(HoverEvent$ShowEntity.of(key, uUID, component));
-    }
+   @NotNull
+   public static HoverEvent<HoverEvent$ShowEntity> showEntity(@NotNull Key var0, @NotNull UUID var1, @Nullable Component var2) {
+      return showEntity(HoverEvent$ShowEntity.of(var0, var1, var2));
+   }
 
-    @NotNull
-    public static HoverEvent<HoverEvent$ShowEntity> showEntity(@NotNull Keyed keyed, @NotNull UUID uUID, @Nullable Component component) {
-        return HoverEvent.showEntity(HoverEvent$ShowEntity.of(keyed, uUID, component));
-    }
+   @NotNull
+   public static HoverEvent<HoverEvent$ShowEntity> showEntity(@NotNull Keyed var0, @NotNull UUID var1, @Nullable Component var2) {
+      return showEntity(HoverEvent$ShowEntity.of(var0, var1, var2));
+   }
 
-    @NotNull
-    public static HoverEvent<HoverEvent$ShowEntity> showEntity(@NotNull HoverEvent$ShowEntity hoverEvent$ShowEntity) {
-        return new HoverEvent<HoverEvent$ShowEntity>(HoverEvent$Action.SHOW_ENTITY, hoverEvent$ShowEntity);
-    }
+   @NotNull
+   public static HoverEvent<HoverEvent$ShowEntity> showEntity(@NotNull HoverEvent$ShowEntity var0) {
+      return new HoverEvent<>(HoverEvent$Action.SHOW_ENTITY, var0);
+   }
 
-    @Deprecated
-    @NotNull
-    public static HoverEvent<String> showAchievement(@NotNull String string) {
-        return new HoverEvent<String>(HoverEvent$Action.SHOW_ACHIEVEMENT, string);
-    }
+   @Deprecated
+   @NotNull
+   public static HoverEvent<String> showAchievement(@NotNull String var0) {
+      return new HoverEvent<>(HoverEvent$Action.SHOW_ACHIEVEMENT, var0);
+   }
 
-    @NotNull
-    public static <V> HoverEvent<V> hoverEvent(@NotNull HoverEvent$Action<V> hoverEvent$Action, @NotNull V v2) {
-        return new HoverEvent<V>(hoverEvent$Action, v2);
-    }
+   @NotNull
+   public static <V> HoverEvent<V> hoverEvent(@NotNull HoverEvent$Action<V> var0, @NotNull V var1) {
+      return new HoverEvent<>(var0, (V)var1);
+   }
 
-    private HoverEvent(@NotNull HoverEvent$Action<V> hoverEvent$Action, @NotNull V v2) {
-        this.action = Objects.requireNonNull(hoverEvent$Action, "action");
-        this.value = Objects.requireNonNull(v2, "value");
-    }
+   private HoverEvent(@NotNull HoverEvent$Action<V> var1, @NotNull V var2) {
+      this.action = Objects.requireNonNull(var1, "action");
+      this.value = Objects.requireNonNull((V)var2, "value");
+   }
 
-    @NotNull
-    public HoverEvent$Action<V> action() {
-        return this.action;
-    }
+   @NotNull
+   public HoverEvent$Action<V> action() {
+      return this.action;
+   }
 
-    @NotNull
-    public V value() {
-        return this.value;
-    }
+   @NotNull
+   public V value() {
+      return this.value;
+   }
 
-    @NotNull
-    public HoverEvent<V> value(@NotNull V v2) {
-        return new HoverEvent<V>(this.action, v2);
-    }
+   @NotNull
+   public HoverEvent<V> value(@NotNull V var1) {
+      return new HoverEvent<>(this.action, (V)var1);
+   }
 
-    @NotNull
-    public <C> HoverEvent<V> withRenderedValue(@NotNull ComponentRenderer<C> componentRenderer, @NotNull C c2) {
-        V v2 = this.value;
-        V v3 = HoverEvent$Action.access$000(this.action).render(componentRenderer, c2, v2);
-        if (v3 != v2) {
-            return new HoverEvent<V>(this.action, v3);
-        }
-        return this;
-    }
+   @NotNull
+   public <C> HoverEvent<V> withRenderedValue(@NotNull ComponentRenderer<C> var1, @NotNull C var2) {
+      Object var3 = this.value;
+      Object var4 = HoverEvent$Action.access$000(this.action).render(var1, var2, var3);
+      return var4 != var3 ? new HoverEvent<>(this.action, (V)var4) : this;
+   }
 
-    @Override
-    @NotNull
-    public HoverEvent<V> asHoverEvent() {
-        return this;
-    }
+   @NotNull
+   @Override
+   public HoverEvent<V> asHoverEvent() {
+      return this;
+   }
 
-    @Override
-    @NotNull
-    public HoverEvent<V> asHoverEvent(@NotNull UnaryOperator<V> unaryOperator) {
-        if (unaryOperator == UnaryOperator.identity()) {
-            return this;
-        }
-        return new HoverEvent<V>(this.action, unaryOperator.apply(this.value));
-    }
+   @NotNull
+   @Override
+   public HoverEvent<V> asHoverEvent(@NotNull UnaryOperator<V> var1) {
+      return var1 == UnaryOperator.identity() ? this : new HoverEvent<>(this.action, var1.apply(this.value));
+   }
 
-    @Override
-    public void styleApply(Style$Builder style$Builder) {
-        style$Builder.hoverEvent((HoverEventSource)this);
-    }
+   @Override
+   public void styleApply(Style$Builder var1) {
+      var1.hoverEvent(this);
+   }
 
-    public boolean equals(@Nullable Object object) {
-        if (this == object) {
-            return true;
-        }
-        if (object == null || this.getClass() != object.getClass()) {
-            return false;
-        }
-        HoverEvent hoverEvent = (HoverEvent)object;
-        return this.action == hoverEvent.action && this.value.equals(hoverEvent.value);
-    }
+   @Override
+   public boolean equals(@Nullable Object var1) {
+      if (this == var1) {
+         return true;
+      } else if (var1 != null && this.getClass() == var1.getClass()) {
+         HoverEvent var2 = (HoverEvent)var1;
+         return this.action == var2.action && this.value.equals(var2.value);
+      } else {
+         return false;
+      }
+   }
 
-    public int hashCode() {
-        int n2 = this.action.hashCode();
-        n2 = 31 * n2 + this.value.hashCode();
-        return n2;
-    }
+   @Override
+   public int hashCode() {
+      int var1 = this.action.hashCode();
+      return 31 * var1 + this.value.hashCode();
+   }
 
-    @Override
-    @NotNull
-    public Stream<? extends ExaminableProperty> examinableProperties() {
-        return Stream.of(ExaminableProperty.of("action", this.action), ExaminableProperty.of("value", this.value));
-    }
+   @NotNull
+   @Override
+   public Stream<? extends ExaminableProperty> examinableProperties() {
+      return Stream.of(ExaminableProperty.of("action", this.action), ExaminableProperty.of("value", this.value));
+   }
 
-    public String toString() {
-        return Internals.toString(this);
-    }
+   @Override
+   public String toString() {
+      return Internals.toString(this);
+   }
 }
-

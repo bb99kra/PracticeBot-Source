@@ -1,8 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package nexus.libs.kyori.adventure.platform.viaversion;
 
+// $VF: synthetic class
 class ViaFacet$1 {
 }
-

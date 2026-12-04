@@ -1,25 +1,9 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.nexusnpc.api.gui;
 
-import com.sheldera.nexusnpc.api.gui.ClickHandler;
-import com.sheldera.nexusnpc.api.gui.InjectContext;
-import com.sheldera.nexusnpc.api.gui.InventoryMenu$Bindable;
-import com.sheldera.nexusnpc.api.gui.InventoryMenu$InventoryMenuInfo$1;
-import com.sheldera.nexusnpc.api.gui.InventoryMenu$Invokable;
-import com.sheldera.nexusnpc.api.gui.InventoryMenuPage;
-import com.sheldera.nexusnpc.api.gui.InventoryMenuPattern;
-import com.sheldera.nexusnpc.api.gui.InventoryMenuSlot;
-import com.sheldera.nexusnpc.api.gui.InventoryMenuTransition;
-import com.sheldera.nexusnpc.api.gui.Menu;
-import com.sheldera.nexusnpc.api.gui.MenuPattern;
-import com.sheldera.nexusnpc.api.gui.MenuSlot;
-import com.sheldera.nexusnpc.api.gui.MenuTransition;
-import com.sheldera.practicebot.x.nL;
 import java.lang.annotation.Annotation;
 import java.lang.invoke.MethodHandle;
 import java.lang.invoke.MethodHandles;
+import java.lang.invoke.MethodHandles.Lookup;
 import java.lang.reflect.AccessibleObject;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
@@ -28,137 +12,130 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Map.Entry;
 
 class InventoryMenu$InventoryMenuInfo {
-    final InventoryMenu$Invokable<ClickHandler>[] aCe;
-    Constructor<? extends InventoryMenuPage> aCf;
-    final Map<String, MethodHandle> aCg;
-    Menu aCh;
-    final InventoryMenu$Bindable<MenuPattern>[] aCi;
-    final InventoryMenu$Bindable<MenuSlot>[] aCj;
-    final InventoryMenu$Bindable<MenuTransition>[] aCk;
-    private static MethodHandles.Lookup ayj;
-    private static final /* synthetic */ String aCl;
+   final InventoryMenu$Invokable<ClickHandler>[] aCe;
+   Constructor<? extends InventoryMenuPage> aCf;
+   final Map<String, MethodHandle> aCg;
+   Menu aCh;
+   final InventoryMenu$Bindable<MenuPattern>[] aCi;
+   final InventoryMenu$Bindable<MenuSlot>[] aCj;
+   final InventoryMenu$Bindable<MenuTransition>[] aCk;
+   private static Lookup ayj = MethodHandles.lookup();
 
-    public InventoryMenu$InventoryMenuInfo(Class<?> clazz) {
-        this.aCi = this.a(clazz, MenuPattern.class, InventoryMenuPattern.class);
-        this.aCj = this.a(clazz, MenuSlot.class, InventoryMenuSlot.class);
-        this.aCk = this.a(clazz, MenuTransition.class, InventoryMenuTransition.class);
-        this.aCe = this.i(clazz);
-        this.aCg = this.j(clazz);
-    }
+   public InventoryMenu$InventoryMenuInfo(Class<?> var1) {
+      this.aCi = this.a(var1, MenuPattern.class, InventoryMenuPattern.class);
+      this.aCj = this.a(var1, MenuSlot.class, InventoryMenuSlot.class);
+      this.aCk = this.a(var1, MenuTransition.class, InventoryMenuTransition.class);
+      this.aCe = this.i(var1);
+      this.aCg = this.j(var1);
+   }
 
-    public InventoryMenuPage md() {
-        if (this.aCf == null) {
-            throw new RuntimeException(aCl);
-        }
-        try {
-            return this.aCf.newInstance(new Object[0]);
-        }
-        catch (Exception exception) {
-            throw new RuntimeException(exception);
-        }
-    }
+   public InventoryMenuPage md() {
+      if (this.aCf == null) {
+         throw new RuntimeException(aCl);
+      } else {
+         try {
+            return this.aCf.newInstance();
+         } catch (Exception var2) {
+            throw new RuntimeException(var2);
+         }
+      }
+   }
 
-    /*
-     * WARNING - void declaration
-     */
-    private <T extends Annotation> InventoryMenu$Bindable<T>[] a(Class<?> clazz, Class<T> clazz2, Class<?> clazz3) {
-        void var8_14;
-        ArrayList<InventoryMenu$Bindable<Annotation>> arrayList = new ArrayList<InventoryMenu$Bindable<Annotation>>();
-        for (Field annotationArray : clazz.getDeclaredFields()) {
-            annotationArray.setAccessible(true);
-            Annotation[] annotationArray2 = annotationArray.getAnnotationsByType(clazz2);
-            MethodHandle methodHandle = null;
-            if (annotationArray.getType() == clazz3) {
-                try {
-                    methodHandle = ayj.unreflectSetter(annotationArray);
-                }
-                catch (IllegalAccessException illegalAccessException) {
-                    illegalAccessException.printStackTrace();
-                }
-            }
-            for (Annotation annotation : annotationArray2) {
-                arrayList.add(new InventoryMenu$Bindable<Annotation>(methodHandle, annotation));
-            }
-        }
-        ArrayList arrayList2 = new ArrayList();
-        arrayList2.addAll(Arrays.asList(clazz.getDeclaredConstructors()));
-        arrayList2.addAll(Arrays.asList(clazz.getDeclaredMethods()));
-        Annotation[] annotationArray = arrayList2.iterator();
-        while (annotationArray.hasNext()) {
-            AccessibleObject accessibleObject = (AccessibleObject)annotationArray.next();
-            accessibleObject.setAccessible(true);
-            for (Annotation annotation : accessibleObject.getAnnotationsByType(clazz2)) {
-                arrayList.add(new InventoryMenu$Bindable<Annotation>(null, annotation));
-            }
-        }
-        annotationArray = clazz.getAnnotationsByType(clazz2);
-        int n2 = annotationArray.length;
-        boolean bl2 = false;
-        while (var8_14 < n2) {
-            Annotation annotation = annotationArray[var8_14];
-            arrayList.add(new InventoryMenu$Bindable<Annotation>(null, annotation));
-            ++var8_14;
-        }
-        return arrayList.toArray(new InventoryMenu$Bindable[0]);
-    }
+   private <T extends Annotation> InventoryMenu$Bindable<T>[] a(Class<?> var1, Class<T> var2, Class<?> var3) {
+      ArrayList var4 = new ArrayList();
 
-    private InventoryMenu$Invokable<ClickHandler>[] i(Class<?> clazz) {
-        ArrayList<InventoryMenu$Invokable<ClickHandler>> arrayList = new ArrayList<InventoryMenu$Invokable<ClickHandler>>();
-        for (Method method : clazz.getDeclaredMethods()) {
-            method.setAccessible(true);
-            for (ClickHandler clickHandler : (ClickHandler[])method.getAnnotationsByType(ClickHandler.class)) {
-                try {
-                    arrayList.add(new InventoryMenu$Invokable<ClickHandler>(clickHandler, ayj.unreflect(method)));
-                }
-                catch (IllegalAccessException illegalAccessException) {
-                    illegalAccessException.printStackTrace();
-                }
-            }
-            for (Annotation annotation : (MenuSlot[])method.getAnnotationsByType(MenuSlot.class)) {
-                try {
-                    arrayList.add(new InventoryMenu$Invokable<InventoryMenu$InventoryMenuInfo$1>(new InventoryMenu$InventoryMenuInfo$1(this, (MenuSlot)annotation), ayj.unreflect(method)));
-                }
-                catch (IllegalAccessException illegalAccessException) {
-                    illegalAccessException.printStackTrace();
-                }
-            }
-        }
-        return arrayList.toArray(new InventoryMenu$Invokable[0]);
-    }
-
-    private Map<String, MethodHandle> j(Class<?> clazz) {
-        HashMap<String, MethodHandle> hashMap = new HashMap<String, MethodHandle>();
-        for (Field field : clazz.getDeclaredFields()) {
-            field.setAccessible(true);
-            if (!field.isAnnotationPresent(InjectContext.class)) continue;
+      for (Field var8 : var1.getDeclaredFields()) {
+         var8.setAccessible(true);
+         Annotation[] var9 = var8.getAnnotationsByType(var2);
+         MethodHandle var10 = null;
+         if (var8.getType() == var3) {
             try {
-                hashMap.put(field.getName(), ayj.unreflectSetter(field));
+               var10 = ayj.unreflectSetter(var8);
+            } catch (IllegalAccessException var15) {
+               var15.printStackTrace();
             }
-            catch (IllegalAccessException illegalAccessException) {
-                illegalAccessException.printStackTrace();
-            }
-        }
-        return hashMap;
-    }
+         }
 
-    public void a(Object object, Map<String, Object> map) {
-        for (Map.Entry<String, MethodHandle> entry : this.aCg.entrySet()) {
-            Object object2 = map.get(entry.getKey());
-            if (object2 == null) continue;
+         for (Annotation var14 : var9) {
+            var4.add(new InventoryMenu$Bindable<>(var10, var14));
+         }
+      }
+
+      ArrayList var16 = new ArrayList();
+      var16.addAll(Arrays.asList(var1.getDeclaredConstructors()));
+      var16.addAll(Arrays.asList(var1.getDeclaredMethods()));
+
+      for (AccessibleObject var19 : var16) {
+         var19.setAccessible(true);
+
+         for (Annotation var26 : var19.getAnnotationsByType(var2)) {
+            var4.add(new InventoryMenu$Bindable<>(null, var26));
+         }
+      }
+
+      for (Annotation var24 : var1.getAnnotationsByType(var2)) {
+         var4.add(new InventoryMenu$Bindable<>(null, var24));
+      }
+
+      return var4.toArray(new InventoryMenu$Bindable[0]);
+   }
+
+   private InventoryMenu$Invokable<ClickHandler>[] i(Class<?> var1) {
+      ArrayList var2 = new ArrayList();
+
+      for (Method var6 : var1.getDeclaredMethods()) {
+         var6.setAccessible(true);
+
+         for (ClickHandler var10 : var6.getAnnotationsByType(ClickHandler.class)) {
             try {
-                entry.getValue().invoke(object, object2);
+               var2.add(new InventoryMenu$Invokable<>(var10, ayj.unreflect(var6)));
+            } catch (IllegalAccessException var12) {
+               var12.printStackTrace();
             }
-            catch (Throwable throwable) {
-                throwable.printStackTrace();
-            }
-        }
-    }
+         }
 
-    static {
-        aCl = nL.h("+8mUBQYdpjRxZ02EV6iWXZAqCM3P/mk=", -1682394971);
-        ayj = MethodHandles.lookup();
-    }
+         for (MenuSlot var17 : var6.getAnnotationsByType(MenuSlot.class)) {
+            try {
+               var2.add(new InventoryMenu$Invokable<>(new InventoryMenu$InventoryMenuInfo$1(this, var17), ayj.unreflect(var6)));
+            } catch (IllegalAccessException var13) {
+               var13.printStackTrace();
+            }
+         }
+      }
+
+      return var2.toArray(new InventoryMenu$Invokable[0]);
+   }
+
+   private Map<String, MethodHandle> j(Class<?> var1) {
+      HashMap var2 = new HashMap();
+
+      for (Field var6 : var1.getDeclaredFields()) {
+         var6.setAccessible(true);
+         if (var6.isAnnotationPresent(InjectContext.class)) {
+            try {
+               var2.put(var6.getName(), ayj.unreflectSetter(var6));
+            } catch (IllegalAccessException var8) {
+               var8.printStackTrace();
+            }
+         }
+      }
+
+      return var2;
+   }
+
+   public void a(Object var1, Map<String, Object> var2) {
+      for (Entry var4 : this.aCg.entrySet()) {
+         Object var5 = var2.get(var4.getKey());
+         if (var5 != null) {
+            try {
+               ((MethodHandle)var4.getValue()).invoke((Object)var1, (Object)var5);
+            } catch (Throwable var7) {
+               var7.printStackTrace();
+            }
+         }
+      }
+   }
 }
-

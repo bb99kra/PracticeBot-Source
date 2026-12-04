@@ -1,39 +1,25 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
 
 import com.sheldera.nexusnpc.api.ai.tree.Behavior;
 import com.sheldera.nexusnpc.api.ai.tree.BehaviorStatus;
-import com.sheldera.practicebot.x.nL;
 
-class hG
-implements Behavior {
-    private static final /* synthetic */ String bjW;
+class hG implements Behavior {
+   @Override
+   public void reset() {
+   }
 
-    hG() {
-    }
+   @Override
+   public BehaviorStatus run() {
+      return BehaviorStatus.SUCCESS;
+   }
 
-    @Override
-    public void reset() {
-    }
+   @Override
+   public boolean shouldExecute() {
+      return true;
+   }
 
-    @Override
-    public BehaviorStatus run() {
-        return BehaviorStatus.SUCCESS;
-    }
-
-    @Override
-    public boolean shouldExecute() {
-        return true;
-    }
-
-    public String toString() {
-        return bjW;
-    }
-
-    static {
-        bjW = nL.h("d+qog7n1K2/BPQlLgA==", 1348660941);
-    }
+   @Override
+   public String toString() {
+      return bjW;
+   }
 }
-

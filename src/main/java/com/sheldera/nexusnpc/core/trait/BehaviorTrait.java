@@ -1,6 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.nexusnpc.core.trait;
 
 import com.sheldera.nexusnpc.api.NexusCoreAPI;
@@ -17,106 +14,97 @@ import com.sheldera.practicebot.x.hD;
 import com.sheldera.practicebot.x.hM;
 import com.sheldera.practicebot.x.ih;
 import com.sheldera.practicebot.x.ii;
-import com.sheldera.practicebot.x.nL;
 import java.io.File;
 import java.util.Map;
 
-@TraitName(value="behavior")
-public class BehaviorTrait
-extends Trait {
-    private Memory memory;
-    private Behavior root;
-    private Map<String, Object> yamlCache;
-    private static final /* synthetic */ String $e$0;
-    private static final /* synthetic */ String $e$1;
-    private static final /* synthetic */ String $e$2;
+@TraitName("behavior")
+public class BehaviorTrait extends Trait {
+   private Memory memory;
+   private Behavior root;
+   private Map<String, Object> yamlCache;
 
-    public BehaviorTrait() {
-        super($e$0);
-    }
+   public BehaviorTrait() {
+      super($e$0);
+   }
 
-    public boolean applyBehaviorsFromFile(File file) {
-        YamlStorage yamlStorage = new YamlStorage(file);
-        if (!yamlStorage.oJ()) {
-            return false;
-        }
-        this.applyBehaviorsFromKey(yamlStorage.Y(""));
-        return true;
-    }
+   public boolean applyBehaviorsFromFile(File var1) {
+      YamlStorage var2 = new YamlStorage(var1);
+      if (!var2.oJ()) {
+         return false;
+      } else {
+         this.applyBehaviorsFromKey(var2.Y(""));
+         return true;
+      }
+   }
 
-    public void applyBehaviorsFromKey(DataKey dataKey) {
-        if (this.root != null) {
-            this.npc.mW().b(this.root);
-            this.root = null;
-        }
-        MemoryDataKey memoryDataKey = new MemoryDataKey();
-        Map<String, Object> map = dataKey.on();
-        ((DataKey)memoryDataKey).b($e$1, map);
-        this.yamlCache = map;
-        this.load(memoryDataKey);
-    }
+   public void applyBehaviorsFromKey(DataKey var1) {
+      if (this.root != null) {
+         this.npc.mW().b(this.root);
+         this.root = null;
+      }
 
-    public Memory getMemory() {
-        return this.memory;
-    }
+      MemoryDataKey var2 = new MemoryDataKey();
+      Map var3 = var1.on();
+      var2.b($e$1, var3);
+      this.yamlCache = var3;
+      this.load(var2);
+   }
 
-    @Override
-    public void load(DataKey dataKey) {
-        if (dataKey.A($e$1)) {
-            this.parse(dataKey.z1($e$1));
-        }
-        if (dataKey.A($e$2)) {
-            if (this.memory == null) {
-                this.memory = new Memory();
-            }
-            this.memory.a(dataKey.z1($e$2));
-        }
-    }
+   public Memory getMemory() {
+      return this.memory;
+   }
 
-    @Override
-    public void onDespawn() {
-        if (this.root != null) {
-            this.npc.mW().b(this.root);
-            this.root = null;
-        }
-    }
+   @Override
+   public void load(DataKey var1) {
+      if (var1.A($e$1)) {
+         this.parse(var1.z1($e$1));
+      }
 
-    private void parse(DataKey dataKey) {
-        if (!dataKey.oo()) {
-            return;
-        }
-        if (this.memory == null) {
+      if (var1.A($e$2)) {
+         if (this.memory == null) {
             this.memory = new Memory();
-        }
-        ExpressionScope expressionScope = hM.av(this.npc);
-        hD hD2 = new hD(NexusCoreAPI.ib());
-        Behavior behavior = hD2.a(dataKey.om().iterator().next(), this.npc, expressionScope, this.memory);
-        if (behavior == null) {
-            return;
-        }
-        this.root = new ii(behavior, expressionScope);
-        this.npc.mW().a(this.root);
-    }
+         }
 
-    @Override
-    public void save(DataKey dataKey) {
-        if (this.memory != null) {
-            this.memory.b(dataKey.z1($e$2));
-        }
-        if (this.yamlCache != null) {
-            dataKey.b($e$1, this.yamlCache);
-            this.yamlCache = null;
-        }
-    }
+         this.memory.a(var1.z1($e$2));
+      }
+   }
 
-    public static TraitTemplateParser createTemplateParser() {
-        return new ih();
-    }
+   @Override
+   public void onDespawn() {
+      if (this.root != null) {
+         this.npc.mW().b(this.root);
+         this.root = null;
+      }
+   }
 
-    static {
-        $e$0 = nL.h("iv9Sih4z4b4=", 1804965213);
-        $e$1 = nL.h("TItHBw==", -1121837848);
-        $e$2 = nL.h("Lvsp2fY6", -317391691);
-    }
+   private void parse(DataKey var1) {
+      if (var1.oo()) {
+         if (this.memory == null) {
+            this.memory = new Memory();
+         }
+
+         ExpressionScope var2 = hM.av(this.npc);
+         hD var3 = new hD(NexusCoreAPI.ib());
+         Behavior var4 = var3.a(var1.om().iterator().next(), this.npc, var2, this.memory);
+         if (var4 != null) {
+            this.npc.mW().a(this.root = new ii(var4, var2));
+         }
+      }
+   }
+
+   @Override
+   public void save(DataKey var1) {
+      if (this.memory != null) {
+         this.memory.b(var1.z1($e$2));
+      }
+
+      if (this.yamlCache != null) {
+         var1.b($e$1, this.yamlCache);
+         this.yamlCache = null;
+      }
+   }
+
+   public static TraitTemplateParser createTemplateParser() {
+      return new ih();
+   }
 }
-

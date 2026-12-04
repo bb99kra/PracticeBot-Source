@@ -1,35 +1,18 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
 
-import com.sheldera.practicebot.x.fX;
-import com.sheldera.practicebot.x.fZ;
-import com.sheldera.practicebot.x.ga;
-import com.sheldera.practicebot.x.nL;
 import java.util.concurrent.Callable;
 
-public class ge
-extends fX {
-    private final Callable<String> aRn;
-    private static final /* synthetic */ String aRo;
+public class ge extends fX {
+   private final Callable<String> aRn;
 
-    public ge(String string, Callable<String> callable) {
-        super(string);
-        this.aRn = callable;
-    }
+   public ge(String var1, Callable<String> var2) {
+      super(var1);
+      this.aRn = var2;
+   }
 
-    @Override
-    protected ga oU() {
-        String string = this.aRn.call();
-        if (string == null || string.isEmpty()) {
-            return null;
-        }
-        return new fZ().s(aRo, string).oV();
-    }
-
-    static {
-        aRo = nL.h("Fz1NiR4=", 1191195719);
-    }
+   @Override
+   protected ga oU() {
+      String var1 = this.aRn.call();
+      return var1 != null && !var1.isEmpty() ? new fZ().s(aRo, var1).oV() : null;
+   }
 }
-

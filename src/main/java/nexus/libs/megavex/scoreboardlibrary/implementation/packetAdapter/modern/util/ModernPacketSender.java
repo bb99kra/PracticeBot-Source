@@ -1,104 +1,101 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.viaversion.viaversion.api.ViaAPI
- *  io.netty.channel.Channel
- *  org.bukkit.entity.Player
- */
 package nexus.libs.megavex.scoreboardlibrary.implementation.packetAdapter.modern.util;
 
 import com.viaversion.viaversion.api.ViaAPI;
+import com.viaversion.viaversion.api.connection.UserConnection;
 import io.netty.channel.Channel;
 import java.lang.invoke.MethodHandle;
 import java.lang.invoke.MethodHandles;
 import java.lang.invoke.MethodType;
+import java.lang.invoke.MethodHandles.Lookup;
 import java.lang.reflect.Field;
 import nexus.libs.megavex.scoreboardlibrary.implementation.packetAdapter.PacketSender;
 import nexus.libs.megavex.scoreboardlibrary.implementation.packetAdapter.modern.PacketAccessors;
 import nexus.libs.megavex.scoreboardlibrary.implementation.packetAdapter.util.reflect.MinecraftClasses;
 import org.bukkit.entity.Player;
 
-public final class ModernPacketSender
-implements PacketSender<Object> {
-    private static final MethodHandle GET_HANDLE;
-    private static final MethodHandle PLAYER_CONNECTION;
-    private static final MethodHandle SEND_PACKET;
-    private final ViaAPI<Player> via;
+public final class ModernPacketSender implements PacketSender<Object> {
+   private static final MethodHandle GET_HANDLE;
+   private static final MethodHandle PLAYER_CONNECTION;
+   private static final MethodHandle SEND_PACKET;
+   private final ViaAPI<Player> via;
 
-    public ModernPacketSender(ViaAPI<Player> viaAPI) {
-        this.via = viaAPI;
-    }
+   public ModernPacketSender(ViaAPI<Player> var1) {
+      this.via = var1;
+   }
 
-    @Override
-    public void sendPacket(Player player, Object object) {
-        Object object2;
-        Object object3;
-        if (this.via != null && (object3 = this.via.getConnection(player.getUniqueId())) != null && (object2 = object3.getChannel()) != null) {
-            object2.eventLoop().execute(() -> ModernPacketSender.lambda$sendPacket$0((Channel)object2, object));
-            return;
-        }
-        try {
-            object3 = GET_HANDLE.invoke(player);
-            object2 = PLAYER_CONNECTION.invoke(object3);
-            SEND_PACKET.invoke(object2, object);
-        }
-        catch (Throwable throwable) {
-            throw new IllegalStateException("couldn't send packet to player", throwable);
-        }
-    }
+   @Override
+   public void sendPacket(Player var1, Object var2) {
+      if (this.via != null) {
+         UserConnection var3 = this.via.getConnection(var1.getUniqueId());
+         if (var3 != null) {
+            Channel var4 = var3.getChannel();
+            if (var4 != null) {
+               var4.eventLoop().execute(() -> var4.writeAndFlush(var2));
+               return;
+            }
+         }
+      }
 
-    private static /* synthetic */ void lambda$sendPacket$0(Channel channel, Object object) {
-        channel.writeAndFlush(object);
-    }
+      try {
+         Object var6 = (Object)GET_HANDLE.invoke((Player)var1);
+         Object var7 = (Object)PLAYER_CONNECTION.invoke((Object)var6);
+         SEND_PACKET.invoke((Object)var7, (Object)var2);
+      } catch (Throwable var5) {
+         throw new IllegalStateException("couldn't send packet to player", var5);
+      }
+   }
 
-    static {
-        String[] stringArray;
-        Class<?> clazz;
-        try {
-            clazz = Class.forName(MinecraftClasses.craftBukkit("entity.CraftPlayer"));
-        }
-        catch (ClassNotFoundException classNotFoundException) {
-            throw new ExceptionInInitializerError(classNotFoundException);
-        }
-        MethodHandles.Lookup lookup = MethodHandles.publicLookup();
-        MethodType methodType = MethodType.methodType(PacketAccessors.SERVER_PLAYER_CLASS);
-        try {
-            GET_HANDLE = lookup.findVirtual(clazz, "getHandle", methodType);
-        }
-        catch (IllegalAccessException | NoSuchMethodException reflectiveOperationException) {
-            throw new ExceptionInInitializerError(reflectiveOperationException);
-        }
-        MethodHandle methodHandle = null;
-        for (Field field : PacketAccessors.SERVER_PLAYER_CLASS.getFields()) {
-            if (field.getType() != PacketAccessors.PLAYER_CONNECTION_CLASS) continue;
+   static {
+      Class var0;
+      try {
+         var0 = Class.forName(MinecraftClasses.craftBukkit("entity.CraftPlayer"));
+      } catch (ClassNotFoundException var16) {
+         throw new ExceptionInInitializerError(var16);
+      }
+
+      Lookup var1 = MethodHandles.publicLookup();
+      MethodType var2 = MethodType.methodType(PacketAccessors.SERVER_PLAYER_CLASS);
+
+      try {
+         GET_HANDLE = var1.findVirtual(var0, "getHandle", var2);
+      } catch (IllegalAccessException | NoSuchMethodException var15) {
+         throw new ExceptionInInitializerError(var15);
+      }
+
+      MethodHandle var3 = null;
+
+      for (Field var7 : PacketAccessors.SERVER_PLAYER_CLASS.getFields()) {
+         if (var7.getType() == PacketAccessors.PLAYER_CONNECTION_CLASS) {
             try {
-                methodHandle = lookup.unreflectGetter(field);
+               var3 = var1.unreflectGetter(var7);
+            } catch (IllegalAccessException var14) {
+               throw new ExceptionInInitializerError(var14);
             }
-            catch (IllegalAccessException illegalAccessException) {
-                throw new ExceptionInInitializerError(illegalAccessException);
-            }
-        }
-        if (methodHandle == null) {
-            throw new ExceptionInInitializerError("failed to find player connection field");
-        }
-        PLAYER_CONNECTION = methodHandle;
-        MethodType methodType2 = MethodType.methodType(Void.TYPE, PacketAccessors.PKT_CLASS);
-        MethodHandle methodHandle2 = null;
-        for (String string : stringArray = new String[]{"a", "sendPacket", "b", "send"}) {
+         }
+      }
+
+      if (var3 == null) {
+         throw new ExceptionInInitializerError("failed to find player connection field");
+      } else {
+         PLAYER_CONNECTION = var3;
+         MethodType var17 = MethodType.methodType(void.class, PacketAccessors.PKT_CLASS);
+         MethodHandle var18 = null;
+         String[] var19 = new String[]{"a", "sendPacket", "b", "send"};
+
+         for (String var10 : var19) {
             try {
-                methodHandle2 = lookup.findVirtual(PacketAccessors.PLAYER_CONNECTION_CLASS, string, methodType2);
+               var18 = var1.findVirtual(PacketAccessors.PLAYER_CONNECTION_CLASS, var10, var17);
+            } catch (NoSuchMethodException var12) {
+            } catch (IllegalAccessException var13) {
+               throw new ExceptionInInitializerError(var13);
             }
-            catch (NoSuchMethodException noSuchMethodException) {
-            }
-            catch (IllegalAccessException illegalAccessException) {
-                throw new ExceptionInInitializerError(illegalAccessException);
-            }
-        }
-        if (methodHandle2 == null) {
+         }
+
+         if (var18 == null) {
             throw new ExceptionInInitializerError(new RuntimeException("Couldn't find send packet method"));
-        }
-        SEND_PACKET = methodHandle2;
-    }
+         } else {
+            SEND_PACKET = var18;
+         }
+      }
+   }
 }
-

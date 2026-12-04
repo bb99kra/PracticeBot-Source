@@ -1,20 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.Location
- *  org.bukkit.Material
- *  org.bukkit.World
- *  org.bukkit.block.Block
- *  org.bukkit.entity.Player
- *  org.bukkit.util.BoundingBox
- *  org.bukkit.util.Vector
- */
 package com.sheldera.practicebot.x;
 
-import com.sheldera.practicebot.x.rl;
-import com.sheldera.practicebot.x.sm;
-import com.sheldera.practicebot.x.sn;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.World;
@@ -24,107 +9,140 @@ import org.bukkit.util.BoundingBox;
 import org.bukkit.util.Vector;
 
 final class sl {
-    private static final double cVP = 0.45;
-    private static final double cVQ = 0.6;
-    private static final double cVR = 1.25;
-    private static final double cVS = 1.0E-4;
-    private final rl cVT;
+   private static final double cVP = 0.45;
+   private static final double cVQ = 0.6;
+   private static final double cVR = 1.25;
+   private static final double cVS = 1.0E-4;
+   private final rl cVT;
 
-    sl(rl rl2) {
-        this.cVT = rl2;
-    }
+   sl(rl var1) {
+      this.cVT = var1;
+   }
 
-    sm a(Player player, Vector vector, double d2, boolean bl2) {
-        double d3;
-        if (player == null || vector == null || vector.lengthSquared() < 1.0E-4 || d2 <= 0.0) {
+   sm a(Player var1, Vector var2, double var3, boolean var5) {
+      if (var1 != null && var2 != null && !(var2.lengthSquared() < 1.0E-4) && !(var3 <= 0.0)) {
+         Location var6 = var1.getLocation();
+         World var7 = var6.getWorld();
+         if (var7 == null) {
             return sm.KN();
-        }
-        Location location = player.getLocation();
-        World world = location.getWorld();
-        if (world == null) {
-            return sm.KN();
-        }
-        Vector vector2 = vector.clone().setY(0.0);
-        if (vector2.lengthSquared() < 1.0E-4) {
-            return sm.KN();
-        }
-        vector2.normalize();
-        double d4 = Math.min(3.0, d2);
-        int n2 = Math.max(1, (int)Math.ceil(d4 / 0.45));
-        double d5 = d3 = location.getY();
-        double d6 = 0.0;
-        for (int i2 = 1; i2 <= n2; ++i2) {
-            double d7;
-            double d8 = d4 * (double)i2 / (double)n2;
-            double d9 = location.getX() + vector2.getX() * d8;
-            sn sn2 = this.a(world, d9, d7 = location.getZ() + vector2.getZ() * d8, d3);
-            if (sn2 == null || sl.aa(sn2.JI().getType()) || bl2 && this.cVT.r(sn2.JI().getType()) || this.b(world, d9, sn2.KS(), d7) || !this.a(player, world, d9, sn2.KS(), d7)) {
-                return new sm(false, d3, d3 - d5, d6);
+         } else {
+            Vector var8 = var2.clone().setY(0.0);
+            if (var8.lengthSquared() < 1.0E-4) {
+               return sm.KN();
+            } else {
+               var8.normalize();
+               double var9 = Math.min(3.0, var3);
+               int var11 = Math.max(1, (int)Math.ceil(var9 / 0.45));
+               double var12 = var6.getY();
+               double var14 = var12;
+               double var16 = 0.0;
+
+               for (int var18 = 1; var18 <= var11; var18++) {
+                  double var19 = var9 * var18 / var11;
+                  double var21 = var6.getX() + var8.getX() * var19;
+                  double var23 = var6.getZ() + var8.getZ() * var19;
+                  sn var25 = this.a(var7, var21, var23, var12);
+                  if (var25 == null
+                     || aa(var25.JI().getType())
+                     || var5 && this.cVT.r(var25.JI().getType())
+                     || this.b(var7, var21, var25.KS(), var23)
+                     || !this.a(var1, var7, var21, var25.KS(), var23)) {
+                     return new sm(false, var12, var12 - var14, var16);
+                  }
+
+                  var12 = var25.KS();
+                  var16 = var19;
+               }
+
+               return new sm(true, var12, var12 - var14, var16);
             }
-            d3 = sn2.KS();
-            d6 = d8;
-        }
-        return new sm(true, d3, d3 - d5, d6);
-    }
+         }
+      } else {
+         return sm.KN();
+      }
+   }
 
-    boolean b(Player player, Vector vector, double d2, boolean bl2) {
-        return this.a(player, vector, d2, bl2).KO();
-    }
+   boolean b(Player var1, Vector var2, double var3, boolean var5) {
+      return this.a(var1, var2, var3, var5).KO();
+   }
 
-    private sn a(World world, double d2, double d3, double d4) {
-        int n2 = sl.floor(d2);
-        int n3 = sl.floor(d3);
-        int n4 = sl.floor(d4 + 0.6);
-        int n5 = sl.floor(d4 - 1.25 - 0.01);
-        sn sn2 = null;
-        for (int i2 = n4; i2 >= n5; --i2) {
-            Block block = this.cVT.c(world, n2, i2, n3);
-            if (block.isPassable()) continue;
-            for (BoundingBox boundingBox : block.getCollisionShape().getBoundingBoxes()) {
-                double d5;
-                double d6;
-                BoundingBox boundingBox2 = boundingBox.clone().shift((double)n2, (double)i2, (double)n3);
-                if (d2 < boundingBox2.getMinX() - 1.0E-4 || d2 > boundingBox2.getMaxX() + 1.0E-4 || d3 < boundingBox2.getMinZ() - 1.0E-4 || d3 > boundingBox2.getMaxZ() + 1.0E-4 || (d6 = (d5 = boundingBox2.getMaxY()) - d4) > 0.6001 || d6 < -1.2501 || sn2 != null && !(d5 > sn2.KS())) continue;
-                sn2 = new sn(block, d5);
+   private sn a(World var1, double var2, double var4, double var6) {
+      int var8 = floor(var2);
+      int var9 = floor(var4);
+      int var10 = floor(var6 + 0.6);
+      int var11 = floor(var6 - 1.25 - 0.01);
+      sn var12 = null;
+
+      for (int var13 = var10; var13 >= var11; var13--) {
+         Block var14 = this.cVT.c(var1, var8, var13, var9);
+         if (!var14.isPassable()) {
+            for (BoundingBox var16 : var14.getCollisionShape().getBoundingBoxes()) {
+               BoundingBox var17 = var16.clone().shift(var8, var13, var9);
+               if (!(var2 < var17.getMinX() - 1.0E-4)
+                  && !(var2 > var17.getMaxX() + 1.0E-4)
+                  && !(var4 < var17.getMinZ() - 1.0E-4)
+                  && !(var4 > var17.getMaxZ() + 1.0E-4)) {
+                  double var18 = var17.getMaxY();
+                  double var20 = var18 - var6;
+                  if (!(var20 > 0.6001) && !(var20 < -1.2501) && (var12 == null || var18 > var12.KS())) {
+                     var12 = new sn(var14, var18);
+                  }
+               }
             }
-        }
-        return sn2;
-    }
+         }
+      }
 
-    private boolean a(Player player, World world, double d2, double d3, double d4) {
-        BoundingBox boundingBox = player.getBoundingBox();
-        double d5 = Math.max(0.25, (boundingBox.getMaxX() - boundingBox.getMinX()) * 0.5);
-        double d6 = Math.max(0.25, (boundingBox.getMaxZ() - boundingBox.getMinZ()) * 0.5);
-        double d7 = Math.max(1.75, boundingBox.getMaxY() - boundingBox.getMinY());
-        BoundingBox boundingBox2 = new BoundingBox(d2 - d5 + 0.01, d3 + 0.001, d4 - d6 + 0.01, d2 + d5 - 0.01, d3 + d7, d4 + d6 - 0.01);
-        for (int i2 = sl.floor(boundingBox2.getMinX()); i2 <= sl.floor(boundingBox2.getMaxX()); ++i2) {
-            for (int i3 = sl.floor(boundingBox2.getMinY()); i3 <= sl.floor(boundingBox2.getMaxY()); ++i3) {
-                for (int i4 = sl.floor(boundingBox2.getMinZ()); i4 <= sl.floor(boundingBox2.getMaxZ()); ++i4) {
-                    Block block = this.cVT.c(world, i2, i3, i4);
-                    if (block.isPassable()) continue;
-                    for (BoundingBox boundingBox3 : block.getCollisionShape().getBoundingBoxes()) {
-                        if (!boundingBox3.clone().shift((double)i2, (double)i3, (double)i4).overlaps(boundingBox2)) continue;
+      return var12;
+   }
+
+   private boolean a(Player var1, World var2, double var3, double var5, double var7) {
+      BoundingBox var9 = var1.getBoundingBox();
+      double var10 = Math.max(0.25, (var9.getMaxX() - var9.getMinX()) * 0.5);
+      double var12 = Math.max(0.25, (var9.getMaxZ() - var9.getMinZ()) * 0.5);
+      double var14 = Math.max(1.75, var9.getMaxY() - var9.getMinY());
+      BoundingBox var16 = new BoundingBox(var3 - var10 + 0.01, var5 + 0.001, var7 - var12 + 0.01, var3 + var10 - 0.01, var5 + var14, var7 + var12 - 0.01);
+
+      for (int var17 = floor(var16.getMinX()); var17 <= floor(var16.getMaxX()); var17++) {
+         for (int var18 = floor(var16.getMinY()); var18 <= floor(var16.getMaxY()); var18++) {
+            for (int var19 = floor(var16.getMinZ()); var19 <= floor(var16.getMaxZ()); var19++) {
+               Block var20 = this.cVT.c(var2, var17, var18, var19);
+               if (!var20.isPassable()) {
+                  for (BoundingBox var22 : var20.getCollisionShape().getBoundingBoxes()) {
+                     if (var22.clone().shift(var17, var18, var19).overlaps(var16)) {
                         return false;
-                    }
-                }
+                     }
+                  }
+               }
             }
-        }
-        return true;
-    }
+         }
+      }
 
-    private boolean b(World world, double d2, double d3, double d4) {
-        int n2 = sl.floor(d2);
-        int n3 = sl.floor(d4);
-        int n4 = sl.floor(d3 + 0.05);
-        return sl.aa(this.cVT.c(world, n2, n4, n3).getType()) || sl.aa(this.cVT.c(world, n2, n4 + 1, n3).getType());
-    }
+      return true;
+   }
 
-    static boolean aa(Material material) {
-        return material == Material.LAVA || material == Material.FIRE || material == Material.SOUL_FIRE || material == Material.CACTUS || material == Material.MAGMA_BLOCK || material == Material.CAMPFIRE || material == Material.SOUL_CAMPFIRE || material == Material.COBWEB || material == Material.POWDER_SNOW || material == Material.SWEET_BERRY_BUSH || material == Material.WITHER_ROSE || material == Material.POINTED_DRIPSTONE;
-    }
+   private boolean b(World var1, double var2, double var4, double var6) {
+      int var8 = floor(var2);
+      int var9 = floor(var6);
+      int var10 = floor(var4 + 0.05);
+      return aa(this.cVT.c(var1, var8, var10, var9).getType()) || aa(this.cVT.c(var1, var8, var10 + 1, var9).getType());
+   }
 
-    private static int floor(double d2) {
-        return (int)Math.floor(d2);
-    }
+   static boolean aa(Material var0) {
+      return var0 == Material.LAVA
+         || var0 == Material.FIRE
+         || var0 == Material.SOUL_FIRE
+         || var0 == Material.CACTUS
+         || var0 == Material.MAGMA_BLOCK
+         || var0 == Material.CAMPFIRE
+         || var0 == Material.SOUL_CAMPFIRE
+         || var0 == Material.COBWEB
+         || var0 == Material.POWDER_SNOW
+         || var0 == Material.SWEET_BERRY_BUSH
+         || var0 == Material.WITHER_ROSE
+         || var0 == Material.POINTED_DRIPSTONE;
+   }
+
+   private static int floor(double var0) {
+      return (int)Math.floor(var0);
+   }
 }
-

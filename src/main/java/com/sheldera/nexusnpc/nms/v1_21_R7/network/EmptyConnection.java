@@ -1,13 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  io.netty.channel.ChannelFutureListener
- *  net.minecraft.network.NetworkManager
- *  net.minecraft.network.PacketListener
- *  net.minecraft.network.protocol.EnumProtocolDirection
- *  net.minecraft.network.protocol.Packet
- */
 package com.sheldera.nexusnpc.nms.v1_21_R7.network;
 
 import com.sheldera.nexusnpc.nms.v1_21_R7.util.NMSImpl;
@@ -19,38 +9,35 @@ import net.minecraft.network.PacketListener;
 import net.minecraft.network.protocol.EnumProtocolDirection;
 import net.minecraft.network.protocol.Packet;
 
-public class EmptyConnection
-extends NetworkManager {
-    public EmptyConnection(EnumProtocolDirection enumProtocolDirection) {
-        super(enumProtocolDirection);
-        this.k = new kT(null);
-        this.l = new lB(this);
-    }
+public class EmptyConnection extends NetworkManager {
+   public EmptyConnection(EnumProtocolDirection var1) {
+      super(var1);
+      this.k = new kT(null);
+      this.l = new lB(this);
+   }
 
-    public void a() {
-    }
+   public void a() {
+   }
 
-    public boolean i() {
-        return true;
-    }
+   public boolean i() {
+      return true;
+   }
 
-    public void a(Packet packet) {
-    }
+   public void a(Packet var1) {
+   }
 
-    public void a(Packet packet, ChannelFutureListener channelFutureListener) {
-    }
+   public void a(Packet var1, ChannelFutureListener var2) {
+   }
 
-    public void a(Packet packet, ChannelFutureListener channelFutureListener, boolean bl2) {
-    }
+   public void a(Packet var1, ChannelFutureListener var2, boolean var3) {
+   }
 
-    public void a(PacketListener packetListener) {
-        try {
-            NMSImpl.CONNECTION_PACKET_LISTENER.invoke(this, packetListener);
-            NMSImpl.CONNECTION_DISCONNECT_LISTENER.invoke(this, null);
-        }
-        catch (Throwable throwable) {
-            throwable.printStackTrace();
-        }
-    }
+   public void a(PacketListener var1) {
+      try {
+         NMSImpl.CONNECTION_PACKET_LISTENER.invoke((EmptyConnection)this, (PacketListener)var1);
+         NMSImpl.CONNECTION_DISCONNECT_LISTENER.invoke((EmptyConnection)this, (Void)null);
+      } catch (Throwable var3) {
+         var3.printStackTrace();
+      }
+   }
 }
-

@@ -1,28 +1,8 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.core.BlockPos
- *  net.minecraft.core.Direction$Axis
- *  net.minecraft.tags.BlockTags
- *  net.minecraft.util.Mth
- *  net.minecraft.world.entity.EntityType
- *  net.minecraft.world.entity.LivingEntity
- *  net.minecraft.world.entity.Mob
- *  net.minecraft.world.entity.ai.attributes.Attributes
- *  net.minecraft.world.entity.ai.control.MoveControl
- *  net.minecraft.world.entity.monster.Slime
- *  net.minecraft.world.level.BlockGetter
- *  net.minecraft.world.level.block.state.BlockState
- *  net.minecraft.world.phys.shapes.VoxelShape
- *  org.bukkit.entity.Entity
- */
 package com.sheldera.practicebot.x;
 
-import com.sheldera.practicebot.x.lc;
 import java.util.Random;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
+import net.minecraft.core.Direction.Axis;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EntityType;
@@ -31,116 +11,113 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.control.MoveControl;
 import net.minecraft.world.entity.monster.Slime;
-import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import org.bukkit.entity.Entity;
 
-public class mv
-extends MoveControl {
-    protected LivingEntity entity;
-    private int boj;
-    public boolean moving;
-    protected double speedMod;
-    protected double tx;
-    protected double ty;
-    protected double tz;
+public class mv extends MoveControl {
+   protected LivingEntity entity;
+   private int boj;
+   public boolean moving;
+   protected double speedMod;
+   protected double tx;
+   protected double ty;
+   protected double tz;
 
-    public mv(LivingEntity livingEntity) {
-        super(mv.a(livingEntity));
-        this.entity = livingEntity;
-        this.tx = livingEntity.getX();
-        this.ty = livingEntity.getY();
-        this.tz = livingEntity.getZ();
-    }
+   public mv(LivingEntity var1) {
+      super(a(var1));
+      this.entity = var1;
+      this.tx = var1.getX();
+      this.ty = var1.getY();
+      this.tz = var1.getZ();
+   }
 
-    private static Mob a(LivingEntity livingEntity) {
-        if (livingEntity instanceof Mob) {
-            return (Mob)livingEntity;
-        }
-        return new Slime(EntityType.SLIME, livingEntity.level());
-    }
+   private static Mob a(LivingEntity var0) {
+      return (Mob)(var0 instanceof Mob ? (Mob)var0 : new Slime(EntityType.SLIME, var0.level()));
+   }
 
-    public double getSpeedModifier() {
-        return this.speedMod;
-    }
+   public double getSpeedModifier() {
+      return this.speedMod;
+   }
 
-    public double getWantedX() {
-        return this.tx;
-    }
+   public double getWantedX() {
+      return this.tx;
+   }
 
-    public double getWantedY() {
-        return this.ty;
-    }
+   public double getWantedY() {
+      return this.ty;
+   }
 
-    public double getWantedZ() {
-        return this.tz;
-    }
+   public double getWantedZ() {
+      return this.tz;
+   }
 
-    public boolean hasWanted() {
-        return this.moving;
-    }
+   public boolean hasWanted() {
+      return this.moving;
+   }
 
-    protected float rotlerp(float f2, float f3, float f4) {
-        float f5;
-        float f6 = Mth.wrapDegrees((float)(f3 - f2));
-        if (f6 > f4) {
-            f6 = f4;
-        }
-        if (f6 < -f4) {
-            f6 = -f4;
-        }
-        if ((f5 = f2 + f6) < 0.0f) {
-            f5 += 360.0f;
-        } else if (f5 > 360.0f) {
-            f5 -= 360.0f;
-        }
-        return f5;
-    }
+   protected float rotlerp(float var1, float var2, float var3) {
+      float var4 = Mth.wrapDegrees(var2 - var1);
+      if (var4 > var3) {
+         var4 = var3;
+      }
 
-    public void setWantedPosition(double d2, double d3, double d4, double d5) {
-        this.tx = d2;
-        this.ty = d3;
-        this.tz = d4;
-        this.speedMod = d5;
-        this.moving = true;
-    }
+      if (var4 < -var3) {
+         var4 = -var3;
+      }
 
-    public void tick() {
-        this.entity.zza = 0.0f;
-        if (!this.moving) {
-            return;
-        }
-        this.moving = false;
-        double d2 = this.tx - this.entity.getX();
-        double d3 = this.tz - this.entity.getZ();
-        double d4 = this.ty - this.entity.getY();
-        double d5 = Math.sqrt(d2 * d2 + d4 * d4 + d3 * d3);
-        if (d5 < 2.5E-7) {
-            return;
-        }
-        double d6 = Math.sqrt(d2 * d2 + d3 * d3);
-        if (d6 > 0.4) {
-            float f2 = (float)Math.toDegrees(Mth.atan2((double)d3, (double)d2)) - 90.0f;
-            this.entity.setYRot(this.rotlerp(this.entity.getYRot(), f2, 90.0f));
-            lc.setHeadYaw((Entity)this.entity.getBukkitEntity(), this.entity.getYRot());
-        }
-        this.entity.zza = (float)(this.speedMod * this.entity.getAttribute(Attributes.MOVEMENT_SPEED).getBaseValue());
-        this.entity.setSpeed(this.entity.zza);
-        if (this.entity instanceof Slime && this.boj-- <= 0) {
-            this.boj = new Random().nextInt(20) + 10;
-            if (((Slime)this.entity).isAggressive()) {
-                this.boj /= 3;
+      float var5 = var1 + var4;
+      if (var5 < 0.0F) {
+         var5 += 360.0F;
+      } else if (var5 > 360.0F) {
+         var5 -= 360.0F;
+      }
+
+      return var5;
+   }
+
+   public void setWantedPosition(double var1, double var3, double var5, double var7) {
+      this.tx = var1;
+      this.ty = var3;
+      this.tz = var5;
+      this.speedMod = var7;
+      this.moving = true;
+   }
+
+   public void tick() {
+      this.entity.zza = 0.0F;
+      if (this.moving) {
+         this.moving = false;
+         double var1 = this.tx - this.entity.getX();
+         double var3 = this.tz - this.entity.getZ();
+         double var5 = this.ty - this.entity.getY();
+         double var7 = Math.sqrt(var1 * var1 + var5 * var5 + var3 * var3);
+         if (!(var7 < 2.5E-7)) {
+            double var9 = Math.sqrt(var1 * var1 + var3 * var3);
+            if (var9 > 0.4) {
+               float var11 = (float)Math.toDegrees(Mth.atan2(var3, var1)) - 90.0F;
+               this.entity.setYRot(this.rotlerp(this.entity.getYRot(), var11, 90.0F));
+               lc.setHeadYaw(this.entity.getBukkitEntity(), this.entity.getYRot());
             }
-            ((Slime)this.entity).getJumpControl().jump();
-            return;
-        }
-        BlockPos blockPos = this.entity.blockPosition();
-        BlockState blockState = this.entity.level().getBlockState(blockPos);
-        VoxelShape voxelShape = blockState.getCollisionShape((BlockGetter)this.entity.level(), blockPos);
-        if (d4 >= (double)this.entity.maxUpStep() && d6 < (double)Math.max(1.0f, this.entity.getBbWidth()) || !voxelShape.isEmpty() && this.entity.getY() < voxelShape.max(Direction.Axis.Y) + (double)blockPos.getY() && !blockState.is(BlockTags.DOORS) && !blockState.is(BlockTags.FENCES)) {
-            lc.setShouldJump((Entity)this.entity.getBukkitEntity());
-        }
-    }
-}
 
+            this.entity.zza = (float)(this.speedMod * this.entity.getAttribute(Attributes.MOVEMENT_SPEED).getBaseValue());
+            this.entity.setSpeed(this.entity.zza);
+            if (this.entity instanceof Slime && this.boj-- <= 0) {
+               this.boj = new Random().nextInt(20) + 10;
+               if (((Slime)this.entity).isAggressive()) {
+                  this.boj /= 3;
+               }
+
+               ((Slime)this.entity).getJumpControl().jump();
+            } else {
+               BlockPos var14 = this.entity.blockPosition();
+               BlockState var12 = this.entity.level().getBlockState(var14);
+               VoxelShape var13 = var12.getCollisionShape(this.entity.level(), var14);
+               if (var5 >= this.entity.maxUpStep() && var9 < Math.max(1.0F, this.entity.getBbWidth())
+                  || !var13.isEmpty() && this.entity.getY() < var13.max(Axis.Y) + var14.getY() && !var12.is(BlockTags.DOORS) && !var12.is(BlockTags.FENCES)) {
+                  lc.setShouldJump(this.entity.getBukkitEntity());
+               }
+            }
+         }
+      }
+   }
+}

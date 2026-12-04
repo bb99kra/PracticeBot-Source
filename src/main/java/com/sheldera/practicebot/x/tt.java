@@ -1,20 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.Bukkit
- *  org.bukkit.Location
- *  org.bukkit.NamespacedKey
- *  org.bukkit.World
- *  org.bukkit.entity.Entity
- *  org.bukkit.entity.Player
- *  org.bukkit.event.Event
- *  org.bukkit.inventory.ItemStack
- *  org.bukkit.inventory.PlayerInventory
- *  org.bukkit.plugin.Plugin
- *  org.bukkit.plugin.ServicePriority
- *  org.bukkit.util.Vector
- */
 package com.sheldera.practicebot.x;
 
 import com.sheldera.practicebot.PracticeBotPlugin;
@@ -46,18 +29,6 @@ import com.sheldera.practicebot.api.spawn.BotSpawnRequest;
 import com.sheldera.practicebot.api.template.BotTemplateView;
 import com.sheldera.practicebot.api.uhc.UhcSettingsSnapshot;
 import com.sheldera.practicebot.api.uhc.UhcSettingsUpdateRequest;
-import com.sheldera.practicebot.x.nL;
-import com.sheldera.practicebot.x.nM;
-import com.sheldera.practicebot.x.nN;
-import com.sheldera.practicebot.x.oi;
-import com.sheldera.practicebot.x.qQ;
-import com.sheldera.practicebot.x.tq;
-import com.sheldera.practicebot.x.tr;
-import com.sheldera.practicebot.x.tv;
-import com.sheldera.practicebot.x.uH;
-import com.sheldera.practicebot.x.uR;
-import com.sheldera.practicebot.x.ud;
-import com.sheldera.practicebot.x.uk;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -65,6 +36,7 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
+import java.util.Map.Entry;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
 import org.bukkit.Bukkit;
@@ -73,1060 +45,994 @@ import org.bukkit.NamespacedKey;
 import org.bukkit.World;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
-import org.bukkit.event.Event;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.PlayerInventory;
-import org.bukkit.plugin.Plugin;
 import org.bukkit.plugin.ServicePriority;
 import org.bukkit.util.Vector;
 
-public final class tt
-implements PracticeBotApi {
-    private static final String djV = nL.h("YwdvthHF", -2066727704);
-    private final PracticeBotPlugin djW;
-    private volatile boolean djX = false;
-    private final Map<UUID, ConcurrentHashMap<NamespacedKey, PracticeBotMetadataValue>> djY = new ConcurrentHashMap<UUID, ConcurrentHashMap<NamespacedKey, PracticeBotMetadataValue>>();
-    private final Map<UUID, Boolean> djZ = new ConcurrentHashMap<UUID, Boolean>();
-    private final Map<UUID, PracticeBotTargetSnapshot> dka = new ConcurrentHashMap<UUID, PracticeBotTargetSnapshot>();
-    private final Set<CompletableFuture<?>> dkb = ConcurrentHashMap.newKeySet();
-    private final Set<UUID> dkc = ConcurrentHashMap.newKeySet();
-    private static final /* synthetic */ String dkd;
-    private static final /* synthetic */ String dke;
-    private static final /* synthetic */ String dkf;
-    private static final /* synthetic */ String dkg;
-    private static final /* synthetic */ String dkh;
-    private static final /* synthetic */ String dki;
-    private static final /* synthetic */ String dkj;
-    private static final /* synthetic */ String dkk;
-    private static final /* synthetic */ String dkl;
-    private static final /* synthetic */ String dkm;
-    private static final /* synthetic */ String dkn;
-    private static final /* synthetic */ String dko;
-    private static final /* synthetic */ String dkp;
-    private static final /* synthetic */ String dkq;
-    private static final /* synthetic */ String dkr;
-    private static final /* synthetic */ String dks;
-    private static final /* synthetic */ String dkt;
-    private static final /* synthetic */ String dku;
-    private static final /* synthetic */ String dkv;
-    private static final /* synthetic */ String dkw;
-    private static final /* synthetic */ String dkx;
-    private static final /* synthetic */ String dky;
-    private static final /* synthetic */ String dkz;
-    private static final /* synthetic */ String dkA;
-    private static final /* synthetic */ String dkB;
-    private static final /* synthetic */ String dkC;
-    private static final /* synthetic */ String dkD;
-    private static final /* synthetic */ String dkE;
-    private static final /* synthetic */ String dkF;
-    private static final /* synthetic */ String dkG;
-    private static final /* synthetic */ String dkH;
-    private static final /* synthetic */ String dkI;
-    private static final /* synthetic */ String dkJ;
+public final class tt implements PracticeBotApi {
+   private static final String djV = nL.h("YwdvthHF", -2066727704);
+   private final PracticeBotPlugin djW;
+   private volatile boolean djX = false;
+   private final Map<UUID, ConcurrentHashMap<NamespacedKey, PracticeBotMetadataValue>> djY = new ConcurrentHashMap<>();
+   private final Map<UUID, Boolean> djZ = new ConcurrentHashMap<>();
+   private final Map<UUID, PracticeBotTargetSnapshot> dka = new ConcurrentHashMap<>();
+   private final Set<CompletableFuture<?>> dkb = ConcurrentHashMap.newKeySet();
+   private final Set<UUID> dkc = ConcurrentHashMap.newKeySet();
 
-    public tt(PracticeBotPlugin practiceBotPlugin) {
-        this.djW = Objects.requireNonNull(practiceBotPlugin, dkd);
-    }
+   public tt(PracticeBotPlugin var1) {
+      this.djW = Objects.requireNonNull(var1, dkd);
+   }
 
-    PracticeBotPlugin Nf() {
-        return this.djW;
-    }
+   PracticeBotPlugin Nf() {
+      return this.djW;
+   }
 
-    public void Ng() {
-        if (this.djX) {
-            return;
-        }
-        this.Ni();
-        Bukkit.getServicesManager().register(PracticeBotApi.class, (Object)this, (Plugin)this.djW, ServicePriority.Normal);
-        this.djX = true;
-    }
+   public void Ng() {
+      if (!this.djX) {
+         this.Ni();
+         Bukkit.getServicesManager().register(PracticeBotApi.class, this, this.djW, ServicePriority.Normal);
+         this.djX = true;
+      }
+   }
 
-    public void Nh() {
-        if (this.djX) {
-            Bukkit.getServicesManager().unregister(PracticeBotApi.class, (Object)this);
-            this.djX = false;
-        }
-        this.djY.clear();
-        this.djZ.clear();
-        this.dka.clear();
-        this.dkb.forEach(completableFuture -> completableFuture.completeExceptionally(new IllegalStateException(dkJ)));
-        this.dkb.clear();
-    }
+   public void Nh() {
+      if (this.djX) {
+         Bukkit.getServicesManager().unregister(PracticeBotApi.class, this);
+         this.djX = false;
+      }
 
-    void Ni() {
-        if (!this.djW.Bl()) {
-            throw new IllegalStateException(dke);
-        }
-    }
+      this.djY.clear();
+      this.djZ.clear();
+      this.dka.clear();
+      this.dkb.forEach(var0 -> var0.completeExceptionally(new IllegalStateException(dkJ)));
+      this.dkb.clear();
+   }
 
-    private List<uH> Nj() {
-        return this.djW.BJ().Qy().stream().map(this.djW.BJ()::eS).filter(Objects::nonNull).toList();
-    }
+   void Ni() {
+      if (!this.djW.Bl()) {
+         throw new IllegalStateException(dke);
+      }
+   }
 
-    public void ap(ud ud2) {
-        this.Nk();
-        if (!this.djW.Bl()) {
-            return;
-        }
-        PracticeBotHandle practiceBotHandle = this.av(ud2);
-        Bukkit.getPluginManager().callEvent((Event)new PracticeBotSpawnEvent(practiceBotHandle));
-        this.aq(ud2);
-    }
+   private List<uH> Nj() {
+      return this.djW.BJ().Qy().stream().map(this.djW.BJ()::eS).filter(Objects::nonNull).toList();
+   }
 
-    public void e(ud ud2, oi oi2) {
-        this.Nk();
-        if (!this.djW.Bl()) {
-            return;
-        }
-        if (!this.djW.BE().g(ud2)) {
-            return;
-        }
-        PracticeBotHandle practiceBotHandle = this.as(ud2);
-        UUID uUID = ud2.iE();
-        boolean bl2 = this.djZ.getOrDefault(uUID, false);
-        PracticeBotTargetSnapshot practiceBotTargetSnapshot = this.dka.remove(uUID);
-        if (bl2) {
-            if (practiceBotTargetSnapshot == null) {
-                practiceBotTargetSnapshot = this.at(ud2).target();
+   public void ap(ud var1) {
+      this.Nk();
+      if (this.djW.Bl()) {
+         PracticeBotHandle var2 = this.av(var1);
+         Bukkit.getPluginManager().callEvent(new PracticeBotSpawnEvent(var2));
+         this.aq(var1);
+      }
+   }
+
+   public void e(ud var1, oi var2) {
+      this.Nk();
+      if (this.djW.Bl()) {
+         if (this.djW.BE().g(var1)) {
+            PracticeBotHandle var3 = this.as(var1);
+            UUID var4 = var1.iE();
+            boolean var5 = this.djZ.getOrDefault(var4, false);
+            PracticeBotTargetSnapshot var6 = this.dka.remove(var4);
+            if (var5) {
+               if (var6 == null) {
+                  var6 = this.at(var1).target();
+               }
+
+               Bukkit.getPluginManager().callEvent(new PracticeBotCombatStopEvent(var3, var6));
+               this.djZ.remove(var4);
             }
-            Bukkit.getPluginManager().callEvent((Event)new PracticeBotCombatStopEvent(practiceBotHandle, practiceBotTargetSnapshot));
-            this.djZ.remove(uUID);
-        }
-        Bukkit.getPluginManager().callEvent((Event)new PracticeBotDespawnEvent(practiceBotHandle, this.c(oi2)));
-    }
 
-    public void a(ud ud2, UUID uUID, UUID uUID2, PracticeBotTargetChangeCause practiceBotTargetChangeCause) {
-        this.Nk();
-        if (!this.djW.Bl()) {
-            return;
-        }
-        Bukkit.getPluginManager().callEvent((Event)new PracticeBotTargetChangeEvent(this.av(ud2), tr.av(uUID), tr.av(uUID2), practiceBotTargetChangeCause == null ? PracticeBotTargetChangeCause.UNKNOWN : practiceBotTargetChangeCause));
-    }
+            Bukkit.getPluginManager().callEvent(new PracticeBotDespawnEvent(var3, this.c(var2)));
+         }
+      }
+   }
 
-    public void a(ud ud2, String string, String string2, PracticeBotTemplateApplyCause practiceBotTemplateApplyCause) {
-        this.Nk();
-        if (!this.djW.Bl()) {
-            return;
-        }
-        Bukkit.getPluginManager().callEvent((Event)new PracticeBotTemplateApplyEvent(this.av(ud2), this.eG(string), this.eG(string2), practiceBotTemplateApplyCause == null ? PracticeBotTemplateApplyCause.API : practiceBotTemplateApplyCause));
-    }
+   public void a(ud var1, UUID var2, UUID var3, PracticeBotTargetChangeCause var4) {
+      this.Nk();
+      if (this.djW.Bl()) {
+         Bukkit.getPluginManager()
+            .callEvent(new PracticeBotTargetChangeEvent(this.av(var1), tr.av(var2), tr.av(var3), var4 == null ? PracticeBotTargetChangeCause.UNKNOWN : var4));
+      }
+   }
 
-    public void h(ud ud2, UUID uUID) {
-        this.Nk();
-        if (!this.djW.Bl()) {
-            return;
-        }
-        if (!this.djW.BE().g(ud2)) {
-            return;
-        }
-        Bukkit.getPluginManager().callEvent((Event)new PracticeBotDeathEvent(this.av(ud2), uUID));
-    }
+   public void a(ud var1, String var2, String var3, PracticeBotTemplateApplyCause var4) {
+      this.Nk();
+      if (this.djW.Bl()) {
+         Bukkit.getPluginManager()
+            .callEvent(new PracticeBotTemplateApplyEvent(this.av(var1), this.eG(var2), this.eG(var3), var4 == null ? PracticeBotTemplateApplyCause.API : var4));
+      }
+   }
 
-    public void i(ud ud2, UUID uUID) {
-        this.Nk();
-        if (!this.djW.Bl()) {
-            return;
-        }
-        if (!this.djW.BE().g(ud2)) {
-            return;
-        }
-        Bukkit.getPluginManager().callEvent((Event)new PracticeBotKillEvent(this.av(ud2), uUID));
-    }
+   public void h(ud var1, UUID var2) {
+      this.Nk();
+      if (this.djW.Bl()) {
+         if (this.djW.BE().g(var1)) {
+            Bukkit.getPluginManager().callEvent(new PracticeBotDeathEvent(this.av(var1), var2));
+         }
+      }
+   }
 
-    public void aq(ud ud2) {
-        boolean bl2;
-        this.Nk();
-        if (!this.djW.Bl()) {
-            return;
-        }
-        nM nM2 = this.aw(ud2);
-        PracticeBotStateSnapshot practiceBotStateSnapshot = this.at(ud2);
-        boolean bl3 = this.g(ud2, nM2);
-        if (bl3 == (bl2 = this.djZ.getOrDefault(practiceBotStateSnapshot.npcUuid(), false).booleanValue())) {
-            if (bl3 && practiceBotStateSnapshot.target() != null) {
-                this.dka.put(practiceBotStateSnapshot.npcUuid(), practiceBotStateSnapshot.target());
-            } else if (!bl3) {
-                this.dka.remove(practiceBotStateSnapshot.npcUuid());
+   public void i(ud var1, UUID var2) {
+      this.Nk();
+      if (this.djW.Bl()) {
+         if (this.djW.BE().g(var1)) {
+            Bukkit.getPluginManager().callEvent(new PracticeBotKillEvent(this.av(var1), var2));
+         }
+      }
+   }
+
+   public void aq(ud var1) {
+      this.Nk();
+      if (this.djW.Bl()) {
+         nM var2 = this.aw(var1);
+         PracticeBotStateSnapshot var3 = this.at(var1);
+         boolean var4 = this.g(var1, var2);
+         boolean var5 = this.djZ.getOrDefault(var3.npcUuid(), false);
+         if (var4 != var5) {
+            PracticeBotHandle var6 = this.av(var1);
+            if (var4) {
+               if (var3.target() != null) {
+                  this.dka.put(var3.npcUuid(), var3.target());
+               }
+
+               Bukkit.getPluginManager().callEvent(new PracticeBotCombatStartEvent(var6, var3.target()));
+            } else {
+               PracticeBotTargetSnapshot var7 = this.dka.remove(var3.npcUuid());
+               Bukkit.getPluginManager().callEvent(new PracticeBotCombatStopEvent(var6, var7 != null ? var7 : var3.target()));
             }
-            return;
-        }
-        PracticeBotHandle practiceBotHandle = this.av(ud2);
-        if (bl3) {
-            if (practiceBotStateSnapshot.target() != null) {
-                this.dka.put(practiceBotStateSnapshot.npcUuid(), practiceBotStateSnapshot.target());
+
+            if (var4) {
+               this.djZ.put(var3.npcUuid(), true);
+            } else {
+               this.djZ.remove(var3.npcUuid());
             }
-            Bukkit.getPluginManager().callEvent((Event)new PracticeBotCombatStartEvent(practiceBotHandle, practiceBotStateSnapshot.target()));
-        } else {
-            PracticeBotTargetSnapshot practiceBotTargetSnapshot = this.dka.remove(practiceBotStateSnapshot.npcUuid());
-            Bukkit.getPluginManager().callEvent((Event)new PracticeBotCombatStopEvent(practiceBotHandle, practiceBotTargetSnapshot != null ? practiceBotTargetSnapshot : practiceBotStateSnapshot.target()));
-        }
-        if (bl3) {
-            this.djZ.put(practiceBotStateSnapshot.npcUuid(), true);
-        } else {
-            this.djZ.remove(practiceBotStateSnapshot.npcUuid());
-        }
-    }
+         } else {
+            if (var4 && var3.target() != null) {
+               this.dka.put(var3.npcUuid(), var3.target());
+            } else if (!var4) {
+               this.dka.remove(var3.npcUuid());
+            }
+         }
+      }
+   }
 
-    public void ar(ud ud2) {
-        this.djY.remove(ud2.iE());
-        this.djZ.remove(ud2.iE());
-        this.dka.remove(ud2.iE());
-    }
+   public void ar(ud var1) {
+      this.djY.remove(var1.iE());
+      this.djZ.remove(var1.iE());
+      this.dka.remove(var1.iE());
+   }
 
-    boolean g(ud ud2, nM nM2) {
-        Player player;
-        Entity entity;
-        if (ud2 == null || nM2 == null || !ud2.nv() || !((entity = ud2.jw()) instanceof Player) || (player = (Player)entity).isDead()) {
-            return false;
-        }
-        if (!(nM2.tO() || nM2.wP() || nM2.us() && nM2.uv() || nM2.ut() && nM2.uQ() || nM2.uu() && nM2.vy())) {
-            return false;
-        }
-        entity = nM2.tJ();
-        return nM.al((Player)entity) && entity.getWorld().getUID().equals(player.getWorld().getUID());
-    }
+   boolean g(ud var1, nM var2) {
+      if (var1 == null || var2 == null || !var1.nv() || !(var1.jw() instanceof Player var3 && !var3.isDead())) {
+         return false;
+      } else if (var2.tO() || var2.wP() || var2.us() && var2.uv() || var2.ut() && var2.uQ() || var2.uu() && var2.vy()) {
+         Player var5 = var2.tJ();
+         return nM.al(var5) && var5.getWorld().getUID().equals(var3.getWorld().getUID());
+      } else {
+         return false;
+      }
+   }
 
-    @Override
-    public String getApiVersion() {
-        this.Ni();
-        return dkf;
-    }
+   @Override
+   public String getApiVersion() {
+      this.Ni();
+      return dkf;
+   }
 
-    @Override
-    public Optional<PracticeBotHandle> getBotByNpcUuid(UUID uUID) {
-        this.Nk();
-        this.Ni();
-        if (uUID == null || !this.djW.Br()) {
+   @Override
+   public Optional<PracticeBotHandle> getBotByNpcUuid(UUID var1) {
+      this.Nk();
+      this.Ni();
+      if (var1 != null && this.djW.Br()) {
+         ud var2 = uk.Oa().getByUniqueId(var1);
+         return this.au(var2) ? Optional.of(this.as(var2)) : Optional.empty();
+      } else {
+         return Optional.empty();
+      }
+   }
+
+   @Override
+   public Optional<PracticeBotHandle> getBotByEntityUuid(UUID var1) {
+      this.Nk();
+      this.Ni();
+      if (var1 != null && this.djW.Br()) {
+         Entity var2 = Bukkit.getEntity(var1);
+         if (var2 == null) {
             return Optional.empty();
-        }
-        ud ud2 = uk.Oa().getByUniqueId(uUID);
-        return this.au(ud2) ? Optional.of(this.as(ud2)) : Optional.empty();
-    }
+         } else {
+            ud var3 = uk.Oa().at(var2);
+            return this.au(var3) ? Optional.of(this.as(var3)) : Optional.empty();
+         }
+      } else {
+         return Optional.empty();
+      }
+   }
 
-    @Override
-    public Optional<PracticeBotHandle> getBotByEntityUuid(UUID uUID) {
-        this.Nk();
-        this.Ni();
-        if (uUID == null || !this.djW.Br()) {
-            return Optional.empty();
-        }
-        Entity entity = Bukkit.getEntity((UUID)uUID);
-        if (entity == null) {
-            return Optional.empty();
-        }
-        ud ud2 = uk.Oa().at(entity);
-        return this.au(ud2) ? Optional.of(this.as(ud2)) : Optional.empty();
-    }
+   @Override
+   public List<PracticeBotHandle> getActiveBots() {
+      this.Nk();
+      this.Ni();
+      return !this.djW.Br() ? List.of() : this.Nl().stream().map(this::as).toList();
+   }
 
-    @Override
-    public List<PracticeBotHandle> getActiveBots() {
-        this.Nk();
-        this.Ni();
-        if (!this.djW.Br()) {
-            return List.of();
-        }
-        return this.Nl().stream().map(this::as).toList();
-    }
+   @Override
+   public Optional<BotTemplateView> getTemplate(String var1) {
+      this.Nk();
+      this.Ni();
+      return Optional.ofNullable(this.eG(var1));
+   }
 
-    @Override
-    public Optional<BotTemplateView> getTemplate(String string) {
-        this.Nk();
-        this.Ni();
-        return Optional.ofNullable(this.eG(string));
-    }
+   @Override
+   public List<BotTemplateView> getTemplates() {
+      this.Nk();
+      this.Ni();
+      return this.Nj().stream().map(tr::b).toList();
+   }
 
-    @Override
-    public List<BotTemplateView> getTemplates() {
-        this.Nk();
-        this.Ni();
-        return this.Nj().stream().map(tr::b).toList();
-    }
+   @Override
+   public Optional<MaceSettingsSnapshot> getTemplateMaceSettings(String var1) {
+      this.Nk();
+      this.Ni();
+      if (var1 != null && !var1.isBlank()) {
+         uH var2 = this.eH(var1);
+         return var2 != null && var2.tp() == nN.MACE ? Optional.of(tr.a(var2.OR())) : Optional.empty();
+      } else {
+         return Optional.empty();
+      }
+   }
 
-    @Override
-    public Optional<MaceSettingsSnapshot> getTemplateMaceSettings(String string) {
-        this.Nk();
-        this.Ni();
-        if (string == null || string.isBlank()) {
-            return Optional.empty();
-        }
-        uH uH2 = this.eH(string);
-        if (uH2 == null || uH2.tp() != nN.MACE) {
-            return Optional.empty();
-        }
-        return Optional.of(tr.a(uH2.OR()));
-    }
+   @Override
+   public Optional<CartSettingsSnapshot> getTemplateCartSettings(String var1) {
+      this.Nk();
+      this.Ni();
+      if (var1 != null && !var1.isBlank()) {
+         uH var2 = this.eH(var1);
+         return var2 != null && var2.tp() == nN.CART ? Optional.of(tr.a(var2.OS())) : Optional.empty();
+      } else {
+         return Optional.empty();
+      }
+   }
 
-    @Override
-    public Optional<CartSettingsSnapshot> getTemplateCartSettings(String string) {
-        this.Nk();
-        this.Ni();
-        if (string == null || string.isBlank()) {
-            return Optional.empty();
-        }
-        uH uH2 = this.eH(string);
-        if (uH2 == null || uH2.tp() != nN.CART) {
-            return Optional.empty();
-        }
-        return Optional.of(tr.a(uH2.OS()));
-    }
+   @Override
+   public Optional<UhcSettingsSnapshot> getTemplateUhcSettings(String var1) {
+      this.Nk();
+      this.Ni();
+      if (var1 != null && !var1.isBlank()) {
+         uH var2 = this.eH(var1);
+         return var2 != null && var2.tp() == nN.UHC ? Optional.of(tr.a(var2.OT())) : Optional.empty();
+      } else {
+         return Optional.empty();
+      }
+   }
 
-    @Override
-    public Optional<UhcSettingsSnapshot> getTemplateUhcSettings(String string) {
-        this.Nk();
-        this.Ni();
-        if (string == null || string.isBlank()) {
-            return Optional.empty();
-        }
-        uH uH2 = this.eH(string);
-        if (uH2 == null || uH2.tp() != nN.UHC) {
-            return Optional.empty();
-        }
-        return Optional.of(tr.a(uH2.OT()));
-    }
+   @Override
+   public PracticeBotHandle spawnBot(BotSpawnRequest var1) {
+      this.Nk();
+      this.Ni();
+      Objects.requireNonNull(var1, dkg);
+      this.Nm();
+      uH var2 = this.eF(var1.templateKey());
+      this.ao(var1.spawnLocation());
+      this.a(var2, var1.targetEntityUuid());
+      Player var3 = var1.targetEntityUuid() == null ? null : this.bc(var1.targetEntityUuid());
+      ud var4 = this.djW.BE().a(var2, var1.spawnLocation(), var3);
+      if (var4 == null) {
+         throw new IllegalStateException(dkh);
+      } else {
+         return this.as(var4);
+      }
+   }
 
-    @Override
-    public PracticeBotHandle spawnBot(BotSpawnRequest botSpawnRequest) {
-        this.Nk();
-        this.Ni();
-        Objects.requireNonNull(botSpawnRequest, dkg);
-        this.Nm();
-        uH uH2 = this.eF(botSpawnRequest.templateKey());
-        this.ao(botSpawnRequest.spawnLocation());
-        this.a(uH2, botSpawnRequest.targetEntityUuid());
-        Player player = botSpawnRequest.targetEntityUuid() == null ? null : this.bc(botSpawnRequest.targetEntityUuid());
-        ud ud2 = this.djW.BE().a(uH2, botSpawnRequest.spawnLocation(), player);
-        if (ud2 == null) {
-            throw new IllegalStateException(dkh);
-        }
-        return this.as(ud2);
-    }
+   @Override
+   public boolean despawnBot(UUID var1) {
+      this.Nk();
+      this.Ni();
+      this.Nm();
+      Optional var2 = this.getBotByNpcUuid(var1);
+      var2.ifPresent(PracticeBotHandle::despawn);
+      return var2.isPresent();
+   }
 
-    @Override
-    public boolean despawnBot(UUID uUID) {
-        this.Nk();
-        this.Ni();
-        this.Nm();
-        Optional<PracticeBotHandle> optional = this.getBotByNpcUuid(uUID);
-        optional.ifPresent(PracticeBotHandle::despawn);
-        return optional.isPresent();
-    }
-
-    @Override
-    public PracticeBotHandle applyTemplate(UUID uUID, String string, UUID uUID2) {
-        UUID uUID3;
-        this.Nk();
-        this.Ni();
-        this.Nm();
-        ud ud2 = this.ba(uUID);
-        uH uH2 = this.eF(string);
-        this.a(uH2, uUID2);
-        UUID uUID4 = uUID3 = uUID2 == null ? null : this.bc(uUID2).getUniqueId();
-        if (ud2.nv() && ud2.jw() != null && uUID3 != null && uUID3.equals(ud2.jw().getUniqueId())) {
-            throw new IllegalArgumentException(dki);
-        }
-        boolean bl2 = this.djW.BE().a(ud2, uH2, uUID3);
-        if (!bl2) {
+   @Override
+   public PracticeBotHandle applyTemplate(UUID var1, String var2, UUID var3) {
+      this.Nk();
+      this.Ni();
+      this.Nm();
+      ud var4 = this.ba(var1);
+      uH var5 = this.eF(var2);
+      this.a(var5, var3);
+      UUID var6 = var3 == null ? null : this.bc(var3).getUniqueId();
+      if (var4.nv() && var4.jw() != null && var6 != null && var6.equals(var4.jw().getUniqueId())) {
+         throw new IllegalArgumentException(dki);
+      } else {
+         boolean var7 = this.djW.BE().a(var4, var5, var6);
+         if (!var7) {
             throw new IllegalStateException(dkj);
-        }
-        return this.av(ud2);
-    }
+         } else {
+            return this.av(var4);
+         }
+      }
+   }
 
-    @Override
-    public PracticeBotHandle updateCpvpSettings(UUID uUID, CpvpSettingsUpdateRequest cpvpSettingsUpdateRequest) {
-        this.Nk();
-        this.Ni();
-        Objects.requireNonNull(cpvpSettingsUpdateRequest, dkg);
-        ud ud2 = this.az(uUID);
-        nM nM2 = this.aw(ud2);
-        if (!nM2.wP()) {
-            throw new IllegalStateException(dkk);
-        }
-        if (cpvpSettingsUpdateRequest.hasChanges()) {
-            Entity entity;
-            qQ qQ2 = nM2.wQ();
-            boolean[] blArray = new boolean[]{false};
-            cpvpSettingsUpdateRequest.anchoringModeOptional().ifPresent(bl2 -> {
-                qQ2.M((boolean)bl2);
-                blArray[0] = true;
+   @Override
+   public PracticeBotHandle updateCpvpSettings(UUID var1, CpvpSettingsUpdateRequest var2) {
+      this.Nk();
+      this.Ni();
+      Objects.requireNonNull(var2, dkg);
+      ud var3 = this.az(var1);
+      nM var4 = this.aw(var3);
+      if (!var4.wP()) {
+         throw new IllegalStateException(dkk);
+      } else {
+         if (var2.hasChanges()) {
+            qQ var5 = var4.wQ();
+            boolean[] var6 = new boolean[]{false};
+            var2.anchoringModeOptional().ifPresent(var2x -> {
+               var5.M(var2x);
+               var6[0] = true;
             });
-            cpvpSettingsUpdateRequest.lowHpCrystalLethalReserveOptional().ifPresent(d2 -> {
-                qQ2.ak((double)d2);
-                blArray[0] = true;
+            var2.lowHpCrystalLethalReserveOptional().ifPresent(var2x -> {
+               var5.ak(var2x);
+               var6[0] = true;
             });
-            if (ud2.nv() && (entity = ud2.jw()) instanceof Player) {
-                Player player = (Player)entity;
-                if (blArray[0]) {
-                    this.djW.Bv().r(player, nM2);
-                }
+            if (var3.nv() && var3.jw() instanceof Player var7 && var6[0]) {
+               this.djW.Bv().r(var7, var4);
             }
-        }
-        return this.av(ud2);
-    }
+         }
 
-    @Override
-    public MaceSettingsSnapshot getMaceSettings(UUID uUID) {
-        this.Nk();
-        this.Ni();
-        ud ud2 = this.az(uUID);
-        nM nM2 = this.ax(ud2);
-        return tr.z(nM2);
-    }
+         return this.av(var3);
+      }
+   }
 
-    @Override
-    public PracticeBotHandle updateMaceSettings(UUID uUID, MaceSettingsUpdateRequest maceSettingsUpdateRequest) {
-        Entity entity;
-        this.Nk();
-        this.Ni();
-        Objects.requireNonNull(maceSettingsUpdateRequest, dkg);
-        ud ud2 = this.az(uUID);
-        nM nM2 = this.ax(ud2);
-        if (!maceSettingsUpdateRequest.hasChanges()) {
-            return this.av(ud2);
-        }
-        boolean bl2 = nM2.uv();
-        boolean bl3 = nM2.uG();
-        boolean bl4 = nM2.uw();
-        maceSettingsUpdateRequest.enabledOptional().ifPresent(nM2::bq);
-        maceSettingsUpdateRequest.skillLevelOptional().ifPresent(nM2::aO);
-        maceSettingsUpdateRequest.aggressionOptional().ifPresent(nM2::aP);
-        maceSettingsUpdateRequest.aimSuccessChancePercentOptional().ifPresent(nM2::aQ);
-        maceSettingsUpdateRequest.stunSlamSuccessChancePercentOptional().ifPresent(nM2::aR);
-        maceSettingsUpdateRequest.breachSwapSuccessChancePercentOptional().ifPresent(nM2::aS);
-        maceSettingsUpdateRequest.pearlWindSuccessChancePercentOptional().ifPresent(nM2::aT);
-        maceSettingsUpdateRequest.useGroundPopOptional().ifPresent(nM2::bs);
-        maceSettingsUpdateRequest.usePearlsOptional().ifPresent(nM2::bt);
-        maceSettingsUpdateRequest.useElytraOptional().ifPresent(nM2::bu);
-        maceSettingsUpdateRequest.useShieldDefenseOptional().ifPresent(nM2::bv);
-        maceSettingsUpdateRequest.useCounterSlamOptional().ifPresent(nM2::bw);
-        maceSettingsUpdateRequest.useGapplesOptional().ifPresent(nM2::bx);
-        maceSettingsUpdateRequest.usePotionsOptional().ifPresent(nM2::by);
-        maceSettingsUpdateRequest.useAxeDisableOptional().ifPresent(nM2::bz);
-        maceSettingsUpdateRequest.useBreachSwapOptional().ifPresent(nM2::c0);
-        maceSettingsUpdateRequest.useWindBurstChainOptional().ifPresent(nM2::c1);
-        maceSettingsUpdateRequest.aerialLandingChancePercentOptional().ifPresent(nM2::aU);
-        maceSettingsUpdateRequest.elytraUnbreakingThreeOptional().ifPresent(nM2::br);
-        if (ud2.nv() && (entity = ud2.jw()) instanceof Player) {
-            Player player = (Player)entity;
-            if (this.djW.Bx() != null) {
-                if (!nM2.uv()) {
-                    this.djW.Bx().p(ud2, player, nM2);
-                } else if (!bl2 || bl3 && !nM2.uG()) {
-                    this.djW.Bx().v(player, nM2);
-                }
-                if (!bl2 || bl4 != nM2.uw()) {
-                    this.djW.Bx().u(player, nM2);
-                }
-            }
-        }
-        this.aq(ud2);
-        return this.av(ud2);
-    }
+   @Override
+   public MaceSettingsSnapshot getMaceSettings(UUID var1) {
+      this.Nk();
+      this.Ni();
+      ud var2 = this.az(var1);
+      nM var3 = this.ax(var2);
+      return tr.z(var3);
+   }
 
-    @Override
-    public CartSettingsSnapshot getCartSettings(UUID uUID) {
-        this.Nk();
-        this.Ni();
-        ud ud2 = this.az(uUID);
-        return tr.ab(this.ay(ud2));
-    }
+   @Override
+   public PracticeBotHandle updateMaceSettings(UUID var1, MaceSettingsUpdateRequest var2) {
+      this.Nk();
+      this.Ni();
+      Objects.requireNonNull(var2, dkg);
+      ud var3 = this.az(var1);
+      nM var4 = this.ax(var3);
+      if (!var2.hasChanges()) {
+         return this.av(var3);
+      } else {
+         boolean var5 = var4.uv();
+         boolean var6 = var4.uG();
+         boolean var7 = var4.uw();
+         var2.enabledOptional().ifPresent(var4::bq);
+         var2.skillLevelOptional().ifPresent(var4::aO);
+         var2.aggressionOptional().ifPresent(var4::aP);
+         var2.aimSuccessChancePercentOptional().ifPresent(var4::aQ);
+         var2.stunSlamSuccessChancePercentOptional().ifPresent(var4::aR);
+         var2.breachSwapSuccessChancePercentOptional().ifPresent(var4::aS);
+         var2.pearlWindSuccessChancePercentOptional().ifPresent(var4::aT);
+         var2.useGroundPopOptional().ifPresent(var4::bs);
+         var2.usePearlsOptional().ifPresent(var4::bt);
+         var2.useElytraOptional().ifPresent(var4::bu);
+         var2.useShieldDefenseOptional().ifPresent(var4::bv);
+         var2.useCounterSlamOptional().ifPresent(var4::bw);
+         var2.useGapplesOptional().ifPresent(var4::bx);
+         var2.usePotionsOptional().ifPresent(var4::by);
+         var2.useAxeDisableOptional().ifPresent(var4::bz);
+         var2.useBreachSwapOptional().ifPresent(var4::c0);
+         var2.useWindBurstChainOptional().ifPresent(var4::c1);
+         var2.aerialLandingChancePercentOptional().ifPresent(var4::aU);
+         var2.elytraUnbreakingThreeOptional().ifPresent(var4::br);
+         if (var3.nv() && var3.jw() instanceof Player var8 && this.djW.Bx() != null) {
+            if (!var4.uv()) {
+               this.djW.Bx().p(var3, var8, var4);
+            } else if (!var5 || var6 && !var4.uG()) {
+               this.djW.Bx().v(var8, var4);
+            }
 
-    @Override
-    public PracticeBotHandle updateCartSettings(UUID uUID, CartSettingsUpdateRequest cartSettingsUpdateRequest) {
-        this.Nk();
-        this.Ni();
-        Objects.requireNonNull(cartSettingsUpdateRequest, dkg);
-        ud ud2 = this.az(uUID);
-        nM nM2 = this.ay(ud2);
-        if (!cartSettingsUpdateRequest.hasChanges()) {
-            return this.av(ud2);
-        }
-        boolean bl2 = nM2.uQ();
-        boolean bl3 = nM2.vt();
-        cartSettingsUpdateRequest.enabledOptional().ifPresent(nM2::d1);
-        cartSettingsUpdateRequest.skillLevelOptional().ifPresent(nM2::aV);
-        cartSettingsUpdateRequest.aggressionOptional().ifPresent(nM2::aW);
-        cartSettingsUpdateRequest.placeSuccessChancePercentOptional().ifPresent(nM2::aX);
-        cartSettingsUpdateRequest.igniteTimingSuccessChancePercentOptional().ifPresent(nM2::aY);
-        cartSettingsUpdateRequest.useChainCartOptional().ifPresent(nM2::k1);
-        cartSettingsUpdateRequest.useGapplesOptional().ifPresent(nM2::f0);
-        cartSettingsUpdateRequest.useMeleePressureOptional().ifPresent(nM2::f1);
-        cartSettingsUpdateRequest.useObsidianPlatformOptional().ifPresent(nM2::g0);
-        cartSettingsUpdateRequest.defensiveAwarenessOptional().ifPresent(nM2::g1);
-        cartSettingsUpdateRequest.usePreCartOptional().ifPresent(nM2::h0);
-        cartSettingsUpdateRequest.usePreRailOptional().ifPresent(nM2::h1);
-        cartSettingsUpdateRequest.useInstaCartOptional().ifPresent(nM2::i0);
-        cartSettingsUpdateRequest.useCrossbowOptional().ifPresent(nM2::i1);
-        cartSettingsUpdateRequest.useBlockCartOptional().ifPresent(nM2::j1);
-        cartSettingsUpdateRequest.useLedgeCartOptional().ifPresent(nM2::k0);
-        cartSettingsUpdateRequest.preCartFrequencyPercentOptional().ifPresent(nM2::aZ);
-        cartSettingsUpdateRequest.preRailFrequencyPercentOptional().ifPresent(nM2::bA);
-        cartSettingsUpdateRequest.instaCartFrequencyPercentOptional().ifPresent(nM2::bB);
-        cartSettingsUpdateRequest.crossbowFrequencyPercentOptional().ifPresent(nM2::bC);
-        cartSettingsUpdateRequest.pearlCartFrequencyPercentOptional().ifPresent(nM2::bD);
-        cartSettingsUpdateRequest.blockCartFrequencyPercentOptional().ifPresent(nM2::bE);
-        cartSettingsUpdateRequest.ledgeCartFrequencyPercentOptional().ifPresent(nM2::bF);
-        cartSettingsUpdateRequest.chainCartFrequencyPercentOptional().ifPresent(nM2::bG);
-        cartSettingsUpdateRequest.defensiveAwarenessPercentOptional().ifPresent(nM2::bH);
-        cartSettingsUpdateRequest.infiniteInventoryOptional().ifPresent(nM2::l0);
-        cartSettingsUpdateRequest.adaptiveMindGamesOptional().ifPresent(nM2::l1);
-        cartSettingsUpdateRequest.humanizationPercentOptional().ifPresent(nM2::bI);
-        cartSettingsUpdateRequest.usePearlCartOptional().ifPresent(nM2::j0);
-        cartSettingsUpdateRequest.usePearlsOptional().ifPresent(nM2::e1);
-        nM2.cf(Math.min(2, nM2.uS()));
-        if (this.djW.Bz() != null) {
-            Entity entity;
-            if (!nM2.uQ()) {
-                Entity entity2;
-                if (ud2.nv() && (entity2 = ud2.jw()) instanceof Player) {
-                    Player player = (Player)entity2;
-                    this.djW.Bz().i(ud2, player, nM2);
-                }
-            } else if (ud2.nv() && (entity = ud2.jw()) instanceof Player) {
-                Player player = (Player)entity;
-                if (!bl2) {
-                    this.djW.Bz().i(player, nM2);
-                }
-                if (!bl2 || bl3 != nM2.vt()) {
-                    this.djW.Bz().h(player, nM2);
-                }
+            if (!var5 || var7 != var4.uw()) {
+               this.djW.Bx().u(var8, var4);
             }
-        }
-        this.aq(ud2);
-        return this.av(ud2);
-    }
+         }
 
-    @Override
-    public UhcSettingsSnapshot getUhcSettings(UUID uUID) {
-        this.Nk();
-        this.Ni();
-        ud ud2 = this.az(uUID);
-        nM nM2 = this.az(ud2);
-        return tr.aa(nM2);
-    }
+         this.aq(var3);
+         return this.av(var3);
+      }
+   }
 
-    @Override
-    public PracticeBotHandle updateUhcSettings(UUID uUID, UhcSettingsUpdateRequest uhcSettingsUpdateRequest) {
-        this.Nk();
-        this.Ni();
-        Objects.requireNonNull(uhcSettingsUpdateRequest, dkg);
-        ud ud2 = this.az(uUID);
-        nM nM2 = this.az(ud2);
-        if (!uhcSettingsUpdateRequest.hasChanges()) {
-            return this.av(ud2);
-        }
-        boolean bl2 = nM2.vy();
-        uhcSettingsUpdateRequest.enabledOptional().ifPresent(nM2::m0);
-        uhcSettingsUpdateRequest.skillLevelOptional().ifPresent(nM2::bL);
-        uhcSettingsUpdateRequest.aggressionOptional().ifPresent(nM2::bM);
-        uhcSettingsUpdateRequest.bowAccuracyPercentOptional().ifPresent(nM2::bN);
-        uhcSettingsUpdateRequest.useBowOptional().ifPresent(nM2::m1);
-        uhcSettingsUpdateRequest.useCrossbowOptional().ifPresent(nM2::n0);
-        uhcSettingsUpdateRequest.useLavaOptional().ifPresent(nM2::n1);
-        uhcSettingsUpdateRequest.useWaterOptional().ifPresent(nM2::o0);
-        uhcSettingsUpdateRequest.useWebsOptional().ifPresent(nM2::o1);
-        uhcSettingsUpdateRequest.useGapplesOptional().ifPresent(nM2::p0);
-        uhcSettingsUpdateRequest.useShieldStunOptional().ifPresent(nM2::q0);
-        uhcSettingsUpdateRequest.useAxeDisableOptional().ifPresent(nM2::p1);
-        uhcSettingsUpdateRequest.webTrapFrequencyPercentOptional().ifPresent(nM2::bO);
-        uhcSettingsUpdateRequest.webLavaComboFrequencyPercentOptional().ifPresent(nM2::bP);
-        uhcSettingsUpdateRequest.fullBoxFrequencyPercentOptional().ifPresent(n2 -> nM2.bQ(0));
-        uhcSettingsUpdateRequest.meleeAccuracyPercentOptional().ifPresent(nM2::bR);
-        uhcSettingsUpdateRequest.rangedFrequencyPercentOptional().ifPresent(nM2::bS);
-        uhcSettingsUpdateRequest.adaptiveMindGamesOptional().ifPresent(nM2::q1);
-        uhcSettingsUpdateRequest.useShieldDefenseOptional().ifPresent(nM2::r0);
-        uhcSettingsUpdateRequest.infiniteInventoryOptional().ifPresent(nM2::r1);
-        uhcSettingsUpdateRequest.rageEnabledOptional().ifPresent(nM2::s0);
-        nM2.cf(Math.min(2, nM2.vA()));
-        if (this.djW.BB() != null) {
-            Entity entity;
-            if (!nM2.vy()) {
-                Entity entity2;
-                if (ud2.nv() && (entity2 = ud2.jw()) instanceof Player) {
-                    Player player = (Player)entity2;
-                    this.djW.BB().s(ud2, player, nM2);
-                } else {
-                    this.djW.BB().cw(ud2.mY());
-                }
-            } else if (!bl2 && ud2.nv() && (entity = ud2.jw()) instanceof Player) {
-                Player player = (Player)entity;
-                this.djW.BB().as(player, nM2);
-            }
-        }
-        this.aq(ud2);
-        return this.av(ud2);
-    }
+   @Override
+   public CartSettingsSnapshot getCartSettings(UUID var1) {
+      this.Nk();
+      this.Ni();
+      ud var2 = this.az(var1);
+      return tr.ab(this.ay(var2));
+   }
 
-    PracticeBotHandle as(ud ud2) {
-        this.Ni();
-        return new tq(this, ud2.iE());
-    }
+   @Override
+   public PracticeBotHandle updateCartSettings(UUID var1, CartSettingsUpdateRequest var2) {
+      this.Nk();
+      this.Ni();
+      Objects.requireNonNull(var2, dkg);
+      ud var3 = this.az(var1);
+      nM var4 = this.ay(var3);
+      if (!var2.hasChanges()) {
+         return this.av(var3);
+      } else {
+         boolean var5 = var4.uQ();
+         boolean var6 = var4.vt();
+         var2.enabledOptional().ifPresent(var4::d1);
+         var2.skillLevelOptional().ifPresent(var4::aV);
+         var2.aggressionOptional().ifPresent(var4::aW);
+         var2.placeSuccessChancePercentOptional().ifPresent(var4::aX);
+         var2.igniteTimingSuccessChancePercentOptional().ifPresent(var4::aY);
+         var2.useChainCartOptional().ifPresent(var4::k1);
+         var2.useGapplesOptional().ifPresent(var4::f0);
+         var2.useMeleePressureOptional().ifPresent(var4::f1);
+         var2.useObsidianPlatformOptional().ifPresent(var4::g0);
+         var2.defensiveAwarenessOptional().ifPresent(var4::g1);
+         var2.usePreCartOptional().ifPresent(var4::h0);
+         var2.usePreRailOptional().ifPresent(var4::h1);
+         var2.useInstaCartOptional().ifPresent(var4::i0);
+         var2.useCrossbowOptional().ifPresent(var4::i1);
+         var2.useBlockCartOptional().ifPresent(var4::j1);
+         var2.useLedgeCartOptional().ifPresent(var4::k0);
+         var2.preCartFrequencyPercentOptional().ifPresent(var4::aZ);
+         var2.preRailFrequencyPercentOptional().ifPresent(var4::bA);
+         var2.instaCartFrequencyPercentOptional().ifPresent(var4::bB);
+         var2.crossbowFrequencyPercentOptional().ifPresent(var4::bC);
+         var2.pearlCartFrequencyPercentOptional().ifPresent(var4::bD);
+         var2.blockCartFrequencyPercentOptional().ifPresent(var4::bE);
+         var2.ledgeCartFrequencyPercentOptional().ifPresent(var4::bF);
+         var2.chainCartFrequencyPercentOptional().ifPresent(var4::bG);
+         var2.defensiveAwarenessPercentOptional().ifPresent(var4::bH);
+         var2.infiniteInventoryOptional().ifPresent(var4::l0);
+         var2.adaptiveMindGamesOptional().ifPresent(var4::l1);
+         var2.humanizationPercentOptional().ifPresent(var4::bI);
+         var2.usePearlCartOptional().ifPresent(var4::j0);
+         var2.usePearlsOptional().ifPresent(var4::e1);
+         var4.cf(Math.min(2, var4.uS()));
+         if (this.djW.Bz() != null) {
+            if (!var4.uQ()) {
+               if (var3.nv() && var3.jw() instanceof Player var8) {
+                  this.djW.Bz().i(var3, var8, var4);
+               }
+            } else if (var3.nv() && var3.jw() instanceof Player var7) {
+               if (!var5) {
+                  this.djW.Bz().i(var7, var4);
+               }
 
-    PracticeBotStateSnapshot at(ud ud2) {
-        this.Ni();
-        nM nM2 = this.aw(ud2);
-        return tr.a(this, ud2, nM2);
-    }
+               if (!var5 || var6 != var4.vt()) {
+                  this.djW.Bz().h(var7, var4);
+               }
+            }
+         }
 
-    CompletableFuture<PracticeBotInventorySnapshot> aw(UUID uUID) {
-        this.Ni();
-        return this.a(uUID, (ud ud2, Player player, nM nM2) -> this.a(player.getInventory(), nM2));
-    }
+         this.aq(var3);
+         return this.av(var3);
+      }
+   }
 
-    CompletableFuture<PracticeBotInventorySnapshot> a(UUID uUID, PracticeBotInventoryUpdateRequest practiceBotInventoryUpdateRequest) {
-        this.Ni();
-        Objects.requireNonNull(practiceBotInventoryUpdateRequest, dkg);
-        if (!practiceBotInventoryUpdateRequest.hasChanges()) {
-            return CompletableFuture.failedFuture(new IllegalArgumentException(dkl));
-        }
-        return this.a(uUID, (ud ud2, Player player, nM nM2) -> {
-            this.djW.BE().b(ud2, player, nM2);
-            PlayerInventory playerInventory = player.getInventory();
-            if (practiceBotInventoryUpdateRequest.clearStorage()) {
-                playerInventory.setStorageContents(new ItemStack[36]);
-            }
-            if (practiceBotInventoryUpdateRequest.clearArmor()) {
-                playerInventory.setArmorContents(new ItemStack[4]);
-            }
-            for (Map.Entry<Integer, ItemStack> entry : practiceBotInventoryUpdateRequest.storageItems().entrySet()) {
-                playerInventory.setItem(entry.getKey().intValue(), entry.getValue());
-            }
-            if (practiceBotInventoryUpdateRequest.helmetSet()) {
-                playerInventory.setHelmet(practiceBotInventoryUpdateRequest.helmet());
-            }
-            if (practiceBotInventoryUpdateRequest.chestplateSet()) {
-                playerInventory.setChestplate(practiceBotInventoryUpdateRequest.chestplate());
-            }
-            if (practiceBotInventoryUpdateRequest.leggingsSet()) {
-                playerInventory.setLeggings(practiceBotInventoryUpdateRequest.leggings());
-            }
-            if (practiceBotInventoryUpdateRequest.bootsSet()) {
-                playerInventory.setBoots(practiceBotInventoryUpdateRequest.boots());
-            }
-            if (practiceBotInventoryUpdateRequest.offHandSet()) {
-                playerInventory.setItemInOffHand(practiceBotInventoryUpdateRequest.offHand());
-            }
-            if (practiceBotInventoryUpdateRequest.heldHotbarSlot() != null) {
-                playerInventory.setHeldItemSlot(practiceBotInventoryUpdateRequest.heldHotbarSlot().intValue());
-            }
-            this.djW.BE().Cn().at(player);
-            player.updateInventory();
-            return this.a(playerInventory, nM2);
-        });
-    }
+   @Override
+   public UhcSettingsSnapshot getUhcSettings(UUID var1) {
+      this.Nk();
+      this.Ni();
+      ud var2 = this.az(var1);
+      nM var3 = this.az(var2);
+      return tr.aa(var3);
+   }
 
-    CompletableFuture<PracticeBotInventorySnapshot> ax(UUID uUID) {
-        this.Ni();
-        return this.a(uUID, (ud ud2, Player player, nM nM2) -> {
-            this.djW.BE().c(ud2, player, nM2);
-            player.updateInventory();
-            return this.a(player.getInventory(), nM2);
-        });
-    }
+   @Override
+   public PracticeBotHandle updateUhcSettings(UUID var1, UhcSettingsUpdateRequest var2) {
+      this.Nk();
+      this.Ni();
+      Objects.requireNonNull(var2, dkg);
+      ud var3 = this.az(var1);
+      nM var4 = this.az(var3);
+      if (!var2.hasChanges()) {
+         return this.av(var3);
+      } else {
+         boolean var5 = var4.vy();
+         var2.enabledOptional().ifPresent(var4::m0);
+         var2.skillLevelOptional().ifPresent(var4::bL);
+         var2.aggressionOptional().ifPresent(var4::bM);
+         var2.bowAccuracyPercentOptional().ifPresent(var4::bN);
+         var2.useBowOptional().ifPresent(var4::m1);
+         var2.useCrossbowOptional().ifPresent(var4::n0);
+         var2.useLavaOptional().ifPresent(var4::n1);
+         var2.useWaterOptional().ifPresent(var4::o0);
+         var2.useWebsOptional().ifPresent(var4::o1);
+         var2.useGapplesOptional().ifPresent(var4::p0);
+         var2.useShieldStunOptional().ifPresent(var4::q0);
+         var2.useAxeDisableOptional().ifPresent(var4::p1);
+         var2.webTrapFrequencyPercentOptional().ifPresent(var4::bO);
+         var2.webLavaComboFrequencyPercentOptional().ifPresent(var4::bP);
+         var2.fullBoxFrequencyPercentOptional().ifPresent(var1x -> var4.bQ(0));
+         var2.meleeAccuracyPercentOptional().ifPresent(var4::bR);
+         var2.rangedFrequencyPercentOptional().ifPresent(var4::bS);
+         var2.adaptiveMindGamesOptional().ifPresent(var4::q1);
+         var2.useShieldDefenseOptional().ifPresent(var4::r0);
+         var2.infiniteInventoryOptional().ifPresent(var4::r1);
+         var2.rageEnabledOptional().ifPresent(var4::s0);
+         var4.cf(Math.min(2, var4.vA()));
+         if (this.djW.BB() != null) {
+            if (!var4.vy()) {
+               if (var3.nv() && var3.jw() instanceof Player var7) {
+                  this.djW.BB().s(var3, var7, var4);
+               } else {
+                  this.djW.BB().cw(var3.mY());
+               }
+            } else if (!var5 && var3.nv() && var3.jw() instanceof Player var6) {
+               this.djW.BB().as(var6, var4);
+            }
+         }
 
-    CompletableFuture<Boolean> a(UUID uUID, Location location) {
-        Location location2;
-        try {
-            location2 = tt.an(location);
-        }
-        catch (RuntimeException runtimeException) {
-            return CompletableFuture.failedFuture(runtimeException);
-        }
-        if (!this.dkc.add(uUID)) {
-            return CompletableFuture.failedFuture(new IllegalStateException(dkm));
-        }
-        CompletableFuture completableFuture = new CompletableFuture();
-        this.dkb.add(completableFuture);
-        completableFuture.whenComplete((bl2, throwable) -> {
-            this.dkb.remove(completableFuture);
-            this.dkc.remove(uUID);
-        });
-        this.a(uUID, (ud ud2, Player player, nM nM2) -> {
-            if (completableFuture.isDone()) {
-                return null;
-            }
-            ud2.NX().cancelNavigation();
-            Location location2 = nM2.uc() ? nM2.wV() : null;
-            boolean bl2 = nM2.uc();
-            if (bl2) {
-                nM2.y(location2);
-            }
-            try {
-                player.teleportAsync(location2).whenComplete((bl3, throwable) -> {
-                    try {
-                        this.djW.BD().b((Entity)player, () -> {
-                            try {
-                                if (completableFuture.isDone()) {
-                                    return;
-                                }
-                                if (this.djW.BE().y(uUID) != ud2 || ud2.jw() != player || !ud2.nv() || !player.isValid()) {
-                                    completableFuture.completeExceptionally(new IllegalStateException(dkr));
-                                    return;
-                                }
-                                if (throwable != null || !Boolean.TRUE.equals(bl3)) {
-                                    if (bl2 && nM2.uc()) {
-                                        if (location2 == null) {
-                                            nM2.wW();
-                                        } else {
-                                            nM2.y(location2);
-                                        }
-                                    }
-                                    if (throwable != null) {
-                                        completableFuture.completeExceptionally((Throwable)throwable);
+         this.aq(var3);
+         return this.av(var3);
+      }
+   }
+
+   PracticeBotHandle as(ud var1) {
+      this.Ni();
+      return new tq(this, var1.iE());
+   }
+
+   PracticeBotStateSnapshot at(ud var1) {
+      this.Ni();
+      nM var2 = this.aw(var1);
+      return tr.a(this, var1, var2);
+   }
+
+   CompletableFuture<PracticeBotInventorySnapshot> aw(UUID var1) {
+      this.Ni();
+      return this.a(var1, (var1x, var2, var3) -> this.a(var2.getInventory(), var3));
+   }
+
+   CompletableFuture<PracticeBotInventorySnapshot> a(UUID var1, PracticeBotInventoryUpdateRequest var2) {
+      this.Ni();
+      Objects.requireNonNull(var2, dkg);
+      return !var2.hasChanges() ? CompletableFuture.failedFuture(new IllegalArgumentException(dkl)) : this.a(var1, (var2x, var3, var4) -> {
+         this.djW.BE().b(var2x, var3, var4);
+         PlayerInventory var5 = var3.getInventory();
+         if (var2.clearStorage()) {
+            var5.setStorageContents(new ItemStack[36]);
+         }
+
+         if (var2.clearArmor()) {
+            var5.setArmorContents(new ItemStack[4]);
+         }
+
+         for (Entry var7 : var2.storageItems().entrySet()) {
+            var5.setItem((Integer)var7.getKey(), (ItemStack)var7.getValue());
+         }
+
+         if (var2.helmetSet()) {
+            var5.setHelmet(var2.helmet());
+         }
+
+         if (var2.chestplateSet()) {
+            var5.setChestplate(var2.chestplate());
+         }
+
+         if (var2.leggingsSet()) {
+            var5.setLeggings(var2.leggings());
+         }
+
+         if (var2.bootsSet()) {
+            var5.setBoots(var2.boots());
+         }
+
+         if (var2.offHandSet()) {
+            var5.setItemInOffHand(var2.offHand());
+         }
+
+         if (var2.heldHotbarSlot() != null) {
+            var5.setHeldItemSlot(var2.heldHotbarSlot());
+         }
+
+         this.djW.BE().Cn().at(var3);
+         var3.updateInventory();
+         return this.a(var5, var4);
+      });
+   }
+
+   CompletableFuture<PracticeBotInventorySnapshot> ax(UUID var1) {
+      this.Ni();
+      return this.a(var1, (var1x, var2, var3) -> {
+         this.djW.BE().c(var1x, var2, var3);
+         var2.updateInventory();
+         return this.a(var2.getInventory(), var3);
+      });
+   }
+
+   CompletableFuture<Boolean> a(UUID var1, Location var2) {
+      Location var3;
+      try {
+         var3 = an(var2);
+      } catch (RuntimeException var5) {
+         return CompletableFuture.failedFuture(var5);
+      }
+
+      if (!this.dkc.add(var1)) {
+         return CompletableFuture.failedFuture(new IllegalStateException(dkm));
+      } else {
+         CompletableFuture var4 = new CompletableFuture();
+         this.dkb.add(var4);
+         var4.whenComplete((var3x, var4x) -> {
+            this.dkb.remove(var4);
+            this.dkc.remove(var1);
+         });
+         this.<Object>a(var1, (var4x, var5x, var6) -> {
+            if (var4.isDone()) {
+               return null;
+            } else {
+               var4x.NX().cancelNavigation();
+               Location var7 = var6.uc() ? var6.wV() : null;
+               boolean var8 = var6.uc();
+               if (var8) {
+                  var6.y(var3);
+               }
+
+               try {
+                  var5x.teleportAsync(var3).whenComplete((var8x, var9) -> {
+                     try {
+                        this.djW.BD().b(var5x, () -> {
+                           try {
+                              if (var4.isDone()) {
+                                 return;
+                              }
+
+                              if (this.djW.BE().y(var1) != var4x || var4x.jw() != var5x || !var4x.nv() || !var5x.isValid()) {
+                                 var4.completeExceptionally(new IllegalStateException(dkr));
+                                 return;
+                              }
+
+                              if (var9 == null && Boolean.TRUE.equals(var8x)) {
+                                 var5x.setVelocity(new Vector());
+                                 var5x.setFallDistance(0.0F);
+                                 if (var6.uc()) {
+                                    var6.y(var5x.getLocation());
+                                 }
+
+                                 var4.complete(true);
+                              } else {
+                                 if (var8 && var6.uc()) {
+                                    if (var7 == null) {
+                                       var6.wW();
                                     } else {
-                                        completableFuture.complete(false);
+                                       var6.y(var7);
                                     }
-                                } else {
-                                    player.setVelocity(new Vector());
-                                    player.setFallDistance(0.0f);
-                                    if (nM2.uc()) {
-                                        nM2.y(player.getLocation());
-                                    }
-                                    completableFuture.complete(true);
-                                }
-                            }
-                            catch (Throwable throwable2) {
-                                completableFuture.completeExceptionally(throwable2);
-                            }
-                        }, () -> completableFuture.completeExceptionally(new IllegalStateException(dkr)));
-                    }
-                    catch (Throwable throwable2) {
-                        completableFuture.completeExceptionally(throwable2);
-                    }
-                });
-            }
-            catch (Throwable throwable2) {
-                if (bl2 && nM2.uc()) {
-                    if (location2 == null) {
-                        nM2.wW();
-                    } else {
-                        nM2.y(location2);
-                    }
-                }
-                throw throwable2;
-            }
-            return null;
-        }).whenComplete((object, throwable) -> {
-            if (throwable != null) {
-                completableFuture.completeExceptionally((Throwable)throwable);
-            }
-        });
-        return completableFuture.copy();
-    }
+                                 }
 
-    static Location an(Location location) {
-        Location location2 = Objects.requireNonNull(location, dkn).clone();
-        location2.checkFinite();
-        if (location2.getWorld() == null) {
-            throw new IllegalArgumentException(dko);
-        }
-        return location2;
-    }
+                                 if (var9 != null) {
+                                    var4.completeExceptionally(var9);
+                                 } else {
+                                    var4.complete(false);
+                                 }
+                              }
+                           } catch (Throwable var11x) {
+                              var4.completeExceptionally(var11x);
+                           }
+                        }, () -> var4.completeExceptionally(new IllegalStateException(dkr)));
+                     } catch (Throwable var11) {
+                        var4.completeExceptionally(var11);
+                     }
+                  });
+                  return null;
+               } catch (Throwable var10) {
+                  if (var8 && var6.uc()) {
+                     if (var7 == null) {
+                        var6.wW();
+                     } else {
+                        var6.y(var7);
+                     }
+                  }
 
-    private <T> CompletableFuture<T> a(UUID uUID, tv<T> tv2) {
-        Entity entity;
-        Objects.requireNonNull(uUID, dkp);
-        CompletableFuture completableFuture = new CompletableFuture();
-        this.dkb.add(completableFuture);
-        completableFuture.whenComplete((object, throwable) -> this.dkb.remove(completableFuture));
-        if (!this.djW.isEnabled() || !this.djW.Br()) {
-            completableFuture.completeExceptionally(new IllegalStateException(dkq));
-            return completableFuture;
-        }
-        ud ud2 = this.djW.BE().y(uUID);
-        if (ud2 == null || !ud2.nv() || !((entity = ud2.jw()) instanceof Player)) {
-            completableFuture.completeExceptionally(new IllegalStateException(dkr));
-            return completableFuture;
-        }
-        Player player = (Player)entity;
-        try {
-            this.djW.BD().b((Entity)player, () -> {
-                try {
-                    this.Ni();
-                    ud ud3 = this.djW.BE().y(uUID);
-                    if (ud3 != ud2 || !ud2.nv() || ud2.jw() != player || !player.isValid()) {
+                  throw var10;
+               }
+            }
+         }).whenComplete((var1x, var2x) -> {
+            if (var2x != null) {
+               var4.completeExceptionally(var2x);
+            }
+         });
+         return var4.copy();
+      }
+   }
+
+   static Location an(Location var0) {
+      Location var1 = Objects.requireNonNull(var0, dkn).clone();
+      var1.checkFinite();
+      if (var1.getWorld() == null) {
+         throw new IllegalArgumentException(dko);
+      } else {
+         return var1;
+      }
+   }
+
+   private <T> CompletableFuture<T> a(UUID var1, tv<T> var2) {
+      Objects.requireNonNull(var1, dkp);
+      CompletableFuture var3 = new CompletableFuture();
+      this.dkb.add(var3);
+      var3.whenComplete((var2x, var3x) -> this.dkb.remove(var3));
+      if (this.djW.isEnabled() && this.djW.Br()) {
+         ud var4 = this.djW.BE().y(var1);
+         if (var4 != null && var4.nv() && var4.jw() instanceof Player var5) {
+            try {
+               this.djW.BD().b(var5, () -> {
+                  try {
+                     this.Ni();
+                     ud var6 = this.djW.BE().y(var1);
+                     if (var6 != var4 || !var4.nv() || var4.jw() != var5 || !var5.isValid()) {
                         throw new IllegalStateException(dkr);
-                    }
-                    completableFuture.complete(tv2.apply(ud2, player, this.aw(ud2)));
-                }
-                catch (Throwable throwable) {
-                    completableFuture.completeExceptionally(throwable);
-                }
-            }, () -> completableFuture.completeExceptionally(new IllegalStateException(dkr)));
-        }
-        catch (Throwable throwable2) {
-            completableFuture.completeExceptionally(throwable2);
-        }
-        return completableFuture;
-    }
+                     }
 
-    private PracticeBotInventorySnapshot a(PlayerInventory playerInventory, nM nM2) {
-        ItemStack[] itemStackArray = playerInventory.getStorageContents();
-        ArrayList<ItemStack> arrayList = new ArrayList<ItemStack>(36);
-        for (int i2 = 0; i2 < 36; ++i2) {
-            arrayList.add(i2 < itemStackArray.length ? itemStackArray[i2] : null);
-        }
-        return new PracticeBotInventorySnapshot(arrayList, playerInventory.getHelmet(), playerInventory.getChestplate(), playerInventory.getLeggings(), playerInventory.getBoots(), playerInventory.getItemInOffHand(), playerInventory.getHeldItemSlot(), nM2.tU());
-    }
+                     var3.complete(var2.apply(var4, var5, this.aw(var4)));
+                  } catch (Throwable var7x) {
+                     var3.completeExceptionally(var7x);
+                  }
+               }, () -> var3.completeExceptionally(new IllegalStateException(dkr)));
+            } catch (Throwable var7) {
+               var3.completeExceptionally(var7);
+            }
 
-    PracticeBotMetadataValue a(UUID uUID, NamespacedKey namespacedKey) {
-        this.Ni();
-        Map map = this.djY.get(uUID);
-        return map == null ? null : (PracticeBotMetadataValue)map.get(namespacedKey);
-    }
+            return var3;
+         } else {
+            var3.completeExceptionally(new IllegalStateException(dkr));
+            return var3;
+         }
+      } else {
+         var3.completeExceptionally(new IllegalStateException(dkq));
+         return var3;
+      }
+   }
 
-    Map<NamespacedKey, PracticeBotMetadataValue> ay(UUID uUID) {
-        this.Ni();
-        Map map = this.djY.get(uUID);
-        if (map == null || map.isEmpty()) {
-            return Map.of();
-        }
-        return Map.copyOf(map);
-    }
+   private PracticeBotInventorySnapshot a(PlayerInventory var1, nM var2) {
+      ItemStack[] var3 = var1.getStorageContents();
+      ArrayList var4 = new ArrayList(36);
 
-    void a(UUID uUID2, NamespacedKey namespacedKey, PracticeBotMetadataType practiceBotMetadataType, Object object) {
-        this.Nk();
-        this.Ni();
-        this.az(uUID2);
-        Objects.requireNonNull(namespacedKey, dks);
-        Objects.requireNonNull(practiceBotMetadataType, dkt);
-        this.a(practiceBotMetadataType, object);
-        this.djY.computeIfAbsent(uUID2, uUID -> new ConcurrentHashMap()).put(namespacedKey, new PracticeBotMetadataValue(practiceBotMetadataType, object));
-    }
+      for (int var5 = 0; var5 < 36; var5++) {
+         var4.add(var5 < var3.length ? var3[var5] : null);
+      }
 
-    void b(UUID uUID, NamespacedKey namespacedKey) {
-        this.Nk();
-        this.Ni();
-        this.az(uUID);
-        Objects.requireNonNull(namespacedKey, dks);
-        Map map = this.djY.get(uUID);
-        if (map == null) {
-            return;
-        }
-        map.remove(namespacedKey);
-        if (map.isEmpty()) {
-            this.djY.remove(uUID);
-        }
-    }
+      return new PracticeBotInventorySnapshot(
+         var4, var1.getHelmet(), var1.getChestplate(), var1.getLeggings(), var1.getBoots(), var1.getItemInOffHand(), var1.getHeldItemSlot(), var2.tU()
+      );
+   }
 
-    ud az(UUID uUID) {
-        this.Ni();
-        ud ud2 = this.ba(uUID);
-        if (!this.djW.BE().g(ud2)) {
-            throw new IllegalStateException(dku);
-        }
-        return ud2;
-    }
+   PracticeBotMetadataValue a(UUID var1, NamespacedKey var2) {
+      this.Ni();
+      Map var3 = this.djY.get(var1);
+      return var3 == null ? null : (PracticeBotMetadataValue)var3.get(var2);
+   }
 
-    ud ba(UUID uUID) {
-        this.Nk();
-        this.Ni();
-        this.Nm();
-        Objects.requireNonNull(uUID, dkp);
-        ud ud2 = uk.Oa().getByUniqueId(uUID);
-        if (ud2 == null) {
-            throw new IllegalArgumentException("No PracticeBot NPC exists with UUID " + String.valueOf(uUID) + ".");
-        }
-        return ud2;
-    }
+   Map<NamespacedKey, PracticeBotMetadataValue> ay(UUID var1) {
+      this.Ni();
+      Map var2 = this.djY.get(var1);
+      return var2 != null && !var2.isEmpty() ? Map.copyOf(var2) : Map.of();
+   }
 
-    void Nk() {
-        if (!Bukkit.isPrimaryThread()) {
-            throw new IllegalStateException(dkv);
-        }
-    }
+   void a(UUID var1, NamespacedKey var2, PracticeBotMetadataType var3, Object var4) {
+      this.Nk();
+      this.Ni();
+      this.az(var1);
+      Objects.requireNonNull(var2, dks);
+      Objects.requireNonNull(var3, dkt);
+      this.a(var3, var4);
+      this.djY.computeIfAbsent(var1, var0 -> new ConcurrentHashMap<>()).put(var2, new PracticeBotMetadataValue(var3, var4));
+   }
 
-    private List<ud> Nl() {
-        if (!this.djW.Bl()) {
-            return List.of();
-        }
-        if (!this.djW.Br()) {
-            return List.of();
-        }
-        return this.djW.BE().Cp();
-    }
+   void b(UUID var1, NamespacedKey var2) {
+      this.Nk();
+      this.Ni();
+      this.az(var1);
+      Objects.requireNonNull(var2, dks);
+      Map var3 = this.djY.get(var1);
+      if (var3 != null) {
+         var3.remove(var2);
+         if (var3.isEmpty()) {
+            this.djY.remove(var1);
+         }
+      }
+   }
 
-    private boolean au(ud ud2) {
-        return this.djW.BE().h(ud2);
-    }
+   ud az(UUID var1) {
+      this.Ni();
+      ud var2 = this.ba(var1);
+      if (!this.djW.BE().g(var2)) {
+         throw new IllegalStateException(dku);
+      } else {
+         return var2;
+      }
+   }
 
-    private void Nm() {
-        this.Ni();
-        if (!this.djW.Br()) {
-            throw new IllegalStateException(dkw);
-        }
-    }
+   ud ba(UUID var1) {
+      this.Nk();
+      this.Ni();
+      this.Nm();
+      Objects.requireNonNull(var1, dkp);
+      ud var2 = uk.Oa().getByUniqueId(var1);
+      if (var2 == null) {
+         throw new IllegalArgumentException("No PracticeBot NPC exists with UUID " + var1 + ".");
+      } else {
+         return var2;
+      }
+   }
 
-    private PracticeBotHandle av(ud ud2) {
-        if (!this.djW.BE().g(ud2)) {
-            throw new IllegalStateException(dku);
-        }
-        return this.as(ud2);
-    }
+   void Nk() {
+      if (!Bukkit.isPrimaryThread()) {
+         throw new IllegalStateException(dkv);
+      }
+   }
 
-    private nM aw(ud ud2) {
-        nM nM2 = ud2.ah(nM.class);
-        if (nM2 == null) {
-            throw new IllegalStateException(dkx);
-        }
-        return nM2;
-    }
+   private List<ud> Nl() {
+      if (!this.djW.Bl()) {
+         return List.of();
+      } else {
+         return !this.djW.Br() ? List.of() : this.djW.BE().Cp();
+      }
+   }
 
-    private nM ax(ud ud2) {
-        nM nM2 = this.aw(ud2);
-        if (!nM2.us()) {
-            throw new IllegalStateException(dky);
-        }
-        return nM2;
-    }
+   private boolean au(ud var1) {
+      return this.djW.BE().h(var1);
+   }
 
-    private nM ay(ud ud2) {
-        nM nM2 = this.aw(ud2);
-        if (!nM2.ut()) {
-            throw new IllegalStateException(dkz);
-        }
-        return nM2;
-    }
+   private void Nm() {
+      this.Ni();
+      if (!this.djW.Br()) {
+         throw new IllegalStateException(dkw);
+      }
+   }
 
-    private nM az(ud ud2) {
-        nM nM2 = this.aw(ud2);
-        if (!nM2.uu()) {
-            throw new IllegalStateException(dkA);
-        }
-        return nM2;
-    }
+   private PracticeBotHandle av(ud var1) {
+      if (!this.djW.BE().g(var1)) {
+         throw new IllegalStateException(dku);
+      } else {
+         return this.as(var1);
+      }
+   }
 
-    private uH eF(String string) {
-        Objects.requireNonNull(string, dkB);
-        uH uH2 = this.eH(string);
-        if (uH2 == null) {
-            throw new IllegalArgumentException("Unknown PracticeBot template: " + string);
-        }
-        return uH2;
-    }
+   private nM aw(ud var1) {
+      nM var2 = var1.ah(nM.class);
+      if (var2 == null) {
+         throw new IllegalStateException(dkx);
+      } else {
+         return var2;
+      }
+   }
 
-    private BotTemplateView eG(String string) {
-        if (string == null || string.isBlank()) {
-            return null;
-        }
-        uH uH2 = this.eH(string);
-        return tr.b(uH2);
-    }
+   private nM ax(ud var1) {
+      nM var2 = this.aw(var1);
+      if (!var2.us()) {
+         throw new IllegalStateException(dky);
+      } else {
+         return var2;
+      }
+   }
 
-    private uH eH(String string) {
-        uH uH3 = this.djW.BJ().eS(string);
-        if (uH3 != null) {
-            return uH3;
-        }
-        return this.Nj().stream().filter(uH2 -> uH2.jx().equalsIgnoreCase(string) || uH2.iA() != null && uH2.iA().equalsIgnoreCase(string)).findFirst().orElse(null);
-    }
+   private nM ay(ud var1) {
+      nM var2 = this.aw(var1);
+      if (!var2.ut()) {
+         throw new IllegalStateException(dkz);
+      } else {
+         return var2;
+      }
+   }
 
-    private void a(uH uH2, UUID uUID) {
-        uR uR2 = uH2.OI();
-        if (uR2 == uR.REQUIRED && uUID == null) {
-            throw new IllegalArgumentException(dkC);
-        }
-        if ((uR2 == uR.NONE || uR2 == uR.BOT) && uUID != null) {
-            throw new IllegalArgumentException(dkD);
-        }
-        if (uUID != null) {
-            this.bc(uUID);
-        }
-    }
+   private nM az(ud var1) {
+      nM var2 = this.aw(var1);
+      if (!var2.uu()) {
+         throw new IllegalStateException(dkA);
+      } else {
+         return var2;
+      }
+   }
 
-    UUID bb(UUID uUID) {
-        return this.bc(uUID).getUniqueId();
-    }
+   private uH eF(String var1) {
+      Objects.requireNonNull(var1, dkB);
+      uH var2 = this.eH(var1);
+      if (var2 == null) {
+         throw new IllegalArgumentException("Unknown PracticeBot template: " + var1);
+      } else {
+         return var2;
+      }
+   }
 
-    private Player bc(UUID uUID) {
-        Entity entity;
-        Player player = Bukkit.getPlayer((UUID)uUID);
-        if (player == null && (entity = Bukkit.getEntity((UUID)uUID)) instanceof Player) {
-            Player player2;
-            player = player2 = (Player)entity;
-        }
-        if (player == null || !nM.al(player)) {
-            throw new IllegalArgumentException(dkE);
-        }
-        return player;
-    }
+   private BotTemplateView eG(String var1) {
+      if (var1 != null && !var1.isBlank()) {
+         uH var2 = this.eH(var1);
+         return tr.b(var2);
+      } else {
+         return null;
+      }
+   }
 
-    private void ao(Location location) {
-        World world = location.getWorld();
-        if (world == null || Bukkit.getWorld((UUID)world.getUID()) != world) {
-            throw new IllegalArgumentException(dkF);
-        }
-        if (!(Double.isFinite(location.getX()) && Double.isFinite(location.getY()) && Double.isFinite(location.getZ()) && Float.isFinite(location.getYaw()) && Float.isFinite(location.getPitch()))) {
-            throw new IllegalArgumentException(dkG);
-        }
-        if (location.getY() < (double)world.getMinHeight() || location.getY() >= (double)world.getMaxHeight()) {
-            throw new IllegalArgumentException(dkH);
-        }
-        if (!world.getWorldBorder().isInside(location)) {
-            throw new IllegalArgumentException(dkI);
-        }
-    }
+   private uH eH(String var1) {
+      uH var2 = this.djW.BJ().eS(var1);
+      return var2 != null
+         ? var2
+         : this.Nj()
+            .stream()
+            .filter(var1x -> var1x.jx().equalsIgnoreCase(var1) || var1x.iA() != null && var1x.iA().equalsIgnoreCase(var1))
+            .findFirst()
+            .orElse(null);
+   }
 
-    private void a(PracticeBotMetadataType practiceBotMetadataType, Object object) {
-        if (!practiceBotMetadataType.supports(object)) {
-            throw new IllegalArgumentException("Metadata value does not match declared type " + String.valueOf((Object)practiceBotMetadataType) + ".");
-        }
-    }
+   private void a(uH var1, UUID var2) {
+      uR var3 = var1.OI();
+      if (var3 == uR.REQUIRED && var2 == null) {
+         throw new IllegalArgumentException(dkC);
+      } else if ((var3 == uR.NONE || var3 == uR.BOT) && var2 != null) {
+         throw new IllegalArgumentException(dkD);
+      } else {
+         if (var2 != null) {
+            this.bc(var2);
+         }
+      }
+   }
 
-    private PracticeBotRemovalReason c(oi oi2) {
-        if (oi2 == null) {
-            return PracticeBotRemovalReason.UNKNOWN;
-        }
-        return switch (oi2) {
-            default -> throw new MatchException(null, null);
-            case oi.MANUAL -> PracticeBotRemovalReason.MANUAL;
-            case oi.BOT_DEATH -> PracticeBotRemovalReason.BOT_DEATH;
-            case oi.OWNER_QUIT -> PracticeBotRemovalReason.OWNER_QUIT;
-            case oi.OWNER_DEATH -> PracticeBotRemovalReason.OWNER_DEATH;
-            case oi.OWNER_WORLD_CHANGE -> PracticeBotRemovalReason.OWNER_WORLD_CHANGE;
-            case oi.TARGET_QUIT -> PracticeBotRemovalReason.TARGET_QUIT;
-            case oi.TARGET_KILLED -> PracticeBotRemovalReason.TARGET_KILLED;
-            case oi.TEMPLATE_DESPAWN -> PracticeBotRemovalReason.TEMPLATE_DESPAWN;
-            case oi.WORLD_UNLOAD -> PracticeBotRemovalReason.WORLD_UNLOAD;
-            case oi.PLUGIN_DISABLE -> PracticeBotRemovalReason.SHUTDOWN;
-            case oi.STARTUP_CLEANUP -> PracticeBotRemovalReason.CITIZENS_CLEANUP;
-            case oi.REPLACED -> PracticeBotRemovalReason.REPLACED;
-        };
-    }
+   UUID bb(UUID var1) {
+      return this.bc(var1).getUniqueId();
+   }
 
-    static {
-        dkd = nL.h("v2pG/S3e", -1043903463);
-        dke = nL.h("n4FPQg/s6Q7RFRjTYosDWqSwTAI3eGABOu2C0k+Lu/j/Z23XSiEatVM2BCYDy2hg7M9KFFVjNzKwOFk=", 263749261);
-        dkf = nL.h("37bTHtnM", 277478635);
-        dkg = nL.h("eXlfj+eMAQ==", -645546110);
-        dkh = nL.h("sycQ0h7HWay0Y2UEerX7YX73DdY+FVWrs65Fics1lMNAM2EhhkVpRteUjrPAUFXkRVutuANtiQ==", 615373307);
-        dki = nL.h("hQXgXfmF6qM8wsE6nYj1guZrp60hNSVXuHJ1J6r1ASiwdOE=", -1690289996);
-        dkj = nL.h("RGLAFlpran5Jvg2T74+KleWZ7vdRYpeuJVJ1y+HjyIJ+5od+y889ssZXhWXP9qZ1XgYWHMc7VEImdATyUL7d", 456005523);
-        dkk = nL.h("Q5FioXaZ//AzCvFO5OkX6SEz0ZZ7fLt0xM7zq30kEgAg3y66pELGhjm/iGOh", 1701273453);
-        dkl = nL.h("n+AP69pjnOjHEZaAYmCPqnJXCH6FW4lOCLggP5gJMV7aHC+4GfxLbY8klYfw", 1999110875);
-        dkm = nL.h("qxk92I7kRhfFceHujpmCaxdTGaMymcMdgjpjQFxdyzQ0PKC2jGnwYfpVYQ==", 716361671);
-        dkn = nL.h("t0seGJVSUnp2LAE=", -77585076);
-        dko = nL.h("/2aD+IqsE7YHH385iYsVbk0TnCH11cllnxorhAhhHAtO9ybMETSx", 1273298797);
-        dkp = nL.h("hUw/9xTX/Q==", 1939232826);
-        dkq = nL.h("UX8Gi8yXJDOp7hWQmOcGkDZC4Gv1KyRJUA==", -584640114);
-        dkr = nL.h("LBK+6CYkkm6zOhaWFw+LvhIaLNBvCyU2vEvumzD5L281VAcAeA==", -581552302);
-        dks = nL.h("re4A", 753175505);
-        dkt = nL.h("nbj/aA==", 2018951003);
-        dku = nL.h("9gWWi0lX//XA+ENPSxkTgnhqqRAVw801vZW1y+4jClkHqHBXnlnpASy4ZMWFYGfUYYBk5KKr+Q==", 1289640579);
-        dkv = nL.h("QOqY86SHWJA51s5DrS1aQ63G9/1Ed7F3w2mt1S7nnURB7NOfXOYidIbAznrWcw1TlPJTn9VPwkBS", -891414135);
-        dkw = nL.h("pe/tUYqTR31/8Zx4CHkcd4rnNRcMqbqb/X5D1DuTECZNo3UxXxQZnefOrDsvu7gRzwNbvQV8/tpY", 1451867373);
-        dkx = nL.h("I+SkGk5EXBX52IQ724kkA/CARS5LArIPiIVYpVM8LsZqK5PN7fwXGaaYFA==", -670297551);
-        dky = nL.h("mUl7AZT2CUgclhyyMiUPo9kU6Cf1+KwhQaPszbixEb94S8KxuCR2", 1283303977);
-        dkz = nL.h("LaHI5RUa9bNOkxP2Ex3STLTtdlEeaMnpNmrYkbziwkxtI1O3ZeUv", 442241498);
-        dkA = nL.h("qhQNus5ryAGx0AP1saVvWGPQZWKNq5Qf/G2K/ZOWUSRWqgobiPI=", -1625187022);
-        dkB = nL.h("ZWGbXUkLBvNKUsZ2912kYmk=", -1711280030);
-        dkC = nL.h("4hCWkq+0m8zNGX78bkm0se/MhLp5r3U0fugzRo89cyUBW4Ah+qpo5KK4ZRo=", 18871904);
-        dkD = nL.h("Jn2ZCOEw6e0uVJBteK9s3eIMuCCK5XjYDSaoxWMJHDKBzuwyXpDebL/eydkP/Y+FLSIZ6cR4kAw=", -631601395);
-        dkE = nL.h("k7MwMPVQGx5gNzY93GS92UfzcL8xMH7qW/lnPILOBZHm1NOoRGZ6dCgc/DCEUtdf5leLpIkF", 1269961414);
-        dkF = nL.h("/hEaTyDJERj65vH/J6A187Aask2BL7LOvQCAZsqw0+SbMggvCg==", 928645541);
-        dkG = nL.h("UWDMVA1WlM51zM3frgU28UIPBWMIvcxkhlvq7/fqWLEK7GfAX2n3q8i7WK+V5tdOLnYW1NGOo3Vylj5DRUdvTgY=", -269876026);
-        dkH = nL.h("RKb2G1bi6l/4/fEauRzFBqsXJ+H6iKFg8sfiQMjjlARr2dlQJ0Tiv9t3E2RUV2V2WNl4", 1560993680);
-        dkI = nL.h("Z4fsNoLmhHEHt6VjeCJwOw78e/GNSIUP7U9Dx142Dqn0xeel2NkJ2NDN3A==", 328177338);
-        dkJ = nL.h("i3tR5x/VDB02kyaLz5CcLNY83vTp0HCTn/1FKRsIVu3usmce0E5PuckzmccK7mK6jDE8XfaOebU68JV1iqXP41/nC8Ui9w==", 1158284050);
-    }
+   private Player bc(UUID var1) {
+      Player var2 = Bukkit.getPlayer(var1);
+      if (var2 == null && Bukkit.getEntity(var1) instanceof Player var4) {
+         var2 = var4;
+      }
+
+      if (var2 != null && nM.al(var2)) {
+         return var2;
+      } else {
+         throw new IllegalArgumentException(dkE);
+      }
+   }
+
+   private void ao(Location var1) {
+      World var2 = var1.getWorld();
+      if (var2 == null || Bukkit.getWorld(var2.getUID()) != var2) {
+         throw new IllegalArgumentException(dkF);
+      } else if (!Double.isFinite(var1.getX())
+         || !Double.isFinite(var1.getY())
+         || !Double.isFinite(var1.getZ())
+         || !Float.isFinite(var1.getYaw())
+         || !Float.isFinite(var1.getPitch())) {
+         throw new IllegalArgumentException(dkG);
+      } else if (var1.getY() < var2.getMinHeight() || var1.getY() >= var2.getMaxHeight()) {
+         throw new IllegalArgumentException(dkH);
+      } else if (!var2.getWorldBorder().isInside(var1)) {
+         throw new IllegalArgumentException(dkI);
+      }
+   }
+
+   private void a(PracticeBotMetadataType var1, Object var2) {
+      if (!var1.supports(var2)) {
+         throw new IllegalArgumentException("Metadata value does not match declared type " + var1 + ".");
+      }
+   }
+
+   private PracticeBotRemovalReason c(oi var1) {
+      if (var1 == null) {
+         return PracticeBotRemovalReason.UNKNOWN;
+      } else {
+         return switch (var1) {
+            case MANUAL -> PracticeBotRemovalReason.MANUAL;
+            case BOT_DEATH -> PracticeBotRemovalReason.BOT_DEATH;
+            case OWNER_QUIT -> PracticeBotRemovalReason.OWNER_QUIT;
+            case OWNER_DEATH -> PracticeBotRemovalReason.OWNER_DEATH;
+            case OWNER_WORLD_CHANGE -> PracticeBotRemovalReason.OWNER_WORLD_CHANGE;
+            case TARGET_QUIT -> PracticeBotRemovalReason.TARGET_QUIT;
+            case TARGET_KILLED -> PracticeBotRemovalReason.TARGET_KILLED;
+            case TEMPLATE_DESPAWN -> PracticeBotRemovalReason.TEMPLATE_DESPAWN;
+            case WORLD_UNLOAD -> PracticeBotRemovalReason.WORLD_UNLOAD;
+            case PLUGIN_DISABLE -> PracticeBotRemovalReason.SHUTDOWN;
+            case STARTUP_CLEANUP -> PracticeBotRemovalReason.CITIZENS_CLEANUP;
+            case REPLACED -> PracticeBotRemovalReason.REPLACED;
+         };
+      }
+   }
 }
-

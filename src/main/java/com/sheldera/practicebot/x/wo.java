@@ -1,39 +1,26 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
 
-import com.sheldera.practicebot.x.wl;
-
+// $VF: synthetic class
 class wo {
-    static final /* synthetic */ int[] dKA;
+   static {
+      try {
+         dKA[wl.dKs.ordinal()] = 1;
+      } catch (NoSuchFieldError var4) {
+      }
 
-    static {
-        dKA = new int[wl.RS().length];
-        try {
-            wo.dKA[wl.dKs.ordinal()] = 1;
-        }
-        catch (NoSuchFieldError noSuchFieldError) {
-            // empty catch block
-        }
-        try {
-            wo.dKA[wl.dKt.ordinal()] = 2;
-        }
-        catch (NoSuchFieldError noSuchFieldError) {
-            // empty catch block
-        }
-        try {
-            wo.dKA[wl.dKu.ordinal()] = 3;
-        }
-        catch (NoSuchFieldError noSuchFieldError) {
-            // empty catch block
-        }
-        try {
-            wo.dKA[wl.dKv.ordinal()] = 4;
-        }
-        catch (NoSuchFieldError noSuchFieldError) {
-            // empty catch block
-        }
-    }
+      try {
+         dKA[wl.dKt.ordinal()] = 2;
+      } catch (NoSuchFieldError var3) {
+      }
+
+      try {
+         dKA[wl.dKu.ordinal()] = 3;
+      } catch (NoSuchFieldError var2) {
+      }
+
+      try {
+         dKA[wl.dKv.ordinal()] = 4;
+      } catch (NoSuchFieldError var1) {
+      }
+   }
 }
-

@@ -1,124 +1,127 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
 
-import com.sheldera.practicebot.x.aX;
-import com.sheldera.practicebot.x.aY;
-import com.sheldera.practicebot.x.t;
-import com.sheldera.practicebot.x.y;
-
 public class aZ<T> {
-    private static final long hD = Long.MAX_VALUE;
-    private final int hE;
-    private boolean eL;
-    private long eV = -1L;
-    private aY hF;
-    private int eX;
-    private int eZ;
-    private int fa = 0;
-    private int fb;
-    private final long[] hG;
-    private y fd;
-    private final long hH;
+   private static final long hD = Long.MAX_VALUE;
+   private final int hE;
+   private boolean eL;
+   private long eV = -1L;
+   private aY hF;
+   private int eX;
+   private int eZ;
+   private int fa = 0;
+   private int fb;
+   private final long[] hG;
+   private y fd;
+   private final long hH;
 
-    public aZ(int n2, long[] lArray) {
-        this.hE = n2;
-        this.hH = (1L << n2) - 1L;
-        this.hG = lArray;
-    }
+   public aZ(int var1, long[] var2) {
+      this.hE = var1;
+      this.hH = (1L << var1) - 1L;
+      this.hG = var2;
+   }
 
-    private void a(aY aY2, y y2) {
-        this.eV = -1L;
-        this.fa = 0;
-        this.fd = y2;
-        this.hF = aY2;
-        this.eL = aY2.bE();
-        this.eZ = aY2.bG();
-        this.eX = aY2.bJ();
-        this.fb = aY.bm(this.hE) + this.hE * aY2.cP();
-    }
+   private void a(aY var1, y var2) {
+      this.eV = -1L;
+      this.fa = 0;
+      this.fd = var2;
+      this.hF = var1;
+      this.eL = var1.bE();
+      this.eZ = var1.bG();
+      this.eX = var1.bJ();
+      this.fb = aY.bm(this.hE) + this.hE * var1.cP();
+   }
 
-    boolean i(t<T> t2) {
-        this.j(t2);
-        return this.eV != Long.MAX_VALUE;
-    }
+   boolean i(t<T> var1) {
+      this.j(var1);
+      return this.eV != Long.MAX_VALUE;
+   }
 
-    private boolean a(int n2, long l2, t<T> t2) {
-        long[] lArray = t2.ae();
-        Object object = this.hF.a(n2, l2, this.hG, lArray);
-        if (object == null) {
+   private boolean a(int var1, long var2, t<T> var4) {
+      long[] var5 = var4.ae();
+      Object var6 = this.hF.a(var1, var2, this.hG, var5);
+      if (var6 == null) {
+         return false;
+      } else {
+         if (var6 instanceof aY) {
+            var4.i(var6);
+         } else {
+            if (this.fd != null && !this.fd.j(var5)) {
+               return false;
+            }
+
+            var4.h(var6);
+         }
+
+         this.eV = var2;
+         return true;
+      }
+   }
+
+   private boolean a(long var1, long[] var3, Object var4, t<T> var5) {
+      if (var4 instanceof aY) {
+         aY var6 = (aY)var4;
+         if (this.fd != null && !this.fd.a(var6.cP() + 1, var3)) {
             return false;
-        }
-        if (object instanceof aY) {
-            t2.i(object);
-        } else {
-            if (this.fd != null && !this.fd.j(lArray)) {
-                return false;
-            }
-            t2.h(object);
-        }
-        this.eV = l2;
-        return true;
-    }
+         }
 
-    private boolean a(long l2, long[] lArray, Object object, t<T> t2) {
-        if (object instanceof aY) {
-            aY aY2 = (aY)object;
-            if (this.fd != null && !this.fd.a(aY2.cP() + 1, lArray)) {
-                return false;
-            }
-            System.arraycopy(lArray, 0, this.hG, 0, lArray.length);
-            t2.i(aY2);
-        } else {
-            if (this.fd != null && !this.fd.j(lArray)) {
-                return false;
-            }
-            System.arraycopy(lArray, 0, t2.ae(), 0, lArray.length);
-            t2.h(object);
-        }
-        return true;
-    }
+         System.arraycopy(var3, 0, this.hG, 0, var3.length);
+         var5.i(var6);
+      } else {
+         if (this.fd != null && !this.fd.j(var3)) {
+            return false;
+         }
 
-    private void j(t<T> t2) {
-        if (this.eL) {
-            this.k(t2);
-        } else {
-            this.l(t2);
-        }
-    }
+         System.arraycopy(var3, 0, var5.ae(), 0, var3.length);
+         var5.h(var4);
+      }
 
-    private void k(t<T> t2) {
-        long l2 = this.eV;
-        do {
-            if (++l2 <= this.hH) continue;
+      return true;
+   }
+
+   private void j(t<T> var1) {
+      if (this.eL) {
+         this.k(var1);
+      } else {
+         this.l(var1);
+      }
+   }
+
+   private void k(t<T> var1) {
+      long var2 = this.eV;
+
+      do {
+         if (++var2 > this.hH) {
             this.eV = Long.MAX_VALUE;
             break;
-        } while (!this.a((int)l2, l2, t2));
-    }
+         }
+      } while (!this.a((int)var2, var2, var1));
+   }
 
-    private void l(t<T> t2) {
-        long l2;
-        do {
-            if (++this.fa > this.eZ) {
-                this.eV = Long.MAX_VALUE;
-                break;
+   private void l(t<T> var1) {
+      while (true) {
+         if (++this.fa > this.eZ) {
+            this.eV = Long.MAX_VALUE;
+         } else {
+            long var2 = aX.g(this.hF.cQ(), this.eX, aY.bm(this.hE));
+            this.eX = this.eX + this.fb;
+            if (!this.a(this.fa - 1, var2, var1)) {
+               continue;
             }
-            l2 = aX.g(this.hF.cQ(), this.eX, aY.bm(this.hE));
-            this.eX += this.fb;
-        } while (!this.a(this.fa - 1, l2, t2));
-    }
+         }
 
-    void b(aY aY2, y y2) {
-        this.a(aY2, y2);
-    }
+         return;
+      }
+   }
 
-    long[] cR() {
-        return this.hG;
-    }
+   void b(aY var1, y var2) {
+      this.a(var1, var2);
+   }
 
-    void t(long[] lArray) {
-        System.arraycopy(lArray, 0, this.hG, 0, this.hG.length);
-    }
+   long[] cR() {
+      return this.hG;
+   }
+
+   void t(long[] var1) {
+      System.arraycopy(var1, 0, this.hG, 0, this.hG.length);
+   }
 }
-

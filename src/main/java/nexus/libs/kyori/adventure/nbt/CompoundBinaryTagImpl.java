@@ -1,11 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.Debug$Renderer
- *  org.jetbrains.annotations.NotNull
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.kyori.adventure.nbt;
 
 import java.util.Collections;
@@ -14,273 +6,217 @@ import java.util.Iterator;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
+import java.util.Map.Entry;
 import java.util.function.Consumer;
 import java.util.stream.Stream;
-import nexus.libs.kyori.adventure.nbt.AbstractBinaryTag;
-import nexus.libs.kyori.adventure.nbt.BinaryTag;
-import nexus.libs.kyori.adventure.nbt.BinaryTagType;
-import nexus.libs.kyori.adventure.nbt.BinaryTagTypes;
-import nexus.libs.kyori.adventure.nbt.ByteArrayBinaryTag;
-import nexus.libs.kyori.adventure.nbt.CompoundBinaryTag;
-import nexus.libs.kyori.adventure.nbt.IntArrayBinaryTag;
-import nexus.libs.kyori.adventure.nbt.ListBinaryTag;
-import nexus.libs.kyori.adventure.nbt.LongArrayBinaryTag;
-import nexus.libs.kyori.adventure.nbt.NumberBinaryTag;
-import nexus.libs.kyori.adventure.nbt.StringBinaryTag;
 import nexus.libs.kyori.examination.ExaminableProperty;
-import org.jetbrains.annotations.Debug;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import org.jetbrains.annotations.Debug.Renderer;
 
-@Debug.Renderer(text="\"CompoundBinaryTag[length=\" + this.tags.size() + \"]\"", childrenArray="this.tags.entrySet().toArray()", hasChildren="!this.tags.isEmpty()")
-final class CompoundBinaryTagImpl
-extends AbstractBinaryTag
-implements CompoundBinaryTag {
-    static final CompoundBinaryTag EMPTY = new CompoundBinaryTagImpl(Collections.emptyMap());
-    private final Map<String, BinaryTag> tags;
-    private final int hashCode;
+@Renderer(
+   text = "\"CompoundBinaryTag[length=\" + this.tags.size() + \"]\"",
+   childrenArray = "this.tags.entrySet().toArray()",
+   hasChildren = "!this.tags.isEmpty()"
+)
+final class CompoundBinaryTagImpl extends AbstractBinaryTag implements CompoundBinaryTag {
+   static final CompoundBinaryTag EMPTY = new CompoundBinaryTagImpl(Collections.emptyMap());
+   private final Map<String, BinaryTag> tags;
+   private final int hashCode;
 
-    CompoundBinaryTagImpl(Map<String, BinaryTag> map) {
-        this.tags = Collections.unmodifiableMap(map);
-        this.hashCode = map.hashCode();
-    }
+   CompoundBinaryTagImpl(Map<String, BinaryTag> var1) {
+      this.tags = Collections.unmodifiableMap(var1);
+      this.hashCode = var1.hashCode();
+   }
 
-    @Override
-    public boolean contains(@NotNull String string) {
-        return this.tags.containsKey(string);
-    }
+   @Override
+   public boolean contains(@NotNull String var1) {
+      return this.tags.containsKey(var1);
+   }
 
-    @Override
-    public boolean contains(@NotNull String string, @NotNull BinaryTagType<?> binaryTagType) {
-        BinaryTag binaryTag = this.tags.get(Objects.requireNonNull(string, "key"));
-        return binaryTag != null && Objects.requireNonNull(binaryTagType, "type").test(binaryTag.type());
-    }
+   @Override
+   public boolean contains(@NotNull String var1, @NotNull BinaryTagType<?> var2) {
+      BinaryTag var3 = this.tags.get(Objects.requireNonNull(var1, "key"));
+      return var3 != null && Objects.requireNonNull(var2, "type").test(var3.type());
+   }
 
-    @Override
-    @NotNull
-    public Set<String> keySet() {
-        return Collections.unmodifiableSet(this.tags.keySet());
-    }
+   @NotNull
+   @Override
+   public Set<String> keySet() {
+      return Collections.unmodifiableSet(this.tags.keySet());
+   }
 
-    @Override
-    @Nullable
-    public BinaryTag get(String string) {
-        return this.tags.get(string);
-    }
+   @Nullable
+   @Override
+   public BinaryTag get(String var1) {
+      return this.tags.get(var1);
+   }
 
-    @Override
-    public int size() {
-        return this.tags.size();
-    }
+   @Override
+   public int size() {
+      return this.tags.size();
+   }
 
-    @Override
-    public boolean isEmpty() {
-        return this.tags.isEmpty();
-    }
+   @Override
+   public boolean isEmpty() {
+      return this.tags.isEmpty();
+   }
 
-    @Override
-    @NotNull
-    public CompoundBinaryTag put(@NotNull String string, @NotNull BinaryTag binaryTag) {
-        return this.edit(map -> map.put(string, binaryTag));
-    }
+   @NotNull
+   public CompoundBinaryTag put(@NotNull String var1, @NotNull BinaryTag var2) {
+      return this.edit(var2x -> var2x.put(var1, var2));
+   }
 
-    @Override
-    @NotNull
-    public CompoundBinaryTag put(@NotNull CompoundBinaryTag compoundBinaryTag) {
-        return this.edit(map -> {
-            for (String string : compoundBinaryTag.keySet()) {
-                map.put(string, compoundBinaryTag.get(string));
-            }
-        });
-    }
+   @NotNull
+   public CompoundBinaryTag put(@NotNull CompoundBinaryTag var1) {
+      return this.edit(var1x -> {
+         for (String var3 : var1.keySet()) {
+            var1x.put(var3, var1.get(var3));
+         }
+      });
+   }
 
-    @Override
-    @NotNull
-    public CompoundBinaryTag put(@NotNull Map<String, ? extends BinaryTag> map) {
-        return this.edit(map2 -> map2.putAll(map));
-    }
+   @NotNull
+   public CompoundBinaryTag put(@NotNull Map<String, ? extends BinaryTag> var1) {
+      return this.edit(var1x -> var1x.putAll(var1));
+   }
 
-    @Override
-    @NotNull
-    public CompoundBinaryTag remove(@NotNull String string, @Nullable Consumer<? super BinaryTag> consumer) {
-        if (!this.tags.containsKey(string)) {
-            return this;
-        }
-        return this.edit(map -> {
-            BinaryTag binaryTag = (BinaryTag)map.remove(string);
-            if (consumer != null) {
-                consumer.accept(binaryTag);
-            }
-        });
-    }
+   @NotNull
+   public CompoundBinaryTag remove(@NotNull String var1, @Nullable Consumer<? super BinaryTag> var2) {
+      return (CompoundBinaryTag)(!this.tags.containsKey(var1) ? this : this.edit(var2x -> {
+         BinaryTag var3 = var2x.remove(var1);
+         if (var2 != null) {
+            var2.accept(var3);
+         }
+      }));
+   }
 
-    @Override
-    public byte getByte(@NotNull String string, byte by2) {
-        if (this.contains(string, BinaryTagTypes.BYTE)) {
-            return ((NumberBinaryTag)this.tags.get(string)).byteValue();
-        }
-        return by2;
-    }
+   @Override
+   public byte getByte(@NotNull String var1, byte var2) {
+      return this.contains(var1, BinaryTagTypes.BYTE) ? ((NumberBinaryTag)this.tags.get(var1)).byteValue() : var2;
+   }
 
-    @Override
-    public short getShort(@NotNull String string, short s2) {
-        if (this.contains(string, BinaryTagTypes.SHORT)) {
-            return ((NumberBinaryTag)this.tags.get(string)).shortValue();
-        }
-        return s2;
-    }
+   @Override
+   public short getShort(@NotNull String var1, short var2) {
+      return this.contains(var1, BinaryTagTypes.SHORT) ? ((NumberBinaryTag)this.tags.get(var1)).shortValue() : var2;
+   }
 
-    @Override
-    public int getInt(@NotNull String string, int n2) {
-        if (this.contains(string, BinaryTagTypes.INT)) {
-            return ((NumberBinaryTag)this.tags.get(string)).intValue();
-        }
-        return n2;
-    }
+   @Override
+   public int getInt(@NotNull String var1, int var2) {
+      return this.contains(var1, BinaryTagTypes.INT) ? ((NumberBinaryTag)this.tags.get(var1)).intValue() : var2;
+   }
 
-    @Override
-    public long getLong(@NotNull String string, long l2) {
-        if (this.contains(string, BinaryTagTypes.LONG)) {
-            return ((NumberBinaryTag)this.tags.get(string)).longValue();
-        }
-        return l2;
-    }
+   @Override
+   public long getLong(@NotNull String var1, long var2) {
+      return this.contains(var1, BinaryTagTypes.LONG) ? ((NumberBinaryTag)this.tags.get(var1)).longValue() : var2;
+   }
 
-    @Override
-    public float getFloat(@NotNull String string, float f2) {
-        if (this.contains(string, BinaryTagTypes.FLOAT)) {
-            return ((NumberBinaryTag)this.tags.get(string)).floatValue();
-        }
-        return f2;
-    }
+   @Override
+   public float getFloat(@NotNull String var1, float var2) {
+      return this.contains(var1, BinaryTagTypes.FLOAT) ? ((NumberBinaryTag)this.tags.get(var1)).floatValue() : var2;
+   }
 
-    @Override
-    public double getDouble(@NotNull String string, double d2) {
-        if (this.contains(string, BinaryTagTypes.DOUBLE)) {
-            return ((NumberBinaryTag)this.tags.get(string)).doubleValue();
-        }
-        return d2;
-    }
+   @Override
+   public double getDouble(@NotNull String var1, double var2) {
+      return this.contains(var1, BinaryTagTypes.DOUBLE) ? ((NumberBinaryTag)this.tags.get(var1)).doubleValue() : var2;
+   }
 
-    @Override
-    public byte[] getByteArray(@NotNull String string) {
-        if (this.contains(string, BinaryTagTypes.BYTE_ARRAY)) {
-            return ((ByteArrayBinaryTag)this.tags.get(string)).value();
-        }
-        return new byte[0];
-    }
+   @Override
+   public byte[] getByteArray(@NotNull String var1) {
+      return this.contains(var1, BinaryTagTypes.BYTE_ARRAY) ? ((ByteArrayBinaryTag)this.tags.get(var1)).value() : new byte[0];
+   }
 
-    @Override
-    public byte[] getByteArray(@NotNull String string, byte[] byArray) {
-        if (this.contains(string, BinaryTagTypes.BYTE_ARRAY)) {
-            return ((ByteArrayBinaryTag)this.tags.get(string)).value();
-        }
-        return byArray;
-    }
+   @Override
+   public byte[] getByteArray(@NotNull String var1, byte[] var2) {
+      return this.contains(var1, BinaryTagTypes.BYTE_ARRAY) ? ((ByteArrayBinaryTag)this.tags.get(var1)).value() : var2;
+   }
 
-    @Override
-    @NotNull
-    public String getString(@NotNull String string, @NotNull String string2) {
-        if (this.contains(string, BinaryTagTypes.STRING)) {
-            return ((StringBinaryTag)this.tags.get(string)).value();
-        }
-        return string2;
-    }
+   @NotNull
+   @Override
+   public String getString(@NotNull String var1, @NotNull String var2) {
+      return this.contains(var1, BinaryTagTypes.STRING) ? ((StringBinaryTag)this.tags.get(var1)).value() : var2;
+   }
 
-    @Override
-    @NotNull
-    public ListBinaryTag getList(@NotNull String string, @NotNull ListBinaryTag listBinaryTag) {
-        if (this.contains(string, BinaryTagTypes.LIST)) {
-            return (ListBinaryTag)this.tags.get(string);
-        }
-        return listBinaryTag;
-    }
+   @NotNull
+   @Override
+   public ListBinaryTag getList(@NotNull String var1, @NotNull ListBinaryTag var2) {
+      return this.contains(var1, BinaryTagTypes.LIST) ? (ListBinaryTag)this.tags.get(var1) : var2;
+   }
 
-    @Override
-    @NotNull
-    public ListBinaryTag getList(@NotNull String string, @NotNull BinaryTagType<? extends BinaryTag> binaryTagType, @NotNull ListBinaryTag listBinaryTag) {
-        ListBinaryTag listBinaryTag2;
-        if (this.contains(string, BinaryTagTypes.LIST) && binaryTagType.test((listBinaryTag2 = (ListBinaryTag)this.tags.get(string)).elementType())) {
-            return listBinaryTag2;
-        }
-        return listBinaryTag;
-    }
+   @NotNull
+   @Override
+   public ListBinaryTag getList(@NotNull String var1, @NotNull BinaryTagType<? extends BinaryTag> var2, @NotNull ListBinaryTag var3) {
+      if (this.contains(var1, BinaryTagTypes.LIST)) {
+         ListBinaryTag var4 = (ListBinaryTag)this.tags.get(var1);
+         if (var2.test(var4.elementType())) {
+            return var4;
+         }
+      }
 
-    @Override
-    @NotNull
-    public CompoundBinaryTag getCompound(@NotNull String string, @NotNull CompoundBinaryTag compoundBinaryTag) {
-        if (this.contains(string, BinaryTagTypes.COMPOUND)) {
-            return (CompoundBinaryTag)this.tags.get(string);
-        }
-        return compoundBinaryTag;
-    }
+      return var3;
+   }
 
-    @Override
-    public int[] getIntArray(@NotNull String string) {
-        if (this.contains(string, BinaryTagTypes.INT_ARRAY)) {
-            return ((IntArrayBinaryTag)this.tags.get(string)).value();
-        }
-        return new int[0];
-    }
+   @NotNull
+   @Override
+   public CompoundBinaryTag getCompound(@NotNull String var1, @NotNull CompoundBinaryTag var2) {
+      return this.contains(var1, BinaryTagTypes.COMPOUND) ? (CompoundBinaryTag)this.tags.get(var1) : var2;
+   }
 
-    @Override
-    public int[] getIntArray(@NotNull String string, int[] nArray) {
-        if (this.contains(string, BinaryTagTypes.INT_ARRAY)) {
-            return ((IntArrayBinaryTag)this.tags.get(string)).value();
-        }
-        return nArray;
-    }
+   @Override
+   public int[] getIntArray(@NotNull String var1) {
+      return this.contains(var1, BinaryTagTypes.INT_ARRAY) ? ((IntArrayBinaryTag)this.tags.get(var1)).value() : new int[0];
+   }
 
-    @Override
-    public long[] getLongArray(@NotNull String string) {
-        if (this.contains(string, BinaryTagTypes.LONG_ARRAY)) {
-            return ((LongArrayBinaryTag)this.tags.get(string)).value();
-        }
-        return new long[0];
-    }
+   @Override
+   public int[] getIntArray(@NotNull String var1, int[] var2) {
+      return this.contains(var1, BinaryTagTypes.INT_ARRAY) ? ((IntArrayBinaryTag)this.tags.get(var1)).value() : var2;
+   }
 
-    @Override
-    public long[] getLongArray(@NotNull String string, long[] lArray) {
-        if (this.contains(string, BinaryTagTypes.LONG_ARRAY)) {
-            return ((LongArrayBinaryTag)this.tags.get(string)).value();
-        }
-        return lArray;
-    }
+   @Override
+   public long[] getLongArray(@NotNull String var1) {
+      return this.contains(var1, BinaryTagTypes.LONG_ARRAY) ? ((LongArrayBinaryTag)this.tags.get(var1)).value() : new long[0];
+   }
 
-    @Override
-    public Stream<Map.Entry<String, ? extends BinaryTag>> stream() {
-        return this.tags.entrySet().stream();
-    }
+   @Override
+   public long[] getLongArray(@NotNull String var1, long[] var2) {
+      return this.contains(var1, BinaryTagTypes.LONG_ARRAY) ? ((LongArrayBinaryTag)this.tags.get(var1)).value() : var2;
+   }
 
-    private CompoundBinaryTag edit(Consumer<Map<String, BinaryTag>> consumer) {
-        HashMap<String, BinaryTag> hashMap = new HashMap<String, BinaryTag>(this.tags);
-        consumer.accept(hashMap);
-        return new CompoundBinaryTagImpl(new HashMap<String, BinaryTag>(hashMap));
-    }
+   @Override
+   public Stream<Entry<String, ? extends BinaryTag>> stream() {
+      return this.tags.entrySet().stream();
+   }
 
-    public boolean equals(Object object) {
-        return this == object || object instanceof CompoundBinaryTagImpl && this.tags.equals(((CompoundBinaryTagImpl)object).tags);
-    }
+   private CompoundBinaryTag edit(Consumer<Map<String, BinaryTag>> var1) {
+      HashMap var2 = new HashMap<>(this.tags);
+      var1.accept(var2);
+      return new CompoundBinaryTagImpl(new HashMap<>(var2));
+   }
 
-    public int hashCode() {
-        return this.hashCode;
-    }
+   @Override
+   public boolean equals(Object var1) {
+      return this == var1 || var1 instanceof CompoundBinaryTagImpl && this.tags.equals(((CompoundBinaryTagImpl)var1).tags);
+   }
 
-    @Override
-    @NotNull
-    public Stream<? extends ExaminableProperty> examinableProperties() {
-        return Stream.of(ExaminableProperty.of("tags", this.tags));
-    }
+   @Override
+   public int hashCode() {
+      return this.hashCode;
+   }
 
-    @Override
-    @NotNull
-    public Iterator<Map.Entry<String, ? extends BinaryTag>> iterator() {
-        return this.tags.entrySet().iterator();
-    }
+   @NotNull
+   @Override
+   public Stream<? extends ExaminableProperty> examinableProperties() {
+      return Stream.of(ExaminableProperty.of("tags", this.tags));
+   }
 
-    @Override
-    public void forEach(@NotNull Consumer<? super Map.Entry<String, ? extends BinaryTag>> consumer) {
-        this.tags.entrySet().forEach(Objects.requireNonNull(consumer, "action"));
-    }
+   @NotNull
+   @Override
+   public Iterator<Entry<String, ? extends BinaryTag>> iterator() {
+      return this.tags.entrySet().iterator();
+   }
+
+   @Override
+   public void forEach(@NotNull Consumer<? super Entry<String, ? extends BinaryTag>> var1) {
+      this.tags.entrySet().forEach(Objects.requireNonNull(var1, "action"));
+   }
 }
-

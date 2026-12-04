@@ -1,239 +1,217 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
 
-import com.sheldera.practicebot.x.ac;
-import com.sheldera.practicebot.x.bo;
-import com.sheldera.practicebot.x.bp;
-import com.sheldera.practicebot.x.bq;
-import com.sheldera.practicebot.x.br;
-import com.sheldera.practicebot.x.bs;
-import com.sheldera.practicebot.x.h1;
-import com.sheldera.practicebot.x.i0;
-import com.sheldera.practicebot.x.k;
-import com.sheldera.practicebot.x.q;
-import com.sheldera.practicebot.x.s;
-import com.sheldera.practicebot.x.y;
-import com.sheldera.practicebot.x.z1;
 import java.util.Arrays;
-import java.util.Iterator;
 import java.util.List;
 import java.util.function.BiFunction;
 
-public class bm<T>
-implements Iterable<T> {
-    private final int aG;
-    private final ac<T> aH;
-    private final h1 aI;
-    private final q aJ;
-    private final double[] aK;
-    private final double[] aL;
+public class bm<T> implements Iterable<T> {
+   private final int aG;
+   private final ac<T> aH;
+   private final h1 aI;
+   private final q aJ;
+   private final double[] aK;
+   private final double[] aL;
 
-    protected bm(int n2) {
-        this(ac.d(n2 * 2));
-    }
+   protected bm(int var1) {
+      this(ac.d(var1 * 2));
+   }
 
-    public bm(ac<T> ac2) {
-        this(ac2, new i0(ac2.bn()));
-    }
+   public bm(ac<T> var1) {
+      this(var1, new i0(var1.bn()));
+   }
 
-    public bm(ac<T> ac2, h1 h12) {
-        this.aG = ac2.bn() / 2;
-        if (this.aG * 2 != ac2.bn()) {
-            throw new IllegalArgumentException("The backing tree's DIM must be a multiple of 2");
-        }
-        this.aH = ac2;
-        this.aI = h12;
-        this.aJ = new s(h12, this.aG);
-        this.aK = new double[this.aG];
-        Arrays.fill(this.aK, Double.NEGATIVE_INFINITY);
-        this.aL = new double[this.aG];
-        Arrays.fill(this.aL, Double.POSITIVE_INFINITY);
-    }
+   public bm(ac<T> var1, h1 var2) {
+      this.aG = var1.bn() / 2;
+      if (this.aG * 2 != var1.bn()) {
+         throw new IllegalArgumentException("The backing tree's DIM must be a multiple of 2");
+      } else {
+         this.aH = var1;
+         this.aI = var2;
+         this.aJ = new s(var2, this.aG);
+         this.aK = new double[this.aG];
+         Arrays.fill(this.aK, Double.NEGATIVE_INFINITY);
+         this.aL = new double[this.aG];
+         Arrays.fill(this.aL, Double.POSITIVE_INFINITY);
+      }
+   }
 
-    public static <T> bm<T> d(ac<T> ac2) {
-        return new bm<T>(ac2, new i0(ac2.bn()));
-    }
+   public static <T> bm<T> d(ac<T> var0) {
+      return new bm<>(var0, new i0(var0.bn()));
+   }
 
-    public static <T> bm<T> o(int n2) {
-        return new bm<T>(n2);
-    }
+   public static <T> bm<T> o(int var0) {
+      return new bm<>(var0);
+   }
 
-    public static <T> bm<T> a(int n2, h1 h12) {
-        return new bm(ac.d(n2 * 2), h12);
-    }
+   public static <T> bm<T> a(int var0, h1 var1) {
+      return new bm<>(ac.d(var0 * 2), var1);
+   }
 
-    public T a(double[] dArray, double[] dArray2, T t2) {
-        long[] lArray = new long[dArray.length * 2];
-        this.aI.a(dArray, dArray2, lArray);
-        return this.aH.a(lArray, t2);
-    }
+   public T a(double[] var1, double[] var2, T var3) {
+      long[] var4 = new long[var1.length * 2];
+      this.aI.a(var1, var2, var4);
+      return this.aH.a(var4, (T)var3);
+   }
 
-    public T g(double[] dArray, double[] dArray2) {
-        long[] lArray = new long[dArray.length * 2];
-        this.aI.a(dArray, dArray2, lArray);
-        return this.aH.e(lArray);
-    }
+   public T g(double[] var1, double[] var2) {
+      long[] var3 = new long[var1.length * 2];
+      this.aI.a(var1, var2, var3);
+      return this.aH.e(var3);
+   }
 
-    public boolean h(double[] dArray, double[] dArray2) {
-        long[] lArray = new long[dArray.length * 2];
-        this.aI.a(dArray, dArray2, lArray);
-        return this.aH.c(lArray);
-    }
+   public boolean h(double[] var1, double[] var2) {
+      long[] var3 = new long[var1.length * 2];
+      this.aI.a(var1, var2, var3);
+      return this.aH.c(var3);
+   }
 
-    public T a(bo<T> bo2) {
-        return this.a(bo2.u1(), bo2.v0(), bo2.value());
-    }
+   public T a(bo<T> var1) {
+      return this.a(var1.u1(), var1.v0(), (T)var1.value());
+   }
 
-    public T b(bo<T> bo2) {
-        return this.g(bo2.u1(), bo2.v0());
-    }
+   public T b(bo<T> var1) {
+      return this.g(var1.u1(), var1.v0());
+   }
 
-    public boolean c(bo<T> bo2) {
-        return this.h(bo2.u1(), bo2.v0());
-    }
+   public boolean c(bo<T> var1) {
+      return this.h(var1.u1(), var1.v0());
+   }
 
-    public br<T> d(bo<T> bo2) {
-        return this.i(bo2.u1(), bo2.v0());
-    }
+   public br<T> d(bo<T> var1) {
+      return this.i(var1.u1(), var1.v0());
+   }
 
-    public br<T> e(bo<T> bo2) {
-        return this.j(bo2.u1(), bo2.v0());
-    }
+   public br<T> e(bo<T> var1) {
+      return this.j(var1.u1(), var1.v0());
+   }
 
-    public br<T> i(double[] dArray, double[] dArray2) {
-        long[] lArray = new long[dArray.length << 1];
-        long[] lArray2 = new long[dArray.length << 1];
-        this.aI.a(dArray, dArray, lArray2);
-        this.aI.a(dArray2, dArray2, lArray);
-        return new br(this.aH.c(lArray2, lArray), this.aG, this.aI, false);
-    }
+   public br<T> i(double[] var1, double[] var2) {
+      long[] var3 = new long[var1.length << 1];
+      long[] var4 = new long[var1.length << 1];
+      this.aI.a(var1, var1, var4);
+      this.aI.a(var2, var2, var3);
+      return new br<>(this.aH.c(var4, var3), this.aG, this.aI, false);
+   }
 
-    public br<T> j(double[] dArray, double[] dArray2) {
-        long[] lArray = new long[dArray.length << 1];
-        long[] lArray2 = new long[dArray.length << 1];
-        this.aI.a(this.aK, dArray, lArray2);
-        this.aI.a(dArray2, this.aL, lArray);
-        return new br(this.aH.c(lArray2, lArray), this.aG, this.aI, true);
-    }
+   public br<T> j(double[] var1, double[] var2) {
+      long[] var3 = new long[var1.length << 1];
+      long[] var4 = new long[var1.length << 1];
+      this.aI.a(this.aK, var1, var4);
+      this.aI.a(var2, this.aL, var3);
+      return new br<>(this.aH.c(var4, var3), this.aG, this.aI, true);
+   }
 
-    public bq<T> a(int n2, q q2, double ... dArray) {
-        long[] lArray = new long[2 * this.aG];
-        this.aI.a(dArray, dArray, lArray);
-        q q3 = q2 == null ? this.aJ : q2;
-        return new bq<T>(this.aH.a(n2, (k)q3, null, lArray), this.aG, this.aI);
-    }
+   public bq<T> a(int var1, q var2, double... var3) {
+      long[] var4 = new long[2 * this.aG];
+      this.aI.a(var3, var3, var4);
+      q var5 = var2 == null ? this.aJ : var2;
+      return new bq<>(this.aH.a(var1, var5, null, var4), this.aG, this.aI);
+   }
 
-    public bp<T> t0() {
-        return new bp(this.aH.bm(), this.aG, this.aI);
-    }
+   public bp<T> t0() {
+      return new bp<>(this.aH.bm(), this.aG, this.aI);
+   }
 
-    public T a(double[] dArray, double[] dArray2, double[] dArray3, double[] dArray4) {
-        long[] lArray = new long[dArray.length << 1];
-        long[] lArray2 = new long[dArray.length << 1];
-        this.aI.a(dArray, dArray2, lArray);
-        this.aI.a(dArray3, dArray4, lArray2);
-        return (T)this.aH.d(lArray, lArray2);
-    }
+   public T a(double[] var1, double[] var2, double[] var3, double[] var4) {
+      long[] var5 = new long[var1.length << 1];
+      long[] var6 = new long[var1.length << 1];
+      this.aI.a(var1, var2, var5);
+      this.aI.a(var3, var4, var6);
+      return this.aH.d(var5, var6);
+   }
 
-    public List<bo<T>> k(double[] dArray, double[] dArray2) {
-        return this.b(dArray, dArray2, Integer.MAX_VALUE, null, t2 -> {
-            double[] dArray2 = new double[dArray.length];
-            double[] dArray3 = new double[dArray.length];
-            this.aI.a(t2.ae(), dArray2, dArray3);
-            return new bo(dArray2, dArray3, t2.ag());
-        });
-    }
+   public List<bo<T>> k(double[] var1, double[] var2) {
+      return this.b(var1, var2, Integer.MAX_VALUE, null, var2x -> {
+         double[] var3 = new double[var1.length];
+         double[] var4 = new double[var1.length];
+         this.aI.a(var2x.ae(), var3, var4);
+         return new bo<>(var3, var4, var2x.ag());
+      });
+   }
 
-    public <R> List<R> b(double[] dArray, double[] dArray2, int n2, y y2, z1<T, R> z12) {
-        long[] lArray = new long[dArray.length << 1];
-        long[] lArray2 = new long[dArray.length << 1];
-        this.aI.a(this.aK, dArray, lArray2);
-        this.aI.a(dArray2, this.aL, lArray);
-        return this.aH.a(lArray2, lArray, n2, y2, z12);
-    }
+   public <R> List<R> b(double[] var1, double[] var2, int var3, y var4, z1<T, R> var5) {
+      long[] var6 = new long[var1.length << 1];
+      long[] var7 = new long[var1.length << 1];
+      this.aI.a(this.aK, var1, var7);
+      this.aI.a(var2, this.aL, var6);
+      return this.aH.a(var7, var6, var3, var4, var5);
+   }
 
-    public int size() {
-        return this.aH.size();
-    }
+   public int size() {
+      return this.aH.size();
+   }
 
-    public T l(double[] dArray, double[] dArray2) {
-        long[] lArray = new long[dArray.length * 2];
-        this.aI.a(dArray, dArray2, lArray);
-        return this.aH.d(lArray);
-    }
+   public T l(double[] var1, double[] var2) {
+      long[] var3 = new long[var1.length * 2];
+      this.aI.a(var1, var2, var3);
+      return this.aH.d(var3);
+   }
 
-    public void clear() {
-        this.aH.clear();
-    }
+   public void clear() {
+      this.aH.clear();
+   }
 
-    public ac<T> bw() {
-        return this.aH;
-    }
+   public ac<T> bw() {
+      return this.aH;
+   }
 
-    public h1 t1() {
-        return this.aI;
-    }
+   public h1 t1() {
+      return this.aI;
+   }
 
-    public String toString() {
-        return this.aH.toString();
-    }
+   @Override
+   public String toString() {
+      return this.aH.toString();
+   }
 
-    public int u0() {
-        return this.aG;
-    }
+   public int u0() {
+      return this.aG;
+   }
 
-    public T b(double[] dArray, double[] dArray2, T t2) {
-        T t3 = this.l(dArray, dArray2);
-        return t3 == null ? t2 : t3;
-    }
+   public T b(double[] var1, double[] var2, T var3) {
+      Object var4 = this.l(var1, var2);
+      return (T)(var4 == null ? var3 : var4);
+   }
 
-    public T c(double[] dArray, double[] dArray2, T t2) {
-        long[] lArray = new long[dArray.length * 2];
-        this.aI.a(dArray, dArray2, lArray);
-        return this.aH.d(lArray, t2);
-    }
+   public T c(double[] var1, double[] var2, T var3) {
+      long[] var4 = new long[var1.length * 2];
+      this.aI.a(var1, var2, var4);
+      return this.aH.d(var4, (T)var3);
+   }
 
-    public boolean d(double[] dArray, double[] dArray2, T t2) {
-        long[] lArray = new long[dArray.length * 2];
-        this.aI.a(dArray, dArray2, lArray);
-        return this.aH.e(lArray, t2);
-    }
+   public boolean d(double[] var1, double[] var2, T var3) {
+      long[] var4 = new long[var1.length * 2];
+      this.aI.a(var1, var2, var4);
+      return this.aH.e(var4, (T)var3);
+   }
 
-    public boolean a(double[] dArray, double[] dArray2, T t2, T t3) {
-        long[] lArray = new long[dArray.length * 2];
-        this.aI.a(dArray, dArray2, lArray);
-        return this.aH.a(lArray, t2, t3);
-    }
+   public boolean a(double[] var1, double[] var2, T var3, T var4) {
+      long[] var5 = new long[var1.length * 2];
+      this.aI.a(var1, var2, var5);
+      return this.aH.a(var5, (T)var3, (T)var4);
+   }
 
-    public T e(double[] dArray, double[] dArray2, T t2) {
-        long[] lArray = new long[dArray.length * 2];
-        this.aI.a(dArray, dArray2, lArray);
-        return this.aH.f(lArray, t2);
-    }
+   public T e(double[] var1, double[] var2, T var3) {
+      long[] var4 = new long[var1.length * 2];
+      this.aI.a(var1, var2, var4);
+      return this.aH.f(var4, (T)var3);
+   }
 
-    public T a(double[] dArray, double[] dArray2, BiFunction<double[], double[], ? extends T> biFunction) {
-        long[] lArray2 = new long[dArray.length * 2];
-        this.aI.a(dArray, dArray2, lArray2);
-        return (T)this.aH.a(lArray2, lArray -> biFunction.apply(dArray, dArray2));
-    }
+   public T a(double[] var1, double[] var2, BiFunction<double[], double[], ? extends T> var3) {
+      long[] var4 = new long[var1.length * 2];
+      this.aI.a(var1, var2, var4);
+      return this.aH.a(var4, var3x -> (T)var3.apply(var1, var2));
+   }
 
-    public T a(double[] dArray, double[] dArray2, bs<double[], ? super T, ? extends T> bs2) {
-        long[] lArray2 = new long[dArray.length * 2];
-        this.aI.a(dArray, dArray2, lArray2);
-        return (T)this.aH.a(lArray2, (lArray, object) -> bs2.a(dArray, dArray2, (Object)object));
-    }
+   public T a(double[] var1, double[] var2, bs<double[], ? super T, ? extends T> var3) {
+      long[] var4 = new long[var1.length * 2];
+      this.aI.a(var1, var2, var4);
+      return this.aH.a(var4, (var3x, var4x) -> (T)var3.a(var1, var2, var4x));
+   }
 
-    public T b(double[] dArray, double[] dArray2, bs<double[], ? super T, ? extends T> bs2) {
-        long[] lArray2 = new long[dArray.length * 2];
-        this.aI.a(dArray, dArray2, lArray2);
-        return (T)this.aH.b(lArray2, (long[] lArray, ? super T object) -> bs2.a(dArray, dArray2, (Object)object));
-    }
-
-    @Override
-    public /* synthetic */ Iterator iterator() {
-        return this.t0();
-    }
+   public T b(double[] var1, double[] var2, bs<double[], ? super T, ? extends T> var3) {
+      long[] var4 = new long[var1.length * 2];
+      this.aI.a(var1, var2, var4);
+      return this.aH.b(var4, (var3x, var4x) -> (T)var3.a(var1, var2, var4x));
+   }
 }
-

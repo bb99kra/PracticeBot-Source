@@ -1,28 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.Location
- *  org.bukkit.Material
- *  org.bukkit.World
- *  org.bukkit.entity.EnderCrystal
- *  org.bukkit.entity.EnderPearl
- *  org.bukkit.entity.Player
- *  org.bukkit.util.Vector
- */
 package com.sheldera.practicebot.x;
 
-import com.sheldera.practicebot.x.qQ;
-import com.sheldera.practicebot.x.qT;
-import com.sheldera.practicebot.x.rl;
-import com.sheldera.practicebot.x.sR;
-import com.sheldera.practicebot.x.sb;
-import com.sheldera.practicebot.x.se;
-import com.sheldera.practicebot.x.sp;
-import com.sheldera.practicebot.x.sr;
-import com.sheldera.practicebot.x.su;
-import com.sheldera.practicebot.x.sv;
-import com.sheldera.practicebot.x.ud;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -35,502 +12,513 @@ import org.bukkit.entity.Player;
 import org.bukkit.util.Vector;
 
 public final class st {
-    private static final long cWW = 110L;
-    private static final double cWX = 0.65;
-    private static final int cWY = 24;
-    private static final int cWZ = 12;
-    private final rl cXa;
+   private static final long cWW = 110L;
+   private static final double cWX = 0.65;
+   private static final int cWY = 24;
+   private static final int cWZ = 12;
+   private final rl cXa;
 
-    public st(rl rl2) {
-        this.cXa = rl2;
-    }
+   public st(rl var1) {
+      this.cXa = var1;
+   }
 
-    private boolean a(Player player, Player player2, sR sR2, long l2, String string, double d2) {
-        boolean bl2;
-        boolean bl3 = bl2 = sR2 != null && (sR2.ddR || sR2.ddu || sR2.daG || sR2.daC || sR2.dai > 1800L || this.cXa.g(player, sR2));
-        if (!bl2 && player2 != null) {
-            bl2 = player2.getHealth() <= 6.0 || d2 >= 24.0;
-        }
-        return this.cXa.b(player, string, bl2);
-    }
+   private boolean a(Player var1, Player var2, sR var3, long var4, String var6, double var7) {
+      boolean var9 = var3 != null && (var3.ddR || var3.ddu || var3.daG || var3.daC || var3.dai > 1800L || this.cXa.g(var1, var3));
+      if (!var9 && var2 != null) {
+         var9 = var2.getHealth() <= 6.0 || var7 >= 24.0;
+      }
 
-    /*
-     * Enabled force condition propagation
-     * Lifted jumps to return sites
-     */
-    public boolean c(ud ud2, Player player, Player player2, qQ qQ2, sR sR2, long l2) {
-        Location location;
-        Vector vector;
-        Location location2;
-        if (!this.a(sR2, qQ2, l2)) {
+      return this.cXa.b(var1, var6, var9);
+   }
+
+   public boolean c(ud var1, Player var2, Player var3, qQ var4, sR var5, long var6) {
+      if (!this.a(var5, var4, var6)) {
+         return false;
+      } else if (this.c(var5, var4, var6)) {
+         return false;
+      } else if (this.l(var5, var6)) {
+         return false;
+      } else if (this.d(var2, var3, var5)) {
+         return false;
+      } else {
+         Location var8 = var2.getLocation();
+         Location var9 = var3.getLocation();
+         double var10 = var8.distance(var9);
+         if (var10 < 3.0) {
             return false;
-        }
-        if (this.c(sR2, qQ2, l2)) {
-            return false;
-        }
-        if (this.l(sR2, l2)) {
-            return false;
-        }
-        if (this.d(player, player2, sR2)) {
-            return false;
-        }
-        Location location3 = player.getLocation();
-        double d2 = location3.distance(location2 = player2.getLocation());
-        if (d2 < 3.0) {
-            return false;
-        }
-        boolean bl2 = sR2.dai > 1400L || this.cXa.a(player, player2, sR2, d2) || this.g(player, sR2);
-        sr sr2 = sp.s(qQ2);
-        if (!bl2 && d2 < sr2.KY()) {
-            return false;
-        }
-        if (!this.a(player, player2, sR2, l2, "pearl-engage", d2)) {
-            return false;
-        }
-        if (this.t(player, player2, qQ2, sR2, l2)) {
-            return false;
-        }
-        if (this.d(player, player2, qQ2, sR2, l2)) {
-            return false;
-        }
-        if (!player2.isOnGround() && this.v1(player2) > 2.0) {
-            if (!this.g(qQ2)) {
-                return false;
+         } else {
+            boolean var12 = var5.dai > 1400L || this.cXa.a(var2, var3, var5, var10) || this.g(var2, var5);
+            sr var13 = sp.s(var4);
+            if (!var12 && var10 < var13.KY()) {
+               return false;
+            } else if (!this.a(var2, var3, var5, var6, "pearl-engage", var10)) {
+               return false;
+            } else if (this.t(var2, var3, var4, var5, var6)) {
+               return false;
+            } else if (this.d(var2, var3, var4, var5, var6)) {
+               return false;
+            } else {
+               Location var14;
+               Vector var15;
+               if (!var3.isOnGround() && this.v1(var3) > 2.0) {
+                  if (!this.g(var4)) {
+                     return false;
+                  }
+
+                  se var30 = this.d(var2.getEyeLocation(), var3);
+                  if (var30 == null || var30.cVg || !var30.cVd && !(var30.cVc <= 0.65)) {
+                     return false;
+                  }
+
+                  var15 = this.a(var30.cVb, var13);
+                  var14 = var3.getLocation().add(0.0, 1.0, 0.0);
+               } else {
+                  int var16 = Math.max(3, Math.min(20, (int)Math.round(var10 / 1.5) + 2));
+                  Location var17 = this.cXa.r(var3, var16);
+                  Location var18 = var17 == null ? var9.clone() : var17.clone().subtract(0.0, 1.0, 0.0);
+                  Vector var19 = var18.toVector().subtract(var9.toVector()).multiply(var13.KZ());
+                  Location var20 = var9.clone().add(var19);
+                  Vector var21 = var20.toVector().subtract(var8.toVector());
+                  var21.setY(0);
+                  if (var21.lengthSquared() < 0.01) {
+                     return false;
+                  }
+
+                  var21.normalize();
+                  double var22 = var4.Hs() == qT.EASY ? 3.2 : 2.7;
+                  Location var24 = var20.clone().subtract(var21.clone().multiply(var22));
+                  double var25 = var13.La();
+                  if (var25 > 0.0) {
+                     double var27 = (this.cXa.Ib().nextDouble() * 2.0 - 1.0) * var25;
+                     Vector var29 = new Vector(-var21.getZ(), 0.0, var21.getX()).multiply(var27);
+                     var24.add(var29);
+                  }
+
+                  var14 = this.a(var2.getWorld(), var24, var24.getY() - 1.0);
+                  if (var14 == null) {
+                     return false;
+                  }
+
+                  if (!var12 && Math.abs(var14.getY() - var8.getY()) > 6.0) {
+                     return false;
+                  }
+
+                  if (this.cXa.h(var8, var14) < 4.0) {
+                     return false;
+                  }
+
+                  var15 = this.p(var2.getEyeLocation(), var14);
+                  if (var15 == null) {
+                     var15 = this.q(var2.getEyeLocation(), var14);
+                  }
+               }
+
+               return var15 != null && this.p(var15) ? this.a(var1, var2, var3, var4, var5, var14, var15) : false;
             }
-            se se2 = this.d(player.getEyeLocation(), player2);
-            if (se2 == null || se2.cVg || !se2.cVd && !(se2.cVc <= 0.65)) return false;
-            vector = this.a(se2.cVb, sr2);
-            location = player2.getLocation().add(0.0, 1.0, 0.0);
-        } else {
-            int n2 = Math.max(3, Math.min(20, (int)Math.round(d2 / 1.5) + 2));
-            Location location4 = this.cXa.r(player2, n2);
-            Location location5 = location4 == null ? location2.clone() : location4.clone().subtract(0.0, 1.0, 0.0);
-            Vector vector2 = location5.toVector().subtract(location2.toVector()).multiply(sr2.KZ());
-            Location location6 = location2.clone().add(vector2);
-            Vector vector3 = location6.toVector().subtract(location3.toVector());
-            vector3.setY(0);
-            if (vector3.lengthSquared() < 0.01) {
-                return false;
+         }
+      }
+   }
+
+   public boolean d(Player var1, Player var2, qQ var3, sR var4, long var5) {
+      if (var1 != null && var2 != null && var1.isValid() && var2.isValid() && !var1.isDead() && !var2.isDead()) {
+         if (!var1.getWorld().equals(var2.getWorld())) {
+            return false;
+         } else {
+            double var7 = var1.getLocation().distance(var2.getLocation());
+            boolean var9 = var7 <= 7.5 || this.q(var4, var5);
+            if (!var9) {
+               return false;
+            } else {
+               double var10 = this.a(var1, var2, var3, var4, var5);
+               if (this.k(var3)) {
+                  sb var12 = this.b(var1, var2, var3, var4, var5);
+                  if (var12 != null && this.a(var3, var4, var2, var5, 120L) && this.a(var12, var10, var1, var2, var3, var4, var5)) {
+                     return true;
+                  }
+               }
+
+               boolean var13 = this.a(var1, var2, var3, var4, var5, 120L);
+               if (this.q(var4, var5) && var13) {
+                  return true;
+               } else {
+                  return var10 > 2.25 && var13 ? true : this.d(var4, var3, var5) && var7 <= 4.75 && this.a(var1, var2, var3) > 4.0;
+               }
             }
-            vector3.normalize();
-            double d3 = qQ2.Hs() == qT.EASY ? 3.2 : 2.7;
-            Location location7 = location6.clone().subtract(vector3.clone().multiply(d3));
-            double d4 = sr2.La();
-            if (d4 > 0.0) {
-                double d5 = (this.cXa.Ib().nextDouble() * 2.0 - 1.0) * d4;
-                Vector vector4 = new Vector(-vector3.getZ(), 0.0, vector3.getX()).multiply(d5);
-                location7.add(vector4);
+         }
+      } else {
+         return false;
+      }
+   }
+
+   public boolean a(qQ var1, sR var2, Player var3, long var4, long var6) {
+      if (!var2.dbS && !var2.dbT && !var2.daB && !var2.dbC) {
+         long var8 = Math.max(110L, this.a(var1, this.y1(var3)));
+         return var4 + var6 - var2.dbK >= var8;
+      } else {
+         return true;
+      }
+   }
+
+   public boolean a(Player var1, Player var2, qQ var3, sR var4, long var5, long var7) {
+      if ((var4.daB || var4.daJ || var4.dbC || var5 < var4.deh) && this.g(var1, var2, var3, var4, var5)) {
+         return true;
+      } else if (this.h(var1, var2, var3, var4, var5)) {
+         long var11 = this.b(var3, this.y1(var2));
+         return var5 + var7 - var4.cZv >= var11;
+      } else if (!this.i(var1, var2, var3, var4, var5)) {
+         return false;
+      } else {
+         long var9 = this.a(var3, this.y1(var2));
+         return var5 + var7 - var4.cZu >= var9;
+      }
+   }
+
+   public boolean d(ud var1, Player var2, Player var3, qQ var4, sR var5, long var6) {
+      if (!this.a(var5, var4, var6)) {
+         return false;
+      } else if (this.c(var5, var4, var6)) {
+         return false;
+      } else if (this.l(var5, var6)) {
+         return false;
+      } else if (this.t(var2, var3, var4, var5, var6)) {
+         return false;
+      } else {
+         Location var8 = var2.getLocation();
+         Location var9 = var3.getLocation();
+         World var10 = var2.getWorld();
+         Vector var11 = var8.toVector().subtract(var9.toVector());
+         var11.setY(0);
+         if (var11.lengthSquared() < 0.01) {
+            var11 = new Vector(1, 0, 0);
+         }
+
+         var11.normalize();
+         sr var12 = sp.s(var4);
+         HashMap var13 = new HashMap();
+
+         for (double var14 = 10.0; var14 <= var12.Le(); var14 += 2.0) {
+            for (double var16 = -90.0; var16 <= 90.0; var16 += var12.Lf()) {
+               Vector var18 = this.d(var11.clone(), Math.toRadians(var16));
+               Location var19 = var8.clone().add(var18.multiply(var14));
+               Location var20 = this.a(var10, var19, var19.getY() - 1.0);
+               if (var20 != null) {
+                  double var21 = this.h(var20, var9);
+                  if (!(var21 < 7.0)) {
+                     double var23 = Math.abs(var20.getY() - var8.getY()) * 0.45;
+                     double var25 = Math.abs(var14 - 15.0) * 0.12;
+                     double var27 = var21 - var23 - var25;
+                     sv var29 = new sv(var20.getBlockX(), var20.getBlockY(), var20.getBlockZ());
+                     su var30 = (su)var13.get(var29);
+                     if (var30 == null || var27 > var30.Li()) {
+                        var13.put(var29, new su(var20.clone(), var27, var27));
+                     }
+                  }
+               }
             }
-            if ((location = this.a(player.getWorld(), location7, location7.getY() - 1.0)) == null) {
-                return false;
+         }
+
+         if (var13.isEmpty()) {
+            return false;
+         } else {
+            ArrayList var31 = new ArrayList(var13.values());
+            var31.sort(Comparator.comparingDouble(su::Li).reversed());
+            ArrayList var15 = new ArrayList();
+
+            for (su var17 : var31) {
+               if (var15.size() >= 24) {
+                  break;
+               }
+
+               boolean var35 = !this.o(var3.getEyeLocation(), var17.Lh().clone().add(0.0, 1.0, 0.0));
+               var15.add(var17.au(var17.Li() + (var35 ? 4.0 : 0.0)));
             }
-            if (!bl2 && Math.abs(location.getY() - location3.getY()) > 6.0) {
-                return false;
+
+            var15.sort(Comparator.comparingDouble(su::Dk).reversed());
+            Location var33 = null;
+            Vector var34 = null;
+            double var36 = -Double.MAX_VALUE;
+            int var37 = 0;
+
+            for (su var22 : var15) {
+               if (var37++ >= 12) {
+                  break;
+               }
+
+               Vector var39 = this.p(var2.getEyeLocation(), var22.Lh());
+               if (var39 != null && var22.Dk() > var36) {
+                  var36 = var22.Dk();
+                  var33 = var22.Lh();
+                  var34 = var39;
+               }
             }
-            if (this.cXa.h(location3, location) < 4.0) {
-                return false;
+
+            return var33 != null && var34 != null ? this.a(var1, var2, var3, var4, var5, var33, var34) : false;
+         }
+      }
+   }
+
+   public boolean e(ud var1, Player var2, Player var3, qQ var4, sR var5, long var6) {
+      if (!this.g(var4)) {
+         return false;
+      } else if (!this.k(var4) || var5 == null || !var5.dbS && !var5.dbT && var5.dci <= var6 && (var5.dbK <= 0L || var6 - var5.dbK > 900L)) {
+         if (!this.a(var5, var4, var6)) {
+            return false;
+         } else if (!this.F(var3)) {
+            return false;
+         } else if (this.c(var5, var4, var6)) {
+            return false;
+         } else if (var5.dbw) {
+            return false;
+         } else if (var5.daC) {
+            return false;
+         } else if (var6 - var5.cZL < 1000L) {
+            return false;
+         } else if (!this.k(var2, Material.ENDER_PEARL)) {
+            return false;
+         } else if (!this.k(var2, Material.MACE)) {
+            return false;
+         } else if (var3.isOnGround()) {
+            return false;
+         } else {
+            double var8 = this.v1(var3);
+            double var10 = var3.getLocation().getY();
+            double var12 = var2.getLocation().getY();
+            double var14 = var10 - var12;
+            boolean var16 = var14 >= 2.0;
+            boolean var17 = var8 >= 3.0;
+            if (!var16 && !var17) {
+               return false;
+            } else {
+               Location var18 = var3.getLocation();
+               Location var19 = var2.getLocation();
+               double var20 = var19.distance(var18);
+               double var22 = this.h(var19, var18);
+               if (var20 < 2.0 || var20 > 40.0) {
+                  return false;
+               } else if (!this.a(var2, var3, var5, var6, "air-mace", var20)) {
+                  return false;
+               } else if (this.q(var2, var3, var4, var5, var6)) {
+                  return false;
+               } else if (this.t(var2, var3, var4, var5, var6)) {
+                  return false;
+               } else {
+                  double var24 = var3.getVelocity().getY();
+                  boolean var26 = var24 > 0.1;
+                  boolean var27 = var24 < -0.1;
+                  boolean var28 = var14 >= 2.0;
+                  if (!var26 && !var27 && !var28 && var8 < 4.0) {
+                     return false;
+                  } else {
+                     se var29 = this.d(var2.getEyeLocation(), var3);
+                     if (var29 == null) {
+                        return false;
+                     } else if (var29.cVg) {
+                        return false;
+                     } else if (!var29.cVd && var29.cVc > 1.5) {
+                        return false;
+                     } else {
+                        Vector var30 = this.a(var29.cVb, sp.s(var4));
+                        if (var30 != null && this.p(var30)) {
+                           long var31 = var5.cZL;
+                           if (!this.a(var1, var2, var3, var4, var5, var3.getLocation().add(0.0, 1.0, 0.0), var30)) {
+                              return false;
+                           } else if (var5.cZL <= var31) {
+                              return true;
+                           } else {
+                              var5.daC = true;
+                              var5.daD = var6;
+                              var5.daE = var3.getUniqueId();
+                              var5.daF = 5;
+                              var5.daG = true;
+                              var5.cZN = 0L;
+                              var5.ddS = 0L;
+                              var5.ddT = true;
+                              return true;
+                           }
+                        } else {
+                           return false;
+                        }
+                     }
+                  }
+               }
             }
-            vector = this.p(player.getEyeLocation(), location);
-            if (vector == null) {
-                vector = this.q(player.getEyeLocation(), location);
-            }
-        }
-        if (vector != null && this.p(vector)) return this.a(ud2, player, player2, qQ2, sR2, location, vector);
-        return false;
-    }
+         }
+      } else {
+         return false;
+      }
+   }
 
-    public boolean d(Player player, Player player2, qQ qQ2, sR sR2, long l2) {
-        sb sb2;
-        boolean bl2;
-        if (player == null || player2 == null || !player.isValid() || !player2.isValid() || player.isDead() || player2.isDead()) {
-            return false;
-        }
-        if (!player.getWorld().equals((Object)player2.getWorld())) {
-            return false;
-        }
-        double d2 = player.getLocation().distance(player2.getLocation());
-        boolean bl3 = bl2 = d2 <= 7.5 || this.q(sR2, l2);
-        if (!bl2) {
-            return false;
-        }
-        double d3 = this.a(player, player2, qQ2, sR2, l2);
-        if (this.k(qQ2) && (sb2 = this.b(player, player2, qQ2, sR2, l2)) != null && this.a(qQ2, sR2, player2, l2, 120L) && this.a(sb2, d3, player, player2, qQ2, sR2, l2)) {
-            return true;
-        }
-        boolean bl4 = this.a(player, player2, qQ2, sR2, l2, 120L);
-        if (this.q(sR2, l2) && bl4) {
-            return true;
-        }
-        if (d3 > 2.25 && bl4) {
-            return true;
-        }
-        return this.d(sR2, qQ2, l2) && d2 <= 4.75 && this.a(player, player2, qQ2) > 4.0;
-    }
+   public double n(qQ var1) {
+      return sp.s(var1).KY();
+   }
 
-    public boolean a(qQ qQ2, sR sR2, Player player, long l2, long l3) {
-        if (sR2.dbS || sR2.dbT || sR2.daB || sR2.dbC) {
-            return true;
-        }
-        long l4 = Math.max(110L, this.a(qQ2, this.y1(player)));
-        return l2 + l3 - sR2.dbK >= l4;
-    }
+   public int o(qQ var1) {
+      return sp.s(var1).Lg();
+   }
 
-    public boolean a(Player player, Player player2, qQ qQ2, sR sR2, long l2, long l3) {
-        if ((sR2.daB || sR2.daJ || sR2.dbC || l2 < sR2.deh) && this.g(player, player2, qQ2, sR2, l2)) {
-            return true;
-        }
-        if (this.h(player, player2, qQ2, sR2, l2)) {
-            long l4 = this.b(qQ2, this.y1(player2));
-            return l2 + l3 - sR2.cZv >= l4;
-        }
-        if (!this.i(player, player2, qQ2, sR2, l2)) {
-            return false;
-        }
-        long l5 = this.a(qQ2, this.y1(player2));
-        return l2 + l3 - sR2.cZu >= l5;
-    }
+   private Vector a(Vector var1, sr var2) {
+      if (var1 != null && var2 != null) {
+         double var3 = var2.La() * 2.2;
+         if (var3 <= 0.0) {
+            return var1.clone();
+         } else {
+            double var5 = (this.cXa.Ib().nextDouble() * 2.0 - 1.0) * Math.toRadians(var3);
+            return this.d(var1.clone(), var5);
+         }
+      } else {
+         return var1;
+      }
+   }
 
-    public boolean d(ud ud2, Player player, Player player2, qQ qQ2, sR sR2, long l2) {
-        su su22;
-        if (!this.a(sR2, qQ2, l2)) {
-            return false;
-        }
-        if (this.c(sR2, qQ2, l2)) {
-            return false;
-        }
-        if (this.l(sR2, l2)) {
-            return false;
-        }
-        if (this.t(player, player2, qQ2, sR2, l2)) {
-            return false;
-        }
-        Location location = player.getLocation();
-        Location location2 = player2.getLocation();
-        World world = player.getWorld();
-        Vector vector = location.toVector().subtract(location2.toVector());
-        vector.setY(0);
-        if (vector.lengthSquared() < 0.01) {
-            vector = new Vector(1, 0, 0);
-        }
-        vector.normalize();
-        sr sr2 = sp.s(qQ2);
-        HashMap<sv, su> hashMap = new HashMap<sv, su>();
-        for (double d2 = 10.0; d2 <= sr2.Le(); d2 += 2.0) {
-            for (double d3 = -90.0; d3 <= 90.0; d3 += sr2.Lf()) {
-                double d4;
-                Vector vector2 = this.d(vector.clone(), Math.toRadians(d3));
-                Location location3 = location.clone().add(vector2.multiply(d2));
-                Location location4 = this.a(world, location3, location3.getY() - 1.0);
-                if (location4 == null || (d4 = this.h(location4, location2)) < 7.0) continue;
-                double d5 = Math.abs(location4.getY() - location.getY()) * 0.45;
-                double d6 = Math.abs(d2 - 15.0) * 0.12;
-                double d7 = d4 - d5 - d6;
-                sv sv2 = new sv(location4.getBlockX(), location4.getBlockY(), location4.getBlockZ());
-                su su3 = (su)hashMap.get(sv2);
-                if (su3 != null && !(d7 > su3.Li())) continue;
-                hashMap.put(sv2, new su(location4.clone(), d7, d7));
-            }
-        }
-        if (hashMap.isEmpty()) {
-            return false;
-        }
-        ArrayList arrayList = new ArrayList(hashMap.values());
-        arrayList.sort(Comparator.comparingDouble(su::Li).reversed());
-        ArrayList<su> arrayList2 = new ArrayList<su>();
-        for (su su22 : arrayList) {
-            if (arrayList2.size() >= 24) break;
-            boolean bl2 = !this.o(player2.getEyeLocation(), su22.Lh().clone().add(0.0, 1.0, 0.0));
-            arrayList2.add(su22.au(su22.Li() + (bl2 ? 4.0 : 0.0)));
-        }
-        arrayList2.sort(Comparator.comparingDouble(su::Dk).reversed());
-        Location location5 = null;
-        su22 = null;
-        double d8 = -1.7976931348623157E308;
-        int n2 = 0;
-        for (su su4 : arrayList2) {
-            if (n2++ >= 12) break;
-            Vector vector3 = this.p(player.getEyeLocation(), su4.Lh());
-            if (vector3 == null || !(su4.Dk() > d8)) continue;
-            d8 = su4.Dk();
-            location5 = su4.Lh();
-            su22 = vector3;
-        }
-        if (location5 == null || su22 == null) {
-            return false;
-        }
-        return this.a(ud2, player, player2, qQ2, sR2, location5, (Vector)su22);
-    }
+   public boolean g(Player var1, sR var2) {
+      return this.cXa.g(var1, var2);
+   }
 
-    public boolean e(ud ud2, Player player, Player player2, qQ qQ2, sR sR2, long l2) {
-        boolean bl2;
-        boolean bl3;
-        double d2;
-        if (!this.g(qQ2)) {
-            return false;
-        }
-        if (this.k(qQ2) && sR2 != null && (sR2.dbS || sR2.dbT || sR2.dci > l2 || sR2.dbK > 0L && l2 - sR2.dbK <= 900L)) {
-            return false;
-        }
-        if (!this.a(sR2, qQ2, l2)) {
-            return false;
-        }
-        if (!this.F(player2)) {
-            return false;
-        }
-        if (this.c(sR2, qQ2, l2)) {
-            return false;
-        }
-        if (sR2.dbw) {
-            return false;
-        }
-        if (sR2.daC) {
-            return false;
-        }
-        if (l2 - sR2.cZL < 1000L) {
-            return false;
-        }
-        if (!this.k(player, Material.ENDER_PEARL)) {
-            return false;
-        }
-        if (!this.k(player, Material.MACE)) {
-            return false;
-        }
-        if (player2.isOnGround()) {
-            return false;
-        }
-        double d3 = this.v1(player2);
-        double d4 = player2.getLocation().getY();
-        double d5 = d4 - (d2 = player.getLocation().getY());
-        boolean bl4 = d5 >= 2.0;
-        boolean bl5 = bl3 = d3 >= 3.0;
-        if (!bl4 && !bl3) {
-            return false;
-        }
-        Location location = player2.getLocation();
-        Location location2 = player.getLocation();
-        double d6 = location2.distance(location);
-        double d7 = this.h(location2, location);
-        if (d6 < 2.0 || d6 > 40.0) {
-            return false;
-        }
-        if (!this.a(player, player2, sR2, l2, "air-mace", d6)) {
-            return false;
-        }
-        if (this.q(player, player2, qQ2, sR2, l2)) {
-            return false;
-        }
-        if (this.t(player, player2, qQ2, sR2, l2)) {
-            return false;
-        }
-        double d8 = player2.getVelocity().getY();
-        boolean bl6 = d8 > 0.1;
-        boolean bl7 = d8 < -0.1;
-        boolean bl8 = bl2 = d5 >= 2.0;
-        if (!bl6 && !bl7 && !bl2 && d3 < 4.0) {
-            return false;
-        }
-        se se2 = this.d(player.getEyeLocation(), player2);
-        if (se2 == null) {
-            return false;
-        }
-        if (se2.cVg) {
-            return false;
-        }
-        if (!se2.cVd && se2.cVc > 1.5) {
-            return false;
-        }
-        Vector vector = this.a(se2.cVb, sp.s(qQ2));
-        if (vector == null || !this.p(vector)) {
-            return false;
-        }
-        long l3 = sR2.cZL;
-        if (!this.a(ud2, player, player2, qQ2, sR2, player2.getLocation().add(0.0, 1.0, 0.0), vector)) {
-            return false;
-        }
-        if (sR2.cZL <= l3) {
-            return true;
-        }
-        sR2.daC = true;
-        sR2.daD = l2;
-        sR2.daE = player2.getUniqueId();
-        sR2.daF = 5;
-        sR2.daG = true;
-        sR2.cZN = 0L;
-        sR2.ddS = 0L;
-        sR2.ddT = true;
-        return true;
-    }
+   public boolean a(sR var1, qQ var2, long var3) {
+      return this.cXa.a(var1, var2, var3);
+   }
 
-    public double n(qQ qQ2) {
-        return sp.s(qQ2).KY();
-    }
+   public boolean c(sR var1, qQ var2, long var3) {
+      return this.cXa.c(var1, var2, var3);
+   }
 
-    public int o(qQ qQ2) {
-        return sp.s(qQ2).Lg();
-    }
+   public boolean l(sR var1, long var2) {
+      return this.cXa.l(var1, var2);
+   }
 
-    private Vector a(Vector vector, sr sr2) {
-        if (vector == null || sr2 == null) {
-            return vector;
-        }
-        double d2 = sr2.La() * 2.2;
-        if (d2 <= 0.0) {
-            return vector.clone();
-        }
-        double d3 = (this.cXa.Ib().nextDouble() * 2.0 - 1.0) * Math.toRadians(d2);
-        return this.d(vector.clone(), d3);
-    }
+   public boolean d(Player var1, Player var2, sR var3) {
+      return this.cXa.d(var1, var2, var3);
+   }
 
-    public boolean g(Player player, sR sR2) {
-        return this.cXa.g(player, sR2);
-    }
+   public boolean t(Player var1, Player var2, qQ var3, sR var4, long var5) {
+      return this.cXa.t(var1, var2, var3, var4, var5);
+   }
 
-    public boolean a(sR sR2, qQ qQ2, long l2) {
-        return this.cXa.a(sR2, qQ2, l2);
-    }
+   public double v1(Player var1) {
+      return this.cXa.v1(var1);
+   }
 
-    public boolean c(sR sR2, qQ qQ2, long l2) {
-        return this.cXa.c(sR2, qQ2, l2);
-    }
+   public boolean g(qQ var1) {
+      return this.cXa.g(var1);
+   }
 
-    public boolean l(sR sR2, long l2) {
-        return this.cXa.l(sR2, l2);
-    }
+   public se d(Location var1, Player var2) {
+      return this.cXa.d(var1, var2);
+   }
 
-    public boolean d(Player player, Player player2, sR sR2) {
-        return this.cXa.d(player, player2, sR2);
-    }
+   public int a(Player var1, qQ var2, long var3, int var5) {
+      return this.cXa.a(var1, var2, var3, var5);
+   }
 
-    public boolean t(Player player, Player player2, qQ qQ2, sR sR2, long l2) {
-        return this.cXa.t(player, player2, qQ2, sR2, l2);
-    }
+   public boolean a(ud var1, Player var2, Player var3, qQ var4, sR var5, Location var6, Vector var7) {
+      return this.cXa.a(var1, var2, var3, var4, var5, var6, var7);
+   }
 
-    public double v1(Player player) {
-        return this.cXa.v1(player);
-    }
+   public boolean q(sR var1, long var2) {
+      return this.cXa.q(var1, var2);
+   }
 
-    public boolean g(qQ qQ2) {
-        return this.cXa.g(qQ2);
-    }
+   public double a(Player var1, Player var2, qQ var3, sR var4, long var5) {
+      return this.cXa.a(var1, var2, var3, var4, var5);
+   }
 
-    public se d(Location location, Player player) {
-        return this.cXa.d(location, player);
-    }
+   public boolean k(qQ var1) {
+      return this.cXa.k(var1);
+   }
 
-    public int a(Player player, qQ qQ2, long l2, int n2) {
-        return this.cXa.a(player, qQ2, l2, n2);
-    }
+   public sb b(Player var1, Player var2, qQ var3, sR var4, long var5) {
+      return this.cXa.b(var1, var2, var3, var4, var5);
+   }
 
-    public boolean a(ud ud2, Player player, Player player2, qQ qQ2, sR sR2, Location location, Vector vector) {
-        return this.cXa.a(ud2, player, player2, qQ2, sR2, location, vector);
-    }
+   public boolean a(sb var1, double var2, Player var4, Player var5, qQ var6, sR var7, long var8) {
+      return this.cXa.a(var1, var2, var4, var5, var6, var7, var8);
+   }
 
-    public boolean q(sR sR2, long l2) {
-        return this.cXa.q(sR2, l2);
-    }
+   public boolean d(sR var1, qQ var2, long var3) {
+      return this.cXa.d(var1, var2, var3);
+   }
 
-    public double a(Player player, Player player2, qQ qQ2, sR sR2, long l2) {
-        return this.cXa.a(player, player2, qQ2, sR2, l2);
-    }
+   public double a(Player var1, Player var2, qQ var3) {
+      return this.cXa.a(var1, var2, var3);
+   }
 
-    public boolean k(qQ qQ2) {
-        return this.cXa.k(qQ2);
-    }
+   public boolean y1(Player var1) {
+      return this.cXa.y1(var1);
+   }
 
-    public sb b(Player player, Player player2, qQ qQ2, sR sR2, long l2) {
-        return this.cXa.b(player, player2, qQ2, sR2, l2);
-    }
+   public long a(qQ var1, boolean var2) {
+      return this.cXa.a(var1, var2);
+   }
 
-    public boolean a(sb sb2, double d2, Player player, Player player2, qQ qQ2, sR sR2, long l2) {
-        return this.cXa.a(sb2, d2, player, player2, qQ2, sR2, l2);
-    }
+   public boolean g(Player var1, Player var2, qQ var3, sR var4, long var5) {
+      return this.cXa.g(var1, var2, var3, var4, var5);
+   }
 
-    public boolean d(sR sR2, qQ qQ2, long l2) {
-        return this.cXa.d(sR2, qQ2, l2);
-    }
+   public boolean h(Player var1, Player var2, qQ var3, sR var4, long var5) {
+      return this.cXa.h(var1, var2, var3, var4, var5);
+   }
 
-    public double a(Player player, Player player2, qQ qQ2) {
-        return this.cXa.a(player, player2, qQ2);
-    }
+   public boolean i(Player var1, Player var2, qQ var3, sR var4, long var5) {
+      return this.cXa.i(var1, var2, var3, var4, var5);
+   }
 
-    public boolean y1(Player player) {
-        return this.cXa.y1(player);
-    }
+   public long b(qQ var1, boolean var2) {
+      return this.cXa.b(var1, var2);
+   }
 
-    public long a(qQ qQ2, boolean bl2) {
-        return this.cXa.a(qQ2, bl2);
-    }
+   public boolean k(Player var1, Material var2) {
+      return this.cXa.k(var1, var2);
+   }
 
-    public boolean g(Player player, Player player2, qQ qQ2, sR sR2, long l2) {
-        return this.cXa.g(player, player2, qQ2, sR2, l2);
-    }
+   public Vector d(Vector var1, double var2) {
+      return this.cXa.d(var1, var2);
+   }
 
-    public boolean h(Player player, Player player2, qQ qQ2, sR sR2, long l2) {
-        return this.cXa.h(player, player2, qQ2, sR2, l2);
-    }
+   public Location a(World var1, Location var2, double var3) {
+      return this.cXa.a(var1, var2, var3);
+   }
 
-    public boolean i(Player player, Player player2, qQ qQ2, sR sR2, long l2) {
-        return this.cXa.i(player, player2, qQ2, sR2, l2);
-    }
+   public boolean o(Location var1, Location var2) {
+      return this.cXa.o(var1, var2);
+   }
 
-    public long b(qQ qQ2, boolean bl2) {
-        return this.cXa.b(qQ2, bl2);
-    }
+   public Vector p(Location var1, Location var2) {
+      return this.cXa.p(var1, var2);
+   }
 
-    public boolean k(Player player, Material material) {
-        return this.cXa.k(player, material);
-    }
+   public EnderCrystal a(Player var1, qQ var2) {
+      return this.cXa.a(var1, var2);
+   }
 
-    public Vector d(Vector vector, double d2) {
-        return this.cXa.d(vector, d2);
-    }
+   public boolean a(Player var1, Material... var2) {
+      return this.cXa.a(var1, var2);
+   }
 
-    public Location a(World world, Location location, double d2) {
-        return this.cXa.a(world, location, d2);
-    }
+   public void a(ud var1, Player var2, Location var3, sR var4) {
+      this.cXa.a(var1, var2, var3, var4);
+   }
 
-    public boolean o(Location location, Location location2) {
-        return this.cXa.o(location, location2);
-    }
+   public void a(sR var1, qQ var2, long var3, EnderPearl var5) {
+      this.cXa.a(var1, var2, var3, var5);
+   }
 
-    public Vector p(Location location, Location location2) {
-        return this.cXa.p(location, location2);
-    }
+   public boolean p(Vector var1) {
+      return this.cXa.p(var1);
+   }
 
-    public EnderCrystal a(Player player, qQ qQ2) {
-        return this.cXa.a(player, qQ2);
-    }
+   public Vector q(Location var1, Location var2) {
+      return this.cXa.q(var1, var2);
+   }
 
-    public boolean a(Player player, Material ... materialArray) {
-        return this.cXa.a(player, materialArray);
-    }
+   public boolean F(Player var1) {
+      return this.cXa.F(var1);
+   }
 
-    public void a(ud ud2, Player player, Location location, sR sR2) {
-        this.cXa.a(ud2, player, location, sR2);
-    }
+   public boolean q(Player var1, Player var2, qQ var3, sR var4, long var5) {
+      return this.cXa.q(var1, var2, var3, var4, var5);
+   }
 
-    public void a(sR sR2, qQ qQ2, long l2, EnderPearl enderPearl) {
-        this.cXa.a(sR2, qQ2, l2, enderPearl);
-    }
-
-    public boolean p(Vector vector) {
-        return this.cXa.p(vector);
-    }
-
-    public Vector q(Location location, Location location2) {
-        return this.cXa.q(location, location2);
-    }
-
-    public boolean F(Player player) {
-        return this.cXa.F(player);
-    }
-
-    public boolean q(Player player, Player player2, qQ qQ2, sR sR2, long l2) {
-        return this.cXa.q(player, player2, qQ2, sR2, l2);
-    }
-
-    public double h(Location location, Location location2) {
-        return this.cXa.h(location, location2);
-    }
+   public double h(Location var1, Location var2) {
+      return this.cXa.h(var1, var2);
+   }
 }
-

@@ -1,11 +1,23 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.api.template;
 
-public record BotTemplateView$CombatView(boolean strafe, boolean wTap, boolean sTap, boolean crits, boolean shieldBreaker, boolean retreat, int reachMode, int aggression, int critChance, int critSpeed, boolean gappleEnabled, double gappleHealthHearts, int potionMode) {
-    public BotTemplateView$CombatView(boolean bl2, boolean bl3, boolean bl4, boolean bl5, boolean bl6, boolean bl7, int n2, int n3, int n4, int n5) {
-        this(bl2, bl3, bl4, bl5, bl6, bl7, n2, n3, n4, n5, true, 4.5, 2);
-    }
+public record BotTemplateView$CombatView(
+   boolean strafe,
+   boolean wTap,
+   boolean sTap,
+   boolean crits,
+   boolean shieldBreaker,
+   boolean retreat,
+   int reachMode,
+   int aggression,
+   int critChance,
+   int critSpeed,
+   boolean gappleEnabled,
+   double gappleHealthHearts,
+   int potionMode
+) {
+   public BotTemplateView$CombatView(
+      boolean var1, boolean var2, boolean var3, boolean var4, boolean var5, boolean var6, int var7, int var8, int var9, int var10
+   ) {
+      this(var1, var2, var3, var4, var5, var6, var7, var8, var9, var10, true, 4.5, 2);
+   }
 }
-

@@ -1,11 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.google.common.collect.Sets
- *  org.bukkit.entity.Entity
- *  org.bukkit.entity.Player
- */
 package com.sheldera.practicebot.x;
 
 import com.google.common.collect.Sets;
@@ -15,11 +7,8 @@ import com.sheldera.nexusnpc.api.util.Messaging;
 import com.sheldera.nexusnpc.api.util.SpigotUtil;
 import com.sheldera.nexusnpc.api.util.schedulers.SchedulerRunnable;
 import com.sheldera.nexusnpc.core.trait.PacketNPC;
-import com.sheldera.practicebot.x.hz;
-import com.sheldera.practicebot.x.lc;
-import com.sheldera.practicebot.x.ll;
-import com.sheldera.practicebot.x.nL;
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Queue;
 import java.util.Set;
@@ -28,94 +17,99 @@ import java.util.concurrent.ConcurrentLinkedQueue;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 
-public class lk
-extends SchedulerRunnable {
-    private final List<ll> bMi = new ArrayList<ll>();
-    private final Set<UUID> bMj = Sets.newHashSet();
-    private static final Queue<Entity> bMk;
-    private static final Queue<UUID> bMl;
-    private static final /* synthetic */ String bMm;
+public class lk extends SchedulerRunnable {
+   private final List<ll> bMi = new ArrayList<>();
+   private final Set<UUID> bMj = Sets.newHashSet();
+   private static final Queue<Entity> bMk = new ConcurrentLinkedQueue<>();
+   private static final Queue<UUID> bMl = new ConcurrentLinkedQueue<>();
 
-    @Override
-    public void cancel() {
-        super.cancel();
-        for (ll ll2 : this.bMi) {
-            ll2.cancel();
-        }
-        this.bMj.clear();
-        this.bMi.clear();
-        bMk.clear();
-        bMl.clear();
-    }
+   @Override
+   public void cancel() {
+      super.cancel();
 
-    @Override
-    public void run() {
-        if (bMl.size() > 0) {
-            this.bMi.removeIf(ll2 -> {
-                if (!bMl.contains(ll2.bMn.getUniqueId())) {
-                    return false;
-                }
-                ll2.cancel();
-                return true;
-            });
-            for (UUID object : bMl) {
-                this.bMj.remove(object);
-            }
-            bMl.clear();
-        }
-        for (Entity entity : bMk) {
-            NPC nPC = ((hz)entity).getNPC();
-            if (this.bMj.contains(entity.getUniqueId())) {
-                ll ll3 = null;
-                Object object = this.bMi.iterator();
-                while (object.hasNext()) {
-                    ll ll4 = object.next();
-                    if (!ll4.bMn.getUniqueId().equals(entity.getUniqueId())) continue;
-                    ll3 = ll4;
-                    object.remove();
-                    ll4.cancel();
-                    this.bMj.remove(ll4.bMn.getUniqueId());
-                    break;
-                }
-                if ((object = ((hz)ll3.bMn).getNPC()) != nPC) {
-                    Messaging.f(bMm, ll3.bMn.getUniqueId());
-                }
-                if (ll3.bMn instanceof Player) {
-                    lc.removeFromWorld(ll3.bMn);
-                    lc.remove(ll3.bMn);
-                } else {
-                    ll3.bMn.remove();
-                }
-            }
-            if (nPC.o(PacketNPC.class)) {
-                this.bMi.add(new ll(entity, () -> ((AbstractNPC)nPC).update()));
+      for (ll var2 : this.bMi) {
+         var2.cancel();
+      }
+
+      this.bMj.clear();
+      this.bMi.clear();
+      bMk.clear();
+      bMl.clear();
+   }
+
+   @Override
+   public void run() {
+      if (bMl.size() > 0) {
+         this.bMi.removeIf(var0 -> {
+            if (!bMl.contains(var0.bMn.getUniqueId())) {
+               return false;
             } else {
-                this.bMi.add(new ll(entity, lc.af((Player)entity)));
+               var0.cancel();
+               return true;
             }
-            this.bMj.add(entity.getUniqueId());
-        }
-        bMk.clear();
-        if (!SpigotUtil.oF()) {
-            for (ll ll5 : this.bMi) {
-                ll5.run();
+         });
+
+         for (UUID var2 : bMl) {
+            this.bMj.remove(var2);
+         }
+
+         bMl.clear();
+      }
+
+      for (Entity var9 : bMk) {
+         NPC var3 = ((hz)var9).getNPC();
+         if (this.bMj.contains(var9.getUniqueId())) {
+            ll var4 = null;
+            Iterator var5 = this.bMi.iterator();
+
+            while (var5.hasNext()) {
+               ll var6 = (ll)var5.next();
+               if (var6.bMn.getUniqueId().equals(var9.getUniqueId())) {
+                  var4 = var6;
+                  var5.remove();
+                  var6.cancel();
+                  this.bMj.remove(var6.bMn.getUniqueId());
+                  break;
+               }
             }
-        }
-    }
 
-    public static void w(Entity entity) {
-        bMk.remove(entity);
-        bMl.add(entity.getUniqueId());
-    }
+            NPC var11 = ((hz)var4.bMn).getNPC();
+            if (var11 != var3) {
+               Messaging.f(bMm, var4.bMn.getUniqueId());
+            }
 
-    public static void x(Entity entity) {
-        bMl.remove(entity.getUniqueId());
-        bMk.add(entity);
-    }
+            if (var4.bMn instanceof Player) {
+               lc.removeFromWorld(var4.bMn);
+               lc.remove(var4.bMn);
+            } else {
+               var4.bMn.remove();
+            }
+         }
 
-    static {
-        bMm = nL.h("TtsgyhwChmvHek+JDIV3gp+95J9w4Sfh3NU8lvi/ftdfUP0Nv9bi9eDhWX/DOvBZbKnO/w==", 628096565);
-        bMk = new ConcurrentLinkedQueue<Entity>();
-        bMl = new ConcurrentLinkedQueue<UUID>();
-    }
+         if (var3.o(PacketNPC.class)) {
+            this.bMi.add(new ll(var9, () -> ((AbstractNPC)var3).update()));
+         } else {
+            this.bMi.add(new ll(var9, lc.af((Player)var9)));
+         }
+
+         this.bMj.add(var9.getUniqueId());
+      }
+
+      bMk.clear();
+      if (!SpigotUtil.oF()) {
+         for (ll var10 : this.bMi) {
+            var10.run();
+         }
+      }
+   }
+
+   public static void w(Entity var0) {
+      bMk.remove(var0);
+      bMl.add(var0.getUniqueId());
+   }
+
+   public static void x(Entity var0) {
+      bMl.remove(var0.getUniqueId());
+      bMk.add(var0);
+   }
 }
-

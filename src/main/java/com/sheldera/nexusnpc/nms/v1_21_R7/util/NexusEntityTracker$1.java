@@ -1,52 +1,37 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.google.common.collect.ForwardingSet
- *  net.minecraft.server.network.ServerPlayerConnection
- *  org.bukkit.Bukkit
- *  org.bukkit.entity.Player
- *  org.bukkit.event.Event
- */
 package com.sheldera.nexusnpc.nms.v1_21_R7.util;
 
 import com.google.common.collect.ForwardingSet;
 import com.sheldera.nexusnpc.api.event.NPCLinkToPlayerEvent;
 import com.sheldera.nexusnpc.api.event.NPCUnlinkFromPlayerEvent;
-import com.sheldera.nexusnpc.nms.v1_21_R7.util.NexusEntityTracker;
 import com.sheldera.practicebot.x.hz;
 import java.util.Set;
 import net.minecraft.server.network.ServerPlayerConnection;
 import org.bukkit.Bukkit;
-import org.bukkit.entity.Player;
-import org.bukkit.event.Event;
 
-class NexusEntityTracker$1
-extends ForwardingSet<ServerPlayerConnection> {
-    final /* synthetic */ NexusEntityTracker bRQ;
+class NexusEntityTracker$1 extends ForwardingSet<ServerPlayerConnection> {
+   NexusEntityTracker$1(NexusEntityTracker var1) {
+      this.bRQ = var1;
+   }
 
-    NexusEntityTracker$1(NexusEntityTracker nexusEntityTracker) {
-        this.bRQ = nexusEntityTracker;
-    }
+   public boolean add(ServerPlayerConnection var1) {
+      boolean var2 = super.add(var1);
+      if (var2 && NPCLinkToPlayerEvent.getHandlerList().getRegisteredListeners().length > 0) {
+         Bukkit.getPluginManager().callEvent(new NPCLinkToPlayerEvent(((hz)this.bRQ.bRG).getNPC(), var1.p().getBukkitEntity(), !Bukkit.isPrimaryThread()));
+      }
 
-    public boolean add(ServerPlayerConnection serverPlayerConnection) {
-        boolean bl2 = super.add((Object)serverPlayerConnection);
-        if (bl2 && NPCLinkToPlayerEvent.getHandlerList().getRegisteredListeners().length > 0) {
-            Bukkit.getPluginManager().callEvent((Event)new NPCLinkToPlayerEvent(((hz)this.bRQ.bRG).getNPC(), (Player)serverPlayerConnection.p().getBukkitEntity(), !Bukkit.isPrimaryThread()));
-        }
-        return bl2;
-    }
+      return var2;
+   }
 
-    protected Set<ServerPlayerConnection> delegate() {
-        return this.bRQ.bRF;
-    }
+   protected Set<ServerPlayerConnection> delegate() {
+      return this.bRQ.bRF;
+   }
 
-    public boolean remove(Object object) {
-        boolean bl2 = super.remove(object);
-        if (bl2 && NPCUnlinkFromPlayerEvent.getHandlerList().getRegisteredListeners().length > 0) {
-            Bukkit.getPluginManager().callEvent((Event)new NPCUnlinkFromPlayerEvent(((hz)this.bRQ.bRG).getNPC(), (Player)((ServerPlayerConnection)object).p().getBukkitEntity()));
-        }
-        return bl2;
-    }
+   public boolean remove(Object var1) {
+      boolean var2 = super.remove(var1);
+      if (var2 && NPCUnlinkFromPlayerEvent.getHandlerList().getRegisteredListeners().length > 0) {
+         Bukkit.getPluginManager().callEvent(new NPCUnlinkFromPlayerEvent(((hz)this.bRQ.bRG).getNPC(), ((ServerPlayerConnection)var1).p().getBukkitEntity()));
+      }
+
+      return var2;
+   }
 }
-

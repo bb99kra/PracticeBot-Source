@@ -1,125 +1,131 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.Location
- *  org.bukkit.World
- *  org.bukkit.entity.Entity
- *  org.bukkit.plugin.Plugin
- */
 package com.sheldera.nexusnpc.api.util.schedulers;
 
 import com.sheldera.nexusnpc.api.util.SpigotUtil;
-import com.sheldera.nexusnpc.api.util.schedulers.SchedulerRunnable$FoliaSchedulerRunnableImpl;
-import com.sheldera.nexusnpc.api.util.schedulers.SchedulerRunnable$SpigotSchedulerRunnableImpl;
-import com.sheldera.nexusnpc.api.util.schedulers.SchedulerTask;
-import com.sheldera.practicebot.x.nL;
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.entity.Entity;
 import org.bukkit.plugin.Plugin;
 
-public abstract class SchedulerRunnable
-implements Runnable {
-    private SchedulerTask QF;
-    private static final /* synthetic */ String aNY;
+public abstract class SchedulerRunnable implements Runnable {
+   private SchedulerTask QF;
 
-    public void cancel() {
-        this.oM();
-        this.QF.cancel();
-    }
+   public void cancel() {
+      this.oM();
+      this.QF.cancel();
+   }
 
-    private void oM() {
-        if (this.QF == null) {
-            throw new IllegalStateException(aNY);
-        }
-    }
+   private void oM() {
+      if (this.QF == null) {
+         throw new IllegalStateException(aNY);
+      }
+   }
 
-    public SchedulerTask oN() {
-        this.oM();
-        return this.QF;
-    }
+   public SchedulerTask oN() {
+      this.oM();
+      return this.QF;
+   }
 
-    public int oO() {
-        this.oM();
-        return this.QF.oP().hashCode();
-    }
+   public int oO() {
+      this.oM();
+      return this.QF.oP().hashCode();
+   }
 
-    public boolean isCancelled() {
-        this.oM();
-        return this.QF.isCancelled();
-    }
+   public boolean isCancelled() {
+      this.oM();
+      return this.QF.isCancelled();
+   }
 
-    @Override
-    public abstract void run();
+   @Override
+   public abstract void run();
 
-    public SchedulerTask a(Plugin plugin, Entity entity, Runnable runnable) {
-        return SpigotUtil.oF() ? new SchedulerRunnable$FoliaSchedulerRunnableImpl(this).a(plugin, entity, runnable) : new SchedulerRunnable$SpigotSchedulerRunnableImpl(this).a(plugin, entity, runnable);
-    }
+   public SchedulerTask a(Plugin var1, Entity var2, Runnable var3) {
+      return SpigotUtil.oF()
+         ? new SchedulerRunnable$FoliaSchedulerRunnableImpl(this).a(var1, var2, var3)
+         : new SchedulerRunnable$SpigotSchedulerRunnableImpl(this).a(var1, var2, var3);
+   }
 
-    public SchedulerTask a(Plugin plugin, Entity entity, Runnable runnable, long l2) {
-        return SpigotUtil.oF() ? new SchedulerRunnable$FoliaSchedulerRunnableImpl(this).a(plugin, entity, runnable, l2) : new SchedulerRunnable$SpigotSchedulerRunnableImpl(this).a(plugin, entity, runnable, l2);
-    }
+   public SchedulerTask a(Plugin var1, Entity var2, Runnable var3, long var4) {
+      return SpigotUtil.oF()
+         ? new SchedulerRunnable$FoliaSchedulerRunnableImpl(this).a(var1, var2, var3, var4)
+         : new SchedulerRunnable$SpigotSchedulerRunnableImpl(this).a(var1, var2, var3, var4);
+   }
 
-    public SchedulerTask a(Plugin plugin, Entity entity, Runnable runnable, long l2, long l3) {
-        return SpigotUtil.oF() ? new SchedulerRunnable$FoliaSchedulerRunnableImpl(this).a(plugin, entity, runnable, l2, l3) : new SchedulerRunnable$SpigotSchedulerRunnableImpl(this).a(plugin, entity, runnable, l2, l3);
-    }
+   public SchedulerTask a(Plugin var1, Entity var2, Runnable var3, long var4, long var6) {
+      return SpigotUtil.oF()
+         ? new SchedulerRunnable$FoliaSchedulerRunnableImpl(this).a(var1, var2, var3, var4, var6)
+         : new SchedulerRunnable$SpigotSchedulerRunnableImpl(this).a(var1, var2, var3, var4, var6);
+   }
 
-    public SchedulerTask a(Plugin plugin, Location location) {
-        return SpigotUtil.oF() ? new SchedulerRunnable$FoliaSchedulerRunnableImpl(this).a(plugin, location) : new SchedulerRunnable$SpigotSchedulerRunnableImpl(this).a(plugin, location);
-    }
+   public SchedulerTask a(Plugin var1, Location var2) {
+      return SpigotUtil.oF()
+         ? new SchedulerRunnable$FoliaSchedulerRunnableImpl(this).a(var1, var2)
+         : new SchedulerRunnable$SpigotSchedulerRunnableImpl(this).a(var1, var2);
+   }
 
-    public SchedulerTask a(Plugin plugin, World world, int n2, int n3) {
-        return SpigotUtil.oF() ? new SchedulerRunnable$FoliaSchedulerRunnableImpl(this).a(plugin, world, n2, n3) : new SchedulerRunnable$SpigotSchedulerRunnableImpl(this).a(plugin, world, n2, n3);
-    }
+   public SchedulerTask a(Plugin var1, World var2, int var3, int var4) {
+      return SpigotUtil.oF()
+         ? new SchedulerRunnable$FoliaSchedulerRunnableImpl(this).a(var1, var2, var3, var4)
+         : new SchedulerRunnable$SpigotSchedulerRunnableImpl(this).a(var1, var2, var3, var4);
+   }
 
-    public SchedulerTask a(Plugin plugin, Location location, long l2) {
-        return SpigotUtil.oF() ? new SchedulerRunnable$FoliaSchedulerRunnableImpl(this).a(plugin, location, l2) : new SchedulerRunnable$SpigotSchedulerRunnableImpl(this).a(plugin, location, l2);
-    }
+   public SchedulerTask a(Plugin var1, Location var2, long var3) {
+      return SpigotUtil.oF()
+         ? new SchedulerRunnable$FoliaSchedulerRunnableImpl(this).a(var1, var2, var3)
+         : new SchedulerRunnable$SpigotSchedulerRunnableImpl(this).a(var1, var2, var3);
+   }
 
-    public SchedulerTask a(Plugin plugin, World world, int n2, int n3, long l2) {
-        return SpigotUtil.oF() ? new SchedulerRunnable$FoliaSchedulerRunnableImpl(this).a(plugin, world, n2, n3, l2) : new SchedulerRunnable$SpigotSchedulerRunnableImpl(this).a(plugin, world, n2, n3, l2);
-    }
+   public SchedulerTask a(Plugin var1, World var2, int var3, int var4, long var5) {
+      return SpigotUtil.oF()
+         ? new SchedulerRunnable$FoliaSchedulerRunnableImpl(this).a(var1, var2, var3, var4, var5)
+         : new SchedulerRunnable$SpigotSchedulerRunnableImpl(this).a(var1, var2, var3, var4, var5);
+   }
 
-    public SchedulerTask a(Plugin plugin, Location location, long l2, long l3) {
-        return SpigotUtil.oF() ? new SchedulerRunnable$FoliaSchedulerRunnableImpl(this).a(plugin, location, l2, l3) : new SchedulerRunnable$SpigotSchedulerRunnableImpl(this).a(plugin, location, l2, l3);
-    }
+   public SchedulerTask a(Plugin var1, Location var2, long var3, long var5) {
+      return SpigotUtil.oF()
+         ? new SchedulerRunnable$FoliaSchedulerRunnableImpl(this).a(var1, var2, var3, var5)
+         : new SchedulerRunnable$SpigotSchedulerRunnableImpl(this).a(var1, var2, var3, var5);
+   }
 
-    public SchedulerTask a(Plugin plugin, World world, int n2, int n3, long l2, long l3) {
-        return SpigotUtil.oF() ? new SchedulerRunnable$FoliaSchedulerRunnableImpl(this).a(plugin, world, n2, n3, l2, l3) : new SchedulerRunnable$SpigotSchedulerRunnableImpl(this).a(plugin, world, n2, n3, l2, l3);
-    }
+   public SchedulerTask a(Plugin var1, World var2, int var3, int var4, long var5, long var7) {
+      return SpigotUtil.oF()
+         ? new SchedulerRunnable$FoliaSchedulerRunnableImpl(this).a(var1, var2, var3, var4, var5, var7)
+         : new SchedulerRunnable$SpigotSchedulerRunnableImpl(this).a(var1, var2, var3, var4, var5, var7);
+   }
 
-    public SchedulerTask b(Plugin plugin) {
-        return SpigotUtil.oF() ? new SchedulerRunnable$FoliaSchedulerRunnableImpl(this).b(plugin) : new SchedulerRunnable$SpigotSchedulerRunnableImpl(this).b(plugin);
-    }
+   public SchedulerTask b(Plugin var1) {
+      return SpigotUtil.oF() ? new SchedulerRunnable$FoliaSchedulerRunnableImpl(this).b(var1) : new SchedulerRunnable$SpigotSchedulerRunnableImpl(this).b(var1);
+   }
 
-    public SchedulerTask c(Plugin plugin) {
-        return SpigotUtil.oF() ? new SchedulerRunnable$FoliaSchedulerRunnableImpl(this).c(plugin) : new SchedulerRunnable$SpigotSchedulerRunnableImpl(this).c(plugin);
-    }
+   public SchedulerTask c(Plugin var1) {
+      return SpigotUtil.oF() ? new SchedulerRunnable$FoliaSchedulerRunnableImpl(this).c(var1) : new SchedulerRunnable$SpigotSchedulerRunnableImpl(this).c(var1);
+   }
 
-    public SchedulerTask a(Plugin plugin, long l2) {
-        return SpigotUtil.oF() ? new SchedulerRunnable$FoliaSchedulerRunnableImpl(this).a(plugin, l2) : new SchedulerRunnable$SpigotSchedulerRunnableImpl(this).a(plugin, l2);
-    }
+   public SchedulerTask a(Plugin var1, long var2) {
+      return SpigotUtil.oF()
+         ? new SchedulerRunnable$FoliaSchedulerRunnableImpl(this).a(var1, var2)
+         : new SchedulerRunnable$SpigotSchedulerRunnableImpl(this).a(var1, var2);
+   }
 
-    public SchedulerTask b(Plugin plugin, long l2) {
-        return SpigotUtil.oF() ? new SchedulerRunnable$FoliaSchedulerRunnableImpl(this).b(plugin, l2) : new SchedulerRunnable$SpigotSchedulerRunnableImpl(this).b(plugin, l2);
-    }
+   public SchedulerTask b(Plugin var1, long var2) {
+      return SpigotUtil.oF()
+         ? new SchedulerRunnable$FoliaSchedulerRunnableImpl(this).b(var1, var2)
+         : new SchedulerRunnable$SpigotSchedulerRunnableImpl(this).b(var1, var2);
+   }
 
-    public SchedulerTask a(Plugin plugin, long l2, long l3) {
-        return SpigotUtil.oF() ? new SchedulerRunnable$FoliaSchedulerRunnableImpl(this).a(plugin, l2, l3) : new SchedulerRunnable$SpigotSchedulerRunnableImpl(this).a(plugin, l2, l3);
-    }
+   public SchedulerTask a(Plugin var1, long var2, long var4) {
+      return SpigotUtil.oF()
+         ? new SchedulerRunnable$FoliaSchedulerRunnableImpl(this).a(var1, var2, var4)
+         : new SchedulerRunnable$SpigotSchedulerRunnableImpl(this).a(var1, var2, var4);
+   }
 
-    public SchedulerTask b(Plugin plugin, long l2, long l3) {
-        return SpigotUtil.oF() ? new SchedulerRunnable$FoliaSchedulerRunnableImpl(this).b(plugin, l2, l3) : new SchedulerRunnable$SpigotSchedulerRunnableImpl(this).b(plugin, l2, l3);
-    }
+   public SchedulerTask b(Plugin var1, long var2, long var4) {
+      return SpigotUtil.oF()
+         ? new SchedulerRunnable$FoliaSchedulerRunnableImpl(this).b(var1, var2, var4)
+         : new SchedulerRunnable$SpigotSchedulerRunnableImpl(this).b(var1, var2, var4);
+   }
 
-    protected SchedulerTask a(SchedulerTask schedulerTask) {
-        this.QF = schedulerTask;
-        return schedulerTask;
-    }
-
-    static {
-        aNY = nL.h("rECC3S4BOi7IZZbyXpv+gjaeE7GgkQ==", -2045287129);
-    }
+   protected SchedulerTask a(SchedulerTask var1) {
+      this.QF = var1;
+      return var1;
+   }
 }
-

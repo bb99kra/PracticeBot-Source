@@ -1,114 +1,82 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.google.gson.Gson
- *  com.google.gson.GsonBuilder
- *  com.google.gson.TypeAdapterFactory
- *  net.md_5.bungee.api.chat.BaseComponent
- *  net.md_5.bungee.chat.ComponentSerializer
- *  org.jetbrains.annotations.NotNull
- */
 package nexus.libs.kyori.adventure.text.serializer.bungeecord;
 
 import com.google.gson.Gson;
-import com.google.gson.GsonBuilder;
-import com.google.gson.TypeAdapterFactory;
 import java.lang.reflect.Field;
 import java.util.Objects;
 import net.md_5.bungee.api.chat.BaseComponent;
 import nexus.libs.kyori.adventure.text.Component;
 import nexus.libs.kyori.adventure.text.serializer.ComponentSerializer;
-import nexus.libs.kyori.adventure.text.serializer.bungeecord.BungeeComponentSerializer$AdapterComponent;
-import nexus.libs.kyori.adventure.text.serializer.bungeecord.GsonInjections;
-import nexus.libs.kyori.adventure.text.serializer.bungeecord.SelfSerializable$AdapterFactory;
 import nexus.libs.kyori.adventure.text.serializer.gson.GsonComponentSerializer;
 import nexus.libs.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import org.jetbrains.annotations.NotNull;
 
-public final class BungeeComponentSerializer
-implements ComponentSerializer<Component, Component, BaseComponent[]> {
-    private static boolean SUPPORTED = true;
-    private static final BungeeComponentSerializer MODERN;
-    private static final BungeeComponentSerializer PRE_1_16;
-    private final GsonComponentSerializer serializer;
-    private final LegacyComponentSerializer legacySerializer;
+public final class BungeeComponentSerializer implements ComponentSerializer<Component, Component, BaseComponent[]> {
+   private static boolean SUPPORTED = true;
+   private static final BungeeComponentSerializer MODERN = new BungeeComponentSerializer(
+      GsonComponentSerializer.gson(), LegacyComponentSerializer.builder().hexColors().useUnusualXRepeatedCharacterHexFormat().build()
+   );
+   private static final BungeeComponentSerializer PRE_1_16 = new BungeeComponentSerializer(
+      GsonComponentSerializer.builder().downsampleColors().emitLegacyHoverEvent().build(), LegacyComponentSerializer.legacySection()
+   );
+   private final GsonComponentSerializer serializer;
+   private final LegacyComponentSerializer legacySerializer;
 
-    public static boolean isNative() {
-        return SUPPORTED;
-    }
+   public static boolean isNative() {
+      return SUPPORTED;
+   }
 
-    public static BungeeComponentSerializer get() {
-        return MODERN;
-    }
+   public static BungeeComponentSerializer get() {
+      return MODERN;
+   }
 
-    public static BungeeComponentSerializer legacy() {
-        return PRE_1_16;
-    }
+   public static BungeeComponentSerializer legacy() {
+      return PRE_1_16;
+   }
 
-    public static BungeeComponentSerializer of(GsonComponentSerializer gsonComponentSerializer, LegacyComponentSerializer legacyComponentSerializer) {
-        if (gsonComponentSerializer == null || legacyComponentSerializer == null) {
-            return null;
-        }
-        return new BungeeComponentSerializer(gsonComponentSerializer, legacyComponentSerializer);
-    }
+   public static BungeeComponentSerializer of(GsonComponentSerializer var0, LegacyComponentSerializer var1) {
+      return var0 != null && var1 != null ? new BungeeComponentSerializer(var0, var1) : null;
+   }
 
-    public static boolean inject(Gson gson) {
-        boolean bl2 = GsonInjections.injectGson(Objects.requireNonNull(gson, "existing"), gsonBuilder -> {
-            GsonComponentSerializer.gson().populator().apply((GsonBuilder)gsonBuilder);
-            gsonBuilder.registerTypeAdapterFactory((TypeAdapterFactory)new SelfSerializable$AdapterFactory());
-        });
-        SUPPORTED &= bl2;
-        return bl2;
-    }
+   public static boolean inject(Gson var0) {
+      boolean var1 = GsonInjections.injectGson(Objects.requireNonNull(var0, "existing"), var0x -> {
+         GsonComponentSerializer.gson().populator().apply(var0x);
+         var0x.registerTypeAdapterFactory(new SelfSerializable$AdapterFactory());
+      });
+      SUPPORTED &= var1;
+      return var1;
+   }
 
-    private BungeeComponentSerializer(GsonComponentSerializer gsonComponentSerializer, LegacyComponentSerializer legacyComponentSerializer) {
-        this.serializer = gsonComponentSerializer;
-        this.legacySerializer = legacyComponentSerializer;
-    }
+   private BungeeComponentSerializer(GsonComponentSerializer var1, LegacyComponentSerializer var2) {
+      this.serializer = var1;
+      this.legacySerializer = var2;
+   }
 
-    private static void bind() {
-        try {
-            Field field = GsonInjections.field(net.md_5.bungee.chat.ComponentSerializer.class, "gson");
-            BungeeComponentSerializer.inject((Gson)field.get(null));
-        }
-        catch (Throwable throwable) {
-            SUPPORTED = false;
-        }
-    }
+   private static void bind() {
+      try {
+         Field var0 = GsonInjections.field(net.md_5.bungee.chat.ComponentSerializer.class, "gson");
+         inject((Gson)var0.get(null));
+      } catch (Throwable var1) {
+         SUPPORTED = false;
+      }
+   }
 
-    @Override
-    @NotNull
-    public Component deserialize(@NotNull BaseComponent[] baseComponentArray) {
-        Objects.requireNonNull(baseComponentArray, "input");
-        if (baseComponentArray.length == 1 && baseComponentArray[0] instanceof BungeeComponentSerializer$AdapterComponent) {
-            return BungeeComponentSerializer$AdapterComponent.access$000((BungeeComponentSerializer$AdapterComponent)baseComponentArray[0]);
-        }
-        return this.serializer.deserialize(net.md_5.bungee.chat.ComponentSerializer.toString((BaseComponent[])baseComponentArray));
-    }
+   @NotNull
+   public Component deserialize(@NotNull BaseComponent[] var1) {
+      Objects.requireNonNull(var1, "input");
+      return var1.length == 1 && var1[0] instanceof BungeeComponentSerializer$AdapterComponent
+         ? BungeeComponentSerializer$AdapterComponent.access$000((BungeeComponentSerializer$AdapterComponent)var1[0])
+         : this.serializer.deserialize(net.md_5.bungee.chat.ComponentSerializer.toString(var1));
+   }
 
-    @Override
-    @NotNull
-    public BaseComponent[] serialize(@NotNull Component component) {
-        Objects.requireNonNull(component, "component");
-        if (SUPPORTED) {
-            return new BaseComponent[]{new BungeeComponentSerializer$AdapterComponent(this, component)};
-        }
-        return net.md_5.bungee.chat.ComponentSerializer.parse((String)((String)this.serializer.serialize(component)));
-    }
+   @NotNull
+   public BaseComponent[] serialize(@NotNull Component var1) {
+      Objects.requireNonNull(var1, "component");
+      return SUPPORTED
+         ? new BaseComponent[]{new BungeeComponentSerializer$AdapterComponent(this, var1)}
+         : net.md_5.bungee.chat.ComponentSerializer.parse(this.serializer.serialize(var1));
+   }
 
-    static /* synthetic */ LegacyComponentSerializer access$100(BungeeComponentSerializer bungeeComponentSerializer) {
-        return bungeeComponentSerializer.legacySerializer;
-    }
-
-    static /* synthetic */ GsonComponentSerializer access$200(BungeeComponentSerializer bungeeComponentSerializer) {
-        return bungeeComponentSerializer.serializer;
-    }
-
-    static {
-        BungeeComponentSerializer.bind();
-        MODERN = new BungeeComponentSerializer(GsonComponentSerializer.gson(), LegacyComponentSerializer.builder().hexColors().useUnusualXRepeatedCharacterHexFormat().build());
-        PRE_1_16 = new BungeeComponentSerializer(GsonComponentSerializer.builder().downsampleColors().emitLegacyHoverEvent().build(), LegacyComponentSerializer.legacySection());
-    }
+   static {
+      bind();
+   }
 }
-

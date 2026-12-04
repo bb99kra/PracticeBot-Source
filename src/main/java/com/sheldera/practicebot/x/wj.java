@@ -1,6 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
 
 import java.net.MalformedURLException;
@@ -9,28 +6,25 @@ import java.net.URLClassLoader;
 import java.nio.file.Path;
 import java.util.Objects;
 
-public class wj
-extends URLClassLoader {
-    public wj(URL ... uRLArray) {
-        super(Objects.requireNonNull(uRLArray, "urls"), ClassLoader.getSystemClassLoader().getParent());
-    }
+public class wj extends URLClassLoader {
+   public wj(URL... var1) {
+      super(Objects.requireNonNull(var1, "urls"), ClassLoader.getSystemClassLoader().getParent());
+   }
 
-    @Override
-    public void addURL(URL uRL) {
-        super.addURL(uRL);
-    }
+   @Override
+   public void addURL(URL var1) {
+      super.addURL(var1);
+   }
 
-    public void f(Path path) {
-        try {
-            this.addURL(Objects.requireNonNull(path, "path").toUri().toURL());
-        }
-        catch (MalformedURLException malformedURLException) {
-            throw new IllegalArgumentException(malformedURLException);
-        }
-    }
+   public void f(Path var1) {
+      try {
+         this.addURL(Objects.requireNonNull(var1, "path").toUri().toURL());
+      } catch (MalformedURLException var3) {
+         throw new IllegalArgumentException(var3);
+      }
+   }
 
-    static {
-        ClassLoader.registerAsParallelCapable();
-    }
+   static {
+      ClassLoader.registerAsParallelCapable();
+   }
 }
-

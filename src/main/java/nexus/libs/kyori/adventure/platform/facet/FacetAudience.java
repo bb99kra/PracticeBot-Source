@@ -1,12 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.ApiStatus$Internal
- *  org.jetbrains.annotations.ApiStatus$OverrideOnly
- *  org.jetbrains.annotations.NotNull
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.kyori.adventure.platform.facet;
 
 import java.io.Closeable;
@@ -17,28 +8,16 @@ import java.util.LinkedList;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
+import java.util.Map.Entry;
 import java.util.concurrent.CopyOnWriteArraySet;
 import nexus.libs.kyori.adventure.audience.Audience;
 import nexus.libs.kyori.adventure.audience.MessageType;
 import nexus.libs.kyori.adventure.bossbar.BossBar;
+import nexus.libs.kyori.adventure.bossbar.BossBar$Listener;
 import nexus.libs.kyori.adventure.chat.ChatType$Bound;
 import nexus.libs.kyori.adventure.chat.SignedMessage;
 import nexus.libs.kyori.adventure.identity.Identity;
 import nexus.libs.kyori.adventure.inventory.Book;
-import nexus.libs.kyori.adventure.platform.facet.Facet;
-import nexus.libs.kyori.adventure.platform.facet.Facet$ActionBar;
-import nexus.libs.kyori.adventure.platform.facet.Facet$Book;
-import nexus.libs.kyori.adventure.platform.facet.Facet$BossBar;
-import nexus.libs.kyori.adventure.platform.facet.Facet$BossBar$Builder;
-import nexus.libs.kyori.adventure.platform.facet.Facet$Chat;
-import nexus.libs.kyori.adventure.platform.facet.Facet$EntitySound;
-import nexus.libs.kyori.adventure.platform.facet.Facet$Message;
-import nexus.libs.kyori.adventure.platform.facet.Facet$Pointers;
-import nexus.libs.kyori.adventure.platform.facet.Facet$Sound;
-import nexus.libs.kyori.adventure.platform.facet.Facet$TabList;
-import nexus.libs.kyori.adventure.platform.facet.Facet$Title;
-import nexus.libs.kyori.adventure.platform.facet.FacetAudienceProvider;
-import nexus.libs.kyori.adventure.platform.facet.FacetBossBarListener;
 import nexus.libs.kyori.adventure.pointer.Pointers;
 import nexus.libs.kyori.adventure.pointer.Pointers$Builder;
 import nexus.libs.kyori.adventure.sound.Sound;
@@ -49,457 +28,461 @@ import nexus.libs.kyori.adventure.text.flattener.ComponentFlattener;
 import nexus.libs.kyori.adventure.title.Title;
 import nexus.libs.kyori.adventure.title.Title$Times;
 import nexus.libs.kyori.adventure.title.TitlePart;
-import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import org.jetbrains.annotations.ApiStatus.Internal;
+import org.jetbrains.annotations.ApiStatus.OverrideOnly;
 
-@ApiStatus.Internal
-public class FacetAudience<V>
-implements Closeable,
-Audience {
-    @NotNull
-    protected final FacetAudienceProvider<V, FacetAudience<V>> provider;
-    @NotNull
-    private final Set<V> viewers;
-    @Nullable
-    private V viewer;
-    private volatile Pointers pointers;
-    private final Facet$Chat<V, Object> chat;
-    private final Facet$ActionBar<V, Object> actionBar;
-    private final Facet$Title<V, Object, Object, Object> title;
-    private final Facet$Sound<V, Object> sound;
-    private final Facet$EntitySound<V, Object> entitySound;
-    private final Facet$Book<V, Object, Object> book;
-    private final Facet$BossBar$Builder<V, Facet$BossBar<V>> bossBar;
-    @Nullable
-    private final Map<BossBar, Facet$BossBar<V>> bossBars;
-    private final Facet$TabList<V, Object> tabList;
-    @NotNull
-    private final Collection<? extends Facet$Pointers<V>> pointerProviders;
+@Internal
+public class FacetAudience<V> implements Closeable, Audience {
+   @NotNull
+   protected final FacetAudienceProvider<V, FacetAudience<V>> provider;
+   @NotNull
+   private final Set<V> viewers;
+   @Nullable
+   private V viewer;
+   private volatile Pointers pointers;
+   private final Facet$Chat<V, Object> chat;
+   private final Facet$ActionBar<V, Object> actionBar;
+   private final Facet$Title<V, Object, Object, Object> title;
+   private final Facet$Sound<V, Object> sound;
+   private final Facet$EntitySound<V, Object> entitySound;
+   private final Facet$Book<V, Object, Object> book;
+   private final Facet$BossBar$Builder<V, Facet$BossBar<V>> bossBar;
+   @Nullable
+   private final Map<BossBar, Facet$BossBar<V>> bossBars;
+   private final Facet$TabList<V, Object> tabList;
+   @NotNull
+   private final Collection<? extends Facet$Pointers<V>> pointerProviders;
 
-    public FacetAudience(@NotNull FacetAudienceProvider facetAudienceProvider, @NotNull Collection<? extends V> collection, @Nullable Collection<? extends Facet$Chat> collection2, @Nullable Collection<? extends Facet$ActionBar> collection3, @Nullable Collection<? extends Facet$Title> collection4, @Nullable Collection<? extends Facet$Sound> collection5, @Nullable Collection<? extends Facet$EntitySound> collection6, @Nullable Collection<? extends Facet$Book> collection7, @Nullable Collection<? extends Facet$BossBar$Builder> collection8, @Nullable Collection<? extends Facet$TabList> collection9, @Nullable Collection<? extends Facet$Pointers> collection10) {
-        this.provider = Objects.requireNonNull(facetAudienceProvider, "audience provider");
-        this.viewers = new CopyOnWriteArraySet<V>();
-        for (V v2 : Objects.requireNonNull(collection, "viewers")) {
-            this.addViewer(v2);
-        }
-        this.refresh();
-        this.chat = Facet.of(collection2, this.viewer);
-        this.actionBar = Facet.of(collection3, this.viewer);
-        this.title = Facet.of(collection4, this.viewer);
-        this.sound = Facet.of(collection5, this.viewer);
-        this.entitySound = Facet.of(collection6, this.viewer);
-        this.book = Facet.of(collection7, this.viewer);
-        this.bossBar = Facet.of(collection8, this.viewer);
-        this.bossBars = this.bossBar == null ? null : Collections.synchronizedMap(new IdentityHashMap(4));
-        this.tabList = Facet.of(collection9, this.viewer);
-        this.pointerProviders = collection10 == null ? Collections.emptyList() : collection10;
-    }
+   public FacetAudience(
+      @NotNull FacetAudienceProvider var1,
+      @NotNull Collection<? extends V> var2,
+      @Nullable Collection<? extends Facet$Chat> var3,
+      @Nullable Collection<? extends Facet$ActionBar> var4,
+      @Nullable Collection<? extends Facet$Title> var5,
+      @Nullable Collection<? extends Facet$Sound> var6,
+      @Nullable Collection<? extends Facet$EntitySound> var7,
+      @Nullable Collection<? extends Facet$Book> var8,
+      @Nullable Collection<? extends Facet$BossBar$Builder> var9,
+      @Nullable Collection<? extends Facet$TabList> var10,
+      @Nullable Collection<? extends Facet$Pointers> var11
+   ) {
+      this.provider = Objects.requireNonNull(var1, "audience provider");
+      this.viewers = new CopyOnWriteArraySet<>();
 
-    public void addViewer(@NotNull V v2) {
-        if (this.viewers.add(v2) && this.viewer == null) {
-            this.viewer = v2;
-            this.refresh();
-        }
-    }
+      for (Object var13 : Objects.requireNonNull(var2, "viewers")) {
+         this.addViewer((V)var13);
+      }
 
-    public void removeViewer(@NotNull V v2) {
-        if (this.viewers.remove(v2) && this.viewer == v2) {
-            this.viewer = this.viewers.isEmpty() ? null : this.viewers.iterator().next();
-            this.refresh();
-        }
-        if (this.bossBars == null) {
-            return;
-        }
-        for (Facet$BossBar<V> facet$BossBar : this.bossBars.values()) {
-            facet$BossBar.removeViewer(v2);
-        }
-    }
+      this.refresh();
+      this.chat = Facet.of(var3, this.viewer);
+      this.actionBar = Facet.of(var4, this.viewer);
+      this.title = Facet.of(var5, this.viewer);
+      this.sound = Facet.of(var6, this.viewer);
+      this.entitySound = Facet.of(var7, this.viewer);
+      this.book = Facet.of(var8, this.viewer);
+      this.bossBar = Facet.of(var9, this.viewer);
+      this.bossBars = this.bossBar == null ? null : Collections.synchronizedMap(new IdentityHashMap<>(4));
+      this.tabList = Facet.of(var10, this.viewer);
+      this.pointerProviders = (Collection<? extends Facet$Pointers<V>>)(var11 == null ? Collections.emptyList() : var11);
+   }
 
-    /*
-     * WARNING - Removed try catching itself - possible behaviour change.
-     */
-    public void refresh() {
-        FacetAudience facetAudience = this;
-        synchronized (facetAudience) {
-            this.pointers = null;
-        }
-        if (this.bossBars == null) {
-            return;
-        }
-        for (Map.Entry entry : this.bossBars.entrySet()) {
-            BossBar bossBar = (BossBar)entry.getKey();
-            Facet$BossBar facet$BossBar = (Facet$BossBar)entry.getValue();
-            facet$BossBar.bossBarNameChanged(bossBar, bossBar.name(), bossBar.name());
-        }
-    }
+   public void addViewer(@NotNull V var1) {
+      if (this.viewers.add((V)var1) && this.viewer == null) {
+         this.viewer = (V)var1;
+         this.refresh();
+      }
+   }
 
-    @Override
-    public void sendMessage(@NotNull Identity identity, @NotNull Component component, @NotNull MessageType messageType) {
-        if (this.chat == null) {
-            return;
-        }
-        Object object = this.createMessage(component, this.chat);
-        if (object == null) {
-            return;
-        }
-        for (V v2 : this.viewers) {
-            this.chat.sendMessage(v2, identity, object, (Object)messageType);
-        }
-    }
+   public void removeViewer(@NotNull V var1) {
+      if (this.viewers.remove(var1) && this.viewer == var1) {
+         this.viewer = this.viewers.isEmpty() ? null : this.viewers.iterator().next();
+         this.refresh();
+      }
 
-    @Override
-    public void sendMessage(@NotNull Component component, ChatType$Bound chatType$Bound) {
-        if (this.chat == null) {
-            return;
-        }
-        Object object = this.createMessage(component, this.chat);
-        if (object == null) {
-            return;
-        }
-        Component component2 = this.provider.componentRenderer.render(chatType$Bound.name(), this);
-        Component component3 = null;
-        if (chatType$Bound.target() != null) {
-            component3 = this.provider.componentRenderer.render(chatType$Bound.target(), this);
-        }
-        ChatType$Bound chatType$Bound2 = chatType$Bound.type().bind(component2, component3);
-        for (V v2 : this.viewers) {
-            this.chat.sendMessage(v2, Identity.nil(), object, chatType$Bound2);
-        }
-    }
+      if (this.bossBars != null) {
+         for (Facet$BossBar var3 : this.bossBars.values()) {
+            var3.removeViewer(var1);
+         }
+      }
+   }
 
-    @Override
-    public void sendMessage(@NotNull SignedMessage signedMessage, ChatType$Bound chatType$Bound) {
-        if (signedMessage.isSystem()) {
-            Component component = signedMessage.unsignedContent() != null ? signedMessage.unsignedContent() : Component.text(signedMessage.message());
-            this.sendMessage(component, chatType$Bound);
-        } else {
-            Audience.super.sendMessage(signedMessage, chatType$Bound);
-        }
-    }
+   public void refresh() {
+      synchronized (this) {
+         this.pointers = null;
+      }
 
-    @Override
-    public void sendActionBar(@NotNull Component component) {
-        if (this.actionBar == null) {
-            return;
-        }
-        Object object = this.createMessage(component, this.actionBar);
-        if (object == null) {
-            return;
-        }
-        for (V v2 : this.viewers) {
-            this.actionBar.sendMessage(v2, object);
-        }
-    }
+      if (this.bossBars != null) {
+         for (Entry var2 : this.bossBars.entrySet()) {
+            BossBar var3 = (BossBar)var2.getKey();
+            Facet$BossBar var4 = (Facet$BossBar)var2.getValue();
+            var4.bossBarNameChanged(var3, var3.name(), var3.name());
+         }
+      }
+   }
 
-    @Override
-    public void playSound(Sound sound) {
-        if (this.sound == null) {
-            return;
-        }
-        for (V v2 : this.viewers) {
-            Object p2 = this.sound.createPosition(v2);
-            if (p2 == null) continue;
-            this.sound.playSound(v2, sound, p2);
-        }
-    }
-
-    @Override
-    public void playSound(@NotNull Sound sound, Sound$Emitter sound$Emitter) {
-        if (this.entitySound == null) {
-            return;
-        }
-        if (sound$Emitter == Sound$Emitter.self()) {
-            for (V v2 : this.viewers) {
-                Object object = this.entitySound.createForSelf(v2, sound);
-                if (object == null) continue;
-                this.entitySound.playSound(v2, object);
+   @Override
+   public void sendMessage(@NotNull Identity var1, @NotNull Component var2, @NotNull MessageType var3) {
+      if (this.chat != null) {
+         Object var4 = this.createMessage(var2, this.chat);
+         if (var4 != null) {
+            for (Object var6 : this.viewers) {
+               this.chat.sendMessage((V)var6, var1, var4, var3);
             }
-        } else {
-            Object object = this.entitySound.createForEmitter(sound, sound$Emitter);
-            if (object == null) {
-                return;
+         }
+      }
+   }
+
+   @Override
+   public void sendMessage(@NotNull Component var1, ChatType$Bound var2) {
+      if (this.chat != null) {
+         Object var3 = this.createMessage(var1, this.chat);
+         if (var3 != null) {
+            Component var4 = this.provider.componentRenderer.render(var2.name(), this);
+            Component var5 = null;
+            if (var2.target() != null) {
+               var5 = this.provider.componentRenderer.render(var2.target(), this);
             }
-            for (V v3 : this.viewers) {
-                this.entitySound.playSound(v3, object);
+
+            ChatType$Bound var6 = var2.type().bind(var4, var5);
+
+            for (Object var8 : this.viewers) {
+               this.chat.sendMessage((V)var8, Identity.nil(), var3, var6);
             }
-        }
-    }
+         }
+      }
+   }
 
-    @Override
-    public void playSound(Sound sound, double d2, double d3, double d4) {
-        if (this.sound == null) {
-            return;
-        }
-        Object p2 = this.sound.createPosition(d2, d3, d4);
-        for (V v2 : this.viewers) {
-            this.sound.playSound(v2, sound, p2);
-        }
-    }
+   @Override
+   public void sendMessage(@NotNull SignedMessage var1, ChatType$Bound var2) {
+      if (var1.isSystem()) {
+         Object var3 = var1.unsignedContent() != null ? var1.unsignedContent() : Component.text(var1.message());
+         this.sendMessage((Component)var3, var2);
+      } else {
+         Audience.super.sendMessage(var1, var2);
+      }
+   }
 
-    @Override
-    public void stopSound(@NotNull SoundStop soundStop) {
-        if (this.sound == null) {
-            return;
-        }
-        for (V v2 : this.viewers) {
-            this.sound.stopSound(v2, soundStop);
-        }
-    }
-
-    @Override
-    public void openBook(Book book) {
-        if (this.book == null) {
-            return;
-        }
-        String string = this.toPlain(book.title());
-        String string2 = this.toPlain(book.author());
-        LinkedList<Object> linkedList = new LinkedList<Object>();
-        for (Component object : book.pages()) {
-            Object object2 = this.createMessage(object, this.book);
-            if (object2 == null) continue;
-            linkedList.add(object2);
-        }
-        if (string == null || string2 == null || linkedList.isEmpty()) {
-            return;
-        }
-        Object object = this.book.createBook(string, string2, linkedList);
-        if (object == null) {
-            return;
-        }
-        for (Object object2 : this.viewers) {
-            this.book.openBook(object2, object);
-        }
-    }
-
-    private String toPlain(Component component) {
-        if (component == null) {
-            return null;
-        }
-        StringBuilder stringBuilder = new StringBuilder();
-        ComponentFlattener.basic().flatten(this.provider.componentRenderer.render(component, this), stringBuilder::append);
-        return stringBuilder.toString();
-    }
-
-    @Override
-    public void showTitle(Title title) {
-        if (this.title == null) {
-            return;
-        }
-        Object object = this.createMessage(title.title(), this.title);
-        Object object2 = this.createMessage(title.subtitle(), this.title);
-        Title$Times title$Times = title.times();
-        int n2 = title$Times == null ? -1 : this.title.toTicks(title$Times.fadeIn());
-        int n3 = title$Times == null ? -1 : this.title.toTicks(title$Times.stay());
-        int n4 = title$Times == null ? -1 : this.title.toTicks(title$Times.fadeOut());
-        Object object3 = this.title.createTitleCollection();
-        if (n2 != -1 || n3 != -1 || n4 != -1) {
-            this.title.contributeTimes(object3, n2, n3, n4);
-        }
-        this.title.contributeSubtitle(object3, object2);
-        this.title.contributeTitle(object3, object);
-        Object object4 = this.title.completeTitle(object3);
-        if (object4 == null) {
-            return;
-        }
-        for (V v2 : this.viewers) {
-            this.title.showTitle(v2, object4);
-        }
-    }
-
-    @Override
-    public <T> void sendTitlePart(@NotNull TitlePart<T> titlePart, @NotNull T t2) {
-        Object object;
-        if (this.title == null) {
-            return;
-        }
-        Objects.requireNonNull(t2, "value");
-        Object object2 = this.title.createTitleCollection();
-        if (titlePart == TitlePart.TITLE) {
-            object = this.createMessage((Component)t2, this.title);
-            if (object != null) {
-                this.title.contributeTitle(object2, object);
+   @Override
+   public void sendActionBar(@NotNull Component var1) {
+      if (this.actionBar != null) {
+         Object var2 = this.createMessage(var1, this.actionBar);
+         if (var2 != null) {
+            for (Object var4 : this.viewers) {
+               this.actionBar.sendMessage((V)var4, var2);
             }
-        } else if (titlePart == TitlePart.SUBTITLE) {
-            object = this.createMessage((Component)t2, this.title);
-            if (object != null) {
-                this.title.contributeSubtitle(object2, object);
+         }
+      }
+   }
+
+   @Override
+   public void playSound(Sound var1) {
+      if (this.sound != null) {
+         for (Object var3 : this.viewers) {
+            Object var4 = this.sound.createPosition((V)var3);
+            if (var4 != null) {
+               this.sound.playSound((V)var3, var1, var4);
             }
-        } else if (titlePart == TitlePart.TIMES) {
-            object = (Title$Times)t2;
-            int n2 = this.title.toTicks(object.fadeIn());
-            int n3 = this.title.toTicks(object.stay());
-            int n4 = this.title.toTicks(object.fadeOut());
-            if (n2 != -1 || n3 != -1 || n4 != -1) {
-                this.title.contributeTimes(object2, n2, n3, n4);
+         }
+      }
+   }
+
+   @Override
+   public void playSound(@NotNull Sound var1, Sound$Emitter var2) {
+      if (this.entitySound != null) {
+         if (var2 == Sound$Emitter.self()) {
+            for (Object var4 : this.viewers) {
+               Object var5 = this.entitySound.createForSelf((V)var4, var1);
+               if (var5 != null) {
+                  this.entitySound.playSound((V)var4, var5);
+               }
             }
-        } else {
-            throw new IllegalArgumentException("Unknown TitlePart '" + titlePart + "'");
-        }
-        object = this.title.completeTitle(object2);
-        if (object == null) {
+         } else {
+            Object var6 = this.entitySound.createForEmitter(var1, var2);
+            if (var6 == null) {
+               return;
+            }
+
+            for (Object var8 : this.viewers) {
+               this.entitySound.playSound((V)var8, var6);
+            }
+         }
+      }
+   }
+
+   @Override
+   public void playSound(Sound var1, double var2, double var4, double var6) {
+      if (this.sound != null) {
+         Object var8 = this.sound.createPosition(var2, var4, var6);
+
+         for (Object var10 : this.viewers) {
+            this.sound.playSound((V)var10, var1, var8);
+         }
+      }
+   }
+
+   @Override
+   public void stopSound(@NotNull SoundStop var1) {
+      if (this.sound != null) {
+         for (Object var3 : this.viewers) {
+            this.sound.stopSound((V)var3, var1);
+         }
+      }
+   }
+
+   @Override
+   public void openBook(Book var1) {
+      if (this.book != null) {
+         String var2 = this.toPlain(var1.title());
+         String var3 = this.toPlain(var1.author());
+         LinkedList var4 = new LinkedList();
+
+         for (Component var6 : var1.pages()) {
+            Object var7 = this.createMessage(var6, this.book);
+            if (var7 != null) {
+               var4.add(var7);
+            }
+         }
+
+         if (var2 != null && var3 != null && !var4.isEmpty()) {
+            Object var8 = this.book.createBook(var2, var3, var4);
+            if (var8 != null) {
+               for (Object var10 : this.viewers) {
+                  this.book.openBook((V)var10, var8);
+               }
+            }
+         }
+      }
+   }
+
+   private String toPlain(Component var1) {
+      if (var1 == null) {
+         return null;
+      } else {
+         StringBuilder var2 = new StringBuilder();
+         ComponentFlattener.basic().flatten(this.provider.componentRenderer.render(var1, this), var2::append);
+         return var2.toString();
+      }
+   }
+
+   @Override
+   public void showTitle(Title var1) {
+      if (this.title != null) {
+         Object var2 = this.createMessage(var1.title(), this.title);
+         Object var3 = this.createMessage(var1.subtitle(), this.title);
+         Title$Times var4 = var1.times();
+         int var5 = var4 == null ? -1 : this.title.toTicks(var4.fadeIn());
+         int var6 = var4 == null ? -1 : this.title.toTicks(var4.stay());
+         int var7 = var4 == null ? -1 : this.title.toTicks(var4.fadeOut());
+         Object var8 = this.title.createTitleCollection();
+         if (var5 != -1 || var6 != -1 || var7 != -1) {
+            this.title.contributeTimes(var8, var5, var6, var7);
+         }
+
+         this.title.contributeSubtitle(var8, var3);
+         this.title.contributeTitle(var8, var2);
+         Object var9 = this.title.completeTitle(var8);
+         if (var9 != null) {
+            for (Object var11 : this.viewers) {
+               this.title.showTitle((V)var11, var9);
+            }
+         }
+      }
+   }
+
+   @Override
+   public <T> void sendTitlePart(@NotNull TitlePart<T> var1, @NotNull T var2) {
+      if (this.title != null) {
+         Objects.requireNonNull(var2, "value");
+         Object var3 = this.title.createTitleCollection();
+         if (var1 == TitlePart.TITLE) {
+            Object var4 = this.createMessage((Component)var2, this.title);
+            if (var4 != null) {
+               this.title.contributeTitle(var3, var4);
+            }
+         } else if (var1 == TitlePart.SUBTITLE) {
+            Object var8 = this.createMessage((Component)var2, this.title);
+            if (var8 != null) {
+               this.title.contributeSubtitle(var3, var8);
+            }
+         } else {
+            if (var1 != TitlePart.TIMES) {
+               throw new IllegalArgumentException("Unknown TitlePart '" + var1 + "'");
+            }
+
+            Title$Times var9 = (Title$Times)var2;
+            int var5 = this.title.toTicks(var9.fadeIn());
+            int var6 = this.title.toTicks(var9.stay());
+            int var7 = this.title.toTicks(var9.fadeOut());
+            if (var5 != -1 || var6 != -1 || var7 != -1) {
+               this.title.contributeTimes(var3, var5, var6, var7);
+            }
+         }
+
+         Object var10 = this.title.completeTitle(var3);
+         if (var10 != null) {
+            for (Object var12 : this.viewers) {
+               this.title.showTitle((V)var12, var10);
+            }
+         }
+      }
+   }
+
+   @Override
+   public void clearTitle() {
+      if (this.title != null) {
+         for (Object var2 : this.viewers) {
+            this.title.clearTitle((V)var2);
+         }
+      }
+   }
+
+   @Override
+   public void resetTitle() {
+      if (this.title != null) {
+         for (Object var2 : this.viewers) {
+            this.title.resetTitle((V)var2);
+         }
+      }
+   }
+
+   @Override
+   public void showBossBar(@NotNull BossBar var1) {
+      if (this.bossBar != null && this.bossBars != null) {
+         Object var2;
+         synchronized (this.bossBars) {
+            var2 = this.bossBars.get(var1);
+            if (var2 == null) {
+               var2 = new FacetBossBarListener<>(this.bossBar.createBossBar(this.viewers), var1x -> this.provider.componentRenderer.render(var1x, this));
+               this.bossBars.put(var1, (Facet$BossBar<V>)var2);
+            }
+         }
+
+         if (((Facet$BossBar)var2).isEmpty()) {
+            ((Facet$BossBar)var2).bossBarInitialized(var1);
+            var1.addListener((BossBar$Listener)var2);
+         }
+
+         for (Object var4 : this.viewers) {
+            ((Facet$BossBar<Object>)var2).addViewer(var4);
+         }
+      }
+   }
+
+   @Override
+   public void hideBossBar(@NotNull BossBar var1) {
+      if (this.bossBars != null) {
+         Facet$BossBar var2 = this.bossBars.get(var1);
+         if (var2 != null) {
+            for (Object var4 : this.viewers) {
+               var2.removeViewer(var4);
+            }
+
+            if (var2.isEmpty() && this.bossBars.remove(var1) != null) {
+               var1.removeListener(var2);
+               var2.close();
+            }
+         }
+      }
+   }
+
+   @Override
+   public void sendPlayerListHeader(@NotNull Component var1) {
+      if (this.tabList != null) {
+         Object var2 = this.createMessage(var1, this.tabList);
+         if (var2 == null) {
             return;
-        }
-        for (V v2 : this.viewers) {
-            this.title.showTitle(v2, object);
-        }
-    }
+         }
 
-    @Override
-    public void clearTitle() {
-        if (this.title == null) {
+         for (Object var4 : this.viewers) {
+            this.tabList.send((V)var4, var2, null);
+         }
+      }
+   }
+
+   @Override
+   public void sendPlayerListFooter(@NotNull Component var1) {
+      if (this.tabList != null) {
+         Object var2 = this.createMessage(var1, this.tabList);
+         if (var2 == null) {
             return;
-        }
-        for (V v2 : this.viewers) {
-            this.title.clearTitle(v2);
-        }
-    }
+         }
 
-    @Override
-    public void resetTitle() {
-        if (this.title == null) {
+         for (Object var4 : this.viewers) {
+            this.tabList.send((V)var4, null, var2);
+         }
+      }
+   }
+
+   @Override
+   public void sendPlayerListHeaderAndFooter(@NotNull Component var1, @NotNull Component var2) {
+      if (this.tabList != null) {
+         Object var3 = this.createMessage(var1, this.tabList);
+         Object var4 = this.createMessage(var2, this.tabList);
+         if (var3 == null || var4 == null) {
             return;
-        }
-        for (V v2 : this.viewers) {
-            this.title.resetTitle(v2);
-        }
-    }
+         }
 
-    /*
-     * WARNING - Removed try catching itself - possible behaviour change.
-     */
-    @Override
-    public void showBossBar(@NotNull BossBar bossBar) {
-        Facet$BossBar facet$BossBar;
-        if (this.bossBar == null || this.bossBars == null) {
-            return;
-        }
-        Map<BossBar, Facet$BossBar<V>> map = this.bossBars;
-        synchronized (map) {
-            facet$BossBar = this.bossBars.get(bossBar);
-            if (facet$BossBar == null) {
-                facet$BossBar = new FacetBossBarListener<V>(this.bossBar.createBossBar(this.viewers), component -> this.provider.componentRenderer.render((Component)component, this));
-                this.bossBars.put(bossBar, facet$BossBar);
-            }
-        }
-        if (facet$BossBar.isEmpty()) {
-            facet$BossBar.bossBarInitialized(bossBar);
-            bossBar.addListener(facet$BossBar);
-        }
-        for (Object e2 : this.viewers) {
-            facet$BossBar.addViewer(e2);
-        }
-    }
+         for (Object var6 : this.viewers) {
+            this.tabList.send((V)var6, var3, var4);
+         }
+      }
+   }
 
-    @Override
-    public void hideBossBar(@NotNull BossBar bossBar) {
-        if (this.bossBars == null) {
-            return;
-        }
-        Facet$BossBar<V> facet$BossBar = this.bossBars.get(bossBar);
-        if (facet$BossBar == null) {
-            return;
-        }
-        for (V v2 : this.viewers) {
-            facet$BossBar.removeViewer(v2);
-        }
-        if (facet$BossBar.isEmpty() && this.bossBars.remove(bossBar) != null) {
-            bossBar.removeListener(facet$BossBar);
-            facet$BossBar.close();
-        }
-    }
+   @NotNull
+   @Override
+   public Pointers pointers() {
+      if (this.pointers == null) {
+         synchronized (this) {
+            if (this.pointers == null) {
+               Object var2 = this.viewer;
+               if (var2 == null) {
+                  return Pointers.empty();
+               }
 
-    @Override
-    public void sendPlayerListHeader(@NotNull Component component) {
-        if (this.tabList != null) {
-            Object object = this.createMessage(component, this.tabList);
-            if (object == null) {
-                return;
-            }
-            for (V v2 : this.viewers) {
-                this.tabList.send(v2, object, null);
-            }
-        }
-    }
+               Pointers$Builder var3 = Pointers.builder();
+               this.contributePointers(var3);
 
-    @Override
-    public void sendPlayerListFooter(@NotNull Component component) {
-        if (this.tabList != null) {
-            Object object = this.createMessage(component, this.tabList);
-            if (object == null) {
-                return;
-            }
-            for (V v2 : this.viewers) {
-                this.tabList.send(v2, null, object);
-            }
-        }
-    }
+               for (Facet$Pointers var5 : this.pointerProviders) {
+                  if (var5.isApplicable(var2)) {
+                     var5.contributePointers(var2, var3);
+                  }
+               }
 
-    @Override
-    public void sendPlayerListHeaderAndFooter(@NotNull Component component, @NotNull Component component2) {
-        if (this.tabList != null) {
-            Object object = this.createMessage(component, this.tabList);
-            Object object2 = this.createMessage(component2, this.tabList);
-            if (object == null || object2 == null) {
-                return;
+               return this.pointers = var3.build();
             }
-            for (V v2 : this.viewers) {
-                this.tabList.send(v2, object, object2);
-            }
-        }
-    }
+         }
+      }
 
-    /*
-     * WARNING - Removed try catching itself - possible behaviour change.
-     */
-    @Override
-    @NotNull
-    public Pointers pointers() {
-        if (this.pointers == null) {
-            FacetAudience facetAudience = this;
-            synchronized (facetAudience) {
-                if (this.pointers == null) {
-                    V v2 = this.viewer;
-                    if (v2 == null) {
-                        return Pointers.empty();
-                    }
-                    Pointers$Builder pointers$Builder = Pointers.builder();
-                    this.contributePointers(pointers$Builder);
-                    for (Facet$Pointers<V> facet$Pointers : this.pointerProviders) {
-                        if (!facet$Pointers.isApplicable(v2)) continue;
-                        facet$Pointers.contributePointers(v2, pointers$Builder);
-                    }
-                    this.pointers = (Pointers)pointers$Builder.build();
-                    return this.pointers;
-                }
-            }
-        }
-        return this.pointers;
-    }
+      return this.pointers;
+   }
 
-    @ApiStatus.OverrideOnly
-    protected void contributePointers(Pointers$Builder pointers$Builder) {
-    }
+   @OverrideOnly
+   protected void contributePointers(Pointers$Builder var1) {
+   }
 
-    @Override
-    public void close() {
-        if (this.bossBars != null) {
-            for (BossBar object : new LinkedList<BossBar>(this.bossBars.keySet())) {
-                this.hideBossBar(object);
-            }
-            this.bossBars.clear();
-        }
-        for (Object object : this.viewers) {
-            this.removeViewer(object);
-        }
-        this.viewers.clear();
-    }
+   @Override
+   public void close() {
+      if (this.bossBars != null) {
+         for (BossBar var2 : new LinkedList<>(this.bossBars.keySet())) {
+            this.hideBossBar(var2);
+         }
 
-    @Nullable
-    private Object createMessage(@NotNull Component component, Facet$Message<V, Object> facet$Message) {
-        Component component2 = this.provider.componentRenderer.render(component, this);
-        V v2 = this.viewer;
-        return v2 == null ? null : facet$Message.createMessage(v2, component2);
-    }
+         this.bossBars.clear();
+      }
+
+      for (Object var4 : this.viewers) {
+         this.removeViewer((V)var4);
+      }
+
+      this.viewers.clear();
+   }
+
+   @Nullable
+   private Object createMessage(@NotNull Component var1, Facet$Message<V, Object> var2) {
+      Component var3 = this.provider.componentRenderer.render(var1, this);
+      Object var4 = this.viewer;
+      return var4 == null ? null : var2.createMessage(var4, var3);
+   }
 }
-

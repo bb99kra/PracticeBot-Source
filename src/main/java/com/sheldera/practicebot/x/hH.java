@@ -1,21 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.Material
- *  org.bukkit.entity.LivingEntity
- *  org.bukkit.entity.Player
- *  org.bukkit.inventory.EntityEquipment
- *  org.bukkit.inventory.EquipmentSlot
- *  org.bukkit.inventory.ItemStack
- *  team.unnamed.mocha.MochaEngine
- *  team.unnamed.mocha.runtime.value.Function
- *  team.unnamed.mocha.runtime.value.MutableObjectBinding
- *  team.unnamed.mocha.runtime.value.NumberValue
- *  team.unnamed.mocha.runtime.value.ObjectValue
- *  team.unnamed.mocha.runtime.value.StringValue
- *  team.unnamed.mocha.runtime.value.Value
- */
 package com.sheldera.practicebot.x;
 
 import com.sheldera.nexusnpc.api.expr.CompiledExpression;
@@ -25,9 +7,6 @@ import com.sheldera.nexusnpc.api.expr.Memory;
 import com.sheldera.nexusnpc.api.npc.NPC;
 import com.sheldera.nexusnpc.api.trait.trait.Inventory;
 import com.sheldera.nexusnpc.api.util.SpigotUtil;
-import com.sheldera.practicebot.x.hI;
-import com.sheldera.practicebot.x.hK;
-import com.sheldera.practicebot.x.nL;
 import org.bukkit.Material;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
@@ -42,386 +21,381 @@ import team.unnamed.mocha.runtime.value.ObjectValue;
 import team.unnamed.mocha.runtime.value.StringValue;
 import team.unnamed.mocha.runtime.value.Value;
 
-public class hH
-implements ExpressionEngine {
-    private final MochaEngine<?> bjX = MochaEngine.createStandard();
-    private static final /* synthetic */ String bjY;
-    private static final /* synthetic */ String bjZ;
-    private static final /* synthetic */ String bka;
-    private static final /* synthetic */ String bkb;
-    private static final /* synthetic */ String bkc;
-    private static final /* synthetic */ String bkd;
-    private static final /* synthetic */ String bke;
-    private static final /* synthetic */ String bkf;
-    private static final /* synthetic */ String bkg;
-    private static final /* synthetic */ String bkh;
-    private static final /* synthetic */ String bki;
-    private static final /* synthetic */ String bkj;
-    private static final /* synthetic */ String bkk;
-    private static final /* synthetic */ String bkl;
-    private static final /* synthetic */ String bkm;
-    private static final /* synthetic */ String bkn;
-    private static final /* synthetic */ String bko;
+public class hH implements ExpressionEngine {
+   private final MochaEngine<?> bjX = MochaEngine.createStandard();
 
-    @Override
-    public CompiledExpression i1(String string) {
-        try {
-            return new hK(this.bjX.prepareEval(string), this.bjX);
-        }
-        catch (Exception exception) {
-            throw new ExpressionEngine$ExpressionCompileException(bjY + string, exception);
-        }
-    }
+   @Override
+   public CompiledExpression i1(String var1) {
+      try {
+         return new hK(this.bjX.prepareEval(var1), this.bjX);
+      } catch (Exception var3) {
+         throw new ExpressionEngine$ExpressionCompileException(bjY + var1, var3);
+      }
+   }
 
-    @Override
-    public String jx() {
-        return bjZ;
-    }
+   @Override
+   public String jx() {
+      return bjZ;
+   }
 
-    static ObjectValue au(NPC nPC) {
-        MutableObjectBinding mutableObjectBinding = new MutableObjectBinding();
-        mutableObjectBinding.set(bka, (Value)((Function)(executionContext, arguments) -> {
-            if (nPC == null || !nPC.nv() || arguments.length() < 1) {
-                return NumberValue.zero();
+   static ObjectValue au(NPC var0) {
+      MutableObjectBinding var1 = new MutableObjectBinding();
+      var1.set(bka, (Function)(var1x, var2) -> {
+         if (var0 != null && var0.nv() && var2.length() >= 1) {
+            ItemStack var3 = a(var2.next().eval(), 1);
+            if (var3 == null) {
+               return NumberValue.zero();
+            } else {
+               Inventory var4 = var0.l(Inventory.class);
+
+               for (ItemStack var8 : var4.getContents()) {
+                  if (var8 != null && var8.getType() == var3.getType()) {
+                     return NumberValue.of(1.0);
+                  }
+               }
+
+               return NumberValue.zero();
             }
-            ItemStack itemStack = hH.a(arguments.next().eval(), 1);
-            if (itemStack == null) {
-                return NumberValue.zero();
-            }
-            Inventory inventory = nPC.l(Inventory.class);
-            for (ItemStack itemStack2 : inventory.getContents()) {
-                if (itemStack2 == null || itemStack2.getType() != itemStack.getType()) continue;
-                return NumberValue.of((double)1.0);
-            }
+         } else {
             return NumberValue.zero();
-        }));
-        mutableObjectBinding.set(bkb, (Value)((Function)(executionContext, arguments) -> {
-            if (nPC == null || !nPC.nv() || arguments.length() < 1) {
-                return NumberValue.zero();
-            }
-            ItemStack itemStack = hH.a(arguments.next().eval(), 1);
-            if (itemStack == null) {
-                return NumberValue.zero();
-            }
-            int n2 = 0;
-            Inventory inventory = nPC.l(Inventory.class);
-            for (ItemStack itemStack2 : inventory.getContents()) {
-                if (itemStack2 == null || itemStack2.getType() != itemStack.getType()) continue;
-                n2 += itemStack2.getAmount();
-            }
-            return NumberValue.of((double)n2);
-        }));
-        mutableObjectBinding.set(bkc, (Value)((Function)(executionContext, arguments) -> {
-            if (nPC == null || !nPC.nv() || arguments.length() < 1) {
-                return NumberValue.zero();
-            }
-            int n2 = arguments.length() > 1 ? (int)arguments.next().eval().getAsNumber() : 1;
-            ItemStack itemStack = hH.a(arguments.next().eval(), n2);
-            if (itemStack == null) {
-                return NumberValue.zero();
-            }
-            Inventory inventory = nPC.l(Inventory.class);
-            ItemStack[] itemStackArray = inventory.getContents();
-            for (int i2 = 0; i2 < itemStackArray.length; ++i2) {
-                if (itemStackArray[i2] != null && itemStackArray[i2].getType() != Material.AIR) continue;
-                itemStackArray[i2] = itemStack;
-                inventory.setContents(itemStackArray);
-                return NumberValue.of((double)1.0);
-            }
-            return NumberValue.zero();
-        }));
-        mutableObjectBinding.set(bkd, (Value)((Function)(executionContext, arguments) -> {
-            if (nPC == null || !nPC.nv() || arguments.length() < 1) {
-                return NumberValue.zero();
-            }
-            int n2 = arguments.length() > 1 ? (int)arguments.next().eval().getAsNumber() : 1;
-            ItemStack itemStack = hH.a(arguments.next().eval(), n2);
-            if (itemStack == null) {
-                return NumberValue.zero();
-            }
-            int n3 = n2;
-            Inventory inventory = nPC.l(Inventory.class);
-            ItemStack[] itemStackArray = inventory.getContents();
-            for (int i2 = 0; i2 < itemStackArray.length && n3 > 0; ++i2) {
-                if (itemStackArray[i2] == null || itemStackArray[i2].getType() != itemStack.getType()) continue;
-                int n4 = itemStackArray[i2].getAmount();
-                if (n4 <= n3) {
-                    itemStackArray[i2] = null;
-                    n3 -= n4;
-                    continue;
-                }
-                itemStackArray[i2].setAmount(n4 - n3);
-                n3 = 0;
-            }
-            inventory.setContents(itemStackArray);
-            return n3 == 0 ? NumberValue.of((double)1.0) : NumberValue.zero();
-        }));
-        mutableObjectBinding.set(bke, (Value)((Function)(executionContext, arguments) -> {
-            if (nPC == null || !nPC.nv()) {
-                return NumberValue.zero();
-            }
-            Inventory inventory = nPC.l(Inventory.class);
-            inventory.setContents(new ItemStack[inventory.getContents().length]);
-            return NumberValue.of((double)1.0);
-        }));
-        mutableObjectBinding.set(bkf, (Value)((Function)(executionContext, arguments) -> {
-            EntityEquipment entityEquipment;
-            if (nPC == null || !nPC.nv() || arguments.length() < 1) {
-                return NumberValue.zero();
-            }
-            ItemStack itemStack = hH.a(arguments.next().eval(), 1);
-            if (itemStack == null) {
-                return NumberValue.zero();
-            }
-            if (nPC.jw() instanceof Player) {
-                ((Player)nPC.jw()).getInventory().setItemInMainHand(itemStack);
-                return NumberValue.of((double)1.0);
-            }
-            EntityEquipment entityEquipment2 = entityEquipment = nPC.jw() instanceof LivingEntity ? ((LivingEntity)nPC.jw()).getEquipment() : null;
-            if (entityEquipment != null) {
-                entityEquipment.setItemInMainHand(itemStack);
-                return NumberValue.of((double)1.0);
-            }
-            return NumberValue.zero();
-        }));
-        mutableObjectBinding.set(bkg, (Value)((Function)(executionContext, arguments) -> {
-            EntityEquipment entityEquipment;
-            if (nPC == null || !nPC.nv() || arguments.length() < 1) {
-                return NumberValue.zero();
-            }
-            ItemStack itemStack = hH.a(arguments.next().eval(), 1);
-            if (itemStack == null) {
-                return NumberValue.zero();
-            }
-            if (nPC.jw() instanceof Player) {
-                ((Player)nPC.jw()).getInventory().setItemInOffHand(itemStack);
-                return NumberValue.of((double)1.0);
-            }
-            EntityEquipment entityEquipment2 = entityEquipment = nPC.jw() instanceof LivingEntity ? ((LivingEntity)nPC.jw()).getEquipment() : null;
-            if (entityEquipment != null) {
-                entityEquipment.setItemInOffHand(itemStack);
-                return NumberValue.of((double)1.0);
-            }
-            return NumberValue.zero();
-        }));
-        mutableObjectBinding.set(bkh, (Value)((Function)(executionContext, arguments) -> {
-            EntityEquipment entityEquipment;
-            if (nPC == null || !nPC.nv() || arguments.length() < 1) {
-                return NumberValue.zero();
-            }
-            ItemStack itemStack = hH.a(arguments.next().eval(), 1);
-            if (itemStack == null) {
-                return NumberValue.zero();
-            }
-            EntityEquipment entityEquipment2 = entityEquipment = nPC.jw() instanceof LivingEntity ? ((LivingEntity)nPC.jw()).getEquipment() : null;
-            if (entityEquipment != null) {
-                ItemStack itemStack2 = entityEquipment.getItemInMainHand();
-                return itemStack2 != null && itemStack2.getType() == itemStack.getType() ? NumberValue.of((double)1.0) : NumberValue.zero();
-            }
-            return NumberValue.zero();
-        }));
-        mutableObjectBinding.set(bki, (Value)((Function)(executionContext, arguments) -> {
-            EntityEquipment entityEquipment;
-            if (nPC == null || !nPC.nv() || arguments.length() < 2) {
-                return NumberValue.zero();
-            }
-            String string = arguments.next().eval().getAsString();
-            ItemStack itemStack = hH.a(arguments.next().eval(), 1);
-            if (itemStack == null) {
-                return NumberValue.zero();
-            }
-            EntityEquipment entityEquipment2 = entityEquipment = nPC.jw() instanceof LivingEntity ? ((LivingEntity)nPC.jw()).getEquipment() : null;
-            if (entityEquipment == null) {
-                return NumberValue.zero();
-            }
-            try {
-                EquipmentSlot equipmentSlot = EquipmentSlot.valueOf((String)string.toUpperCase());
-                entityEquipment.setItem(equipmentSlot, itemStack);
-                return NumberValue.of((double)1.0);
-            }
-            catch (IllegalArgumentException illegalArgumentException) {
-                return NumberValue.zero();
-            }
-        }));
-        return mutableObjectBinding;
-    }
+         }
+      });
+      var1.set(bkb, (Function)(var1x, var2) -> {
+         if (var0 != null && var0.nv() && var2.length() >= 1) {
+            ItemStack var3 = a(var2.next().eval(), 1);
+            if (var3 == null) {
+               return NumberValue.zero();
+            } else {
+               int var4 = 0;
+               Inventory var5 = var0.l(Inventory.class);
 
-    static ObjectValue pX() {
-        MutableObjectBinding mutableObjectBinding = new MutableObjectBinding();
-        mutableObjectBinding.set(bkj, (Value)((Function)(executionContext, arguments) -> {
-            if (arguments.length() < 1) {
-                return NumberValue.zero();
-            }
-            String string = arguments.next().eval().getAsString();
-            int n2 = arguments.length() > 1 ? (int)arguments.next().eval().getAsNumber() : 1;
-            ItemStack itemStack = SpigotUtil.b(null, string);
-            if (n2 > 1) {
-                itemStack.setAmount(n2);
-            }
-            return new hI(itemStack);
-        }));
-        return mutableObjectBinding;
-    }
+               for (ItemStack var9 : var5.getContents()) {
+                  if (var9 != null && var9.getType() == var3.getType()) {
+                     var4 += var9.getAmount();
+                  }
+               }
 
-    static ObjectValue b(Memory memory) {
-        MutableObjectBinding mutableObjectBinding = new MutableObjectBinding();
-        mutableObjectBinding.set(bkc, (Value)((Function)(executionContext, arguments) -> {
-            if (memory == null || arguments.length() < 2) {
-                return NumberValue.zero();
+               return NumberValue.of(var4);
             }
-            String string = arguments.next().eval().getAsString();
-            double d2 = arguments.next().eval().getAsNumber();
-            memory.c(string, (Object)d2);
-            return NumberValue.of((double)1.0);
-        }));
-        mutableObjectBinding.set(bkd, (Value)((Function)(executionContext, arguments) -> {
-            double d2;
-            if (memory == null || arguments.length() < 2) {
-                return NumberValue.zero();
-            }
-            String string = arguments.next().eval().getAsString();
-            return memory.e(string, d2 = arguments.next().eval().getAsNumber()) ? NumberValue.of((double)1.0) : NumberValue.zero();
-        }));
-        mutableObjectBinding.set(bkk, (Value)((Function)(executionContext, arguments) -> {
-            int n2;
-            if (memory == null || arguments.length() < 2) {
-                return NumberValue.zero();
-            }
-            String string = arguments.next().eval().getAsString();
-            return memory.e(string, n2 = (int)arguments.next().eval().getAsNumber()) != null ? NumberValue.of((double)1.0) : NumberValue.zero();
-        }));
-        mutableObjectBinding.set(bke, (Value)((Function)(executionContext, arguments) -> {
-            if (memory == null || arguments.length() < 1) {
-                return NumberValue.zero();
-            }
-            String string = arguments.next().eval().getAsString();
-            memory.p1(string);
-            return NumberValue.of((double)1.0);
-        }));
-        mutableObjectBinding.set(bkl, (Value)((Function)(executionContext, arguments) -> {
-            if (memory == null || arguments.length() < 1) {
-                return NumberValue.zero();
-            }
-            String string = arguments.next().eval().getAsString();
-            return NumberValue.of((double)memory.q0(string));
-        }));
-        mutableObjectBinding.set(bkm, (Value)((Function)(executionContext, arguments) -> {
-            int n2;
-            if (memory == null || arguments.length() < 2) {
-                return NumberValue.zero();
-            }
-            String string = arguments.next().eval().getAsString();
-            Object object = memory.d(string, n2 = (int)arguments.next().eval().getAsNumber());
-            if (object instanceof Number) {
-                return NumberValue.of((double)((Number)object).doubleValue());
-            }
+         } else {
             return NumberValue.zero();
-        }));
-        mutableObjectBinding.set(bkn, (Value)((Function)(executionContext, arguments) -> {
-            double d2;
-            if (memory == null || arguments.length() < 2) {
-                return NumberValue.zero();
-            }
-            String string = arguments.next().eval().getAsString();
-            return memory.d(string, d2 = arguments.next().eval().getAsNumber()) ? NumberValue.of((double)1.0) : NumberValue.zero();
-        }));
-        return mutableObjectBinding;
-    }
+         }
+      });
+      var1.set(bkc, (Function)(var1x, var2) -> {
+         if (var0 != null && var0.nv() && var2.length() >= 1) {
+            int var3 = var2.length() > 1 ? (int)var2.next().eval().getAsNumber() : 1;
+            ItemStack var4 = a(var2.next().eval(), var3);
+            if (var4 == null) {
+               return NumberValue.zero();
+            } else {
+               Inventory var5 = var0.l(Inventory.class);
+               ItemStack[] var6 = var5.getContents();
 
-    static ObjectValue c(Memory memory) {
-        MutableObjectBinding mutableObjectBinding = new MutableObjectBinding();
-        mutableObjectBinding.set(bko, (Value)((Function)(executionContext, arguments) -> {
-            if (memory == null || arguments.length() < 2) {
-                return NumberValue.zero();
-            }
-            String string = arguments.next().eval().getAsString();
-            double d2 = arguments.next().eval().getAsNumber();
-            memory.a(string, d2);
-            return NumberValue.of((double)d2);
-        }));
-        mutableObjectBinding.set(bkm, (Value)((Function)(executionContext, arguments) -> {
-            if (memory == null || arguments.length() < 1) {
-                return NumberValue.zero();
-            }
-            String string = arguments.next().eval().getAsString();
-            double d2 = arguments.length() > 1 ? arguments.next().eval().getAsNumber() : 0.0;
-            return NumberValue.of((double)memory.c(string, d2));
-        }));
-        mutableObjectBinding.set(bka, (Value)((Function)(executionContext, arguments) -> {
-            if (memory == null || arguments.length() < 1) {
-                return NumberValue.zero();
-            }
-            String string = arguments.next().eval().getAsString();
-            return memory.has(string) ? NumberValue.of((double)1.0) : NumberValue.zero();
-        }));
-        mutableObjectBinding.set(bkd, (Value)((Function)(executionContext, arguments) -> {
-            if (memory == null || arguments.length() < 1) {
-                return NumberValue.zero();
-            }
-            String string = arguments.next().eval().getAsString();
-            memory.n0(string);
-            return NumberValue.of((double)1.0);
-        }));
-        return mutableObjectBinding;
-    }
+               for (int var7 = 0; var7 < var6.length; var7++) {
+                  if (var6[var7] == null || var6[var7].getType() == Material.AIR) {
+                     var6[var7] = var4;
+                     var5.setContents(var6);
+                     return NumberValue.of(1.0);
+                  }
+               }
 
-    private static ItemStack a(Value value, int n2) {
-        Material material;
-        if (value instanceof hI) {
-            ItemStack itemStack = ((hI)value).getItemStack();
-            if (n2 != itemStack.getAmount()) {
-                itemStack = itemStack.clone();
-                itemStack.setAmount(n2);
+               return NumberValue.zero();
             }
-            return itemStack;
-        }
-        String string = value.getAsString();
-        if (string != null && !string.isEmpty() && (material = Material.matchMaterial((String)string)) != null) {
-            return new ItemStack(material, n2);
-        }
-        return null;
-    }
-
-    static Value am(Object object) {
-        if (object == null) {
+         } else {
             return NumberValue.zero();
-        }
-        if (object instanceof Value) {
-            return (Value)object;
-        }
-        if (object instanceof Number) {
-            return NumberValue.of((double)((Number)object).doubleValue());
-        }
-        if (object instanceof Boolean) {
-            return NumberValue.of((double)((Boolean)object != false ? 1.0 : 0.0));
-        }
-        if (object instanceof String) {
-            return StringValue.of((String)object.toString());
-        }
-        if (object instanceof ItemStack) {
-            return new hI((ItemStack)object);
-        }
-        return NumberValue.zero();
-    }
+         }
+      });
+      var1.set(bkd, (Function)(var1x, var2) -> {
+         if (var0 != null && var0.nv() && var2.length() >= 1) {
+            int var3 = var2.length() > 1 ? (int)var2.next().eval().getAsNumber() : 1;
+            ItemStack var4 = a(var2.next().eval(), var3);
+            if (var4 == null) {
+               return NumberValue.zero();
+            } else {
+               int var5 = var3;
+               Inventory var6 = var0.l(Inventory.class);
+               ItemStack[] var7 = var6.getContents();
 
-    static {
-        bjY = nL.h("vfd1r5eUU+Uc+JjLOIFrSygY3TXR2l3fVH3ugs17pvPLQWY=", 815728652);
-        bjZ = nL.h("BclLMQ5g", -2048437944);
-        bka = nL.h("lKkg", -1067960015);
-        bkb = nL.h("a9lWqcs=", 1001350603);
-        bkc = nL.h("VgaI", -1228202463);
-        bkd = nL.h("8ZKCTdqN", 2121398239);
-        bke = nL.h("sKQ0NC0=", -1858028274);
-        bkf = nL.h("cRPY405NPTg=", 388602695);
-        bkg = nL.h("xzTd2XoX4ji2fco=", -1405196991);
-        bkh = nL.h("HCzMaU9WAA==", -413671809);
-        bki = nL.h("Gy86v6A=", -2060742167);
-        bkj = nL.h("2cmf0bE2qMzMVNVFcpI=", 1276756757);
-        bkk = nL.h("YGtwexShEB9i", 856133261);
-        bkl = nL.h("cPkR2g==", 1380838210);
-        bkm = nL.h("pygG", -1026788337);
-        bkn = nL.h("nfStBJmo0x8=", 1317778491);
-        bko = nL.h("HQaG", -1491997394);
-    }
+               for (int var8 = 0; var8 < var7.length && var5 > 0; var8++) {
+                  if (var7[var8] != null && var7[var8].getType() == var4.getType()) {
+                     int var9 = var7[var8].getAmount();
+                     if (var9 <= var5) {
+                        var7[var8] = null;
+                        var5 -= var9;
+                     } else {
+                        var7[var8].setAmount(var9 - var5);
+                        var5 = 0;
+                     }
+                  }
+               }
+
+               var6.setContents(var7);
+               return var5 == 0 ? NumberValue.of(1.0) : NumberValue.zero();
+            }
+         } else {
+            return NumberValue.zero();
+         }
+      });
+      var1.set(bke, (Function)(var1x, var2) -> {
+         if (var0 != null && var0.nv()) {
+            Inventory var3 = var0.l(Inventory.class);
+            var3.setContents(new ItemStack[var3.getContents().length]);
+            return NumberValue.of(1.0);
+         } else {
+            return NumberValue.zero();
+         }
+      });
+      var1.set(bkf, (Function)(var1x, var2) -> {
+         if (var0 != null && var0.nv() && var2.length() >= 1) {
+            ItemStack var3 = a(var2.next().eval(), 1);
+            if (var3 == null) {
+               return NumberValue.zero();
+            } else if (var0.jw() instanceof Player) {
+               ((Player)var0.jw()).getInventory().setItemInMainHand(var3);
+               return NumberValue.of(1.0);
+            } else {
+               EntityEquipment var4 = var0.jw() instanceof LivingEntity ? ((LivingEntity)var0.jw()).getEquipment() : null;
+               if (var4 != null) {
+                  var4.setItemInMainHand(var3);
+                  return NumberValue.of(1.0);
+               } else {
+                  return NumberValue.zero();
+               }
+            }
+         } else {
+            return NumberValue.zero();
+         }
+      });
+      var1.set(bkg, (Function)(var1x, var2) -> {
+         if (var0 != null && var0.nv() && var2.length() >= 1) {
+            ItemStack var3 = a(var2.next().eval(), 1);
+            if (var3 == null) {
+               return NumberValue.zero();
+            } else if (var0.jw() instanceof Player) {
+               ((Player)var0.jw()).getInventory().setItemInOffHand(var3);
+               return NumberValue.of(1.0);
+            } else {
+               EntityEquipment var4 = var0.jw() instanceof LivingEntity ? ((LivingEntity)var0.jw()).getEquipment() : null;
+               if (var4 != null) {
+                  var4.setItemInOffHand(var3);
+                  return NumberValue.of(1.0);
+               } else {
+                  return NumberValue.zero();
+               }
+            }
+         } else {
+            return NumberValue.zero();
+         }
+      });
+      var1.set(bkh, (Function)(var1x, var2) -> {
+         if (var0 != null && var0.nv() && var2.length() >= 1) {
+            ItemStack var3 = a(var2.next().eval(), 1);
+            if (var3 == null) {
+               return NumberValue.zero();
+            } else {
+               EntityEquipment var4 = var0.jw() instanceof LivingEntity ? ((LivingEntity)var0.jw()).getEquipment() : null;
+               if (var4 == null) {
+                  return NumberValue.zero();
+               } else {
+                  ItemStack var5 = var4.getItemInMainHand();
+                  return var5 != null && var5.getType() == var3.getType() ? NumberValue.of(1.0) : NumberValue.zero();
+               }
+            }
+         } else {
+            return NumberValue.zero();
+         }
+      });
+      var1.set(bki, (Function)(var1x, var2) -> {
+         if (var0 != null && var0.nv() && var2.length() >= 2) {
+            String var3 = var2.next().eval().getAsString();
+            ItemStack var4 = a(var2.next().eval(), 1);
+            if (var4 == null) {
+               return NumberValue.zero();
+            } else {
+               EntityEquipment var5 = var0.jw() instanceof LivingEntity ? ((LivingEntity)var0.jw()).getEquipment() : null;
+               if (var5 == null) {
+                  return NumberValue.zero();
+               } else {
+                  try {
+                     EquipmentSlot var6 = EquipmentSlot.valueOf(var3.toUpperCase());
+                     var5.setItem(var6, var4);
+                     return NumberValue.of(1.0);
+                  } catch (IllegalArgumentException var7) {
+                     return NumberValue.zero();
+                  }
+               }
+            }
+         } else {
+            return NumberValue.zero();
+         }
+      });
+      return var1;
+   }
+
+   static ObjectValue pX() {
+      MutableObjectBinding var0 = new MutableObjectBinding();
+      var0.set(bkj, (Function)(var0x, var1) -> {
+         if (var1.length() < 1) {
+            return NumberValue.zero();
+         } else {
+            String var2 = var1.next().eval().getAsString();
+            int var3 = var1.length() > 1 ? (int)var1.next().eval().getAsNumber() : 1;
+            ItemStack var4 = SpigotUtil.b(null, var2);
+            if (var3 > 1) {
+               var4.setAmount(var3);
+            }
+
+            return new hI(var4);
+         }
+      });
+      return var0;
+   }
+
+   static ObjectValue b(Memory var0) {
+      MutableObjectBinding var1 = new MutableObjectBinding();
+      var1.set(bkc, (Function)(var1x, var2) -> {
+         if (var0 != null && var2.length() >= 2) {
+            String var3 = var2.next().eval().getAsString();
+            double var4 = var2.next().eval().getAsNumber();
+            var0.c(var3, Double.valueOf(var4));
+            return NumberValue.of(1.0);
+         } else {
+            return NumberValue.zero();
+         }
+      });
+      var1.set(bkd, (Function)(var1x, var2) -> {
+         if (var0 != null && var2.length() >= 2) {
+            String var3 = var2.next().eval().getAsString();
+            double var4 = var2.next().eval().getAsNumber();
+            return var0.e(var3, var4) ? NumberValue.of(1.0) : NumberValue.zero();
+         } else {
+            return NumberValue.zero();
+         }
+      });
+      var1.set(bkk, (Function)(var1x, var2) -> {
+         if (var0 != null && var2.length() >= 2) {
+            String var3 = var2.next().eval().getAsString();
+            int var4 = (int)var2.next().eval().getAsNumber();
+            return var0.e(var3, var4) != null ? NumberValue.of(1.0) : NumberValue.zero();
+         } else {
+            return NumberValue.zero();
+         }
+      });
+      var1.set(bke, (Function)(var1x, var2) -> {
+         if (var0 != null && var2.length() >= 1) {
+            String var3 = var2.next().eval().getAsString();
+            var0.p1(var3);
+            return NumberValue.of(1.0);
+         } else {
+            return NumberValue.zero();
+         }
+      });
+      var1.set(bkl, (Function)(var1x, var2) -> {
+         if (var0 != null && var2.length() >= 1) {
+            String var3 = var2.next().eval().getAsString();
+            return NumberValue.of(var0.q0(var3));
+         } else {
+            return NumberValue.zero();
+         }
+      });
+      var1.set(bkm, (Function)(var1x, var2) -> {
+         if (var0 != null && var2.length() >= 2) {
+            String var3 = var2.next().eval().getAsString();
+            int var4 = (int)var2.next().eval().getAsNumber();
+            Object var5 = var0.d(var3, var4);
+            return var5 instanceof Number ? NumberValue.of(((Number)var5).doubleValue()) : NumberValue.zero();
+         } else {
+            return NumberValue.zero();
+         }
+      });
+      var1.set(bkn, (Function)(var1x, var2) -> {
+         if (var0 != null && var2.length() >= 2) {
+            String var3 = var2.next().eval().getAsString();
+            double var4 = var2.next().eval().getAsNumber();
+            return var0.d(var3, var4) ? NumberValue.of(1.0) : NumberValue.zero();
+         } else {
+            return NumberValue.zero();
+         }
+      });
+      return var1;
+   }
+
+   static ObjectValue c(Memory var0) {
+      MutableObjectBinding var1 = new MutableObjectBinding();
+      var1.set(bko, (Function)(var1x, var2) -> {
+         if (var0 != null && var2.length() >= 2) {
+            String var3 = var2.next().eval().getAsString();
+            double var4 = var2.next().eval().getAsNumber();
+            var0.a(var3, var4);
+            return NumberValue.of(var4);
+         } else {
+            return NumberValue.zero();
+         }
+      });
+      var1.set(bkm, (Function)(var1x, var2) -> {
+         if (var0 != null && var2.length() >= 1) {
+            String var3 = var2.next().eval().getAsString();
+            double var4 = var2.length() > 1 ? var2.next().eval().getAsNumber() : 0.0;
+            return NumberValue.of(var0.c(var3, var4));
+         } else {
+            return NumberValue.zero();
+         }
+      });
+      var1.set(bka, (Function)(var1x, var2) -> {
+         if (var0 != null && var2.length() >= 1) {
+            String var3 = var2.next().eval().getAsString();
+            return var0.has(var3) ? NumberValue.of(1.0) : NumberValue.zero();
+         } else {
+            return NumberValue.zero();
+         }
+      });
+      var1.set(bkd, (Function)(var1x, var2) -> {
+         if (var0 != null && var2.length() >= 1) {
+            String var3 = var2.next().eval().getAsString();
+            var0.n0(var3);
+            return NumberValue.of(1.0);
+         } else {
+            return NumberValue.zero();
+         }
+      });
+      return var1;
+   }
+
+   private static ItemStack a(Value var0, int var1) {
+      if (var0 instanceof hI) {
+         ItemStack var4 = ((hI)var0).getItemStack();
+         if (var1 != var4.getAmount()) {
+            var4 = var4.clone();
+            var4.setAmount(var1);
+         }
+
+         return var4;
+      } else {
+         String var2 = var0.getAsString();
+         if (var2 != null && !var2.isEmpty()) {
+            Material var3 = Material.matchMaterial(var2);
+            if (var3 != null) {
+               return new ItemStack(var3, var1);
+            }
+         }
+
+         return null;
+      }
+   }
+
+   static Value am(Object var0) {
+      if (var0 == null) {
+         return NumberValue.zero();
+      } else if (var0 instanceof Value) {
+         return (Value)var0;
+      } else if (var0 instanceof Number) {
+         return NumberValue.of(((Number)var0).doubleValue());
+      } else if (var0 instanceof Boolean) {
+         return NumberValue.of((Boolean)var0 ? 1.0 : 0.0);
+      } else if (var0 instanceof String) {
+         return StringValue.of(var0.toString());
+      } else {
+         return (Value)(var0 instanceof ItemStack ? new hI((ItemStack)var0) : NumberValue.zero());
+      }
+   }
 }
-

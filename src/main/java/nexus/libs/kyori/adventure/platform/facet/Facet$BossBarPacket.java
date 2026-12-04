@@ -1,107 +1,84 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.NotNull
- */
 package nexus.libs.kyori.adventure.platform.facet;
 
 import java.util.Set;
 import nexus.libs.kyori.adventure.bossbar.BossBar$Color;
 import nexus.libs.kyori.adventure.bossbar.BossBar$Flag;
 import nexus.libs.kyori.adventure.bossbar.BossBar$Overlay;
-import nexus.libs.kyori.adventure.platform.facet.Facet$BossBar;
-import nexus.libs.kyori.adventure.platform.facet.Knob;
 import org.jetbrains.annotations.NotNull;
 
-public interface Facet$BossBarPacket<V>
-extends Facet$BossBar<V> {
-    public static final int ACTION_ADD = 0;
-    public static final int ACTION_REMOVE = 1;
-    public static final int ACTION_HEALTH = 2;
-    public static final int ACTION_TITLE = 3;
-    public static final int ACTION_STYLE = 4;
-    public static final int ACTION_FLAG = 5;
+public interface Facet$BossBarPacket<V> extends Facet$BossBar<V> {
+   int ACTION_ADD = 0;
+   int ACTION_REMOVE = 1;
+   int ACTION_HEALTH = 2;
+   int ACTION_TITLE = 3;
+   int ACTION_STYLE = 4;
+   int ACTION_FLAG = 5;
 
-    default public int createColor(BossBar$Color bossBar$Color) {
-        if (bossBar$Color == BossBar$Color.PURPLE) {
-            return 5;
-        }
-        if (bossBar$Color == BossBar$Color.PINK) {
-            return 0;
-        }
-        if (bossBar$Color == BossBar$Color.BLUE) {
-            return 1;
-        }
-        if (bossBar$Color == BossBar$Color.RED) {
-            return 2;
-        }
-        if (bossBar$Color == BossBar$Color.GREEN) {
-            return 3;
-        }
-        if (bossBar$Color == BossBar$Color.YELLOW) {
-            return 4;
-        }
-        if (bossBar$Color == BossBar$Color.WHITE) {
-            return 6;
-        }
-        Knob.logUnsupported(this, (Object)bossBar$Color);
-        return 5;
-    }
+   default int createColor(BossBar$Color var1) {
+      if (var1 == BossBar$Color.PURPLE) {
+         return 5;
+      } else if (var1 == BossBar$Color.PINK) {
+         return 0;
+      } else if (var1 == BossBar$Color.BLUE) {
+         return 1;
+      } else if (var1 == BossBar$Color.RED) {
+         return 2;
+      } else if (var1 == BossBar$Color.GREEN) {
+         return 3;
+      } else if (var1 == BossBar$Color.YELLOW) {
+         return 4;
+      } else if (var1 == BossBar$Color.WHITE) {
+         return 6;
+      } else {
+         Knob.logUnsupported(this, var1);
+         return 5;
+      }
+   }
 
-    default public int createOverlay(BossBar$Overlay bossBar$Overlay) {
-        if (bossBar$Overlay == BossBar$Overlay.PROGRESS) {
-            return 0;
-        }
-        if (bossBar$Overlay == BossBar$Overlay.NOTCHED_6) {
-            return 1;
-        }
-        if (bossBar$Overlay == BossBar$Overlay.NOTCHED_10) {
-            return 2;
-        }
-        if (bossBar$Overlay == BossBar$Overlay.NOTCHED_12) {
-            return 3;
-        }
-        if (bossBar$Overlay == BossBar$Overlay.NOTCHED_20) {
-            return 4;
-        }
-        Knob.logUnsupported(this, (Object)bossBar$Overlay);
-        return 0;
-    }
+   default int createOverlay(BossBar$Overlay var1) {
+      if (var1 == BossBar$Overlay.PROGRESS) {
+         return 0;
+      } else if (var1 == BossBar$Overlay.NOTCHED_6) {
+         return 1;
+      } else if (var1 == BossBar$Overlay.NOTCHED_10) {
+         return 2;
+      } else if (var1 == BossBar$Overlay.NOTCHED_12) {
+         return 3;
+      } else if (var1 == BossBar$Overlay.NOTCHED_20) {
+         return 4;
+      } else {
+         Knob.logUnsupported(this, var1);
+         return 0;
+      }
+   }
 
-    default public byte createFlag(byte by2, @NotNull Set<BossBar$Flag> set, @NotNull Set<BossBar$Flag> set2) {
-        byte by3 = by2;
-        for (BossBar$Flag bossBar$Flag : set) {
-            if (bossBar$Flag == BossBar$Flag.DARKEN_SCREEN) {
-                by3 = (byte)(by3 | 1);
-                continue;
-            }
-            if (bossBar$Flag == BossBar$Flag.PLAY_BOSS_MUSIC) {
-                by3 = (byte)(by3 | 2);
-                continue;
-            }
-            if (bossBar$Flag == BossBar$Flag.CREATE_WORLD_FOG) {
-                by3 = (byte)(by3 | 4);
-                continue;
-            }
-            Knob.logUnsupported(this, (Object)bossBar$Flag);
-        }
-        for (BossBar$Flag bossBar$Flag : set2) {
-            if (bossBar$Flag == BossBar$Flag.DARKEN_SCREEN) {
-                by3 = (byte)(by3 & 0xFFFFFFFE);
-                continue;
-            }
-            if (bossBar$Flag == BossBar$Flag.PLAY_BOSS_MUSIC) {
-                by3 = (byte)(by3 & 0xFFFFFFFD);
-                continue;
-            }
-            if (bossBar$Flag == BossBar$Flag.CREATE_WORLD_FOG) {
-                by3 = (byte)(by3 & 0xFFFFFFFB);
-                continue;
-            }
-            Knob.logUnsupported(this, (Object)bossBar$Flag);
-        }
-        return by3;
-    }
+   default byte createFlag(byte var1, @NotNull Set<BossBar$Flag> var2, @NotNull Set<BossBar$Flag> var3) {
+      byte var4 = var1;
+
+      for (BossBar$Flag var6 : var2) {
+         if (var6 == BossBar$Flag.DARKEN_SCREEN) {
+            var4 = (byte)(var4 | 1);
+         } else if (var6 == BossBar$Flag.PLAY_BOSS_MUSIC) {
+            var4 = (byte)(var4 | 2);
+         } else if (var6 == BossBar$Flag.CREATE_WORLD_FOG) {
+            var4 = (byte)(var4 | 4);
+         } else {
+            Knob.logUnsupported(this, var6);
+         }
+      }
+
+      for (BossBar$Flag var8 : var3) {
+         if (var8 == BossBar$Flag.DARKEN_SCREEN) {
+            var4 &= -2;
+         } else if (var8 == BossBar$Flag.PLAY_BOSS_MUSIC) {
+            var4 &= -3;
+         } else if (var8 == BossBar$Flag.CREATE_WORLD_FOG) {
+            var4 &= -5;
+         } else {
+            Knob.logUnsupported(this, var8);
+         }
+      }
+
+      return var4;
+   }
 }
-

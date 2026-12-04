@@ -1,15 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.Location
- *  org.bukkit.block.Block
- *  org.bukkit.block.BlockFace
- *  org.bukkit.entity.Entity
- *  org.bukkit.entity.EntityType
- *  org.bukkit.entity.LivingEntity
- *  org.bukkit.util.Vector
- */
 package com.sheldera.practicebot.x;
 
 import com.sheldera.nexusnpc.api.ai.AbstractPathStrategy;
@@ -17,8 +5,6 @@ import com.sheldera.nexusnpc.api.ai.NavigatorParameters;
 import com.sheldera.nexusnpc.api.ai.TargetType;
 import com.sheldera.nexusnpc.api.astar.pathfinder.MinecraftBlockExaminer;
 import com.sheldera.nexusnpc.api.npc.NPC;
-import com.sheldera.practicebot.x.lc;
-import com.sheldera.practicebot.x.lp;
 import org.bukkit.Location;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
@@ -27,112 +13,125 @@ import org.bukkit.entity.EntityType;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.util.Vector;
 
-public class hC
-extends AbstractPathStrategy {
-    private Location bhR;
-    private final NPC bjm;
-    private final NavigatorParameters bjn;
-    private Entity apX;
+public class hC extends AbstractPathStrategy {
+   private Location bhR;
+   private final NPC bjm;
+   private final NavigatorParameters bjn;
+   private Entity apX;
 
-    public hC(NPC nPC, Entity entity, NavigatorParameters navigatorParameters) {
-        super(TargetType.LOCATION);
-        this.bjn = navigatorParameters;
-        this.apX = entity;
-        this.bjm = nPC;
-        this.bhR = navigatorParameters.iY().apply(entity);
-    }
+   public hC(NPC var1, Entity var2, NavigatorParameters var3) {
+      super(TargetType.LOCATION);
+      this.bjn = var3;
+      this.apX = var2;
+      this.bjm = var1;
+      this.bhR = var3.iY().apply(var2);
+   }
 
-    public hC(NPC nPC, Location location, NavigatorParameters navigatorParameters) {
-        super(TargetType.LOCATION);
-        this.bjn = navigatorParameters;
-        this.bhR = location;
-        this.bjm = nPC;
-    }
+   public hC(NPC var1, Location var2, NavigatorParameters var3) {
+      super(TargetType.LOCATION);
+      this.bjn = var3;
+      this.bhR = var2;
+      this.bjm = var1;
+   }
 
-    @Override
-    public Location getCurrentDestination() {
-        return this.bhR;
-    }
+   @Override
+   public Location getCurrentDestination() {
+      return this.bhR;
+   }
 
-    @Override
-    public Iterable<Vector> getPath() {
-        return null;
-    }
+   @Override
+   public Iterable<Vector> getPath() {
+      return null;
+   }
 
-    @Override
-    public Location getTargetAsLocation() {
-        return this.bhR;
-    }
+   @Override
+   public Location getTargetAsLocation() {
+      return this.bhR;
+   }
 
-    @Override
-    public void stop() {
-    }
+   @Override
+   public void stop() {
+   }
 
-    @Override
-    public boolean update() {
-        if (this.getCancelReason() != null || this.bjm.nr().getWorld() != this.bhR.getWorld()) {
-            return true;
-        }
-        Location location = this.bjm.jw().getLocation();
-        if (this.bjn.a(location, this.bhR)) {
+   @Override
+   public boolean update() {
+      if (this.getCancelReason() == null && this.bjm.nr().getWorld() == this.bhR.getWorld()) {
+         Location var1 = this.bjm.jw().getLocation();
+         if (this.bjn.a(var1, this.bhR)) {
             if (this.bjm.ns()) {
-                this.bjm.jw().setVelocity(new Vector(0, 0, 0));
+               this.bjm.jw().setVelocity(new Vector(0, 0, 0));
             }
-            return true;
-        }
-        if (this.apX != null) {
-            this.bhR = this.bjn.iY().apply(this.apX);
-        }
-        Vector vector = location.toVector().add(this.bhR.toVector().subtract(location.toVector()).normalize());
-        Location location2 = vector.toLocation(this.bhR.getWorld());
-        if (!this.bjm.ns() && vector.getBlockY() > location.getBlockY()) {
-            Block block = location2.getBlock();
-            while (block.getY() > location.getBlockY() && !MinecraftBlockExaminer.b(block.getRelative(BlockFace.DOWN))) {
-                if ((block = block.getRelative(BlockFace.DOWN)).getY() > 0) continue;
-                block = location2.getBlock();
-                break;
-            }
-            location2 = block.getLocation();
-            vector = location2.toVector();
-        }
-        double d2 = vector.getX() - location.getX();
-        double d3 = vector.getY() - location.getY();
-        double d4 = vector.getZ() - location.getZ();
-        double d5 = d2 * d2 + d4 * d4;
-        double d6 = d5 + d3 * d3;
-        if (this.bjm.ns()) {
-            float f2;
-            Vector vector2 = this.bjm.jw().getVelocity();
-            double d7 = vector2.getX();
-            double d8 = vector2.getY();
-            double d9 = vector2.getZ();
-            d7 += (Math.signum(d2) * 0.5 - d7) * 0.1;
-            d8 += (Math.signum(d3) - d8) * 0.1;
-            d9 += (Math.signum(d4) * 0.5 - d9) * 0.1;
-            vector2.setX(d7).setY(d8).setZ(d9).multiply(this.bjn.jg());
-            this.bjm.jw().setVelocity(vector2);
-            float f3 = (float)(Math.atan2(d9, d7) * 180.0 / Math.PI) - 90.0f;
-            for (f2 = f3 - location.getYaw(); f2 >= 180.0f; f2 -= 360.0f) {
-            }
-            while (f2 < -180.0f) {
-                f2 += 360.0f;
-            }
-            if (this.bjm.jw().getType() != EntityType.ENDER_DRAGON) {
-                lc.setVerticalMovement(this.bjm.jw(), 0.5);
-                lc.setHeadAndBodyYaw(this.bjm.jw(), location.getYaw() + f2);
-            }
-        } else if (this.bjm.jw() instanceof LivingEntity) {
-            lc.setDestination(this.bjm.jw(), vector.getX(), vector.getY(), vector.getZ(), this.bjn.jh());
-        } else {
-            Vector vector3 = vector.subtract(location.toVector()).normalize().multiply(0.2);
-            Block block = location.getBlock();
-            if (d6 > 0.0 && d3 >= 1.0 && d5 <= 2.75 || d3 >= 0.2 && MinecraftBlockExaminer.c(block)) {
-                vector3.add(new Vector(0.0, 0.75, 0.0));
-            }
-            lp.d(this.bjm.jw(), location2);
-            this.bjm.jw().setVelocity(vector3);
-        }
-        return false;
-    }
-}
 
+            return true;
+         } else {
+            if (this.apX != null) {
+               this.bhR = this.bjn.iY().apply(this.apX);
+            }
+
+            Vector var2 = var1.toVector().add(this.bhR.toVector().subtract(var1.toVector()).normalize());
+            Location var3 = var2.toLocation(this.bhR.getWorld());
+            if (!this.bjm.ns() && var2.getBlockY() > var1.getBlockY()) {
+               Block var4 = var3.getBlock();
+
+               while (var4.getY() > var1.getBlockY() && !MinecraftBlockExaminer.b(var4.getRelative(BlockFace.DOWN))) {
+                  var4 = var4.getRelative(BlockFace.DOWN);
+                  if (var4.getY() <= 0) {
+                     var4 = var3.getBlock();
+                     break;
+                  }
+               }
+
+               var3 = var4.getLocation();
+               var2 = var3.toVector();
+            }
+
+            double var23 = var2.getX() - var1.getX();
+            double var6 = var2.getY() - var1.getY();
+            double var8 = var2.getZ() - var1.getZ();
+            double var10 = var23 * var23 + var8 * var8;
+            double var12 = var10 + var6 * var6;
+            if (this.bjm.ns()) {
+               Vector var14 = this.bjm.jw().getVelocity();
+               double var15 = var14.getX();
+               double var17 = var14.getY();
+               double var19 = var14.getZ();
+               var15 += (Math.signum(var23) * 0.5 - var15) * 0.1;
+               var17 += (Math.signum(var6) - var17) * 0.1;
+               var19 += (Math.signum(var8) * 0.5 - var19) * 0.1;
+               var14.setX(var15).setY(var17).setZ(var19).multiply(this.bjn.jg());
+               this.bjm.jw().setVelocity(var14);
+               float var21 = (float)(Math.atan2(var19, var15) * 180.0 / Math.PI) - 90.0F;
+               float var22 = var21 - var1.getYaw();
+
+               while (var22 >= 180.0F) {
+                  var22 -= 360.0F;
+               }
+
+               while (var22 < -180.0F) {
+                  var22 += 360.0F;
+               }
+
+               if (this.bjm.jw().getType() != EntityType.ENDER_DRAGON) {
+                  lc.setVerticalMovement(this.bjm.jw(), 0.5);
+                  lc.setHeadAndBodyYaw(this.bjm.jw(), var1.getYaw() + var22);
+               }
+            } else if (this.bjm.jw() instanceof LivingEntity) {
+               lc.setDestination(this.bjm.jw(), var2.getX(), var2.getY(), var2.getZ(), this.bjn.jh());
+            } else {
+               Vector var24 = var2.subtract(var1.toVector()).normalize().multiply(0.2);
+               Block var26 = var1.getBlock();
+               if (var12 > 0.0 && var6 >= 1.0 && var10 <= 2.75 || var6 >= 0.2 && MinecraftBlockExaminer.c(var26)) {
+                  var24.add(new Vector(0.0, 0.75, 0.0));
+               }
+
+               lp.d(this.bjm.jw(), var3);
+               this.bjm.jw().setVelocity(var24);
+            }
+
+            return false;
+         }
+      } else {
+         return true;
+      }
+   }
+}

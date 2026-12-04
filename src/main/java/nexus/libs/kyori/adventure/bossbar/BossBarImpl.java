@@ -1,10 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.NotNull
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.kyori.adventure.bossbar;
 
 import java.util.Collections;
@@ -17,275 +10,286 @@ import java.util.function.BiConsumer;
 import java.util.function.BiPredicate;
 import java.util.function.Consumer;
 import java.util.stream.Stream;
-import nexus.libs.kyori.adventure.bossbar.BossBar;
-import nexus.libs.kyori.adventure.bossbar.BossBar$Color;
-import nexus.libs.kyori.adventure.bossbar.BossBar$Flag;
-import nexus.libs.kyori.adventure.bossbar.BossBar$Listener;
-import nexus.libs.kyori.adventure.bossbar.BossBar$Overlay;
-import nexus.libs.kyori.adventure.bossbar.BossBarImplementation;
-import nexus.libs.kyori.adventure.bossbar.BossBarViewer;
-import nexus.libs.kyori.adventure.bossbar.HackyBossBarPlatformBridge;
 import nexus.libs.kyori.adventure.internal.Internals;
 import nexus.libs.kyori.adventure.text.Component;
 import nexus.libs.kyori.examination.ExaminableProperty;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-final class BossBarImpl
-extends HackyBossBarPlatformBridge
-implements BossBar {
-    private final List<BossBar$Listener> listeners = new CopyOnWriteArrayList<BossBar$Listener>();
-    private Component name;
-    private float progress;
-    private BossBar$Color color;
-    private BossBar$Overlay overlay;
-    private final Set<BossBar$Flag> flags = EnumSet.noneOf(BossBar$Flag.class);
-    @Nullable
-    BossBarImplementation implementation;
+final class BossBarImpl extends HackyBossBarPlatformBridge implements BossBar {
+   private final List<BossBar$Listener> listeners = new CopyOnWriteArrayList<>();
+   private Component name;
+   private float progress;
+   private BossBar$Color color;
+   private BossBar$Overlay overlay;
+   private final Set<BossBar$Flag> flags = EnumSet.noneOf(BossBar$Flag.class);
+   @Nullable
+   BossBarImplementation implementation;
 
-    BossBarImpl(@NotNull Component component, float f2, @NotNull BossBar$Color bossBar$Color, @NotNull BossBar$Overlay bossBar$Overlay) {
-        this.name = Objects.requireNonNull(component, "name");
-        this.progress = f2;
-        this.color = Objects.requireNonNull(bossBar$Color, "color");
-        this.overlay = Objects.requireNonNull(bossBar$Overlay, "overlay");
-    }
+   BossBarImpl(@NotNull Component var1, float var2, @NotNull BossBar$Color var3, @NotNull BossBar$Overlay var4) {
+      this.name = Objects.requireNonNull(var1, "name");
+      this.progress = var2;
+      this.color = Objects.requireNonNull(var3, "color");
+      this.overlay = Objects.requireNonNull(var4, "overlay");
+   }
 
-    BossBarImpl(@NotNull Component component, float f2, @NotNull BossBar$Color bossBar$Color, @NotNull BossBar$Overlay bossBar$Overlay, @NotNull Set<BossBar$Flag> set) {
-        this(component, f2, bossBar$Color, bossBar$Overlay);
-        this.flags.addAll(set);
-    }
+   BossBarImpl(@NotNull Component var1, float var2, @NotNull BossBar$Color var3, @NotNull BossBar$Overlay var4, @NotNull Set<BossBar$Flag> var5) {
+      this(var1, var2, var3, var4);
+      this.flags.addAll(var5);
+   }
 
-    @Override
-    @NotNull
-    public Component name() {
-        return this.name;
-    }
+   @NotNull
+   @Override
+   public Component name() {
+      return this.name;
+   }
 
-    @Override
-    @NotNull
-    public BossBar name(@NotNull Component component) {
-        Objects.requireNonNull(component, "name");
-        Component component2 = this.name;
-        this.name = component;
-        this.forEachListener(bossBar$Listener -> bossBar$Listener.bossBarNameChanged(this, component2, component));
-        return this;
-    }
+   @NotNull
+   @Override
+   public BossBar name(@NotNull Component var1) {
+      Objects.requireNonNull(var1, "name");
+      Component var2 = this.name;
+      this.name = var1;
+      this.forEachListener(var3 -> var3.bossBarNameChanged(this, var2, var1));
+      return this;
+   }
 
-    @Override
-    public float progress() {
-        return this.progress;
-    }
+   @Override
+   public float progress() {
+      return this.progress;
+   }
 
-    @Override
-    @NotNull
-    public BossBar progress(float f2) {
-        BossBarImpl.checkProgress(f2);
-        float f3 = this.progress;
-        if (f2 != f3) {
-            this.progress = f2;
-            this.forEachListener(bossBar$Listener -> bossBar$Listener.bossBarProgressChanged(this, f3, f2));
-        }
-        return this;
-    }
+   @NotNull
+   @Override
+   public BossBar progress(float var1) {
+      checkProgress(var1);
+      float var2 = this.progress;
+      if (var1 != var2) {
+         this.progress = var1;
+         this.forEachListener(var3 -> var3.bossBarProgressChanged(this, var2, var1));
+      }
 
-    static void checkProgress(float f2) {
-        if (f2 < 0.0f || f2 > 1.0f) {
-            throw new IllegalArgumentException("progress must be between 0.0 and 1.0, was " + f2);
-        }
-    }
+      return this;
+   }
 
-    @Override
-    @NotNull
-    public BossBar$Color color() {
-        return this.color;
-    }
+   static void checkProgress(float var0) {
+      if (var0 < 0.0F || var0 > 1.0F) {
+         throw new IllegalArgumentException("progress must be between 0.0 and 1.0, was " + var0);
+      }
+   }
 
-    @Override
-    @NotNull
-    public BossBar color(@NotNull BossBar$Color bossBar$Color) {
-        Objects.requireNonNull(bossBar$Color, "color");
-        BossBar$Color bossBar$Color2 = this.color;
-        if (bossBar$Color != bossBar$Color2) {
-            this.color = bossBar$Color;
-            this.forEachListener(bossBar$Listener -> bossBar$Listener.bossBarColorChanged(this, bossBar$Color2, bossBar$Color));
-        }
-        return this;
-    }
+   @NotNull
+   @Override
+   public BossBar$Color color() {
+      return this.color;
+   }
 
-    @Override
-    @NotNull
-    public BossBar$Overlay overlay() {
-        return this.overlay;
-    }
+   @NotNull
+   @Override
+   public BossBar color(@NotNull BossBar$Color var1) {
+      Objects.requireNonNull(var1, "color");
+      BossBar$Color var2 = this.color;
+      if (var1 != var2) {
+         this.color = var1;
+         this.forEachListener(var3 -> var3.bossBarColorChanged(this, var2, var1));
+      }
 
-    @Override
-    @NotNull
-    public BossBar overlay(@NotNull BossBar$Overlay bossBar$Overlay) {
-        Objects.requireNonNull(bossBar$Overlay, "overlay");
-        BossBar$Overlay bossBar$Overlay2 = this.overlay;
-        if (bossBar$Overlay != bossBar$Overlay2) {
-            this.overlay = bossBar$Overlay;
-            this.forEachListener(bossBar$Listener -> bossBar$Listener.bossBarOverlayChanged(this, bossBar$Overlay2, bossBar$Overlay));
-        }
-        return this;
-    }
+      return this;
+   }
 
-    @Override
-    @NotNull
-    public Set<BossBar$Flag> flags() {
-        return Collections.unmodifiableSet(this.flags);
-    }
+   @NotNull
+   @Override
+   public BossBar$Overlay overlay() {
+      return this.overlay;
+   }
 
-    @Override
-    @NotNull
-    public BossBar flags(@NotNull Set<BossBar$Flag> set) {
-        if (set.isEmpty() && !this.flags.isEmpty()) {
-            EnumSet<BossBar$Flag> enumSet = EnumSet.copyOf(this.flags);
-            this.flags.clear();
-            this.forEachListener(bossBar$Listener -> bossBar$Listener.bossBarFlagsChanged(this, Collections.emptySet(), enumSet));
-        } else if (!this.flags.equals(set)) {
-            EnumSet<BossBar$Flag> enumSet = EnumSet.copyOf(this.flags);
-            this.flags.clear();
-            this.flags.addAll(set);
-            EnumSet<BossBar$Flag> enumSet2 = EnumSet.copyOf(set);
-            enumSet2.removeIf(enumSet::contains);
-            EnumSet<BossBar$Flag> enumSet3 = EnumSet.copyOf(enumSet);
-            enumSet3.removeIf(this.flags::contains);
-            this.forEachListener(bossBar$Listener -> bossBar$Listener.bossBarFlagsChanged(this, enumSet2, enumSet3));
-        }
-        return this;
-    }
+   @NotNull
+   @Override
+   public BossBar overlay(@NotNull BossBar$Overlay var1) {
+      Objects.requireNonNull(var1, "overlay");
+      BossBar$Overlay var2 = this.overlay;
+      if (var1 != var2) {
+         this.overlay = var1;
+         this.forEachListener(var3 -> var3.bossBarOverlayChanged(this, var2, var1));
+      }
 
-    @Override
-    public boolean hasFlag(@NotNull BossBar$Flag bossBar$Flag) {
-        return this.flags.contains((Object)bossBar$Flag);
-    }
+      return this;
+   }
 
-    @Override
-    @NotNull
-    public BossBar addFlag(@NotNull BossBar$Flag bossBar$Flag) {
-        return this.editFlags(bossBar$Flag, Set::add, BossBarImpl::onFlagsAdded);
-    }
+   @NotNull
+   @Override
+   public Set<BossBar$Flag> flags() {
+      return Collections.unmodifiableSet(this.flags);
+   }
 
-    @Override
-    @NotNull
-    public BossBar removeFlag(@NotNull BossBar$Flag bossBar$Flag) {
-        return this.editFlags(bossBar$Flag, Set::remove, BossBarImpl::onFlagsRemoved);
-    }
+   @NotNull
+   @Override
+   public BossBar flags(@NotNull Set<BossBar$Flag> var1) {
+      if (var1.isEmpty() && !this.flags.isEmpty()) {
+         EnumSet var5 = EnumSet.copyOf(this.flags);
+         this.flags.clear();
+         this.forEachListener(var2x -> var2x.bossBarFlagsChanged(this, Collections.emptySet(), var5));
+      } else if (!this.flags.equals(var1)) {
+         EnumSet var2 = EnumSet.copyOf(this.flags);
+         this.flags.clear();
+         this.flags.addAll(var1);
+         EnumSet var3 = EnumSet.copyOf(var1);
+         var3.removeIf(var2::contains);
+         EnumSet var4 = EnumSet.copyOf(var2);
+         var4.removeIf(this.flags::contains);
+         this.forEachListener(var3x -> var3x.bossBarFlagsChanged(this, var3, var4));
+      }
 
-    @NotNull
-    private BossBar editFlags(@NotNull BossBar$Flag bossBar$Flag, @NotNull BiPredicate<Set<BossBar$Flag>, BossBar$Flag> biPredicate, BiConsumer<BossBarImpl, Set<BossBar$Flag>> biConsumer) {
-        if (biPredicate.test(this.flags, bossBar$Flag)) {
-            biConsumer.accept(this, Collections.singleton(bossBar$Flag));
-        }
-        return this;
-    }
+      return this;
+   }
 
-    @Override
-    @NotNull
-    public BossBar addFlags(BossBar$Flag ... bossBar$FlagArray) {
-        return this.editFlags(bossBar$FlagArray, Set::add, BossBarImpl::onFlagsAdded);
-    }
+   @Override
+   public boolean hasFlag(@NotNull BossBar$Flag var1) {
+      return this.flags.contains(var1);
+   }
 
-    @Override
-    @NotNull
-    public BossBar removeFlags(BossBar$Flag ... bossBar$FlagArray) {
-        return this.editFlags(bossBar$FlagArray, Set::remove, BossBarImpl::onFlagsRemoved);
-    }
+   @NotNull
+   @Override
+   public BossBar addFlag(@NotNull BossBar$Flag var1) {
+      return this.editFlags(var1, Set::add, BossBarImpl::onFlagsAdded);
+   }
 
-    @NotNull
-    private BossBar editFlags(BossBar$Flag[] bossBar$FlagArray, BiPredicate<Set<BossBar$Flag>, BossBar$Flag> biPredicate, BiConsumer<BossBarImpl, Set<BossBar$Flag>> biConsumer) {
-        if (bossBar$FlagArray.length == 0) {
-            return this;
-        }
-        EnumSet<BossBar$Flag> enumSet = null;
-        int n2 = bossBar$FlagArray.length;
-        for (int i2 = 0; i2 < n2; ++i2) {
-            if (!biPredicate.test(this.flags, bossBar$FlagArray[i2])) continue;
-            if (enumSet == null) {
-                enumSet = EnumSet.noneOf(BossBar$Flag.class);
+   @NotNull
+   @Override
+   public BossBar removeFlag(@NotNull BossBar$Flag var1) {
+      return this.editFlags(var1, Set::remove, BossBarImpl::onFlagsRemoved);
+   }
+
+   @NotNull
+   private BossBar editFlags(
+      @NotNull BossBar$Flag var1, @NotNull BiPredicate<Set<BossBar$Flag>, BossBar$Flag> var2, BiConsumer<BossBarImpl, Set<BossBar$Flag>> var3
+   ) {
+      if (var2.test(this.flags, var1)) {
+         var3.accept(this, Collections.singleton(var1));
+      }
+
+      return this;
+   }
+
+   @NotNull
+   @Override
+   public BossBar addFlags(@NotNull BossBar$Flag... var1) {
+      return this.editFlags(var1, Set::add, BossBarImpl::onFlagsAdded);
+   }
+
+   @NotNull
+   @Override
+   public BossBar removeFlags(@NotNull BossBar$Flag... var1) {
+      return this.editFlags(var1, Set::remove, BossBarImpl::onFlagsRemoved);
+   }
+
+   @NotNull
+   private BossBar editFlags(BossBar$Flag[] var1, BiPredicate<Set<BossBar$Flag>, BossBar$Flag> var2, BiConsumer<BossBarImpl, Set<BossBar$Flag>> var3) {
+      if (var1.length == 0) {
+         return this;
+      } else {
+         EnumSet var4 = null;
+         int var5 = 0;
+
+         for (int var6 = var1.length; var5 < var6; var5++) {
+            if (var2.test(this.flags, var1[var5])) {
+               if (var4 == null) {
+                  var4 = EnumSet.noneOf(BossBar$Flag.class);
+               }
+
+               var4.add(var1[var5]);
             }
-            enumSet.add(bossBar$FlagArray[i2]);
-        }
-        if (enumSet != null) {
-            biConsumer.accept(this, enumSet);
-        }
-        return this;
-    }
+         }
 
-    @Override
-    @NotNull
-    public BossBar addFlags(@NotNull Iterable<BossBar$Flag> iterable) {
-        return this.editFlags(iterable, Set::add, BossBarImpl::onFlagsAdded);
-    }
+         if (var4 != null) {
+            var3.accept(this, var4);
+         }
 
-    @Override
-    @NotNull
-    public BossBar removeFlags(@NotNull Iterable<BossBar$Flag> iterable) {
-        return this.editFlags(iterable, Set::remove, BossBarImpl::onFlagsRemoved);
-    }
+         return this;
+      }
+   }
 
-    @NotNull
-    private BossBar editFlags(Iterable<BossBar$Flag> iterable, BiPredicate<Set<BossBar$Flag>, BossBar$Flag> biPredicate, BiConsumer<BossBarImpl, Set<BossBar$Flag>> biConsumer) {
-        EnumSet<BossBar$Flag> enumSet = null;
-        for (BossBar$Flag bossBar$Flag : iterable) {
-            if (!biPredicate.test(this.flags, bossBar$Flag)) continue;
-            if (enumSet == null) {
-                enumSet = EnumSet.noneOf(BossBar$Flag.class);
+   @NotNull
+   @Override
+   public BossBar addFlags(@NotNull Iterable<BossBar$Flag> var1) {
+      return this.editFlags(var1, Set::add, BossBarImpl::onFlagsAdded);
+   }
+
+   @NotNull
+   @Override
+   public BossBar removeFlags(@NotNull Iterable<BossBar$Flag> var1) {
+      return this.editFlags(var1, Set::remove, BossBarImpl::onFlagsRemoved);
+   }
+
+   @NotNull
+   private BossBar editFlags(Iterable<BossBar$Flag> var1, BiPredicate<Set<BossBar$Flag>, BossBar$Flag> var2, BiConsumer<BossBarImpl, Set<BossBar$Flag>> var3) {
+      EnumSet var4 = null;
+
+      for (BossBar$Flag var6 : var1) {
+         if (var2.test(this.flags, var6)) {
+            if (var4 == null) {
+               var4 = EnumSet.noneOf(BossBar$Flag.class);
             }
-            enumSet.add(bossBar$Flag);
-        }
-        if (enumSet != null) {
-            biConsumer.accept(this, enumSet);
-        }
-        return this;
-    }
 
-    @Override
-    @NotNull
-    public BossBar addListener(@NotNull BossBar$Listener bossBar$Listener) {
-        this.listeners.add(bossBar$Listener);
-        return this;
-    }
+            var4.add(var6);
+         }
+      }
 
-    @Override
-    @NotNull
-    public BossBar removeListener(@NotNull BossBar$Listener bossBar$Listener) {
-        this.listeners.remove(bossBar$Listener);
-        return this;
-    }
+      if (var4 != null) {
+         var3.accept(this, var4);
+      }
 
-    @Override
-    @NotNull
-    public Iterable<? extends BossBarViewer> viewers() {
-        if (this.implementation != null) {
-            return this.implementation.viewers();
-        }
-        return Collections.emptyList();
-    }
+      return this;
+   }
 
-    private void forEachListener(@NotNull Consumer<BossBar$Listener> consumer) {
-        for (BossBar$Listener bossBar$Listener : this.listeners) {
-            consumer.accept(bossBar$Listener);
-        }
-    }
+   @NotNull
+   @Override
+   public BossBar addListener(@NotNull BossBar$Listener var1) {
+      this.listeners.add(var1);
+      return this;
+   }
 
-    private static void onFlagsAdded(BossBarImpl bossBarImpl, Set<BossBar$Flag> set) {
-        bossBarImpl.forEachListener(bossBar$Listener -> bossBar$Listener.bossBarFlagsChanged(bossBarImpl, set, Collections.emptySet()));
-    }
+   @NotNull
+   @Override
+   public BossBar removeListener(@NotNull BossBar$Listener var1) {
+      this.listeners.remove(var1);
+      return this;
+   }
 
-    private static void onFlagsRemoved(BossBarImpl bossBarImpl, Set<BossBar$Flag> set) {
-        bossBarImpl.forEachListener(bossBar$Listener -> bossBar$Listener.bossBarFlagsChanged(bossBarImpl, Collections.emptySet(), set));
-    }
+   @NotNull
+   @Override
+   public Iterable<? extends BossBarViewer> viewers() {
+      return (Iterable<? extends BossBarViewer>)(this.implementation != null ? this.implementation.viewers() : Collections.emptyList());
+   }
 
-    @Override
-    @NotNull
-    public Stream<? extends ExaminableProperty> examinableProperties() {
-        return Stream.of(ExaminableProperty.of("name", this.name), ExaminableProperty.of("progress", this.progress), ExaminableProperty.of("color", (Object)this.color), ExaminableProperty.of("overlay", (Object)this.overlay), ExaminableProperty.of("flags", this.flags));
-    }
+   private void forEachListener(@NotNull Consumer<BossBar$Listener> var1) {
+      for (BossBar$Listener var3 : this.listeners) {
+         var1.accept(var3);
+      }
+   }
 
-    public String toString() {
-        return Internals.toString(this);
-    }
+   private static void onFlagsAdded(BossBarImpl var0, Set<BossBar$Flag> var1) {
+      var0.forEachListener(var2 -> var2.bossBarFlagsChanged(var0, var1, Collections.emptySet()));
+   }
+
+   private static void onFlagsRemoved(BossBarImpl var0, Set<BossBar$Flag> var1) {
+      var0.forEachListener(var2 -> var2.bossBarFlagsChanged(var0, Collections.emptySet(), var1));
+   }
+
+   @NotNull
+   @Override
+   public Stream<? extends ExaminableProperty> examinableProperties() {
+      return Stream.of(
+         ExaminableProperty.of("name", this.name),
+         ExaminableProperty.of("progress", this.progress),
+         ExaminableProperty.of("color", this.color),
+         ExaminableProperty.of("overlay", this.overlay),
+         ExaminableProperty.of("flags", this.flags)
+      );
+   }
+
+   @Override
+   public String toString() {
+      return Internals.toString(this);
+   }
 }
-

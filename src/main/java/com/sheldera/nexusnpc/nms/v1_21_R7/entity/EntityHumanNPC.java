@@ -1,48 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.mojang.authlib.GameProfile
- *  net.minecraft.core.BlockPosition
- *  net.minecraft.core.BlockPosition$MutableBlockPosition
- *  net.minecraft.network.chat.ComponentContents
- *  net.minecraft.network.chat.IChatBaseComponent
- *  net.minecraft.network.chat.IChatMutableComponent
- *  net.minecraft.network.chat.contents.LiteralContents$a
- *  net.minecraft.network.protocol.EnumProtocolDirection
- *  net.minecraft.server.AdvancementDataPlayer
- *  net.minecraft.server.MinecraftServer
- *  net.minecraft.server.level.ClientInformation
- *  net.minecraft.server.level.EntityPlayer
- *  net.minecraft.server.level.PlayerInteractManager
- *  net.minecraft.server.level.WorldServer
- *  net.minecraft.server.network.CommonListenerCookie
- *  net.minecraft.sounds.SoundEffect
- *  net.minecraft.stats.ServerStatisticManager
- *  net.minecraft.tags.TagKey
- *  net.minecraft.tags.TagsFluid
- *  net.minecraft.world.damagesource.DamageSource
- *  net.minecraft.world.entity.Avatar
- *  net.minecraft.world.entity.Entity
- *  net.minecraft.world.entity.Entity$RemovalReason
- *  net.minecraft.world.entity.EntityLiving
- *  net.minecraft.world.entity.EnumItemSlot
- *  net.minecraft.world.entity.player.EntityHuman
- *  net.minecraft.world.item.ItemStack
- *  net.minecraft.world.level.EnumGamemode
- *  net.minecraft.world.level.IBlockAccess
- *  net.minecraft.world.level.block.state.IBlockData
- *  net.minecraft.world.level.material.EnumPistonReaction
- *  net.minecraft.world.level.material.Fluid
- *  net.minecraft.world.level.material.FluidType
- *  net.minecraft.world.phys.AxisAlignedBB
- *  net.minecraft.world.phys.Vec3D
- *  org.bukkit.Bukkit
- *  org.bukkit.craftbukkit.v1_21_R7.entity.CraftEntity
- *  org.bukkit.craftbukkit.v1_21_R7.entity.CraftPlayer
- *  org.bukkit.entity.Entity
- *  org.bukkit.permissions.Permissible
- */
 package com.sheldera.nexusnpc.nms.v1_21_R7.entity;
 
 import com.mojang.authlib.GameProfile;
@@ -50,7 +5,6 @@ import com.sheldera.nexusnpc.api.NexusCoreAPI;
 import com.sheldera.nexusnpc.api.npc.NPC;
 import com.sheldera.nexusnpc.api.npc.NPC$Metadata;
 import com.sheldera.nexusnpc.api.npc.NPC$NPCUpdate;
-import com.sheldera.nexusnpc.api.trait.Trait;
 import com.sheldera.nexusnpc.api.util.Messaging;
 import com.sheldera.nexusnpc.api.util.SpigotUtil;
 import com.sheldera.nexusnpc.core.trait.EntityPoseTrait;
@@ -72,16 +26,15 @@ import com.sheldera.practicebot.x.lc;
 import com.sheldera.practicebot.x.ln;
 import com.sheldera.practicebot.x.lp;
 import com.sheldera.practicebot.x.lw;
-import com.sheldera.practicebot.x.nL;
 import java.io.IOException;
 import java.lang.invoke.MethodHandle;
 import java.util.Arrays;
 import java.util.List;
 import net.minecraft.core.BlockPosition;
-import net.minecraft.network.chat.ComponentContents;
+import net.minecraft.core.BlockPosition.MutableBlockPosition;
 import net.minecraft.network.chat.IChatBaseComponent;
 import net.minecraft.network.chat.IChatMutableComponent;
-import net.minecraft.network.chat.contents.LiteralContents;
+import net.minecraft.network.chat.contents.LiteralContents.a;
 import net.minecraft.network.protocol.EnumProtocolDirection;
 import net.minecraft.server.AdvancementDataPlayer;
 import net.minecraft.server.MinecraftServer;
@@ -97,12 +50,10 @@ import net.minecraft.tags.TagsFluid;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Avatar;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityLiving;
 import net.minecraft.world.entity.EnumItemSlot;
-import net.minecraft.world.entity.player.EntityHuman;
+import net.minecraft.world.entity.Entity.RemovalReason;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.EnumGamemode;
-import net.minecraft.world.level.IBlockAccess;
 import net.minecraft.world.level.block.state.IBlockData;
 import net.minecraft.world.level.material.EnumPistonReaction;
 import net.minecraft.world.level.material.Fluid;
@@ -110,477 +61,482 @@ import net.minecraft.world.level.material.FluidType;
 import net.minecraft.world.phys.AxisAlignedBB;
 import net.minecraft.world.phys.Vec3D;
 import org.bukkit.Bukkit;
-import org.bukkit.craftbukkit.v1_21_R7.entity.CraftEntity;
 import org.bukkit.craftbukkit.v1_21_R7.entity.CraftPlayer;
-import org.bukkit.entity.Entity;
-import org.bukkit.permissions.Permissible;
 
-public class EntityHumanNPC
-extends EntityPlayer
-implements hZ,
-hz,
-lT {
-    private AdvancementDataPlayer bOb;
-    private final lQ bOc;
-    private int boj = 0;
-    public final he bOd;
-    private boolean bOe;
-    private final hS bOf;
-    private lG bOg;
-    private boolean bOh;
-    private final ItemStack[] bOi = new ItemStack[EnumItemSlot.values().length];
-    private boolean bOj;
-    private long bOk = Long.MIN_VALUE;
-    private boolean bOl;
-    private static final float bOm = 0.003f;
-    private static final MethodHandle bOn;
-    private static final /* synthetic */ String bOo;
-    private static final /* synthetic */ String bOp;
+public class EntityHumanNPC extends EntityPlayer implements hZ, hz, lT {
+   private AdvancementDataPlayer bOb;
+   private final lQ bOc;
+   private int boj = 0;
+   public final he bOd;
+   private boolean bOe;
+   private final hS bOf;
+   private lG bOg;
+   private boolean bOh;
+   private final ItemStack[] bOi = new ItemStack[EnumItemSlot.values().length];
+   private boolean bOj;
+   private long bOk = Long.MIN_VALUE;
+   private boolean bOl;
+   private static final float bOm = 0.003F;
+   private static final MethodHandle bOn = lc.a(PlayerInteractManager.class, true, EnumGamemode.class, EnumGamemode.class);
 
-    public EntityHumanNPC(MinecraftServer minecraftServer, WorldServer worldServer, GameProfile gameProfile, ClientInformation clientInformation, NPC nPC) {
-        super(minecraftServer, worldServer, gameProfile, clientInformation);
-        this.bOd = (he)nPC;
-        if (nPC != null) {
-            this.bOc = new lS((EntityLiving)this);
-            this.bOf = new hS(this);
-            try {
-                bOn.invoke(this.h, EnumGamemode.a, null);
-            }
-            catch (Throwable throwable) {
-                throwable.printStackTrace();
-            }
-            this.a(minecraftServer, clientInformation);
-        } else {
-            this.bOc = null;
-            this.bOf = null;
-        }
-    }
+   public EntityHumanNPC(MinecraftServer var1, WorldServer var2, GameProfile var3, ClientInformation var4, NPC var5) {
+      super(var1, var2, var3, var4);
+      this.bOd = (he)var5;
+      if (var5 != null) {
+         this.bOc = new lS(this);
+         this.bOf = new hS(this);
 
-    @Override
-    public void applyTexture(ln ln2) {
-        NMSImpl.setProfile(this, ln2.ap(this.gameProfile()));
-    }
+         try {
+            bOn.invoke((PlayerInteractManager)this.h, (EnumGamemode)EnumGamemode.a, (Void)null);
+         } catch (Throwable var7) {
+            var7.printStackTrace();
+         }
 
-    public boolean a(EntityPlayer entityPlayer) {
-        return lc.a((NPC)this.bOd, () -> super.a(entityPlayer));
-    }
+         this.a(var1, var4);
+      } else {
+         this.bOc = null;
+         this.bOf = null;
+      }
+   }
 
-    public boolean a(double d2, float f2, DamageSource damageSource) {
-        if (this.bOd == null || !this.bOd.ns()) {
-            return super.a(d2, f2, damageSource);
-        }
-        return false;
-    }
+   @Override
+   public void applyTexture(ln var1) {
+      NMSImpl.setProfile(this, var1.ap(this.gameProfile()));
+   }
 
-    protected void a(double d2, boolean bl2, IBlockData iBlockData, BlockPosition blockPosition) {
-        if (this.bOd == null || !this.bOd.ns()) {
-            super.a(d2, bl2, iBlockData, blockPosition);
-        }
-    }
+   public boolean a(EntityPlayer var1) {
+      return lc.a(this.bOd, () -> super.a(var1));
+   }
 
-    public void a(DamageSource damageSource) {
-        if (this.bJ) {
-            return;
-        }
-        super.a(damageSource);
-        NexusCoreAPI.in().a((Entity)this.getBukkitEntity(), () -> {
-            this.A().p().a((net.minecraft.world.entity.Entity)this);
-            this.A().a((EntityPlayer)this, Entity.RemovalReason.a);
-        }, 20L);
-    }
+   public boolean a(double var1, float var3, DamageSource var4) {
+      return this.bOd != null && this.bOd.ns() ? false : super.a(var1, var3, var4);
+   }
 
-    public void h() {
-        Trait trait;
-        CraftPlayer craftPlayer;
-        boolean bl2;
-        if (!this.A().H(this.dK())) {
-            return;
-        }
-        if (this.bOd == null) {
+   protected void a(double var1, boolean var3, IBlockData var4, BlockPosition var5) {
+      if (this.bOd == null || !this.bOd.ns()) {
+         super.a(var1, var3, var4, var5);
+      }
+   }
+
+   public void a(DamageSource var1) {
+      if (!this.bJ) {
+         super.a(var1);
+         NexusCoreAPI.in().a(this.getBukkitEntity(), () -> {
+            this.A().p().a(this);
+            this.A().a(this, RemovalReason.a);
+         }, 20L);
+      }
+   }
+
+   public void h() {
+      if (this.A().H(this.dK())) {
+         if (this.bOd == null) {
             super.h();
-            return;
-        }
-        NMSImpl.callNPCMoveEvent(this.bOd, (net.minecraft.world.entity.Entity)this);
-        super.aJ();
-        this.gD();
-        this.bF();
-        boolean bl3 = bl2 = this.bOd.jn().isNavigating() || this.bOc.getMoveControl().b();
-        if (!bl2) {
-            craftPlayer = this.getBukkitEntity();
-            trait = this.bOd.n(Gravity.class);
-            if (craftPlayer != null && (trait == null || ((Gravity)trait).hasGravity()) && lp.w(craftPlayer.getLocation()) && (!this.bOd.nt() || SpigotUtil.a(this.dR(), craftPlayer.getWorld()))) {
-                this.a_(Vec3D.c);
+         } else {
+            NMSImpl.callNPCMoveEvent(this.bOd, this);
+            super.aJ();
+            this.gD();
+            this.bF();
+            boolean var1 = this.bOd.jn().isNavigating() || this.bOc.getMoveControl().b();
+            if (!var1) {
+               CraftPlayer var2 = this.getBukkitEntity();
+               Gravity var3 = this.bOd.n(Gravity.class);
+               if (var2 != null
+                  && (var3 == null || var3.hasGravity())
+                  && lp.w(var2.getLocation())
+                  && (!this.bOd.nt() || SpigotUtil.a(this.dR(), var2.getWorld()))) {
+                  this.a_(Vec3D.c);
+               }
             }
-        }
-        craftPlayer = this.dN();
-        if (Math.abs(craftPlayer.g) < (double)0.003f && Math.abs(craftPlayer.h) < (double)0.003f && Math.abs(craftPlayer.i) < (double)0.003f) {
-            this.k(Vec3D.c);
-        }
-        if (bl2) {
-            if (!this.bOc.getNavigation().l()) {
-                this.bOc.getNavigation().d();
+
+            Vec3D var6 = this.dN();
+            if (Math.abs(var6.g) < 0.003F && Math.abs(var6.h) < 0.003F && Math.abs(var6.i) < 0.003F) {
+               this.k(Vec3D.c);
             }
-            this.sY();
-        }
-        this.tickAI();
-        this.aW();
-        this.ar = this.au();
-        if (this.au()) {
-            this.bc = false;
-        }
-        this.q();
-        if (this.bOd.ny() || this.bOd.mU().a(NPC$Metadata.PLAYER_FOOD_TICK, false).booleanValue()) {
-            this.co.a((EntityPlayer)this);
-        }
-        if (this.bOd.mU().a(NPC$Metadata.PICKUP_ITEMS, false).booleanValue()) {
-            if (this.cq > 0) {
-                --this.cq;
+
+            if (var1) {
+               if (!this.bOc.getNavigation().l()) {
+                  this.bOc.getNavigation().d();
+               }
+
+               this.sY();
             }
-            trait = this.cq() && !this.dz().eh() ? this.dj().b(this.dz().dj()).c(1.0, 0.0, 1.0) : this.dj().c(1.0, 0.5, 1.0);
-            for (net.minecraft.world.entity.Entity entity : this.A().a_((net.minecraft.world.entity.Entity)this, (AxisAlignedBB)trait)) {
-                entity.a_((EntityHuman)this);
+
+            this.tickAI();
+            this.aW();
+            this.ar = this.au();
+            if (this.au()) {
+               this.bc = false;
             }
-        }
-        ++this.bz;
-        this.hh().a();
-        trait = this.bOd.n(EntityPoseTrait.class);
-        if (trait == null || ((EntityPoseTrait)trait).getPose() == null) {
-            this.gE();
-        }
-    }
 
-    @Override
-    public GameProfile gameProfile() {
-        return this.gI();
-    }
-
-    protected AxisAlignedBB c(Vec3D vec3D) {
-        return lU.makeBB(this.bOd, super.c(vec3D));
-    }
-
-    public AdvancementDataPlayer U() {
-        if (this.bOb == null) {
-            this.bOb = new lD(this.A().s().aA(), this.A().s().aj(), this);
-        }
-        return this.bOb;
-    }
-
-    @Override
-    public lQ getAI() {
-        return this.bOc;
-    }
-
-    public CraftPlayer getBukkitEntity() {
-        if (this.bOd != null && !this.bOe) {
-            NMSImpl.setBukkitEntity((net.minecraft.world.entity.Entity)this, (CraftEntity)new lw(this));
-            this.bOe = true;
-        }
-        return super.getBukkitEntity();
-    }
-
-    protected SoundEffect fd() {
-        return NMSImpl.getSoundEffect(this.bOd, super.fd(), NPC$Metadata.DEATH_SOUND);
-    }
-
-    protected SoundEffect h(DamageSource damageSource) {
-        return NMSImpl.getSoundEffect(this.bOd, super.h(damageSource), NPC$Metadata.HURT_SOUND);
-    }
-
-    public float fF() {
-        return lc.a((NPC)this.bOd, super.fF());
-    }
-
-    public int cW() {
-        return lc.c(this.bOd, super.cW());
-    }
-
-    @Override
-    public NPC getNPC() {
-        return this.bOd;
-    }
-
-    public EnumPistonReaction n_() {
-        return lp.c0(this.bOd) ? EnumPistonReaction.d : super.n_();
-    }
-
-    @Override
-    public hS getSkinTracker() {
-        return this.bOf;
-    }
-
-    public ServerStatisticManager K() {
-        return this.bOg == null ? (this.bOg = new lG()) : this.bOg;
-    }
-
-    public IChatBaseComponent Q() {
-        if (this.bOd != null && this.bOd.nx()) {
-            return IChatMutableComponent.a((ComponentContents)new LiteralContents.a(""));
-        }
-        return this.bOd != null ? (IChatBaseComponent)Messaging.G(this.bOd.nc()) : super.Q();
-    }
-
-    public boolean a(WorldServer worldServer, DamageSource damageSource, float f2) {
-        boolean bl2 = super.a(worldServer, damageSource, f2);
-        if (bl2 && this.ah) {
-            this.ah = false;
-            NexusCoreAPI.in().b((Entity)this.getBukkitEntity(), () -> {
-                this.ah = true;
-            });
-        }
-        return bl2;
-    }
-
-    private void a(MinecraftServer minecraftServer, ClientInformation clientInformation) {
-        try {
-            EmptyConnection emptyConnection = new EmptyConnection(EnumProtocolDirection.b);
-            this.g = new lC(minecraftServer, emptyConnection, this, CommonListenerCookie.a((GameProfile)this.gameProfile(), (boolean)false));
-            this.bOb = new lD(minecraftServer.aA(), minecraftServer.aj(), this);
-        }
-        catch (IOException iOException) {
-            iOException.printStackTrace();
-        }
-        NMSImpl.markClientLoaded(this.g);
-        this.setSkinFlags((byte)-1);
-    }
-
-    public boolean cc() {
-        if (this.bOd == null || this.ar || this.gr()) {
-            return super.cc();
-        }
-        return lp.z((Entity)this.getBukkitEntity());
-    }
-
-    public boolean bY() {
-        return this.bOd == null ? super.bY() : this.bOd.mU().a(NPC$Metadata.COLLIDABLE, !this.bOd.nt()).booleanValue();
-    }
-
-    public void o(double d2, double d3, double d4) {
-        lc.a(this.bOd, (float)d2, d3, d4, nPCKnockbackEvent -> super.o((double)((float)nPCKnockbackEvent.getStrength()), nPCKnockbackEvent.lp().getX(), nPCKnockbackEvent.lp().getZ()));
-    }
-
-    private void sY() {
-        if (this.bM) {
-            if (this.bc && this.boj == 0) {
-                this.u();
-                this.boj = 10;
+            this.q();
+            if (this.bOd.ny() || this.bOd.mU().a(NPC$Metadata.PLAYER_FOOD_TICK, false)) {
+               this.co.a(this);
             }
-        } else {
-            this.boj = 0;
-        }
-        this.bN *= 0.98f;
-        this.bP *= 0.98f;
-        this.a_(new Vec3D((double)this.bN, (double)this.bO, (double)this.bP));
-        lc.setHeadAndBodyYaw((Entity)this.getBukkitEntity(), this.ec());
-        if (this.boj > 0) {
-            --this.boj;
-        }
-    }
 
-    private void a_(Vec3D vec3D) {
-        double d2 = this.dP();
-        double d3 = this.dR();
-        double d4 = this.dV();
-        this.m(vec3D);
-        if (!this.bOd.nt()) {
-            this.a(this.dP() - d2, this.dR() - d3, this.dV() - d4, this.bc);
-        }
-    }
+            if (this.bOd.mU().a(NPC$Metadata.PICKUP_ITEMS, false)) {
+               if (this.cq > 0) {
+                  this.cq--;
+               }
 
-    public boolean fl() {
-        if (this.bOd == null || !this.bOd.ns()) {
-            return super.fl();
-        }
-        return false;
-    }
+               AxisAlignedBB var7;
+               if (this.cq() && !this.dz().eh()) {
+                  var7 = this.dj().b(this.dz().dj()).c(1.0, 0.0, 1.0);
+               } else {
+                  var7 = this.dj().c(1.0, 0.5, 1.0);
+               }
 
-    public void h(net.minecraft.world.entity.Entity entity) {
-        super.h(entity);
-        if (this.bOd != null) {
-            lp.d(this.bOd, (Entity)entity.getBukkitEntity());
-        }
-    }
+               for (Entity var5 : this.A().a_(this, var7)) {
+                  var5.a_(this);
+               }
+            }
 
-    protected void F(net.minecraft.world.entity.Entity entity) {
-        boolean bl2 = this.sZ();
-        super.F(entity);
-        if (!bl2) {
-            return;
-        }
-        double d2 = this.dP() - entity.dP();
-        double d3 = this.dV() - entity.dV();
-        double d4 = Math.max(Math.abs(d2), Math.abs(d3));
-        if (d4 < 0.01) {
-            return;
-        }
-        d4 = Math.sqrt(d4);
-        double d5 = Math.min(1.0, 1.0 / d4) * 0.05;
-        this.i((d2 /= d4) * d5, 0.0, (d3 /= d4) * d5);
-    }
+            this.bz++;
+            this.hh().a();
+            EntityPoseTrait var8 = this.bOd.n(EntityPoseTrait.class);
+            if (var8 == null || var8.getPose() == null) {
+               this.gE();
+            }
+         }
+      }
+   }
 
-    private boolean sZ() {
-        for (net.minecraft.world.entity.Entity entity : this.dn()) {
-            if (!entity.getBukkitEntity().getScoreboardTags().contains(bOo)) continue;
+   @Override
+   public GameProfile gameProfile() {
+      return this.gI();
+   }
+
+   protected AxisAlignedBB c(Vec3D var1) {
+      return lU.makeBB(this.bOd, super.c(var1));
+   }
+
+   public AdvancementDataPlayer U() {
+      if (this.bOb == null) {
+         this.bOb = new lD(this.A().s().aA(), this.A().s().aj(), this);
+      }
+
+      return this.bOb;
+   }
+
+   @Override
+   public lQ getAI() {
+      return this.bOc;
+   }
+
+   public CraftPlayer getBukkitEntity() {
+      if (this.bOd != null && !this.bOe) {
+         NMSImpl.setBukkitEntity(this, new lw(this));
+         this.bOe = true;
+      }
+
+      return super.getBukkitEntity();
+   }
+
+   protected SoundEffect fd() {
+      return NMSImpl.getSoundEffect(this.bOd, super.fd(), NPC$Metadata.DEATH_SOUND);
+   }
+
+   protected SoundEffect h(DamageSource var1) {
+      return NMSImpl.getSoundEffect(this.bOd, super.h(var1), NPC$Metadata.HURT_SOUND);
+   }
+
+   public float fF() {
+      return lc.a(this.bOd, super.fF());
+   }
+
+   public int cW() {
+      return lc.c(this.bOd, super.cW());
+   }
+
+   @Override
+   public NPC getNPC() {
+      return this.bOd;
+   }
+
+   public EnumPistonReaction n_() {
+      return lp.c0(this.bOd) ? EnumPistonReaction.d : super.n_();
+   }
+
+   @Override
+   public hS getSkinTracker() {
+      return this.bOf;
+   }
+
+   public ServerStatisticManager K() {
+      return this.bOg == null ? (this.bOg = new lG()) : this.bOg;
+   }
+
+   public IChatBaseComponent Q() {
+      if (this.bOd != null && this.bOd.nx()) {
+         return IChatMutableComponent.a(new a(""));
+      } else {
+         return this.bOd != null ? (IChatBaseComponent)Messaging.G(this.bOd.nc()) : super.Q();
+      }
+   }
+
+   public boolean a(WorldServer var1, DamageSource var2, float var3) {
+      boolean var4 = super.a(var1, var2, var3);
+      if (var4 && this.ah) {
+         this.ah = false;
+         NexusCoreAPI.in().b(this.getBukkitEntity(), () -> this.ah = true);
+      }
+
+      return var4;
+   }
+
+   private void a(MinecraftServer var1, ClientInformation var2) {
+      try {
+         EmptyConnection var3 = new EmptyConnection(EnumProtocolDirection.b);
+         this.g = new lC(var1, var3, this, CommonListenerCookie.a(this.gameProfile(), false));
+         this.bOb = new lD(var1.aA(), var1.aj(), this);
+      } catch (IOException var4) {
+         var4.printStackTrace();
+      }
+
+      NMSImpl.markClientLoaded(this.g);
+      this.setSkinFlags((byte)-1);
+   }
+
+   public boolean cc() {
+      return this.bOd != null && !this.ar && !this.gr() ? lp.z(this.getBukkitEntity()) : super.cc();
+   }
+
+   public boolean bY() {
+      return this.bOd == null ? super.bY() : this.bOd.mU().a(NPC$Metadata.COLLIDABLE, !this.bOd.nt());
+   }
+
+   public void o(double var1, double var3, double var5) {
+      lc.a(this.bOd, (float)var1, var3, var5, var1x -> super.o((float)var1x.getStrength(), var1x.lp().getX(), var1x.lp().getZ()));
+   }
+
+   private void sY() {
+      if (this.bM) {
+         if (this.bc && this.boj == 0) {
+            this.u();
+            this.boj = 10;
+         }
+      } else {
+         this.boj = 0;
+      }
+
+      this.bN *= 0.98F;
+      this.bP *= 0.98F;
+      this.a_(new Vec3D(this.bN, this.bO, this.bP));
+      lc.setHeadAndBodyYaw(this.getBukkitEntity(), this.ec());
+      if (this.boj > 0) {
+         this.boj--;
+      }
+   }
+
+   private void a_(Vec3D var1) {
+      double var2 = this.dP();
+      double var4 = this.dR();
+      double var6 = this.dV();
+      this.m(var1);
+      if (!this.bOd.nt()) {
+         this.a(this.dP() - var2, this.dR() - var4, this.dV() - var6, this.bc);
+      }
+   }
+
+   public boolean fl() {
+      return this.bOd != null && this.bOd.ns() ? false : super.fl();
+   }
+
+   public void h(Entity var1) {
+      super.h(var1);
+      if (this.bOd != null) {
+         lp.d(this.bOd, var1.getBukkitEntity());
+      }
+   }
+
+   protected void F(Entity var1) {
+      boolean var2 = this.sZ();
+      super.F(var1);
+      if (var2) {
+         double var3 = this.dP() - var1.dP();
+         double var5 = this.dV() - var1.dV();
+         double var7 = Math.max(Math.abs(var3), Math.abs(var5));
+         if (!(var7 < 0.01)) {
+            var7 = Math.sqrt(var7);
+            var3 /= var7;
+            var5 /= var7;
+            double var9 = Math.min(1.0, 1.0 / var7) * 0.05;
+            this.i(var3 * var9, 0.0, var5 * var9);
+         }
+      }
+   }
+
+   private boolean sZ() {
+      for (Entity var2 : this.dn()) {
+         if (var2.getBukkitEntity().getScoreboardTags().contains(bOo)) {
             return true;
-        }
-        return false;
-    }
+         }
+      }
 
-    public void a(Entity.RemovalReason removalReason) {
-        super.a(removalReason);
-        this.U().b();
-    }
+      return false;
+   }
 
-    @Override
-    public void setSkinFlags(byte by2) {
-        this.aD().a(Avatar.t, (Object)by2);
-    }
+   public void a(RemovalReason var1) {
+      super.a(var1);
+      this.U().b();
+   }
 
-    public void g() {
-        super.g();
-        if (this.bOd == null) {
-            return;
-        }
-        if (this.ta()) {
+   @Override
+   public void setSkinFlags(byte var1) {
+      this.aD().a(Avatar.t, var1);
+   }
+
+   public void g() {
+      super.g();
+      if (this.bOd != null) {
+         if (this.ta()) {
             if (NMSImpl.PAPER_LIVING_ENTITY_DETECT_EQUIPMENT_UPDATES != null) {
-                try {
-                    NMSImpl.PAPER_LIVING_ENTITY_DETECT_EQUIPMENT_UPDATES.invoke(this);
-                }
-                catch (Throwable throwable) {
-                    throwable.printStackTrace();
-                }
+               try {
+                  NMSImpl.PAPER_LIVING_ENTITY_DETECT_EQUIPMENT_UPDATES.invoke((EntityHumanNPC)this);
+               } catch (Throwable var4) {
+                  var4.printStackTrace();
+               }
             } else {
-                this.detectEquipmentUpdatesPublic();
+               this.detectEquipmentUpdatesPublic();
             }
+
             this.c(List.of());
-        }
-        if (!this.bOh) {
-            Bukkit.getServer().getPluginManager().unsubscribeFromPermission(bOp, (Permissible)this.getBukkitEntity());
+         }
+
+         if (!this.bOh) {
+            Bukkit.getServer().getPluginManager().unsubscribeFromPermission(bOp, this.getBukkitEntity());
             this.bOh = true;
-        }
-        this.aw(this.bOd.jn().isNavigating());
-        this.bOd.update();
-        if (NMSImpl.PAPER_PLAYER_MOB_COUNTS != null && this.bOd.nw()) {
+         }
+
+         this.aw(this.bOd.jn().isNavigating());
+         this.bOd.update();
+         if (NMSImpl.PAPER_PLAYER_MOB_COUNTS != null && this.bOd.nw()) {
             try {
-                int[] nArray = NMSImpl.PAPER_PLAYER_MOB_COUNTS.invoke(this);
-                Arrays.fill(nArray, 0);
+               int[] var1 = (int[])NMSImpl.PAPER_PLAYER_MOB_COUNTS.invoke((EntityHumanNPC)this);
+               Arrays.fill(var1, 0);
+            } catch (Throwable var3) {
+               var3.printStackTrace();
             }
-            catch (Throwable throwable) {
-                throwable.printStackTrace();
-            }
-        }
-        if (this.fZ()) {
-            if (ItemStack.b((ItemStack)this.b(this.ga()), (ItemStack)this.bT)) {
-                this.bT = this.b(this.ga());
-                this.a_(this.bT);
+         }
+
+         if (this.fZ()) {
+            if (ItemStack.b(this.b(this.ga()), this.bT)) {
+               this.bT = this.b(this.ga());
+               this.a_(this.bT);
             } else {
-                this.gf();
+               this.gf();
             }
-        }
-    }
+         }
+      }
+   }
 
-    @Override
-    public void tickAI() {
-        this.bOc.getMoveControl().a();
-        this.bOc.getJumpControl().b();
-    }
+   @Override
+   public void tickAI() {
+      this.bOc.getMoveControl().a();
+      this.bOc.getJumpControl().b();
+   }
 
-    private boolean ta() {
-        EnumItemSlot[] enumItemSlotArray;
-        boolean bl2 = !this.bOj;
-        for (EnumItemSlot enumItemSlot : enumItemSlotArray = EnumItemSlot.values()) {
-            ItemStack itemStack;
-            ItemStack itemStack2 = this.a(enumItemSlot);
-            if (ItemStack.a((ItemStack)itemStack2, (ItemStack)((itemStack = this.bOi[enumItemSlot.ordinal()]) == null ? ItemStack.l : itemStack))) continue;
-            bl2 = true;
-        }
-        if (!bl2) {
+   private boolean ta() {
+      boolean var1 = !this.bOj;
+      EnumItemSlot[] var2 = EnumItemSlot.values();
+
+      for (EnumItemSlot var6 : var2) {
+         ItemStack var7 = this.a(var6);
+         ItemStack var8 = this.bOi[var6.ordinal()];
+         if (!ItemStack.a(var7, var8 == null ? ItemStack.l : var8)) {
+            var1 = true;
+         }
+      }
+
+      if (!var1) {
+         return false;
+      } else {
+         for (EnumItemSlot var12 : var2) {
+            this.bOi[var12.ordinal()] = this.a(var12).v();
+         }
+
+         this.bOj = true;
+         return true;
+      }
+   }
+
+   protected boolean gD() {
+      boolean var1 = this.a(TagsFluid.a);
+      if (!var1 && this.bOd != null) {
+         BlockPosition var2 = BlockPosition.a(this.dP(), this.dT(), this.dV());
+         Fluid var3 = this.A().b_(var2);
+         var1 = var3.a(TagsFluid.a) && this.dT() >= var2.v() && this.dT() <= var2.v() + var3.a(this.A(), var2);
+      }
+
+      this.aw = var1;
+      this.cr = var1;
+      return var1;
+   }
+
+   public boolean by() {
+      long var1 = this.tb();
+      if (var1 == this.bOk) {
+         return this.bOl;
+      } else {
+         boolean var3 = super.by();
+         if (!var3 && this.bOd != null) {
+            AxisAlignedBB var4 = this.dj().h(0.001);
+            MutableBlockPosition var5 = new MutableBlockPosition();
+
+            for (int var6 = (int)Math.floor(var4.a); var6 < (int)Math.ceil(var4.d); var6++) {
+               for (int var7 = (int)Math.floor(var4.b); var7 < (int)Math.ceil(var4.e); var7++) {
+                  for (int var8 = (int)Math.floor(var4.c); var8 < (int)Math.ceil(var4.f); var8++) {
+                     var5.d(var6, var7, var8);
+                     Fluid var9 = this.A().b_(var5);
+                     if (var9.a(TagsFluid.a) && var7 + var9.a(this.A(), var5) >= var4.b) {
+                        this.bOk = var1;
+                        this.bOl = true;
+                        return true;
+                     }
+                  }
+               }
+            }
+
+            this.bOk = var1;
+            this.bOl = false;
             return false;
-        }
-        for (EnumItemSlot enumItemSlot : enumItemSlotArray) {
-            this.bOi[enumItemSlot.ordinal()] = this.a(enumItemSlot).v();
-        }
-        this.bOj = true;
-        return true;
-    }
+         } else {
+            this.bOk = var1;
+            this.bOl = var3;
+            return var3;
+         }
+      }
+   }
 
-    protected boolean gD() {
-        boolean bl2 = this.a(TagsFluid.a);
-        if (!bl2 && this.bOd != null) {
-            BlockPosition blockPosition = BlockPosition.a((double)this.dP(), (double)this.dT(), (double)this.dV());
-            Fluid fluid = this.A().b_(blockPosition);
-            bl2 = fluid.a(TagsFluid.a) && this.dT() >= (double)blockPosition.v() && this.dT() <= (double)((float)blockPosition.v() + fluid.a((IBlockAccess)this.A(), blockPosition));
-        }
-        this.aw = bl2;
-        this.cr = bl2;
-        return bl2;
-    }
+   private long tb() {
+      long var1 = this.at;
+      var1 = 31L * var1 + Double.doubleToLongBits(this.dP());
+      var1 = 31L * var1 + Double.doubleToLongBits(this.dR());
+      var1 = 31L * var1 + Double.doubleToLongBits(this.dV());
+      return 31L * var1 + this.aF().ordinal();
+   }
 
-    public boolean by() {
-        long l2 = this.tb();
-        if (l2 == this.bOk) {
-            return this.bOl;
-        }
-        boolean bl2 = super.by();
-        if (bl2 || this.bOd == null) {
-            this.bOk = l2;
-            this.bOl = bl2;
-            return bl2;
-        }
-        AxisAlignedBB axisAlignedBB = this.dj().h(0.001);
-        BlockPosition.MutableBlockPosition mutableBlockPosition = new BlockPosition.MutableBlockPosition();
-        for (int i2 = (int)Math.floor(axisAlignedBB.a); i2 < (int)Math.ceil(axisAlignedBB.d); ++i2) {
-            for (int i3 = (int)Math.floor(axisAlignedBB.b); i3 < (int)Math.ceil(axisAlignedBB.e); ++i3) {
-                for (int i4 = (int)Math.floor(axisAlignedBB.c); i4 < (int)Math.ceil(axisAlignedBB.f); ++i4) {
-                    mutableBlockPosition.d(i2, i3, i4);
-                    Fluid fluid = this.A().b_((BlockPosition)mutableBlockPosition);
-                    if (!fluid.a(TagsFluid.a) || !((double)((float)i3 + fluid.a((IBlockAccess)this.A(), (BlockPosition)mutableBlockPosition)) >= axisAlignedBB.b)) continue;
-                    this.bOk = l2;
-                    this.bOl = true;
-                    return true;
-                }
-            }
-        }
-        this.bOk = l2;
-        this.bOl = false;
-        return false;
-    }
+   public void m(Vec3D var1) {
+      if (this.bOd != null && this.bOd.ns()) {
+         NMSImpl.moveLogic(this, var1);
+      } else {
+         super.m(var1);
+      }
+   }
 
-    private long tb() {
-        long l2 = this.at;
-        l2 = 31L * l2 + Double.doubleToLongBits(this.dP());
-        l2 = 31L * l2 + Double.doubleToLongBits(this.dR());
-        l2 = 31L * l2 + Double.doubleToLongBits(this.dV());
-        return 31L * l2 + (long)this.aF().ordinal();
-    }
+   public boolean a(TagKey<FluidType> var1, double var2) {
+      Vec3D var4 = this.dN().b(0.0, 0.0, 0.0);
+      boolean var5 = super.a(var1, var2);
+      if (!this.bOd.nu()) {
+         this.k(var4);
+      }
 
-    public void m(Vec3D vec3D) {
-        if (this.bOd == null || !this.bOd.ns()) {
-            super.m(vec3D);
-        } else {
-            NMSImpl.moveLogic((EntityLiving)this, vec3D);
-        }
-    }
+      return var5;
+   }
 
-    public boolean a(TagKey<FluidType> tagKey, double d2) {
-        Vec3D vec3D = this.dN().b(0.0, 0.0, 0.0);
-        boolean bl2 = super.a(tagKey, d2);
-        if (!this.bOd.nu()) {
-            this.k(vec3D);
-        }
-        return bl2;
-    }
-
-    private void aw(boolean bl2) {
-        if (!this.bOd.a(NPC$NPCUpdate.PACKET)) {
-            return;
-        }
-        this.cr = true;
-    }
-
-    static {
-        bOo = nL.h("Rek3CAycC/gZF0caTNRDVHW0vrAZ", 1772634623);
-        bOp = nL.h("gHepvE2rq3EeSGESi1f18SdoiNgi", -1986719142);
-        bOn = lc.a(PlayerInteractManager.class, true, new Class[]{EnumGamemode.class, EnumGamemode.class});
-    }
+   private void aw(boolean var1) {
+      if (this.bOd.a(NPC$NPCUpdate.PACKET)) {
+         this.cr = true;
+      }
+   }
 }
-

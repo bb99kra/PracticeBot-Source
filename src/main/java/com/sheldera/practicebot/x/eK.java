@@ -1,22 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.Bukkit
- *  org.bukkit.Location
- *  org.bukkit.Material
- *  org.bukkit.World
- *  org.bukkit.command.CommandSender
- *  org.bukkit.command.ConsoleCommandSender
- *  org.bukkit.entity.Entity
- *  org.bukkit.entity.Player
- *  org.bukkit.event.EventHandler
- *  org.bukkit.event.EventPriority
- *  org.bukkit.event.Listener
- *  org.bukkit.event.player.PlayerTeleportEvent$TeleportCause
- *  org.bukkit.inventory.ItemStack
- *  org.bukkit.plugin.Plugin
- */
 package com.sheldera.practicebot.x;
 
 import com.sheldera.nexusnpc.api.NexusCoreAPI;
@@ -26,21 +7,6 @@ import com.sheldera.nexusnpc.api.npc.NPC;
 import com.sheldera.nexusnpc.api.util.Messaging;
 import com.sheldera.nexusnpc.api.util.SpigotUtil;
 import com.sheldera.nexusnpc.core.trait.ShopTrait;
-import com.sheldera.practicebot.x.eD;
-import com.sheldera.practicebot.x.eE;
-import com.sheldera.practicebot.x.eG;
-import com.sheldera.practicebot.x.eH;
-import com.sheldera.practicebot.x.eL;
-import com.sheldera.practicebot.x.eM;
-import com.sheldera.practicebot.x.eN;
-import com.sheldera.practicebot.x.eO;
-import com.sheldera.practicebot.x.eP;
-import com.sheldera.practicebot.x.eQ;
-import com.sheldera.practicebot.x.fA;
-import com.sheldera.practicebot.x.fI;
-import com.sheldera.practicebot.x.fu;
-import com.sheldera.practicebot.x.fw;
-import com.sheldera.practicebot.x.nL;
 import java.io.ByteArrayOutputStream;
 import java.io.DataOutputStream;
 import java.nio.charset.StandardCharsets;
@@ -56,653 +22,620 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Random;
 import java.util.Set;
+import java.util.Base64.Decoder;
+import java.util.Base64.Encoder;
 import java.util.concurrent.ConcurrentHashMap;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.World;
-import org.bukkit.command.CommandSender;
 import org.bukkit.command.ConsoleCommandSender;
-import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
-import org.bukkit.event.player.PlayerTeleportEvent;
+import org.bukkit.event.player.PlayerTeleportEvent.TeleportCause;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.plugin.Plugin;
 
-final class eK
-implements Listener {
-    private static final String NI = nL.h("zZtDEXGz5DBXIXJO/O4TR0WncOTUp4Mq", -617130959);
-    private static final int NJ = 256;
-    private static final int NK = 45;
-    private static final Base64.Decoder NL;
-    private static final Base64.Encoder NM;
-    private final eD NN;
-    private final eH NO;
-    private final fu NP;
-    private final Map<String, Long> NQ = new ConcurrentHashMap<String, Long>();
-    private final fw NR;
-    private final fA NS;
-    private final Random NT = new Random();
-    private static final /* synthetic */ String NU;
-    private static final /* synthetic */ String NV;
-    private static final /* synthetic */ String NW;
-    private static final /* synthetic */ String NX;
-    private static final /* synthetic */ String NY;
-    private static final /* synthetic */ String NZ;
-    private static final /* synthetic */ String Oa;
-    private static final /* synthetic */ String Ob;
-    private static final /* synthetic */ String Oc;
-    private static final /* synthetic */ String Od;
-    private static final /* synthetic */ String Oe;
-    private static final /* synthetic */ String Of;
-    private static final /* synthetic */ String Og;
-    private static final /* synthetic */ String Oh;
-    private static final /* synthetic */ String Oi;
-    private static final /* synthetic */ String Oj;
-    private static final /* synthetic */ String Ok;
-    private static final /* synthetic */ String Ol;
-    private static final /* synthetic */ String Om;
-    private static final /* synthetic */ String On;
-    private static final /* synthetic */ String Oo;
-    private static final /* synthetic */ String Op;
-    private static final /* synthetic */ String Oq;
-    private static final /* synthetic */ String Or;
-    private static final /* synthetic */ String Os;
-    private static final /* synthetic */ String Ot;
-    private static final /* synthetic */ String Ou;
-    private static final /* synthetic */ String Ov;
-    private static final /* synthetic */ String Ow;
-    private static final /* synthetic */ String Ox;
-    private static final /* synthetic */ String Oy;
-    private static final /* synthetic */ String Oz;
-    private static final /* synthetic */ String OA;
-    private static final /* synthetic */ String OB;
-    private static final /* synthetic */ String OC;
-    private static final /* synthetic */ String OD;
-    private static final /* synthetic */ String OE;
-    private static final /* synthetic */ String OF;
-    private static final /* synthetic */ String OG;
-    private static final /* synthetic */ String OH;
-    private static final /* synthetic */ String OI;
+final class eK implements Listener {
+   private static final String NI = nL.h("zZtDEXGz5DBXIXJO/O4TR0WncOTUp4Mq", -617130959);
+   private static final int NJ = 256;
+   private static final int NK = 45;
+   private static final Decoder NL = Base64.getUrlDecoder();
+   private static final Encoder NM = Base64.getUrlEncoder().withoutPadding();
+   private final eD NN;
+   private final eH NO;
+   private final fu NP;
+   private final Map<String, Long> NQ = new ConcurrentHashMap<>();
+   private final fw NR;
+   private final fA NS;
+   private final Random NT = new Random();
 
-    eK(fw fw2, eD eD2, fA fA2, eH eH2, fu fu2) {
-        this.NR = fw2;
-        this.NN = eD2;
-        this.NS = fA2;
-        this.NO = eH2;
-        this.NP = fu2;
-    }
+   eK(fw var1, eD var2, fA var3, eH var4, fu var5) {
+      this.NR = var1;
+      this.NN = var2;
+      this.NS = var3;
+      this.NO = var4;
+      this.NP = var5;
+   }
 
-    eN a(NPC nPC, eG eG2, eO eO2, String string) {
-        eM eM2 = this.d(nPC, eG2);
-        if (eM2.OP.size() >= 45) {
-            throw new IllegalStateException(NU);
-        }
-        String string2 = this.c(eM2);
-        eN eN2 = new eN(string2, eO2, string == null ? "" : string, "", "", eM2.OP.size() % 9, eM2.OP.size() / 9, eO2 == eO.LOOP ? 3 : 0);
-        eM2.OP.put(string2, eN2);
-        if (eM2.OO.isEmpty()) {
-            eM2.OO = string2;
-        }
-        this.a(nPC, eG2, eM2);
-        return eN2;
-    }
+   eN a(NPC var1, eG var2, eO var3, String var4) {
+      eM var5 = this.d(var1, var2);
+      if (var5.OP.size() >= 45) {
+         throw new IllegalStateException(NU);
+      } else {
+         String var6 = this.c(var5);
+         eN var7 = new eN(var6, var3, var4 == null ? "" : var4, "", "", var5.OP.size() % 9, var5.OP.size() / 9, var3 == eO.LOOP ? 3 : 0);
+         var5.OP.put(var6, var7);
+         if (var5.OO.isEmpty()) {
+            var5.OO = var6;
+         }
 
-    void a(NPC nPC, eG eG2) {
-        nPC.mU().n0(this.a(eG2));
-    }
+         this.a(var1, var2, var5);
+         return var7;
+      }
+   }
 
-    void a(NPC nPC, eG eG2, String string, String string2, boolean bl2) {
-        eM eM2 = this.d(nPC, eG2);
-        eN eN2 = eM2.OP.get(string);
-        if (eN2 == null || !string2.isEmpty() && !eM2.OP.containsKey(string2)) {
-            throw new IllegalArgumentException(NV);
-        }
-        if (bl2) {
-            eN2.OR = string2;
-        } else {
-            eN2.OV = string2;
-        }
-        eQ eQ2 = this.a(eM2);
-        if (!eQ2.Pa.isEmpty()) {
-            if (bl2) {
-                eN2.OR = "";
+   void a(NPC var1, eG var2) {
+      var1.mU().n0(this.a(var2));
+   }
+
+   void a(NPC var1, eG var2, String var3, String var4, boolean var5) {
+      eM var6 = this.d(var1, var2);
+      eN var7 = var6.OP.get(var3);
+      if (var7 != null && (var4.isEmpty() || var6.OP.containsKey(var4))) {
+         if (var5) {
+            var7.OR = var4;
+         } else {
+            var7.OV = var4;
+         }
+
+         eQ var8 = this.a(var6);
+         if (!var8.Pa.isEmpty()) {
+            if (var5) {
+               var7.OR = "";
             } else {
-                eN2.OV = "";
+               var7.OV = "";
             }
-            throw new IllegalArgumentException(eQ2.Pa.get(0));
-        }
-        this.a(nPC, eG2, eM2);
-    }
 
-    void fQ() {
-        this.NQ.clear();
-    }
+            throw new IllegalArgumentException(var8.Pa.get(0));
+         } else {
+            this.a(var1, var2, var6);
+         }
+      } else {
+         throw new IllegalArgumentException(NV);
+      }
+   }
 
-    eM c(NPC nPC, eG eG2) {
-        return this.ah(nPC.mU().b(this.a(eG2), ""));
-    }
+   void fQ() {
+      this.NQ.clear();
+   }
 
-    eM d(NPC nPC, eG eG2) {
-        eM eM2 = this.c(nPC, eG2);
-        if (!eM2.OP.isEmpty()) {
-            return eM2;
-        }
-        List<eE> list = this.NN.b(nPC, eG2);
-        String string = "";
-        for (eE eE2 : list) {
-            eO eO2 = eO.fromLegacy(eE2.fX());
-            eN eN2 = new eN(Integer.toString(eM2.OP.size() + 1), eO2, eE2.value(), "", "", eM2.OP.size() % 9, eM2.OP.size() / 9, eO2 == eO.LOOP ? 3 : 0);
-            eM2.OP.put(eN2.OS, eN2);
-            if (eM2.OO.isEmpty()) {
-                eM2.OO = eN2.OS;
+   eM c(NPC var1, eG var2) {
+      return this.ah(var1.mU().b(this.a(var2), ""));
+   }
+
+   eM d(NPC var1, eG var2) {
+      eM var3 = this.c(var1, var2);
+      if (!var3.OP.isEmpty()) {
+         return var3;
+      } else {
+         List var4 = this.NN.b(var1, var2);
+         String var5 = "";
+
+         for (eE var7 : var4) {
+            eO var8 = eO.fromLegacy(var7.fX());
+            eN var9 = new eN(Integer.toString(var3.OP.size() + 1), var8, var7.value(), "", "", var3.OP.size() % 9, var3.OP.size() / 9, var8 == eO.LOOP ? 3 : 0);
+            var3.OP.put(var9.OS, var9);
+            if (var3.OO.isEmpty()) {
+               var3.OO = var9.OS;
             }
-            if (!string.isEmpty()) {
-                eM2.OP.get((Object)string).OV = eN2.OS;
+
+            if (!var5.isEmpty()) {
+               var3.OP.get(var5).OV = var9.OS;
             }
-            string = eN2.OS;
-        }
-        return eM2;
-    }
 
-    boolean e(NPC nPC, eG eG2) {
-        return !this.c((NPC)nPC, (eG)eG.ANY_CLICK).OP.isEmpty() || !this.c((NPC)nPC, (eG)eG2).OP.isEmpty();
-    }
+            var5 = var9.OS;
+         }
 
-    void a(NPC nPC, eG eG2, String string, int n2, int n3) {
-        eM eM2 = this.d(nPC, eG2);
-        eN eN2 = eM2.OP.get(string);
-        if (eN2 == null) {
-            throw new IllegalArgumentException(NV);
-        }
-        int n4 = Math.max(0, Math.min(8, n2));
-        int n5 = Math.max(0, Math.min(4, n3));
-        for (eN eN3 : eM2.OP.values()) {
-            if (eN3 == eN2 || eN3.OQ != n4 || eN3.OW != n5) continue;
-            eN3.OQ = eN2.OQ;
-            eN3.OW = eN2.OW;
-            break;
-        }
-        eN2.OQ = n4;
-        eN2.OW = n5;
-        this.a(nPC, eG2, eM2);
-    }
+         return var3;
+      }
+   }
 
-    void a(NPC nPC, eG eG2, String string, String string2) {
-        eM eM2 = this.d(nPC, eG2);
-        eN eN2 = eM2.OP.get(string);
-        if (eN2 == null) {
-            throw new IllegalArgumentException(NV);
-        }
-        eN2.value = string2 == null ? "" : string2;
-        this.a(nPC, eG2, eM2);
-    }
+   boolean e(NPC var1, eG var2) {
+      return !this.c(var1, eG.ANY_CLICK).OP.isEmpty() || !this.c(var1, var2).OP.isEmpty();
+   }
 
-    @EventHandler(priority=EventPriority.NORMAL, ignoreCancelled=true)
-    public void onLeftClick(NPCLeftClickEvent nPCLeftClickEvent) {
-        this.b(nPCLeftClickEvent.getNPC(), nPCLeftClickEvent.kY(), eG.LEFT_CLICK);
-    }
+   void a(NPC var1, eG var2, String var3, int var4, int var5) {
+      eM var6 = this.d(var1, var2);
+      eN var7 = var6.OP.get(var3);
+      if (var7 == null) {
+         throw new IllegalArgumentException(NV);
+      } else {
+         int var8 = Math.max(0, Math.min(8, var4));
+         int var9 = Math.max(0, Math.min(4, var5));
 
-    @EventHandler(priority=EventPriority.NORMAL, ignoreCancelled=true)
-    public void onRightClick(NPCRightClickEvent nPCRightClickEvent) {
-        this.b(nPCRightClickEvent.getNPC(), nPCRightClickEvent.kY(), eG.RIGHT_CLICK);
-    }
-
-    void a(NPC nPC, eG eG2, String string) {
-        eM eM2 = this.d(nPC, eG2);
-        if (eM2.OP.remove(string) == null) {
-            throw new IllegalArgumentException(NV);
-        }
-        for (eN eN2 : eM2.OP.values()) {
-            if (eN2.OV.equals(string)) {
-                eN2.OV = "";
+         for (eN var11 : var6.OP.values()) {
+            if (var11 != var7 && var11.OQ == var8 && var11.OW == var9) {
+               var11.OQ = var7.OQ;
+               var11.OW = var7.OW;
+               break;
             }
-            if (!eN2.OR.equals(string)) continue;
-            eN2.OR = "";
-        }
-        if (eM2.OO.equals(string)) {
-            eM2.OO = eM2.OP.isEmpty() ? "" : eM2.OP.keySet().iterator().next();
-        }
-        this.a(nPC, eG2, eM2);
-    }
+         }
 
-    void a(NPC nPC, eG eG2, eM eM2) {
-        eQ eQ2 = this.a(eM2);
-        if (!eQ2.Pa.isEmpty()) {
-            throw new IllegalArgumentException(eQ2.Pa.get(0));
-        }
-        nPC.mU().f(this.a(eG2), this.b(eM2));
-        this.NN.a(nPC, eG2);
-    }
+         var7.OQ = var8;
+         var7.OW = var9;
+         this.a(var1, var2, var6);
+      }
+   }
 
-    void b(NPC nPC, eG eG2, String string) {
-        eM eM2 = this.d(nPC, eG2);
-        if (!eM2.OP.containsKey(string)) {
-            throw new IllegalArgumentException(NV);
-        }
-        eM2.OO = string;
-        this.a(nPC, eG2, eM2);
-    }
+   void a(NPC var1, eG var2, String var3, String var4) {
+      eM var5 = this.d(var1, var2);
+      eN var6 = var5.OP.get(var3);
+      if (var6 == null) {
+         throw new IllegalArgumentException(NV);
+      } else {
+         var6.value = var4 == null ? "" : var4;
+         this.a(var1, var2, var5);
+      }
+   }
 
-    eQ a(eM eM2) {
-        ArrayList<String> arrayList = new ArrayList<String>();
-        ArrayList<String> arrayList2 = new ArrayList<String>();
-        if (eM2.OP.size() > 45) {
-            arrayList.add(NW);
-        }
-        if (!eM2.OP.isEmpty() && !eM2.OP.containsKey(eM2.OO)) {
-            arrayList.add(NX);
-        }
-        for (eN object : eM2.OP.values()) {
-            if (!object.OV.isEmpty() && !eM2.OP.containsKey(object.OV)) {
-                arrayList.add(NY + object.OS + NZ + object.OV + Oa);
-            }
-            if (!object.OR.isEmpty() && !eM2.OP.containsKey(object.OR)) {
-                arrayList.add(NY + object.OS + Ob);
-            }
-            if (object.OX.isCondition() && object.OR.isEmpty()) {
-                arrayList2.add(Oc + object.OS + Od);
-            }
-            if (object.OX != eO.LOOP || object.OU >= 1 && object.OU <= 64) continue;
-            arrayList.add(Oe + object.OS + Of);
-        }
-        if (arrayList.isEmpty() && !eM2.OP.isEmpty()) {
-            LinkedHashSet linkedHashSet = new LinkedHashSet();
-            this.a(eM2, eM2.OO, linkedHashSet);
-            for (String string : eM2.OP.keySet()) {
-                if (linkedHashSet.contains(string)) continue;
-                arrayList2.add(NY + string + Og);
-            }
-            this.a(eM2, eM2.OO, new HashMap<String, Integer>(), new ArrayDeque<String>(), arrayList);
-        }
-        return new eQ(arrayList, arrayList2);
-    }
+   @EventHandler(
+      priority = EventPriority.NORMAL,
+      ignoreCancelled = true
+   )
+   public void onLeftClick(NPCLeftClickEvent var1) {
+      this.b(var1.getNPC(), var1.kY(), eG.LEFT_CLICK);
+   }
 
-    private String a(String string, NPC nPC, Player player) {
-        return this.NS.a(string, player, nPC).replace(Oh, player.getName()).replace(Oi, fI.s(nPC)).replace(Oj, Integer.toString(nPC.mY()));
-    }
+   @EventHandler(
+      priority = EventPriority.NORMAL,
+      ignoreCancelled = true
+   )
+   public void onRightClick(NPCRightClickEvent var1) {
+      this.b(var1.getNPC(), var1.kY(), eG.RIGHT_CLICK);
+   }
 
-    private void a(eM eM2, String string, Set<String> set) {
-        if (string.isEmpty() || !set.add(string)) {
-            return;
-        }
-        eN eN2 = eM2.OP.get(string);
-        if (eN2 == null) {
-            return;
-        }
-        this.a(eM2, eN2.OV, set);
-        this.a(eM2, eN2.OR, set);
-    }
+   void a(NPC var1, eG var2, String var3) {
+      eM var4 = this.d(var1, var2);
+      if (var4.OP.remove(var3) == null) {
+         throw new IllegalArgumentException(NV);
+      } else {
+         for (eN var6 : var4.OP.values()) {
+            if (var6.OV.equals(var3)) {
+               var6.OV = "";
+            }
 
-    private void a(eM eM2, String string, Map<String, Integer> map, Deque<String> deque, List<String> list) {
-        if (string.isEmpty() || !eM2.OP.containsKey(string) || map.getOrDefault(string, 0) == 2) {
-            return;
-        }
-        if (map.getOrDefault(string, 0) == 1) {
-            boolean bl2 = false;
-            ArrayList<String> arrayList = new ArrayList<String>();
-            for (String string2 : deque) {
-                arrayList.add(string2);
-                eN eN2 = eM2.OP.get(string2);
-                if (eN2 != null && eN2.OX == eO.LOOP) {
-                    bl2 = true;
-                }
-                if (!string2.equals(string)) continue;
-                break;
+            if (var6.OR.equals(var3)) {
+               var6.OR = "";
             }
-            if (!bl2) {
-                Collections.reverse(arrayList);
-                String string3 = Ok + String.join((CharSequence)Ol, arrayList) + Om;
-                if (!list.contains(string3)) {
-                    list.add(string3);
-                }
-            }
-            return;
-        }
-        map.put(string, 1);
-        deque.push(string);
-        eN eN3 = eM2.OP.get(string);
-        this.a(eM2, eN3.OV, map, deque, list);
-        this.a(eM2, eN3.OR, map, deque, list);
-        deque.pop();
-        map.put(string, 2);
-    }
+         }
 
-    private void a(Player player, String string) {
-        try {
-            ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-            DataOutputStream dataOutputStream = new DataOutputStream(byteArrayOutputStream);
-            dataOutputStream.writeUTF(On);
-            dataOutputStream.writeUTF(string);
-            player.sendPluginMessage((Plugin)this.NR, Oo, byteArrayOutputStream.toByteArray());
-        }
-        catch (Exception exception) {
-            this.NR.getLogger().warning(Op + player.getName() + Oq + string + Or);
-        }
-    }
+         if (var4.OO.equals(var3)) {
+            var4.OO = var4.OP.isEmpty() ? "" : var4.OP.keySet().iterator().next();
+         }
 
-    private eM ah(String string) {
-        eM eM2 = new eM();
-        if (string == null || string.isEmpty()) {
-            return eM2;
-        }
-        String[] stringArray = string.split(Os, -1);
-        if (stringArray.length == 0 || !stringArray[0].startsWith(Ot)) {
-            return eM2;
-        }
-        eM2.OO = stringArray[0].substring(3);
-        for (int i2 = 1; i2 < stringArray.length; ++i2) {
-            String[] stringArray2 = stringArray[i2].split(Ou, -1);
-            if (stringArray2.length != 9) continue;
-            try {
-                String string2 = stringArray2[0];
-                eO eO2 = eO.valueOf(stringArray2[1]);
-                String string3 = new String(NL.decode(stringArray2[2]), StandardCharsets.UTF_8);
-                eN eN2 = new eN(string2, eO2, string3, stringArray2[3], stringArray2[4], Integer.parseInt(stringArray2[5]), Integer.parseInt(stringArray2[6]), Integer.parseInt(stringArray2[7]));
-                eN2.OT = new String(NL.decode(stringArray2[8]), StandardCharsets.UTF_8);
-                if (!string2.matches(Ov) || eM2.OP.size() >= 45) continue;
-                eM2.OP.put(string2, eN2);
-                continue;
-            }
-            catch (IllegalArgumentException illegalArgumentException) {
-                // empty catch block
-            }
-        }
-        return eM2;
-    }
+         this.a(var1, var2, var4);
+      }
+   }
 
-    private String b(eM eM2) {
-        StringBuilder stringBuilder = new StringBuilder(Ot).append(eM2.OO);
-        for (eN eN2 : eM2.OP.values()) {
-            stringBuilder.append('\n').append(eN2.OS).append(';').append(eN2.OX.name()).append(';').append(NM.encodeToString(eN2.value.getBytes(StandardCharsets.UTF_8))).append(';').append(eN2.OV).append(';').append(eN2.OR).append(';').append(eN2.OQ).append(';').append(eN2.OW).append(';').append(eN2.OU).append(';').append(NM.encodeToString(eN2.OT.getBytes(StandardCharsets.UTF_8)));
-        }
-        return stringBuilder.toString();
-    }
+   void a(NPC var1, eG var2, eM var3) {
+      eQ var4 = this.a(var3);
+      if (!var4.Pa.isEmpty()) {
+         throw new IllegalArgumentException(var4.Pa.get(0));
+      } else {
+         var1.mU().f(this.a(var2), this.b(var3));
+         this.NN.a(var1, var2);
+      }
+   }
 
-    private void b(NPC nPC, Player player, eG eG2) {
-        eM eM2 = this.c(nPC, eG.ANY_CLICK);
-        eM eM3 = this.c(nPC, eG2);
-        if (eM2.OP.isEmpty() && eM3.OP.isEmpty()) {
-            return;
-        }
-        long l2 = System.currentTimeMillis();
-        long l3 = this.NN.b(nPC);
-        String string = nPC.iE() + Ow + player.getUniqueId();
-        Long l4 = this.NQ.get(string);
-        if (l4 != null && l4 > l2) {
-            return;
-        }
-        if (l3 > 0L) {
-            this.NQ.put(string, l2 + l3);
-        } else {
-            this.NQ.remove(string);
-        }
-        if (!eM2.OP.isEmpty()) {
-            this.a(new eL(nPC, player, eM2), eM2.OO);
-        }
-        if (!eM3.OP.isEmpty()) {
-            this.a(new eL(nPC, player, eM3), eM3.OO);
-        }
-    }
+   void b(NPC var1, eG var2, String var3) {
+      eM var4 = this.d(var1, var2);
+      if (!var4.OP.containsKey(var3)) {
+         throw new IllegalArgumentException(NV);
+      } else {
+         var4.OO = var3;
+         this.a(var1, var2, var4);
+      }
+   }
 
-    private void a(eL eL2, String string) {
-        if (string.isEmpty() || !eL2.OM.isOnline() || ++eL2.OK > 256) {
-            if (eL2.OK > 256) {
-                this.NR.getLogger().warning(Ox + eL2.npc.mY() + Oy);
-            }
-            return;
-        }
-        eN eN2 = eL2.OJ.OP.get(string);
-        if (eN2 == null) {
-            return;
-        }
-        int n4 = eL2.ON.merge(eN2.OS, 1, (n2, n3) -> n2 + n3);
-        if (n4 > 64) {
-            this.NR.getLogger().warning(Oz + eL2.npc.mY() + Oa);
-            return;
-        }
-        String string2 = this.a(eN2.value, eL2.npc, eL2.OM);
-        this.NO.a(eL2.npc, eN2.OX.name().toLowerCase(Locale.ROOT));
-        if (eN2.OX == eO.END) {
-            return;
-        }
-        if (eN2.OX == eO.WAIT) {
-            long l2 = this.ai(string2);
-            NexusCoreAPI.in().a((Entity)eL2.OM, () -> this.a(eL2, eN2.OV), l2);
-            return;
-        }
-        if (eN2.OX == eO.LOOP) {
-            int n5 = eL2.OL.merge(eN2.OS, 1, (n2, n3) -> n2 + n3);
-            this.a(eL2, n5 <= eN2.OU ? eN2.OV : eN2.OR);
-            return;
-        }
-        if (eN2.OX.isCondition()) {
-            this.a(eL2, this.a(eN2.OX, string2, eL2) ? eN2.OV : eN2.OR);
-            return;
-        }
-        if (!this.b(eN2.OX, string2, eL2)) {
-            return;
-        }
-        this.a(eL2, eN2.OV);
-    }
+   eQ a(eM var1) {
+      ArrayList var2 = new ArrayList();
+      ArrayList var3 = new ArrayList();
+      if (var1.OP.size() > 45) {
+         var2.add(NW);
+      }
 
-    private boolean a(eO eO2, String string, eL eL2) {
-        if (eO2 == eO.CONDITION_PERMISSION) {
-            boolean bl2 = string.startsWith(OA);
-            String string2 = bl2 ? string.substring(1) : string;
-            return eL2.OM.hasPermission(string2) != bl2;
-        }
-        if (eO2 == eO.CONDITION_ITEM) {
-            boolean bl3;
-            Material material;
-            String[] stringArray = string.trim().split(OB);
-            Material material2 = material = stringArray.length == 0 ? null : Material.matchMaterial((String)stringArray[0].replace(OA, ""));
-            if (material == null) {
-                return false;
+      if (!var1.OP.isEmpty() && !var1.OP.containsKey(var1.OO)) {
+         var2.add(NX);
+      }
+
+      for (eN var5 : var1.OP.values()) {
+         if (!var5.OV.isEmpty() && !var1.OP.containsKey(var5.OV)) {
+            var2.add(NY + var5.OS + NZ + var5.OV + Oa);
+         }
+
+         if (!var5.OR.isEmpty() && !var1.OP.containsKey(var5.OR)) {
+            var2.add(NY + var5.OS + Ob);
+         }
+
+         if (var5.OX.isCondition() && var5.OR.isEmpty()) {
+            var3.add(Oc + var5.OS + Od);
+         }
+
+         if (var5.OX == eO.LOOP && (var5.OU < 1 || var5.OU > 64)) {
+            var2.add(Oe + var5.OS + Of);
+         }
+      }
+
+      if (var2.isEmpty() && !var1.OP.isEmpty()) {
+         LinkedHashSet var7 = new LinkedHashSet();
+         this.a(var1, var1.OO, var7);
+
+         for (String var6 : var1.OP.keySet()) {
+            if (!var7.contains(var6)) {
+               var3.add(NY + var6 + Og);
             }
-            int n2 = 1;
-            if (stringArray.length > 1) {
-                try {
-                    n2 = Math.max(1, Integer.parseInt(stringArray[1]));
-                }
-                catch (NumberFormatException numberFormatException) {
-                    return false;
-                }
+         }
+
+         this.a(var1, var1.OO, new HashMap<>(), new ArrayDeque<>(), var2);
+      }
+
+      return new eQ(var2, var3);
+   }
+
+   private String a(String var1, NPC var2, Player var3) {
+      return this.NS.a(var1, var3, var2).replace(Oh, var3.getName()).replace(Oi, fI.s(var2)).replace(Oj, Integer.toString(var2.mY()));
+   }
+
+   private void a(eM var1, String var2, Set<String> var3) {
+      if (!var2.isEmpty() && var3.add(var2)) {
+         eN var4 = var1.OP.get(var2);
+         if (var4 != null) {
+            this.a(var1, var4.OV, var3);
+            this.a(var1, var4.OR, var3);
+         }
+      }
+   }
+
+   private void a(eM var1, String var2, Map<String, Integer> var3, Deque<String> var4, List<String> var5) {
+      if (!var2.isEmpty() && var1.OP.containsKey(var2) && var3.getOrDefault(var2, 0) != 2) {
+         if (var3.getOrDefault(var2, 0) != 1) {
+            var3.put(var2, 1);
+            var4.push(var2);
+            eN var11 = var1.OP.get(var2);
+            this.a(var1, var11.OV, var3, var4, var5);
+            this.a(var1, var11.OR, var3, var4, var5);
+            var4.pop();
+            var3.put(var2, 2);
+         } else {
+            boolean var6 = false;
+            ArrayList var7 = new ArrayList();
+
+            for (String var9 : var4) {
+               var7.add(var9);
+               eN var10 = var1.OP.get(var9);
+               if (var10 != null && var10.OX == eO.LOOP) {
+                  var6 = true;
+               }
+
+               if (var9.equals(var2)) {
+                  break;
+               }
             }
-            int n3 = 0;
-            for (ItemStack itemStack : eL2.OM.getInventory().getContents()) {
-                if (itemStack == null || itemStack.getType() != material) continue;
-                n3 += itemStack.getAmount();
+
+            if (!var6) {
+               Collections.reverse(var7);
+               String var12 = Ok + String.join(Ol, var7) + Om;
+               if (!var5.contains(var12)) {
+                  var5.add(var12);
+               }
             }
-            boolean bl4 = bl3 = n3 >= n2;
-            return string.trim().startsWith(OA) ? !bl3 : bl3;
-        }
-        if (eO2 == eO.CONDITION_CHANCE) {
-            try {
-                double d2 = Double.parseDouble(string);
-                return this.NT.nextDouble() * 100.0 < Math.max(0.0, Math.min(100.0, d2));
+         }
+      }
+   }
+
+   private void a(Player var1, String var2) {
+      try {
+         ByteArrayOutputStream var3 = new ByteArrayOutputStream();
+         DataOutputStream var4 = new DataOutputStream(var3);
+         var4.writeUTF(On);
+         var4.writeUTF(var2);
+         var1.sendPluginMessage(this.NR, Oo, var3.toByteArray());
+      } catch (Exception var5) {
+         this.NR.getLogger().warning(Op + var1.getName() + Oq + var2 + Or);
+      }
+   }
+
+   private eM ah(String var1) {
+      eM var2 = new eM();
+      if (var1 != null && !var1.isEmpty()) {
+         String[] var3 = var1.split(Os, -1);
+         if (var3.length != 0 && var3[0].startsWith(Ot)) {
+            var2.OO = var3[0].substring(3);
+
+            for (int var4 = 1; var4 < var3.length; var4++) {
+               String[] var5 = var3[var4].split(Ou, -1);
+               if (var5.length == 9) {
+                  try {
+                     String var6 = var5[0];
+                     eO var7 = eO.valueOf(var5[1]);
+                     String var8 = new String(NL.decode(var5[2]), StandardCharsets.UTF_8);
+                     eN var9 = new eN(var6, var7, var8, var5[3], var5[4], Integer.parseInt(var5[5]), Integer.parseInt(var5[6]), Integer.parseInt(var5[7]));
+                     var9.OT = new String(NL.decode(var5[8]), StandardCharsets.UTF_8);
+                     if (var6.matches(Ov) && var2.OP.size() < 45) {
+                        var2.OP.put(var6, var9);
+                     }
+                  } catch (IllegalArgumentException var10) {
+                  }
+               }
             }
-            catch (NumberFormatException numberFormatException) {
-                return false;
+
+            return var2;
+         } else {
+            return var2;
+         }
+      } else {
+         return var2;
+      }
+   }
+
+   private String b(eM var1) {
+      StringBuilder var2 = new StringBuilder(Ot).append(var1.OO);
+
+      for (eN var4 : var1.OP.values()) {
+         var2.append('\n')
+            .append(var4.OS)
+            .append(';')
+            .append(var4.OX.name())
+            .append(';')
+            .append(NM.encodeToString(var4.value.getBytes(StandardCharsets.UTF_8)))
+            .append(';')
+            .append(var4.OV)
+            .append(';')
+            .append(var4.OR)
+            .append(';')
+            .append(var4.OQ)
+            .append(';')
+            .append(var4.OW)
+            .append(';')
+            .append(var4.OU)
+            .append(';')
+            .append(NM.encodeToString(var4.OT.getBytes(StandardCharsets.UTF_8)));
+      }
+
+      return var2.toString();
+   }
+
+   private void b(NPC var1, Player var2, eG var3) {
+      eM var4 = this.c(var1, eG.ANY_CLICK);
+      eM var5 = this.c(var1, var3);
+      if (!var4.OP.isEmpty() || !var5.OP.isEmpty()) {
+         long var6 = System.currentTimeMillis();
+         long var8 = this.NN.b(var1);
+         String var10 = var1.iE() + Ow + var2.getUniqueId();
+         Long var11 = this.NQ.get(var10);
+         if (var11 == null || var11 <= var6) {
+            if (var8 > 0L) {
+               this.NQ.put(var10, var6 + var8);
+            } else {
+               this.NQ.remove(var10);
             }
-        }
-        eP eP2 = eP.ak(string);
-        if (eP2 == null || !this.NS.bc(eP2.OY)) {
+
+            if (!var4.OP.isEmpty()) {
+               this.a(new eL(var1, var2, var4), var4.OO);
+            }
+
+            if (!var5.OP.isEmpty()) {
+               this.a(new eL(var1, var2, var5), var5.OO);
+            }
+         }
+      }
+   }
+
+   private void a(eL var1, String var2) {
+      if (!var2.isEmpty() && var1.OM.isOnline() && ++var1.OK <= 256) {
+         eN var3 = var1.OJ.OP.get(var2);
+         if (var3 != null) {
+            int var4 = var1.ON.merge(var3.OS, 1, (var0, var1x) -> var0 + var1x);
+            if (var4 > 64) {
+               this.NR.getLogger().warning(Oz + var1.npc.mY() + Oa);
+            } else {
+               String var5 = this.a(var3.value, var1.npc, var1.OM);
+               this.NO.a(var1.npc, var3.OX.name().toLowerCase(Locale.ROOT));
+               if (var3.OX != eO.END) {
+                  if (var3.OX == eO.WAIT) {
+                     long var8 = this.ai(var5);
+                     NexusCoreAPI.in().a(var1.OM, () -> this.a(var1, var3.OV), var8);
+                  } else if (var3.OX == eO.LOOP) {
+                     int var6 = var1.OL.merge(var3.OS, 1, (var0, var1x) -> var0 + var1x);
+                     this.a(var1, var6 <= var3.OU ? var3.OV : var3.OR);
+                  } else if (var3.OX.isCondition()) {
+                     this.a(var1, this.a(var3.OX, var5, var1) ? var3.OV : var3.OR);
+                  } else if (this.b(var3.OX, var5, var1)) {
+                     this.a(var1, var3.OV);
+                  }
+               }
+            }
+         }
+      } else {
+         if (var1.OK > 256) {
+            this.NR.getLogger().warning(Ox + var1.npc.mY() + Oy);
+         }
+      }
+   }
+
+   private boolean a(eO var1, String var2, eL var3) {
+      if (var1 == eO.CONDITION_PERMISSION) {
+         boolean var17 = var2.startsWith(OA);
+         String var19 = var17 ? var2.substring(1) : var2;
+         return var3.OM.hasPermission(var19) != var17;
+      } else if (var1 == eO.CONDITION_ITEM) {
+         String[] var16 = var2.trim().split(OB);
+         Material var18 = var16.length == 0 ? null : Material.matchMaterial(var16[0].replace(OA, ""));
+         if (var18 == null) {
             return false;
-        }
-        String string3 = this.NS.a(eL2.OM.getUniqueId(), eL2.npc, eP2.OY, "");
-        if (eO2 == eO.CONDITION_STATE_EQUALS) {
-            return string3.equalsIgnoreCase(eP2.OZ);
-        }
-        try {
-            return Double.parseDouble(string3) >= Double.parseDouble(eP2.OZ);
-        }
-        catch (NumberFormatException numberFormatException) {
+         } else {
+            int var6 = 1;
+            if (var16.length > 1) {
+               try {
+                  var6 = Math.max(1, Integer.parseInt(var16[1]));
+               } catch (NumberFormatException var12) {
+                  return false;
+               }
+            }
+
+            int var7 = 0;
+
+            for (ItemStack var11 : var3.OM.getInventory().getContents()) {
+               if (var11 != null && var11.getType() == var18) {
+                  var7 += var11.getAmount();
+               }
+            }
+
+            boolean var20 = var7 >= var6;
+            return var2.trim().startsWith(OA) ? !var20 : var20;
+         }
+      } else if (var1 == eO.CONDITION_CHANCE) {
+         try {
+            double var15 = Double.parseDouble(var2);
+            return this.NT.nextDouble() * 100.0 < Math.max(0.0, Math.min(100.0, var15));
+         } catch (NumberFormatException var13) {
             return false;
-        }
-    }
-
-    private String a(eG eG2) {
-        return OC + eG2.name().toLowerCase(Locale.ROOT);
-    }
-
-    private String c(eM eM2) {
-        int n2 = 1;
-        while (eM2.OP.containsKey(Integer.toString(n2))) {
-            ++n2;
-        }
-        return Integer.toString(n2);
-    }
-
-    private long ai(String string) {
-        String string2 = string.trim().toLowerCase(Locale.ROOT);
-        try {
-            long l2;
-            if (string2.endsWith(OD)) {
-                l2 = Long.parseLong(string2.substring(0, string2.length() - 2)) / 50L;
-            } else if (string2.endsWith(OE)) {
-                l2 = Long.parseLong(string2.substring(0, string2.length() - 1));
+         }
+      } else {
+         eP var4 = eP.ak(var2);
+         if (var4 != null && this.NS.bc(var4.OY)) {
+            String var5 = this.NS.a(var3.OM.getUniqueId(), var3.npc, var4.OY, "");
+            if (var1 == eO.CONDITION_STATE_EQUALS) {
+               return var5.equalsIgnoreCase(var4.OZ);
             } else {
-                String string3 = string2.endsWith(OF) ? string2.substring(0, string2.length() - 1) : string2;
-                l2 = Math.multiplyExact(Long.parseLong(string3), 20L);
+               try {
+                  return Double.parseDouble(var5) >= Double.parseDouble(var4.OZ);
+               } catch (NumberFormatException var14) {
+                  return false;
+               }
             }
-            return Math.max(1L, Math.min(1728000L, l2));
-        }
-        catch (ArithmeticException | NumberFormatException runtimeException) {
-            return 1L;
-        }
-    }
+         } else {
+            return false;
+         }
+      }
+   }
 
-    private Location a(NPC nPC, Player player, String string) {
-        if (string.equalsIgnoreCase(OG)) {
-            Location location = nPC.nr();
-            return location == null || location.getWorld() == null ? null : location.clone();
-        }
-        String[] stringArray = string.trim().replace(',', ' ').split(OB);
-        if (stringArray.length < 3 || stringArray.length > 4) {
-            return null;
-        }
-        try {
-            World world = stringArray.length == 4 ? Bukkit.getWorld((String)stringArray[3]) : player.getWorld();
-            double d2 = Double.parseDouble(stringArray[0]);
-            double d3 = Double.parseDouble(stringArray[1]);
-            double d4 = Double.parseDouble(stringArray[2]);
-            if (!(world != null && Double.isFinite(d2) && Double.isFinite(d3) && Double.isFinite(d4))) {
-                return null;
-            }
-            return new Location(world, d2, d3, d4);
-        }
-        catch (NumberFormatException numberFormatException) {
-            return null;
-        }
-    }
+   private String a(eG var1) {
+      return OC + var1.name().toLowerCase(Locale.ROOT);
+   }
 
-    private boolean b(eO eO2, String string, eL eL2) {
-        Player player = eL2.OM;
-        NPC nPC = eL2.npc;
-        if (eO2 == eO.MESSAGE) {
-            Messaging.a((CommandSender)player, string);
-        } else if (eO2 == eO.PLAYER_COMMAND) {
-            player.performCommand(this.ac(string));
-        } else if (eO2 == eO.CONSOLE_COMMAND) {
-            String string2 = this.ac(string);
-            NexusCoreAPI.in().i(() -> {
-                ConsoleCommandSender consoleCommandSender = Bukkit.getConsoleSender();
-                Bukkit.dispatchCommand((CommandSender)consoleCommandSender, (String)string2);
-            });
-        } else if (eO2 == eO.TELEPORT) {
-            Location location = this.a(nPC, player, string);
-            if (location == null) {
-                this.NP.a((CommandSender)player, OH);
-                return false;
-            }
-            SpigotUtil.b((Entity)player, location, PlayerTeleportEvent.TeleportCause.PLUGIN);
-        } else if (eO2 == eO.SEND_TO_SERVER) {
-            this.a(player, string.trim());
-        } else if (eO2 == eO.PLAY_SOUND) {
+   private String c(eM var1) {
+      int var2 = 1;
+
+      while (var1.OP.containsKey(Integer.toString(var2))) {
+         var2++;
+      }
+
+      return Integer.toString(var2);
+   }
+
+   private long ai(String var1) {
+      String var2 = var1.trim().toLowerCase(Locale.ROOT);
+
+      try {
+         long var3;
+         if (var2.endsWith(OD)) {
+            var3 = Long.parseLong(var2.substring(0, var2.length() - 2)) / 50L;
+         } else if (var2.endsWith(OE)) {
+            var3 = Long.parseLong(var2.substring(0, var2.length() - 1));
+         } else {
+            String var5 = var2.endsWith(OF) ? var2.substring(0, var2.length() - 1) : var2;
+            var3 = Math.multiplyExact(Long.parseLong(var5), 20L);
+         }
+
+         return Math.max(1L, Math.min(1728000L, var3));
+      } catch (ArithmeticException | NumberFormatException var6) {
+         return 1L;
+      }
+   }
+
+   private Location a(NPC var1, Player var2, String var3) {
+      if (!var3.equalsIgnoreCase(OG)) {
+         String[] var13 = var3.trim().replace(',', ' ').split(OB);
+         if (var13.length >= 3 && var13.length <= 4) {
             try {
-                player.playSound(player.getLocation(), string, 1.0f, 1.0f);
+               World var5 = var13.length == 4 ? Bukkit.getWorld(var13[3]) : var2.getWorld();
+               double var6 = Double.parseDouble(var13[0]);
+               double var8 = Double.parseDouble(var13[1]);
+               double var10 = Double.parseDouble(var13[2]);
+               return var5 != null && Double.isFinite(var6) && Double.isFinite(var8) && Double.isFinite(var10) ? new Location(var5, var6, var8, var10) : null;
+            } catch (NumberFormatException var12) {
+               return null;
             }
-            catch (IllegalArgumentException illegalArgumentException) {
-                return false;
-            }
-        } else if (eO2 == eO.SET_STATE || eO2 == eO.ADD_STATE) {
-            eP eP2 = eP.ak(string);
-            if (eP2 == null || !this.NS.bc(eP2.OY)) {
-                return false;
-            }
-            if (eO2 == eO.SET_STATE) {
-                this.NS.b(player.getUniqueId(), nPC, eP2.OY, eP2.OZ);
-            } else {
-                try {
-                    this.NS.a(player.getUniqueId(), nPC, eP2.OY, Long.parseLong(eP2.OZ));
-                }
-                catch (NumberFormatException numberFormatException) {
-                    return false;
-                }
-            }
-        } else if (eO2 == eO.CLEAR_STATE) {
-            if (!this.NS.bc(string.trim())) {
-                return false;
-            }
-            this.NS.a(player.getUniqueId(), nPC, string.trim());
-        } else if (eO2 == eO.OPEN_SHOP) {
-            nPC.l(ShopTrait.class).getDefaultShop().display(player);
-        }
-        return true;
-    }
+         } else {
+            return null;
+         }
+      } else {
+         Location var4 = var1.nr();
+         return var4 != null && var4.getWorld() != null ? var4.clone() : null;
+      }
+   }
 
-    private String ac(String string) {
-        return string.startsWith(OI) ? string.substring(1) : string;
-    }
+   private boolean b(eO var1, String var2, eL var3) {
+      Player var4 = var3.OM;
+      NPC var5 = var3.npc;
+      if (var1 == eO.MESSAGE) {
+         Messaging.a(var4, var2);
+      } else if (var1 == eO.PLAYER_COMMAND) {
+         var4.performCommand(this.ac(var2));
+      } else if (var1 == eO.CONSOLE_COMMAND) {
+         String var11 = this.ac(var2);
+         NexusCoreAPI.in().i(() -> {
+            ConsoleCommandSender var1x = Bukkit.getConsoleSender();
+            Bukkit.dispatchCommand(var1x, var11);
+         });
+      } else if (var1 == eO.TELEPORT) {
+         Location var10 = this.a(var5, var4, var2);
+         if (var10 == null) {
+            this.NP.a(var4, OH);
+            return false;
+         }
 
-    static {
-        NU = nL.h("Vv1ZG6PGD/rgl13pYZySB+/FzEUOj0TNe+OObo7KrZKZmgak", 1339760069);
-        NV = nL.h("3GUBql2i/8uR9rsTTD8Sf5uY", -652033086);
-        NW = nL.h("8Ha+kv9IVdRa9mWIcwH203Cx4nVExKn9lmmZMAPJrDs=", 450535363);
-        NX = nL.h("0HrHnQhRbhAgCezQLmC/MY6EXwjc1qKHAmI=", 120229059);
-        NY = nL.h("Q5rg8/Q=", -1749233611);
-        NZ = nL.h("y/8l81aZ/rxhaIlxuQgA9Ris707Mx3Qk", 464765035);
-        Oa = nL.h("PA==", -1888809964);
-        Ob = nL.h("ncQJycGNmSh0D0NN5CU3T9K0JJYA2S4EIun6fg==", -1971691243);
-        Oc = nL.h("hH02qW8gU/3tcA==", 774276867);
-        Od = nL.h("IXh/5oahhXUtAnKKhEWKi3LK32EQH67kbKI+QbjrUK+p+jwioUm5y57AIrxD0w==", -264241200);
-        Oe = nL.h("7+nBpZE=", -842160750);
-        Of = nL.h("dWar+M85KuvYLAELstsnQ7CYeFA7VMS8WPMO0hJniI+ryzs=", 2079904952);
-        Og = nL.h("Hl2OVeXgfK2zq7aPgz6Vqu8jcvg5hhfGN7N0CzCpRDLJWIREHz4=", -1330964767);
-        Oh = nL.h("lsmPdsI7EMg=", -825440346);
-        Oi = nL.h("nLWRGCY=", 774652975);
-        Oj = nL.h("rcC83UhWnHI=", 1993101394);
-        Ok = nL.h("svIClx3N", 2015083476);
-        Ol = nL.h("MTCnPQ==", 185302476);
-        Om = nL.h("ghou4M3gZXHxxHW3ebor0L8k0c/a8d2kNjXHcmi7HjzbyiPh9/Dpr6gwp64=", -699397519);
-        On = nL.h("sQxs1+4URA==", -1863204611);
-        Oo = nL.h("+DRSnoGRruUoSw==", -1169246872);
-        Op = nL.h("SWVx1yILoB6iMFe5BXjE6XqW", -479482775);
-        Oq = nL.h("7f1vHsCJrrnmoG7O", -302000828);
-        Or = nL.h("J3Q=", 820900920);
-        Os = nL.h("Mow=", -2094465901);
-        Ot = nL.h("DLzQ", 83052572);
-        Ou = nL.h("Zw==", -1164576839);
-        Ov = nL.h("NLFjg7rvBXcz3btQN+JtH9NULA==", 121399466);
-        Ow = nL.h("CA==", -459495020);
-        Ox = nL.h("fgewrFxJcX13JBJLEKEnfC5OzkbVglMPlbFn1U27gw==", -668905720);
-        Oy = nL.h("jZjeOAEG7s8HRVstn7svZ/7AyY7x9LWbTT21homE6yXYGhG9eOs=", 967041601);
-        Oz = nL.h("AbQbv0U8ZrYuFOv6vPeumHdRN8c1o4hSlEGkLgr1Mvcn9X2wagI=", -1795993809);
-        OA = nL.h("jA==", -1653437537);
-        OB = nL.h("GGqJ", -1872054929);
-        OC = nL.h("BoOEauv+hGEKuU8afiQXxvUyOpUCeGiL", 1212471459);
-        OD = nL.h("jDU=", -309841921);
-        OE = nL.h("jQ==", 2105653865);
-        OF = nL.h("dw==", -1427906653);
-        OG = nL.h("aotk", 956552822);
-        OH = nL.h("piuCG3vT/6Eg76jaf8p1dUAISj9NK664xFXraJEilQWhmwFMrRFCWR8xOpA6NDnVJygY7A==", -163674824);
-        OI = nL.h("Dg==", -2134356065);
-        NL = Base64.getUrlDecoder();
-        NM = Base64.getUrlEncoder().withoutPadding();
-    }
+         SpigotUtil.b(var4, var10, TeleportCause.PLUGIN);
+      } else if (var1 == eO.SEND_TO_SERVER) {
+         this.a(var4, var2.trim());
+      } else if (var1 == eO.PLAY_SOUND) {
+         try {
+            var4.playSound(var4.getLocation(), var2, 1.0F, 1.0F);
+         } catch (IllegalArgumentException var9) {
+            return false;
+         }
+      } else if (var1 == eO.SET_STATE || var1 == eO.ADD_STATE) {
+         eP var6 = eP.ak(var2);
+         if (var6 == null || !this.NS.bc(var6.OY)) {
+            return false;
+         }
+
+         if (var1 == eO.SET_STATE) {
+            this.NS.b(var4.getUniqueId(), var5, var6.OY, var6.OZ);
+         } else {
+            try {
+               this.NS.a(var4.getUniqueId(), var5, var6.OY, Long.parseLong(var6.OZ));
+            } catch (NumberFormatException var8) {
+               return false;
+            }
+         }
+      } else if (var1 == eO.CLEAR_STATE) {
+         if (!this.NS.bc(var2.trim())) {
+            return false;
+         }
+
+         this.NS.a(var4.getUniqueId(), var5, var2.trim());
+      } else if (var1 == eO.OPEN_SHOP) {
+         var5.l(ShopTrait.class).getDefaultShop().display(var4);
+      }
+
+      return true;
+   }
+
+   private String ac(String var1) {
+      return var1.startsWith(OI) ? var1.substring(1) : var1;
+   }
 }
-

@@ -1,35 +1,31 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.nexusnpc.api.command;
 
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 
-@Retention(value=RetentionPolicy.RUNTIME)
+@Retention(RetentionPolicy.RUNTIME)
 public @interface Command {
-    public String[] km();
+   String[] km();
 
-    public String kn();
+   String kn();
 
-    public String ko() default "";
+   String ko() default "";
 
-    public String kp() default "";
+   String kp() default "";
 
-    public int kq() default -1;
+   int kq() default -1;
 
-    public int kr() default 0;
+   int kr() default 0;
 
-    public String[] ks() default {""};
+   String[] ks() default {""};
 
-    public boolean kt() default false;
+   boolean kt() default false;
 
-    public String fO() default "";
+   String fO() default "";
 
-    public boolean ku() default false;
+   boolean ku() default false;
 
-    public String kv() default "";
+   String kv() default "";
 
-    public String[] kw() default {};
+   String[] kw() default {};
 }
-

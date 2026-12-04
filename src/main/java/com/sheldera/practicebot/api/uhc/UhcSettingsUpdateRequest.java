@@ -1,166 +1,182 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.api.uhc;
 
-import com.sheldera.practicebot.api.uhc.UhcSettingsUpdateRequest$Builder;
 import java.util.Optional;
 import java.util.OptionalInt;
 
 public final class UhcSettingsUpdateRequest {
-    private final Boolean enabled;
-    private final Integer skillLevel;
-    private final Integer aggression;
-    private final Integer bowAccuracyPercent;
-    private final Boolean useBow;
-    private final Boolean useCrossbow;
-    private final Boolean useLava;
-    private final Boolean useWater;
-    private final Boolean useWebs;
-    private final Boolean useGapples;
-    private final Boolean useAxeDisable;
-    private final Boolean useShieldStun;
-    private final Integer webTrapFrequencyPercent;
-    private final Integer webLavaComboFrequencyPercent;
-    private final Integer fullBoxFrequencyPercent;
-    private final Integer meleeAccuracyPercent;
-    private final Integer rangedFrequencyPercent;
-    private final Boolean adaptiveMindGames;
-    private final Boolean useShieldDefense;
-    private final Boolean infiniteInventory;
-    private final Boolean rageEnabled;
+   private final Boolean enabled;
+   private final Integer skillLevel;
+   private final Integer aggression;
+   private final Integer bowAccuracyPercent;
+   private final Boolean useBow;
+   private final Boolean useCrossbow;
+   private final Boolean useLava;
+   private final Boolean useWater;
+   private final Boolean useWebs;
+   private final Boolean useGapples;
+   private final Boolean useAxeDisable;
+   private final Boolean useShieldStun;
+   private final Integer webTrapFrequencyPercent;
+   private final Integer webLavaComboFrequencyPercent;
+   private final Integer fullBoxFrequencyPercent;
+   private final Integer meleeAccuracyPercent;
+   private final Integer rangedFrequencyPercent;
+   private final Boolean adaptiveMindGames;
+   private final Boolean useShieldDefense;
+   private final Boolean infiniteInventory;
+   private final Boolean rageEnabled;
 
-    UhcSettingsUpdateRequest(UhcSettingsUpdateRequest$Builder uhcSettingsUpdateRequest$Builder) {
-        this.enabled = uhcSettingsUpdateRequest$Builder.enabled;
-        this.skillLevel = UhcSettingsUpdateRequest.validateRange("skillLevel", uhcSettingsUpdateRequest$Builder.skillLevel, 0, 3);
-        this.aggression = UhcSettingsUpdateRequest.validateRange("aggression", uhcSettingsUpdateRequest$Builder.aggression, 0, 3);
-        this.bowAccuracyPercent = UhcSettingsUpdateRequest.validateRange("bowAccuracyPercent", uhcSettingsUpdateRequest$Builder.bowAccuracyPercent, 0, 100);
-        this.useBow = uhcSettingsUpdateRequest$Builder.useBow;
-        this.useCrossbow = uhcSettingsUpdateRequest$Builder.useCrossbow;
-        this.useLava = uhcSettingsUpdateRequest$Builder.useLava;
-        this.useWater = uhcSettingsUpdateRequest$Builder.useWater;
-        this.useWebs = uhcSettingsUpdateRequest$Builder.useWebs;
-        this.useGapples = uhcSettingsUpdateRequest$Builder.useGapples;
-        this.useAxeDisable = uhcSettingsUpdateRequest$Builder.useAxeDisable;
-        this.useShieldStun = uhcSettingsUpdateRequest$Builder.useShieldStun;
-        this.webTrapFrequencyPercent = UhcSettingsUpdateRequest.validateRange("webTrapFrequencyPercent", uhcSettingsUpdateRequest$Builder.webTrapFrequencyPercent, 0, 100);
-        this.webLavaComboFrequencyPercent = UhcSettingsUpdateRequest.validateRange("webLavaComboFrequencyPercent", uhcSettingsUpdateRequest$Builder.webLavaComboFrequencyPercent, 0, 100);
-        Integer n2 = UhcSettingsUpdateRequest.validateRange("fullBoxFrequencyPercent", uhcSettingsUpdateRequest$Builder.fullBoxFrequencyPercent, 0, 100);
-        this.fullBoxFrequencyPercent = n2 == null ? null : Integer.valueOf(0);
-        this.meleeAccuracyPercent = UhcSettingsUpdateRequest.validateRange("meleeAccuracyPercent", uhcSettingsUpdateRequest$Builder.meleeAccuracyPercent, 0, 100);
-        this.rangedFrequencyPercent = UhcSettingsUpdateRequest.validateRange("rangedFrequencyPercent", uhcSettingsUpdateRequest$Builder.rangedFrequencyPercent, 0, 100);
-        this.adaptiveMindGames = uhcSettingsUpdateRequest$Builder.adaptiveMindGames;
-        this.useShieldDefense = uhcSettingsUpdateRequest$Builder.useShieldDefense;
-        this.infiniteInventory = uhcSettingsUpdateRequest$Builder.infiniteInventory;
-        this.rageEnabled = uhcSettingsUpdateRequest$Builder.rageEnabled;
-    }
+   UhcSettingsUpdateRequest(UhcSettingsUpdateRequest$Builder var1) {
+      this.enabled = var1.enabled;
+      this.skillLevel = validateRange("skillLevel", var1.skillLevel, 0, 3);
+      this.aggression = validateRange("aggression", var1.aggression, 0, 3);
+      this.bowAccuracyPercent = validateRange("bowAccuracyPercent", var1.bowAccuracyPercent, 0, 100);
+      this.useBow = var1.useBow;
+      this.useCrossbow = var1.useCrossbow;
+      this.useLava = var1.useLava;
+      this.useWater = var1.useWater;
+      this.useWebs = var1.useWebs;
+      this.useGapples = var1.useGapples;
+      this.useAxeDisable = var1.useAxeDisable;
+      this.useShieldStun = var1.useShieldStun;
+      this.webTrapFrequencyPercent = validateRange("webTrapFrequencyPercent", var1.webTrapFrequencyPercent, 0, 100);
+      this.webLavaComboFrequencyPercent = validateRange("webLavaComboFrequencyPercent", var1.webLavaComboFrequencyPercent, 0, 100);
+      Integer var2 = validateRange("fullBoxFrequencyPercent", var1.fullBoxFrequencyPercent, 0, 100);
+      this.fullBoxFrequencyPercent = var2 == null ? null : 0;
+      this.meleeAccuracyPercent = validateRange("meleeAccuracyPercent", var1.meleeAccuracyPercent, 0, 100);
+      this.rangedFrequencyPercent = validateRange("rangedFrequencyPercent", var1.rangedFrequencyPercent, 0, 100);
+      this.adaptiveMindGames = var1.adaptiveMindGames;
+      this.useShieldDefense = var1.useShieldDefense;
+      this.infiniteInventory = var1.infiniteInventory;
+      this.rageEnabled = var1.rageEnabled;
+   }
 
-    public static UhcSettingsUpdateRequest$Builder builder() {
-        return new UhcSettingsUpdateRequest$Builder();
-    }
+   public static UhcSettingsUpdateRequest$Builder builder() {
+      return new UhcSettingsUpdateRequest$Builder();
+   }
 
-    public Optional<Boolean> enabledOptional() {
-        return Optional.ofNullable(this.enabled);
-    }
+   public Optional<Boolean> enabledOptional() {
+      return Optional.ofNullable(this.enabled);
+   }
 
-    public OptionalInt skillLevelOptional() {
-        return UhcSettingsUpdateRequest.optionalInt(this.skillLevel);
-    }
+   public OptionalInt skillLevelOptional() {
+      return optionalInt(this.skillLevel);
+   }
 
-    public OptionalInt aggressionOptional() {
-        return UhcSettingsUpdateRequest.optionalInt(this.aggression);
-    }
+   public OptionalInt aggressionOptional() {
+      return optionalInt(this.aggression);
+   }
 
-    public OptionalInt bowAccuracyPercentOptional() {
-        return UhcSettingsUpdateRequest.optionalInt(this.bowAccuracyPercent);
-    }
+   public OptionalInt bowAccuracyPercentOptional() {
+      return optionalInt(this.bowAccuracyPercent);
+   }
 
-    public OptionalInt rangedAccuracyPercentOptional() {
-        return this.bowAccuracyPercentOptional();
-    }
+   public OptionalInt rangedAccuracyPercentOptional() {
+      return this.bowAccuracyPercentOptional();
+   }
 
-    public Optional<Boolean> useBowOptional() {
-        return Optional.ofNullable(this.useBow);
-    }
+   public Optional<Boolean> useBowOptional() {
+      return Optional.ofNullable(this.useBow);
+   }
 
-    public Optional<Boolean> useCrossbowOptional() {
-        return Optional.ofNullable(this.useCrossbow);
-    }
+   public Optional<Boolean> useCrossbowOptional() {
+      return Optional.ofNullable(this.useCrossbow);
+   }
 
-    public Optional<Boolean> useLavaOptional() {
-        return Optional.ofNullable(this.useLava);
-    }
+   public Optional<Boolean> useLavaOptional() {
+      return Optional.ofNullable(this.useLava);
+   }
 
-    public Optional<Boolean> useWaterOptional() {
-        return Optional.ofNullable(this.useWater);
-    }
+   public Optional<Boolean> useWaterOptional() {
+      return Optional.ofNullable(this.useWater);
+   }
 
-    public Optional<Boolean> useWebsOptional() {
-        return Optional.ofNullable(this.useWebs);
-    }
+   public Optional<Boolean> useWebsOptional() {
+      return Optional.ofNullable(this.useWebs);
+   }
 
-    public Optional<Boolean> useGapplesOptional() {
-        return Optional.ofNullable(this.useGapples);
-    }
+   public Optional<Boolean> useGapplesOptional() {
+      return Optional.ofNullable(this.useGapples);
+   }
 
-    public Optional<Boolean> useAxeDisableOptional() {
-        return Optional.ofNullable(this.useAxeDisable);
-    }
+   public Optional<Boolean> useAxeDisableOptional() {
+      return Optional.ofNullable(this.useAxeDisable);
+   }
 
-    public Optional<Boolean> useShieldStunOptional() {
-        return Optional.ofNullable(this.useShieldStun);
-    }
+   public Optional<Boolean> useShieldStunOptional() {
+      return Optional.ofNullable(this.useShieldStun);
+   }
 
-    public OptionalInt webTrapFrequencyPercentOptional() {
-        return UhcSettingsUpdateRequest.optionalInt(this.webTrapFrequencyPercent);
-    }
+   public OptionalInt webTrapFrequencyPercentOptional() {
+      return optionalInt(this.webTrapFrequencyPercent);
+   }
 
-    public OptionalInt webLavaComboFrequencyPercentOptional() {
-        return UhcSettingsUpdateRequest.optionalInt(this.webLavaComboFrequencyPercent);
-    }
+   public OptionalInt webLavaComboFrequencyPercentOptional() {
+      return optionalInt(this.webLavaComboFrequencyPercent);
+   }
 
-    @Deprecated
-    public OptionalInt fullBoxFrequencyPercentOptional() {
-        return UhcSettingsUpdateRequest.optionalInt(this.fullBoxFrequencyPercent);
-    }
+   @Deprecated
+   public OptionalInt fullBoxFrequencyPercentOptional() {
+      return optionalInt(this.fullBoxFrequencyPercent);
+   }
 
-    public OptionalInt rangedFrequencyPercentOptional() {
-        return UhcSettingsUpdateRequest.optionalInt(this.rangedFrequencyPercent);
-    }
+   public OptionalInt rangedFrequencyPercentOptional() {
+      return optionalInt(this.rangedFrequencyPercent);
+   }
 
-    public OptionalInt meleeAccuracyPercentOptional() {
-        return UhcSettingsUpdateRequest.optionalInt(this.meleeAccuracyPercent);
-    }
+   public OptionalInt meleeAccuracyPercentOptional() {
+      return optionalInt(this.meleeAccuracyPercent);
+   }
 
-    public Optional<Boolean> adaptiveMindGamesOptional() {
-        return Optional.ofNullable(this.adaptiveMindGames);
-    }
+   public Optional<Boolean> adaptiveMindGamesOptional() {
+      return Optional.ofNullable(this.adaptiveMindGames);
+   }
 
-    public Optional<Boolean> useShieldDefenseOptional() {
-        return Optional.ofNullable(this.useShieldDefense);
-    }
+   public Optional<Boolean> useShieldDefenseOptional() {
+      return Optional.ofNullable(this.useShieldDefense);
+   }
 
-    public Optional<Boolean> infiniteInventoryOptional() {
-        return Optional.ofNullable(this.infiniteInventory);
-    }
+   public Optional<Boolean> infiniteInventoryOptional() {
+      return Optional.ofNullable(this.infiniteInventory);
+   }
 
-    public Optional<Boolean> rageEnabledOptional() {
-        return Optional.ofNullable(this.rageEnabled);
-    }
+   public Optional<Boolean> rageEnabledOptional() {
+      return Optional.ofNullable(this.rageEnabled);
+   }
 
-    public boolean hasChanges() {
-        return this.enabled != null || this.skillLevel != null || this.aggression != null || this.bowAccuracyPercent != null || this.useBow != null || this.useCrossbow != null || this.useLava != null || this.useWater != null || this.useWebs != null || this.useGapples != null || this.useAxeDisable != null || this.useShieldStun != null || this.webTrapFrequencyPercent != null || this.webLavaComboFrequencyPercent != null || this.fullBoxFrequencyPercent != null || this.meleeAccuracyPercent != null || this.rangedFrequencyPercent != null || this.adaptiveMindGames != null || this.useShieldDefense != null || this.infiniteInventory != null || this.rageEnabled != null;
-    }
+   public boolean hasChanges() {
+      return this.enabled != null
+         || this.skillLevel != null
+         || this.aggression != null
+         || this.bowAccuracyPercent != null
+         || this.useBow != null
+         || this.useCrossbow != null
+         || this.useLava != null
+         || this.useWater != null
+         || this.useWebs != null
+         || this.useGapples != null
+         || this.useAxeDisable != null
+         || this.useShieldStun != null
+         || this.webTrapFrequencyPercent != null
+         || this.webLavaComboFrequencyPercent != null
+         || this.fullBoxFrequencyPercent != null
+         || this.meleeAccuracyPercent != null
+         || this.rangedFrequencyPercent != null
+         || this.adaptiveMindGames != null
+         || this.useShieldDefense != null
+         || this.infiniteInventory != null
+         || this.rageEnabled != null;
+   }
 
-    private static Integer validateRange(String string, Integer n2, int n3, int n4) {
-        if (n2 != null && (n2 < n3 || n2 > n4)) {
-            throw new IllegalArgumentException(string + " must be between " + n3 + " and " + n4 + ".");
-        }
-        return n2;
-    }
+   private static Integer validateRange(String var0, Integer var1, int var2, int var3) {
+      if (var1 == null || var1 >= var2 && var1 <= var3) {
+         return var1;
+      } else {
+         throw new IllegalArgumentException(var0 + " must be between " + var2 + " and " + var3 + ".");
+      }
+   }
 
-    private static OptionalInt optionalInt(Integer n2) {
-        return n2 == null ? OptionalInt.empty() : OptionalInt.of(n2);
-    }
+   private static OptionalInt optionalInt(Integer var0) {
+      return var0 == null ? OptionalInt.empty() : OptionalInt.of(var0);
+   }
 }
-

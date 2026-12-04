@@ -1,68 +1,60 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.NotNull
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.kyori.adventure.text.serializer.legacy;
 
 import java.util.Objects;
 import nexus.libs.kyori.adventure.internal.Internals;
 import nexus.libs.kyori.adventure.text.format.TextFormat;
-import nexus.libs.kyori.adventure.text.serializer.legacy.CharacterAndFormat;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-final class CharacterAndFormatImpl
-implements CharacterAndFormat {
-    private final char character;
-    private final TextFormat format;
-    private final boolean caseInsensitive;
+final class CharacterAndFormatImpl implements CharacterAndFormat {
+   private final char character;
+   private final TextFormat format;
+   private final boolean caseInsensitive;
 
-    CharacterAndFormatImpl(char c2, @NotNull TextFormat textFormat, boolean bl2) {
-        this.character = c2;
-        this.format = Objects.requireNonNull(textFormat, "format");
-        this.caseInsensitive = bl2;
-    }
+   CharacterAndFormatImpl(char var1, @NotNull TextFormat var2, boolean var3) {
+      this.character = var1;
+      this.format = Objects.requireNonNull(var2, "format");
+      this.caseInsensitive = var3;
+   }
 
-    @Override
-    public char character() {
-        return this.character;
-    }
+   @Override
+   public char character() {
+      return this.character;
+   }
 
-    @Override
-    @NotNull
-    public TextFormat format() {
-        return this.format;
-    }
+   @NotNull
+   @Override
+   public TextFormat format() {
+      return this.format;
+   }
 
-    @Override
-    public boolean caseInsensitive() {
-        return this.caseInsensitive;
-    }
+   @Override
+   public boolean caseInsensitive() {
+      return this.caseInsensitive;
+   }
 
-    public boolean equals(@Nullable Object object) {
-        if (this == object) {
-            return true;
-        }
-        if (!(object instanceof CharacterAndFormatImpl)) {
-            return false;
-        }
-        CharacterAndFormatImpl characterAndFormatImpl = (CharacterAndFormatImpl)object;
-        return this.character == characterAndFormatImpl.character && this.format.equals(characterAndFormatImpl.format) && this.caseInsensitive == characterAndFormatImpl.caseInsensitive;
-    }
+   @Override
+   public boolean equals(@Nullable Object var1) {
+      if (this == var1) {
+         return true;
+      } else if (!(var1 instanceof CharacterAndFormatImpl)) {
+         return false;
+      } else {
+         CharacterAndFormatImpl var2 = (CharacterAndFormatImpl)var1;
+         return this.character == var2.character && this.format.equals(var2.format) && this.caseInsensitive == var2.caseInsensitive;
+      }
+   }
 
-    public int hashCode() {
-        int n2 = this.character;
-        n2 = 31 * n2 + this.format.hashCode();
-        n2 = 31 * n2 + Boolean.hashCode(this.caseInsensitive);
-        return n2;
-    }
+   @Override
+   public int hashCode() {
+      int var1 = this.character;
+      var1 = 31 * var1 + this.format.hashCode();
+      return 31 * var1 + Boolean.hashCode(this.caseInsensitive);
+   }
 
-    @NotNull
-    public String toString() {
-        return Internals.toString(this);
-    }
+   @NotNull
+   @Override
+   public String toString() {
+      return Internals.toString(this);
+   }
 }
-

@@ -1,8 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package nexus.libs.megavex.scoreboardlibrary.implementation.objective;
 
+// $VF: synthetic class
 class ObjectiveManagerTask$1 {
 }
-

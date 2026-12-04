@@ -1,13 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.entity.Entity
- */
 package com.sheldera.nexusnpc.api.ai.speech;
 
-import com.sheldera.nexusnpc.api.ai.speech.Talkable;
-import com.sheldera.nexusnpc.api.ai.speech.TalkableEntity;
 import com.sheldera.nexusnpc.api.npc.NPC;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -15,81 +7,81 @@ import java.util.Iterator;
 import java.util.List;
 import org.bukkit.entity.Entity;
 
-public class SpeechContext
-implements Iterable<Talkable> {
-    private String message;
-    private List<Talkable> aqi = Collections.emptyList();
-    private Talkable aqj = null;
+public class SpeechContext implements Iterable<Talkable> {
+   private String message;
+   private List<Talkable> aqi = Collections.emptyList();
+   private Talkable aqj = null;
 
-    public SpeechContext(NPC nPC, String string) {
-        if (nPC != null) {
-            this.c(nPC.jw());
-        }
-        this.message = string;
-    }
+   public SpeechContext(NPC var1, String var2) {
+      if (var1 != null) {
+         this.c(var1.jw());
+      }
 
-    public SpeechContext(NPC nPC, String string, Entity entity) {
-        this(nPC, string);
-        if (entity != null) {
-            this.b(entity);
-        }
-    }
+      this.message = var2;
+   }
 
-    public SpeechContext(String string) {
-        this.message = string;
-    }
+   public SpeechContext(NPC var1, String var2, Entity var3) {
+      this(var1, var2);
+      if (var3 != null) {
+         this.b(var3);
+      }
+   }
 
-    public SpeechContext(String string, Entity entity) {
-        this.message = string;
-        if (entity != null) {
-            this.b(entity);
-        }
-    }
+   public SpeechContext(String var1) {
+      this.message = var1;
+   }
 
-    public SpeechContext b(Entity entity) {
-        if (this.aqi.isEmpty()) {
-            this.aqi = new ArrayList<Talkable>();
-        }
-        this.aqi.add(new TalkableEntity(entity));
-        return this;
-    }
+   public SpeechContext(String var1, Entity var2) {
+      this.message = var1;
+      if (var2 != null) {
+         this.b(var2);
+      }
+   }
 
-    public SpeechContext c(List<Talkable> list) {
-        if (this.aqi.isEmpty()) {
-            this.aqi = new ArrayList<Talkable>();
-        }
-        this.aqi.addAll(list);
-        return this;
-    }
+   public SpeechContext b(Entity var1) {
+      if (this.aqi.isEmpty()) {
+         this.aqi = new ArrayList<>();
+      }
 
-    public String getMessage() {
-        return this.message;
-    }
+      this.aqi.add(new TalkableEntity(var1));
+      return this;
+   }
 
-    public Talkable ju() {
-        return this.aqj;
-    }
+   public SpeechContext c(List<Talkable> var1) {
+      if (this.aqi.isEmpty()) {
+         this.aqi = new ArrayList<>();
+      }
 
-    public boolean jv() {
-        return !this.aqi.isEmpty();
-    }
+      this.aqi.addAll(var1);
+      return this;
+   }
 
-    @Override
-    public Iterator<Talkable> iterator() {
-        Iterator<Talkable> iterator = this.aqi.iterator();
-        return iterator;
-    }
+   public String getMessage() {
+      return this.message;
+   }
 
-    public void br(String string) {
-        this.message = string;
-    }
+   public Talkable ju() {
+      return this.aqj;
+   }
 
-    public void c(Entity entity) {
-        this.aqj = new TalkableEntity(entity);
-    }
+   public boolean jv() {
+      return !this.aqi.isEmpty();
+   }
 
-    public int size() {
-        return this.aqi.size();
-    }
+   @Override
+   public Iterator<Talkable> iterator() {
+      return this.aqi.iterator();
+   }
+
+   public void br(String var1) {
+      this.message = var1;
+   }
+
+   public void c(Entity var1) {
+      this.aqj = new TalkableEntity(var1);
+   }
+
+   public int size() {
+      return this.aqi.size();
+   }
 }
-

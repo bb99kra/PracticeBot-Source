@@ -1,9 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.ApiStatus$Internal
- */
 package nexus.libs.kyori.adventure.platform.facet;
 
 import java.util.Collection;
@@ -11,8 +5,6 @@ import java.util.List;
 import java.util.Locale;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-import nexus.libs.kyori.adventure.platform.facet.Facet;
-import nexus.libs.kyori.adventure.platform.facet.FacetComponentFlattener$Translator;
 import nexus.libs.kyori.adventure.text.Component;
 import nexus.libs.kyori.adventure.text.TranslatableComponent;
 import nexus.libs.kyori.adventure.text.flattener.ComponentFlattener;
@@ -20,54 +12,61 @@ import nexus.libs.kyori.adventure.text.flattener.ComponentFlattener$Builder;
 import nexus.libs.kyori.adventure.translation.GlobalTranslator;
 import nexus.libs.kyori.adventure.translation.TranslationRegistry;
 import nexus.libs.kyori.adventure.translation.Translator;
-import org.jetbrains.annotations.ApiStatus;
+import org.jetbrains.annotations.ApiStatus.Internal;
 
-@ApiStatus.Internal
+@Internal
 public final class FacetComponentFlattener {
-    private static final Pattern LOCALIZATION_PATTERN = Pattern.compile("%(?:(\\d+)\\$)?s");
+   private static final Pattern LOCALIZATION_PATTERN = Pattern.compile("%(?:(\\d+)\\$)?s");
 
-    private FacetComponentFlattener() {
-    }
+   private FacetComponentFlattener() {
+   }
 
-    public static <V> ComponentFlattener get(V v2, Collection<? extends FacetComponentFlattener$Translator<V>> collection) {
-        FacetComponentFlattener$Translator facetComponentFlattener$Translator = Facet.of(collection, v2);
-        ComponentFlattener$Builder componentFlattener$Builder = (ComponentFlattener$Builder)ComponentFlattener.basic().toBuilder();
-        componentFlattener$Builder.complexMapper(TranslatableComponent.class, (translatableComponent, consumer) -> {
-            String string = translatableComponent.key();
-            for (Translator object22 : GlobalTranslator.translator().sources()) {
-                if (!(object22 instanceof TranslationRegistry) || !((TranslationRegistry)object22).contains(string)) continue;
-                consumer.accept(GlobalTranslator.render(translatableComponent, Locale.getDefault()));
-                return;
+   public static <V> ComponentFlattener get(V var0, Collection<? extends FacetComponentFlattener$Translator<V>> var1) {
+      FacetComponentFlattener$Translator var2 = Facet.of(var1, var0);
+      ComponentFlattener$Builder var3 = ComponentFlattener.basic().toBuilder();
+      var3.complexMapper(TranslatableComponent.class, (var2x, var3x) -> {
+         String var4 = var2x.key();
+
+         for (Translator var6 : GlobalTranslator.translator().sources()) {
+            if (var6 instanceof TranslationRegistry && ((TranslationRegistry)var6).contains(var4)) {
+               var3x.accept(GlobalTranslator.render(var2x, Locale.getDefault()));
+               return;
             }
-            String string2 = facetComponentFlattener$Translator == null ? string : facetComponentFlattener$Translator.valueOrDefault(v2, string);
-            Matcher matcher = LOCALIZATION_PATTERN.matcher(string2);
-            List<Component> list = translatableComponent.args();
-            int n2 = 0;
-            int n3 = 0;
-            while (matcher.find()) {
-                int numberFormatException;
-                if (n3 < matcher.start()) {
-                    consumer.accept(Component.text(string2.substring(n3, matcher.start())));
-                }
-                n3 = matcher.end();
-                String string3 = matcher.group(1);
-                if (string3 != null) {
-                    try {
-                        numberFormatException = Integer.parseInt(string3) - 1;
-                        if (numberFormatException >= list.size()) continue;
-                        consumer.accept(list.get(numberFormatException));
-                    }
-                    catch (NumberFormatException numberFormatException2) {}
-                    continue;
-                }
-                if ((numberFormatException = n2++) >= list.size()) continue;
-                consumer.accept(list.get(numberFormatException));
+         }
+
+         String var13 = var2 == null ? var4 : var2.valueOrDefault(var0, var4);
+         Matcher var14 = LOCALIZATION_PATTERN.matcher(var13);
+         List var7 = var2x.args();
+         int var8 = 0;
+         int var9 = 0;
+
+         while (var14.find()) {
+            if (var9 < var14.start()) {
+               var3x.accept(Component.text(var13.substring(var9, var14.start())));
             }
-            if (n3 < string2.length()) {
-                consumer.accept(Component.text(string2.substring(n3)));
+
+            var9 = var14.end();
+            String var10 = var14.group(1);
+            if (var10 != null) {
+               try {
+                  int var11 = Integer.parseInt(var10) - 1;
+                  if (var11 < var7.size()) {
+                     var3x.accept((Component)var7.get(var11));
+                  }
+               } catch (NumberFormatException var12) {
+               }
+            } else {
+               int var15 = var8++;
+               if (var15 < var7.size()) {
+                  var3x.accept((Component)var7.get(var15));
+               }
             }
-        });
-        return (ComponentFlattener)componentFlattener$Builder.build();
-    }
+         }
+
+         if (var9 < var13.length()) {
+            var3x.accept(Component.text(var13.substring(var9)));
+         }
+      });
+      return var3.build();
+   }
 }
-

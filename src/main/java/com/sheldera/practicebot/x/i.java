@@ -1,56 +1,53 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
 
-import com.sheldera.practicebot.x.ac;
-import com.sheldera.practicebot.x.j;
 import java.io.Externalizable;
 import java.io.ObjectInput;
 import java.io.ObjectOutput;
 
 public interface i {
-    public static final i aa = new j();
+   i aa = new j();
 
-    public Object g(Object var1);
+   Object g(Object var1);
 
-    public Object a(Externalizable var1);
+   Object a(Externalizable var1);
 
-    public void b(Externalizable var1);
+   void b(Externalizable var1);
 
-    public String as();
+   String as();
 
-    public int at();
+   int at();
 
-    public int au();
+   int au();
 
-    public void av();
+   void av();
 
-    public void a(ac<?> var1, int var2);
+   void a(ac<?> var1, int var2);
 
-    public void a(ac<?> var1, int var2, int var3, Object var4);
+   void a(ac<?> var1, int var2, int var3, Object var4);
 
-    public <T> ac<T> aw();
+   <T> ac<T> aw();
 
-    public void ax();
+   void ax();
 
-    public static void a(Object[] objectArray, ObjectOutput objectOutput) {
-        objectOutput.writeShort(objectArray.length);
-        for (int i2 = 0; i2 < objectArray.length; ++i2) {
-            Object object = objectArray[i2];
-            int n2 = object != null ? (Integer)object : -1;
-            objectOutput.writeInt(n2);
-        }
-    }
+   static void a(Object[] var0, ObjectOutput var1) {
+      var1.writeShort(var0.length);
 
-    public static Object[] a(ObjectInput objectInput) {
-        int n2 = objectInput.readShort();
-        Object[] objectArray = new Object[n2];
-        for (int i2 = 0; i2 < n2; ++i2) {
-            int n3 = objectInput.readInt();
-            objectArray[i2] = n3 == -1 ? null : Integer.valueOf(n3);
-        }
-        return objectArray;
-    }
+      for (int var2 = 0; var2 < var0.length; var2++) {
+         Object var3 = var0[var2];
+         int var4 = var3 != null ? (Integer)var3 : -1;
+         var1.writeInt(var4);
+      }
+   }
+
+   static Object[] a(ObjectInput var0) {
+      short var1 = var0.readShort();
+      Object[] var2 = new Object[var1];
+
+      for (int var3 = 0; var3 < var1; var3++) {
+         int var4 = var0.readInt();
+         var2[var3] = var4 == -1 ? null : var4;
+      }
+
+      return var2;
+   }
 }
-

@@ -1,29 +1,19 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.entity.Cat$Type
- */
 package com.sheldera.nexusnpc.api.util;
 
-import com.sheldera.nexusnpc.api.util.OldEnumCompat$Methods;
-import com.sheldera.nexusnpc.api.util.OldEnumCompat$ReflectiveOldEnum;
-import org.bukkit.entity.Cat;
+import org.bukkit.entity.Cat.Type;
 
-public class OldEnumCompat$CatTypeEnum
-extends OldEnumCompat$ReflectiveOldEnum<Cat.Type> {
-    private static final OldEnumCompat$Methods aLh = new OldEnumCompat$Methods(Cat.Type.class);
+public class OldEnumCompat$CatTypeEnum extends OldEnumCompat$ReflectiveOldEnum<Type> {
+   private static final OldEnumCompat$Methods aLh = new OldEnumCompat$Methods(Type.class);
 
-    public OldEnumCompat$CatTypeEnum(Cat.Type type) {
-        super(type, aLh);
-    }
+   public OldEnumCompat$CatTypeEnum(Type var1) {
+      super(var1, aLh);
+   }
 
-    public static OldEnumCompat$CatTypeEnum N(String string) {
-        return OldEnumCompat$CatTypeEnum.a(string, aLh, object -> new OldEnumCompat$CatTypeEnum((Cat.Type)object));
-    }
+   public static OldEnumCompat$CatTypeEnum N(String var0) {
+      return (OldEnumCompat$CatTypeEnum)a(var0, aLh, var0x -> new OldEnumCompat$CatTypeEnum((Type)var0x));
+   }
 
-    public static OldEnumCompat$CatTypeEnum[] ox() {
-        return OldEnumCompat$CatTypeEnum.a(aLh, object -> new OldEnumCompat$CatTypeEnum((Cat.Type)object));
-    }
+   public static OldEnumCompat$CatTypeEnum[] ox() {
+      return (OldEnumCompat$CatTypeEnum[])a(aLh, var0 -> new OldEnumCompat$CatTypeEnum((Type)var0));
+   }
 }
-

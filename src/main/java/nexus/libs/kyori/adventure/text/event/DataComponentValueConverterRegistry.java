@@ -1,51 +1,50 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.NotNull
- */
 package nexus.libs.kyori.adventure.text.event;
 
 import java.util.Collections;
 import java.util.Set;
 import java.util.stream.Collectors;
 import nexus.libs.kyori.adventure.key.Key;
-import nexus.libs.kyori.adventure.text.event.DataComponentValue;
-import nexus.libs.kyori.adventure.text.event.DataComponentValueConverterRegistry$ConversionCache;
-import nexus.libs.kyori.adventure.text.event.DataComponentValueConverterRegistry$Provider;
-import nexus.libs.kyori.adventure.text.event.DataComponentValueConverterRegistry$RegisteredConversion;
 import nexus.libs.kyori.adventure.util.Services;
 import org.jetbrains.annotations.NotNull;
 
 public final class DataComponentValueConverterRegistry {
-    private static final Set<DataComponentValueConverterRegistry$Provider> PROVIDERS = Services.services(DataComponentValueConverterRegistry$Provider.class);
+   private static final Set<DataComponentValueConverterRegistry$Provider> PROVIDERS = Services.services(DataComponentValueConverterRegistry$Provider.class);
 
-    private DataComponentValueConverterRegistry() {
-    }
+   private DataComponentValueConverterRegistry() {
+   }
 
-    public static Set<Key> knownProviders() {
-        return Collections.unmodifiableSet(PROVIDERS.stream().map(DataComponentValueConverterRegistry$Provider::id).collect(Collectors.toSet()));
-    }
+   public static Set<Key> knownProviders() {
+      return Collections.unmodifiableSet(PROVIDERS.stream().map(DataComponentValueConverterRegistry$Provider::id).collect(Collectors.toSet()));
+   }
 
-    @NotNull
-    public static <O extends DataComponentValue> O convert(@NotNull Class<O> clazz, @NotNull Key key, @NotNull DataComponentValue dataComponentValue) {
-        if (clazz.isInstance(dataComponentValue)) {
-            return (O)((DataComponentValue)clazz.cast(dataComponentValue));
-        }
-        DataComponentValueConverterRegistry$RegisteredConversion dataComponentValueConverterRegistry$RegisteredConversion = DataComponentValueConverterRegistry$ConversionCache.converter(dataComponentValue.getClass(), clazz);
-        if (dataComponentValueConverterRegistry$RegisteredConversion == null) {
-            throw new IllegalArgumentException("There is no data holder converter registered to convert from a " + dataComponentValue.getClass() + " instance to a " + clazz + " (on field " + key + ")");
-        }
-        try {
-            return (O)((DataComponentValue)dataComponentValueConverterRegistry$RegisteredConversion.conversion.convert(key, dataComponentValue));
-        }
-        catch (Exception exception) {
-            throw new IllegalStateException("Failed to convert data component value of type " + dataComponentValue.getClass() + " to type " + clazz + " due to an error in a converter provided by " + dataComponentValueConverterRegistry$RegisteredConversion.provider.asString() + "!", exception);
-        }
-    }
-
-    static /* synthetic */ Set access$000() {
-        return PROVIDERS;
-    }
+   @NotNull
+   public static <O extends DataComponentValue> O convert(@NotNull Class<O> var0, @NotNull Key var1, @NotNull DataComponentValue var2) {
+      if (var0.isInstance(var2)) {
+         return (O)var0.cast(var2);
+      } else {
+         DataComponentValueConverterRegistry$RegisteredConversion var3 = DataComponentValueConverterRegistry$ConversionCache.converter(
+            (Class<? extends DataComponentValue>)var2.getClass(), var0
+         );
+         if (var3 == null) {
+            throw new IllegalArgumentException(
+               "There is no data holder converter registered to convert from a " + var2.getClass() + " instance to a " + var0 + " (on field " + var1 + ")"
+            );
+         } else {
+            try {
+               return (O)((DataComponentValueConverterRegistry$Conversion<DataComponentValue, ?>)var3.conversion).convert(var1, var2);
+            } catch (Exception var5) {
+               throw new IllegalStateException(
+                  "Failed to convert data component value of type "
+                     + var2.getClass()
+                     + " to type "
+                     + var0
+                     + " due to an error in a converter provided by "
+                     + var3.provider.asString()
+                     + "!",
+                  var5
+               );
+            }
+         }
+      }
+   }
 }
-

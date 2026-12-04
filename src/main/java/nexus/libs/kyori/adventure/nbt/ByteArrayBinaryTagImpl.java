@@ -1,78 +1,70 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.Debug$Renderer
- *  org.jetbrains.annotations.NotNull
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.kyori.adventure.nbt;
 
 import java.util.Arrays;
 import java.util.Iterator;
 import java.util.stream.Stream;
-import nexus.libs.kyori.adventure.nbt.ArrayBinaryTagImpl;
-import nexus.libs.kyori.adventure.nbt.ByteArrayBinaryTag;
-import nexus.libs.kyori.adventure.nbt.ByteArrayBinaryTagImpl$1;
 import nexus.libs.kyori.examination.ExaminableProperty;
-import org.jetbrains.annotations.Debug;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import org.jetbrains.annotations.Debug.Renderer;
 
-@Debug.Renderer(text="\"byte[\" + this.value.length + \"]\"", childrenArray="this.value", hasChildren="this.value.length > 0")
-final class ByteArrayBinaryTagImpl
-extends ArrayBinaryTagImpl
-implements ByteArrayBinaryTag {
-    final byte[] value;
+@Renderer(
+   text = "\"byte[\" + this.value.length + \"]\"",
+   childrenArray = "this.value",
+   hasChildren = "this.value.length > 0"
+)
+final class ByteArrayBinaryTagImpl extends ArrayBinaryTagImpl implements ByteArrayBinaryTag {
+   final byte[] value;
 
-    ByteArrayBinaryTagImpl(byte[] byArray) {
-        this.value = Arrays.copyOf(byArray, byArray.length);
-    }
+   ByteArrayBinaryTagImpl(byte[] var1) {
+      this.value = Arrays.copyOf(var1, var1.length);
+   }
 
-    @Override
-    public byte[] value() {
-        return Arrays.copyOf(this.value, this.value.length);
-    }
+   @Override
+   public byte[] value() {
+      return Arrays.copyOf(this.value, this.value.length);
+   }
 
-    @Override
-    public int size() {
-        return this.value.length;
-    }
+   @Override
+   public int size() {
+      return this.value.length;
+   }
 
-    @Override
-    public byte get(int n2) {
-        ByteArrayBinaryTagImpl.checkIndex(n2, this.value.length);
-        return this.value[n2];
-    }
+   @Override
+   public byte get(int var1) {
+      checkIndex(var1, this.value.length);
+      return this.value[var1];
+   }
 
-    static byte[] value(ByteArrayBinaryTag byteArrayBinaryTag) {
-        return byteArrayBinaryTag instanceof ByteArrayBinaryTagImpl ? ((ByteArrayBinaryTagImpl)byteArrayBinaryTag).value : byteArrayBinaryTag.value();
-    }
+   static byte[] value(ByteArrayBinaryTag var0) {
+      return var0 instanceof ByteArrayBinaryTagImpl ? ((ByteArrayBinaryTagImpl)var0).value : var0.value();
+   }
 
-    public boolean equals(@Nullable Object object) {
-        if (this == object) {
-            return true;
-        }
-        if (object == null || this.getClass() != object.getClass()) {
-            return false;
-        }
-        ByteArrayBinaryTagImpl byteArrayBinaryTagImpl = (ByteArrayBinaryTagImpl)object;
-        return Arrays.equals(this.value, byteArrayBinaryTagImpl.value);
-    }
+   @Override
+   public boolean equals(@Nullable Object var1) {
+      if (this == var1) {
+         return true;
+      } else if (var1 != null && this.getClass() == var1.getClass()) {
+         ByteArrayBinaryTagImpl var2 = (ByteArrayBinaryTagImpl)var1;
+         return Arrays.equals(this.value, var2.value);
+      } else {
+         return false;
+      }
+   }
 
-    public int hashCode() {
-        return Arrays.hashCode(this.value);
-    }
+   @Override
+   public int hashCode() {
+      return Arrays.hashCode(this.value);
+   }
 
-    @Override
-    @NotNull
-    public Stream<? extends ExaminableProperty> examinableProperties() {
-        return Stream.of(ExaminableProperty.of("value", this.value));
-    }
+   @NotNull
+   @Override
+   public Stream<? extends ExaminableProperty> examinableProperties() {
+      return Stream.of(ExaminableProperty.of("value", this.value));
+   }
 
-    @Override
-    public Iterator<Byte> iterator() {
-        return new ByteArrayBinaryTagImpl$1(this);
-    }
+   @Override
+   public Iterator<Byte> iterator() {
+      return new ByteArrayBinaryTagImpl$1(this);
+   }
 }
-

@@ -1,24 +1,15 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package nexus.libs.kyori.option.value;
 
-import nexus.libs.kyori.option.value.ValueTypeImpl;
+class ValueTypeImpl$Types$4 extends ValueTypeImpl<Double> {
+   ValueTypeImpl$Types$4(Class var1) {
+      super(var1);
+   }
 
-class ValueTypeImpl$Types$4
-extends ValueTypeImpl<Double> {
-    ValueTypeImpl$Types$4(Class clazz) {
-        super(clazz);
-    }
-
-    @Override
-    public Double parse(String string) {
-        try {
-            return Double.parseDouble(string);
-        }
-        catch (NumberFormatException numberFormatException) {
-            throw ValueTypeImpl$Types$4.doNotKnowHowToTurn(string, Double.class, numberFormatException.getMessage());
-        }
-    }
+   public Double parse(String var1) {
+      try {
+         return Double.parseDouble(var1);
+      } catch (NumberFormatException var3) {
+         throw doNotKnowHowToTurn(var1, Double.class, var3.getMessage());
+      }
+   }
 }
-

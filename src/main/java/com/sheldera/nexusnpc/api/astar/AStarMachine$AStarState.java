@@ -1,29 +1,21 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.nexusnpc.api.astar;
 
-import com.sheldera.nexusnpc.api.astar.AStarGoal;
-import com.sheldera.nexusnpc.api.astar.AStarNode;
-import com.sheldera.nexusnpc.api.astar.AStarStorage;
-
 public class AStarMachine$AStarState<T extends AStarNode> {
-    final AStarGoal<T> atc;
-    final T atd;
-    final AStarStorage ate;
+   final AStarGoal<T> atc;
+   final T atd;
+   final AStarStorage ate;
 
-    AStarMachine$AStarState(AStarGoal<T> aStarGoal, T t2, AStarStorage aStarStorage) {
-        this.atc = aStarGoal;
-        this.atd = t2;
-        this.ate = aStarStorage;
-    }
+   AStarMachine$AStarState(AStarGoal<T> var1, T var2, AStarStorage var3) {
+      this.atc = var1;
+      this.atd = (T)var2;
+      this.ate = var3;
+   }
 
-    public T jR() {
-        return (T)this.ate.jR();
-    }
+   public T jR() {
+      return (T)this.ate.jR();
+   }
 
-    public boolean isEmpty() {
-        return this.ate.jR() == null;
-    }
+   public boolean isEmpty() {
+      return this.ate.jR() == null;
+   }
 }
-

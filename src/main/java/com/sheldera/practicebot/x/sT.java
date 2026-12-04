@@ -1,31 +1,26 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
 
-import com.sheldera.practicebot.x.sR;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Function;
 
 public final class sT {
-    private final Map<UUID, sR> deA = new ConcurrentHashMap<UUID, sR>();
+   private final Map<UUID, sR> deA = new ConcurrentHashMap<>();
 
-    public sR aq(UUID uUID2) {
-        return this.deA.computeIfAbsent(uUID2, uUID -> new sR());
-    }
+   public sR aq(UUID var1) {
+      return this.deA.computeIfAbsent(var1, var0 -> new sR());
+   }
 
-    public sR b(UUID uUID, Function<UUID, sR> function) {
-        return this.deA.computeIfAbsent(uUID, function);
-    }
+   public sR b(UUID var1, Function<UUID, sR> var2) {
+      return this.deA.computeIfAbsent(var1, var2);
+   }
 
-    public sR ar(UUID uUID) {
-        return this.deA.get(uUID);
-    }
+   public sR ar(UUID var1) {
+      return this.deA.get(var1);
+   }
 
-    public void ap(UUID uUID) {
-        this.deA.remove(uUID);
-    }
+   public void ap(UUID var1) {
+      this.deA.remove(var1);
+   }
 }
-

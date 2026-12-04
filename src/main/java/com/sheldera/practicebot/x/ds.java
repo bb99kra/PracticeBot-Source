@@ -1,45 +1,42 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
 
 import java.util.Arrays;
 
 public class ds {
-    private long[] r;
-    private long[] u;
-    private Object value;
+   private long[] r;
+   private long[] u;
+   private Object value;
 
-    public ds(long[] lArray, long[] lArray2, Object object) {
-        this.r = lArray;
-        this.u = lArray2;
-        this.value = object;
-    }
+   public ds(long[] var1, long[] var2, Object var3) {
+      this.r = var1;
+      this.u = var2;
+      this.value = var3;
+   }
 
-    public long[] ae() {
-        return this.r;
-    }
+   public long[] ae() {
+      return this.r;
+   }
 
-    public long[] af() {
-        return this.u;
-    }
+   public long[] af() {
+      return this.u;
+   }
 
-    public Object ag() {
-        return this.value;
-    }
+   public Object ag() {
+      return this.value;
+   }
 
-    public void a(long[] lArray, long[] lArray2, Object object) {
-        this.r = lArray;
-        this.u = lArray2;
-        this.value = object;
-    }
+   public void a(long[] var1, long[] var2, Object var3) {
+      this.r = var1;
+      this.u = var2;
+      this.value = var3;
+   }
 
-    public String toString() {
-        return (this.u == null ? null : Arrays.toString(this.u)) + "->" + this.value;
-    }
+   @Override
+   public String toString() {
+      return (this.u == null ? null : Arrays.toString(this.u)) + "->" + this.value;
+   }
 
-    public void c(Object object) {
-        this.value = object;
-    }
+   public void c(Object var1) {
+      this.value = var1;
+   }
 }
-

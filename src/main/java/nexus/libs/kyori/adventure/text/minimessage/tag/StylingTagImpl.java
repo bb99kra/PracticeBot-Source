@@ -1,10 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.NotNull
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.kyori.adventure.text.minimessage.tag;
 
 import java.util.Arrays;
@@ -12,46 +5,43 @@ import java.util.stream.Stream;
 import nexus.libs.kyori.adventure.text.Component;
 import nexus.libs.kyori.adventure.text.format.Style;
 import nexus.libs.kyori.adventure.text.format.StyleBuilderApplicable;
-import nexus.libs.kyori.adventure.text.minimessage.tag.AbstractTag;
-import nexus.libs.kyori.adventure.text.minimessage.tag.Inserting;
 import nexus.libs.kyori.examination.ExaminableProperty;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-final class StylingTagImpl
-extends AbstractTag
-implements Inserting {
-    private final StyleBuilderApplicable[] styles;
+final class StylingTagImpl extends AbstractTag implements Inserting {
+   private final StyleBuilderApplicable[] styles;
 
-    StylingTagImpl(StyleBuilderApplicable[] styleBuilderApplicableArray) {
-        this.styles = styleBuilderApplicableArray;
-    }
+   StylingTagImpl(StyleBuilderApplicable[] var1) {
+      this.styles = var1;
+   }
 
-    @Override
-    @NotNull
-    public Component value() {
-        return Component.text("", Style.style(this.styles));
-    }
+   @NotNull
+   @Override
+   public Component value() {
+      return Component.text("", Style.style(this.styles));
+   }
 
-    public int hashCode() {
-        return 31 + Arrays.hashCode(this.styles);
-    }
+   @Override
+   public int hashCode() {
+      return 31 + Arrays.hashCode((Object[])this.styles);
+   }
 
-    public boolean equals(@Nullable Object object) {
-        if (this == object) {
-            return true;
-        }
-        if (!(object instanceof StylingTagImpl)) {
-            return false;
-        }
-        StylingTagImpl stylingTagImpl = (StylingTagImpl)object;
-        return Arrays.equals(this.styles, stylingTagImpl.styles);
-    }
+   @Override
+   public boolean equals(@Nullable Object var1) {
+      if (this == var1) {
+         return true;
+      } else if (!(var1 instanceof StylingTagImpl)) {
+         return false;
+      } else {
+         StylingTagImpl var2 = (StylingTagImpl)var1;
+         return Arrays.equals((Object[])this.styles, (Object[])var2.styles);
+      }
+   }
 
-    @Override
-    @NotNull
-    public Stream<? extends ExaminableProperty> examinableProperties() {
-        return Stream.of(ExaminableProperty.of("styles", this.styles));
-    }
+   @NotNull
+   @Override
+   public Stream<? extends ExaminableProperty> examinableProperties() {
+      return Stream.of(ExaminableProperty.of("styles", this.styles));
+   }
 }
-

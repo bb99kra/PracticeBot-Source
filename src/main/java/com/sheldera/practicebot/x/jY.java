@@ -1,22 +1,9 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.google.common.base.Joiner
- *  org.bukkit.ChatColor
- *  org.bukkit.command.CommandSender
- *  org.bukkit.conversations.ConversationContext
- *  org.bukkit.conversations.Prompt
- *  org.bukkit.conversations.StringPrompt
- *  org.bukkit.entity.Player
- */
 package com.sheldera.practicebot.x;
 
 import com.google.common.base.Joiner;
 import com.sheldera.nexusnpc.api.util.Messaging;
 import com.sheldera.nexusnpc.api.util.SpigotUtil;
 import com.sheldera.nexusnpc.core.trait.text.Text;
-import com.sheldera.practicebot.x.nL;
 import java.time.DateTimeException;
 import java.time.Duration;
 import java.util.Arrays;
@@ -27,177 +14,122 @@ import org.bukkit.conversations.Prompt;
 import org.bukkit.conversations.StringPrompt;
 import org.bukkit.entity.Player;
 
-public class jY
-extends StringPrompt {
-    private final Text btY;
-    private static final /* synthetic */ String btZ;
-    private static final /* synthetic */ String bua;
-    private static final /* synthetic */ String bub;
-    private static final /* synthetic */ String buc;
-    private static final /* synthetic */ String bud;
-    private static final /* synthetic */ String bue;
-    private static final /* synthetic */ String buf;
-    private static final /* synthetic */ String bug;
-    private static final /* synthetic */ String buh;
-    private static final /* synthetic */ String bui;
-    private static final /* synthetic */ String buj;
-    private static final /* synthetic */ String buk;
-    private static final /* synthetic */ String bul;
-    private static final /* synthetic */ String bum;
-    private static final /* synthetic */ String bun;
-    private static final /* synthetic */ String buo;
-    private static final /* synthetic */ String bup;
-    private static final /* synthetic */ String buq;
-    private static final /* synthetic */ String bur;
-    private static final /* synthetic */ String bus;
-    private static final /* synthetic */ String but;
-    private static final /* synthetic */ String buu;
-    private static final /* synthetic */ String buv;
-    private static final /* synthetic */ String buw;
-    private static final /* synthetic */ String bux;
-    private static final /* synthetic */ String buy;
-    private static final /* synthetic */ String buz;
-    private static final /* synthetic */ String buA;
-    private static final /* synthetic */ String buB;
-    private static final /* synthetic */ String buC;
+public class jY extends StringPrompt {
+   private final Text btY;
 
-    public jY(Text text) {
-        this.btY = text;
-    }
+   public jY(Text var1) {
+      this.btY = var1;
+   }
 
-    public Prompt acceptInput(ConversationContext conversationContext, String string) {
-        String[] stringArray = ChatColor.stripColor((String)string.trim()).split(btZ);
-        String string2 = stringArray[0];
-        CommandSender commandSender = (CommandSender)conversationContext.getForWhom();
-        Messaging.a(commandSender, this.getPromptText(conversationContext));
-        if (string2.equalsIgnoreCase(bua)) {
-            this.btY.add(Joiner.on((char)' ').join((Object[])Arrays.copyOfRange(stringArray, 1, stringArray.length)));
-            return this;
-        }
-        if (string2.equalsIgnoreCase(bub)) {
-            if (stringArray.length < 2) {
-                Messaging.a(commandSender, buc, bud);
+   @Override
+   public Prompt acceptInput(ConversationContext var1, String var2) {
+      String[] var3 = ChatColor.stripColor(var2.trim()).split(btZ);
+      String var4 = var3[0];
+      CommandSender var5 = (CommandSender)var1.getForWhom();
+      Messaging.a(var5, this.getPromptText(var1));
+      if (var4.equalsIgnoreCase(bua)) {
+         this.btY.add(Joiner.on(' ').join(Arrays.copyOfRange(var3, 1, var3.length)));
+         return this;
+      } else {
+         if (var4.equalsIgnoreCase(bub)) {
+            if (var3.length < 2) {
+               Messaging.a(var5, buc, bud);
             } else {
-                int n2 = Integer.parseInt(stringArray[1]);
-                if (!this.btY.hasIndex(n2)) {
-                    Messaging.a(commandSender, buc, n2);
-                } else {
-                    this.btY.edit(n2, Joiner.on((char)' ').join((Object[])Arrays.copyOfRange(stringArray, 2, stringArray.length)));
-                }
+               int var6 = Integer.parseInt(var3[1]);
+               if (!this.btY.hasIndex(var6)) {
+                  Messaging.a(var5, buc, var6);
+               } else {
+                  this.btY.edit(var6, Joiner.on(' ').join(Arrays.copyOfRange(var3, 2, var3.length)));
+               }
             }
-        } else if (string2.equalsIgnoreCase(bue)) {
-            int n3 = Integer.parseInt(stringArray[1]);
-            if (!this.btY.hasIndex(n3)) {
-                Messaging.a(commandSender, buc, new Object[0]);
+         } else if (var4.equalsIgnoreCase(bue)) {
+            int var13 = Integer.parseInt(var3[1]);
+            if (!this.btY.hasIndex(var13)) {
+               Messaging.a(var5, buc);
             } else {
-                this.btY.remove(n3);
+               this.btY.remove(var13);
             }
-        } else if (string2.equalsIgnoreCase(buf)) {
+         } else if (var4.equalsIgnoreCase(buf)) {
             try {
-                int n4 = Integer.parseInt(stringArray[1]);
-                if (!this.btY.hasPage(n4)) {
-                    Messaging.a(commandSender, bug, new Object[0]);
-                }
-                conversationContext.setSessionData((Object)buf, (Object)n4);
+               int var14 = Integer.parseInt(var3[1]);
+               if (!this.btY.hasPage(var14)) {
+                  Messaging.a(var5, bug);
+               }
+
+               var1.setSessionData(buf, var14);
+            } catch (NumberFormatException var12) {
+               Messaging.a(var5, bug);
             }
-            catch (NumberFormatException numberFormatException) {
-                Messaging.a(commandSender, bug, new Object[0]);
-            }
-        } else if (string2.equalsIgnoreCase(buh)) {
+         } else if (var4.equalsIgnoreCase(buh)) {
             try {
-                int n5 = Integer.parseInt(stringArray[1]);
-                this.btY.setDelay(n5);
-                Messaging.b(commandSender, bui, n5);
+               int var15 = Integer.parseInt(var3[1]);
+               this.btY.setDelay(var15);
+               Messaging.b(var5, bui, var15);
+            } catch (NumberFormatException var10) {
+               Messaging.a(var5, buj);
+            } catch (ArrayIndexOutOfBoundsException var11) {
+               Messaging.a(var5, buj);
             }
-            catch (NumberFormatException numberFormatException) {
-                Messaging.a(commandSender, buj, new Object[0]);
-            }
-            catch (ArrayIndexOutOfBoundsException arrayIndexOutOfBoundsException) {
-                Messaging.a(commandSender, buj, new Object[0]);
-            }
-        } else if (string2.equalsIgnoreCase(buk)) {
+         } else if (var4.equalsIgnoreCase(buk)) {
             this.btY.toggleRandomTalker();
-        } else if (string.trim().equalsIgnoreCase(bul)) {
+         } else if (var2.trim().equalsIgnoreCase(bul)) {
             this.btY.toggleSendTextToChat();
-        } else if (string.trim().equalsIgnoreCase(bum)) {
+         } else if (var2.trim().equalsIgnoreCase(bum)) {
             this.btY.toggleRealisticLooking();
-        } else if (string.trim().equalsIgnoreCase(bun)) {
+         } else if (var2.trim().equalsIgnoreCase(bun)) {
             this.btY.toggleSpeechBubbles();
-        } else if (string.trim().startsWith(buo)) {
+         } else if (var2.trim().startsWith(buo)) {
             try {
-                Duration duration = SpigotUtil.a(string.replace(buo, "").trim(), null);
-                this.btY.setSpeechBubbleDuration(duration);
-                Messaging.a(commandSender, bup, duration);
+               Duration var16 = SpigotUtil.a(var2.replace(buo, "").trim(), null);
+               this.btY.setSpeechBubbleDuration(var16);
+               Messaging.a(var5, bup, var16);
+            } catch (DateTimeException var9) {
+               Messaging.a(var5, buq);
             }
-            catch (DateTimeException dateTimeException) {
-                Messaging.a(commandSender, buq, new Object[0]);
-            }
-        } else if (string2.equalsIgnoreCase(bur) || string.trim().equalsIgnoreCase(bus)) {
+         } else if (var4.equalsIgnoreCase(bur) || var2.trim().equalsIgnoreCase(bus)) {
             this.btY.toggleTalkClose();
-        } else if (string2.equalsIgnoreCase(but)) {
+         } else if (var4.equalsIgnoreCase(but)) {
             try {
-                double d2 = Math.max(0.0, Double.parseDouble(stringArray[1]));
-                this.btY.setRange(d2);
-                Messaging.b(commandSender, buu, d2);
+               double var17 = Math.max(0.0, Double.parseDouble(var3[1]));
+               this.btY.setRange(var17);
+               Messaging.b(var5, buu, var17);
+            } catch (ArrayIndexOutOfBoundsException | NumberFormatException var8) {
+               Messaging.a(var5, buv);
             }
-            catch (ArrayIndexOutOfBoundsException | NumberFormatException runtimeException) {
-                Messaging.a(commandSender, buv, new Object[0]);
-            }
-        } else if (string2.equalsIgnoreCase(buw)) {
-            if (stringArray.length > 1) {
-                this.btY.setItemInHandPattern(stringArray[1]);
-                Messaging.b(commandSender, bux, stringArray[1]);
+         } else if (var4.equalsIgnoreCase(buw)) {
+            if (var3.length > 1) {
+               this.btY.setItemInHandPattern(var3[1]);
+               Messaging.b(var5, bux, var3[1]);
             } else {
-                Messaging.a(commandSender, buy, new Object[0]);
+               Messaging.a(var5, buy);
             }
-        } else {
-            Messaging.a(commandSender, buz, new Object[0]);
-        }
-        return this;
-    }
+         } else {
+            Messaging.a(var5, buz);
+         }
 
-    private String ar(boolean bl2) {
-        return (bl2 ? buA : buB).toString();
-    }
+         return this;
+      }
+   }
 
-    public String getPromptText(ConversationContext conversationContext) {
-        Messaging.a((CommandSender)((Player)conversationContext.getForWhom()), Messaging.c(buC, this.ar(this.btY.shouldTalkClose()), this.ar(this.btY.isRandomTalker()), this.ar(this.btY.useSpeechBubbles()), this.ar(this.btY.useRealisticLooking()), this.ar(this.btY.sendTextToChat())));
-        int n2 = conversationContext.getSessionData((Object)buf) == null ? 1 : (Integer)conversationContext.getSessionData((Object)buf);
-        this.btY.sendPage((CommandSender)((Player)conversationContext.getForWhom()), n2);
-        return "";
-    }
+   private String ar(boolean var1) {
+      return (var1 ? buA : buB).toString();
+   }
 
-    static {
-        btZ = nL.h("NQ==", -637831703);
-        bua = nL.h("jyYn", -1027314988);
-        bub = nL.h("eG8UUQ==", 2026027772);
-        buc = nL.h("3lWY0rGVV9eqF/mvCMYSkfIKFLAzgFBdnebGGEmegcEtK1M=", 1311390490);
-        bud = nL.h("MwdsUNhC9TeYvMCnBg==", -1119455792);
-        bue = nL.h("BjsKm5Yc", 1857733336);
-        buf = nL.h("czhrYA==", 482970239);
-        bug = nL.h("lzVX3Kru4vc0VzqNuX2HzAXvXYc7uTuh7MMOclvqU3fwJg==", -1694878713);
-        buh = nL.h("8kHZ36o=", -1623605034);
-        bui = nL.h("WW5ppzRRPo7Fdv+ezNuJ7w9C7T5qOYf9EN6vPtmiLA==", 921452367);
-        buj = nL.h("eV5AV1S/4oByvhUoRmJAVHarNX0GJMCoA3/qiHfTd9HVM8k=", 1721959264);
-        buk = nL.h("k6Kyb22c", -2102364362);
-        bul = nL.h("pRPitr1grJdKQ5qsxjBX/gU=", -511849167);
-        bum = nL.h("NRo5ZTXNW5IG3ojWV0FXTKA=", -350865351);
-        bun = nL.h("SYjf/V4f/f5JeRqajRg=", 534064560);
-        buo = nL.h("1nEXrwBxlzxsvmg9CwyORHc314Bw5vA=", -272322929);
-        bup = nL.h("FBUpAfd9B7T3nod413Rdg3Qv7La5Aa6ToJt3Dh7euRv86ebEawlWKKq2dugOC6NyakH+uDZl", -513598571);
-        buq = nL.h("PV+e8RtN5K1M0vLolT4htMRRT25X7nNc8pifgbWWo2I0pjCgfU8rZop+L0yRWUqByC4HDQniQb9B7A==", -568456112);
-        bur = nL.h("WugkWtM=", 1365309188);
-        bus = nL.h("CqnBA333HZjbkw==", -1518161938);
-        but = nL.h("GYPXyLA=", -191245401);
-        buu = nL.h("jGCgyjQ8ME2X9YBiGRHZrv2vq7cxmvvQt+58gLjDjg==", 621303109);
-        buv = nL.h("/fgH9A5jABbC2qUtU4Hw9WpSzV9Q3p7aTufiDib/4o1LIGA=", 2136042220);
-        buw = nL.h("rYj5pg==", -257916713);
-        bux = nL.h("qHjmCCQvj8xHPvzxcI11PowZ7gJh4AH0rJ4s0cGV/0Uc/5U=", -2002575227);
-        buy = nL.h("KJXSWNarBS4szyc5YCjRnicL7zl2fzKy+YtQZWASISJVsDVIqM5pOsmqIJ9D0A==", -981438751);
-        buz = nL.h("+ztHrxktHBBw+vulunlnx6GOxRTA0Lx8k1djWCbJ/CHSrhTNvCnG", 864309680);
-        buA = nL.h("GcEWB3oY7Q==", -219033954);
-        buB = nL.h("LxVgxxw=", -525028000);
-        buC = nL.h("c4xxAMyQ3ZnyJ4XI9U6CibffMwYRFaTz0n5tzCSVrNRVRA==", 451330057);
-    }
+   @Override
+   public String getPromptText(ConversationContext var1) {
+      Messaging.a(
+         (Player)var1.getForWhom(),
+         Messaging.c(
+            buC,
+            this.ar(this.btY.shouldTalkClose()),
+            this.ar(this.btY.isRandomTalker()),
+            this.ar(this.btY.useSpeechBubbles()),
+            this.ar(this.btY.useRealisticLooking()),
+            this.ar(this.btY.sendTextToChat())
+         )
+      );
+      int var2 = var1.getSessionData(buf) == null ? 1 : (Integer)var1.getSessionData(buf);
+      this.btY.sendPage((Player)var1.getForWhom(), var2);
+      return "";
+   }
 }
-

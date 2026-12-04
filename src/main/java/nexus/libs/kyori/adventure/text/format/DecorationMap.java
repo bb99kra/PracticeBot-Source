@@ -1,10 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.NotNull
- *  org.jetbrains.annotations.Unmodifiable
- */
 package nexus.libs.kyori.adventure.text.format;
 
 import java.util.AbstractMap;
@@ -13,165 +6,139 @@ import java.util.Collection;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
+import java.util.Map.Entry;
 import java.util.stream.Stream;
-import nexus.libs.kyori.adventure.text.format.DecorationMap$EntrySet;
-import nexus.libs.kyori.adventure.text.format.DecorationMap$KeySet;
-import nexus.libs.kyori.adventure.text.format.DecorationMap$Values;
-import nexus.libs.kyori.adventure.text.format.TextDecoration;
-import nexus.libs.kyori.adventure.text.format.TextDecoration$State;
 import nexus.libs.kyori.examination.Examinable;
 import nexus.libs.kyori.examination.ExaminableProperty;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Unmodifiable;
 
 @Unmodifiable
-final class DecorationMap
-extends AbstractMap<TextDecoration, TextDecoration$State>
-implements Examinable {
-    static final TextDecoration[] DECORATIONS = TextDecoration.values();
-    private static final TextDecoration$State[] STATES = TextDecoration$State.values();
-    private static final int MAP_SIZE = DECORATIONS.length;
-    private static final TextDecoration$State[] EMPTY_STATE_ARRAY = new TextDecoration$State[0];
-    static final DecorationMap EMPTY = new DecorationMap(0);
-    private static final DecorationMap$KeySet KEY_SET = new DecorationMap$KeySet();
-    private final int bitSet;
-    private volatile DecorationMap$EntrySet entrySet = null;
-    private volatile DecorationMap$Values values = null;
+final class DecorationMap extends AbstractMap<TextDecoration, TextDecoration$State> implements Examinable {
+   static final TextDecoration[] DECORATIONS = TextDecoration.values();
+   private static final TextDecoration$State[] STATES = TextDecoration$State.values();
+   private static final int MAP_SIZE = DECORATIONS.length;
+   private static final TextDecoration$State[] EMPTY_STATE_ARRAY = new TextDecoration$State[0];
+   static final DecorationMap EMPTY = new DecorationMap(0);
+   private static final DecorationMap$KeySet KEY_SET = new DecorationMap$KeySet();
+   private final int bitSet;
+   private volatile DecorationMap$EntrySet entrySet = null;
+   private volatile DecorationMap$Values values = null;
 
-    static DecorationMap fromMap(Map<TextDecoration, TextDecoration$State> map) {
-        if (map instanceof DecorationMap) {
-            return (DecorationMap)map;
-        }
-        int n2 = 0;
-        for (TextDecoration textDecoration : DECORATIONS) {
-            n2 |= map.getOrDefault(textDecoration, TextDecoration$State.NOT_SET).ordinal() * DecorationMap.offset(textDecoration);
-        }
-        return DecorationMap.withBitSet(n2);
-    }
+   static DecorationMap fromMap(Map<TextDecoration, TextDecoration$State> var0) {
+      if (var0 instanceof DecorationMap) {
+         return (DecorationMap)var0;
+      } else {
+         int var1 = 0;
 
-    static DecorationMap merge(Map<TextDecoration, TextDecoration$State> map, Map<TextDecoration, TextDecoration$State> map2) {
-        int n2 = 0;
-        for (TextDecoration textDecoration : DECORATIONS) {
-            n2 |= map.getOrDefault(textDecoration, map2.getOrDefault(textDecoration, TextDecoration$State.NOT_SET)).ordinal() * DecorationMap.offset(textDecoration);
-        }
-        return DecorationMap.withBitSet(n2);
-    }
+         for (TextDecoration var5 : DECORATIONS) {
+            var1 |= var0.getOrDefault(var5, TextDecoration$State.NOT_SET).ordinal() * offset(var5);
+         }
 
-    private static DecorationMap withBitSet(int n2) {
-        return n2 == 0 ? EMPTY : new DecorationMap(n2);
-    }
+         return withBitSet(var1);
+      }
+   }
 
-    private static int offset(TextDecoration textDecoration) {
-        return 1 << textDecoration.ordinal() * 2;
-    }
+   static DecorationMap merge(Map<TextDecoration, TextDecoration$State> var0, Map<TextDecoration, TextDecoration$State> var1) {
+      int var2 = 0;
 
-    private DecorationMap(int n2) {
-        this.bitSet = n2;
-    }
+      for (TextDecoration var6 : DECORATIONS) {
+         var2 |= var0.getOrDefault(var6, var1.getOrDefault(var6, TextDecoration$State.NOT_SET)).ordinal() * offset(var6);
+      }
 
-    @NotNull
-    public DecorationMap with(@NotNull TextDecoration textDecoration, TextDecoration$State textDecoration$State) {
-        Objects.requireNonNull(textDecoration$State, "state");
-        Objects.requireNonNull(textDecoration, "decoration");
-        int n2 = DecorationMap.offset(textDecoration);
-        return DecorationMap.withBitSet(this.bitSet & ~(3 * n2) | textDecoration$State.ordinal() * n2);
-    }
+      return withBitSet(var2);
+   }
 
-    @Override
-    @NotNull
-    public Stream<? extends ExaminableProperty> examinableProperties() {
-        return Arrays.stream(DECORATIONS).map(textDecoration -> ExaminableProperty.of(textDecoration.toString(), (Object)this.get(textDecoration)));
-    }
+   private static DecorationMap withBitSet(int var0) {
+      return var0 == 0 ? EMPTY : new DecorationMap(var0);
+   }
 
-    @Override
-    public TextDecoration$State get(Object object) {
-        if (object instanceof TextDecoration) {
-            return STATES[this.bitSet >> ((TextDecoration)object).ordinal() * 2 & 3];
-        }
-        return null;
-    }
+   private static int offset(TextDecoration var0) {
+      return 1 << var0.ordinal() * 2;
+   }
 
-    @Override
-    public boolean containsKey(Object object) {
-        return object instanceof TextDecoration;
-    }
+   private DecorationMap(int var1) {
+      this.bitSet = var1;
+   }
 
-    @Override
-    public int size() {
-        return MAP_SIZE;
-    }
+   @NotNull
+   public DecorationMap with(@NotNull TextDecoration var1, TextDecoration$State var2) {
+      Objects.requireNonNull(var2, "state");
+      Objects.requireNonNull(var1, "decoration");
+      int var3 = offset(var1);
+      return withBitSet(this.bitSet & ~(3 * var3) | var2.ordinal() * var3);
+   }
 
-    @Override
-    public boolean isEmpty() {
-        return false;
-    }
+   @NotNull
+   @Override
+   public Stream<? extends ExaminableProperty> examinableProperties() {
+      return Arrays.stream(DECORATIONS).map(var1 -> ExaminableProperty.of(var1.toString(), this.get(var1)));
+   }
 
-    /*
-     * WARNING - Removed try catching itself - possible behaviour change.
-     */
-    @Override
-    @NotNull
-    public Set<Map.Entry<TextDecoration, TextDecoration$State>> entrySet() {
-        if (this.entrySet == null) {
-            DecorationMap decorationMap = this;
-            synchronized (decorationMap) {
-                if (this.entrySet == null) {
-                    this.entrySet = new DecorationMap$EntrySet(this);
-                }
+   public TextDecoration$State get(Object var1) {
+      return var1 instanceof TextDecoration ? STATES[this.bitSet >> ((TextDecoration)var1).ordinal() * 2 & 3] : null;
+   }
+
+   @Override
+   public boolean containsKey(Object var1) {
+      return var1 instanceof TextDecoration;
+   }
+
+   @Override
+   public int size() {
+      return MAP_SIZE;
+   }
+
+   @Override
+   public boolean isEmpty() {
+      return false;
+   }
+
+   @NotNull
+   @Override
+   public Set<Entry<TextDecoration, TextDecoration$State>> entrySet() {
+      if (this.entrySet == null) {
+         synchronized (this) {
+            if (this.entrySet == null) {
+               this.entrySet = new DecorationMap$EntrySet(this);
             }
-        }
-        return this.entrySet;
-    }
+         }
+      }
 
-    @Override
-    @NotNull
-    public Set<TextDecoration> keySet() {
-        return KEY_SET;
-    }
+      return this.entrySet;
+   }
 
-    /*
-     * WARNING - Removed try catching itself - possible behaviour change.
-     */
-    @Override
-    @NotNull
-    public Collection<TextDecoration$State> values() {
-        if (this.values == null) {
-            DecorationMap decorationMap = this;
-            synchronized (decorationMap) {
-                if (this.values == null) {
-                    this.values = new DecorationMap$Values(this);
-                }
+   @NotNull
+   @Override
+   public Set<TextDecoration> keySet() {
+      return KEY_SET;
+   }
+
+   @NotNull
+   @Override
+   public Collection<TextDecoration$State> values() {
+      if (this.values == null) {
+         synchronized (this) {
+            if (this.values == null) {
+               this.values = new DecorationMap$Values(this);
             }
-        }
-        return this.values;
-    }
+         }
+      }
 
-    @Override
-    public boolean equals(Object object) {
-        if (object == this) {
-            return true;
-        }
-        if (object == null || object.getClass() != DecorationMap.class) {
-            return false;
-        }
-        return this.bitSet == ((DecorationMap)object).bitSet;
-    }
+      return this.values;
+   }
 
-    @Override
-    public int hashCode() {
-        return this.bitSet;
-    }
+   @Override
+   public boolean equals(Object var1) {
+      if (var1 == this) {
+         return true;
+      } else {
+         return var1 != null && var1.getClass() == DecorationMap.class ? this.bitSet == ((DecorationMap)var1).bitSet : false;
+      }
+   }
 
-    static /* synthetic */ DecorationMap$KeySet access$000() {
-        return KEY_SET;
-    }
-
-    static /* synthetic */ int access$100() {
-        return MAP_SIZE;
-    }
-
-    static /* synthetic */ TextDecoration$State[] access$200() {
-        return EMPTY_STATE_ARRAY;
-    }
+   @Override
+   public int hashCode() {
+      return this.bitSet;
+   }
 }
-

@@ -1,33 +1,25 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.Location
- */
 package com.sheldera.practicebot.api.spawn;
 
-import com.sheldera.practicebot.api.spawn.BotSpawnRequest;
 import java.util.Objects;
 import java.util.UUID;
 import org.bukkit.Location;
 
 public final class BotSpawnRequest$Builder {
-    final String templateKey;
-    final Location spawnLocation;
-    UUID targetEntityUuid;
+   final String templateKey;
+   final Location spawnLocation;
+   UUID targetEntityUuid;
 
-    BotSpawnRequest$Builder(String string, Location location) {
-        this.templateKey = Objects.requireNonNull(string, "templateKey");
-        this.spawnLocation = Objects.requireNonNull(location, "spawnLocation");
-    }
+   BotSpawnRequest$Builder(String var1, Location var2) {
+      this.templateKey = Objects.requireNonNull(var1, "templateKey");
+      this.spawnLocation = Objects.requireNonNull(var2, "spawnLocation");
+   }
 
-    public BotSpawnRequest$Builder targetEntityUuid(UUID uUID) {
-        this.targetEntityUuid = uUID;
-        return this;
-    }
+   public BotSpawnRequest$Builder targetEntityUuid(UUID var1) {
+      this.targetEntityUuid = var1;
+      return this;
+   }
 
-    public BotSpawnRequest build() {
-        return new BotSpawnRequest(this);
-    }
+   public BotSpawnRequest build() {
+      return new BotSpawnRequest(this);
+   }
 }
-

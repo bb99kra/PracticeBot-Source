@@ -1,41 +1,26 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
 
-import com.sheldera.practicebot.x.E;
-import com.sheldera.practicebot.x.aq;
-import com.sheldera.practicebot.x.cz;
-
 public class cD {
-    private static final cz<?>[] kO = E.a(cz.class, aq.h1);
-    private static int eB;
-    private static int fB;
+   private static final cz<?>[] kO = E.a(cz.class, aq.h1);
+   private static int eB;
+   private static int fB = 0;
 
-    private cD() {
-    }
+   private cD() {
+   }
 
-    static synchronized cz<?> dD() {
-        ++fB;
-        if (eB == 0) {
-            return cz.dA();
-        }
-        return kO[--eB];
-    }
+   static synchronized cz<?> dD() {
+      fB++;
+      return eB == 0 ? cz.dA() : kO[--eB];
+   }
 
-    public static synchronized void b(cz<?> cz2) {
-        --fB;
-        if (eB < kO.length) {
-            cD.kO[cD.eB++] = cz2;
-        }
-    }
+   public static synchronized void b(cz<?> var0) {
+      fB--;
+      if (eB < kO.length) {
+         kO[eB++] = var0;
+      }
+   }
 
-    public static int ce() {
-        return fB;
-    }
-
-    static {
-        fB = 0;
-    }
+   public static int ce() {
+      return fB;
+   }
 }
-

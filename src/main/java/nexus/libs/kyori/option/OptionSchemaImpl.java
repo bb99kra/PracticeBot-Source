@@ -1,6 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package nexus.libs.kyori.option;
 
 import java.util.Collections;
@@ -9,55 +6,47 @@ import java.util.IdentityHashMap;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
-import nexus.libs.kyori.option.Option;
-import nexus.libs.kyori.option.OptionSchema;
-import nexus.libs.kyori.option.OptionState;
-import nexus.libs.kyori.option.OptionState$Builder;
-import nexus.libs.kyori.option.OptionState$VersionedBuilder;
-import nexus.libs.kyori.option.OptionStateImpl;
-import nexus.libs.kyori.option.OptionStateImpl$BuilderImpl;
-import nexus.libs.kyori.option.OptionStateImpl$VersionedBuilderImpl;
 
-final class OptionSchemaImpl
-implements OptionSchema {
-    final OptionState emptyState;
-    final ConcurrentMap<String, Option<?>> options = new ConcurrentHashMap();
+final class OptionSchemaImpl implements OptionSchema {
+   final OptionState emptyState;
+   final ConcurrentMap<String, Option<?>> options = new ConcurrentHashMap<>();
 
-    OptionSchemaImpl(OptionSchemaImpl optionSchemaImpl) {
-        if (optionSchemaImpl != null) {
-            this.options.putAll(optionSchemaImpl.options);
-        }
-        this.emptyState = new OptionStateImpl(this, new IdentityHashMap());
-    }
+   OptionSchemaImpl(OptionSchemaImpl var1) {
+      if (var1 != null) {
+         this.options.putAll(var1.options);
+      }
 
-    @Override
-    public Set<Option<?>> knownOptions() {
-        return Collections.unmodifiableSet(new HashSet(this.options.values()));
-    }
+      this.emptyState = new OptionStateImpl(this, new IdentityHashMap<>());
+   }
 
-    @Override
-    public boolean has(Option<?> option) {
-        Option option2 = (Option)this.options.get(option.id());
-        return option2 != null && option2.equals(option);
-    }
+   @Override
+   public Set<Option<?>> knownOptions() {
+      return Collections.unmodifiableSet(new HashSet<>(this.options.values()));
+   }
 
-    @Override
-    public OptionState$Builder stateBuilder() {
-        return new OptionStateImpl$BuilderImpl(this);
-    }
+   @Override
+   public boolean has(Option<?> var1) {
+      Option var2 = this.options.get(var1.id());
+      return var2 != null && var2.equals(var1);
+   }
 
-    @Override
-    public OptionState$VersionedBuilder versionedStateBuilder() {
-        return new OptionStateImpl$VersionedBuilderImpl(this);
-    }
+   @Override
+   public OptionState$Builder stateBuilder() {
+      return new OptionStateImpl$BuilderImpl(this);
+   }
 
-    @Override
-    public OptionState emptyState() {
-        return this.emptyState;
-    }
+   @Override
+   public OptionState$VersionedBuilder versionedStateBuilder() {
+      return new OptionStateImpl$VersionedBuilderImpl(this);
+   }
 
-    public String toString() {
-        return "OptionSchemaImpl{options=" + this.options + '}';
-    }
+   @Override
+   public OptionState emptyState() {
+      return this.emptyState;
+   }
+
+   @Override
+   public String toString() {
+      return "OptionSchemaImpl{options=" + this.options + '}';
+   }
 }
-

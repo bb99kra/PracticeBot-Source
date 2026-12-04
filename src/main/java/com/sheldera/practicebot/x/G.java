@@ -1,139 +1,134 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
 
-import com.sheldera.practicebot.x.H;
-import com.sheldera.practicebot.x.aq;
 import java.io.ObjectInput;
 import java.io.ObjectOutput;
 
 public class G {
-    private static final byte[] dV = new byte[0];
-    private static final H dW = new H(aq.k0, aq.k1);
+   private static final byte[] dV = new byte[0];
+   private static final H dW = new H(aq.k0, aq.k1);
 
-    private G() {
-    }
+   private G() {
+   }
 
-    private static int s(int n2) {
-        return n2 + 7 & 0xFFFFFFF8;
-    }
+   private static int s(int var0) {
+      return var0 + 7 & -8;
+   }
 
-    public static byte[] ao(int n2) {
-        return dW.ap(G.s(n2));
-    }
+   public static byte[] ao(int var0) {
+      return dW.ap(s(var0));
+   }
 
-    public static byte[] a(byte[] byArray, byte[] byArray2) {
-        if (byArray != null) {
-            dW.c(byArray);
-        }
-        return byArray2;
-    }
+   public static byte[] a(byte[] var0, byte[] var1) {
+      if (var0 != null) {
+         dW.c(var0);
+      }
 
-    public static byte[] b(byte[] byArray) {
-        byte[] byArray2 = G.ao(byArray.length);
-        G.f(byArray, 0, byArray2, 0, byArray.length);
-        return byArray2;
-    }
+      return var1;
+   }
 
-    public static byte[] d(byte[] byArray, int n2, int n3) {
-        byte[] byArray2 = byArray;
-        if (n3 > byArray.length) {
-            byArray2 = G.ao(n3);
-            G.d(byArray, 0, byArray2, 0, n2);
-        }
-        G.d(byArray, n2, byArray2, n2 + 1, n3 - 1 - n2);
-        return byArray2;
-    }
+   public static byte[] b(byte[] var0) {
+      byte[] var1 = ao(var0.length);
+      f(var0, 0, var1, 0, var0.length);
+      return var1;
+   }
 
-    public static byte[] e(byte[] byArray, int n2, int n3) {
-        int n4 = G.s(n3);
-        byte[] byArray2 = byArray;
-        if (n4 < byArray.length) {
-            byArray2 = dW.ap(n4);
-            G.c(byArray, 0, byArray2, 0, n2);
-        }
-        if (n2 < byArray.length - 1) {
-            G.c(byArray, n2 + 1, byArray2, n2, n3 - n2);
-        }
-        return byArray2;
-    }
+   public static byte[] d(byte[] var0, int var1, int var2) {
+      byte[] var3 = var0;
+      if (var2 > var0.length) {
+         var3 = ao(var2);
+         d(var0, 0, var3, 0, var1);
+      }
 
-    private static void c(byte[] byArray, int n2, byte[] byArray2, int n3, int n4) {
-        if (n4 >= 7) {
-            System.arraycopy(byArray, n2, byArray2, n3, n4);
-        } else {
-            for (int i2 = 0; i2 < n4; ++i2) {
-                byArray2[n3 + i2] = byArray[n2 + i2];
-            }
-        }
-    }
+      d(var0, var1, var3, var1 + 1, var2 - 1 - var1);
+      return var3;
+   }
 
-    private static void d(byte[] byArray, int n2, byte[] byArray2, int n3, int n4) {
-        if (n4 >= 7) {
-            System.arraycopy(byArray, n2, byArray2, n3, n4);
-        } else {
-            for (int i2 = n4 - 1; i2 >= 0; --i2) {
-                byArray2[n3 + i2] = byArray[n2 + i2];
-            }
-        }
-    }
+   public static byte[] e(byte[] var0, int var1, int var2) {
+      int var3 = s(var2);
+      byte[] var4 = var0;
+      if (var3 < var0.length) {
+         var4 = dW.ap(var3);
+         c(var0, 0, var4, 0, var1);
+      }
 
-    public static void a(byte[] byArray, byte[] byArray2, int n2) {
-        G.f(byArray, 0, byArray2, n2, byArray.length);
-    }
+      if (var1 < var0.length - 1) {
+         c(var0, var1 + 1, var4, var1, var2 - var1);
+      }
 
-    public static void e(byte[] byArray, int n2, byte[] byArray2, int n3, int n4) {
-        G.f(byArray, n2, byArray2, n3, n4);
-    }
+      return var4;
+   }
 
-    public static void a(byte[] byArray, int n2, byte[] byArray2) {
-        G.f(byArray, n2, byArray2, 0, byArray2.length);
-    }
+   private static void c(byte[] var0, int var1, byte[] var2, int var3, int var4) {
+      if (var4 >= 7) {
+         System.arraycopy(var0, var1, var2, var3, var4);
+      } else {
+         for (int var5 = 0; var5 < var4; var5++) {
+            var2[var3 + var5] = var0[var1 + var5];
+         }
+      }
+   }
 
-    public static byte[] b(byte[] byArray, byte[] byArray2, int n2) {
-        byte[] byArray3 = G.ao(byArray.length + byArray2.length);
-        G.f(byArray, 0, byArray3, 0, n2);
-        G.f(byArray2, 0, byArray3, n2, byArray2.length);
-        G.f(byArray, n2, byArray3, n2 + byArray2.length, byArray.length - n2);
-        dW.c(byArray);
-        return byArray3;
-    }
+   private static void d(byte[] var0, int var1, byte[] var2, int var3, int var4) {
+      if (var4 >= 7) {
+         System.arraycopy(var0, var1, var2, var3, var4);
+      } else {
+         for (int var5 = var4 - 1; var5 >= 0; var5--) {
+            var2[var3 + var5] = var0[var1 + var5];
+         }
+      }
+   }
 
-    public static byte[] f(byte[] byArray, int n2, int n3) {
-        byte[] byArray2 = G.ao(byArray.length - n3);
-        G.f(byArray, 0, byArray2, 0, n2);
-        G.f(byArray, n2 + n3, byArray2, n2, byArray2.length - n2);
-        dW.c(byArray);
-        return byArray2;
-    }
+   public static void a(byte[] var0, byte[] var1, int var2) {
+      f(var0, 0, var1, var2, var0.length);
+   }
 
-    public static void f(byte[] byArray, int n2, byte[] byArray2, int n3, int n4) {
-        if (n4 < 10) {
-            for (int i2 = 0; i2 < n4; ++i2) {
-                byArray2[n3 + i2] = byArray[n2 + i2];
-            }
-        } else {
-            System.arraycopy(byArray, n2, byArray2, n3, n4);
-        }
-    }
+   public static void e(byte[] var0, int var1, byte[] var2, int var3, int var4) {
+      f(var0, var1, var2, var3, var4);
+   }
 
-    public static void a(byte[] byArray, ObjectOutput objectOutput) {
-        objectOutput.writeInt(byArray.length);
-        for (int i2 = 0; i2 < byArray.length; ++i2) {
-            objectOutput.writeByte(byArray[i2]);
-        }
-    }
+   public static void a(byte[] var0, int var1, byte[] var2) {
+      f(var0, var1, var2, 0, var2.length);
+   }
 
-    public static byte[] b(ObjectInput objectInput) {
-        int n2 = objectInput.readInt();
-        byte[] byArray = dW.ap(n2);
-        objectInput.readFully(byArray);
-        return byArray;
-    }
+   public static byte[] b(byte[] var0, byte[] var1, int var2) {
+      byte[] var3 = ao(var0.length + var1.length);
+      f(var0, 0, var3, 0, var2);
+      f(var1, 0, var3, var2, var1.length);
+      f(var0, var2, var3, var2 + var1.length, var0.length - var2);
+      dW.c(var0);
+      return var3;
+   }
 
-    static /* synthetic */ byte[] aR() {
-        return dV;
-    }
+   public static byte[] f(byte[] var0, int var1, int var2) {
+      byte[] var3 = ao(var0.length - var2);
+      f(var0, 0, var3, 0, var1);
+      f(var0, var1 + var2, var3, var1, var3.length - var1);
+      dW.c(var0);
+      return var3;
+   }
+
+   public static void f(byte[] var0, int var1, byte[] var2, int var3, int var4) {
+      if (var4 < 10) {
+         for (int var5 = 0; var5 < var4; var5++) {
+            var2[var3 + var5] = var0[var1 + var5];
+         }
+      } else {
+         System.arraycopy(var0, var1, var2, var3, var4);
+      }
+   }
+
+   public static void a(byte[] var0, ObjectOutput var1) {
+      var1.writeInt(var0.length);
+
+      for (int var2 = 0; var2 < var0.length; var2++) {
+         var1.writeByte(var0[var2]);
+      }
+   }
+
+   public static byte[] b(ObjectInput var0) {
+      int var1 = var0.readInt();
+      byte[] var2 = dW.ap(var1);
+      var0.readFully(var2);
+      return var2;
+   }
 }
-

@@ -1,150 +1,118 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.sheldera.practicebot.x.ek$com.sheldera.practicebot.x.el
- */
 package com.sheldera.practicebot.x;
 
-import com.sheldera.practicebot.x.ad;
-import com.sheldera.practicebot.x.aq;
-import com.sheldera.practicebot.x.ee;
-import com.sheldera.practicebot.x.ek;
-import com.sheldera.practicebot.x.es;
-import com.sheldera.practicebot.x.t;
-import com.sheldera.practicebot.x.y;
 import java.util.NoSuchElementException;
 
-public final class ek<T>
-implements ad<T> {
-    public static int pm = 0;
-    public static int pn = 0;
-    public static int po = 0;
-    public static int pp = 0;
-    public static int pq = 0;
-    public static int pr = 0;
-    public static long ps = 0L;
-    private final int pt;
-    private final el pu;
-    private final long[] pv;
-    private y fd;
-    private final es<T> pw;
-    private t<T> px;
-    boolean fI = false;
+public final class ek<T> implements ad<T> {
+   public static int pm = 0;
+   public static int pn = 0;
+   public static int po = 0;
+   public static int pp = 0;
+   public static int pq = 0;
+   public static int pr = 0;
+   public static long ps = 0L;
+   private final int pt;
+   private final el<T> pu;
+   private final long[] pv;
+   private y fd;
+   private final es<T> pw;
+   private t<T> px;
+   boolean fI = false;
 
-    public ek(es<T> es2, y y2) {
-        this.pt = es2.bn();
-        this.fd = y2;
-        this.pu = new com.sheldera.practicebot.x.el(this);
-        this.pv = new long[this.pt];
-        this.pw = es2;
-    }
+   public ek(es<T> var1, y var2) {
+      this.pt = var1.bn();
+      this.fd = var2;
+      this.pu = new el(this);
+      this.pv = new long[this.pt];
+      this.pw = var1;
+   }
 
-    public ek<T> fA() {
-        com.sheldera.practicebot.x.el.a((com.sheldera.practicebot.x.el)this.pu, 0);
-        this.fI = false;
-        if (this.pw.fG() == null) {
-            this.fI = true;
-            return this;
-        }
-        if (this.pu.d(this.pw.fG())) {
+   public ek<T> fA() {
+      el.a(this.pu, 0);
+      this.fI = false;
+      if (this.pw.fG() == null) {
+         this.fI = true;
+         return this;
+      } else {
+         if (this.pu.d(this.pw.fG())) {
             this.cg();
-        } else {
+         } else {
             this.fI = true;
-        }
-        return this;
-    }
+         }
 
-    private void cg() {
-        block0: while (!this.pu.isEmpty()) {
-            ee ee2 = this.pu.fB();
-            while (ee2.ft()) {
-                if (ee2.cG()) {
-                    aq.a(ee2.cK(), ee2.fs().bM(), this.pv);
-                    if (!this.pu.d(ee2.fr())) continue;
-                    continue block0;
-                }
-                this.px = ee2.fu();
-                return;
+         return this;
+      }
+   }
+
+   private void cg() {
+      label22:
+      while (!this.pu.isEmpty()) {
+         ee var1 = this.pu.fB();
+
+         while (var1.ft()) {
+            if (!var1.cG()) {
+               this.px = var1.fu();
+               return;
             }
-            this.pu.fC();
-        }
-        this.fI = true;
-    }
 
-    @Override
-    public long[] ai() {
-        long[] lArray = this.bh().ae();
-        long[] lArray2 = new long[lArray.length];
-        if (this.pt > 10) {
-            System.arraycopy(lArray, 0, lArray2, 0, lArray.length);
-        } else {
-            for (int i2 = 0; i2 < lArray.length; ++i2) {
-                lArray2[i2] = lArray[i2];
+            aq.a(var1.cK(), var1.fs().bM(), this.pv);
+            if (this.pu.d(var1.fr())) {
+               continue label22;
             }
-        }
-        return lArray2;
-    }
+         }
 
-    @Override
-    public T ak() {
-        return this.bh().ag();
-    }
+         this.pu.fC();
+      }
 
-    @Override
-    public boolean hasNext() {
-        return !this.fI;
-    }
+      this.fI = true;
+   }
 
-    public t<T> bg() {
-        return new t<T>(this.bh());
-    }
+   @Override
+   public long[] ai() {
+      long[] var1 = this.bh().ae();
+      long[] var2 = new long[var1.length];
+      if (this.pt > 10) {
+         System.arraycopy(var1, 0, var2, 0, var1.length);
+      } else {
+         for (int var3 = 0; var3 < var1.length; var3++) {
+            var2[var3] = var1[var3];
+         }
+      }
 
-    @Override
-    public T next() {
-        return this.bh().ag();
-    }
+      return var2;
+   }
 
-    @Override
-    public t<T> bh() {
-        if (this.fI) {
-            throw new NoSuchElementException();
-        }
-        t<T> t2 = this.px;
-        this.cg();
-        return t2;
-    }
+   @Override
+   public T ak() {
+      return this.bh().ag();
+   }
 
-    @Override
-    public void remove() {
-        throw new UnsupportedOperationException();
-    }
+   @Override
+   public boolean hasNext() {
+      return !this.fI;
+   }
 
-    @Override
-    public /* synthetic */ ad bp() {
-        return this.fA();
-    }
+   public t<T> bg() {
+      return new t<>(this.bh());
+   }
 
-    @Override
-    public /* synthetic */ Object bi() {
-        return this.bh();
-    }
+   @Override
+   public T next() {
+      return this.bh().ag();
+   }
 
-    @Override
-    public /* synthetic */ Object bj() {
-        return this.bg();
-    }
+   @Override
+   public t<T> bh() {
+      if (this.fI) {
+         throw new NoSuchElementException();
+      } else {
+         t var1 = this.px;
+         this.cg();
+         return var1;
+      }
+   }
 
-    static /* synthetic */ long[] a(ek ek2) {
-        return ek2.pv;
-    }
-
-    static /* synthetic */ int b(ek ek2) {
-        return ek2.pt;
-    }
-
-    static /* synthetic */ y c(ek ek2) {
-        return ek2.fd;
-    }
+   @Override
+   public void remove() {
+      throw new UnsupportedOperationException();
+   }
 }
-

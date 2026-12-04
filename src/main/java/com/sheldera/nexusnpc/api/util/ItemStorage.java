@@ -1,233 +1,174 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.google.common.base.Joiner
- *  com.google.common.io.BaseEncoding
- *  org.bukkit.Bukkit
- *  org.bukkit.Material
- *  org.bukkit.NamespacedKey
- *  org.bukkit.Registry
- *  org.bukkit.event.Event
- *  org.bukkit.inventory.ItemStack
- *  org.bukkit.inventory.meta.ItemMeta
- *  org.bukkit.util.io.BukkitObjectInputStream
- *  org.bukkit.util.io.BukkitObjectOutputStream
- */
 package com.sheldera.nexusnpc.api.util;
 
 import com.google.common.base.Joiner;
 import com.google.common.io.BaseEncoding;
 import com.sheldera.nexusnpc.api.event.NexusDeserialiseMetaEvent;
 import com.sheldera.nexusnpc.api.event.NexusSerialiseMetaEvent;
-import com.sheldera.nexusnpc.api.util.DataKey;
-import com.sheldera.nexusnpc.api.util.Messaging;
-import com.sheldera.nexusnpc.api.util.SpigotUtil;
-import com.sheldera.practicebot.x.nL;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
-import java.io.InputStream;
-import java.io.OutputStream;
 import java.util.List;
 import java.util.Locale;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.Registry;
-import org.bukkit.event.Event;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.util.io.BukkitObjectInputStream;
 import org.bukkit.util.io.BukkitObjectOutputStream;
 
 public class ItemStorage {
-    private static boolean aID;
-    private static final /* synthetic */ String aIE;
-    private static final /* synthetic */ String aIF;
-    private static final /* synthetic */ String aIG;
-    private static final /* synthetic */ String aIH;
-    private static final /* synthetic */ String aII;
-    private static final /* synthetic */ String aIJ;
-    private static final /* synthetic */ String aIK;
-    private static final /* synthetic */ String aIL;
-    private static final /* synthetic */ String aIM;
-    private static final /* synthetic */ String aIN;
-    private static final /* synthetic */ String aIO;
-    private static final /* synthetic */ String aIP;
-    private static final /* synthetic */ String aIQ;
-    private static final /* synthetic */ String aIR;
-    private static final /* synthetic */ String aIS;
-    private static final /* synthetic */ String aIT;
-    private static final /* synthetic */ String aIU;
-    private static final /* synthetic */ String aIV;
-    private static final /* synthetic */ String aIW;
-    private static final /* synthetic */ String aIX;
-    private static final /* synthetic */ String aIY;
-    private static final /* synthetic */ String aIZ;
+   private static boolean aID = true;
 
-    private static void a(DataKey dataKey, ItemStack itemStack, List<String> list, String string) {
-        if (dataKey.A(aIE)) {
-            dataKey = dataKey.z1(aIE);
-        }
-        byte[] byArray = BaseEncoding.base64().decode((CharSequence)dataKey.getString(""));
-        try {
-            BukkitObjectInputStream bukkitObjectInputStream = new BukkitObjectInputStream((InputStream)new ByteArrayInputStream(byArray));
-            ItemMeta itemMeta = (ItemMeta)bukkitObjectInputStream.readObject();
-            if (list != null) {
-                itemMeta.setLore(list);
-            }
-            if (string != null) {
-                itemMeta.setDisplayName(string);
-            }
-            itemStack.setItemMeta(itemMeta);
-            Bukkit.getPluginManager().callEvent((Event)new NexusDeserialiseMetaEvent(dataKey, itemStack));
-            return;
-        }
-        catch (IOException | ClassNotFoundException exception) {
-            exception.printStackTrace();
-            return;
-        }
-    }
+   private static void a(DataKey var0, ItemStack var1, List<String> var2, String var3) {
+      if (var0.A(aIE)) {
+         var0 = var0.z1(aIE);
+      }
 
-    public static ItemStack u(DataKey dataKey) {
-        String string;
-        Material material = null;
-        if (dataKey.A(aIF) && SpigotUtil.oG()) {
-            string = new NamespacedKey(dataKey.getString(aIG, aIH), dataKey.getString(aIF).toLowerCase(Locale.ROOT));
-            material = Material.getMaterial((String)string.getKey().toUpperCase(Locale.ROOT), (boolean)false);
-        } else {
-            string = dataKey.getString(aII, dataKey.getString(aIJ));
-            if (string == null || string.length() == 0) {
-                return null;
-            }
-            if (aID) {
-                material = (Material)Registry.MATERIAL.get(SpigotUtil.U(string));
-            } else {
-                Material material2 = material = SpigotUtil.oG() ? Material.getMaterial((String)string, (boolean)false) : Material.matchMaterial((String)string);
-            }
-        }
-        if (material == null || material == Material.AIR) {
+      byte[] var4 = BaseEncoding.base64().decode(var0.getString(""));
+
+      try {
+         BukkitObjectInputStream var5 = new BukkitObjectInputStream(new ByteArrayInputStream(var4));
+         ItemMeta var6 = (ItemMeta)var5.readObject();
+         if (var2 != null) {
+            var6.setLore(var2);
+         }
+
+         if (var3 != null) {
+            var6.setDisplayName(var3);
+         }
+
+         var1.setItemMeta(var6);
+         Bukkit.getPluginManager().callEvent(new NexusDeserialiseMetaEvent(var0, var1));
+      } catch (IOException | ClassNotFoundException var7) {
+         var7.printStackTrace();
+      }
+   }
+
+   public static ItemStack u(DataKey var0) {
+      Object var1 = null;
+      if (var0.A(aIF) && SpigotUtil.oG()) {
+         NamespacedKey var6 = new NamespacedKey(var0.getString(aIG, aIH), var0.getString(aIF).toLowerCase(Locale.ROOT));
+         var1 = Material.getMaterial(var6.getKey().toUpperCase(Locale.ROOT), false);
+      } else {
+         String var2 = var0.getString(aII, var0.getString(aIJ));
+         if (var2 == null || var2.length() == 0) {
             return null;
-        }
-        string = new ItemStack(material, dataKey.getInt(aIK), (short)dataKey.getInt(aIL, dataKey.getInt(aIM, 0)));
-        if (dataKey.A(aIN) && string.getData() != null) {
-            string.getData().setData((byte)dataKey.getInt(aIN));
-        }
-        if (dataKey.A(aIO)) {
-            List<String> list = null;
-            String string2 = null;
-            if (dataKey.A(aIP) && dataKey.getBoolean(aIQ, false)) {
-                list = Messaging.I(dataKey.getString(aIR));
-                string2 = dataKey.getString(aIS);
-                dataKey.setBoolean(aIQ, false);
-            }
-            ItemStorage.a(dataKey.z1(aIO), (ItemStack)string, list, string2);
-        }
-        return string;
-    }
+         }
 
-    public static void a(DataKey dataKey, ItemStack itemStack) {
-        if (itemStack == null) {
-            itemStack = new ItemStack(Material.AIR);
-        }
-        if (SpigotUtil.oG()) {
-            dataKey.setString(aII, itemStack.getType().getKey().getNamespace().equals(aIH) ? itemStack.getType().getKey().getKey() : itemStack.getType().getKey().toString());
-        } else {
-            dataKey.setString(aII, itemStack.getType().name());
-        }
-        dataKey.setInt(aIK, itemStack.getAmount());
-        if (itemStack.getDurability() != 0) {
-            dataKey.setInt(aIL, itemStack.getDurability());
-        } else {
-            dataKey.B(aIL);
-        }
-        if (!SpigotUtil.oG() && itemStack.getData() != null) {
-            dataKey.setInt(aIN, itemStack.getData().getData());
-        } else {
-            dataKey.B(aIN);
-        }
-        if (itemStack.hasItemMeta()) {
-            ItemMeta itemMeta = itemStack.getItemMeta();
-            dataKey.B(aIT);
-            dataKey.B(aIU);
-            if (itemMeta.hasDisplayName()) {
-                dataKey.setString(aIS, itemMeta.getDisplayName());
-                dataKey.setBoolean(aIQ, false);
-            } else {
-                dataKey.B(aIS);
-            }
-            if (itemMeta.hasLore()) {
-                dataKey.setString(aIR, Joiner.on((String)aIV).join((Iterable)itemMeta.getLore()));
-                dataKey.setBoolean(aIQ, false);
-            } else {
-                dataKey.B(aIR);
-            }
-            ItemStorage.a(dataKey.z1(aIO), itemStack.getType(), itemMeta);
-        } else {
-            dataKey.B(aIO);
-        }
-        dataKey.B(aIW);
-    }
+         if (aID) {
+            var1 = Registry.MATERIAL.get(SpigotUtil.U(var2));
+         } else {
+            var1 = SpigotUtil.oG() ? Material.getMaterial(var2, false) : Material.matchMaterial(var2);
+         }
+      }
 
-    private static void a(DataKey dataKey, Material material, ItemMeta itemMeta) {
-        Object object;
-        dataKey.B("");
-        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-        ByteArrayOutputStream byteArrayOutputStream2 = new ByteArrayOutputStream();
-        try {
-            object = new BukkitObjectOutputStream((OutputStream)byteArrayOutputStream2);
-            object.writeObject((Object)itemMeta);
-            object = new BukkitObjectOutputStream((OutputStream)byteArrayOutputStream);
-            object.writeObject((Object)Bukkit.getItemFactory().getItemMeta(material));
-        }
-        catch (IOException iOException) {
-            iOException.printStackTrace();
-        }
-        catch (NullPointerException nullPointerException) {
-            Messaging.f(aIX);
-            nullPointerException.printStackTrace();
-            return;
-        }
-        object = BaseEncoding.base64().encode(byteArrayOutputStream.toByteArray());
-        String string = BaseEncoding.base64().encode(byteArrayOutputStream2.toByteArray());
-        if (((String)object).equals(string)) {
-            return;
-        }
-        dataKey.setString("", string);
-        Bukkit.getPluginManager().callEvent((Event)new NexusSerialiseMetaEvent(dataKey, itemMeta));
-    }
+      if (var1 != null && var1 != Material.AIR) {
+         ItemStack var7 = new ItemStack((Material)var1, var0.getInt(aIK), (short)var0.getInt(aIL, var0.getInt(aIM, 0)));
+         if (var0.A(aIN) && var7.getData() != null) {
+            var7.getData().setData((byte)var0.getInt(aIN));
+         }
 
-    static {
-        aIE = nL.h("q62n/tWrCYIiea7e", 1933331428);
-        aIF = nL.h("SuM5pfN4liE=", 381782004);
-        aIG = nL.h("BkAyiTiyOVE0kF21I5w=", 250553900);
-        aIH = nL.h("zl7YCJXsT/XV", 1713239718);
-        aII = nL.h("YmNbIw==", -189420026);
-        aIJ = nL.h("ogg=", 1204391744);
-        aIK = nL.h("x1OSAu2H", -1589712446);
-        aIL = nL.h("H6KoMk6v/3PDAg==", -571174628);
-        aIM = nL.h("v/8Wog==", -165428420);
-        aIN = nL.h("WflOa1s=", -304193614);
-        aIO = nL.h("G/6vSA==", -1700865050);
-        aIP = nL.h("glOr3ZNpULmGuuiwkpbMsCNNow==", -1182402211);
-        aIQ = nL.h("Vt37jyis4Q/DMY0puLs8psIRTmLNWFiCPbU=", -1373396654);
-        aIR = nL.h("PbwR5cewI/N+EFcMrfdamtwrlVLnMIfl", 85456011);
-        aIS = nL.h("JiHOZDAv4/2xF57x2DHcQ6xZJSYd4jx0ED3xebS/ZF0=", 234319658);
-        aIT = nL.h("aN3Z+Maj+H5Ld8o=", 1111327342);
-        aIU = nL.h("WwWyPA==", 80114361);
-        aIV = nL.h("hokalQ==", 36084049);
-        aIW = nL.h("d9ail+WoVNvLGocv", -1284659809);
-        aIX = nL.h("JC2gtUm6riDhmLcPxD93auxPmdNSto0hkUh2ICNdShu7bByWcX1oWHLPMpAD3wsK4ng=", 1472017467);
-        aIY = nL.h("4/GclDZos8YuPyhyd/egk8GF1A==", -921689962);
-        aIZ = nL.h("uW/1C3vmY1s=", -2072133469);
-        aID = true;
-        try {
-            Class.forName(aIY).getField(aIZ);
-        }
-        catch (Throwable throwable) {
-            aID = false;
-        }
-    }
+         if (var0.A(aIO)) {
+            List var3 = null;
+            String var4 = null;
+            if (var0.A(aIP) && var0.getBoolean(aIQ, false)) {
+               var3 = Messaging.I(var0.getString(aIR));
+               var4 = var0.getString(aIS);
+               var0.setBoolean(aIQ, false);
+            }
+
+            a(var0.z1(aIO), var7, var3, var4);
+         }
+
+         return var7;
+      } else {
+         return null;
+      }
+   }
+
+   public static void a(DataKey var0, ItemStack var1) {
+      if (var1 == null) {
+         var1 = new ItemStack(Material.AIR);
+      }
+
+      if (SpigotUtil.oG()) {
+         var0.setString(aII, var1.getType().getKey().getNamespace().equals(aIH) ? var1.getType().getKey().getKey() : var1.getType().getKey().toString());
+      } else {
+         var0.setString(aII, var1.getType().name());
+      }
+
+      var0.setInt(aIK, var1.getAmount());
+      if (var1.getDurability() != 0) {
+         var0.setInt(aIL, var1.getDurability());
+      } else {
+         var0.B(aIL);
+      }
+
+      if (!SpigotUtil.oG() && var1.getData() != null) {
+         var0.setInt(aIN, var1.getData().getData());
+      } else {
+         var0.B(aIN);
+      }
+
+      if (var1.hasItemMeta()) {
+         ItemMeta var2 = var1.getItemMeta();
+         var0.B(aIT);
+         var0.B(aIU);
+         if (var2.hasDisplayName()) {
+            var0.setString(aIS, var2.getDisplayName());
+            var0.setBoolean(aIQ, false);
+         } else {
+            var0.B(aIS);
+         }
+
+         if (var2.hasLore()) {
+            var0.setString(aIR, Joiner.on(aIV).join(var2.getLore()));
+            var0.setBoolean(aIQ, false);
+         } else {
+            var0.B(aIR);
+         }
+
+         a(var0.z1(aIO), var1.getType(), var2);
+      } else {
+         var0.B(aIO);
+      }
+
+      var0.B(aIW);
+   }
+
+   private static void a(DataKey var0, Material var1, ItemMeta var2) {
+      var0.B("");
+      ByteArrayOutputStream var3 = new ByteArrayOutputStream();
+      ByteArrayOutputStream var4 = new ByteArrayOutputStream();
+
+      try {
+         BukkitObjectOutputStream var5 = new BukkitObjectOutputStream(var4);
+         var5.writeObject(var2);
+         var5 = new BukkitObjectOutputStream(var3);
+         var5.writeObject(Bukkit.getItemFactory().getItemMeta(var1));
+      } catch (IOException var7) {
+         var7.printStackTrace();
+      } catch (NullPointerException var8) {
+         Messaging.f(aIX);
+         var8.printStackTrace();
+         return;
+      }
+
+      String var10 = BaseEncoding.base64().encode(var3.toByteArray());
+      String var6 = BaseEncoding.base64().encode(var4.toByteArray());
+      if (!var10.equals(var6)) {
+         var0.setString("", var6);
+         Bukkit.getPluginManager().callEvent(new NexusSerialiseMetaEvent(var0, var2));
+      }
+   }
+
+   static {
+      try {
+         Class.forName(aIY).getField(aIZ);
+      } catch (Throwable var1) {
+         aID = false;
+      }
+   }
 }
-

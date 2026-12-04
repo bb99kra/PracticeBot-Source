@@ -1,107 +1,101 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
 
-import com.sheldera.practicebot.x.dW;
-import com.sheldera.practicebot.x.dq;
-import com.sheldera.practicebot.x.dr;
-import com.sheldera.practicebot.x.ds;
-import com.sheldera.practicebot.x.t;
-import com.sheldera.practicebot.x.y;
-
 public class dA<T> {
-    private dr mR;
-    private final dW mS;
-    private final long[] mT;
-    private final long[] mU;
-    private long[] fj;
-    private long[] fk;
-    private y fd;
+   private dr mR;
+   private final dW mS;
+   private final long[] mT;
+   private final long[] mU;
+   private long[] fj;
+   private long[] fk;
+   private y fd;
 
-    public dA(int n2) {
-        this.mT = dq.m1(n2);
-        this.mU = dq.m1(n2);
-        this.mS = new dW();
-    }
+   public dA(int var1) {
+      this.mT = dq.m1(var1);
+      this.mU = dq.m1(var1);
+      this.mS = new dW();
+   }
 
-    private void a(dr dr2, long[] lArray, long[] lArray2, y y2) {
-        this.fj = lArray;
-        this.fk = lArray2;
-        this.fd = y2;
-        this.mR = dr2;
-        this.mS.a(dr2.et(), this.mT, this.mU);
-    }
+   private void a(dr var1, long[] var2, long[] var3, y var4) {
+      this.fj = var2;
+      this.fk = var3;
+      this.fd = var4;
+      this.mR = var1;
+      this.mS.a(var1.et(), this.mT, this.mU);
+   }
 
-    boolean i(t<T> t2) {
-        while (this.mS.dX()) {
-            ds ds2 = this.mS.eI();
-            if (!this.a(ds2, t2)) continue;
+   boolean i(t<T> var1) {
+      while (this.mS.dX()) {
+         ds var2 = this.mS.eI();
+         if (this.a(var2, var1)) {
             return true;
-        }
-        return false;
-    }
+         }
+      }
 
-    private boolean a(ds ds2, t<T> t2) {
-        if (!this.mR.a(ds2, t2, this.fj, this.fk)) {
-            return false;
-        }
-        if (ds2.ag() instanceof dr) {
-            dr dr2 = (dr)ds2.ag();
-            return this.fd == null || dr2.bM() >= 63 || this.fd.a(dr2.bM() + 1, ds2.af());
-        }
-        return this.fd == null || this.fd.j(ds2.af());
-    }
+      return false;
+   }
 
-    private void e(long[] lArray, long[] lArray2, long[] lArray3) {
-        if (lArray3 == null) {
-            lArray3 = lArray;
-        }
-        int n2 = this.mR.bM();
-        long l2 = 1L << n2;
-        long l3 = -1L << n2;
-        long[] lArray4 = this.mT;
-        long[] lArray5 = this.mU;
-        dq.v(lArray4);
-        dq.v(lArray5);
-        int n3 = 0;
-        long l4 = 1L << dq.l1(lArray3.length) - 1;
-        if (l2 >= 0L) {
-            for (int i2 = 0; i2 < lArray3.length; ++i2) {
-                long l5 = (lArray3[i2] | l2) & l3;
-                if (lArray[i2] >= l5) {
-                    int n4 = n3;
-                    lArray4[n4] = lArray4[n4] | l4;
-                }
-                if (lArray2[i2] >= l5) {
-                    int n5 = n3;
-                    lArray5[n5] = lArray5[n5] | l4;
-                }
-                if ((l4 >>>= 1) != 0L) continue;
-                l4 = Long.MIN_VALUE;
-                ++n3;
+   private boolean a(ds var1, t<T> var2) {
+      if (!this.mR.a(var1, var2, this.fj, this.fk)) {
+         return false;
+      } else if (var1.ag() instanceof dr) {
+         dr var3 = (dr)var1.ag();
+         return this.fd == null || var3.bM() >= 63 || this.fd.a(var3.bM() + 1, var1.af());
+      } else {
+         return this.fd == null || this.fd.j(var1.af());
+      }
+   }
+
+   private void e(long[] var1, long[] var2, long[] var3) {
+      if (var3 == null) {
+         var3 = var1;
+      }
+
+      int var4 = this.mR.bM();
+      long var5 = 1L << var4;
+      long var7 = -1L << var4;
+      long[] var9 = this.mT;
+      long[] var10 = this.mU;
+      dq.v(var9);
+      dq.v(var10);
+      int var11 = 0;
+      long var12 = 1L << dq.l1(var3.length) - 1;
+      if (var5 >= 0L) {
+         for (int var14 = 0; var14 < var3.length; var14++) {
+            long var15 = (var3[var14] | var5) & var7;
+            if (var1[var14] >= var15) {
+               var9[var11] |= var12;
             }
-        } else {
-            for (int i3 = 0; i3 < lArray3.length; ++i3) {
-                if (lArray[i3] < 0L) {
-                    int n6 = n3;
-                    lArray5[n6] = lArray5[n6] | l4;
-                }
-                if (lArray2[i3] < 0L) {
-                    int n7 = n3;
-                    lArray4[n7] = lArray4[n7] | l4;
-                }
-                if ((l4 >>>= 1) != 0L) continue;
-                l4 = Long.MIN_VALUE;
-                ++n3;
-            }
-        }
-    }
 
-    void a(long[] lArray, long[] lArray2, dr dr2, y y2, long[] lArray3) {
-        this.mR = dr2;
-        this.e(lArray, lArray2, lArray3);
-        this.a(dr2, lArray, lArray2, y2);
-    }
+            if (var2[var14] >= var15) {
+               var10[var11] |= var12;
+            }
+
+            if ((var12 >>>= 1) == 0L) {
+               var12 = Long.MIN_VALUE;
+               var11++;
+            }
+         }
+      } else {
+         for (int var17 = 0; var17 < var3.length; var17++) {
+            if (var1[var17] < 0L) {
+               var10[var11] |= var12;
+            }
+
+            if (var2[var17] < 0L) {
+               var9[var11] |= var12;
+            }
+
+            if ((var12 >>>= 1) == 0L) {
+               var12 = Long.MIN_VALUE;
+               var11++;
+            }
+         }
+      }
+   }
+
+   void a(long[] var1, long[] var2, dr var3, y var4, long[] var5) {
+      this.mR = var3;
+      this.e(var1, var2, var5);
+      this.a(var3, var1, var2, var4);
+   }
 }
-

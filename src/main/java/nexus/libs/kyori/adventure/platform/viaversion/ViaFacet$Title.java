@@ -1,13 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.viaversion.viaversion.api.connection.UserConnection
- *  com.viaversion.viaversion.api.protocol.packet.PacketWrapper
- *  com.viaversion.viaversion.api.type.Type
- *  org.jetbrains.annotations.NotNull
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.kyori.adventure.platform.viaversion;
 
 import com.viaversion.viaversion.api.connection.UserConnection;
@@ -18,83 +8,74 @@ import java.util.List;
 import java.util.function.Consumer;
 import java.util.function.Function;
 import nexus.libs.kyori.adventure.platform.facet.Facet$TitlePacket;
-import nexus.libs.kyori.adventure.platform.viaversion.ViaFacet$ProtocolBased;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-public class ViaFacet$Title<V>
-extends ViaFacet$ProtocolBased<V>
-implements Facet$TitlePacket<V, String, List<Consumer<PacketWrapper>>, Consumer<V>> {
-    protected ViaFacet$Title(@NotNull String string, @NotNull String string2, int n2, @NotNull Class<? extends V> clazz, @NotNull Function<V, UserConnection> function) {
-        super(string, string2, n2, "TITLE", clazz, function);
-    }
+public class ViaFacet$Title<V> extends ViaFacet$ProtocolBased<V> implements Facet$TitlePacket<V, String, List<Consumer<PacketWrapper>>, Consumer<V>> {
+   protected ViaFacet$Title(@NotNull String var1, @NotNull String var2, int var3, @NotNull Class<? extends V> var4, @NotNull Function<V, UserConnection> var5) {
+      super(var1, var2, var3, "TITLE", var4, var5);
+   }
 
-    public ViaFacet$Title(@NotNull Class<? extends V> clazz, @NotNull Function<V, UserConnection> function) {
-        this("1_16", "1_15_2", 713, clazz, function);
-    }
+   public ViaFacet$Title(@NotNull Class<? extends V> var1, @NotNull Function<V, UserConnection> var2) {
+      this("1_16", "1_15_2", 713, var1, var2);
+   }
 
-    @Override
-    @NotNull
-    public List<Consumer<PacketWrapper>> createTitleCollection() {
-        return new ArrayList<Consumer<PacketWrapper>>();
-    }
+   @NotNull
+   public List<Consumer<PacketWrapper>> createTitleCollection() {
+      return new ArrayList<>();
+   }
 
-    @Override
-    public void contributeTitle(@NotNull List<Consumer<PacketWrapper>> list, @NotNull String string) {
-        list.add(packetWrapper -> {
-            packetWrapper.write((Type)Type.VAR_INT, (Object)0);
-            packetWrapper.write(Type.COMPONENT, (Object)this.parse(string));
-        });
-    }
+   public void contributeTitle(@NotNull List<Consumer<PacketWrapper>> var1, @NotNull String var2) {
+      var1.add(var2x -> {
+         var2x.write(Type.VAR_INT, 0);
+         var2x.write(Type.COMPONENT, this.parse(var2));
+      });
+   }
 
-    @Override
-    public void contributeSubtitle(@NotNull List<Consumer<PacketWrapper>> list, @NotNull String string) {
-        list.add(packetWrapper -> {
-            packetWrapper.write((Type)Type.VAR_INT, (Object)1);
-            packetWrapper.write(Type.COMPONENT, (Object)this.parse(string));
-        });
-    }
+   public void contributeSubtitle(@NotNull List<Consumer<PacketWrapper>> var1, @NotNull String var2) {
+      var1.add(var2x -> {
+         var2x.write(Type.VAR_INT, 1);
+         var2x.write(Type.COMPONENT, this.parse(var2));
+      });
+   }
 
-    @Override
-    public void contributeTimes(@NotNull List<Consumer<PacketWrapper>> list, int n2, int n3, int n4) {
-        list.add(packetWrapper -> {
-            packetWrapper.write((Type)Type.VAR_INT, (Object)3);
-            packetWrapper.write((Type)Type.INT, (Object)n2);
-            packetWrapper.write((Type)Type.INT, (Object)n3);
-            packetWrapper.write((Type)Type.INT, (Object)n4);
-        });
-    }
+   public void contributeTimes(@NotNull List<Consumer<PacketWrapper>> var1, int var2, int var3, int var4) {
+      var1.add(var3x -> {
+         var3x.write(Type.VAR_INT, 3);
+         var3x.write(Type.INT, var2);
+         var3x.write(Type.INT, var3);
+         var3x.write(Type.INT, var4);
+      });
+   }
 
-    @Override
-    @Nullable
-    public Consumer<V> completeTitle(@NotNull List<Consumer<PacketWrapper>> list) {
-        return object -> {
-            int n2 = list.size();
-            for (int i2 = 0; i2 < n2; ++i2) {
-                PacketWrapper packetWrapper = this.createPacket(object);
-                ((Consumer)list.get(i2)).accept(packetWrapper);
-                this.sendPacket(packetWrapper);
-            }
-        };
-    }
+   @Nullable
+   public Consumer<V> completeTitle(@NotNull List<Consumer<PacketWrapper>> var1) {
+      return var2 -> {
+         int var3 = 0;
 
-    @Override
-    public void showTitle(@NotNull V v2, @NotNull Consumer<V> consumer) {
-        consumer.accept(v2);
-    }
+         for (int var4 = var1.size(); var3 < var4; var3++) {
+            PacketWrapper var5 = this.createPacket(var2);
+            ((Consumer)var1.get(var3)).accept(var5);
+            this.sendPacket(var5);
+         }
+      };
+   }
 
-    @Override
-    public void clearTitle(@NotNull V v2) {
-        PacketWrapper packetWrapper = this.createPacket(v2);
-        packetWrapper.write((Type)Type.VAR_INT, (Object)4);
-        this.sendPacket(packetWrapper);
-    }
+   public void showTitle(@NotNull V var1, @NotNull Consumer<V> var2) {
+      var2.accept(var1);
+   }
 
-    @Override
-    public void resetTitle(@NotNull V v2) {
-        PacketWrapper packetWrapper = this.createPacket(v2);
-        packetWrapper.write((Type)Type.VAR_INT, (Object)5);
-        this.sendPacket(packetWrapper);
-    }
+   @Override
+   public void clearTitle(@NotNull V var1) {
+      PacketWrapper var2 = this.createPacket((V)var1);
+      var2.write(Type.VAR_INT, 4);
+      this.sendPacket(var2);
+   }
+
+   @Override
+   public void resetTitle(@NotNull V var1) {
+      PacketWrapper var2 = this.createPacket((V)var1);
+      var2.write(Type.VAR_INT, 5);
+      this.sendPacket(var2);
+   }
 }
-

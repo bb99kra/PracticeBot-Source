@@ -1,1080 +1,1125 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
 
-import com.sheldera.practicebot.x.E;
-import com.sheldera.practicebot.x.aq;
-import com.sheldera.practicebot.x.eb;
-import com.sheldera.practicebot.x.es;
-import com.sheldera.practicebot.x.et;
-import com.sheldera.practicebot.x.t;
-import com.sheldera.practicebot.x.wH;
-import com.sheldera.practicebot.x.wJ;
-import com.sheldera.practicebot.x.wK;
-import com.sheldera.practicebot.x.wO;
-
 class ec<T> {
-    private static final int oi = 32;
-    static final int oj = 0;
-    static final int ok = 1;
-    private ec<T>[] ol;
-    private T[] eI;
-    private int om = 0;
-    private int on = 0;
-    long[] eK = null;
-    private byte oo = 0;
-    private byte eM = 0;
-    private byte eN = 0;
-    private wH<et<T>> oq = null;
+   private static final int oi = 32;
+   static final int oj = 0;
+   static final int ok = 1;
+   private ec<T>[] ol;
+   private T[] eI;
+   private int om = 0;
+   private int on = 0;
+   long[] eK = null;
+   private byte oo = 0;
+   private byte eM = 0;
+   private byte eN = 0;
+   private wH<et<T>> oq = null;
 
-    private static final boolean p(int n2, int n3) {
-        return n2 > 500 || n3 > 50;
-    }
+   private static final boolean p(int var0, int var1) {
+      return var0 > 500 || var1 > 50;
+   }
 
-    static final int r1(int n2) {
-        return n2;
-    }
+   static final int r1(int var0) {
+      return var0;
+   }
 
-    static final int s0(int n2) {
-        return n2;
-    }
+   static final int s0(int var0) {
+      return var0;
+   }
 
-    protected ec(ec<T> ec2, int n2) {
-        int n3;
-        if (ec2.ol != null) {
-            n3 = ec2.ol.length;
-            this.ol = E.a(ec.class, n3);
-            System.arraycopy(ec2.ol, 0, this.ol, 0, n3);
-        }
-        if (ec2.eI != null) {
-            this.eI = (Object[])ec2.eI.clone();
-        }
-        if (ec2.eK != null) {
-            this.eK = new long[ec2.eK.length];
-            System.arraycopy(ec2.eK, 0, this.eK, 0, ec2.eK.length);
-        }
-        this.om = ec2.om;
-        this.on = ec2.on;
-        this.eN = ec2.eN;
-        this.oo = ec2.oo;
-        this.eM = ec2.eM;
-        this.eN = ec2.eN;
-        if (ec2.oq != null) {
-            this.oq = ((wO)ec2.oq).Sk();
-        }
-        if (ec2.eK != null) {
-            n3 = ec2.fa() ? this.s1(n2) : this.e(ec2.fc(), n2);
-            this.eK = eb.v(n3);
-            System.arraycopy(ec2.eK, 0, this.eK, 0, ec2.eK.length);
-        }
-    }
+   protected ec(ec<T> var1, int var2) {
+      if (var1.ol != null) {
+         int var3 = var1.ol.length;
+         this.ol = E.a(ec.class, var3);
+         System.arraycopy(var1.ol, 0, this.ol, 0, var3);
+      }
 
-    protected ec(int n2, int n3, int n4, es<T> es2) {
-        this.eN = (byte)n2;
-        this.eM = (byte)n3;
-        es2.fH();
-        if (n4 >= 0) {
-            int n5 = this.e(n4, es2.bn());
-            this.eK = eb.v(n5);
-        }
-    }
+      if (var1.eI != null) {
+         this.eI = (T[])((Object[])var1.eI.clone());
+      }
 
-    static <T> ec<T> a(es<T> es2, int n2, int n3, int n4) {
-        return new ec<T>(n2, n3, n4, es2);
-    }
+      if (var1.eK != null) {
+         this.eK = new long[var1.eK.length];
+         System.arraycopy(var1.eK, 0, this.eK, 0, var1.eK.length);
+      }
 
-    static <T> ec<T> a(ec<T> ec2, int n2) {
-        return new ec<T>(ec2, n2);
-    }
+      this.om = var1.om;
+      this.on = var1.on;
+      this.eN = var1.eN;
+      this.oo = var1.oo;
+      this.eM = var1.eM;
+      this.eN = var1.eN;
+      if (var1.oq != null) {
+         this.oq = ((wO)var1.oq).Sk();
+      }
 
-    et<T> a(ec<T> ec2) {
-        return new et<T>(ec2, this.getClass() != ec.class);
-    }
+      if (var1.eK != null) {
+         int var4 = var1.fa() ? this.s1(var2) : this.e(var1.fc(), var2);
+         this.eK = eb.v(var4);
+         System.arraycopy(var1.eK, 0, this.eK, 0, var1.eK.length);
+      }
+   }
 
-    et<T> i(long[] lArray, T t2) {
-        return new et<T>(lArray, t2, this.getClass() != ec.class);
-    }
+   protected ec(int var1, int var2, int var3, es<T> var4) {
+      this.eN = (byte)var1;
+      this.eM = (byte)var2;
+      var4.fH();
+      if (var3 >= 0) {
+         int var5 = this.e(var3, var4.bn());
+         this.eK = eb.v(var5);
+      }
+   }
 
-    boolean eU() {
-        return this.eN > 0;
-    }
+   static <T> ec<T> a(es<T> var0, int var1, int var2, int var3) {
+      return new ec<>(var1, var2, var3, var0);
+   }
 
-    int e(int n2, int n3) {
-        int n4 = this.u1(n3);
-        n4 = this.eW() ? (n4 += (1 + n3 * this.eM) * (1 << n3)) : (this.fa() ? (n4 += 0) : (n4 += n2 * (ec.r1(n3) + n3 * this.eM)));
-        return n4;
-    }
+   static <T> ec<T> a(ec<T> var0, int var1) {
+      return new ec<>(var0, var1);
+   }
 
-    private int s1(int n2) {
-        return this.u1(n2);
-    }
+   et<T> a(ec<T> var1) {
+      return new et<>(var1, this.getClass() != ec.class);
+   }
 
-    long t0(int n2) {
-        return eb.g(this.eK, this.ff() + n2 * this.eN, this.eN) << this.eM + 1;
-    }
+   et<T> i(long[] var1, T var2) {
+      return new et<>(var1, (T)var2, this.getClass() != ec.class);
+   }
 
-    void ae(long[] lArray) {
-        if (!this.eU()) {
-            return;
-        }
-        int n2 = this.eM + 1 + this.eN;
-        long l2 = -1L << n2;
-        for (int i2 = 0; i2 < lArray.length; ++i2) {
-            int n3 = i2;
-            lArray[n3] = lArray[n3] & l2;
-            int n4 = i2;
-            lArray[n4] = lArray[n4] | this.t0(i2);
-        }
-    }
+   boolean eU() {
+      return this.eN > 0;
+   }
 
-    void af(long[] lArray) {
-        if (!this.eU()) {
-            return;
-        }
-        for (int i2 = 0; i2 < lArray.length; ++i2) {
-            int n2 = i2;
-            lArray[n2] = lArray[n2] | this.t0(i2);
-        }
-    }
+   int e(int var1, int var2) {
+      int var3 = this.u1(var2);
+      if (this.eW()) {
+         var3 += (1 + var2 * this.eM) * (1 << var2);
+      } else if (this.fa()) {
+         var3 += 0;
+      } else {
+         var3 += var1 * (r1(var2) + var2 * this.eM);
+      }
 
-    void ag(long[] lArray) {
-        int n2 = this.ff();
-        int n3 = this.eM + 1;
-        for (long l2 : lArray) {
-            eb.c(this.eK, n2, this.eN, l2 >>> n3);
-            n2 += this.eN;
-        }
-    }
+      return var3;
+   }
 
-    long q(int n2, int n3) {
-        int n4 = n2 * this.eN + n3;
-        return eb.k(this.eK, this.ff() + n4);
-    }
+   private int s1(int var1) {
+      return this.u1(var1);
+   }
 
-    et<T> t(long l2) {
-        return this.v(l2);
-    }
+   long t0(int var1) {
+      return eb.g(this.eK, this.ff() + var1 * this.eN, this.eN) << this.eM + 1;
+   }
 
-    ec<T> i(long l2, int n2) {
-        if (this.oq != null) {
-            et<T> et2 = this.v(l2);
-            if (et2 == null) {
-                return null;
-            }
-            return et2.oy;
-        }
-        if (this.ol == null) {
-            return null;
-        }
-        if (this.eX()) {
-            return this.ol[(int)l2];
-        }
-        int n3 = this.v0(n2);
-        int n4 = eb.a(this.eK, n3, this.fe(), l2, ec.s0(n2), 0);
-        if (n4 < 0) {
-            return null;
-        }
-        return this.ol[n4];
-    }
+   void ae(long[] var1) {
+      if (this.eU()) {
+         int var2 = this.eM + 1 + this.eN;
+         long var3 = -1L << var2;
 
-    ec<T> j(long l2, int n2) {
-        if (this.fb()) {
-            return this.v((long)l2).oy;
-        }
-        ec<T> ec2 = this.eX() ? this.ol[(int)l2] : this.ol[n2];
-        return ec2;
-    }
+         for (int var5 = 0; var5 < var1.length; var5++) {
+            var1[var5] &= var3;
+            var1[var5] |= this.t0(var5);
+         }
+      }
+   }
 
-    void a(long l2, ec<T> ec2, int n2) {
-        int n3 = this.fe();
-        int n4 = this.fc();
-        if (!this.fb() && ec.p(n3, n4)) {
-            this.n(n3, n4, n2);
-        }
-        if (this.fb()) {
-            this.a(l2, ec2);
-            this.u0(n3 + 1);
-            return;
-        }
-        if (this.ol == null) {
+   void af(long[] var1) {
+      if (this.eU()) {
+         for (int var2 = 0; var2 < var1.length; var2++) {
+            var1[var2] |= this.t0(var2);
+         }
+      }
+   }
+
+   void ag(long[] var1) {
+      int var2 = this.ff();
+      int var3 = this.eM + 1;
+
+      for (long var7 : var1) {
+         eb.c(this.eK, var2, this.eN, var7 >>> var3);
+         var2 += this.eN;
+      }
+   }
+
+   long q(int var1, int var2) {
+      int var3 = var1 * this.eN + var2;
+      return eb.k(this.eK, this.ff() + var3);
+   }
+
+   et<T> t(long var1) {
+      return this.v(var1);
+   }
+
+   ec<T> i(long var1, int var3) {
+      if (this.oq != null) {
+         et var6 = this.v(var1);
+         return var6 == null ? null : var6.oy;
+      } else if (this.ol == null) {
+         return null;
+      } else if (this.eX()) {
+         return this.ol[(int)var1];
+      } else {
+         int var4 = this.v0(var3);
+         int var5 = eb.a(this.eK, var4, this.fe(), var1, s0(var3), 0);
+         return var5 < 0 ? null : this.ol[var5];
+      }
+   }
+
+   ec<T> j(long var1, int var3) {
+      if (this.fb()) {
+         return this.v(var1).oy;
+      } else {
+         ec var4;
+         if (this.eX()) {
+            var4 = this.ol[(int)var1];
+         } else {
+            var4 = this.ol[var3];
+         }
+
+         return var4;
+      }
+   }
+
+   void a(long var1, ec<T> var3, int var4) {
+      int var5 = this.fe();
+      int var6 = this.fc();
+      if (!this.fb() && p(var5, var6)) {
+         this.n(var5, var6, var4);
+      }
+
+      if (this.fb()) {
+         this.a(var1, var3);
+         this.u0(var5 + 1);
+      } else {
+         if (this.ol == null) {
             this.ol = E.a(ec.class, 2);
-        }
-        if (this.eX()) {
-            this.ol[(int)l2] = ec2;
-            this.u0(n3 + 1);
-            return;
-        }
-        int n5 = this.v0(n2);
-        if (n2 <= 31 && (long)(32 + ec.s0(n2)) * ((long)this.ol.length + 1L) >= 32L * (1L << n2)) {
-            int n6;
-            ec[] ecArray = E.a(ec.class, 1 << n2);
-            for (n6 = 0; n6 < n3; ++n6) {
-                int n7 = (int)eb.g(this.eK, n5 + n6 * ec.s0(n2), ec.s0(n2));
-                ecArray[n7] = this.ol[n6];
+         }
+
+         if (this.eX()) {
+            this.ol[(int)var1] = var3;
+            this.u0(var5 + 1);
+         } else {
+            int var7 = this.v0(var4);
+            if (var4 <= 31 && (32 + s0(var4)) * (this.ol.length + 1L) >= 32L * (1L << var4)) {
+               ec[] var13 = E.a(ec.class, 1 << var4);
+
+               for (int var14 = 0; var14 < var5; var14++) {
+                  int var16 = (int)eb.g(this.eK, var7 + var14 * s0(var4), s0(var4));
+                  var13[var16] = this.ol[var14];
+               }
+
+               this.ol = var13;
+               eb.d(this.eK, var7, var5 * s0(var4));
+               this.j(true);
+               this.ol[(int)var1] = var3;
+               this.u0(var5 + 1);
+               int var15 = this.e(var6, var4);
+               this.eK = eb.i(this.eK, var15);
+            } else {
+               int var8 = eb.a(this.eK, var7, var5, var1, s0(var4), 0);
+               this.u0(var5 + 1);
+               int var9 = -(var8 + 1);
+               int var10 = var5 + 1 - var9 - 1;
+               if (this.ol.length < var5 + 1) {
+                  int var11 = var5 + 1;
+                  var11 = (var11 & 1) == 0 ? var11 : var11 + 1;
+                  ec[] var12 = E.a(ec.class, var11);
+                  System.arraycopy(this.ol, 0, var12, 0, var9);
+                  System.arraycopy(this.ol, var9, var12, var9 + 1, var10);
+                  this.ol = var12;
+               } else {
+                  System.arraycopy(this.ol, var9, this.ol, var9 + 1, var10);
+               }
+
+               this.ol[var9] = var3;
+               this.eK = eb.g(this.eK, this.e(var6, var4));
+               eb.c(this.eK, var7 + var9 * s0(var4), s0(var4));
+               eb.c(this.eK, var7 + var9 * s0(var4), s0(var4), var1);
             }
-            this.ol = ecArray;
-            eb.d(this.eK, n5, n3 * ec.s0(n2));
-            this.j(true);
-            this.ol[(int)l2] = ec2;
-            this.u0(n3 + 1);
-            n6 = this.e(n4, n2);
-            this.eK = eb.i(this.eK, n6);
-            return;
-        }
-        int n8 = eb.a(this.eK, n5, n3, l2, ec.s0(n2), 0);
-        this.u0(n3 + 1);
-        int n9 = -(n8 + 1);
-        int n10 = n3 + 1 - n9 - 1;
-        if (this.ol.length < n3 + 1) {
-            int n11 = n3 + 1;
-            n11 = (n11 & 1) == 0 ? n11 : n11 + 1;
-            ec[] ecArray = E.a(ec.class, n11);
-            System.arraycopy(this.ol, 0, ecArray, 0, n9);
-            System.arraycopy(this.ol, n9, ecArray, n9 + 1, n10);
-            this.ol = ecArray;
-        } else {
-            System.arraycopy(this.ol, n9, this.ol, n9 + 1, n10);
-        }
-        this.ol[n9] = ec2;
-        this.eK = eb.g(this.eK, this.e(n4, n2));
-        eb.c(this.eK, n5 + n9 * ec.s0(n2), ec.s0(n2));
-        eb.c(this.eK, n5 + n9 * ec.s0(n2), ec.s0(n2), l2);
-    }
+         }
+      }
+   }
 
-    public void c(int n2, long l2, long[] lArray, T t2) {
-        if (this.fa()) {
-            this.g(l2, lArray, t2);
-            return;
-        }
-        long[] lArray2 = this.eK;
-        int n3 = n2;
-        for (long l3 : lArray) {
-            eb.c(lArray2, n3, this.eM, l3);
-            n3 += this.eM;
-        }
-    }
+   public void c(int var1, long var2, long[] var4, T var5) {
+      if (this.fa()) {
+         this.g(var2, var4, (T)var5);
+      } else {
+         long[] var6 = this.eK;
+         int var7 = var1;
 
-    void b(long l2, ec<T> ec2, int n2) {
-        if (this.fb()) {
-            this.a(l2, ec2);
-            return;
-        }
-        if (this.eX()) {
-            this.ol[(int)l2] = ec2;
-        } else {
-            int n3 = this.v0(n2);
-            int n4 = eb.a(this.eK, n3, this.fe(), l2, ec.s0(n2), 0);
-            this.ol[n4] = ec2;
-        }
-    }
+         for (long var11 : var4) {
+            eb.c(var6, var7, this.eM, var11);
+            var7 += this.eM;
+         }
+      }
+   }
 
-    void k(long l2, int n2) {
-        int n3;
-        int n4 = this.fe();
-        if (this.fb() && !ec.p(n4, n3 = this.fc())) {
-            this.a(n2, l2, true);
+   void b(long var1, ec<T> var3, int var4) {
+      if (this.fb()) {
+         this.a(var1, var3);
+      } else {
+         if (this.eX()) {
+            this.ol[(int)var1] = var3;
+         } else {
+            int var5 = this.v0(var4);
+            int var6 = eb.a(this.eK, var5, this.fe(), var1, s0(var4), 0);
+            this.ol[var6] = var3;
+         }
+      }
+   }
+
+   void k(long var1, int var3) {
+      int var4 = this.fe();
+      if (this.fb()) {
+         int var5 = this.fc();
+         if (!p(var4, var5)) {
+            this.a(var3, var1, true);
             return;
-        }
-        if (this.fb()) {
-            this.w(l2);
-            this.u0(n4 - 1);
-            return;
-        }
-        n3 = this.fc();
-        long l3 = 32L * (1L << n2);
-        long l4 = (long)(32 + ec.s0(n2)) * ((long)this.ol.length - 1L);
-        if (this.eX() && l4 < l3) {
-            int n5 = this.u1(n2);
+         }
+      }
+
+      if (this.fb()) {
+         this.w(var1);
+         this.u0(var4 - 1);
+      } else {
+         int var19 = this.fc();
+         long var6 = 32L * (1L << var3);
+         long var8 = (32 + s0(var3)) * (this.ol.length - 1L);
+         if (this.eX() && var8 < var6) {
+            int var20 = this.u1(var3);
             this.j(false);
-            this.u0(--n4);
-            int n6 = this.u1(n2);
-            int n7 = this.e(n3, n2);
-            long[] lArray = eb.v(n7);
-            ec[] ecArray = E.a(ec.class, n4);
-            int n8 = this.v0(n2);
-            eb.d(this.eK, 0, lArray, 0, n8);
-            int n9 = 0;
-            int n10 = 0;
-            while ((long)n10 < 1L << n2) {
-                if ((long)n10 != l2 && this.ol[n10] != null) {
-                    ecArray[n9] = this.ol[n10];
-                    eb.c(lArray, n8 + n9 * ec.s0(n2), ec.s0(n2), n10);
-                    ++n9;
-                }
-                ++n10;
-            }
-            eb.d(this.eK, n5, lArray, n6, n7 - n6);
-            this.eK = lArray;
-            this.ol = ecArray;
-            return;
-        }
-        if (this.eX()) {
-            this.u0(n4 - 1);
-            this.ol[(int)l2] = null;
-        } else {
-            int n11;
-            int n12 = this.v0(n2);
-            int n13 = eb.a(this.eK, n12, n4, l2, ec.s0(n2), 0);
-            this.u0(n4 - 1);
-            int n14 = n4 - n13 - 1;
-            if (this.ol.length > n4) {
-                n11 = n4 - 1;
-                int n15 = n11 = (n11 & 1) == 0 ? n11 : n11 + 1;
-                if (n11 > 0) {
-                    ec[] ecArray = E.a(ec.class, n11);
-                    System.arraycopy(this.ol, 0, ecArray, 0, n13);
-                    System.arraycopy(this.ol, n13 + 1, ecArray, n13, n14);
-                    this.ol = ecArray;
-                } else {
-                    this.ol = null;
-                }
-            } else if (n13 + 1 < this.ol.length) {
-                System.arraycopy(this.ol, n13 + 1, this.ol, n13, n14);
-            }
-            n11 = this.v0(n2) + ec.s0(n2) * n13;
-            eb.d(this.eK, n11, ec.s0(n2));
-            this.eK = eb.i(this.eK, this.e(n3, n2));
-        }
-    }
+            this.u0(--var4);
+            int var21 = this.u1(var3);
+            int var22 = this.e(var19, var3);
+            long[] var25 = eb.v(var22);
+            ec[] var26 = E.a(ec.class, var4);
+            int var15 = this.v0(var3);
+            eb.d(this.eK, 0, var25, 0, var15);
+            int var16 = 0;
 
-    boolean e(int n2, long l2, long[] lArray) {
-        if (this.fa()) {
-            et<T> et2 = this.v(l2);
-            if (et2 == null) {
-                return false;
+            for (int var17 = 0; var17 < 1L << var3; var17++) {
+               if (var17 != var1 && this.ol[var17] != null) {
+                  var26[var16] = this.ol[var17];
+                  eb.c(var25, var15 + var16 * s0(var3), s0(var3), var17);
+                  var16++;
+               }
             }
-            long[] lArray2 = et2.ae();
-            long l3 = -1L << this.eM ^ 0xFFFFFFFFFFFFFFFFL;
-            for (int i2 = 0; i2 < lArray.length; ++i2) {
-                if (((lArray2[i2] ^ lArray[i2]) & l3) == 0L) continue;
-                return false;
+
+            eb.d(this.eK, var20, var25, var21, var22 - var21);
+            this.eK = var25;
+            this.ol = var26;
+         } else {
+            if (this.eX()) {
+               this.u0(var4 - 1);
+               this.ol[(int)var1] = null;
+            } else {
+               int var10 = this.v0(var3);
+               int var11 = eb.a(this.eK, var10, var4, var1, s0(var3), 0);
+               this.u0(var4 - 1);
+               int var12 = var4 - var11 - 1;
+               if (this.ol.length > var4) {
+                  int var13 = var4 - 1;
+                  var13 = (var13 & 1) == 0 ? var13 : var13 + 1;
+                  if (var13 > 0) {
+                     ec[] var14 = E.a(ec.class, var13);
+                     System.arraycopy(this.ol, 0, var14, 0, var11);
+                     System.arraycopy(this.ol, var11 + 1, var14, var11, var12);
+                     this.ol = var14;
+                  } else {
+                     this.ol = null;
+                  }
+               } else if (var11 + 1 < this.ol.length) {
+                  System.arraycopy(this.ol, var11 + 1, this.ol, var11, var12);
+               }
+
+               int var24 = this.v0(var3) + s0(var3) * var11;
+               eb.d(this.eK, var24, s0(var3));
+               this.eK = eb.i(this.eK, this.e(var19, var3));
             }
+         }
+      }
+   }
+
+   boolean e(int var1, long var2, long[] var4) {
+      if (this.fa()) {
+         et var12 = this.v(var2);
+         if (var12 == null) {
+            return false;
+         } else {
+            long[] var13 = var12.ae();
+            long var14 = ~(-1L << this.eM);
+
+            for (int var15 = 0; var15 < var4.length; var15++) {
+               if (((var13[var15] ^ var4[var15]) & var14) != 0L) {
+                  return false;
+               }
+            }
+
             return true;
-        }
-        long[] lArray3 = this.eK;
-        int n3 = n2;
-        long l4 = -1L << this.eM ^ 0xFFFFFFFFFFFFFFFFL;
-        for (int i3 = 0; i3 < lArray.length; ++i3) {
-            long l5 = eb.g(lArray3, n3 + i3 * this.eM, this.eM);
-            if (l5 == (lArray[i3] & l4)) continue;
+         }
+      } else {
+         long[] var5 = this.eK;
+         int var6 = var1;
+         long var7 = ~(-1L << this.eM);
+
+         for (int var9 = 0; var9 < var4.length; var9++) {
+            long var10 = eb.g(var5, var6 + var9 * this.eM, this.eM);
+            if (var10 != (var4[var9] & var7)) {
+               return false;
+            }
+         }
+
+         return true;
+      }
+   }
+
+   boolean u(long var1) {
+      return this.oq.a(var1);
+   }
+
+   et<T> v(long var1) {
+      return this.oq.b(var1);
+   }
+
+   et<T> g(long var1, long[] var3, T var4) {
+      long[] var5 = new long[var3.length];
+      System.arraycopy(var3, 0, var5, 0, var3.length);
+      return this.oq.a(var1, this.i(var5, (T)var4));
+   }
+
+   et<T> h(long var1, long[] var3, T var4) {
+      return this.oq.a(var1, this.i(var3, (T)var4));
+   }
+
+   et<T> a(long var1, ec<T> var3) {
+      return this.oq.a(var1, this.a(var3));
+   }
+
+   et<T> w(long var1) {
+      return this.oq.c(var1);
+   }
+
+   boolean ag(long[] var1, long[] var2) {
+      long var3 = ~(-1L << this.eM);
+
+      for (int var5 = 0; var5 < var1.length; var5++) {
+         if (((var1[var5] ^ var2[var5]) & var3) != 0L) {
             return false;
-        }
-        return true;
-    }
+         }
+      }
 
-    boolean u(long l2) {
-        return this.oq.a(l2);
-    }
+      return true;
+   }
 
-    et<T> v(long l2) {
-        return this.oq.b(l2);
-    }
+   void i(long var1, long[] var3, T var4) {
+      int var5 = var3.length;
+      if (this.fa()) {
+         this.b(var1, -1, var3, (T)var4);
+      } else {
+         int var6 = this.m(var1, var5);
+         this.b(var1, var6, var3, (T)var4);
+      }
+   }
 
-    et<T> g(long l2, long[] lArray, T t2) {
-        long[] lArray2 = new long[lArray.length];
-        System.arraycopy(lArray, 0, lArray2, 0, lArray.length);
-        return this.oq.a(l2, this.i(lArray2, t2));
-    }
+   void b(long var1, int var3, long[] var4, T var5) {
+      int var6 = var4.length;
+      int var7 = this.fe();
+      int var8 = this.fc();
+      if (!this.fa() && p(var7, var8)) {
+         this.n(var7, var8, var6);
+      }
 
-    et<T> h(long l2, long[] lArray, T t2) {
-        return this.oq.a(l2, this.i(lArray, t2));
-    }
+      if (this.fa()) {
+         this.g(var1, var4, (T)var5);
+         this.t1(var8 + 1);
+      } else {
+         if (this.eI == null) {
+            this.eI = (T[])E.am(1);
+         }
 
-    et<T> a(long l2, ec<T> ec2) {
-        return this.oq.a(l2, this.a(ec2));
-    }
-
-    et<T> w(long l2) {
-        return this.oq.c(l2);
-    }
-
-    boolean ag(long[] lArray, long[] lArray2) {
-        long l2 = -1L << this.eM ^ 0xFFFFFFFFFFFFFFFFL;
-        for (int i2 = 0; i2 < lArray.length; ++i2) {
-            if (((lArray[i2] ^ lArray2[i2]) & l2) == 0L) continue;
-            return false;
-        }
-        return true;
-    }
-
-    void i(long l2, long[] lArray, T t2) {
-        int n2 = lArray.length;
-        if (this.fa()) {
-            this.b(l2, -1, lArray, t2);
-            return;
-        }
-        int n3 = this.m(l2, n2);
-        this.b(l2, n3, lArray, t2);
-    }
-
-    void b(long l2, int n2, long[] lArray, T t2) {
-        int n3;
-        int n4 = lArray.length;
-        int n5 = this.fe();
-        int n6 = this.fc();
-        if (!this.fa() && ec.p(n5, n6)) {
-            this.n(n5, n6, n4);
-        }
-        if (this.fa()) {
-            this.g(l2, lArray, t2);
-            this.t1(n6 + 1);
-            return;
-        }
-        if (this.eI == null) {
-            this.eI = E.am(1);
-        }
-        long l3 = (long)(n4 * this.eM + 1) * (1L << n4);
-        long l4 = (long)(n4 * this.eM + ec.r1(n4)) * ((long)n6 + 1L);
-        if (!this.eW() && n4 <= 31 && l4 >= l3) {
-            n3 = this.u1(n4);
+         long var9 = (var6 * this.eM + 1) * (1L << var6);
+         long var11 = (var6 * this.eM + r1(var6)) * (var8 + 1L);
+         if (!this.eW() && var6 <= 31 && var11 >= var9) {
+            int var13 = this.u1(var6);
             this.i(true);
-            long[] lArray2 = eb.v(this.e(n6 + 1, n4));
-            T[] TArray = E.am(1 << n4);
-            eb.d(this.eK, 0, lArray2, 0, n3);
-            int n7 = n4 * this.eM;
-            for (int i2 = 0; i2 < n6; ++i2) {
-                int n8 = n3 + i2 * (ec.r1(n4) + n7);
-                int n9 = (int)eb.g(this.eK, n8, ec.r1(n4));
-                eb.a(lArray2, n3 + 1 * n9, true);
-                eb.d(this.eK, n8 + ec.r1(n4), lArray2, n3 + (1 << n4) * 1 + n7 * n9, n7);
-                TArray[n9] = this.eI[i2];
-            }
-            this.eK = lArray2;
-            this.eI = TArray;
-            n2 = this.m(l2, n4);
-        }
-        n2 = -(n2 + 1);
-        this.t1(n6 + 1);
-        if (this.eW()) {
-            for (n3 = 0; n3 < lArray.length; ++n3) {
-                eb.c(this.eK, n2 + this.eM * n3, this.eM, lArray[n3]);
-            }
-            n3 = this.u1(n4);
-            eb.a(this.eK, (int)((long)n3 + 1L * l2), true);
-            this.eI[(int)l2] = t2;
-        } else if (!this.fa()) {
-            long[] lArray3 = this.eK = eb.g(this.eK, this.e(n6 + 1, n4));
-            int n10 = n2;
-            eb.c(lArray3, n10 - ec.r1(n4), ec.r1(n4) + n4 * this.eM);
-            eb.c(lArray3, n10 - ec.r1(n4), ec.r1(n4), l2);
-            for (int i3 = 0; i3 < n4; ++i3) {
-                eb.c(lArray3, n10 + this.eM * i3, this.eM, lArray[i3]);
-            }
-            this.eI = E.c(this.eI, n6 + 1);
-            E.a(this.eI, this.c(n10, l2, n4), t2);
-        } else {
-            throw new IllegalStateException();
-        }
-    }
+            long[] var14 = eb.v(this.e(var8 + 1, var6));
+            Object[] var15 = E.am(1 << var6);
+            eb.d(this.eK, 0, var14, 0, var13);
+            int var16 = var6 * this.eM;
 
-    long[] m(int n2, int n3, int n4) {
-        long[] lArray = new long[n4];
-        int n5 = 0;
-        while (n5 < lArray.length) {
-            int n6 = n5++;
-            lArray[n6] = lArray[n6] | eb.g(this.eK, n2, n3);
-            n2 += n3;
-        }
-        return lArray;
-    }
+            for (int var17 = 0; var17 < var8; var17++) {
+               int var18 = var13 + var17 * (r1(var6) + var16);
+               int var19 = (int)eb.g(this.eK, var18, r1(var6));
+               eb.a(var14, var13 + 1 * var19, true);
+               eb.d(this.eK, var18 + r1(var6), var14, var13 + (1 << var6) * 1 + var16 * var19, var16);
+               var15[var19] = this.eI[var17];
+            }
 
-    void a(long[] lArray, int n2, long[] lArray2, int n3) {
-        for (int i2 = 0; i2 < lArray2.length; ++i2) {
-            eb.c(lArray, n2 + n3 * i2, n3, lArray2[i2]);
-        }
-    }
+            this.eK = var14;
+            this.eI = (T[])var15;
+            var3 = this.m(var1, var6);
+         }
 
-    wH<et<T>> eV() {
-        return wH.Sf();
-    }
+         var3 = -(var3 + 1);
+         this.t1(var8 + 1);
+         if (this.eW()) {
+            for (int var21 = 0; var21 < var4.length; var21++) {
+               eb.c(this.eK, var3 + this.eM * var21, this.eM, var4[var21]);
+            }
 
-    void n(int n2, int n3, int n4) {
-        long[] lArray;
-        int n5;
-        int n6;
-        int n7;
-        if (this.oq != null || this.fa() || this.fb()) {
-            throw new IllegalStateException();
-        }
-        this.oq = this.eV();
-        if (this.eW()) {
-            n7 = this.u1(n4);
-            n6 = n7 + (1 << n4) * 1;
-            n5 = n4 * this.eM;
-            int n8 = 0;
-            while ((long)n8 < 1L << n4) {
-                if (eb.d(this.eK, n7 + 1 * n8)) {
-                    int n9 = n6 + n8 * n5;
-                    lArray = this.m(n9, this.eM, n4);
-                    n9 += n4 * this.eM;
-                    this.h(n8, lArray, this.eI[n8]);
-                }
-                ++n8;
+            int var22 = this.u1(var6);
+            eb.a(this.eK, (int)(var22 + 1L * var1), true);
+            this.eI[(int)var1] = (T)var5;
+         } else {
+            if (this.fa()) {
+               throw new IllegalStateException();
             }
-        } else {
-            n6 = n7 = this.u1(n4);
-            for (n5 = 0; n5 < n3; ++n5) {
-                long l2 = eb.g(this.eK, n6, ec.r1(n4));
-                lArray = this.m(n6 += ec.r1(n4), this.eM, n4);
-                n6 += n4 * this.eM;
-                this.h(l2, lArray, this.eI[n5]);
-            }
-        }
-        if (this.eX()) {
-            n7 = 0;
-            while ((long)n7 < 1L << n4) {
-                if (this.ol[n7] != null) {
-                    this.a(n7, this.ol[n7]);
-                }
-                ++n7;
-            }
-        } else {
-            n7 = this.v0(n4);
-            for (n6 = 0; n6 < n2; ++n6) {
-                long l3 = eb.g(this.eK, n7, ec.s0(n4));
-                n7 += ec.s0(n4);
-                this.a(l3, this.ol[n6]);
-            }
-        }
-        this.i(false);
-        this.j(false);
-        this.k(true);
-        this.l(true);
-        this.eK = eb.i(this.eK, this.s1(n4));
-        this.ol = null;
-        this.eI = null;
-    }
 
-    T a(int n2, long l2, boolean bl2) {
-        wJ<et<T>> wJ2;
-        int n3;
-        Object object;
-        Object object2;
-        Object object3;
-        int n4;
-        int n5;
-        if (this.oq == null || !this.fa() || !this.fb()) {
-            throw new IllegalStateException();
-        }
-        this.k(false);
-        this.l(false);
-        if (bl2) {
-            n5 = this.fe() - 1;
-            n4 = this.fc();
-            this.u0(n5);
-        } else {
-            n5 = this.fe();
-            n4 = this.fc() - 1;
-            this.t1(n4);
-        }
-        long l3 = (long)(n2 * this.eM + 1) * (1L << n2);
-        long l4 = (n2 * this.eM + ec.r1(n2)) * n4;
-        boolean bl3 = n2 <= 31 && l4 >= l3;
-        this.i(bl3);
-        if (n2 <= 31 && (long)((32 + ec.s0(n2)) * n5) >= 32L * (1L << n2)) {
-            object3 = E.a(ec.class, 1 << n2);
-            object2 = this.oq.Sg();
-            while (((wJ)object2).hasNext()) {
-                object = ((wJ)object2).Si();
-                if (((et)object.value()).oy == null || object.ao() == l2) continue;
-                object3[(int)object.ao()] = ((et)object.value()).oy;
+            this.eK = eb.g(this.eK, this.e(var8 + 1, var6));
+            long[] var23 = this.eK;
+            int var24 = var3;
+            eb.c(var23, var3 - r1(var6), r1(var6) + var6 * this.eM);
+            eb.c(var23, var3 - r1(var6), r1(var6), var1);
+
+            for (int var25 = 0; var25 < var6; var25++) {
+               eb.c(var23, var24 + this.eM * var25, this.eM, var4[var25]);
             }
-            this.ol = object3;
+
+            this.eI = (T[])E.c(this.eI, var8 + 1);
+            E.a(this.eI, this.c(var24, var1, var6), var5);
+         }
+      }
+   }
+
+   long[] m(int var1, int var2, int var3) {
+      long[] var4 = new long[var3];
+
+      for (int var5 = 0; var5 < var4.length; var5++) {
+         var4[var5] |= eb.g(this.eK, var1, var2);
+         var1 += var2;
+      }
+
+      return var4;
+   }
+
+   void a(long[] var1, int var2, long[] var3, int var4) {
+      for (int var5 = 0; var5 < var3.length; var5++) {
+         eb.c(var1, var2 + var4 * var5, var4, var3[var5]);
+      }
+   }
+
+   wH<et<T>> eV() {
+      return wH.Sf();
+   }
+
+   void n(int var1, int var2, int var3) {
+      if (this.oq == null && !this.fa() && !this.fb()) {
+         this.oq = this.eV();
+         if (this.eW()) {
+            int var4 = this.u1(var3);
+            int var5 = var4 + (1 << var3) * 1;
+            int var6 = var3 * this.eM;
+
+            for (int var7 = 0; var7 < 1L << var3; var7++) {
+               if (eb.d(this.eK, var4 + 1 * var7)) {
+                  int var8 = var5 + var7 * var6;
+                  long[] var9 = this.m(var8, this.eM, var3);
+                  var8 += var3 * this.eM;
+                  this.h(var7, var9, this.eI[var7]);
+               }
+            }
+         } else {
+            int var10 = this.u1(var3);
+            int var13 = var10;
+
+            for (int var16 = 0; var16 < var2; var16++) {
+               long var18 = eb.g(this.eK, var13, r1(var3));
+               var13 += r1(var3);
+               long[] var20 = this.m(var13, this.eM, var3);
+               var13 += var3 * this.eM;
+               this.h(var18, var20, this.eI[var16]);
+            }
+         }
+
+         if (this.eX()) {
+            for (int var11 = 0; var11 < 1L << var3; var11++) {
+               if (this.ol[var11] != null) {
+                  this.a(var11, this.ol[var11]);
+               }
+            }
+         } else {
+            int var12 = this.v0(var3);
+
+            for (int var15 = 0; var15 < var1; var15++) {
+               long var17 = eb.g(this.eK, var12, s0(var3));
+               var12 += s0(var3);
+               this.a(var17, this.ol[var15]);
+            }
+         }
+
+         this.i(false);
+         this.j(false);
+         this.k(true);
+         this.l(true);
+         this.eK = eb.i(this.eK, this.s1(var3));
+         this.ol = null;
+         this.eI = null;
+      } else {
+         throw new IllegalStateException();
+      }
+   }
+
+   T a(int var1, long var2, boolean var4) {
+      if (this.oq != null && this.fa() && this.fb()) {
+         this.k(false);
+         this.l(false);
+         int var5;
+         int var6;
+         if (var4) {
+            var5 = this.fe() - 1;
+            var6 = this.fc();
+            this.u0(var5);
+         } else {
+            var5 = this.fe();
+            var6 = this.fc() - 1;
+            this.t1(var6);
+         }
+
+         long var7 = (var1 * this.eM + 1) * (1L << var1);
+         long var9 = (var1 * this.eM + r1(var1)) * var6;
+         boolean var11 = var1 <= 31 && var9 >= var7;
+         this.i(var11);
+         if (var1 <= 31 && (32 + s0(var1)) * var5 >= 32L * (1L << var1)) {
+            ec[] var23 = E.a(ec.class, 1 << var1);
+            wJ var25 = this.oq.Sg();
+
+            while (var25.hasNext()) {
+               wK var27 = var25.Si();
+               if (((et)var27.value()).oy != null && var27.ao() != var2) {
+                  var23[(int)var27.ao()] = ((et)var27.value()).oy;
+               }
+            }
+
+            this.ol = var23;
             this.j(true);
-        } else {
+         } else {
             this.j(false);
-            int n6 = this.e(n4, n2);
-            object2 = eb.v(n6);
-            object = E.a(ec.class, n5);
-            n3 = this.v0(n2);
-            eb.d(this.eK, 0, (long[])object2, 0, n3);
-            int n7 = 0;
-            wJ<et<T>> wJ3 = this.oq.Sg();
-            while (wJ3.hasNext()) {
-                long l5;
-                wJ2 = wJ3.Si();
-                if (((wK)((Object)wJ2)).value().oy == null || (l5 = ((wK)((Object)wJ2)).ao()) == l2) continue;
-                object[n7] = ((wK)((Object)wJ2)).value().oy;
-                eb.c((long[])object2, n3 + n7 * ec.s0(n2), ec.s0(n2), l5);
-                ++n7;
+            int var12 = this.e(var6, var1);
+            long[] var13 = eb.v(var12);
+            ec[] var14 = E.a(ec.class, var5);
+            int var15 = this.v0(var1);
+            eb.d(this.eK, 0, var13, 0, var15);
+            int var16 = 0;
+            wJ var17 = this.oq.Sg();
+
+            while (var17.hasNext()) {
+               wK var18 = var17.Si();
+               if (((et)var18.value()).oy != null) {
+                  long var19 = var18.ao();
+                  if (var19 != var2) {
+                     var14[var16] = ((et)var18.value()).oy;
+                     eb.c(var13, var15 + var16 * s0(var1), s0(var1), var19);
+                     var16++;
+                  }
+               }
             }
-            this.eK = (long[])object2;
-            this.ol = object;
-        }
-        object3 = null;
-        int n8 = this.u1(n2);
-        object = eb.v(this.e(n4, n2));
-        eb.d(this.eK, 0, (long[])object, 0, n8);
-        n3 = n2 * this.eM;
-        if (bl3) {
-            T[] TArray = E.am(1 << n2);
-            int n9 = n8 + (1 << n2) * 1;
-            wJ2 = this.oq.Sg();
-            while (wJ2.hasNext()) {
-                wK<et<T>> wK2 = wJ2.Si();
-                if (wK2.value().ae() == null) continue;
-                if (wK2.ao() == l2) {
-                    object3 = wK2.value().ag();
-                    continue;
-                }
-                int n10 = (int)wK2.ao();
-                eb.a((long[])object, n8 + 1 * n10, true);
-                int n11 = n9 + n3 * n10;
-                this.a((long[])object, n11, wK2.value().ae(), this.eM);
-                TArray[n10] = wK2.value().ag();
+
+            this.eK = var13;
+            this.ol = var14;
+         }
+
+         Object var24 = null;
+         int var26 = this.u1(var1);
+         long[] var28 = eb.v(this.e(var6, var1));
+         eb.d(this.eK, 0, var28, 0, var26);
+         int var29 = var1 * this.eM;
+         if (var11) {
+            Object[] var30 = E.am(1 << var1);
+            int var32 = var26 + (1 << var1) * 1;
+            wJ var34 = this.oq.Sg();
+
+            while (var34.hasNext()) {
+               wK var36 = var34.Si();
+               if (((et)var36.value()).ae() != null) {
+                  if (var36.ao() == var2) {
+                     var24 = ((et)var36.value()).ag();
+                  } else {
+                     int var20 = (int)var36.ao();
+                     eb.a(var28, var26 + 1 * var20, true);
+                     int var21 = var32 + var29 * var20;
+                     this.a(var28, var21, ((et)var36.value()).ae(), this.eM);
+                     var30[var20] = ((et)var36.value()).ag();
+                  }
+               }
             }
-            this.eK = (long[])object;
-            this.eI = TArray;
-        } else {
-            T[] TArray = E.am(n4);
-            int n12 = 0;
-            wJ2 = this.oq.Sg();
-            int n13 = n8;
-            while (wJ2.hasNext()) {
-                wK wK3 = wJ2.Si();
-                long l6 = wK3.ao();
-                if (((et)wK3.value()).ae() == null) continue;
-                if (l6 == l2) {
-                    object3 = ((et)wK3.value()).ag();
-                    continue;
-                }
-                TArray[n12] = ((et)wK3.value()).ag();
-                eb.c((long[])object, n13, ec.r1(n2), l6);
-                this.a((long[])object, n13 += ec.r1(n2), ((et)wK3.value()).ae(), this.eM);
-                n13 += n3;
-                ++n12;
+
+            this.eK = var28;
+            this.eI = (T[])var30;
+         } else {
+            Object[] var31 = E.am(var6);
+            int var33 = 0;
+            wJ var35 = this.oq.Sg();
+            int var37 = var26;
+
+            while (var35.hasNext()) {
+               wK var39 = var35.Si();
+               long var40 = var39.ao();
+               if (((et)var39.value()).ae() != null) {
+                  if (var40 == var2) {
+                     var24 = ((et)var39.value()).ag();
+                  } else {
+                     var31[var33] = ((et)var39.value()).ag();
+                     eb.c(var28, var37, r1(var1), var40);
+                     var37 += r1(var1);
+                     this.a(var28, var37, ((et)var39.value()).ae(), this.eM);
+                     var37 += var29;
+                     var33++;
+                  }
+               }
             }
-            this.eK = (long[])object;
-            this.eI = TArray;
-        }
-        if (n4 == 0) {
+
+            this.eK = var28;
+            this.eI = (T[])var31;
+         }
+
+         if (var6 == 0) {
             this.eI = null;
-        }
-        this.oq = null;
-        return (T)object3;
-    }
+         }
 
-    T f(int n2, long l2, long[] lArray) {
-        if (this.fa()) {
-            long l3 = -1L << this.eM;
-            et<T> et2 = this.v(l2);
-            long[] lArray2 = et2.ae();
-            for (int i2 = 0; i2 < lArray.length; ++i2) {
-                int n3 = i2;
-                lArray[n3] = lArray[n3] & l3;
-                int n4 = i2;
-                lArray[n4] = lArray[n4] | lArray2[i2];
-            }
-            return et2.ag();
-        }
-        long[] lArray3 = this.eK;
-        int n5 = n2;
-        int n6 = this.c(n5, l2, lArray.length);
-        long l4 = -1L << this.eM;
-        int n7 = 0;
-        while (n7 < lArray.length) {
-            int n8 = n7;
-            lArray[n8] = lArray[n8] & l4;
-            int n9 = n7++;
-            lArray[n9] = lArray[n9] | eb.g(lArray3, n5, this.eM);
-            n5 += this.eM;
-        }
-        return this.eI[n6];
-    }
+         this.oq = null;
+         return (T)var24;
+      } else {
+         throw new IllegalStateException();
+      }
+   }
 
-    et<T> a(int n2, long l2, long[] lArray, long[] lArray2, long[] lArray3) {
-        int n3;
-        long[] lArray4 = this.eK;
-        int n4 = n2;
-        long l3 = -1L << this.eM;
-        for (n3 = 0; n3 < lArray.length; ++n3) {
-            int n5 = n3;
-            lArray[n5] = lArray[n5] & l3;
-            int n6 = n3;
-            lArray[n6] = lArray[n6] | eb.g(lArray4, n4, this.eM);
-            if (lArray[n3] < lArray2[n3] || lArray[n3] > lArray3[n3]) {
-                return null;
-            }
-            n4 += this.eM;
-        }
-        n3 = this.c(n2, l2, lArray.length);
-        return this.i(lArray, this.eI[n3]);
-    }
+   T f(int var1, long var2, long[] var4) {
+      if (this.fa()) {
+         long var11 = -1L << this.eM;
+         et var12 = this.v(var2);
+         long[] var13 = var12.ae();
 
-    boolean a(int n2, long l2, t<T> t2, long[] lArray, long[] lArray2) {
-        int n3;
-        long[] lArray3 = this.eK;
-        int n4 = n2;
-        long[] lArray4 = t2.ae();
-        long l3 = -1L << this.eM;
-        for (n3 = 0; n3 < lArray4.length; ++n3) {
-            int n5 = n3;
-            lArray4[n5] = lArray4[n5] & l3;
-            int n6 = n3;
-            lArray4[n6] = lArray4[n6] | eb.g(lArray3, n4, this.eM);
-            if (lArray4[n3] < lArray[n3] || lArray4[n3] > lArray2[n3]) {
-                return false;
-            }
-            n4 += this.eM;
-        }
-        n3 = this.c(n2, l2, lArray4.length);
-        t2.c(this.eI[n3]);
-        return true;
-    }
+         for (int var9 = 0; var9 < var4.length; var9++) {
+            var4[var9] &= var11;
+            var4[var9] |= var13[var9];
+         }
 
-    et<T> g(int n2, long l2, long[] lArray) {
-        long[] lArray2 = this.eK;
-        int n3 = n2;
-        long l3 = -1L << this.eM;
-        int n4 = 0;
-        while (n4 < lArray.length) {
-            int n5 = n4;
-            lArray[n5] = lArray[n5] & l3;
-            int n6 = n4++;
-            lArray[n6] = lArray[n6] | eb.g(lArray2, n3, this.eM);
-            n3 += this.eM;
-        }
-        n4 = this.c(n2, l2, lArray.length);
-        return this.i(lArray, this.eI[n4]);
-    }
+         return (T)var12.ag();
+      } else {
+         long[] var5 = this.eK;
+         int var6 = var1;
+         int var7 = this.c(var1, var2, var4.length);
+         long var8 = -1L << this.eM;
 
-    t<T> a(int n2, long l2, int n3, long[] lArray, long[] lArray2, long[] lArray3, int[] nArray, int[] nArray2) {
-        int n4;
-        int n5;
-        long[] lArray4 = this.eK;
-        int n6 = this.c(n2, l2, n3);
-        T t2 = this.eI[n6];
-        if (t2 instanceof t) {
-            long[] lArray5 = ((t)t2).ae();
-            for (int n7 : nArray) {
-                if (lArray5[n7] >= lArray2[n7]) continue;
-                return null;
-            }
-            for (int n7 : nArray2) {
-                if (lArray5[n7] <= lArray3[n7]) continue;
-                return null;
-            }
-            return (t)t2;
-        }
-        long[] lArray6 = new long[n3];
-        System.arraycopy(lArray, 0, lArray6, 0, n3);
-        aq.a(l2, this.eM, lArray6);
-        long l3 = -1L << this.eM;
-        int[] nArray3 = nArray;
-        int n8 = nArray3.length;
-        for (n5 = 0; n5 < n8; ++n5) {
-            int n9 = n4 = nArray3[n5];
-            lArray6[n9] = lArray6[n9] & l3;
-            int n10 = n4;
-            lArray6[n10] = lArray6[n10] | eb.g(lArray4, n2 + n4 * this.eM, this.eM);
-            if (lArray6[n4] >= lArray2[n4]) continue;
+         for (int var10 = 0; var10 < var4.length; var10++) {
+            var4[var10] &= var8;
+            var4[var10] |= eb.g(var5, var6, this.eM);
+            var6 += this.eM;
+         }
+
+         return this.eI[var7];
+      }
+   }
+
+   et<T> a(int var1, long var2, long[] var4, long[] var5, long[] var6) {
+      long[] var7 = this.eK;
+      int var8 = var1;
+      long var9 = -1L << this.eM;
+
+      for (int var11 = 0; var11 < var4.length; var11++) {
+         var4[var11] &= var9;
+         var4[var11] |= eb.g(var7, var8, this.eM);
+         if (var4[var11] < var5[var11] || var4[var11] > var6[var11]) {
             return null;
-        }
-        nArray3 = nArray2;
-        n8 = nArray3.length;
-        for (n5 = 0; n5 < n8; ++n5) {
-            int n11 = n4 = nArray3[n5];
-            lArray6[n11] = lArray6[n11] & l3;
-            int n12 = n4;
-            lArray6[n12] = lArray6[n12] | eb.g(lArray4, n2 + n4 * this.eM, this.eM);
-            if (lArray6[n4] <= lArray3[n4]) continue;
-            return null;
-        }
-        int n13 = n2;
-        n8 = 0;
-        while (n8 < lArray6.length) {
-            int n14 = n8;
-            lArray6[n14] = lArray6[n14] & l3;
-            int n15 = n8++;
-            lArray6[n15] = lArray6[n15] | eb.g(lArray4, n13, this.eM);
-            n13 += this.eM;
-        }
-        return this.i(lArray6, t2);
-    }
+         }
 
-    t<T> a(int n2, long l2, int n3, long[] lArray, long[] lArray2, long[] lArray3) {
-        int n4 = this.c(n2, l2, n3);
-        T t2 = this.eI[n4];
-        if (t2 instanceof t) {
-            return (t)t2;
-        }
-        long[] lArray4 = new long[n3];
-        System.arraycopy(lArray, 0, lArray4, 0, n3);
-        aq.a(l2, this.eM, lArray4);
-        long[] lArray5 = this.eK;
-        int n5 = n2;
-        long l3 = -1L << this.eM;
-        int n6 = 0;
-        while (n6 < lArray4.length) {
-            int n7 = n6;
-            lArray4[n7] = lArray4[n7] & l3;
-            int n8 = n6++;
-            lArray4[n8] = lArray4[n8] | eb.g(lArray5, n5, this.eM);
-            n5 += this.eM;
-        }
-        return new t<T>(lArray4, t2);
-    }
+         var8 += this.eM;
+      }
 
-    T b(int n2, long l2, int n3) {
-        if (!this.fa()) {
-            int n4 = this.c(n2, l2, n3);
-            return this.eI[n4];
-        }
-        return this.v(l2).ag();
-    }
+      int var12 = this.c(var1, var2, var4.length);
+      return this.i(var4, this.eI[var12]);
+   }
 
-    T a(int n2, long l2, long[] lArray, int n3, T t2) {
-        if (!this.fa()) {
-            int n4 = this.c(n2, l2, n3);
-            T t3 = this.eI[n4];
-            this.eI[n4] = t2;
-            return t3;
-        }
-        et<T> et2 = this.h(l2, lArray, t2);
-        return et2 == null ? null : (T)et2.ag();
-    }
+   boolean a(int var1, long var2, t<T> var4, long[] var5, long[] var6) {
+      long[] var7 = this.eK;
+      int var8 = var1;
+      long[] var9 = var4.ae();
+      long var10 = -1L << this.eM;
 
-    T l(long l2, int n2) {
-        if (this.eW()) {
-            return this.b(-1, l2, -1);
-        }
-        int n3 = this.m(l2, n2);
-        return this.b(n3, l2, n2);
-    }
+      for (int var12 = 0; var12 < var9.length; var12++) {
+         var9[var12] &= var10;
+         var9[var12] |= eb.g(var7, var8, this.eM);
+         if (var9[var12] < var5[var12] || var9[var12] > var6[var12]) {
+            return false;
+         }
 
-    T i(long l2, long[] lArray) {
-        if (this.fa()) {
-            return this.f(-1, l2, lArray);
-        }
-        int n2 = lArray.length;
-        int n3 = this.m(l2, n2);
-        return this.f(n3, l2, lArray);
-    }
+         var8 += this.eM;
+      }
 
-    T c(long l2, int n2, int n3) {
-        int n4 = this.fc();
-        int n5 = this.fe();
-        if (this.fa() && !ec.p(n5, n4)) {
-            T t2 = this.a(n3, l2, false);
-            return t2;
-        }
-        if (this.fa()) {
-            this.t1(n4 - 1);
-            return this.w(l2).ag();
-        }
-        T t3 = null;
-        long l3 = (long)(n3 * this.eM + 1) * (1L << n3);
-        long l4 = (long)(n3 * this.eM + ec.r1(n3)) * ((long)n4 - 1L);
-        if (this.eW() && l4 < l3) {
+      int var13 = this.c(var1, var2, var9.length);
+      var4.c(this.eI[var13]);
+      return true;
+   }
+
+   et<T> g(int var1, long var2, long[] var4) {
+      long[] var5 = this.eK;
+      int var6 = var1;
+      long var7 = -1L << this.eM;
+
+      for (int var9 = 0; var9 < var4.length; var9++) {
+         var4[var9] &= var7;
+         var4[var9] |= eb.g(var5, var6, this.eM);
+         var6 += this.eM;
+      }
+
+      int var10 = this.c(var1, var2, var4.length);
+      return this.i(var4, this.eI[var10]);
+   }
+
+   t<T> a(int var1, long var2, int var4, long[] var5, long[] var6, long[] var7, int[] var8, int[] var9) {
+      long[] var10 = this.eK;
+      int var11 = this.c(var1, var2, var4);
+      Object var12 = this.eI[var11];
+      if (var12 instanceof t) {
+         long[] var20 = ((t)var12).ae();
+
+         for (int var30 : var8) {
+            if (var20[var30] < var6[var30]) {
+               return null;
+            }
+         }
+
+         for (int var31 : var9) {
+            if (var20[var31] > var7[var31]) {
+               return null;
+            }
+         }
+
+         return (t<T>)var12;
+      } else {
+         long[] var13 = new long[var4];
+         System.arraycopy(var5, 0, var13, 0, var4);
+         aq.a(var2, this.eM, var13);
+         long var14 = -1L << this.eM;
+
+         for (int var19 : var8) {
+            var13[var19] &= var14;
+            var13[var19] |= eb.g(var10, var1 + var19 * this.eM, this.eM);
+            if (var13[var19] < var6[var19]) {
+               return null;
+            }
+         }
+
+         for (int var33 : var9) {
+            var13[var33] &= var14;
+            var13[var33] |= eb.g(var10, var1 + var33 * this.eM, this.eM);
+            if (var13[var33] > var7[var33]) {
+               return null;
+            }
+         }
+
+         int var25 = var1;
+
+         for (int var29 = 0; var29 < var13.length; var29++) {
+            var13[var29] &= var14;
+            var13[var29] |= eb.g(var10, var25, this.eM);
+            var25 += this.eM;
+         }
+
+         return this.i(var13, (T)var12);
+      }
+   }
+
+   t<T> a(int var1, long var2, int var4, long[] var5, long[] var6, long[] var7) {
+      int var8 = this.c(var1, var2, var4);
+      Object var9 = this.eI[var8];
+      if (var9 instanceof t) {
+         return (t<T>)var9;
+      } else {
+         long[] var10 = new long[var4];
+         System.arraycopy(var5, 0, var10, 0, var4);
+         aq.a(var2, this.eM, var10);
+         long[] var11 = this.eK;
+         int var12 = var1;
+         long var13 = -1L << this.eM;
+
+         for (int var15 = 0; var15 < var10.length; var15++) {
+            var10[var15] &= var13;
+            var10[var15] |= eb.g(var11, var12, this.eM);
+            var12 += this.eM;
+         }
+
+         return new t<>(var10, (T)var9);
+      }
+   }
+
+   T b(int var1, long var2, int var4) {
+      if (!this.fa()) {
+         int var5 = this.c(var1, var2, var4);
+         return this.eI[var5];
+      } else {
+         return this.v(var2).ag();
+      }
+   }
+
+   T a(int var1, long var2, long[] var4, int var5, T var6) {
+      if (!this.fa()) {
+         int var9 = this.c(var1, var2, var5);
+         Object var8 = this.eI[var9];
+         this.eI[var9] = (T)var6;
+         return (T)var8;
+      } else {
+         et var7 = this.h(var2, var4, (T)var6);
+         return (T)(var7 == null ? null : var7.ag());
+      }
+   }
+
+   T l(long var1, int var3) {
+      if (this.eW()) {
+         return this.b(-1, var1, -1);
+      } else {
+         int var4 = this.m(var1, var3);
+         return this.b(var4, var1, var3);
+      }
+   }
+
+   T i(long var1, long[] var3) {
+      if (this.fa()) {
+         return this.f(-1, var1, var3);
+      } else {
+         int var4 = var3.length;
+         int var5 = this.m(var1, var4);
+         return this.f(var5, var1, var3);
+      }
+   }
+
+   T c(long var1, int var3, int var4) {
+      int var5 = this.fc();
+      int var6 = this.fe();
+      if (this.fa() && !p(var6, var5)) {
+         return this.a(var4, var1, false);
+      } else if (this.fa()) {
+         this.t1(var5 - 1);
+         return this.w(var1).ag();
+      } else {
+         Object var7 = null;
+         long var8 = (var4 * this.eM + 1) * (1L << var4);
+         long var10 = (var4 * this.eM + r1(var4)) * (var5 - 1L);
+         if (this.eW() && var10 < var8) {
             this.i(false);
-            long[] lArray = eb.v(this.e(n4 - 1, n3));
-            T[] TArray = E.am(n4);
-            int n6 = this.u1(n3);
-            int n7 = n6 + (1 << n3) * 1;
-            eb.d(this.eK, 0, lArray, 0, n6);
-            int n8 = n3 * this.eM;
-            int n9 = 0;
-            int n10 = 0;
-            while ((long)n10 < 1L << n3) {
-                if ((long)n10 == l2) {
-                    t3 = this.eI[n10];
-                } else if (eb.d(this.eK, n6 + 1 * n10)) {
-                    int n11 = n6 + n9 * (ec.r1(n3) + n8);
-                    eb.c(lArray, n11, ec.r1(n3), n10);
-                    eb.d(this.eK, n7 + n8 * n10, lArray, n11 + ec.r1(n3), n8);
-                    TArray[n9] = this.eI[n10];
-                    ++n9;
-                }
-                ++n10;
+            long[] var22 = eb.v(this.e(var5 - 1, var4));
+            Object[] var13 = E.am(var5);
+            int var14 = this.u1(var4);
+            int var15 = var14 + (1 << var4) * 1;
+            eb.d(this.eK, 0, var22, 0, var14);
+            int var16 = var4 * this.eM;
+            int var17 = 0;
+
+            for (int var18 = 0; var18 < 1L << var4; var18++) {
+               if (var18 == var1) {
+                  var7 = this.eI[var18];
+               } else if (eb.d(this.eK, var14 + 1 * var18)) {
+                  int var19 = var14 + var17 * (r1(var4) + var16);
+                  eb.c(var22, var19, r1(var4), var18);
+                  eb.d(this.eK, var15 + var16 * var18, var22, var19 + r1(var4), var16);
+                  var13[var17] = this.eI[var18];
+                  var17++;
+               }
             }
-            this.eK = lArray;
-            this.eI = TArray;
-            this.t1(n4 - 1);
-            if (n4 - 1 == 0) {
-                this.eI = null;
+
+            this.eK = var22;
+            this.eI = (T[])var13;
+            this.t1(var5 - 1);
+            if (var5 - 1 == 0) {
+               this.eI = null;
             }
-            return t3;
-        }
-        this.t1(n4 - 1);
-        if (this.eW()) {
-            int n12 = this.u1(n3);
-            eb.a(this.eK, (int)((long)n12 + 1L * l2), false);
-            t3 = this.eI[(int)l2];
-            this.eI[(int)l2] = null;
-        } else if (!this.fa()) {
-            eb.d(this.eK, n2 - ec.r1(n3), ec.r1(n3) + n3 * this.eM);
-            this.eK = eb.i(this.eK, this.e(n4 - 1, n3));
-            int n13 = this.c(n2, l2, n3);
-            t3 = this.eI[n13];
-            E.f(this.eI, n13);
-            this.eI = E.e(this.eI, n4 - 1);
-        } else {
-            throw new IllegalStateException();
-        }
-        if (n4 - 1 == 0) {
-            this.eI = null;
-        }
-        return t3;
-    }
 
-    boolean eW() {
-        return (this.oo & 2) != 0;
-    }
+            return (T)var7;
+         } else {
+            this.t1(var5 - 1);
+            if (this.eW()) {
+               int var12 = this.u1(var4);
+               eb.a(this.eK, (int)(var12 + 1L * var1), false);
+               var7 = this.eI[(int)var1];
+               this.eI[(int)var1] = null;
+            } else {
+               if (this.fa()) {
+                  throw new IllegalStateException();
+               }
 
-    void i(boolean bl2) {
-        this.oo = (byte)(bl2 ? this.oo | 2 : this.oo & 0xFFFFFFFD);
-    }
-
-    boolean eX() {
-        return (this.oo & 1) != 0;
-    }
-
-    void j(boolean bl2) {
-        this.oo = (byte)(bl2 ? this.oo | 1 : this.oo & 0xFFFFFFFE);
-    }
-
-    boolean eY() {
-        return (this.oo & 5) == 0;
-    }
-
-    boolean eZ() {
-        return (this.oo & 6) == 0;
-    }
-
-    boolean fa() {
-        return (this.oo & 4) != 0;
-    }
-
-    void k(boolean bl2) {
-        this.oo = (byte)(bl2 ? this.oo | 4 : this.oo & 0xFFFFFFFB);
-    }
-
-    boolean fb() {
-        return this.fa();
-    }
-
-    void l(boolean bl2) {
-        this.k(bl2);
-    }
-
-    int fc() {
-        return this.on;
-    }
-
-    void t1(int n2) {
-        this.on = n2;
-    }
-
-    int fe() {
-        return this.om;
-    }
-
-    void u0(int n2) {
-        this.om = n2;
-    }
-
-    int u1(int n2) {
-        int n3 = 0;
-        if (this.eY()) {
-            n3 = this.fe() * ec.s0(n2);
-        }
-        return this.v0(n2) + n3;
-    }
-
-    int v0(int n2) {
-        return this.ff() + this.eN * n2;
-    }
-
-    int ff() {
-        return 0;
-    }
-
-    private int c(int n2, long l2, int n3) {
-        if (this.eW()) {
-            return (int)l2;
-        }
-        int n4 = this.u1(n3);
-        int n5 = (n2 - ec.r1(n3) - n4) / (this.eM * n3 + ec.r1(n3));
-        return n5;
-    }
-
-    int m(long l2, int n2) {
-        int n3 = this.u1(n2);
-        if (this.eW()) {
-            int n4 = (int)l2;
-            boolean bl2 = eb.d(this.eK, n3 + 1 * n4);
-            n3 += 1 * (1 << n2);
-            if (!bl2) {
-                return -(n4 * this.eM * n2 + n3) - 1;
+               eb.d(this.eK, var3 - r1(var4), r1(var4) + var4 * this.eM);
+               this.eK = eb.i(this.eK, this.e(var5 - 1, var4));
+               int var21 = this.c(var3, var1, var4);
+               var7 = this.eI[var21];
+               E.f(this.eI, var21);
+               this.eI = (T[])E.e(this.eI, var5 - 1);
             }
-            return n4 * this.eM * n2 + n3;
-        }
-        if (!this.fa()) {
-            int n5 = eb.a(this.eK, n3, this.fc(), l2, ec.r1(n2), n2 * this.eM);
-            if (n5 < 0) {
-                n5 = -(n5 + 1);
-                n5 *= ec.r1(n2) + this.eM * n2;
-                return -((n5 += ec.r1(n2)) + n3) - 1;
+
+            if (var5 - 1 == 0) {
+               this.eI = null;
             }
-            return n5 * (ec.r1(n2) + this.eM * n2) + n3 + ec.r1(n2);
-        }
-        return Integer.MAX_VALUE;
-    }
 
-    boolean n(long l2, int n2) {
-        if (!this.fa()) {
-            return this.m(l2, n2) >= 0;
-        }
-        et<T> et2 = this.v(l2);
-        return et2 != null && et2.ae() != null;
-    }
+            return (T)var7;
+         }
+      }
+   }
 
-    public void d(long[] lArray, int n2, int n3, long l2) {
-        aq.a(l2, n3, lArray);
-        this.af(lArray);
-        int n4 = lArray.length;
-        int n5 = this.ff();
-        int n6 = n2 + 1 + this.bL();
-        this.az(n6);
-        this.eK = eb.g(this.eK, this.e(this.fc(), n4));
-        eb.c(this.eK, n5, n4 * (n2 + 1));
-        this.ag(lArray);
-    }
+   boolean eW() {
+      return (this.oo & 2) != 0;
+   }
 
-    int bL() {
-        return this.eN;
-    }
+   void i(boolean var1) {
+      this.oo = (byte)(var1 ? this.oo | 2 : this.oo & -3);
+   }
 
-    void az(int n2) {
-        this.eN = (byte)n2;
-    }
+   boolean eX() {
+      return (this.oo & 1) != 0;
+   }
 
-    int bM() {
-        return this.eM;
-    }
+   void j(boolean var1) {
+      this.oo = (byte)(var1 ? this.oo | 1 : this.oo & -2);
+   }
 
-    ec<T> v1(int n2) {
-        return this.ol[n2];
-    }
+   boolean eY() {
+      return (this.oo & 5) == 0;
+   }
 
-    wH<et<T>> fg() {
-        return this.oq;
-    }
+   boolean eZ() {
+      return (this.oo & 6) == 0;
+   }
 
-    wJ<et<T>> fh() {
-        return this.oq.Sg();
-    }
+   boolean fa() {
+      return (this.oo & 4) != 0;
+   }
 
-    ec<T>[] fi() {
-        return this.ol;
-    }
+   void k(boolean var1) {
+      this.oo = (byte)(var1 ? this.oo | 4 : this.oo & -5);
+   }
 
-    boolean fj() {
-        throw new UnsupportedOperationException();
-    }
+   boolean fb() {
+      return this.fa();
+   }
 
-    void m(boolean bl2) {
-    }
+   void l(boolean var1) {
+      this.k(var1);
+   }
+
+   int fc() {
+      return this.on;
+   }
+
+   void t1(int var1) {
+      this.on = var1;
+   }
+
+   int fe() {
+      return this.om;
+   }
+
+   void u0(int var1) {
+      this.om = var1;
+   }
+
+   int u1(int var1) {
+      int var2 = 0;
+      if (this.eY()) {
+         var2 = this.fe() * s0(var1);
+      }
+
+      return this.v0(var1) + var2;
+   }
+
+   int v0(int var1) {
+      return this.ff() + this.eN * var1;
+   }
+
+   int ff() {
+      return 0;
+   }
+
+   private int c(int var1, long var2, int var4) {
+      if (this.eW()) {
+         return (int)var2;
+      } else {
+         int var5 = this.u1(var4);
+         return (var1 - r1(var4) - var5) / (this.eM * var4 + r1(var4));
+      }
+   }
+
+   int m(long var1, int var3) {
+      int var4 = this.u1(var3);
+      if (this.eW()) {
+         int var11 = (int)var1;
+         boolean var6 = eb.d(this.eK, var4 + 1 * var11);
+         var4 += 1 * (1 << var3);
+         return !var6 ? -(var11 * this.eM * var3 + var4) - 1 : var11 * this.eM * var3 + var4;
+      } else if (!this.fa()) {
+         int var5 = eb.a(this.eK, var4, this.fc(), var1, r1(var3), var3 * this.eM);
+         if (var5 < 0) {
+            var5 = -(var5 + 1);
+            var5 *= r1(var3) + this.eM * var3;
+            var5 += r1(var3);
+            return -(var5 + var4) - 1;
+         } else {
+            return var5 * (r1(var3) + this.eM * var3) + var4 + r1(var3);
+         }
+      } else {
+         return Integer.MAX_VALUE;
+      }
+   }
+
+   boolean n(long var1, int var3) {
+      if (!this.fa()) {
+         return this.m(var1, var3) >= 0;
+      } else {
+         et var4 = this.v(var1);
+         return var4 != null && var4.ae() != null;
+      }
+   }
+
+   public void d(long[] var1, int var2, int var3, long var4) {
+      aq.a(var4, var3, var1);
+      this.af(var1);
+      int var6 = var1.length;
+      int var7 = this.ff();
+      int var8 = var2 + 1 + this.bL();
+      this.az(var8);
+      this.eK = eb.g(this.eK, this.e(this.fc(), var6));
+      eb.c(this.eK, var7, var6 * (var2 + 1));
+      this.ag(var1);
+   }
+
+   int bL() {
+      return this.eN;
+   }
+
+   void az(int var1) {
+      this.eN = (byte)var1;
+   }
+
+   int bM() {
+      return this.eM;
+   }
+
+   ec<T> v1(int var1) {
+      return this.ol[var1];
+   }
+
+   wH<et<T>> fg() {
+      return this.oq;
+   }
+
+   wJ<et<T>> fh() {
+      return this.oq.Sg();
+   }
+
+   ec<T>[] fi() {
+      return this.ol;
+   }
+
+   boolean fj() {
+      throw new UnsupportedOperationException();
+   }
+
+   void m(boolean var1) {
+   }
 }
-

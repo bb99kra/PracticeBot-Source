@@ -1,33 +1,21 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
 
-import com.sheldera.practicebot.x.nN;
-
+// $VF: synthetic class
 class od {
-    static final /* synthetic */ int[] ctc;
+   static {
+      try {
+         ctc[nN.MACE.ordinal()] = 1;
+      } catch (NoSuchFieldError var3) {
+      }
 
-    static {
-        ctc = new int[nN.values().length];
-        try {
-            od.ctc[nN.MACE.ordinal()] = 1;
-        }
-        catch (NoSuchFieldError noSuchFieldError) {
-            // empty catch block
-        }
-        try {
-            od.ctc[nN.CART.ordinal()] = 2;
-        }
-        catch (NoSuchFieldError noSuchFieldError) {
-            // empty catch block
-        }
-        try {
-            od.ctc[nN.UHC.ordinal()] = 3;
-        }
-        catch (NoSuchFieldError noSuchFieldError) {
-            // empty catch block
-        }
-    }
+      try {
+         ctc[nN.CART.ordinal()] = 2;
+      } catch (NoSuchFieldError var2) {
+      }
+
+      try {
+         ctc[nN.UHC.ordinal()] = 3;
+      } catch (NoSuchFieldError var1) {
+      }
+   }
 }
-

@@ -1,13 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.google.gson.TypeAdapter
- *  com.google.gson.stream.JsonReader
- *  com.google.gson.stream.JsonWriter
- *  org.jetbrains.annotations.NotNull
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.kyori.adventure.text.serializer.gson;
 
 import com.google.gson.TypeAdapter;
@@ -19,45 +9,41 @@ import nexus.libs.kyori.adventure.text.format.TextColor;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-final class TextColorSerializer
-extends TypeAdapter<TextColor> {
-    static final TypeAdapter<TextColor> INSTANCE = new TextColorSerializer(false).nullSafe();
-    static final TypeAdapter<TextColor> DOWNSAMPLE_COLOR = new TextColorSerializer(true).nullSafe();
-    private final boolean downsampleColor;
+final class TextColorSerializer extends TypeAdapter<TextColor> {
+   static final TypeAdapter<TextColor> INSTANCE = new TextColorSerializer(false).nullSafe();
+   static final TypeAdapter<TextColor> DOWNSAMPLE_COLOR = new TextColorSerializer(true).nullSafe();
+   private final boolean downsampleColor;
 
-    private TextColorSerializer(boolean bl2) {
-        this.downsampleColor = bl2;
-    }
+   private TextColorSerializer(boolean var1) {
+      this.downsampleColor = var1;
+   }
 
-    public void write(JsonWriter jsonWriter, TextColor textColor) {
-        if (textColor instanceof NamedTextColor) {
-            jsonWriter.value(NamedTextColor.NAMES.key((NamedTextColor)textColor));
-        } else if (this.downsampleColor) {
-            jsonWriter.value(NamedTextColor.NAMES.key(NamedTextColor.nearestTo(textColor)));
-        } else {
-            jsonWriter.value(TextColorSerializer.asUpperCaseHexString(textColor));
-        }
-    }
+   public void write(JsonWriter var1, TextColor var2) {
+      if (var2 instanceof NamedTextColor) {
+         var1.value(NamedTextColor.NAMES.key((NamedTextColor)var2));
+      } else if (this.downsampleColor) {
+         var1.value(NamedTextColor.NAMES.key(NamedTextColor.nearestTo(var2)));
+      } else {
+         var1.value(asUpperCaseHexString(var2));
+      }
+   }
 
-    private static String asUpperCaseHexString(TextColor textColor) {
-        return String.format(Locale.ROOT, "%c%06X", Character.valueOf('#'), textColor.value());
-    }
+   private static String asUpperCaseHexString(TextColor var0) {
+      return String.format(Locale.ROOT, "%c%06X", '#', var0.value());
+   }
 
-    @Nullable
-    public TextColor read(JsonReader jsonReader) {
-        TextColor textColor = TextColorSerializer.fromString(jsonReader.nextString());
-        if (textColor == null) {
-            return null;
-        }
-        return this.downsampleColor ? NamedTextColor.nearestTo(textColor) : textColor;
-    }
+   @Nullable
+   public TextColor read(JsonReader var1) {
+      TextColor var2 = fromString(var1.nextString());
+      if (var2 == null) {
+         return null;
+      } else {
+         return (TextColor)(this.downsampleColor ? NamedTextColor.nearestTo(var2) : var2);
+      }
+   }
 
-    @Nullable
-    static TextColor fromString(@NotNull String string) {
-        if (string.startsWith("#")) {
-            return TextColor.fromHexString(string);
-        }
-        return NamedTextColor.NAMES.value(string);
-    }
+   @Nullable
+   static TextColor fromString(@NotNull String var0) {
+      return var0.startsWith("#") ? TextColor.fromHexString(var0) : NamedTextColor.NAMES.value(var0);
+   }
 }
-

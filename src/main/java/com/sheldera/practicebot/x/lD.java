@@ -1,21 +1,7 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.mojang.datafixers.DataFixer
- *  net.minecraft.advancements.AdvancementHolder
- *  net.minecraft.advancements.AdvancementProgress
- *  net.minecraft.server.AdvancementDataPlayer
- *  net.minecraft.server.AdvancementDataWorld
- *  net.minecraft.server.level.EntityPlayer
- *  net.minecraft.server.players.PlayerList
- */
 package com.sheldera.practicebot.x;
 
 import com.mojang.datafixers.DataFixer;
 import com.sheldera.nexusnpc.api.NexusCoreAPI;
-import com.sheldera.practicebot.x.lF;
-import com.sheldera.practicebot.x.lc;
 import java.lang.invoke.MethodHandle;
 import java.util.List;
 import java.util.Map;
@@ -27,59 +13,58 @@ import net.minecraft.server.AdvancementDataWorld;
 import net.minecraft.server.level.EntityPlayer;
 import net.minecraft.server.players.PlayerList;
 
-public class lD
-extends AdvancementDataPlayer {
-    private static final MethodHandle bOC = lc.d(AdvancementDataPlayer.class, Map.class);
-    private static final List<MethodHandle> bOD = lc.b(AdvancementDataPlayer.class, Set.class);
+public class lD extends AdvancementDataPlayer {
+   private static final MethodHandle bOC = lc.d(AdvancementDataPlayer.class, Map.class);
+   private static final List<MethodHandle> bOD = lc.b(AdvancementDataPlayer.class, Set.class);
 
-    public lD(DataFixer dataFixer, PlayerList playerList, EntityPlayer entityPlayer) {
-        super(dataFixer, playerList, (AdvancementDataWorld)new lF(), NexusCoreAPI.ie().toPath(), entityPlayer);
-        this.b();
-    }
+   public lD(DataFixer var1, PlayerList var2, EntityPlayer var3) {
+      super(var1, var2, new lF(), NexusCoreAPI.ie().toPath(), var3);
+      this.b();
+   }
 
-    public boolean a(AdvancementHolder advancementHolder, String string) {
-        return false;
-    }
+   public boolean a(AdvancementHolder var1, String var2) {
+      return false;
+   }
 
-    public void a(EntityPlayer entityPlayer, boolean bl2) {
-    }
+   public void a(EntityPlayer var1, boolean var2) {
+   }
 
-    public AdvancementProgress b(AdvancementHolder advancementHolder) {
-        return new AdvancementProgress();
-    }
+   public AdvancementProgress b(AdvancementHolder var1) {
+      return new AdvancementProgress();
+   }
 
-    public void a(AdvancementDataWorld advancementDataWorld) {
-    }
+   public void a(AdvancementDataWorld var1) {
+   }
 
-    public boolean b(AdvancementHolder advancementHolder, String string) {
-        return false;
-    }
+   public boolean b(AdvancementHolder var1, String var2) {
+      return false;
+   }
 
-    public void b() {
-        lD.a(this);
-    }
+   public void b() {
+      a(this);
+   }
 
-    public void a(EntityPlayer entityPlayer) {
-    }
+   public void a(EntityPlayer var1) {
+   }
 
-    public void a(AdvancementHolder advancementHolder) {
-    }
+   public void a(AdvancementHolder var1) {
+   }
 
-    public void a() {
-        super.a();
-    }
+   public void a() {
+      super.a();
+   }
 
-    private static void a(AdvancementDataPlayer advancementDataPlayer) {
-        advancementDataPlayer.a();
-        try {
-            bOC.invoke(advancementDataPlayer).clear();
-            for (MethodHandle methodHandle : bOD) {
-                methodHandle.invoke(advancementDataPlayer).clear();
-            }
-        }
-        catch (Throwable throwable) {
-            throwable.printStackTrace();
-        }
-    }
+   private static void a(AdvancementDataPlayer var0) {
+      var0.a();
+
+      try {
+         ((Map)bOC.invoke((AdvancementDataPlayer)var0)).clear();
+
+         for (MethodHandle var2 : bOD) {
+            ((Set)var2.invoke((AdvancementDataPlayer)var0)).clear();
+         }
+      } catch (Throwable var3) {
+         var3.printStackTrace();
+      }
+   }
 }
-

@@ -1,13 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.Material
- *  org.bukkit.inventory.ItemFlag
- */
 package com.sheldera.practicebot.x;
 
-import com.sheldera.practicebot.x.td;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -16,287 +8,299 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Map.Entry;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemFlag;
 
 public class tc {
-    private final String dij;
-    private int dik;
-    private Material aBB;
-    private String name;
-    private List<String> dil;
-    private int dim;
-    private boolean din;
-    private String dio;
-    private String tY;
-    private String dip;
-    private float diq;
-    private float dir;
-    private int dis;
-    private List<ItemFlag> dit;
-    private Map<String, String> diu;
-    private Map<String, td> deA;
+   private final String dij;
+   private int dik;
+   private Material aBB;
+   private String name;
+   private List<String> dil;
+   private int dim;
+   private boolean din;
+   private String dio;
+   private String tY;
+   private String dip;
+   private float diq;
+   private float dir;
+   private int dis;
+   private List<ItemFlag> dit;
+   private Map<String, String> diu;
+   private Map<String, td> deA;
 
-    public tc(String string) {
-        this.dij = string;
-        this.dik = 0;
-        this.aBB = Material.STONE;
-        this.name = "&fItem";
-        this.dil = new ArrayList<String>();
-        this.dim = 1;
-        this.din = false;
-        this.dio = "none";
-        this.tY = null;
-        this.dip = null;
-        this.diq = 0.8f;
-        this.dir = 1.1f;
-        this.dis = -1;
-        this.dit = new ArrayList<ItemFlag>();
-        this.diu = new HashMap<String, String>();
-        this.deA = new LinkedHashMap<String, td>();
-    }
+   public tc(String var1) {
+      this.dij = var1;
+      this.dik = 0;
+      this.aBB = Material.STONE;
+      this.name = "&fItem";
+      this.dil = new ArrayList<>();
+      this.dim = 1;
+      this.din = false;
+      this.dio = "none";
+      this.tY = null;
+      this.dip = null;
+      this.diq = 0.8F;
+      this.dir = 1.1F;
+      this.dis = -1;
+      this.dit = new ArrayList<>();
+      this.diu = new HashMap<>();
+      this.deA = new LinkedHashMap<>();
+   }
 
-    public tc Mo() {
-        tc tc2 = new tc(this.dij);
-        tc2.dik = this.dik;
-        tc2.aBB = this.aBB;
-        tc2.name = this.name;
-        tc2.dil = new ArrayList<String>(this.dil);
-        tc2.dim = this.dim;
-        tc2.din = this.din;
-        tc2.dio = this.dio;
-        tc2.tY = this.tY;
-        tc2.dip = this.dip;
-        tc2.diq = this.diq;
-        tc2.dir = this.dir;
-        tc2.dis = this.dis;
-        tc2.dit = new ArrayList<ItemFlag>(this.dit);
-        tc2.diu = new HashMap<String, String>(this.diu);
-        for (Map.Entry<String, td> entry : this.deA.entrySet()) {
-            tc2.deA.put(entry.getKey(), entry.getValue().ME());
-        }
-        return tc2;
-    }
+   public tc Mo() {
+      tc var1 = new tc(this.dij);
+      var1.dik = this.dik;
+      var1.aBB = this.aBB;
+      var1.name = this.name;
+      var1.dil = new ArrayList<>(this.dil);
+      var1.dim = this.dim;
+      var1.din = this.din;
+      var1.dio = this.dio;
+      var1.tY = this.tY;
+      var1.dip = this.dip;
+      var1.diq = this.diq;
+      var1.dir = this.dir;
+      var1.dis = this.dis;
+      var1.dit = new ArrayList<>(this.dit);
+      var1.diu = new HashMap<>(this.diu);
 
-    public tc et(String string) {
-        tc tc2 = this.Mo();
-        if (string == null) {
-            return tc2;
-        }
-        td td2 = this.deA.get(tc.ev(string));
-        if (td2 == null) {
-            return tc2;
-        }
-        if (td2.Mq() != null) {
-            tc2.ad(td2.Mq());
-        }
-        if (td2.jx() != null) {
-            tc2.s0(td2.jx());
-        }
-        if (td2.Mr() != null) {
-            tc2.n(td2.Mr());
-        }
-        if (td2.MF() != null) {
-            tc2.de(td2.MF());
-        }
-        if (td2.MG() != null) {
-            tc2.Y(td2.MG());
-        }
-        if (td2.MH() != null) {
-            tc2.df(td2.MH());
-        }
-        if (td2.MA() != null) {
-            tc2.o(td2.MA());
-        }
-        return tc2;
-    }
+      for (Entry var3 : this.deA.entrySet()) {
+         var1.deA.put((String)var3.getKey(), ((td)var3.getValue()).ME());
+      }
 
-    public td eu(String string) {
-        return string == null ? null : this.deA.get(tc.ev(string));
-    }
+      return var1;
+   }
 
-    public void b(String string, td td2) {
-        if (string == null || string.isBlank() || td2 == null) {
-            return;
-        }
-        this.deA.put(tc.ev(string), td2);
-    }
+   public tc et(String var1) {
+      tc var2 = this.Mo();
+      if (var1 == null) {
+         return var2;
+      } else {
+         td var3 = this.deA.get(ev(var1));
+         if (var3 == null) {
+            return var2;
+         } else {
+            if (var3.Mq() != null) {
+               var2.ad(var3.Mq());
+            }
 
-    private static String ev(String string) {
-        return string.trim().toLowerCase(Locale.ROOT).replace('-', '_').replace(' ', '_');
-    }
+            if (var3.jx() != null) {
+               var2.s0(var3.jx());
+            }
 
-    public String getKey() {
-        return this.dij;
-    }
+            if (var3.Mr() != null) {
+               var2.n(var3.Mr());
+            }
 
-    public int Mp() {
-        return this.dik;
-    }
+            if (var3.MF() != null) {
+               var2.de(var3.MF());
+            }
 
-    public Material Mq() {
-        return this.aBB;
-    }
+            if (var3.MG() != null) {
+               var2.Y(var3.MG());
+            }
 
-    public String jx() {
-        return this.name;
-    }
+            if (var3.MH() != null) {
+               var2.df(var3.MH());
+            }
 
-    public List<String> Mr() {
-        return this.dil;
-    }
+            if (var3.MA() != null) {
+               var2.o(var3.MA());
+            }
 
-    public int Ms() {
-        return this.dim;
-    }
+            return var2;
+         }
+      }
+   }
 
-    public boolean Mt() {
-        return this.din;
-    }
+   public td eu(String var1) {
+      return var1 == null ? null : this.deA.get(ev(var1));
+   }
 
-    public String Mu() {
-        return this.dio;
-    }
+   public void b(String var1, td var2) {
+      if (var1 != null && !var1.isBlank() && var2 != null) {
+         this.deA.put(ev(var1), var2);
+      }
+   }
 
-    public String Mv() {
-        return this.tY;
-    }
+   private static String ev(String var0) {
+      return var0.trim().toLowerCase(Locale.ROOT).replace('-', '_').replace(' ', '_');
+   }
 
-    public String Mw() {
-        return this.dip;
-    }
+   public String getKey() {
+      return this.dij;
+   }
 
-    public float Mx() {
-        return this.diq;
-    }
+   public int Mp() {
+      return this.dik;
+   }
 
-    public float My() {
-        return this.dir;
-    }
+   public Material Mq() {
+      return this.aBB;
+   }
 
-    public int Mz() {
-        return this.dis;
-    }
+   public String jx() {
+      return this.name;
+   }
 
-    public List<ItemFlag> MA() {
-        return this.dit;
-    }
+   public List<String> Mr() {
+      return this.dil;
+   }
 
-    public Map<String, String> MB() {
-        return this.diu;
-    }
+   public int Ms() {
+      return this.dim;
+   }
 
-    public Map<String, td> MC() {
-        return Collections.unmodifiableMap(this.deA);
-    }
+   public boolean Mt() {
+      return this.din;
+   }
 
-    public void dd(int n2) {
-        this.dik = n2;
-    }
+   public String Mu() {
+      return this.dio;
+   }
 
-    public void ad(Material material) {
-        this.aBB = material;
-    }
+   public String Mv() {
+      return this.tY;
+   }
 
-    public void s0(String string) {
-        this.name = string;
-    }
+   public String Mw() {
+      return this.dip;
+   }
 
-    public void n(List<String> arrayList) {
-        this.dil = arrayList != null ? arrayList : new ArrayList();
-    }
+   public float Mx() {
+      return this.diq;
+   }
 
-    public void de(int n2) {
-        this.dim = Math.max(1, Math.min(64, n2));
-    }
+   public float My() {
+      return this.dir;
+   }
 
-    public void Y(boolean bl2) {
-        this.din = bl2;
-    }
+   public int Mz() {
+      return this.dis;
+   }
 
-    public void ew(String string) {
-        this.dio = string != null ? string : "none";
-    }
+   public List<ItemFlag> MA() {
+      return this.dit;
+   }
 
-    public void aO(String string) {
-        this.tY = string;
-    }
+   public Map<String, String> MB() {
+      return this.diu;
+   }
 
-    public void ex(String string) {
-        this.dip = string;
-    }
+   public Map<String, td> MC() {
+      return Collections.unmodifiableMap(this.deA);
+   }
 
-    public void t(float f2) {
-        this.diq = Math.max(0.0f, Math.min(4.0f, f2));
-    }
+   public void dd(int var1) {
+      this.dik = var1;
+   }
 
-    public void u(float f2) {
-        this.dir = Math.max(0.5f, Math.min(2.0f, f2));
-    }
+   public void ad(Material var1) {
+      this.aBB = var1;
+   }
 
-    public void df(int n2) {
-        this.dis = n2;
-    }
+   public void s0(String var1) {
+      this.name = var1;
+   }
 
-    public void o(List<ItemFlag> arrayList) {
-        this.dit = arrayList != null ? arrayList : new ArrayList();
-    }
+   public void n(List<String> var1) {
+      this.dil = (List<String>)(var1 != null ? var1 : new ArrayList<>());
+   }
 
-    public void g(Map<String, String> hashMap) {
-        this.diu = hashMap != null ? hashMap : new HashMap();
-    }
+   public void de(int var1) {
+      this.dim = Math.max(1, Math.min(64, var1));
+   }
 
-    public void h(Map<String, td> map) {
-        this.deA = new LinkedHashMap<String, td>();
-        if (map == null) {
-            return;
-        }
-        for (Map.Entry<String, td> entry : map.entrySet()) {
-            this.b(entry.getKey(), entry.getValue());
-        }
-    }
+   public void Y(boolean var1) {
+      this.din = var1;
+   }
 
-    public void ey(String string) {
-        this.dil.add(string);
-    }
+   public void ew(String var1) {
+      this.dio = var1 != null ? var1 : "none";
+   }
 
-    public void dg(int n2) {
-        if (n2 >= 0 && n2 < this.dil.size()) {
-            this.dil.remove(n2);
-        }
-    }
+   public void aO(String var1) {
+      this.tY = var1;
+   }
 
-    public void MD() {
-        this.dil.clear();
-    }
+   public void ex(String var1) {
+      this.dip = var1;
+   }
 
-    public void a(ItemFlag itemFlag) {
-        if (!this.dit.contains(itemFlag)) {
-            this.dit.add(itemFlag);
-        }
-    }
+   public void t(float var1) {
+      this.diq = Math.max(0.0F, Math.min(4.0F, var1));
+   }
 
-    public void b(ItemFlag itemFlag) {
-        this.dit.remove(itemFlag);
-    }
+   public void u(float var1) {
+      this.dir = Math.max(0.5F, Math.min(2.0F, var1));
+   }
 
-    public String toString() {
-        return "GuiItem{key='" + this.dij + "', slot=" + this.dik + ", material=" + String.valueOf(this.aBB) + ", name='" + this.name + "', action='" + this.dio + "'}";
-    }
+   public void df(int var1) {
+      this.dis = var1;
+   }
 
-    public boolean equals(Object object) {
-        if (this == object) {
-            return true;
-        }
-        if (object == null || this.getClass() != object.getClass()) {
-            return false;
-        }
-        tc tc2 = (tc)object;
-        return Objects.equals(this.dij, tc2.dij);
-    }
+   public void o(List<ItemFlag> var1) {
+      this.dit = (List<ItemFlag>)(var1 != null ? var1 : new ArrayList<>());
+   }
 
-    public int hashCode() {
-        return Objects.hash(this.dij);
-    }
+   public void g(Map<String, String> var1) {
+      this.diu = (Map<String, String>)(var1 != null ? var1 : new HashMap<>());
+   }
+
+   public void h(Map<String, td> var1) {
+      this.deA = new LinkedHashMap<>();
+      if (var1 != null) {
+         for (Entry var3 : var1.entrySet()) {
+            this.b((String)var3.getKey(), (td)var3.getValue());
+         }
+      }
+   }
+
+   public void ey(String var1) {
+      this.dil.add(var1);
+   }
+
+   public void dg(int var1) {
+      if (var1 >= 0 && var1 < this.dil.size()) {
+         this.dil.remove(var1);
+      }
+   }
+
+   public void MD() {
+      this.dil.clear();
+   }
+
+   public void a(ItemFlag var1) {
+      if (!this.dit.contains(var1)) {
+         this.dit.add(var1);
+      }
+   }
+
+   public void b(ItemFlag var1) {
+      this.dit.remove(var1);
+   }
+
+   @Override
+   public String toString() {
+      return "GuiItem{key='" + this.dij + "', slot=" + this.dik + ", material=" + this.aBB + ", name='" + this.name + "', action='" + this.dio + "'}";
+   }
+
+   @Override
+   public boolean equals(Object var1) {
+      if (this == var1) {
+         return true;
+      } else if (var1 != null && this.getClass() == var1.getClass()) {
+         tc var2 = (tc)var1;
+         return Objects.equals(this.dij, var2.dij);
+      } else {
+         return false;
+      }
+   }
+
+   @Override
+   public int hashCode() {
+      return Objects.hash(this.dij);
+   }
 }
-

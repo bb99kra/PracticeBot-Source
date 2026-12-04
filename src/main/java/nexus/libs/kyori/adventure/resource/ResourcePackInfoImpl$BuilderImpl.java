@@ -1,9 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.NotNull
- */
 package nexus.libs.kyori.adventure.resource;
 
 import java.net.URI;
@@ -12,57 +6,50 @@ import java.util.Objects;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Executor;
-import nexus.libs.kyori.adventure.resource.ResourcePackInfo;
-import nexus.libs.kyori.adventure.resource.ResourcePackInfo$Builder;
-import nexus.libs.kyori.adventure.resource.ResourcePackInfoImpl;
 import org.jetbrains.annotations.NotNull;
 
-final class ResourcePackInfoImpl$BuilderImpl
-implements ResourcePackInfo$Builder {
-    private UUID id;
-    private URI uri;
-    private String hash;
+final class ResourcePackInfoImpl$BuilderImpl implements ResourcePackInfo$Builder {
+   private UUID id;
+   private URI uri;
+   private String hash;
 
-    ResourcePackInfoImpl$BuilderImpl() {
-    }
+   @NotNull
+   @Override
+   public ResourcePackInfo$Builder id(@NotNull UUID var1) {
+      this.id = Objects.requireNonNull(var1, "id");
+      return this;
+   }
 
-    @Override
-    @NotNull
-    public ResourcePackInfo$Builder id(@NotNull UUID uUID) {
-        this.id = Objects.requireNonNull(uUID, "id");
-        return this;
-    }
+   @NotNull
+   @Override
+   public ResourcePackInfo$Builder uri(@NotNull URI var1) {
+      this.uri = Objects.requireNonNull(var1, "uri");
+      if (this.id == null) {
+         this.id = UUID.nameUUIDFromBytes(var1.toString().getBytes(StandardCharsets.UTF_8));
+      }
 
-    @Override
-    @NotNull
-    public ResourcePackInfo$Builder uri(@NotNull URI uRI) {
-        this.uri = Objects.requireNonNull(uRI, "uri");
-        if (this.id == null) {
-            this.id = UUID.nameUUIDFromBytes(uRI.toString().getBytes(StandardCharsets.UTF_8));
-        }
-        return this;
-    }
+      return this;
+   }
 
-    @Override
-    @NotNull
-    public ResourcePackInfo$Builder hash(@NotNull String string) {
-        this.hash = Objects.requireNonNull(string, "hash");
-        return this;
-    }
+   @NotNull
+   @Override
+   public ResourcePackInfo$Builder hash(@NotNull String var1) {
+      this.hash = Objects.requireNonNull(var1, "hash");
+      return this;
+   }
 
-    @Override
-    @NotNull
-    public ResourcePackInfo build() {
-        return new ResourcePackInfoImpl(this.id, this.uri, this.hash);
-    }
+   @NotNull
+   @Override
+   public ResourcePackInfo build() {
+      return new ResourcePackInfoImpl(this.id, this.uri, this.hash);
+   }
 
-    @Override
-    @NotNull
-    public CompletableFuture<ResourcePackInfo> computeHashAndBuild(@NotNull Executor executor) {
-        return ResourcePackInfoImpl.computeHash(Objects.requireNonNull(this.uri, "uri"), executor).thenApply(string -> {
-            this.hash((String)string);
-            return this.build();
-        });
-    }
+   @NotNull
+   @Override
+   public CompletableFuture<ResourcePackInfo> computeHashAndBuild(@NotNull Executor var1) {
+      return ResourcePackInfoImpl.computeHash(Objects.requireNonNull(this.uri, "uri"), var1).thenApply(var1x -> {
+         this.hash(var1x);
+         return this.build();
+      });
+   }
 }
-

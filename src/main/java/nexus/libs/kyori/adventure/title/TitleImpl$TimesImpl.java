@@ -1,77 +1,69 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.NotNull
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.kyori.adventure.title;
 
 import java.time.Duration;
 import java.util.Objects;
 import java.util.stream.Stream;
 import nexus.libs.kyori.adventure.internal.Internals;
-import nexus.libs.kyori.adventure.title.Title$Times;
 import nexus.libs.kyori.examination.ExaminableProperty;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-class TitleImpl$TimesImpl
-implements Title$Times {
-    private final Duration fadeIn;
-    private final Duration stay;
-    private final Duration fadeOut;
+class TitleImpl$TimesImpl implements Title$Times {
+   private final Duration fadeIn;
+   private final Duration stay;
+   private final Duration fadeOut;
 
-    TitleImpl$TimesImpl(@NotNull Duration duration, @NotNull Duration duration2, @NotNull Duration duration3) {
-        this.fadeIn = Objects.requireNonNull(duration, "fadeIn");
-        this.stay = Objects.requireNonNull(duration2, "stay");
-        this.fadeOut = Objects.requireNonNull(duration3, "fadeOut");
-    }
+   TitleImpl$TimesImpl(@NotNull Duration var1, @NotNull Duration var2, @NotNull Duration var3) {
+      this.fadeIn = Objects.requireNonNull(var1, "fadeIn");
+      this.stay = Objects.requireNonNull(var2, "stay");
+      this.fadeOut = Objects.requireNonNull(var3, "fadeOut");
+   }
 
-    @Override
-    @NotNull
-    public Duration fadeIn() {
-        return this.fadeIn;
-    }
+   @NotNull
+   @Override
+   public Duration fadeIn() {
+      return this.fadeIn;
+   }
 
-    @Override
-    @NotNull
-    public Duration stay() {
-        return this.stay;
-    }
+   @NotNull
+   @Override
+   public Duration stay() {
+      return this.stay;
+   }
 
-    @Override
-    @NotNull
-    public Duration fadeOut() {
-        return this.fadeOut;
-    }
+   @NotNull
+   @Override
+   public Duration fadeOut() {
+      return this.fadeOut;
+   }
 
-    public boolean equals(@Nullable Object object) {
-        if (this == object) {
-            return true;
-        }
-        if (!(object instanceof TitleImpl$TimesImpl)) {
-            return false;
-        }
-        TitleImpl$TimesImpl titleImpl$TimesImpl = (TitleImpl$TimesImpl)object;
-        return this.fadeIn.equals(titleImpl$TimesImpl.fadeIn) && this.stay.equals(titleImpl$TimesImpl.stay) && this.fadeOut.equals(titleImpl$TimesImpl.fadeOut);
-    }
+   @Override
+   public boolean equals(@Nullable Object var1) {
+      if (this == var1) {
+         return true;
+      } else if (!(var1 instanceof TitleImpl$TimesImpl)) {
+         return false;
+      } else {
+         TitleImpl$TimesImpl var2 = (TitleImpl$TimesImpl)var1;
+         return this.fadeIn.equals(var2.fadeIn) && this.stay.equals(var2.stay) && this.fadeOut.equals(var2.fadeOut);
+      }
+   }
 
-    public int hashCode() {
-        int n2 = this.fadeIn.hashCode();
-        n2 = 31 * n2 + this.stay.hashCode();
-        n2 = 31 * n2 + this.fadeOut.hashCode();
-        return n2;
-    }
+   @Override
+   public int hashCode() {
+      int var1 = this.fadeIn.hashCode();
+      var1 = 31 * var1 + this.stay.hashCode();
+      return 31 * var1 + this.fadeOut.hashCode();
+   }
 
-    @Override
-    @NotNull
-    public Stream<? extends ExaminableProperty> examinableProperties() {
-        return Stream.of(ExaminableProperty.of("fadeIn", this.fadeIn), ExaminableProperty.of("stay", this.stay), ExaminableProperty.of("fadeOut", this.fadeOut));
-    }
+   @NotNull
+   @Override
+   public Stream<? extends ExaminableProperty> examinableProperties() {
+      return Stream.of(ExaminableProperty.of("fadeIn", this.fadeIn), ExaminableProperty.of("stay", this.stay), ExaminableProperty.of("fadeOut", this.fadeOut));
+   }
 
-    public String toString() {
-        return Internals.toString(this);
-    }
+   @Override
+   public String toString() {
+      return Internals.toString(this);
+   }
 }
-

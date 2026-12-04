@@ -1,25 +1,17 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package nexus.libs.kyori.option.value;
 
-import nexus.libs.kyori.option.value.ValueTypeImpl;
+class ValueTypeImpl$Types$2 extends ValueTypeImpl<Boolean> {
+   ValueTypeImpl$Types$2(Class var1) {
+      super(var1);
+   }
 
-class ValueTypeImpl$Types$2
-extends ValueTypeImpl<Boolean> {
-    ValueTypeImpl$Types$2(Class clazz) {
-        super(clazz);
-    }
-
-    @Override
-    public Boolean parse(String string) {
-        if (string.equalsIgnoreCase("true")) {
-            return Boolean.TRUE;
-        }
-        if (string.equalsIgnoreCase("false")) {
-            return Boolean.FALSE;
-        }
-        throw ValueTypeImpl$Types$2.doNotKnowHowToTurn(string, Boolean.class, null);
-    }
+   public Boolean parse(String var1) {
+      if (var1.equalsIgnoreCase("true")) {
+         return Boolean.TRUE;
+      } else if (var1.equalsIgnoreCase("false")) {
+         return Boolean.FALSE;
+      } else {
+         throw doNotKnowHowToTurn(var1, Boolean.class, null);
+      }
+   }
 }
-

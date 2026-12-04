@@ -1,19 +1,9 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.Contract
- *  org.jetbrains.annotations.NotNull
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.kyori.adventure.audience;
 
 import java.util.Optional;
 import java.util.function.Consumer;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
-import nexus.libs.kyori.adventure.audience.Audience;
-import nexus.libs.kyori.adventure.audience.MessageType;
 import nexus.libs.kyori.adventure.chat.ChatType$Bound;
 import nexus.libs.kyori.adventure.chat.SignedMessage;
 import nexus.libs.kyori.adventure.chat.SignedMessage$Signature;
@@ -29,113 +19,111 @@ import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-final class EmptyAudience
-implements Audience {
-    static final EmptyAudience INSTANCE = new EmptyAudience();
+final class EmptyAudience implements Audience {
+   static final EmptyAudience INSTANCE = new EmptyAudience();
 
-    EmptyAudience() {
-    }
+   @NotNull
+   @Override
+   public <T> Optional<T> get(@NotNull Pointer<T> var1) {
+      return Optional.empty();
+   }
 
-    @Override
-    @NotNull
-    public <T> Optional<T> get(@NotNull Pointer<T> pointer) {
-        return Optional.empty();
-    }
+   @Contract("_, null -> null; _, !null -> !null")
+   @Nullable
+   @Override
+   public <T> T getOrDefault(@NotNull Pointer<T> var1, @Nullable T var2) {
+      return (T)var2;
+   }
 
-    @Override
-    @Contract(value="_, null -> null; _, !null -> !null")
-    @Nullable
-    public <T> T getOrDefault(@NotNull Pointer<T> pointer, @Nullable T t2) {
-        return t2;
-    }
+   @Override
+   public <T> T getOrDefaultFrom(@NotNull Pointer<T> var1, @NotNull Supplier<? extends T> var2) {
+      return (T)var2.get();
+   }
 
-    @Override
-    public <T> T getOrDefaultFrom(@NotNull Pointer<T> pointer, @NotNull Supplier<? extends T> supplier) {
-        return supplier.get();
-    }
+   @NotNull
+   @Override
+   public Audience filterAudience(@NotNull Predicate<? super Audience> var1) {
+      return this;
+   }
 
-    @Override
-    @NotNull
-    public Audience filterAudience(@NotNull Predicate<? super Audience> predicate) {
-        return this;
-    }
+   @Override
+   public void forEachAudience(@NotNull Consumer<? super Audience> var1) {
+   }
 
-    @Override
-    public void forEachAudience(@NotNull Consumer<? super Audience> consumer) {
-    }
+   @Override
+   public void sendMessage(@NotNull ComponentLike var1) {
+   }
 
-    @Override
-    public void sendMessage(@NotNull ComponentLike componentLike) {
-    }
+   @Override
+   public void sendMessage(@NotNull Component var1) {
+   }
 
-    @Override
-    public void sendMessage(@NotNull Component component) {
-    }
+   @Deprecated
+   @Override
+   public void sendMessage(@NotNull Identified var1, @NotNull Component var2, @NotNull MessageType var3) {
+   }
 
-    @Override
-    @Deprecated
-    public void sendMessage(@NotNull Identified identified, @NotNull Component component, @NotNull MessageType messageType) {
-    }
+   @Deprecated
+   @Override
+   public void sendMessage(@NotNull Identity var1, @NotNull Component var2, @NotNull MessageType var3) {
+   }
 
-    @Override
-    @Deprecated
-    public void sendMessage(@NotNull Identity identity, @NotNull Component component, @NotNull MessageType messageType) {
-    }
+   @Override
+   public void sendMessage(@NotNull Component var1, ChatType$Bound var2) {
+   }
 
-    @Override
-    public void sendMessage(@NotNull Component component, ChatType$Bound chatType$Bound) {
-    }
+   @Override
+   public void sendMessage(@NotNull SignedMessage var1, ChatType$Bound var2) {
+   }
 
-    @Override
-    public void sendMessage(@NotNull SignedMessage signedMessage, ChatType$Bound chatType$Bound) {
-    }
+   @Override
+   public void deleteMessage(SignedMessage$Signature var1) {
+   }
 
-    @Override
-    public void deleteMessage(SignedMessage$Signature signedMessage$Signature) {
-    }
+   @Override
+   public void sendActionBar(@NotNull ComponentLike var1) {
+   }
 
-    @Override
-    public void sendActionBar(@NotNull ComponentLike componentLike) {
-    }
+   @Override
+   public void sendPlayerListHeader(@NotNull ComponentLike var1) {
+   }
 
-    @Override
-    public void sendPlayerListHeader(@NotNull ComponentLike componentLike) {
-    }
+   @Override
+   public void sendPlayerListFooter(@NotNull ComponentLike var1) {
+   }
 
-    @Override
-    public void sendPlayerListFooter(@NotNull ComponentLike componentLike) {
-    }
+   @Override
+   public void sendPlayerListHeaderAndFooter(@NotNull ComponentLike var1, @NotNull ComponentLike var2) {
+   }
 
-    @Override
-    public void sendPlayerListHeaderAndFooter(@NotNull ComponentLike componentLike, @NotNull ComponentLike componentLike2) {
-    }
+   @Override
+   public void openBook(Book$Builder var1) {
+   }
 
-    @Override
-    public void openBook(Book$Builder book$Builder) {
-    }
+   @Override
+   public void sendResourcePacks(@NotNull ResourcePackInfoLike var1, @NotNull ResourcePackInfoLike... var2) {
+   }
 
-    @Override
-    public void sendResourcePacks(@NotNull ResourcePackInfoLike resourcePackInfoLike, ResourcePackInfoLike ... resourcePackInfoLikeArray) {
-    }
+   @Override
+   public void removeResourcePacks(@NotNull ResourcePackRequest var1) {
+   }
 
-    @Override
-    public void removeResourcePacks(@NotNull ResourcePackRequest resourcePackRequest) {
-    }
+   @Override
+   public void removeResourcePacks(@NotNull ResourcePackInfoLike var1, @NotNull ResourcePackInfoLike... var2) {
+   }
 
-    @Override
-    public void removeResourcePacks(@NotNull ResourcePackInfoLike resourcePackInfoLike, ResourcePackInfoLike ... resourcePackInfoLikeArray) {
-    }
+   @Override
+   public boolean equals(Object var1) {
+      return this == var1;
+   }
 
-    public boolean equals(Object object) {
-        return this == object;
-    }
+   @Override
+   public int hashCode() {
+      return 0;
+   }
 
-    public int hashCode() {
-        return 0;
-    }
-
-    public String toString() {
-        return "EmptyAudience";
-    }
+   @Override
+   public String toString() {
+      return "EmptyAudience";
+   }
 }
-

@@ -1,45 +1,39 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.NotNull
- */
 package nexus.libs.megavex.scoreboardlibrary.api.objective;
 
 import nexus.libs.kyori.adventure.text.Component;
-import nexus.libs.megavex.scoreboardlibrary.api.objective.ScoreFormat;
 import org.jetbrains.annotations.NotNull;
 
-public class ScoreFormat$Fixed
-implements ScoreFormat {
-    private final Component content;
+public class ScoreFormat$Fixed implements ScoreFormat {
+   private final Component content;
 
-    public ScoreFormat$Fixed(@NotNull Component component) {
-        this.content = component;
-    }
+   public ScoreFormat$Fixed(@NotNull Component var1) {
+      this.content = var1;
+   }
 
-    @NotNull
-    public Component content() {
-        return this.content;
-    }
+   @NotNull
+   public Component content() {
+      return this.content;
+   }
 
-    public boolean equals(Object object) {
-        if (this == object) {
-            return true;
-        }
-        if (object == null || this.getClass() != object.getClass()) {
-            return false;
-        }
-        ScoreFormat$Fixed scoreFormat$Fixed = (ScoreFormat$Fixed)object;
-        return this.content.equals(scoreFormat$Fixed.content);
-    }
+   @Override
+   public boolean equals(Object var1) {
+      if (this == var1) {
+         return true;
+      } else if (var1 != null && this.getClass() == var1.getClass()) {
+         ScoreFormat$Fixed var2 = (ScoreFormat$Fixed)var1;
+         return this.content.equals(var2.content);
+      } else {
+         return false;
+      }
+   }
 
-    public int hashCode() {
-        return this.content.hashCode();
-    }
+   @Override
+   public int hashCode() {
+      return this.content.hashCode();
+   }
 
-    public String toString() {
-        return "Fixed{content=" + this.content + "}";
-    }
+   @Override
+   public String toString() {
+      return "Fixed{content=" + this.content + "}";
+   }
 }
-

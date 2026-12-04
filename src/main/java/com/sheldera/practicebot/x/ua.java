@@ -1,25 +1,23 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
 
 final class ua {
-    private static final double dox = 1.0E-8;
+   private static final double dox = 1.0E-8;
 
-    private ua() {
-    }
+   private ua() {
+   }
 
-    static boolean c(double d2, double d3, double d4, double d5) {
-        if (!(Double.isFinite(d2) && Double.isFinite(d3) && Double.isFinite(d4) && Double.isFinite(d5))) {
+   static boolean c(double var0, double var2, double var4, double var6) {
+      if (Double.isFinite(var0) && Double.isFinite(var2) && Double.isFinite(var4) && Double.isFinite(var6)) {
+         double var8 = var0 * var0 + var2 * var2;
+         double var10 = var4 * var4 + var6 * var6;
+         if (!(var8 < 1.0E-8) && !(var10 < 1.0E-8)) {
+            double var12 = (var0 * var4 + var2 * var6) / Math.sqrt(var8 * var10);
+            return var12 >= -1.0E-6;
+         } else {
             return false;
-        }
-        double d6 = d2 * d2 + d3 * d3;
-        double d7 = d4 * d4 + d5 * d5;
-        if (d6 < 1.0E-8 || d7 < 1.0E-8) {
-            return false;
-        }
-        double d8 = (d2 * d4 + d3 * d5) / Math.sqrt(d6 * d7);
-        return d8 >= -1.0E-6;
-    }
+         }
+      } else {
+         return false;
+      }
+   }
 }
-

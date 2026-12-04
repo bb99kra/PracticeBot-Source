@@ -1,10 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.NotNull
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.kyori.adventure.text.minimessage.tag.resolver;
 
 import java.util.Collection;
@@ -18,93 +11,81 @@ import nexus.libs.kyori.adventure.text.minimessage.Context;
 import nexus.libs.kyori.adventure.text.minimessage.internal.TagInternals;
 import nexus.libs.kyori.adventure.text.minimessage.tag.Tag;
 import nexus.libs.kyori.adventure.text.minimessage.tag.TagPattern;
-import nexus.libs.kyori.adventure.text.minimessage.tag.resolver.ArgumentQueue;
-import nexus.libs.kyori.adventure.text.minimessage.tag.resolver.CachingTagResolver;
-import nexus.libs.kyori.adventure.text.minimessage.tag.resolver.EmptyTagResolver;
-import nexus.libs.kyori.adventure.text.minimessage.tag.resolver.SingleResolver;
-import nexus.libs.kyori.adventure.text.minimessage.tag.resolver.TagResolver$1;
-import nexus.libs.kyori.adventure.text.minimessage.tag.resolver.TagResolver$Builder;
-import nexus.libs.kyori.adventure.text.minimessage.tag.resolver.TagResolver$Single;
-import nexus.libs.kyori.adventure.text.minimessage.tag.resolver.TagResolver$WithoutArguments;
-import nexus.libs.kyori.adventure.text.minimessage.tag.resolver.TagResolverBuilderImpl;
 import nexus.libs.kyori.adventure.text.minimessage.tag.standard.StandardTags;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 public interface TagResolver {
-    @NotNull
-    public static TagResolver$Builder builder() {
-        return new TagResolverBuilderImpl();
-    }
+   @NotNull
+   static TagResolver$Builder builder() {
+      return new TagResolverBuilderImpl();
+   }
 
-    @NotNull
-    public static TagResolver standard() {
-        return StandardTags.defaults();
-    }
+   @NotNull
+   static TagResolver standard() {
+      return StandardTags.defaults();
+   }
 
-    @NotNull
-    public static TagResolver empty() {
-        return EmptyTagResolver.INSTANCE;
-    }
+   @NotNull
+   static TagResolver empty() {
+      return EmptyTagResolver.INSTANCE;
+   }
 
-    public static TagResolver$Single resolver(@TagPattern @NotNull String string, @NotNull Tag tag) {
-        TagInternals.assertValidTagName(string);
-        return new SingleResolver(string, Objects.requireNonNull(tag, "tag"));
-    }
+   static TagResolver$Single resolver(@TagPattern @NotNull String var0, @NotNull Tag var1) {
+      TagInternals.assertValidTagName(var0);
+      return new SingleResolver(var0, Objects.requireNonNull(var1, "tag"));
+   }
 
-    @NotNull
-    public static TagResolver resolver(@TagPattern @NotNull String string, @NotNull BiFunction<ArgumentQueue, Context, Tag> biFunction) {
-        return TagResolver.resolver(Collections.singleton(string), biFunction);
-    }
+   @NotNull
+   static TagResolver resolver(@TagPattern @NotNull String var0, @NotNull BiFunction<ArgumentQueue, Context, Tag> var1) {
+      return resolver(Collections.singleton(var0), var1);
+   }
 
-    @NotNull
-    public static TagResolver resolver(@NotNull Set<String> set, @NotNull BiFunction<ArgumentQueue, Context, Tag> biFunction) {
-        HashSet<String> hashSet = new HashSet<String>(set);
-        for (String string : hashSet) {
-            TagInternals.assertValidTagName(string);
-        }
-        Objects.requireNonNull(biFunction, "handler");
-        return new TagResolver$1(set, biFunction);
-    }
+   @NotNull
+   static TagResolver resolver(@NotNull Set<String> var0, @NotNull BiFunction<ArgumentQueue, Context, Tag> var1) {
+      for (String var4 : new HashSet(var0)) {
+         TagInternals.assertValidTagName(var4);
+      }
 
-    @NotNull
-    public static TagResolver resolver(TagResolver ... tagResolverArray) {
-        if (Objects.requireNonNull(tagResolverArray, "resolvers").length == 1) {
-            return Objects.requireNonNull(tagResolverArray[0], "resolvers must not contain null elements");
-        }
-        return TagResolver.builder().resolvers(tagResolverArray).build();
-    }
+      Objects.requireNonNull(var1, "handler");
+      return new TagResolver$1(var0, var1);
+   }
 
-    @NotNull
-    public static TagResolver resolver(@NotNull Iterable<? extends TagResolver> iterable) {
-        if (iterable instanceof Collection) {
-            int n2 = ((Collection)iterable).size();
-            if (n2 == 0) {
-                return TagResolver.empty();
-            }
-            if (n2 == 1) {
-                return Objects.requireNonNull(iterable.iterator().next(), "resolvers must not contain null elements");
-            }
-        }
-        return TagResolver.builder().resolvers(iterable).build();
-    }
+   @NotNull
+   static TagResolver resolver(@NotNull TagResolver... var0) {
+      return ((TagResolver[])Objects.requireNonNull(var0, "resolvers")).length == 1
+         ? Objects.requireNonNull(var0[0], "resolvers must not contain null elements")
+         : builder().resolvers(var0).build();
+   }
 
-    @NotNull
-    public static TagResolver caching(TagResolver$WithoutArguments tagResolver$WithoutArguments) {
-        if (tagResolver$WithoutArguments instanceof CachingTagResolver) {
-            return tagResolver$WithoutArguments;
-        }
-        return new CachingTagResolver(Objects.requireNonNull(tagResolver$WithoutArguments, "resolver"));
-    }
+   @NotNull
+   static TagResolver resolver(@NotNull Iterable<? extends TagResolver> var0) {
+      if (var0 instanceof Collection) {
+         int var1 = ((Collection)var0).size();
+         if (var1 == 0) {
+            return empty();
+         }
 
-    @NotNull
-    public static Collector<TagResolver, ?, TagResolver> toTagResolver() {
-        return TagResolverBuilderImpl.COLLECTOR;
-    }
+         if (var1 == 1) {
+            return Objects.requireNonNull((TagResolver)var0.iterator().next(), "resolvers must not contain null elements");
+         }
+      }
 
-    @Nullable
-    public Tag resolve(@TagPattern @NotNull String var1, @NotNull ArgumentQueue var2, @NotNull Context var3);
+      return builder().resolvers(var0).build();
+   }
 
-    public boolean has(@NotNull String var1);
+   @NotNull
+   static TagResolver caching(TagResolver$WithoutArguments var0) {
+      return (TagResolver)(var0 instanceof CachingTagResolver ? var0 : new CachingTagResolver(Objects.requireNonNull(var0, "resolver")));
+   }
+
+   @NotNull
+   static Collector<TagResolver, ?, TagResolver> toTagResolver() {
+      return TagResolverBuilderImpl.COLLECTOR;
+   }
+
+   @Nullable
+   Tag resolve(@TagPattern @NotNull String var1, @NotNull ArgumentQueue var2, @NotNull Context var3);
+
+   boolean has(@NotNull String var1);
 }
-

@@ -1,45 +1,34 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.ApiStatus$NonExtendable
- *  org.jetbrains.annotations.ApiStatus$ScheduledForRemoval
- *  org.jetbrains.annotations.NotNull
- */
 package nexus.libs.kyori.adventure.nbt;
 
-import nexus.libs.kyori.adventure.nbt.ArrayBinaryTag;
-import nexus.libs.kyori.adventure.nbt.BinaryTagType;
-import nexus.libs.kyori.adventure.nbt.BinaryTagTypes;
-import nexus.libs.kyori.adventure.nbt.ByteArrayBinaryTagImpl;
-import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.ApiStatus.NonExtendable;
+import org.jetbrains.annotations.ApiStatus.ScheduledForRemoval;
 
-@ApiStatus.NonExtendable
-public interface ByteArrayBinaryTag
-extends Iterable<Byte>,
-ArrayBinaryTag {
-    @NotNull
-    public static ByteArrayBinaryTag byteArrayBinaryTag(byte ... byArray) {
-        return new ByteArrayBinaryTagImpl(byArray);
-    }
+@NonExtendable
+public interface ByteArrayBinaryTag extends Iterable<Byte>, ArrayBinaryTag {
+   @NotNull
+   static ByteArrayBinaryTag byteArrayBinaryTag(byte... var0) {
+      return new ByteArrayBinaryTagImpl(var0);
+   }
 
-    @Deprecated
-    @ApiStatus.ScheduledForRemoval(inVersion="5.0.0")
-    @NotNull
-    public static ByteArrayBinaryTag of(byte ... byArray) {
-        return new ByteArrayBinaryTagImpl(byArray);
-    }
+   @Deprecated
+   @ScheduledForRemoval(
+      inVersion = "5.0.0"
+   )
+   @NotNull
+   static ByteArrayBinaryTag of(byte... var0) {
+      return new ByteArrayBinaryTagImpl(var0);
+   }
 
-    @NotNull
-    default public BinaryTagType<ByteArrayBinaryTag> type() {
-        return BinaryTagTypes.BYTE_ARRAY;
-    }
+   @NotNull
+   @Override
+   default BinaryTagType<ByteArrayBinaryTag> type() {
+      return BinaryTagTypes.BYTE_ARRAY;
+   }
 
-    public byte[] value();
+   byte[] value();
 
-    public int size();
+   int size();
 
-    public byte get(int var1);
+   byte get(int var1);
 }
-

@@ -1,10 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.NotNull
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.kyori.adventure.text.minimessage.tag.standard;
 
 import java.util.function.Consumer;
@@ -16,37 +9,33 @@ import nexus.libs.kyori.adventure.text.minimessage.internal.serializer.TokenEmit
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-final class AbstractColorChangingTag$TagInfoHolder
-implements VirtualComponentRenderer<Void>,
-Emitable {
-    private final Consumer<TokenEmitter> output;
-    private final Component originalComp;
+final class AbstractColorChangingTag$TagInfoHolder implements VirtualComponentRenderer<Void>, Emitable {
+   private final Consumer<TokenEmitter> output;
+   private final Component originalComp;
 
-    AbstractColorChangingTag$TagInfoHolder(Consumer<TokenEmitter> consumer, Component component) {
-        this.output = consumer;
-        this.originalComp = component;
-    }
+   AbstractColorChangingTag$TagInfoHolder(Consumer<TokenEmitter> var1, Component var2) {
+      this.output = var1;
+      this.originalComp = var2;
+   }
 
-    @Override
-    public ComponentLike apply(@NotNull Void void_) {
-        return this.originalComp;
-    }
+   public ComponentLike apply(@NotNull Void var1) {
+      return this.originalComp;
+   }
 
-    @Override
-    @NotNull
-    public String fallbackString() {
-        return "";
-    }
+   @NotNull
+   @Override
+   public String fallbackString() {
+      return "";
+   }
 
-    @Override
-    public void emit(@NotNull TokenEmitter tokenEmitter) {
-        this.output.accept(tokenEmitter);
-    }
+   @Override
+   public void emit(@NotNull TokenEmitter var1) {
+      this.output.accept(var1);
+   }
 
-    @Override
-    @Nullable
-    public Component substitute() {
-        return this.originalComp;
-    }
+   @Nullable
+   @Override
+   public Component substitute() {
+      return this.originalComp;
+   }
 }
-

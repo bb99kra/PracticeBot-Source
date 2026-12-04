@@ -1,9 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.NotNull
- */
 package nexus.libs.kyori.adventure.util;
 
 import java.util.ArrayList;
@@ -17,46 +11,50 @@ import java.util.function.Function;
 import org.jetbrains.annotations.NotNull;
 
 public final class MonkeyBars {
-    private MonkeyBars() {
-    }
+   private MonkeyBars() {
+   }
 
-    @SafeVarargs
-    @NotNull
-    public static <E extends Enum<E>> Set<E> enumSet(Class<E> clazz, E ... EArray) {
-        EnumSet<E> enumSet = EnumSet.noneOf(clazz);
-        Collections.addAll(enumSet, EArray);
-        return Collections.unmodifiableSet(enumSet);
-    }
+   @SafeVarargs
+   @NotNull
+   public static <E extends Enum<E>> Set<E> enumSet(Class<E> var0, E... var1) {
+      EnumSet var2 = EnumSet.noneOf(var0);
+      Collections.addAll(var2, (E[])var1);
+      return Collections.unmodifiableSet(var2);
+   }
 
-    @NotNull
-    public static <T> List<T> addOne(@NotNull List<T> list, T t2) {
-        if (list.isEmpty()) {
-            return Collections.singletonList(t2);
-        }
-        ArrayList<T> arrayList = new ArrayList<T>(list.size() + 1);
-        arrayList.addAll(list);
-        arrayList.add(t2);
-        return Collections.unmodifiableList(arrayList);
-    }
+   @NotNull
+   public static <T> List<T> addOne(@NotNull List<T> var0, T var1) {
+      if (var0.isEmpty()) {
+         return Collections.singletonList((T)var1);
+      } else {
+         ArrayList var2 = new ArrayList(var0.size() + 1);
+         var2.addAll(var0);
+         var2.add(var1);
+         return Collections.unmodifiableList(var2);
+      }
+   }
 
-    @SafeVarargs
-    @NotNull
-    public static <I, O> List<O> nonEmptyArrayToList(@NotNull Function<I, O> function, @NotNull I i2, I ... IArray) {
-        ArrayList<O> arrayList = new ArrayList<O>(IArray.length + 1);
-        arrayList.add(function.apply(i2));
-        for (I i3 : IArray) {
-            arrayList.add(Objects.requireNonNull(function.apply(Objects.requireNonNull(i3, "source[?]")), "mapper(source[?])"));
-        }
-        return Collections.unmodifiableList(arrayList);
-    }
+   @SafeVarargs
+   @NotNull
+   public static <I, O> List<O> nonEmptyArrayToList(@NotNull Function<I, O> var0, @NotNull I var1, @NotNull I... var2) {
+      ArrayList var3 = new ArrayList(var2.length + 1);
+      var3.add(var0.apply(var1));
 
-    @NotNull
-    public static <I, O> List<O> toUnmodifiableList(@NotNull Function<I, O> function, @NotNull Iterable<? extends I> iterable) {
-        ArrayList<O> arrayList = iterable instanceof Collection ? new ArrayList<O>(((Collection)iterable).size()) : new ArrayList();
-        for (I i2 : iterable) {
-            arrayList.add(Objects.requireNonNull(function.apply(Objects.requireNonNull(i2, "source[?]")), "mapper(source[?])"));
-        }
-        return Collections.unmodifiableList(arrayList);
-    }
+      for (Object var7 : var2) {
+         var3.add(Objects.requireNonNull(var0.apply(Objects.requireNonNull(var7, "source[?]")), "mapper(source[?])"));
+      }
+
+      return Collections.unmodifiableList(var3);
+   }
+
+   @NotNull
+   public static <I, O> List<O> toUnmodifiableList(@NotNull Function<I, O> var0, @NotNull Iterable<? extends I> var1) {
+      ArrayList var2 = var1 instanceof Collection ? new ArrayList(((Collection)var1).size()) : new ArrayList();
+
+      for (Object var4 : var1) {
+         var2.add(Objects.requireNonNull(var0.apply(Objects.requireNonNull(var4, "source[?]")), "mapper(source[?])"));
+      }
+
+      return Collections.unmodifiableList(var2);
+   }
 }
-

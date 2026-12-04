@@ -1,63 +1,45 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.Material
- */
 package com.sheldera.practicebot.x;
 
-import com.sheldera.practicebot.x.vU;
 import org.bukkit.Material;
 
+// $VF: synthetic class
 class vx {
-    static final /* synthetic */ int[] dDf;
-    static final /* synthetic */ int[] dDg;
+   static {
+      try {
+         dDg[Material.COBWEB.ordinal()] = 1;
+      } catch (NoSuchFieldError var7) {
+      }
 
-    static {
-        dDg = new int[Material.values().length];
-        try {
-            vx.dDg[Material.COBWEB.ordinal()] = 1;
-        }
-        catch (NoSuchFieldError noSuchFieldError) {
-            // empty catch block
-        }
-        try {
-            vx.dDg[Material.WATER.ordinal()] = 2;
-        }
-        catch (NoSuchFieldError noSuchFieldError) {
-            // empty catch block
-        }
-        dDf = new int[vU.values().length];
-        try {
-            vx.dDf[vU.MELEE.ordinal()] = 1;
-        }
-        catch (NoSuchFieldError noSuchFieldError) {
-            // empty catch block
-        }
-        try {
-            vx.dDf[vU.PROJECTILE.ordinal()] = 2;
-        }
-        catch (NoSuchFieldError noSuchFieldError) {
-            // empty catch block
-        }
-        try {
-            vx.dDf[vU.COBWEB.ordinal()] = 3;
-        }
-        catch (NoSuchFieldError noSuchFieldError) {
-            // empty catch block
-        }
-        try {
-            vx.dDf[vU.LAVA.ordinal()] = 4;
-        }
-        catch (NoSuchFieldError noSuchFieldError) {
-            // empty catch block
-        }
-        try {
-            vx.dDf[vU.WATER.ordinal()] = 5;
-        }
-        catch (NoSuchFieldError noSuchFieldError) {
-            // empty catch block
-        }
-    }
+      try {
+         dDg[Material.WATER.ordinal()] = 2;
+      } catch (NoSuchFieldError var6) {
+      }
+
+      dDf = new int[vU.values().length];
+
+      try {
+         dDf[vU.MELEE.ordinal()] = 1;
+      } catch (NoSuchFieldError var5) {
+      }
+
+      try {
+         dDf[vU.PROJECTILE.ordinal()] = 2;
+      } catch (NoSuchFieldError var4) {
+      }
+
+      try {
+         dDf[vU.COBWEB.ordinal()] = 3;
+      } catch (NoSuchFieldError var3) {
+      }
+
+      try {
+         dDf[vU.LAVA.ordinal()] = 4;
+      } catch (NoSuchFieldError var2) {
+      }
+
+      try {
+         dDf[vU.WATER.ordinal()] = 5;
+      } catch (NoSuchFieldError var1) {
+      }
+   }
 }
-

@@ -1,43 +1,33 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.ApiStatus$NonExtendable
- *  org.jetbrains.annotations.NotNull
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.kyori.adventure.text.minimessage;
 
-import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import org.jetbrains.annotations.ApiStatus.NonExtendable;
 
-@ApiStatus.NonExtendable
-public abstract class ParsingException
-extends RuntimeException {
-    private static final long serialVersionUID = 4502774670340827070L;
-    public static final int LOCATION_UNKNOWN = -1;
+@NonExtendable
+public abstract class ParsingException extends RuntimeException {
+   private static final long serialVersionUID = 4502774670340827070L;
+   public static final int LOCATION_UNKNOWN = -1;
 
-    protected ParsingException(@Nullable String string) {
-        super(string);
-    }
+   protected ParsingException(@Nullable String var1) {
+      super(var1);
+   }
 
-    protected ParsingException(@Nullable String string, @Nullable Throwable throwable) {
-        super(string, throwable);
-    }
+   protected ParsingException(@Nullable String var1, @Nullable Throwable var2) {
+      super(var1, var2);
+   }
 
-    public ParsingException(String string, Throwable throwable, boolean bl2, boolean bl3) {
-        super(string, throwable, bl2, bl3);
-    }
+   public ParsingException(String var1, Throwable var2, boolean var3, boolean var4) {
+      super(var1, var2, var3, var4);
+   }
 
-    @NotNull
-    public abstract String originalText();
+   @NotNull
+   public abstract String originalText();
 
-    @Nullable
-    public abstract String detailMessage();
+   @Nullable
+   public abstract String detailMessage();
 
-    public abstract int startIndex();
+   public abstract int startIndex();
 
-    public abstract int endIndex();
+   public abstract int endIndex();
 }
-

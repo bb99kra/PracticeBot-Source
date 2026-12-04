@@ -1,109 +1,80 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.entity.Player
- *  org.jetbrains.annotations.NotNull
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.kyori.adventure.platform.bukkit;
 
 import java.util.ArrayList;
 import java.util.List;
-import nexus.libs.kyori.adventure.platform.bukkit.CraftBukkitFacet;
-import nexus.libs.kyori.adventure.platform.bukkit.CraftBukkitFacet$PacketFacet;
 import nexus.libs.kyori.adventure.platform.facet.Facet$Title;
 import nexus.libs.kyori.adventure.platform.facet.Knob;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-class CraftBukkitFacet$Title
-extends CraftBukkitFacet$PacketFacet<Player>
-implements Facet$Title<Player, Object, List<Object>, List<?>> {
-    CraftBukkitFacet$Title() {
-    }
+class CraftBukkitFacet$Title extends CraftBukkitFacet$PacketFacet<Player> implements Facet$Title<Player, Object, List<Object>, List<?>> {
+   @Override
+   public boolean isSupported() {
+      return super.isSupported() && CraftBukkitFacet.access$700() != null && CraftBukkitFacet.access$1200() != null;
+   }
 
-    @Override
-    public boolean isSupported() {
-        return super.isSupported() && CraftBukkitFacet.access$700() != null && CraftBukkitFacet.access$1200() != null;
-    }
+   @NotNull
+   public List<Object> createTitleCollection() {
+      return new ArrayList<>();
+   }
 
-    @Override
-    @NotNull
-    public List<Object> createTitleCollection() {
-        return new ArrayList<Object>();
-    }
+   public void contributeTitle(@NotNull List<Object> var1, @NotNull Object var2) {
+      try {
+         var1.add((Object)CraftBukkitFacet.access$700().invoke((Object)CraftBukkitFacet.access$1300(), (Object)var2));
+      } catch (Throwable var4) {
+         Knob.logError(var4, "Failed to invoke title packet constructor");
+      }
+   }
 
-    @Override
-    public void contributeTitle(@NotNull List<Object> list, @NotNull Object object) {
-        try {
-            list.add(CraftBukkitFacet.access$700().invoke(CraftBukkitFacet.access$1300(), object));
-        }
-        catch (Throwable throwable) {
-            Knob.logError(throwable, "Failed to invoke title packet constructor", new Object[0]);
-        }
-    }
+   public void contributeSubtitle(@NotNull List<Object> var1, @NotNull Object var2) {
+      try {
+         var1.add((Object)CraftBukkitFacet.access$700().invoke((Object)CraftBukkitFacet.access$1400(), (Object)var2));
+      } catch (Throwable var4) {
+         Knob.logError(var4, "Failed to invoke subtitle packet constructor");
+      }
+   }
 
-    @Override
-    public void contributeSubtitle(@NotNull List<Object> list, @NotNull Object object) {
-        try {
-            list.add(CraftBukkitFacet.access$700().invoke(CraftBukkitFacet.access$1400(), object));
-        }
-        catch (Throwable throwable) {
-            Knob.logError(throwable, "Failed to invoke subtitle packet constructor", new Object[0]);
-        }
-    }
+   public void contributeTimes(@NotNull List<Object> var1, int var2, int var3, int var4) {
+      try {
+         var1.add((Object)CraftBukkitFacet.access$1200().invoke((int)var2, (int)var3, (int)var4));
+      } catch (Throwable var6) {
+         Knob.logError(var6, "Failed to invoke title animations packet constructor");
+      }
+   }
 
-    @Override
-    public void contributeTimes(@NotNull List<Object> list, int n2, int n3, int n4) {
-        try {
-            list.add(CraftBukkitFacet.access$1200().invoke(n2, n3, n4));
-        }
-        catch (Throwable throwable) {
-            Knob.logError(throwable, "Failed to invoke title animations packet constructor", new Object[0]);
-        }
-    }
+   @Nullable
+   public List<?> completeTitle(@NotNull List<Object> var1) {
+      return var1;
+   }
 
-    @Override
-    @Nullable
-    public List<?> completeTitle(@NotNull List<Object> list) {
-        return list;
-    }
+   public void showTitle(@NotNull Player var1, @NotNull List<?> var2) {
+      for (Object var4 : var2) {
+         this.sendMessage(var1, var4);
+      }
+   }
 
-    @Override
-    public void showTitle(@NotNull Player player, @NotNull List<?> list) {
-        for (Object obj : list) {
-            this.sendMessage(player, obj);
-        }
-    }
+   public void clearTitle(@NotNull Player var1) {
+      try {
+         if (CraftBukkitFacet.access$1500() != null) {
+            this.sendPacket(var1, (Object)CraftBukkitFacet.access$700().invoke((Object)CraftBukkitFacet.access$1500(), (Void)null));
+         } else {
+            var1.sendTitle("", "", -1, -1, -1);
+         }
+      } catch (Throwable var3) {
+         Knob.logError(var3, "Failed to clear title");
+      }
+   }
 
-    @Override
-    public void clearTitle(@NotNull Player player) {
-        try {
-            if (CraftBukkitFacet.access$1500() != null) {
-                this.sendPacket(player, CraftBukkitFacet.access$700().invoke(CraftBukkitFacet.access$1500(), null));
-            } else {
-                player.sendTitle("", "", -1, -1, -1);
-            }
-        }
-        catch (Throwable throwable) {
-            Knob.logError(throwable, "Failed to clear title", new Object[0]);
-        }
-    }
-
-    @Override
-    public void resetTitle(@NotNull Player player) {
-        try {
-            if (CraftBukkitFacet.access$1600() != null) {
-                this.sendPacket(player, CraftBukkitFacet.access$700().invoke(CraftBukkitFacet.access$1600(), null));
-            } else {
-                player.resetTitle();
-            }
-        }
-        catch (Throwable throwable) {
-            Knob.logError(throwable, "Failed to clear title", new Object[0]);
-        }
-    }
+   public void resetTitle(@NotNull Player var1) {
+      try {
+         if (CraftBukkitFacet.access$1600() != null) {
+            this.sendPacket(var1, (Object)CraftBukkitFacet.access$700().invoke((Object)CraftBukkitFacet.access$1600(), (Void)null));
+         } else {
+            var1.resetTitle();
+         }
+      } catch (Throwable var3) {
+         Knob.logError(var3, "Failed to clear title");
+      }
+   }
 }
-

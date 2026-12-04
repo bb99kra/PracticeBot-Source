@@ -1,193 +1,195 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.Location
- *  org.bukkit.entity.Player
- *  org.bukkit.util.BoundingBox
- */
 package com.sheldera.practicebot.x;
 
-import com.sheldera.practicebot.x.oD;
-import com.sheldera.practicebot.x.qe;
-import com.sheldera.practicebot.x.qf;
-import com.sheldera.practicebot.x.qg;
 import java.util.concurrent.ThreadLocalRandom;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.bukkit.util.BoundingBox;
 
 final class oC {
-    private float cxD;
-    private float cxE;
-    private float cxF;
-    private float cxG;
-    private float cxH;
-    private float cxI;
-    private long cxJ;
-    private boolean initialized;
-    private final qe cxK;
+   private float cxD;
+   private float cxE;
+   private float cxF;
+   private float cxG;
+   private float cxH;
+   private float cxI;
+   private long cxJ;
+   private boolean initialized;
+   private final qe cxK;
 
-    oC() {
-        this(ThreadLocalRandom.current().nextLong());
-    }
+   oC() {
+      this(ThreadLocalRandom.current().nextLong());
+   }
 
-    oC(long l2) {
-        this.cxK = new qe(l2);
-    }
+   oC(long var1) {
+      this.cxK = new qe(var1);
+   }
 
-    void reset() {
-        this.cxD = 0.0f;
-        this.cxE = 0.0f;
-        this.cxF = 0.0f;
-        this.cxG = 0.0f;
-        this.cxH = 0.0f;
-        this.cxI = 0.0f;
-        this.cxJ = 0L;
-        this.initialized = false;
-        this.cxK.reset();
-    }
+   void reset() {
+      this.cxD = 0.0F;
+      this.cxE = 0.0F;
+      this.cxF = 0.0F;
+      this.cxG = 0.0F;
+      this.cxH = 0.0F;
+      this.cxI = 0.0F;
+      this.cxJ = 0L;
+      this.initialized = false;
+      this.cxK.reset();
+   }
 
-    Location a(Player player, Player player2, int n2, int n3, long l2, boolean bl2) {
-        if (player == null || player2 == null || !player.getWorld().equals((Object)player2.getWorld())) {
-            return null;
-        }
-        BoundingBox boundingBox = player2.getBoundingBox();
-        qf qf2 = this.cxK.a(n2, n3, l2, bl2);
-        qg qg2 = qe.a(qf2, player.getEyeLocation().getX(), player.getEyeLocation().getZ(), boundingBox.getMinX(), boundingBox.getMinY(), boundingBox.getMinZ(), boundingBox.getMaxX(), boundingBox.getMaxY(), boundingBox.getMaxZ());
-        return new Location(player2.getWorld(), qg2.x(), qg2.y(), qg2.z());
-    }
+   Location a(Player var1, Player var2, int var3, int var4, long var5, boolean var7) {
+      if (var1 != null && var2 != null && var1.getWorld().equals(var2.getWorld())) {
+         BoundingBox var8 = var2.getBoundingBox();
+         qf var9 = this.cxK.a(var3, var4, var5, var7);
+         qg var10 = qe.a(
+            var9,
+            var1.getEyeLocation().getX(),
+            var1.getEyeLocation().getZ(),
+            var8.getMinX(),
+            var8.getMinY(),
+            var8.getMinZ(),
+            var8.getMaxX(),
+            var8.getMaxY(),
+            var8.getMaxZ()
+         );
+         return new Location(var2.getWorld(), var10.x(), var10.y(), var10.z());
+      } else {
+         return null;
+      }
+   }
 
-    double a(Player player, Location location, int n2, int n3, long l2, oD oD2) {
-        float f2;
-        if (player == null || location == null || location.getWorld() == null || !location.getWorld().equals((Object)player.getWorld())) {
-            return 180.0;
-        }
-        int n4 = oC.ad(n2, 0, 3);
-        double d2 = (double)oC.ad(n3, 0, 100) / 100.0;
-        Location location2 = player.getEyeLocation();
-        double d3 = location.getX() - location2.getX();
-        double d4 = location.getY() - location2.getY();
-        double d5 = location.getZ() - location2.getZ();
-        double d6 = Math.hypot(d3, d5);
-        double d7 = Math.max(1.0E-4, d6);
-        float f3 = oC.a(player.getLocation().getYaw(), d3, d5);
-        float f4 = oC.r((float)(-Math.toDegrees(Math.atan2(d4, d7))));
-        if (!this.initialized) {
-            this.cxD = f3;
-            this.cxE = f4;
+   double a(Player var1, Location var2, int var3, int var4, long var5, oD var7) {
+      if (var1 != null && var2 != null && var2.getWorld() != null && var2.getWorld().equals(var1.getWorld())) {
+         int var8 = ad(var3, 0, 3);
+         double var9 = ad(var4, 0, 100) / 100.0;
+         Location var11 = var1.getEyeLocation();
+         double var12 = var2.getX() - var11.getX();
+         double var14 = var2.getY() - var11.getY();
+         double var16 = var2.getZ() - var11.getZ();
+         double var18 = Math.hypot(var12, var16);
+         double var20 = Math.max(1.0E-4, var18);
+         float var22 = a(var1.getLocation().getYaw(), var12, var16);
+         float var23 = r((float)(-Math.toDegrees(Math.atan2(var14, var20))));
+         if (!this.initialized) {
+            this.cxD = var22;
+            this.cxE = var23;
             this.initialized = true;
-            this.cxJ = l2;
-        }
-        if (l2 >= this.cxJ) {
-            float f5 = switch (oD2.ordinal()) {
-                default -> throw new MatchException(null, null);
-                case 0 -> (new float[]{2.4f, 1.45f, 0.78f, 0.38f})[n4];
-                case 1 -> (new float[]{2.0f, 1.18f, 0.58f, 0.24f})[n4];
-                case 2 -> (new float[]{3.2f, 1.75f, 0.82f, 0.32f})[n4];
+            this.cxJ = var5;
+         }
+
+         if (var5 >= this.cxJ) {
+            float var24 = switch (var7) {
+               case COMBAT -> new float[]{2.4F, 1.45F, 0.78F, 0.38F}[var8];
+               case PLACEMENT -> new float[]{2.0F, 1.18F, 0.58F, 0.24F}[var8];
+               case PROJECTILE -> new float[]{3.2F, 1.75F, 0.82F, 0.32F}[var8];
             };
-            f2 = (float)((double)f5 * (0.34 + d2 * 0.66));
-            this.cxH = this.cxH * 0.52f + oC.q(f2);
-            this.cxI = this.cxI * 0.47f + oC.q(f2 * 0.52f);
-            this.cxD = f3 + this.cxH;
-            this.cxE = oC.r(f4 + this.cxI);
-            long l3 = switch (oD2.ordinal()) {
-                default -> throw new MatchException(null, null);
-                case 0 -> 54L;
-                case 1 -> 61L;
-                case 2 -> 70L;
+            float var25 = (float)(var24 * (0.34 + var9 * 0.66));
+            this.cxH = this.cxH * 0.52F + q(var25);
+            this.cxI = this.cxI * 0.47F + q(var25 * 0.52F);
+            this.cxD = var22 + this.cxH;
+            this.cxE = r(var23 + this.cxI);
+
+            long var26 = switch (var7) {
+               case COMBAT -> 54L;
+               case PLACEMENT -> 61L;
+               case PROJECTILE -> 70L;
             };
-            long l4 = Math.max(34L, l3 - (long)n4 * 7L);
-            long l5 = Math.round((double)(16L + ThreadLocalRandom.current().nextLong(42L)) * (0.35 + d2 * 0.65));
-            this.cxJ = l2 + l4 + l5;
-        }
-        Location location3 = player.getLocation();
-        f2 = oC.s(this.cxD - location3.getYaw());
-        float f6 = this.cxE - location3.getPitch();
-        float f7 = switch (oD2.ordinal()) {
-            default -> throw new MatchException(null, null);
-            case 0 -> 24.0f + (float)n4 * 4.4f;
-            case 1 -> 20.0f + (float)n4 * 4.0f;
-            case 2 -> 17.0f + (float)n4 * 3.6f;
-        };
-        float f8 = f7 * 0.64f;
-        float f9 = oC.clamp(f2 * 0.51f, -f7, f7);
-        float f10 = oC.clamp(f6 * 0.47f, -f8, f8);
-        float f11 = oD2 == oD.COMBAT ? 0.61f : 0.52f;
-        this.cxF += oC.clamp(f9 - this.cxF, -f7 * f11, f7 * f11);
-        this.cxG += oC.clamp(f10 - this.cxG, -f8 * f11, f8 * f11);
-        if (Math.abs(f2) < 1.0f) {
-            this.cxF *= 0.42f;
-        }
-        if (Math.abs(f6) < 0.75f) {
-            this.cxG *= 0.42f;
-        }
-        float f12 = location3.getYaw() + oC.clamp(this.cxF, -Math.abs(f2), Math.abs(f2));
-        float f13 = oC.r(location3.getPitch() + oC.clamp(this.cxG, -Math.abs(f6), Math.abs(f6)));
-        player.setRotation(f12, f13);
-        return Math.hypot(oC.s(f3 - f12), f4 - f13);
-    }
+            long var28 = Math.max(34L, var26 - var8 * 7L);
+            long var30 = Math.round((16L + ThreadLocalRandom.current().nextLong(42L)) * (0.35 + var9 * 0.65));
+            this.cxJ = var5 + var28 + var30;
+         }
 
-    boolean a(Player player, Location location, double d2) {
-        if (player == null || location == null || location.getWorld() == null || !location.getWorld().equals((Object)player.getWorld())) {
+         Location var34 = var1.getLocation();
+         float var35 = s(this.cxD - var34.getYaw());
+         float var36 = this.cxE - var34.getPitch();
+
+         float var27 = switch (var7) {
+            case COMBAT -> 24.0F + var8 * 4.4F;
+            case PLACEMENT -> 20.0F + var8 * 4.0F;
+            case PROJECTILE -> 17.0F + var8 * 3.6F;
+         };
+         float var37 = var27 * 0.64F;
+         float var29 = clamp(var35 * 0.51F, -var27, var27);
+         float var38 = clamp(var36 * 0.47F, -var37, var37);
+         float var31 = var7 == oD.COMBAT ? 0.61F : 0.52F;
+         this.cxF = this.cxF + clamp(var29 - this.cxF, -var27 * var31, var27 * var31);
+         this.cxG = this.cxG + clamp(var38 - this.cxG, -var37 * var31, var37 * var31);
+         if (Math.abs(var35) < 1.0F) {
+            this.cxF *= 0.42F;
+         }
+
+         if (Math.abs(var36) < 0.75F) {
+            this.cxG *= 0.42F;
+         }
+
+         float var32 = var34.getYaw() + clamp(this.cxF, -Math.abs(var35), Math.abs(var35));
+         float var33 = r(var34.getPitch() + clamp(this.cxG, -Math.abs(var36), Math.abs(var36)));
+         var1.setRotation(var32, var33);
+         return Math.hypot(s(var22 - var32), var23 - var33);
+      } else {
+         return 180.0;
+      }
+   }
+
+   boolean a(Player var1, Location var2, double var3) {
+      if (var1 != null && var2 != null && var2.getWorld() != null && var2.getWorld().equals(var1.getWorld())) {
+         Location var5 = var1.getEyeLocation();
+         double var6 = var2.getX() - var5.getX();
+         double var8 = var2.getY() - var5.getY();
+         double var10 = var2.getZ() - var5.getZ();
+         double var12 = Math.max(1.0E-4, Math.hypot(var6, var10));
+         float var14 = a(var1.getLocation().getYaw(), var6, var10);
+         float var15 = r((float)(-Math.toDegrees(Math.atan2(var8, var12))));
+         Location var16 = var1.getLocation();
+         if (Math.hypot(s(var14 - var16.getYaw()), var15 - var16.getPitch()) > var3) {
             return false;
-        }
-        Location location2 = player.getEyeLocation();
-        double d3 = location.getX() - location2.getX();
-        double d4 = location.getY() - location2.getY();
-        double d5 = location.getZ() - location2.getZ();
-        double d6 = Math.max(1.0E-4, Math.hypot(d3, d5));
-        float f2 = oC.a(player.getLocation().getYaw(), d3, d5);
-        float f3 = oC.r((float)(-Math.toDegrees(Math.atan2(d4, d6))));
-        Location location3 = player.getLocation();
-        if (Math.hypot(oC.s(f2 - location3.getYaw()), f3 - location3.getPitch()) > d2) {
-            return false;
-        }
-        player.setRotation(f2, f3);
-        this.cxD = f2;
-        this.cxE = f3;
-        this.cxH = 0.0f;
-        this.cxI = 0.0f;
-        this.cxF *= 0.16f;
-        this.cxG *= 0.16f;
-        this.initialized = true;
-        return true;
-    }
+         } else {
+            var1.setRotation(var14, var15);
+            this.cxD = var14;
+            this.cxE = var15;
+            this.cxH = 0.0F;
+            this.cxI = 0.0F;
+            this.cxF *= 0.16F;
+            this.cxG *= 0.16F;
+            this.initialized = true;
+            return true;
+         }
+      } else {
+         return false;
+      }
+   }
 
-    private static float q(float f2) {
-        ThreadLocalRandom threadLocalRandom = ThreadLocalRandom.current();
-        double d2 = threadLocalRandom.nextDouble() + threadLocalRandom.nextDouble() + threadLocalRandom.nextDouble() + threadLocalRandom.nextDouble() - 2.0;
-        return (float)(d2 * (double)f2 * 0.78);
-    }
+   private static float q(float var0) {
+      ThreadLocalRandom var1 = ThreadLocalRandom.current();
+      double var2 = var1.nextDouble() + var1.nextDouble() + var1.nextDouble() + var1.nextDouble() - 2.0;
+      return (float)(var2 * var0 * 0.78);
+   }
 
-    static float a(float f2, double d2, double d3) {
-        if (Math.hypot(d2, d3) < 0.08) {
-            return f2;
-        }
-        return (float)Math.toDegrees(Math.atan2(-d2, d3));
-    }
+   static float a(float var0, double var1, double var3) {
+      return Math.hypot(var1, var3) < 0.08 ? var0 : (float)Math.toDegrees(Math.atan2(-var1, var3));
+   }
 
-    private static int ad(int n2, int n3, int n4) {
-        return Math.max(n3, Math.min(n4, n2));
-    }
+   private static int ad(int var0, int var1, int var2) {
+      return Math.max(var1, Math.min(var2, var0));
+   }
 
-    private static float clamp(float f2, float f3, float f4) {
-        return Math.max(f3, Math.min(f4, f2));
-    }
+   private static float clamp(float var0, float var1, float var2) {
+      return Math.max(var1, Math.min(var2, var0));
+   }
 
-    private static float r(float f2) {
-        return oC.clamp(f2, -89.5f, 89.5f);
-    }
+   private static float r(float var0) {
+      return clamp(var0, -89.5F, 89.5F);
+   }
 
-    private static float s(float f2) {
-        float f3 = f2 % 360.0f;
-        if (f3 >= 180.0f) {
-            f3 -= 360.0f;
-        }
-        if (f3 < -180.0f) {
-            f3 += 360.0f;
-        }
-        return f3;
-    }
+   private static float s(float var0) {
+      float var1 = var0 % 360.0F;
+      if (var1 >= 180.0F) {
+         var1 -= 360.0F;
+      }
+
+      if (var1 < -180.0F) {
+         var1 += 360.0F;
+      }
+
+      return var1;
+   }
 }
-

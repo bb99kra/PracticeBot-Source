@@ -1,55 +1,27 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.entity.Player
- */
 package com.sheldera.practicebot.x;
 
 import com.sheldera.nexusnpc.api.ai.tree.BehaviorRegistry$BehaviorContext;
 import com.sheldera.nexusnpc.api.ai.tree.BehaviorStatus;
 import com.sheldera.nexusnpc.api.ai.tree.InstantBehavior;
 import com.sheldera.nexusnpc.api.expr.ExpressionRegistry$ExpressionValue;
-import com.sheldera.practicebot.x.hD;
-import com.sheldera.practicebot.x.lp;
-import com.sheldera.practicebot.x.nL;
 import org.bukkit.entity.Player;
 
-class hE
-implements InstantBehavior {
-    final /* synthetic */ ExpressionRegistry$ExpressionValue bjK;
-    final /* synthetic */ BehaviorRegistry$BehaviorContext bjL;
-    final /* synthetic */ String bjM;
-    private static final /* synthetic */ String bjN;
-    private static final /* synthetic */ String bjO;
-    private static final /* synthetic */ String bjP;
-    private static final /* synthetic */ String bjQ;
+class hE implements InstantBehavior {
+   hE(hD var1, ExpressionRegistry$ExpressionValue var2, BehaviorRegistry$BehaviorContext var3, String var4) {
+      this.bjK = var2;
+      this.bjL = var3;
+      this.bjM = var4;
+   }
 
-    /*
-     * Ignored method signature, as it can't be verified against descriptor
-     */
-    hE(hD hD2, ExpressionRegistry$ExpressionValue expressionRegistry$ExpressionValue, BehaviorRegistry$BehaviorContext behaviorContext, String string) {
-        this.bjK = expressionRegistry$ExpressionValue;
-        this.bjL = behaviorContext;
-        this.bjM = string;
-    }
+   @Override
+   public BehaviorStatus run() {
+      String var1 = this.bjK.d(this.bjL.jF());
+      lp.a(this.bjL.getNPC(), this.bjL.getNPC().jw() instanceof Player ? (Player)this.bjL.getNPC().jw() : null, var1, var1.contains(bjN), var1.contains(bjO));
+      return BehaviorStatus.SUCCESS;
+   }
 
-    @Override
-    public BehaviorStatus run() {
-        String string = this.bjK.d(this.bjL.jF());
-        lp.a(this.bjL.getNPC(), this.bjL.getNPC().jw() instanceof Player ? (Player)this.bjL.getNPC().jw() : null, string, string.contains(bjN), string.contains(bjO));
-        return BehaviorStatus.SUCCESS;
-    }
-
-    public String toString() {
-        return bjP + this.bjM + bjQ;
-    }
-
-    static {
-        bjN = nL.h("ZSo=", 1197415855);
-        bjO = nL.h("mxs=", -799525443);
-        bjP = nL.h("M1KWe+DpJbqaRlmtln36wQ==", 1410753763);
-        bjQ = nL.h("kA==", -22060287);
-    }
+   @Override
+   public String toString() {
+      return bjP + this.bjM + bjQ;
+   }
 }
-

@@ -1,234 +1,212 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.yaml.snakeyaml.DumperOptions
- *  org.yaml.snakeyaml.DumperOptions$FlowStyle
- *  org.yaml.snakeyaml.LoaderOptions
- *  org.yaml.snakeyaml.Yaml
- */
 package com.sheldera.nexusnpc.api.util;
 
-import com.sheldera.nexusnpc.api.util.DataKey;
-import com.sheldera.nexusnpc.api.util.MemoryDataKey;
-import com.sheldera.nexusnpc.api.util.Messaging;
-import com.sheldera.nexusnpc.api.util.Storage;
-import com.sheldera.practicebot.x.nL;
 import java.io.File;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
-import java.io.Reader;
-import java.io.Writer;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Map.Entry;
 import java.util.concurrent.ForkJoinPool;
 import org.yaml.snakeyaml.DumperOptions;
 import org.yaml.snakeyaml.LoaderOptions;
 import org.yaml.snakeyaml.Yaml;
+import org.yaml.snakeyaml.DumperOptions.FlowStyle;
 
-public class YamlStorage
-implements Storage {
-    private final Map<String, Object> aNP = new LinkedHashMap<String, Object>();
-    private final File aNQ;
-    private final String aNR;
-    private final boolean aNS;
-    private static final /* synthetic */ String aNT;
-    private static final /* synthetic */ String aNU;
-    private static final /* synthetic */ String aNV;
-    private static final /* synthetic */ String aNW;
-    private static final /* synthetic */ String aNX;
+public class YamlStorage implements Storage {
+   private final Map<String, Object> aNP = new LinkedHashMap<>();
+   private final File aNQ;
+   private final String aNR;
+   private final boolean aNS;
 
-    public YamlStorage(File file) {
-        this(file, null);
-    }
+   public YamlStorage(File var1) {
+      this(var1, null);
+   }
 
-    public YamlStorage(File file, String string) {
-        this(file, string, true);
-    }
+   public YamlStorage(File var1, String var2) {
+      this(var1, var2, true);
+   }
 
-    public YamlStorage(File file, String string, boolean bl2) {
-        this.aNQ = file;
-        this.aNR = string;
-        this.aNS = bl2;
-        if (!file.exists()) {
-            try {
-                file.getParentFile().mkdirs();
-                file.createNewFile();
+   public YamlStorage(File var1, String var2, boolean var3) {
+      this.aNQ = var1;
+      this.aNR = var2;
+      this.aNS = var3;
+      if (!var1.exists()) {
+         try {
+            var1.getParentFile().mkdirs();
+            var1.createNewFile();
+         } catch (IOException var5) {
+            Messaging.f(aNT + var1.getName());
+         }
+
+         this.save();
+      }
+   }
+
+   private Object al(Object var1) {
+      if (var1 instanceof Map) {
+         LinkedHashMap var5 = new LinkedHashMap();
+
+         for (Entry var7 : ((Map)var1).entrySet()) {
+            var5.put((String)var7.getKey(), this.al(var7.getValue()));
+         }
+
+         return var5;
+      } else if (!(var1 instanceof List)) {
+         return var1;
+      } else {
+         ArrayList var2 = new ArrayList();
+
+         for (Object var4 : (List)var1) {
+            var2.add(this.al(var4));
+         }
+
+         return var2;
+      }
+   }
+
+   private void af(boolean var1) {
+      Map var2 = (Map)this.al(this.aNP);
+      if (this.aNS) {
+         this.e(var2);
+      }
+
+      DumperOptions var3 = new DumperOptions();
+      var3.setDefaultFlowStyle(FlowStyle.BLOCK);
+      var3.setPrettyFlow(true);
+      Yaml var4 = new Yaml(var3);
+      Runnable var5 = () -> {
+         try (FileWriter var3x = new FileWriter(this.aNQ)) {
+            if (this.aNR != null && !this.aNR.isEmpty()) {
+               var3x.write(aNW + this.aNR + aNX);
             }
-            catch (IOException iOException) {
-                Messaging.f(aNT + file.getName());
-            }
-            this.save();
-        }
-    }
 
-    private Object al(Object object) {
-        if (object instanceof Map) {
-            LinkedHashMap<String, Object> linkedHashMap = new LinkedHashMap<String, Object>();
-            for (Map.Entry entry : ((Map)object).entrySet()) {
-                linkedHashMap.put((String)entry.getKey(), this.al(entry.getValue()));
-            }
-            return linkedHashMap;
-        }
-        if (object instanceof List) {
-            ArrayList<Object> arrayList = new ArrayList<Object>();
-            for (Object e2 : (List)object) {
-                arrayList.add(this.al(e2));
-            }
-            return arrayList;
-        }
-        return object;
-    }
+            var4.dump(var2, var3x);
+         } catch (IOException var8) {
+            var8.printStackTrace();
+         }
+      };
+      if (var1) {
+         ForkJoinPool.commonPool().submit(var5);
+      } else {
+         var5.run();
+      }
+   }
 
-    private void af(boolean bl2) {
-        Map map = (Map)this.al(this.aNP);
-        if (this.aNS) {
-            this.e(map);
-        }
-        DumperOptions dumperOptions = new DumperOptions();
-        dumperOptions.setDefaultFlowStyle(DumperOptions.FlowStyle.BLOCK);
-        dumperOptions.setPrettyFlow(true);
-        Yaml yaml = new Yaml(dumperOptions);
-        Runnable runnable = () -> {
-            try (FileWriter fileWriter = new FileWriter(this.aNQ);){
-                if (this.aNR != null && !this.aNR.isEmpty()) {
-                    fileWriter.write(aNW + this.aNR + aNX);
-                }
-                yaml.dump((Object)map, (Writer)fileWriter);
-            }
-            catch (IOException iOException) {
-                iOException.printStackTrace();
-            }
-        };
-        if (bl2) {
-            ForkJoinPool.commonPool().submit(runnable);
-        } else {
-            runnable.run();
-        }
-    }
+   @Override
+   public boolean equals(Object var1) {
+      return var1 instanceof YamlStorage && Objects.equals(this.aNQ, ((YamlStorage)var1).aNQ);
+   }
 
-    public boolean equals(Object object) {
-        return object instanceof YamlStorage && Objects.equals(this.aNQ, ((YamlStorage)object).aNQ);
-    }
+   @Override
+   public DataKey Y(String var1) {
+      return new MemoryDataKey(this.aNP).C(var1);
+   }
 
-    @Override
-    public DataKey Y(String string) {
-        return new MemoryDataKey(this.aNP).C(string);
-    }
+   @Override
+   public int hashCode() {
+      return Objects.hashCode(this.aNQ);
+   }
 
-    public int hashCode() {
-        return Objects.hashCode(this.aNQ);
-    }
+   private boolean c(Map<String, ?> var1) {
+      if (var1.isEmpty()) {
+         return false;
+      } else {
+         int var2 = 0;
 
-    private boolean c(Map<String, ?> map) {
-        if (map.isEmpty()) {
-            return false;
-        }
-        int n2 = 0;
-        while (map.containsKey(String.valueOf(n2))) {
-            ++n2;
-        }
-        return n2 == map.size();
-    }
+         while (var1.containsKey(String.valueOf(var2))) {
+            var2++;
+         }
 
-    @Override
-    public boolean oJ() {
-        boolean bl2;
-        FileReader fileReader = new FileReader(this.aNQ);
-        try {
-            LoaderOptions loaderOptions = new LoaderOptions();
-            loaderOptions.setCodePointLimit(0x4000000);
-            Object object = new Yaml(loaderOptions).load((Reader)fileReader);
+         return var2 == var1.size();
+      }
+   }
+
+   @Override
+   public boolean oJ() {
+      try {
+         boolean var4;
+         try (FileReader var1 = new FileReader(this.aNQ)) {
+            LoaderOptions var2 = new LoaderOptions();
+            var2.setCodePointLimit(67108864);
+            Object var3 = new Yaml(var2).load(var1);
             this.aNP.clear();
-            if (object instanceof Map) {
-                this.aNP.putAll((Map)this.al(object));
+            if (var3 instanceof Map) {
+               this.aNP.putAll((Map<? extends String, ? extends Object>)this.al(var3));
             }
+
             if (this.aNS) {
-                this.d(this.aNP);
+               this.d(this.aNP);
             }
-            bl2 = true;
-        }
-        catch (Throwable throwable) {
-            try {
-                try {
-                    fileReader.close();
-                }
-                catch (Throwable throwable2) {
-                    throwable.addSuppressed(throwable2);
-                }
-                throw throwable;
+
+            var4 = true;
+         }
+
+         return var4;
+      } catch (Exception var7) {
+         var7.printStackTrace();
+         return false;
+      }
+   }
+
+   @Override
+   public void save() {
+      this.af(false);
+   }
+
+   @Override
+   public void oK() {
+      this.af(true);
+   }
+
+   @Override
+   public String toString() {
+      return aNU + this.aNQ + aNV;
+   }
+
+   private void d(Map<String, Object> var1) {
+      for (Entry var3 : var1.entrySet()) {
+         Object var4 = var3.getValue();
+         if (var4 instanceof Collection) {
+            LinkedHashMap var10 = new LinkedHashMap();
+            int var6 = 0;
+
+            for (Object var8 : (Collection)var4) {
+               Object var9 = this.al(var8);
+               var10.put(String.valueOf(var6++), var9);
+               if (var9 instanceof Map) {
+                  this.d((Map<String, Object>)var9);
+               }
             }
-            catch (Exception exception) {
-                exception.printStackTrace();
-                return false;
+
+            var3.setValue(var10);
+         } else if (var4 instanceof Map) {
+            LinkedHashMap var5 = new LinkedHashMap((Map)var4);
+            var3.setValue(var5);
+            this.d(var5);
+         }
+      }
+   }
+
+   private void e(Map<String, Object> var1) {
+      for (Entry var3 : new ArrayList(var1.entrySet())) {
+         if (var3.getValue() instanceof Map) {
+            Map var4 = (Map)var3.getValue();
+            this.e(var4);
+            if (this.c(var4)) {
+               ArrayList var5 = new ArrayList(var4.size());
+
+               for (int var6 = 0; var6 < var4.size(); var6++) {
+                  var5.add(var4.get(String.valueOf(var6)));
+               }
+
+               var3.setValue(var5);
             }
-        }
-        fileReader.close();
-        return bl2;
-    }
-
-    @Override
-    public void save() {
-        this.af(false);
-    }
-
-    @Override
-    public void oK() {
-        this.af(true);
-    }
-
-    public String toString() {
-        return aNU + this.aNQ + aNV;
-    }
-
-    private void d(Map<String, Object> map) {
-        for (Map.Entry<String, Object> entry : map.entrySet()) {
-            LinkedHashMap<String, Object> linkedHashMap;
-            Object object = entry.getValue();
-            if (object instanceof Collection) {
-                linkedHashMap = new LinkedHashMap<String, Object>();
-                int n2 = 0;
-                for (Object e2 : (Collection)object) {
-                    Object object2 = this.al(e2);
-                    linkedHashMap.put(String.valueOf(n2++), object2);
-                    if (!(object2 instanceof Map)) continue;
-                    this.d((Map)object2);
-                }
-                entry.setValue(linkedHashMap);
-                continue;
-            }
-            if (!(object instanceof Map)) continue;
-            linkedHashMap = new LinkedHashMap((Map)object);
-            entry.setValue(linkedHashMap);
-            this.d(linkedHashMap);
-        }
-    }
-
-    private void e(Map<String, Object> map) {
-        for (Map.Entry<String, Object> entry : new ArrayList<Map.Entry<String, Object>>(map.entrySet())) {
-            if (!(entry.getValue() instanceof Map)) continue;
-            Map map2 = (Map)entry.getValue();
-            this.e(map2);
-            if (!this.c(map2)) continue;
-            ArrayList arrayList = new ArrayList(map2.size());
-            for (int i2 = 0; i2 < map2.size(); ++i2) {
-                arrayList.add(map2.get(String.valueOf(i2)));
-            }
-            entry.setValue(arrayList);
-        }
-    }
-
-    static {
-        aNT = nL.h("uogu0c1PSRDTzxGH10SxxfWLu0u+0n0=", -226344778);
-        aNU = nL.h("fhl40xA5Yler/ELFfh5MJ3A=", 477163381);
-        aNV = nL.h("xA==", -1533279757);
-        aNW = nL.h("RcI=", -234179413);
-        aNX = nL.h("yQ==", 1311855026);
-    }
+         }
+      }
+   }
 }
-

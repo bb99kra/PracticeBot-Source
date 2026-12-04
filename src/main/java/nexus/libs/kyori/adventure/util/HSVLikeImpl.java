@@ -1,70 +1,63 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.kyori.adventure.util;
 
 import java.util.Objects;
 import nexus.libs.kyori.adventure.internal.Internals;
-import nexus.libs.kyori.adventure.util.HSVLike;
-import nexus.libs.kyori.adventure.util.ShadyPines;
 import org.jetbrains.annotations.Nullable;
 
-final class HSVLikeImpl
-implements HSVLike {
-    private final float h;
-    private final float s;
-    private final float v;
+final class HSVLikeImpl implements HSVLike {
+   private final float h;
+   private final float s;
+   private final float v;
 
-    HSVLikeImpl(float f2, float f3, float f4) {
-        HSVLikeImpl.requireInsideRange(f2, "h");
-        HSVLikeImpl.requireInsideRange(f3, "s");
-        HSVLikeImpl.requireInsideRange(f4, "v");
-        this.h = f2;
-        this.s = f3;
-        this.v = f4;
-    }
+   HSVLikeImpl(float var1, float var2, float var3) {
+      requireInsideRange(var1, "h");
+      requireInsideRange(var2, "s");
+      requireInsideRange(var3, "v");
+      this.h = var1;
+      this.s = var2;
+      this.v = var3;
+   }
 
-    @Override
-    public float h() {
-        return this.h;
-    }
+   @Override
+   public float h() {
+      return this.h;
+   }
 
-    @Override
-    public float s() {
-        return this.s;
-    }
+   @Override
+   public float s() {
+      return this.s;
+   }
 
-    @Override
-    public float v() {
-        return this.v;
-    }
+   @Override
+   public float v() {
+      return this.v;
+   }
 
-    private static void requireInsideRange(float f2, String string) {
-        if (f2 < 0.0f || 1.0f < f2) {
-            throw new IllegalArgumentException(string + " (" + f2 + ") is not inside the required range: [0,1]");
-        }
-    }
+   private static void requireInsideRange(float var0, String var1) {
+      if (var0 < 0.0F || 1.0F < var0) {
+         throw new IllegalArgumentException(var1 + " (" + var0 + ") is not inside the required range: [0,1]");
+      }
+   }
 
-    public boolean equals(@Nullable Object object) {
-        if (this == object) {
-            return true;
-        }
-        if (!(object instanceof HSVLikeImpl)) {
-            return false;
-        }
-        HSVLikeImpl hSVLikeImpl = (HSVLikeImpl)object;
-        return ShadyPines.equals(hSVLikeImpl.h, this.h) && ShadyPines.equals(hSVLikeImpl.s, this.s) && ShadyPines.equals(hSVLikeImpl.v, this.v);
-    }
+   @Override
+   public boolean equals(@Nullable Object var1) {
+      if (this == var1) {
+         return true;
+      } else if (!(var1 instanceof HSVLikeImpl)) {
+         return false;
+      } else {
+         HSVLikeImpl var2 = (HSVLikeImpl)var1;
+         return ShadyPines.equals(var2.h, this.h) && ShadyPines.equals(var2.s, this.s) && ShadyPines.equals(var2.v, this.v);
+      }
+   }
 
-    public int hashCode() {
-        return Objects.hash(Float.valueOf(this.h), Float.valueOf(this.s), Float.valueOf(this.v));
-    }
+   @Override
+   public int hashCode() {
+      return Objects.hash(this.h, this.s, this.v);
+   }
 
-    public String toString() {
-        return Internals.toString(this);
-    }
+   @Override
+   public String toString() {
+      return Internals.toString(this);
+   }
 }
-

@@ -1,46 +1,39 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
 
-import com.sheldera.practicebot.x.h1;
+public class j1 implements h1 {
+   private final int cf;
+   private final double cg;
+   private final double ch;
+   private final double ci;
 
-public class j1
-implements h1 {
-    private final int cf;
-    private final double cg;
-    private final double ch;
-    private final double ci;
+   public j1(int var1, double var2, double var4) {
+      this.cf = var1;
+      this.cg = var2;
+      this.ch = 1.0 / var2;
+      this.ci = var4;
+   }
 
-    public j1(int n2, double d2, double d3) {
-        this.cf = n2;
-        this.cg = d2;
-        this.ch = 1.0 / d2;
-        this.ci = d3;
-    }
+   @Override
+   public void a(double[] var1, double[] var2, long[] var3) {
+      for (int var4 = 0; var4 < this.cf; var4++) {
+         var3[var4] = (long)((var1[var4] + this.ci) * this.cg);
+         var3[var4 + this.cf] = (long)((var2[var4] + this.ci) * this.cg);
+      }
+   }
 
-    @Override
-    public void a(double[] dArray, double[] dArray2, long[] lArray) {
-        for (int i2 = 0; i2 < this.cf; ++i2) {
-            lArray[i2] = (long)((dArray[i2] + this.ci) * this.cg);
-            lArray[i2 + this.cf] = (long)((dArray2[i2] + this.ci) * this.cg);
-        }
-    }
+   @Override
+   public void a(double[] var1, int var2, double[] var3, int var4, long[] var5) {
+      for (int var6 = 0; var6 < this.cf; var6++) {
+         var5[var6] = (long)((var1[var2 + var6] + this.ci) * this.cg);
+         var5[var6 + this.cf] = (long)((var3[var4 + var6] + this.ci) * this.cg);
+      }
+   }
 
-    @Override
-    public void a(double[] dArray, int n2, double[] dArray2, int n3, long[] lArray) {
-        for (int i2 = 0; i2 < this.cf; ++i2) {
-            lArray[i2] = (long)((dArray[n2 + i2] + this.ci) * this.cg);
-            lArray[i2 + this.cf] = (long)((dArray2[n3 + i2] + this.ci) * this.cg);
-        }
-    }
-
-    @Override
-    public void a(long[] lArray, double[] dArray, double[] dArray2) {
-        for (int i2 = 0; i2 < this.cf; ++i2) {
-            dArray[i2] = (double)lArray[i2] * this.ch - this.ci;
-            dArray2[i2] = (double)lArray[i2 + this.cf] * this.ch - this.ci;
-        }
-    }
+   @Override
+   public void a(long[] var1, double[] var2, double[] var3) {
+      for (int var4 = 0; var4 < this.cf; var4++) {
+         var2[var4] = var1[var4] * this.ch - this.ci;
+         var3[var4] = var1[var4 + this.cf] * this.ch - this.ci;
+      }
+   }
 }
-

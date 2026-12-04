@@ -1,21 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.Material
- *  org.bukkit.block.data.BlockData
- *  org.bukkit.util.Vector
- */
 package com.sheldera.nexusnpc.api.astar.pathfinder;
 
-import com.sheldera.nexusnpc.api.astar.pathfinder.BlockExaminer$PassableState;
-import com.sheldera.nexusnpc.api.astar.pathfinder.BlockExaminer$ReplacementNeighbourGenerator;
-import com.sheldera.nexusnpc.api.astar.pathfinder.BlockExaminer$StandableState;
-import com.sheldera.nexusnpc.api.astar.pathfinder.BlockSource;
-import com.sheldera.nexusnpc.api.astar.pathfinder.MinecraftBlockExaminer;
-import com.sheldera.nexusnpc.api.astar.pathfinder.PathPoint;
 import com.sheldera.nexusnpc.api.util.SpigotUtil;
-import com.sheldera.practicebot.x.nL;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -23,106 +8,92 @@ import org.bukkit.Material;
 import org.bukkit.block.data.BlockData;
 import org.bukkit.util.Vector;
 
-public class SwimmingNeighbourExaminer
-implements BlockExaminer$ReplacementNeighbourGenerator {
-    private boolean avS;
-    private static final /* synthetic */ String avW;
-    private static final /* synthetic */ String avX;
+public class SwimmingNeighbourExaminer implements BlockExaminer$ReplacementNeighbourGenerator {
+   private boolean avS;
 
-    private void a(BlockSource blockSource, PathPoint pathPoint, List<PathPoint> list, int n2, int n3, int n4, int n5, int n6) {
-        if (!blockSource.B(n3)) {
-            return;
-        }
-        if (!this.b(blockSource, n2 + n5, n3, n4)) {
-            return;
-        }
-        if (!this.b(blockSource, n2, n3, n4 + n6)) {
-            return;
-        }
-        if (!this.b(blockSource, n2 + n5, n3, n4 + n6)) {
-            return;
-        }
-        list.add(pathPoint.r(n2 + n5, n3, n4 + n6));
-    }
+   private void a(BlockSource var1, PathPoint var2, List<PathPoint> var3, int var4, int var5, int var6, int var7, int var8) {
+      if (var1.B(var5)) {
+         if (this.b(var1, var4 + var7, var5, var6)) {
+            if (this.b(var1, var4, var5, var6 + var8)) {
+               if (this.b(var1, var4 + var7, var5, var6 + var8)) {
+                  var3.add(var2.r(var4 + var7, var5, var6 + var8));
+               }
+            }
+         }
+      }
+   }
 
-    private void a(BlockSource blockSource, PathPoint pathPoint, List<PathPoint> list, int n2, int n3, int n4) {
-        if (!blockSource.B(n3)) {
-            return;
-        }
-        if (!this.b(blockSource, n2, n3, n4)) {
-            return;
-        }
-        list.add(pathPoint.r(n2, n3, n4));
-    }
+   private void a(BlockSource var1, PathPoint var2, List<PathPoint> var3, int var4, int var5, int var6) {
+      if (var1.B(var5)) {
+         if (this.b(var1, var4, var5, var6)) {
+            var3.add(var2.r(var4, var5, var6));
+         }
+      }
+   }
 
-    @Override
-    public BlockExaminer$StandableState a(BlockSource blockSource, PathPoint pathPoint) {
-        return BlockExaminer$StandableState.STANDABLE;
-    }
+   @Override
+   public BlockExaminer$StandableState a(BlockSource var1, PathPoint var2) {
+      return BlockExaminer$StandableState.STANDABLE;
+   }
 
-    @Override
-    public float b(BlockSource blockSource, PathPoint pathPoint) {
-        return 0.0f;
-    }
+   @Override
+   public float b(BlockSource var1, PathPoint var2) {
+      return 0.0F;
+   }
 
-    @Override
-    public List<PathPoint> d(BlockSource blockSource, PathPoint pathPoint) {
-        if (this.c(blockSource, pathPoint) != BlockExaminer$PassableState.PASSABLE) {
-            return Collections.emptyList();
-        }
-        Vector vector = pathPoint.ke();
-        int n2 = vector.getBlockX();
-        int n3 = vector.getBlockY();
-        int n4 = vector.getBlockZ();
-        ArrayList<PathPoint> arrayList = new ArrayList<PathPoint>(10);
-        this.a(blockSource, pathPoint, arrayList, n2 + 1, n3, n4);
-        this.a(blockSource, pathPoint, arrayList, n2 - 1, n3, n4);
-        this.a(blockSource, pathPoint, arrayList, n2, n3, n4 + 1);
-        this.a(blockSource, pathPoint, arrayList, n2, n3, n4 - 1);
-        this.a(blockSource, pathPoint, arrayList, n2, n3 + 1, n4);
-        this.a(blockSource, pathPoint, arrayList, n2, n3 - 1, n4);
-        this.a(blockSource, pathPoint, arrayList, n2, n3, n4, 1, 1);
-        this.a(blockSource, pathPoint, arrayList, n2, n3, n4, 1, -1);
-        this.a(blockSource, pathPoint, arrayList, n2, n3, n4, -1, 1);
-        this.a(blockSource, pathPoint, arrayList, n2, n3, n4, -1, -1);
-        return arrayList;
-    }
+   @Override
+   public List<PathPoint> d(BlockSource var1, PathPoint var2) {
+      if (this.c(var1, var2) != BlockExaminer$PassableState.PASSABLE) {
+         return Collections.emptyList();
+      } else {
+         Vector var3 = var2.ke();
+         int var4 = var3.getBlockX();
+         int var5 = var3.getBlockY();
+         int var6 = var3.getBlockZ();
+         ArrayList var7 = new ArrayList(10);
+         this.a(var1, var2, var7, var4 + 1, var5, var6);
+         this.a(var1, var2, var7, var4 - 1, var5, var6);
+         this.a(var1, var2, var7, var4, var5, var6 + 1);
+         this.a(var1, var2, var7, var4, var5, var6 - 1);
+         this.a(var1, var2, var7, var4, var5 + 1, var6);
+         this.a(var1, var2, var7, var4, var5 - 1, var6);
+         this.a(var1, var2, var7, var4, var5, var6, 1, 1);
+         this.a(var1, var2, var7, var4, var5, var6, 1, -1);
+         this.a(var1, var2, var7, var4, var5, var6, -1, 1);
+         this.a(var1, var2, var7, var4, var5, var6, -1, -1);
+         return var7;
+      }
+   }
 
-    @Override
-    public BlockExaminer$PassableState c(BlockSource blockSource, PathPoint pathPoint) {
-        Vector vector = pathPoint.ke();
-        if (!blockSource.B(vector.getBlockY())) {
-            return BlockExaminer$PassableState.IMPASSABLE;
-        }
-        return this.b(blockSource, vector.getBlockX(), vector.getBlockY(), vector.getBlockZ()) ? BlockExaminer$PassableState.PASSABLE : BlockExaminer$PassableState.IMPASSABLE;
-    }
+   @Override
+   public BlockExaminer$PassableState c(BlockSource var1, PathPoint var2) {
+      Vector var3 = var2.ke();
+      if (!var1.B(var3.getBlockY())) {
+         return BlockExaminer$PassableState.IMPASSABLE;
+      } else {
+         return this.b(var1, var3.getBlockX(), var3.getBlockY(), var3.getBlockZ())
+            ? BlockExaminer$PassableState.PASSABLE
+            : BlockExaminer$PassableState.IMPASSABLE;
+      }
+   }
 
-    private boolean b(BlockSource blockSource, int n2, int n3, int n4) {
-        BlockData blockData;
-        Material material = blockSource.q(n2, n3, n4);
-        if (!MinecraftBlockExaminer.c(material, blockData = blockSource.o(n2, n3, n4))) {
-            return false;
-        }
-        if (MinecraftBlockExaminer.b(material)) {
-            return this.i(material);
-        }
-        return true;
-    }
+   private boolean b(BlockSource var1, int var2, int var3, int var4) {
+      Material var5 = var1.q(var2, var3, var4);
+      BlockData var6 = var1.o(var2, var3, var4);
+      if (!MinecraftBlockExaminer.c(var5, var6)) {
+         return false;
+      } else {
+         return MinecraftBlockExaminer.b(var5) ? this.i(var5) : true;
+      }
+   }
 
-    private boolean i(Material material) {
-        if (material == Material.LAVA || !SpigotUtil.oG() && material == Material.valueOf((String)avW)) {
-            return this.avS;
-        }
-        return material == Material.WATER || !SpigotUtil.oG() && material == Material.valueOf((String)avX);
-    }
+   private boolean i(Material var1) {
+      return var1 != Material.LAVA && (SpigotUtil.oG() || var1 != Material.valueOf(avW))
+         ? var1 == Material.WATER || !SpigotUtil.oG() && var1 == Material.valueOf(avX)
+         : this.avS;
+   }
 
-    public void x(boolean bl2) {
-        this.avS = bl2;
-    }
-
-    static {
-        avW = nL.h("tDARy1DaSrrRNGReLHAP", 178773348);
-        avX = nL.h("DrjQahGyo+bWu7pgU3u+lQ==", -969751131);
-    }
+   public void x(boolean var1) {
+      this.avS = var1;
+   }
 }
-

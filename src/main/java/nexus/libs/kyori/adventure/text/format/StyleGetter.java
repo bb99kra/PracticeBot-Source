@@ -1,11 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.ApiStatus$NonExtendable
- *  org.jetbrains.annotations.NotNull
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.kyori.adventure.text.format;
 
 import java.util.EnumMap;
@@ -13,49 +5,47 @@ import java.util.Map;
 import nexus.libs.kyori.adventure.key.Key;
 import nexus.libs.kyori.adventure.text.event.ClickEvent;
 import nexus.libs.kyori.adventure.text.event.HoverEvent;
-import nexus.libs.kyori.adventure.text.format.DecorationMap;
-import nexus.libs.kyori.adventure.text.format.ShadowColor;
-import nexus.libs.kyori.adventure.text.format.TextColor;
-import nexus.libs.kyori.adventure.text.format.TextDecoration;
-import nexus.libs.kyori.adventure.text.format.TextDecoration$State;
-import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import org.jetbrains.annotations.ApiStatus.NonExtendable;
 
-@ApiStatus.NonExtendable
+@NonExtendable
 public interface StyleGetter {
-    @Nullable
-    public Key font();
+   @Nullable
+   Key font();
 
-    @Nullable
-    public TextColor color();
+   @Nullable
+   TextColor color();
 
-    @Nullable
-    public ShadowColor shadowColor();
+   @Nullable
+   ShadowColor shadowColor();
 
-    default public boolean hasDecoration(@NotNull TextDecoration textDecoration) {
-        return this.decoration(textDecoration) == TextDecoration$State.TRUE;
-    }
+   default boolean hasDecoration(@NotNull TextDecoration var1) {
+      return this.decoration(var1) == TextDecoration$State.TRUE;
+   }
 
-    public TextDecoration$State decoration(@NotNull TextDecoration var1);
+   TextDecoration$State decoration(@NotNull TextDecoration var1);
 
-    @NotNull
-    default public Map<TextDecoration, TextDecoration$State> decorations() {
-        EnumMap<TextDecoration, TextDecoration$State> enumMap = new EnumMap<TextDecoration, TextDecoration$State>(TextDecoration.class);
-        for (TextDecoration textDecoration : DecorationMap.DECORATIONS) {
-            TextDecoration$State textDecoration$State = this.decoration(textDecoration);
-            enumMap.put(textDecoration, textDecoration$State);
-        }
-        return enumMap;
-    }
+   @NotNull
+   default Map<TextDecoration, TextDecoration$State> decorations() {
+      EnumMap var1 = new EnumMap<>(TextDecoration.class);
+      int var2 = 0;
 
-    @Nullable
-    public ClickEvent clickEvent();
+      for (int var3 = DecorationMap.DECORATIONS.length; var2 < var3; var2++) {
+         TextDecoration var4 = DecorationMap.DECORATIONS[var2];
+         TextDecoration$State var5 = this.decoration(var4);
+         var1.put(var4, var5);
+      }
 
-    @Nullable
-    public HoverEvent<?> hoverEvent();
+      return var1;
+   }
 
-    @Nullable
-    public String insertion();
+   @Nullable
+   ClickEvent clickEvent();
+
+   @Nullable
+   HoverEvent<?> hoverEvent();
+
+   @Nullable
+   String insertion();
 }
-

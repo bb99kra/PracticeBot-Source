@@ -1,101 +1,79 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.github.retrooper.packetevents.event.PacketListener
- *  com.github.retrooper.packetevents.event.PacketSendEvent
- *  com.github.retrooper.packetevents.protocol.packettype.PacketType$Play$Server
- *  com.github.retrooper.packetevents.protocol.packettype.PacketTypeCommon
- *  com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerEntityHeadLook
- *  com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerEntityRelativeMoveAndRotation
- *  com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerEntityRotation
- *  com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerEntityTeleport
- *  org.bukkit.entity.Player
- */
 package com.sheldera.practicebot.x;
 
 import com.github.retrooper.packetevents.event.PacketListener;
 import com.github.retrooper.packetevents.event.PacketSendEvent;
-import com.github.retrooper.packetevents.protocol.packettype.PacketType;
 import com.github.retrooper.packetevents.protocol.packettype.PacketTypeCommon;
+import com.github.retrooper.packetevents.protocol.packettype.PacketType.Play.Server;
 import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerEntityHeadLook;
 import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerEntityRelativeMoveAndRotation;
 import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerEntityRotation;
 import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerEntityTeleport;
 import com.sheldera.nexusnpc.core.trait.RotationTrait;
-import com.sheldera.practicebot.x.gn;
-import com.sheldera.practicebot.x.iV;
 import java.util.Set;
 import org.bukkit.entity.Player;
 
-class gs
-implements PacketListener {
-    final /* synthetic */ Set aTV;
-    final /* synthetic */ gn aTW;
+class gs implements PacketListener {
+   gs(gn var1, Set var2) {
+      this.aTV = var2;
+      this.aTW = var1;
+   }
 
-    /*
-     * Ignored method signature, as it can't be verified against descriptor
-     */
-    gs(gn gn2, Set set) {
-        this.aTV = set;
-        this.aTW = gn2;
-    }
+   private iV a(int var1, Player var2) {
+      RotationTrait var3 = this.aTW.aTE.get(var1);
+      if (var3 == null) {
+         return null;
+      } else {
+         iV var4 = var3.getPacketSession(var2);
+         return var4 != null && var4.isActive() ? var4 : null;
+      }
+   }
 
-    private iV a(int n2, Player player) {
-        RotationTrait rotationTrait = this.aTW.aTE.get(n2);
-        if (rotationTrait == null) {
-            return null;
-        }
-        iV iV2 = rotationTrait.getPacketSession(player);
-        if (iV2 == null || !iV2.isActive()) {
-            return null;
-        }
-        return iV2;
-    }
+   public void a(PacketSendEvent var1) {
+      if (this.aTV.contains(var1.getPacketType())) {
+         PacketTypeCommon var2 = var1.getPacketType();
+         iV var3 = null;
+         if (var2 == Server.ENTITY_HEAD_LOOK) {
+            WrapperPlayServerEntityHeadLook var4 = new WrapperPlayServerEntityHeadLook(var1);
+            var3 = this.a(var4.getEntityId(), (Player)var1.getPlayer());
+            if (var3 == null) {
+               return;
+            }
 
-    public void a(PacketSendEvent packetSendEvent) {
-        if (!this.aTV.contains(packetSendEvent.getPacketType())) {
-            return;
-        }
-        PacketTypeCommon packetTypeCommon = packetSendEvent.getPacketType();
-        iV iV2 = null;
-        if (packetTypeCommon == PacketType.Play.Server.ENTITY_HEAD_LOOK) {
-            WrapperPlayServerEntityHeadLook wrapperPlayServerEntityHeadLook = new WrapperPlayServerEntityHeadLook(packetSendEvent);
-            iV2 = this.a(wrapperPlayServerEntityHeadLook.getEntityId(), (Player)packetSendEvent.getPlayer());
-            if (iV2 == null) {
-                return;
+            var4.setHeadYaw(var3.qz());
+            var4.write();
+         } else if (var2 == Server.ENTITY_RELATIVE_MOVE_AND_ROTATION) {
+            WrapperPlayServerEntityRelativeMoveAndRotation var5 = new WrapperPlayServerEntityRelativeMoveAndRotation(var1);
+            var3 = this.a(var5.getEntityId(), (Player)var1.getPlayer());
+            if (var3 == null) {
+               return;
             }
-            wrapperPlayServerEntityHeadLook.setHeadYaw(iV2.qz());
-            wrapperPlayServerEntityHeadLook.write();
-        } else if (packetTypeCommon == PacketType.Play.Server.ENTITY_RELATIVE_MOVE_AND_ROTATION) {
-            WrapperPlayServerEntityRelativeMoveAndRotation wrapperPlayServerEntityRelativeMoveAndRotation = new WrapperPlayServerEntityRelativeMoveAndRotation(packetSendEvent);
-            iV2 = this.a(wrapperPlayServerEntityRelativeMoveAndRotation.getEntityId(), (Player)packetSendEvent.getPlayer());
-            if (iV2 == null) {
-                return;
+
+            var5.setYaw(var3.getBodyYaw());
+            var5.setPitch(var3.qA());
+            var5.write();
+         } else if (var2 == Server.ENTITY_ROTATION) {
+            WrapperPlayServerEntityRotation var6 = new WrapperPlayServerEntityRotation(var1);
+            var3 = this.a(var6.getEntityId(), (Player)var1.getPlayer());
+            if (var3 == null) {
+               return;
             }
-            wrapperPlayServerEntityRelativeMoveAndRotation.setYaw(iV2.getBodyYaw());
-            wrapperPlayServerEntityRelativeMoveAndRotation.setPitch(iV2.qA());
-            wrapperPlayServerEntityRelativeMoveAndRotation.write();
-        } else if (packetTypeCommon == PacketType.Play.Server.ENTITY_ROTATION) {
-            WrapperPlayServerEntityRotation wrapperPlayServerEntityRotation = new WrapperPlayServerEntityRotation(packetSendEvent);
-            iV2 = this.a(wrapperPlayServerEntityRotation.getEntityId(), (Player)packetSendEvent.getPlayer());
-            if (iV2 == null) {
-                return;
+
+            var6.setYaw(var3.getBodyYaw());
+            var6.setPitch(var3.qA());
+            var6.write();
+         } else if (var2 == Server.ENTITY_TELEPORT) {
+            WrapperPlayServerEntityTeleport var7 = new WrapperPlayServerEntityTeleport(var1);
+            var3 = this.a(var7.getEntityId(), (Player)var1.getPlayer());
+            if (var3 == null) {
+               return;
             }
-            wrapperPlayServerEntityRotation.setYaw(iV2.getBodyYaw());
-            wrapperPlayServerEntityRotation.setPitch(iV2.qA());
-            wrapperPlayServerEntityRotation.write();
-        } else if (packetTypeCommon == PacketType.Play.Server.ENTITY_TELEPORT) {
-            WrapperPlayServerEntityTeleport wrapperPlayServerEntityTeleport = new WrapperPlayServerEntityTeleport(packetSendEvent);
-            iV2 = this.a(wrapperPlayServerEntityTeleport.getEntityId(), (Player)packetSendEvent.getPlayer());
-            if (iV2 == null) {
-                return;
-            }
-            wrapperPlayServerEntityTeleport.setYaw(iV2.getBodyYaw());
-            wrapperPlayServerEntityTeleport.setPitch(iV2.qA());
-            wrapperPlayServerEntityTeleport.write();
-        }
-        iV2.qC();
-    }
+
+            var7.setYaw(var3.getBodyYaw());
+            var7.setPitch(var3.qA());
+            var7.write();
+         }
+
+         var3.qC();
+      }
+   }
 }
-

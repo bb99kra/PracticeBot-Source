@@ -1,99 +1,110 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
 
 public final class uJ {
-    private final boolean dqV;
-    private final boolean dqW;
-    private final boolean dqX;
-    private final boolean dqY;
-    private final boolean dqZ;
-    private final boolean dra;
-    private final boolean drb;
-    private final boolean drc;
-    private final boolean drd;
-    private final long dre;
-    private final long drf;
-    private final boolean drg;
-    private final boolean drh;
-    private final boolean dri;
+   private final boolean dqV;
+   private final boolean dqW;
+   private final boolean dqX;
+   private final boolean dqY;
+   private final boolean dqZ;
+   private final boolean dra;
+   private final boolean drb;
+   private final boolean drc;
+   private final boolean drd;
+   private final long dre;
+   private final long drf;
+   private final boolean drg;
+   private final boolean drh;
+   private final boolean dri;
 
-    public uJ(boolean bl2, boolean bl3, boolean bl4, boolean bl5, boolean bl6, boolean bl7, boolean bl8, boolean bl9, boolean bl10, long l2, long l3, boolean bl11, boolean bl12, boolean bl13) {
-        this.dqV = bl2;
-        this.dqW = bl3;
-        this.dqX = bl4;
-        this.dqY = bl5;
-        this.dqZ = bl6;
-        this.dra = bl7;
-        this.drb = bl8;
-        this.drc = bl9;
-        this.drd = bl10;
-        this.dre = Math.max(0L, l2);
-        this.drf = Math.max(0L, l3);
-        this.drg = bl11;
-        this.drh = bl12;
-        this.dri = bl13;
-    }
+   public uJ(
+      boolean var1,
+      boolean var2,
+      boolean var3,
+      boolean var4,
+      boolean var5,
+      boolean var6,
+      boolean var7,
+      boolean var8,
+      boolean var9,
+      long var10,
+      long var12,
+      boolean var14,
+      boolean var15,
+      boolean var16
+   ) {
+      this.dqV = var1;
+      this.dqW = var2;
+      this.dqX = var3;
+      this.dqY = var4;
+      this.dqZ = var5;
+      this.dra = var6;
+      this.drb = var7;
+      this.drc = var8;
+      this.drd = var9;
+      this.dre = Math.max(0L, var10);
+      this.drf = Math.max(0L, var12);
+      this.drg = var14;
+      this.drh = var15;
+      this.dri = var16;
+   }
 
-    public uJ(uJ uJ2) {
-        this(uJ2.dqV, uJ2.dqW, uJ2.dqX, uJ2.dqY, uJ2.dqZ, uJ2.dra, uJ2.drb, uJ2.drc, uJ2.drd, uJ2.dre, uJ2.drf, uJ2.drg, uJ2.drh, uJ2.dri);
-    }
+   public uJ(uJ var1) {
+      this(var1.dqV, var1.dqW, var1.dqX, var1.dqY, var1.dqZ, var1.dra, var1.drb, var1.drc, var1.drd, var1.dre, var1.drf, var1.drg, var1.drh, var1.dri);
+   }
 
-    public boolean OX() {
-        return this.dqV;
-    }
+   public boolean OX() {
+      return this.dqV;
+   }
 
-    public boolean OY() {
-        return this.dqW;
-    }
+   public boolean OY() {
+      return this.dqW;
+   }
 
-    public boolean tY() {
-        return this.dqX;
-    }
+   public boolean tY() {
+      return this.dqX;
+   }
 
-    public boolean tZ() {
-        return this.dqY;
-    }
+   public boolean tZ() {
+      return this.dqY;
+   }
 
-    public boolean ua() {
-        return this.dqZ;
-    }
+   public boolean ua() {
+      return this.dqZ;
+   }
 
-    public boolean ub() {
-        return this.dra;
-    }
+   public boolean ub() {
+      return this.dra;
+   }
 
-    public boolean uc() {
-        return this.drb;
-    }
+   public boolean uc() {
+      return this.drb;
+   }
 
-    public boolean ue() {
-        return this.drc;
-    }
+   public boolean ue() {
+      return this.drc;
+   }
 
-    public boolean OZ() {
-        return this.drd;
-    }
+   public boolean OZ() {
+      return this.drd;
+   }
 
-    public long Pa() {
-        return this.dre;
-    }
+   public long Pa() {
+      return this.dre;
+   }
 
-    public long uh() {
-        return this.drf;
-    }
+   public long uh() {
+      return this.drf;
+   }
 
-    public boolean ui() {
-        return this.drg;
-    }
+   public boolean ui() {
+      return this.drg;
+   }
 
-    public boolean uj() {
-        return this.drh;
-    }
+   public boolean uj() {
+      return this.drh;
+   }
 
-    public boolean tO() {
-        return this.dri;
-    }
+   public boolean tO() {
+      return this.dri;
+   }
 }
-

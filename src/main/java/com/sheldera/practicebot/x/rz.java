@@ -1,36 +1,7 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.Bukkit
- *  org.bukkit.Location
- *  org.bukkit.Material
- *  org.bukkit.block.Block
- *  org.bukkit.block.BlockFace
- *  org.bukkit.entity.EnderCrystal
- *  org.bukkit.entity.Entity
- *  org.bukkit.entity.Player
- *  org.bukkit.util.Vector
- */
 package com.sheldera.practicebot.x;
 
-import com.sheldera.practicebot.x.qQ;
-import com.sheldera.practicebot.x.rA;
-import com.sheldera.practicebot.x.rB;
-import com.sheldera.practicebot.x.rC;
-import com.sheldera.practicebot.x.rE;
-import com.sheldera.practicebot.x.rF;
-import com.sheldera.practicebot.x.rJ;
-import com.sheldera.practicebot.x.rl;
-import com.sheldera.practicebot.x.sH;
-import com.sheldera.practicebot.x.sR;
-import com.sheldera.practicebot.x.sb;
-import com.sheldera.practicebot.x.sc;
-import com.sheldera.practicebot.x.sd;
-import com.sheldera.practicebot.x.ud;
 import java.util.Locale;
 import java.util.Objects;
-import java.util.UUID;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -42,1749 +13,1944 @@ import org.bukkit.entity.Player;
 import org.bukkit.util.Vector;
 
 final class rz {
-    private final rE cQq;
-    private final rl cQr;
+   private final rE cQq;
+   private final rl cQr;
 
-    rz(rE rE2) {
-        this.cQq = rE2;
-        this.cQr = rE2.HZ();
-    }
+   rz(rE var1) {
+      this.cQq = var1;
+      this.cQr = var1.HZ();
+   }
 
-    sc k(Player player, Player player2, qQ qQ2, sR sR2, long l2) {
-        sc sc2 = this.k(player, player2, sR2, l2);
-        if (sc2 != null) {
-            return sc2;
-        }
-        if (!this.a(player, player2, sR2, l2, "crystal-pressure-plan")) {
-            sc sc3 = sc.dZ("HIGH_LOAD_THROTTLED");
-            this.a(player, player2, sR2, sc3, l2);
-            return sc3;
-        }
-        return this.n(null, player, player2, qQ2, sR2, l2);
-    }
+   sc k(Player var1, Player var2, qQ var3, sR var4, long var5) {
+      sc var7 = this.k(var1, var2, var4, var5);
+      if (var7 != null) {
+         return var7;
+      } else if (!this.a(var1, var2, var4, var5, "crystal-pressure-plan")) {
+         sc var8 = sc.dZ("HIGH_LOAD_THROTTLED");
+         this.a(var1, var2, var4, var8, var5);
+         return var8;
+      } else {
+         return this.n(null, var1, var2, var3, var4, var5);
+      }
+   }
 
-    sc n(ud ud2, Player player, Player player2, qQ qQ2, sR sR2, long l2) {
-        sc sc2 = this.k(player, player2, sR2, l2);
-        if (sc2 != null) {
-            return sc2;
-        }
-        sc sc3 = this.v(player, player2, qQ2, sR2, l2);
-        this.a(sc3, sR2, l2);
-        this.a(player, player2, sR2, sc3, l2);
-        return sc3;
-    }
+   sc n(ud var1, Player var2, Player var3, qQ var4, sR var5, long var6) {
+      sc var8 = this.k(var2, var3, var5, var6);
+      if (var8 != null) {
+         return var8;
+      } else {
+         sc var9 = this.v(var2, var3, var4, var5, var6);
+         this.a(var9, var5, var6);
+         this.a(var2, var3, var5, var9, var6);
+         return var9;
+      }
+   }
 
-    private void a(Player player, Player player2, sR sR2, sc sc2, long l2) {
-        if (sR2 == null) {
-            return;
-        }
-        sR2.daM = sc2;
-        sR2.daN = l2;
-        sR2.daO = player2 == null ? null : player2.getUniqueId();
-        Location location = player == null ? null : player.getLocation();
-        Location location2 = player2 == null ? null : player2.getLocation();
-        sR2.daP = location == null ? Integer.MIN_VALUE : location.getBlockX();
-        sR2.daQ = location == null ? Integer.MIN_VALUE : location.getBlockY();
-        sR2.daR = location == null ? Integer.MIN_VALUE : location.getBlockZ();
-        sR2.daS = location2 == null ? Integer.MIN_VALUE : location2.getBlockX();
-        sR2.daT = location2 == null ? Integer.MIN_VALUE : location2.getBlockY();
-        sR2.daU = location2 == null ? Integer.MIN_VALUE : location2.getBlockZ();
-        sR2.daV = sR2.cZu;
-        sR2.daW = sR2.cZv;
-        sR2.daX = sR2.cZy;
-        sR2.daY = this.I(player);
-        sR2.daZ = this.J(player);
-        sR2.dba = this.I(player2);
-    }
+   private void a(Player var1, Player var2, sR var3, sc var4, long var5) {
+      if (var3 != null) {
+         var3.daM = var4;
+         var3.daN = var5;
+         var3.daO = var2 == null ? null : var2.getUniqueId();
+         Location var7 = var1 == null ? null : var1.getLocation();
+         Location var8 = var2 == null ? null : var2.getLocation();
+         var3.daP = var7 == null ? Integer.MIN_VALUE : var7.getBlockX();
+         var3.daQ = var7 == null ? Integer.MIN_VALUE : var7.getBlockY();
+         var3.daR = var7 == null ? Integer.MIN_VALUE : var7.getBlockZ();
+         var3.daS = var8 == null ? Integer.MIN_VALUE : var8.getBlockX();
+         var3.daT = var8 == null ? Integer.MIN_VALUE : var8.getBlockY();
+         var3.daU = var8 == null ? Integer.MIN_VALUE : var8.getBlockZ();
+         var3.daV = var3.cZu;
+         var3.daW = var3.cZv;
+         var3.daX = var3.cZy;
+         var3.daY = this.I(var1);
+         var3.daZ = this.J(var1);
+         var3.dba = this.I(var2);
+      }
+   }
 
-    private sc k(Player player, Player player2, sR sR2, long l2) {
-        boolean bl2;
-        long l3;
-        if (player == null || player2 == null || sR2 == null || sR2.daM == null) {
+   private sc k(Player var1, Player var2, sR var3, long var4) {
+      if (var1 != null && var2 != null && var3 != null && var3.daM != null) {
+         if (!Objects.equals(var3.daO, var2.getUniqueId())) {
             return null;
-        }
-        if (!Objects.equals(sR2.daO, player2.getUniqueId())) {
-            return null;
-        }
-        if (sR2.daN == l2) {
-            return this.b(sR2.daM) ? sR2.daM : null;
-        }
-        boolean bl3 = this.t(sR2, l2);
-        if (bl3 && this.a(sR2.daM)) {
-            return null;
-        }
-        long l4 = l2 - sR2.daN;
-        long l5 = l3 = this.a(sR2.daM) ? 150L : this.cQr.R(bl3);
-        if (l4 < 0L || l4 > l3) {
-            return null;
-        }
-        Location location = player.getLocation();
-        Location location2 = player2.getLocation();
-        if (sR2.daP != location.getBlockX() || sR2.daQ != location.getBlockY() || sR2.daR != location.getBlockZ() || sR2.daS != location2.getBlockX() || sR2.daT != location2.getBlockY() || sR2.daU != location2.getBlockZ() || sR2.daV != sR2.cZu || sR2.daW != sR2.cZv || sR2.daX != sR2.cZy) {
-            return null;
-        }
-        int n2 = this.I(player);
-        int n3 = this.J(player);
-        boolean bl4 = bl2 = !bl3 && this.cQr.Cu() >= 150;
-        if (!bl2) {
-            if (sR2.daY != n2 || sR2.daZ != n3 || sR2.dba != this.I(player2)) {
-                return null;
+         } else if (var3.daN == var4) {
+            return this.b(var3.daM) ? var3.daM : null;
+         } else {
+            boolean var6 = this.t(var3, var4);
+            if (var6 && this.a(var3.daM)) {
+               return null;
+            } else {
+               long var7 = var4 - var3.daN;
+               long var9 = this.a(var3.daM) ? 150L : this.cQr.R(var6);
+               if (var7 >= 0L && var7 <= var9) {
+                  Location var11 = var1.getLocation();
+                  Location var12 = var2.getLocation();
+                  if (var3.daP == var11.getBlockX()
+                     && var3.daQ == var11.getBlockY()
+                     && var3.daR == var11.getBlockZ()
+                     && var3.daS == var12.getBlockX()
+                     && var3.daT == var12.getBlockY()
+                     && var3.daU == var12.getBlockZ()
+                     && var3.daV == var3.cZu
+                     && var3.daW == var3.cZv
+                     && var3.daX == var3.cZy) {
+                     int var13 = this.I(var1);
+                     int var14 = this.J(var1);
+                     boolean var15 = !var6 && this.cQr.Cu() >= 150;
+                     if (!var15) {
+                        if (var3.daY != var13 || var3.daZ != var14 || var3.dba != this.I(var2)) {
+                           return null;
+                        }
+                     } else {
+                        int var16 = var3.daY + var3.daZ;
+                        int var17 = var13 + var14;
+                        if (var17 + 10 < var16) {
+                           return null;
+                        }
+
+                        if (var17 <= 80 && var17 != var16) {
+                           return null;
+                        }
+                     }
+
+                     return this.b(var3.daM) ? var3.daM : null;
+                  } else {
+                     return null;
+                  }
+               } else {
+                  return null;
+               }
             }
-        } else {
-            int n4 = n2 + n3;
-            int n5 = sR2.daY + sR2.daZ;
-            if (n4 + 10 < n5) {
-                return null;
+         }
+      } else {
+         return null;
+      }
+   }
+
+   private int I(Player var1) {
+      return var1 == null ? Integer.MIN_VALUE : (int)Math.round(var1.getHealth() * 10.0);
+   }
+
+   private int J(Player var1) {
+      return var1 == null ? Integer.MIN_VALUE : (int)Math.round(Math.max(0.0, var1.getAbsorptionAmount()) * 10.0);
+   }
+
+   private boolean t(sR var1, long var2) {
+      if (var1 == null) {
+         return false;
+      } else {
+         long var4 = Math.max(var1.cZu, var1.cZv);
+         boolean var6 = var1.daB && (var1.dbg > var2 || var1.deh > var2 || var2 - var4 <= 450L);
+         return var1.dbC || var1.daJ || var6 || var1.dbB != null || this.cQr.q(var1, var2) || var1.daK > var2 || var2 < var1.daI || var2 < var1.dbH;
+      }
+   }
+
+   private boolean a(Player var1, Player var2, sR var3, long var4, String var6) {
+      if (var3 == null || this.t(var3, var4)) {
+         return true;
+      } else if (!this.cQr.IG()) {
+         return true;
+      } else if (this.cQr.g(var1, var3)) {
+         return true;
+      } else {
+         return this.ae(var1, var2) ? true : this.cQr.b(var1, var6, false);
+      }
+   }
+
+   private boolean ae(Player var1, Player var2) {
+      if (var1 == null || var2 == null || var2.getHealth() > 8.0) {
+         return false;
+      } else if (!var1.getWorld().equals(var2.getWorld())) {
+         return false;
+      } else {
+         Location var3 = var1.getLocation();
+         Location var4 = var2.getLocation();
+         double var5 = var3.getX() - var4.getX();
+         double var7 = var3.getY() - var4.getY();
+         double var9 = var3.getZ() - var4.getZ();
+         if (var5 * var5 + var7 * var7 + var9 * var9 > 56.25) {
+            return false;
+         } else {
+            return this.cQr.Cu() < 150 ? true : this.cQr.d(var1, "low-health-crystal-pressure", false);
+         }
+      }
+   }
+
+   private boolean a(sc var1) {
+      return var1 != null && var1.KB() == sd.NONE && "HIGH_LOAD_THROTTLED".equals(var1.hk());
+   }
+
+   private boolean b(sc var1) {
+      if (var1 == null) {
+         return false;
+      } else {
+         EnderCrystal var2 = var1.KM();
+         return var2 == null || var2.isValid() && !var2.isDead() ? var1.KA() : false;
+      }
+   }
+
+   private sc v(Player var1, Player var2, qQ var3, sR var4, long var5) {
+      Block var7 = var2 == null ? null : this.cQr.x0(var2);
+      if (var1 == null || var2 == null || var3 == null || var4 == null) {
+         return this.a(sd.INVALID_STALE, "MISSING_CONTEXT", var7, var7, null, null, null, null, 0.0, 0.0, 0.0, 0.0, false, false, false, false, false, false);
+      } else if (var1.isValid() && !var1.isDead() && var2.isValid() && !var2.isDead()) {
+         if (!var1.getWorld().equals(var2.getWorld())) {
+            return this.a(
+               sd.INVALID_STALE,
+               "DIFFERENT_WORLD",
+               var7,
+               var7,
+               null,
+               null,
+               null,
+               null,
+               var1.getHealth(),
+               Math.max(0.0, var1.getAbsorptionAmount()),
+               0.0,
+               0.0,
+               false,
+               false,
+               false,
+               false,
+               false,
+               false
+            );
+         } else {
+            rB var9 = this.a(var1, var2, var3, var4, var5, null);
+            if (var9 != null) {
+               rF var15 = this.a(var1, var2, var9.Jj().getLocation(), var9.Jk());
+               return new sc(
+                  sd.BREAK_SAFE,
+                  "BREAK_SAFE",
+                  var7,
+                  var7 != null ? var7 : var9.Jk(),
+                  var9.Jk(),
+                  null,
+                  var9.Jj().getLocation().clone(),
+                  var15.Js(),
+                  var15.Jr(),
+                  var15.xn(),
+                  var15.Jt(),
+                  var15.Ji(),
+                  true,
+                  this.cQr.a(var1, var9.Jj().getLocation(), var3),
+                  true,
+                  true,
+                  true,
+                  true,
+                  var9.Jj()
+               );
+            } else {
+               rJ var10 = this.cQr.Iw().an(var1, var2, var3, var4, var5);
+               Block var11 = this.a(var10.JE(), var10.JF());
+               if (var11 != null) {
+                  rB var16 = this.a(var1, var2, var3, var4, var5, var11);
+                  if (var16 != null) {
+                     rF var18 = this.a(var1, var2, var16.Jj().getLocation(), var16.Jk());
+                     return new sc(
+                        sd.BREAK_SAFE,
+                        "BREAK_SAFE",
+                        var7,
+                        var7 != null ? var7 : var16.Jk(),
+                        var16.Jk(),
+                        null,
+                        var16.Jj().getLocation().clone(),
+                        var18.Js(),
+                        var18.Jr(),
+                        var18.xn(),
+                        var18.Jt(),
+                        var18.Ji(),
+                        true,
+                        this.cQr.a(var1, var16.Jj().getLocation(), var3),
+                        true,
+                        true,
+                        true,
+                        true,
+                        var16.Jj()
+                     );
+                  } else {
+                     return this.a(var1, var2, var3, var4, var5, var7, var7, var11);
+                  }
+               } else {
+                  Block var12 = this.w(var1, var2, var3, var4, var5);
+                  if (var12 != null) {
+                     Location var17 = var12.getLocation().add(0.5, 1.0, 0.5);
+                     rF var19 = this.a(var1, var2, var17, var12);
+                     return new sc(
+                        sd.CREATE_OBSIDIAN_PRESSURE,
+                        "CREATE_OBSIDIAN_PRESSURE",
+                        var7,
+                        var7 != null ? var7 : var12,
+                        null,
+                        var12,
+                        var17,
+                        var19.Js(),
+                        var19.Jr(),
+                        var19.xn(),
+                        var19.Jt(),
+                        var19.Ji(),
+                        this.cQr.n(var1.getEyeLocation(), var17),
+                        this.cQr.a(var1, var17, var3),
+                        this.cQr.e(var12.getY() + 1.0, var2.getLocation().getY()),
+                        var1.getEyeLocation().distance(var12.getLocation().add(0.5, 0.5, 0.5)) <= 4.5,
+                        true,
+                        this.cQr.k(var1, Material.OBSIDIAN) && this.cQr.k(var1, Material.END_CRYSTAL),
+                        null
+                     );
+                  } else {
+                     String var13 = var10.JH() != null && !var10.JH().isBlank() ? var10.JH() : "INVALID_NO_BASE";
+                     sd var14 = this.dT(var13);
+                     return this.a(
+                        var14,
+                        var13,
+                        var7,
+                        var7,
+                        null,
+                        null,
+                        null,
+                        null,
+                        var1.getHealth(),
+                        Math.max(0.0, var1.getAbsorptionAmount()),
+                        0.0,
+                        0.0,
+                        false,
+                        false,
+                        false,
+                        false,
+                        false,
+                        this.cQr.k(var1, Material.END_CRYSTAL)
+                     );
+                  }
+               }
             }
-            if (n4 <= 80 && n4 != n5) {
-                return null;
+         }
+      } else {
+         return this.a(
+            sd.INVALID_STALE,
+            "INVALID_ENTITY",
+            var7,
+            var7,
+            null,
+            null,
+            null,
+            null,
+            var1.getHealth(),
+            Math.max(0.0, var1.getAbsorptionAmount()),
+            0.0,
+            0.0,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+         );
+      }
+   }
+
+   private sc a(Player var1, Player var2, qQ var3, sR var4, long var5, Block var7, Block var8, Block var9) {
+      Location var10 = var9.getLocation().add(0.5, 1.0, 0.5);
+      boolean var11 = this.cQr.k(var1, Material.END_CRYSTAL);
+      boolean var12 = this.a(var1, var2, var4, var5, var9);
+      boolean var13 = this.cQr.a(var9, var2, var4, var5);
+      boolean var14 = var1.getEyeLocation().distance(var10) <= 4.5 && var1.getEyeLocation().distance(var10) >= 0.8;
+      boolean var15 = this.cQr.n(var1.getEyeLocation(), var10);
+      boolean var16 = this.cQr.a(var1, var10, var3);
+      boolean var17 = this.cQr.a(var1, var2, var9, var4, var5);
+      rF var18 = this.a(var1, var2, var10, var9);
+      double var19 = var2.getLocation().getY() - (var9.getY() + 1.0);
+      boolean var21 = this.b(var1, var2, var4, var5, var9);
+      double var22 = var21 ? Math.min(0.05, this.cQr.am(var19)) : this.cQr.am(var19);
+      boolean var24 = var18.Jr() >= var22;
+      boolean var25 = this.a(var1, var2, var9, var18);
+      sd var26;
+      String var27;
+      if (!var11) {
+         var26 = sd.INVALID_NO_RESOURCES;
+         var27 = "INVALID_NO_RESOURCES";
+      } else if (var12) {
+         var26 = sd.INVALID_STALE;
+         var27 = "WAITING_POST_MELEE_LIFT";
+      } else if (!var13) {
+         var26 = sd.INVALID_NO_SPACE;
+         var27 = "INVALID_NO_SPACE";
+      } else if (!var14) {
+         var26 = sd.INVALID_OUT_OF_REACH;
+         var27 = "INVALID_OUT_OF_REACH";
+      } else if (!var15) {
+         var26 = sd.INVALID_NO_LOS;
+         var27 = "INVALID_NO_LOS";
+      } else if (!var17) {
+         var26 = sd.INVALID_VERTICAL;
+         var27 = "INVALID_VERTICAL";
+      } else if (!var24) {
+         var26 = sd.INVALID_LOW_DAMAGE;
+         var27 = "INVALID_LOW_DAMAGE";
+      } else if (var25) {
+         var26 = sd.INVALID_STALE;
+         var27 = "BAD_SELF_DAMAGE_PLACEMENT:" + var18.Jo();
+      } else if (var18.Jh()) {
+         var26 = sd.PLACE_SAFE;
+         var27 = "PLACE_SAFE";
+      } else if (this.c(var18) && this.a(var2, var9, var18)) {
+         var26 = sd.SELF_DAMAGE_UNSAFE_RECOVERY;
+         var27 = "SELF_DAMAGE_UNSAFE:" + var18.Jm() + ":" + var18.Jn();
+      } else {
+         var26 = sd.INVALID_STALE;
+         var27 = "INVALID_STALE:" + var18.Jm() + ":" + var18.Jn();
+      }
+
+      return new sc(
+         var26,
+         var27,
+         var7,
+         var8 != null ? var8 : var9,
+         var9,
+         null,
+         var10,
+         var18.Js(),
+         var18.Jr(),
+         var18.xn(),
+         var18.Jt(),
+         var18.Ji(),
+         var15,
+         var16,
+         var17,
+         var14,
+         var13,
+         var11,
+         null
+      );
+   }
+
+   private sc a(
+      sd var1,
+      String var2,
+      Block var3,
+      Block var4,
+      Block var5,
+      Block var6,
+      Location var7,
+      EnderCrystal var8,
+      double var9,
+      double var11,
+      double var13,
+      double var15,
+      boolean var17,
+      boolean var18,
+      boolean var19,
+      boolean var20,
+      boolean var21,
+      boolean var22
+   ) {
+      return new sc(
+         var1, var2, var3, var4, sc.aj(var5) ? var5 : null, var6, var7, var13, var15, var9, var11, 0.0, var17, var18, var19, var20, var21, var22, var8
+      );
+   }
+
+   private Block a(Block var1, Block var2) {
+      if (sc.aj(var1)) {
+         return var1;
+      } else {
+         return sc.aj(var2) ? var2 : null;
+      }
+   }
+
+   private Block w(Player var1, Player var2, qQ var3, sR var4, long var5) {
+      if (this.m(var1, var2, var4, var5)) {
+         return null;
+      } else {
+         return this.cQr.i(var3) && this.cQr.d(var4, var3, var5) && !var4.daH && this.cQr.k(var1, Material.OBSIDIAN) && this.cQr.k(var1, Material.END_CRYSTAL)
+            ? this.cQr.e(var1, var2, var3, var4, var5)
+            : null;
+      }
+   }
+
+   private sd dT(String var1) {
+      if (var1 == null) {
+         return sd.INVALID_NO_BASE;
+      } else if (var1.contains("NO_RESOURCE") || var1.contains("NO_END_CRYSTAL")) {
+         return sd.INVALID_NO_RESOURCES;
+      } else if (var1.contains("LOS")) {
+         return sd.INVALID_NO_LOS;
+      } else if (var1.contains("OUT_OF_REACH")) {
+         return sd.INVALID_OUT_OF_REACH;
+      } else if (var1.contains("VERTICAL")) {
+         return sd.INVALID_VERTICAL;
+      } else if (var1.contains("SPACE") || var1.contains("COLLISION")) {
+         return sd.INVALID_NO_SPACE;
+      } else {
+         return var1.contains("LOW_ENEMY_DAMAGE") ? sd.INVALID_LOW_DAMAGE : sd.INVALID_NO_BASE;
+      }
+   }
+
+   private rB a(Player var1, Player var2, qQ var3, sR var4, long var5, Block var7) {
+      if (var1 != null && var2 != null && var4 != null) {
+         if (var4.dbB != null) {
+            Entity var8 = Bukkit.getEntity(var4.dbB);
+            if (var8 instanceof EnderCrystal var9 && Bukkit.isOwnedByCurrentRegion(var8) && var9.isValid() && !var9.isDead()) {
+               Block var10 = this.cQr.a(var9.getLocation(), 0, -1, 0);
+               if (sc.aj(var10)
+                  && (var7 == null || this.b(var10, var7))
+                  && !this.a(var1, var2, var4, var5, var10)
+                  && this.cQr.a(var1, var2, var3, var9, var4, var5)) {
+                  return new rB(var9, var10);
+               }
             }
-        }
-        return this.b(sR2.daM) ? sR2.daM : null;
-    }
+         }
 
-    private int I(Player player) {
-        return player == null ? Integer.MIN_VALUE : (int)Math.round(player.getHealth() * 10.0);
-    }
+         if (var7 != null && var7.getWorld() != null) {
+            Location var11 = var7.getLocation().add(0.5, 1.0, 0.5);
 
-    private int J(Player player) {
-        return player == null ? Integer.MIN_VALUE : (int)Math.round(Math.max(0.0, player.getAbsorptionAmount()) * 10.0);
-    }
-
-    private boolean t(sR sR2, long l2) {
-        if (sR2 == null) {
-            return false;
-        }
-        long l3 = Math.max(sR2.cZu, sR2.cZv);
-        boolean bl2 = sR2.daB && (sR2.dbg > l2 || sR2.deh > l2 || l2 - l3 <= 450L);
-        return sR2.dbC || sR2.daJ || bl2 || sR2.dbB != null || this.cQr.q(sR2, l2) || sR2.daK > l2 || l2 < sR2.daI || l2 < sR2.dbH;
-    }
-
-    private boolean a(Player player, Player player2, sR sR2, long l2, String string) {
-        if (sR2 == null || this.t(sR2, l2)) {
-            return true;
-        }
-        if (!this.cQr.IG()) {
-            return true;
-        }
-        if (this.cQr.g(player, sR2)) {
-            return true;
-        }
-        if (this.ae(player, player2)) {
-            return true;
-        }
-        return this.cQr.b(player, string, false);
-    }
-
-    private boolean ae(Player player, Player player2) {
-        double d2;
-        double d3;
-        if (player == null || player2 == null || player2.getHealth() > 8.0) {
-            return false;
-        }
-        if (!player.getWorld().equals((Object)player2.getWorld())) {
-            return false;
-        }
-        Location location = player.getLocation();
-        Location location2 = player2.getLocation();
-        double d4 = location.getX() - location2.getX();
-        if (d4 * d4 + (d3 = location.getY() - location2.getY()) * d3 + (d2 = location.getZ() - location2.getZ()) * d2 > 56.25) {
-            return false;
-        }
-        if (this.cQr.Cu() < 150) {
-            return true;
-        }
-        return this.cQr.d(player, "low-health-crystal-pressure", false);
-    }
-
-    private boolean a(sc sc2) {
-        return sc2 != null && sc2.KB() == sd.NONE && "HIGH_LOAD_THROTTLED".equals(sc2.hk());
-    }
-
-    private boolean b(sc sc2) {
-        if (sc2 == null) {
-            return false;
-        }
-        EnderCrystal enderCrystal = sc2.KM();
-        if (enderCrystal != null && (!enderCrystal.isValid() || enderCrystal.isDead())) {
-            return false;
-        }
-        return sc2.KA();
-    }
-
-    private sc v(Player player, Player player2, qQ qQ2, sR sR2, long l2) {
-        Block block;
-        Block block2 = block = player2 == null ? null : this.cQr.x0(player2);
-        if (player == null || player2 == null || qQ2 == null || sR2 == null) {
-            return this.a(sd.INVALID_STALE, "MISSING_CONTEXT", block, block2, null, null, null, null, 0.0, 0.0, 0.0, 0.0, false, false, false, false, false, false);
-        }
-        if (!player.isValid() || player.isDead() || !player2.isValid() || player2.isDead()) {
-            return this.a(sd.INVALID_STALE, "INVALID_ENTITY", block, block2, null, null, null, null, player.getHealth(), Math.max(0.0, player.getAbsorptionAmount()), 0.0, 0.0, false, false, false, false, false, false);
-        }
-        if (!player.getWorld().equals((Object)player2.getWorld())) {
-            return this.a(sd.INVALID_STALE, "DIFFERENT_WORLD", block, block2, null, null, null, null, player.getHealth(), Math.max(0.0, player.getAbsorptionAmount()), 0.0, 0.0, false, false, false, false, false, false);
-        }
-        rB rB2 = this.a(player, player2, qQ2, sR2, l2, null);
-        if (rB2 != null) {
-            rF rF2 = this.a(player, player2, rB2.Jj().getLocation(), rB2.Jk());
-            return new sc(sd.BREAK_SAFE, "BREAK_SAFE", block, block2 != null ? block2 : rB2.Jk(), rB2.Jk(), null, rB2.Jj().getLocation().clone(), rF2.Js(), rF2.Jr(), rF2.xn(), rF2.Jt(), rF2.Ji(), true, this.cQr.a(player, rB2.Jj().getLocation(), qQ2), true, true, true, true, rB2.Jj());
-        }
-        rJ rJ2 = this.cQr.Iw().an(player, player2, qQ2, sR2, l2);
-        Block block3 = this.a(rJ2.JE(), rJ2.JF());
-        if (block3 != null) {
-            rB rB3 = this.a(player, player2, qQ2, sR2, l2, block3);
-            if (rB3 != null) {
-                rF rF3 = this.a(player, player2, rB3.Jj().getLocation(), rB3.Jk());
-                return new sc(sd.BREAK_SAFE, "BREAK_SAFE", block, block2 != null ? block2 : rB3.Jk(), rB3.Jk(), null, rB3.Jj().getLocation().clone(), rF3.Js(), rF3.Jr(), rF3.xn(), rF3.Jt(), rF3.Ji(), true, this.cQr.a(player, rB3.Jj().getLocation(), qQ2), true, true, true, true, rB3.Jj());
+            for (EnderCrystal var13 : this.cQr.c(var11, 1.1)) {
+               if (Math.abs(var13.getLocation().getX() - var11.getX()) <= 0.7
+                  && Math.abs(var13.getLocation().getZ() - var11.getZ()) <= 0.7
+                  && !this.a(var1, var2, var4, var5, var7)
+                  && this.cQr.a(var1, var2, var3, var13, var4, var5)) {
+                  return new rB(var13, var7);
+               }
             }
-            return this.a(player, player2, qQ2, sR2, l2, block, block2, block3);
-        }
-        Block block4 = this.w(player, player2, qQ2, sR2, l2);
-        if (block4 != null) {
-            Location location = block4.getLocation().add(0.5, 1.0, 0.5);
-            rF rF4 = this.a(player, player2, location, block4);
-            return new sc(sd.CREATE_OBSIDIAN_PRESSURE, "CREATE_OBSIDIAN_PRESSURE", block, block2 != null ? block2 : block4, null, block4, location, rF4.Js(), rF4.Jr(), rF4.xn(), rF4.Jt(), rF4.Ji(), this.cQr.n(player.getEyeLocation(), location), this.cQr.a(player, location, qQ2), this.cQr.e((double)block4.getY() + 1.0, player2.getLocation().getY()), player.getEyeLocation().distance(block4.getLocation().add(0.5, 0.5, 0.5)) <= 4.5, true, this.cQr.k(player, Material.OBSIDIAN) && this.cQr.k(player, Material.END_CRYSTAL), null);
-        }
-        String string = rJ2.JH() == null || rJ2.JH().isBlank() ? "INVALID_NO_BASE" : rJ2.JH();
-        sd sd2 = this.dT(string);
-        return this.a(sd2, string, block, block2, null, null, null, null, player.getHealth(), Math.max(0.0, player.getAbsorptionAmount()), 0.0, 0.0, false, false, false, false, false, this.cQr.k(player, Material.END_CRYSTAL));
-    }
 
-    private sc a(Player player, Player player2, qQ qQ2, sR sR2, long l2, Block block, Block block2, Block block3) {
-        Object object;
-        sd sd2;
-        Location location = block3.getLocation().add(0.5, 1.0, 0.5);
-        boolean bl2 = this.cQr.k(player, Material.END_CRYSTAL);
-        boolean bl3 = this.a(player, player2, sR2, l2, block3);
-        boolean bl4 = this.cQr.a(block3, player2, sR2, l2);
-        boolean bl5 = player.getEyeLocation().distance(location) <= 4.5 && player.getEyeLocation().distance(location) >= 0.8;
-        boolean bl6 = this.cQr.n(player.getEyeLocation(), location);
-        boolean bl7 = this.cQr.a(player, location, qQ2);
-        boolean bl8 = this.cQr.a(player, player2, block3, sR2, l2);
-        rF rF2 = this.a(player, player2, location, block3);
-        double d2 = player2.getLocation().getY() - ((double)block3.getY() + 1.0);
-        boolean bl9 = this.b(player, player2, sR2, l2, block3);
-        double d3 = bl9 ? Math.min(0.05, this.cQr.am(d2)) : this.cQr.am(d2);
-        boolean bl10 = rF2.Jr() >= d3;
-        boolean bl11 = this.a(player, player2, block3, rF2);
-        if (!bl2) {
-            sd2 = sd.INVALID_NO_RESOURCES;
-            object = "INVALID_NO_RESOURCES";
-        } else if (bl3) {
-            sd2 = sd.INVALID_STALE;
-            object = "WAITING_POST_MELEE_LIFT";
-        } else if (!bl4) {
-            sd2 = sd.INVALID_NO_SPACE;
-            object = "INVALID_NO_SPACE";
-        } else if (!bl5) {
-            sd2 = sd.INVALID_OUT_OF_REACH;
-            object = "INVALID_OUT_OF_REACH";
-        } else if (!bl6) {
-            sd2 = sd.INVALID_NO_LOS;
-            object = "INVALID_NO_LOS";
-        } else if (!bl8) {
-            sd2 = sd.INVALID_VERTICAL;
-            object = "INVALID_VERTICAL";
-        } else if (!bl10) {
-            sd2 = sd.INVALID_LOW_DAMAGE;
-            object = "INVALID_LOW_DAMAGE";
-        } else if (bl11) {
-            sd2 = sd.INVALID_STALE;
-            object = "BAD_SELF_DAMAGE_PLACEMENT:" + rF2.Jo();
-        } else if (rF2.Jh()) {
-            sd2 = sd.PLACE_SAFE;
-            object = "PLACE_SAFE";
-        } else if (this.c(rF2) && this.a(player2, block3, rF2)) {
-            sd2 = sd.SELF_DAMAGE_UNSAFE_RECOVERY;
-            object = "SELF_DAMAGE_UNSAFE:" + rF2.Jm() + ":" + rF2.Jn();
-        } else {
-            sd2 = sd.INVALID_STALE;
-            object = "INVALID_STALE:" + rF2.Jm() + ":" + rF2.Jn();
-        }
-        return new sc(sd2, (String)object, block, block2 != null ? block2 : block3, block3, null, location, rF2.Js(), rF2.Jr(), rF2.xn(), rF2.Jt(), rF2.Ji(), bl6, bl7, bl8, bl5, bl4, bl2, null);
-    }
-
-    private sc a(sd sd2, String string, Block block, Block block2, Block block3, Block block4, Location location, EnderCrystal enderCrystal, double d2, double d3, double d4, double d5, boolean bl2, boolean bl3, boolean bl4, boolean bl5, boolean bl6, boolean bl7) {
-        return new sc(sd2, string, block, block2, (Block)(sc.aj(block3) ? block3 : null), block4, location, d4, d5, d2, d3, 0.0, bl2, bl3, bl4, bl5, bl6, bl7, enderCrystal);
-    }
-
-    private Block a(Block block, Block block2) {
-        if (sc.aj(block)) {
-            return block;
-        }
-        if (sc.aj(block2)) {
-            return block2;
-        }
-        return null;
-    }
-
-    private Block w(Player player, Player player2, qQ qQ2, sR sR2, long l2) {
-        if (this.m(player, player2, sR2, l2)) {
             return null;
-        }
-        if (!(this.cQr.i(qQ2) && this.cQr.d(sR2, qQ2, l2) && !sR2.daH && this.cQr.k(player, Material.OBSIDIAN) && this.cQr.k(player, Material.END_CRYSTAL))) {
+         } else {
             return null;
-        }
-        return this.cQr.e(player, player2, qQ2, sR2, l2);
-    }
+         }
+      } else {
+         return null;
+      }
+   }
 
-    private sd dT(String string) {
-        if (string == null) {
-            return sd.INVALID_NO_BASE;
-        }
-        if (string.contains("NO_RESOURCE") || string.contains("NO_END_CRYSTAL")) {
-            return sd.INVALID_NO_RESOURCES;
-        }
-        if (string.contains("LOS")) {
-            return sd.INVALID_NO_LOS;
-        }
-        if (string.contains("OUT_OF_REACH")) {
-            return sd.INVALID_OUT_OF_REACH;
-        }
-        if (string.contains("VERTICAL")) {
-            return sd.INVALID_VERTICAL;
-        }
-        if (string.contains("SPACE") || string.contains("COLLISION")) {
-            return sd.INVALID_NO_SPACE;
-        }
-        if (string.contains("LOW_ENEMY_DAMAGE")) {
-            return sd.INVALID_LOW_DAMAGE;
-        }
-        return sd.INVALID_NO_BASE;
-    }
+   private void a(sc var1, sR var2, long var3) {
+      if (var1 != null) {
+         if (!var1.KA()) {
+         }
 
-    private rB a(Player player, Player player2, qQ qQ2, sR sR2, long l2, Block block) {
-        Entity entity;
-        if (player == null || player2 == null || sR2 == null) {
-            return null;
-        }
-        if (sR2.dbB != null && (entity = Bukkit.getEntity((UUID)sR2.dbB)) instanceof EnderCrystal) {
-            EnderCrystal enderCrystal;
-            EnderCrystal enderCrystal2 = (EnderCrystal)entity;
-            if (Bukkit.isOwnedByCurrentRegion((Entity)entity) && enderCrystal2.isValid() && !enderCrystal2.isDead() && sc.aj((Block)(enderCrystal = this.cQr.a(enderCrystal2.getLocation(), 0, -1, 0))) && (block == null || this.b((Block)enderCrystal, block)) && !this.a(player, player2, sR2, l2, (Block)enderCrystal) && this.cQr.a(player, player2, qQ2, enderCrystal2, sR2, l2)) {
-                return new rB(enderCrystal2, (Block)enderCrystal);
+         if (var1.Kw() && !var1.Kt()) {
+         }
+      }
+   }
+
+   boolean y1(Player var1) {
+      if (var1 == null) {
+         return false;
+      } else {
+         return var1.isOnGround() ? false : this.cQq.HZ().v1(var1) > 0.45;
+      }
+   }
+
+   boolean aa(Player var1, Player var2) {
+      if (var1 == null || var2 == null) {
+         return false;
+      } else if (var2.isOnGround()) {
+         return false;
+      } else {
+         double var3 = var2.getLocation().getY() - var1.getLocation().getY();
+         return !(var3 <= 0.5) && !(var3 > 13.0) ? this.cQr.h(var1.getLocation(), var2.getLocation()) <= 12.0 : false;
+      }
+   }
+
+   long a(qQ var1, boolean var2) {
+      return var1.HK();
+   }
+
+   long b(qQ var1, boolean var2) {
+      return var1.HN();
+   }
+
+   long e(qQ var1, sR var2) {
+      if (var1 == null) {
+         return 0L;
+      } else if (var2 == null) {
+         return var1.a(this.cQq.Ib());
+      } else {
+         if (var2.cZw < 1L || var2.cZw < var1.HJ() || var2.cZw > var1.HK()) {
+            var2.cZw = var1.a(this.cQq.Ib());
+         }
+
+         return var2.cZw;
+      }
+   }
+
+   long f(qQ var1, sR var2) {
+      if (var1 == null) {
+         return 0L;
+      } else if (var2 == null) {
+         return var1.b(this.cQq.Ib());
+      } else {
+         if (var2.cZx < 1L || var2.cZx < var1.HM() || var2.cZx > var1.HN()) {
+            var2.cZx = var1.b(this.cQq.Ib());
+         }
+
+         return var2.cZx;
+      }
+   }
+
+   void c(qQ var1, sR var2) {
+      if (var2 != null) {
+         var2.cZw = var1 == null ? -1L : var1.a(this.cQq.Ib());
+         this.s(var2);
+      }
+   }
+
+   void d(qQ var1, sR var2) {
+      if (var2 != null) {
+         var2.cZx = var1 == null ? -1L : var1.b(this.cQq.Ib());
+         this.s(var2);
+      }
+   }
+
+   boolean a(qQ var1, sR var2, long var3, String var5, boolean var6) {
+      if (var1 == null || var2 == null || var6 || var5 == null || var5.isBlank()) {
+         return false;
+      } else if (!var1.HV()) {
+         this.s(var2);
+         return false;
+      } else if (var5.equals(var2.dbn) && var3 < var2.dbk) {
+         return true;
+      } else if (var5.equals(var2.dbn) && var3 < var2.dbl) {
+         return false;
+      } else if (var3 < var2.dbm) {
+         return false;
+      } else {
+         var2.dbm = var3 + 120L;
+         int var7 = var1.HR();
+         if (var7 > 0 && this.cQq.Ib().nextInt(100) < var7) {
+            long var8 = var1.d(this.cQq.Ib());
+            if (var8 > 0L) {
+               var2.dbn = var5;
+               var2.dbk = var3 + var8;
+               var2.dbl = var2.dbk + 220L;
+               return true;
             }
-        }
-        if (block == null || block.getWorld() == null) {
-            return null;
-        }
-        entity = block.getLocation().add(0.5, 1.0, 0.5);
-        for (EnderCrystal enderCrystal : this.cQr.c((Location)entity, 1.1)) {
-            if (!(Math.abs(enderCrystal.getLocation().getX() - entity.getX()) <= 0.7) || !(Math.abs(enderCrystal.getLocation().getZ() - entity.getZ()) <= 0.7) || this.a(player, player2, sR2, l2, block) || !this.cQr.a(player, player2, qQ2, enderCrystal, sR2, l2)) continue;
-            return new rB(enderCrystal, block);
-        }
-        return null;
-    }
+         }
 
-    private void a(sc sc2, sR sR2, long l2) {
-        if (sc2 == null) {
-            return;
-        }
-        if (!sc2.KA()) {
-            // empty if block
-        }
-        if (!sc2.Kw() || !sc2.Kt()) {
-            // empty if block
-        }
-    }
-
-    boolean y1(Player player) {
-        if (player == null) {
-            return false;
-        }
-        if (player.isOnGround()) {
-            return false;
-        }
-        return this.cQq.HZ().v1(player) > 0.45;
-    }
-
-    boolean aa(Player player, Player player2) {
-        if (player == null || player2 == null) {
-            return false;
-        }
-        if (player2.isOnGround()) {
-            return false;
-        }
-        double d2 = player2.getLocation().getY() - player.getLocation().getY();
-        if (d2 <= 0.5 || d2 > 13.0) {
-            return false;
-        }
-        return this.cQr.h(player.getLocation(), player2.getLocation()) <= 12.0;
-    }
-
-    long a(qQ qQ2, boolean bl2) {
-        return qQ2.HK();
-    }
-
-    long b(qQ qQ2, boolean bl2) {
-        return qQ2.HN();
-    }
-
-    long e(qQ qQ2, sR sR2) {
-        if (qQ2 == null) {
-            return 0L;
-        }
-        if (sR2 == null) {
-            return qQ2.a(this.cQq.Ib());
-        }
-        if (sR2.cZw < 1L || sR2.cZw < qQ2.HJ() || sR2.cZw > qQ2.HK()) {
-            sR2.cZw = qQ2.a(this.cQq.Ib());
-        }
-        return sR2.cZw;
-    }
-
-    long f(qQ qQ2, sR sR2) {
-        if (qQ2 == null) {
-            return 0L;
-        }
-        if (sR2 == null) {
-            return qQ2.b(this.cQq.Ib());
-        }
-        if (sR2.cZx < 1L || sR2.cZx < qQ2.HM() || sR2.cZx > qQ2.HN()) {
-            sR2.cZx = qQ2.b(this.cQq.Ib());
-        }
-        return sR2.cZx;
-    }
-
-    void c(qQ qQ2, sR sR2) {
-        if (sR2 == null) {
-            return;
-        }
-        sR2.cZw = qQ2 == null ? -1L : qQ2.a(this.cQq.Ib());
-        this.s(sR2);
-    }
-
-    void d(qQ qQ2, sR sR2) {
-        if (sR2 == null) {
-            return;
-        }
-        sR2.cZx = qQ2 == null ? -1L : qQ2.b(this.cQq.Ib());
-        this.s(sR2);
-    }
-
-    boolean a(qQ qQ2, sR sR2, long l2, String string, boolean bl2) {
-        long l3;
-        long l4;
-        if (qQ2 == null || sR2 == null || bl2 || string == null || string.isBlank()) {
-            return false;
-        }
-        if (!qQ2.HV()) {
-            this.s(sR2);
-            return false;
-        }
-        if (string.equals(sR2.dbn) && l2 < sR2.dbk) {
-            return true;
-        }
-        if (string.equals(sR2.dbn) && l2 < sR2.dbl) {
-            return false;
-        }
-        if (l2 < sR2.dbm) {
-            return false;
-        }
-        sR2.dbm = l2 + 120L;
-        int n2 = qQ2.HR();
-        if (n2 > 0 && this.cQq.Ib().nextInt(100) < n2 && (l4 = qQ2.d(this.cQq.Ib())) > 0L) {
-            sR2.dbn = string;
-            sR2.dbk = l2 + l4;
-            sR2.dbl = sR2.dbk + 220L;
-            return true;
-        }
-        int n3 = qQ2.HO();
-        if (n3 > 0 && this.cQq.Ib().nextInt(100) < n3 && (l3 = qQ2.c(this.cQq.Ib())) > 0L) {
-            sR2.dbn = string;
-            sR2.dbk = l2 + l3;
-            sR2.dbl = sR2.dbk + 220L;
-            return true;
-        }
-        return false;
-    }
-
-    void s(sR sR2) {
-        if (sR2 == null) {
-            return;
-        }
-        sR2.dbk = 0L;
-        sR2.dbl = 0L;
-        sR2.dbm = 0L;
-        sR2.dbn = "";
-    }
-
-    boolean k(Player player, Block block) {
-        if (player == null || block == null || block.getWorld() == null) {
-            return false;
-        }
-        if (!player.getWorld().equals((Object)block.getWorld())) {
-            return false;
-        }
-        Block block2 = this.cQr.a(block, BlockFace.DOWN);
-        if (block2.getType() == Material.OBSIDIAN) {
-            return false;
-        }
-        if (!block2.getType().isSolid() || this.ab(block2)) {
-            boolean bl2 = false;
-            for (BlockFace blockFace : new BlockFace[]{BlockFace.NORTH, BlockFace.SOUTH, BlockFace.EAST, BlockFace.WEST, BlockFace.DOWN}) {
-                Block block3 = this.cQr.a(block, blockFace);
-                if (!block3.getType().isSolid() || this.ab(block3) || block3.getType() == Material.OBSIDIAN) continue;
-                bl2 = true;
-                break;
+         int var11 = var1.HO();
+         if (var11 > 0 && this.cQq.Ib().nextInt(100) < var11) {
+            long var9 = var1.c(this.cQq.Ib());
+            if (var9 > 0L) {
+               var2.dbn = var5;
+               var2.dbk = var3 + var9;
+               var2.dbl = var2.dbk + 220L;
+               return true;
             }
-            if (!bl2) {
-                return false;
+         }
+
+         return false;
+      }
+   }
+
+   void s(sR var1) {
+      if (var1 != null) {
+         var1.dbk = 0L;
+         var1.dbl = 0L;
+         var1.dbm = 0L;
+         var1.dbn = "";
+      }
+   }
+
+   boolean k(Player var1, Block var2) {
+      if (var1 != null && var2 != null && var2.getWorld() != null) {
+         if (!var1.getWorld().equals(var2.getWorld())) {
+            return false;
+         } else {
+            Block var3 = this.cQr.a(var2, BlockFace.DOWN);
+            if (var3.getType() == Material.OBSIDIAN) {
+               return false;
+            } else {
+               if (!var3.getType().isSolid() || this.ab(var3)) {
+                  boolean var4 = false;
+
+                  for (BlockFace var8 : new BlockFace[]{BlockFace.NORTH, BlockFace.SOUTH, BlockFace.EAST, BlockFace.WEST, BlockFace.DOWN}) {
+                     Block var9 = this.cQr.a(var2, var8);
+                     if (var9.getType().isSolid() && !this.ab(var9) && var9.getType() != Material.OBSIDIAN) {
+                        var4 = true;
+                        break;
+                     }
+                  }
+
+                  if (!var4) {
+                     return false;
+                  }
+               }
+
+               if (this.ab(var2)) {
+                  return false;
+               } else {
+                  Location var10 = var2.getLocation().add(0.5, 0.5, 0.5);
+                  double var11 = var1.getEyeLocation().distance(var10);
+                  if (var11 > 4.5) {
+                     return false;
+                  } else {
+                     return !this.cQr.b(var1, var2, 4.5) ? false : this.cQr.aa(var2);
+                  }
+               }
             }
-        }
-        if (this.ab(block)) {
-            return false;
-        }
-        Location location = block.getLocation().add(0.5, 0.5, 0.5);
-        double d2 = player.getEyeLocation().distance(location);
-        if (d2 > 4.5) {
-            return false;
-        }
-        if (!this.cQr.b(player, block, 4.5)) {
-            return false;
-        }
-        return this.cQr.aa(block);
-    }
+         }
+      } else {
+         return false;
+      }
+   }
 
-    boolean ab(Block block) {
-        return this.cQq.HZ().ab(block);
-    }
+   boolean ab(Block var1) {
+      return this.cQq.HZ().ab(var1);
+   }
 
-    boolean ac(Block block) {
-        return this.cQq.HZ().ac(block);
-    }
+   boolean ac(Block var1) {
+      return this.cQq.HZ().ac(var1);
+   }
 
-    rF h(Player player, Player player2, Block block) {
-        Location location = block == null ? null : block.getLocation().add(0.5, 1.0, 0.5);
-        return this.a(player, player2, location, block);
-    }
+   rF h(Player var1, Player var2, Block var3) {
+      Location var4 = var3 == null ? null : var3.getLocation().add(0.5, 1.0, 0.5);
+      return this.a(var1, var2, var4, var3);
+   }
 
-    rF a(Player player, Player player2, Location location, Block block) {
-        double d2;
-        double d3 = 0.0;
-        double d4 = 0.0;
-        double d5 = player == null ? 0.0 : player.getHealth();
-        double d6 = d2 = player == null ? 0.0 : Math.max(0.0, player.getAbsorptionAmount());
-        if (player2 != null && location != null) {
-            d3 = this.cQr.c(location, player2);
-        }
-        if (player != null && location != null) {
-            d4 = this.b(player, location, this.cQr.c(location, player));
-        }
-        sH sH2 = this.cQr.a(player, d4, d3);
-        rA rA2 = this.a(player, player2, location, block, d4, d3);
-        boolean bl2 = rA2.Jh();
-        String string = rA2.hk();
-        if (this.b(player, player2, location, block)) {
-            bl2 = false;
-            string = "UNCOVERED_EXPOSED_LOWER_BASE";
-        }
-        return new rF(block, location, d3, d4, d5, d2, sH2.Ju(), sH2.Ji(), rA2.Ji(), sH2.Jh(), sH2.hk(), bl2, string);
-    }
+   rF a(Player var1, Player var2, Location var3, Block var4) {
+      double var5 = 0.0;
+      double var7 = 0.0;
+      double var9 = var1 == null ? 0.0 : var1.getHealth();
+      double var11 = var1 == null ? 0.0 : Math.max(0.0, var1.getAbsorptionAmount());
+      if (var2 != null && var3 != null) {
+         var5 = this.cQr.c(var3, var2);
+      }
 
-    private boolean b(Player player, Player player2, Location location, Block block) {
-        if (player == null || player2 == null || location == null || block == null || block.getWorld() == null) {
+      if (var1 != null && var3 != null) {
+         var7 = this.b(var1, var3, this.cQr.c(var3, var1));
+      }
+
+      sH var13 = this.cQr.a(var1, var7, var5);
+      rA var14 = this.a(var1, var2, var3, var4, var7, var5);
+      boolean var15 = var14.Jh();
+      String var16 = var14.hk();
+      if (this.b(var1, var2, var3, var4)) {
+         var15 = false;
+         var16 = "UNCOVERED_EXPOSED_LOWER_BASE";
+      }
+
+      return new rF(var4, var3, var5, var7, var9, var11, var13.Ju(), var13.Ji(), var14.Ji(), var13.Jh(), var13.hk(), var15, var16);
+   }
+
+   private boolean b(Player var1, Player var2, Location var3, Block var4) {
+      if (var1 != null && var2 != null && var3 != null && var4 != null && var4.getWorld() != null) {
+         if (!var1.getWorld().equals(var4.getWorld()) || !var2.getWorld().equals(var4.getWorld())) {
             return true;
-        }
-        if (!player.getWorld().equals((Object)block.getWorld()) || !player2.getWorld().equals((Object)block.getWorld())) {
-            return true;
-        }
-        if (Math.floor(player2.getLocation().getY()) <= (double)block.getY()) {
+         } else if (Math.floor(var2.getLocation().getY()) <= var4.getY()) {
             return false;
-        }
-        double d2 = location.getY() - player.getLocation().getY();
-        if (d2 <= -0.75 || d2 >= 1.75) {
-            return false;
-        }
-        return !this.f(player, location);
-    }
+         } else {
+            double var5 = var3.getY() - var1.getLocation().getY();
+            return !(var5 <= -0.75) && !(var5 >= 1.75) ? !this.f(var1, var3) : false;
+         }
+      } else {
+         return true;
+      }
+   }
 
-    private boolean f(Player player, Location location) {
-        Location location2 = player.getLocation();
-        double[][] dArrayArray = new double[][]{{0.0, 0.2, 0.0}, {0.0, 0.9, 0.0}, {0.0, 1.6, 0.0}, {0.32, 0.9, 0.0}, {-0.32, 0.9, 0.0}, {0.0, 0.9, 0.32}, {0.0, 0.9, -0.32}};
-        int n2 = 0;
-        for (double[] dArray : dArrayArray) {
-            Location location3 = location2.clone().add(dArray[0], dArray[1], dArray[2]);
-            if (this.cQr.o(location, location3)) continue;
-            ++n2;
-        }
-        return n2 >= 2;
-    }
+   private boolean f(Player var1, Location var2) {
+      Location var3 = var1.getLocation();
+      double[][] var4 = new double[][]{
+         {0.0, 0.2, 0.0}, {0.0, 0.9, 0.0}, {0.0, 1.6, 0.0}, {0.32, 0.9, 0.0}, {-0.32, 0.9, 0.0}, {0.0, 0.9, 0.32}, {0.0, 0.9, -0.32}
+      };
+      int var5 = 0;
 
-    boolean b(Player player, Location location, Block block) {
-        double d2 = player == null || location == null ? 0.0 : this.b(player, location, this.cQq.HZ().c(location, player));
-        return this.a(player, null, location, block, d2, 0.0).Jh();
-    }
+      for (double[] var9 : var4) {
+         Location var10 = var3.clone().add(var9[0], var9[1], var9[2]);
+         if (!this.cQr.o(var2, var10)) {
+            var5++;
+         }
+      }
 
-    private double b(Player player, Location location, double d2) {
-        if (player == null || location == null || location.getWorld() == null) {
-            return Math.max(0.0, d2);
-        }
-        Location location2 = player.getLocation();
-        if (location2.getWorld() == null || !location2.getWorld().equals((Object)location.getWorld())) {
+      return var5 >= 2;
+   }
+
+   boolean b(Player var1, Location var2, Block var3) {
+      double var4 = var1 != null && var2 != null ? this.b(var1, var2, this.cQq.HZ().c(var2, var1)) : 0.0;
+      return this.a(var1, null, var2, var3, var4, 0.0).Jh();
+   }
+
+   private double b(Player var1, Location var2, double var3) {
+      if (var1 != null && var2 != null && var2.getWorld() != null) {
+         Location var5 = var1.getLocation();
+         if (var5.getWorld() != null && var5.getWorld().equals(var2.getWorld())) {
+            double var6 = Math.max(0.0, var3) * 1.35 + (var3 > 0.0 ? 0.5 : 0.0);
+            double var8 = this.cQr.h(var5, var2);
+            double var10 = var2.getY() - var5.getY();
+            if (var10 > -0.75 && var10 < 2.5) {
+               if (var8 < 1.75) {
+                  var6 = Math.max(var6, 12.0);
+               } else if (var8 < 2.5) {
+                  var6 = Math.max(var6, 8.0);
+               } else if (var8 < 3.25) {
+                  var6 = Math.max(var6, 5.0);
+               }
+            }
+
+            return var6;
+         } else {
             return Double.MAX_VALUE;
-        }
-        double d3 = Math.max(0.0, d2) * 1.35 + (d2 > 0.0 ? 0.5 : 0.0);
-        double d4 = this.cQr.h(location2, location);
-        double d5 = location.getY() - location2.getY();
-        if (d5 > -0.75 && d5 < 2.5) {
-            if (d4 < 1.75) {
-                d3 = Math.max(d3, 12.0);
-            } else if (d4 < 2.5) {
-                d3 = Math.max(d3, 8.0);
-            } else if (d4 < 3.25) {
-                d3 = Math.max(d3, 5.0);
+         }
+      } else {
+         return Math.max(0.0, var3);
+      }
+   }
+
+   boolean j(Player var1, Block var2) {
+      Location var3 = var1.getLocation();
+      double var4 = Math.abs(var3.getX() - (var2.getX() + 0.5));
+      double var6 = Math.abs(var3.getZ() - (var2.getZ() + 0.5));
+      double var8 = var3.getY() - var2.getY();
+      return var4 < 0.8 && var6 < 0.8 && var8 > 0.8 && var8 < 1.6;
+   }
+
+   boolean e(Player var1, Location var2) {
+      Location var3 = var1.getLocation().add(0.0, 1.0, 0.0);
+      Vector var4 = var3.toVector().subtract(var2.toVector());
+      double var5 = var4.length();
+      if (var5 < 0.5) {
+         return false;
+      } else {
+         var4.normalize();
+
+         for (double var7 = 0.3; var7 < var5; var7 += 0.3) {
+            Location var9 = var2.clone().add(var4.clone().multiply(var7));
+            Block var10 = this.cQr.ak(var9);
+            Material var11 = var10.getType();
+            if (var11 == Material.OBSIDIAN
+               || var11 == Material.BEDROCK
+               || var11 == Material.CRYING_OBSIDIAN
+               || var11 == Material.ANCIENT_DEBRIS
+               || var11 == Material.RESPAWN_ANCHOR) {
+               return true;
             }
-        }
-        return d3;
-    }
+         }
 
-    boolean j(Player player, Block block) {
-        Location location = player.getLocation();
-        double d2 = Math.abs(location.getX() - ((double)block.getX() + 0.5));
-        double d3 = Math.abs(location.getZ() - ((double)block.getZ() + 0.5));
-        double d4 = location.getY() - (double)block.getY();
-        return d2 < 0.8 && d3 < 0.8 && d4 > 0.8 && d4 < 1.6;
-    }
+         return false;
+      }
+   }
 
-    boolean e(Player player, Location location) {
-        Location location2 = player.getLocation().add(0.0, 1.0, 0.0);
-        Vector vector = location2.toVector().subtract(location.toVector());
-        double d2 = vector.length();
-        if (d2 < 0.5) {
-            return false;
-        }
-        vector.normalize();
-        for (double d3 = 0.3; d3 < d2; d3 += 0.3) {
-            Location location3 = location.clone().add(vector.clone().multiply(d3));
-            Block block = this.cQr.ak(location3);
-            Material material = block.getType();
-            if (material != Material.OBSIDIAN && material != Material.BEDROCK && material != Material.CRYING_OBSIDIAN && material != Material.ANCIENT_DEBRIS && material != Material.RESPAWN_ANCHOR) continue;
-            return true;
-        }
-        return false;
-    }
-
-    void f(Player player, Player player2, qQ qQ2, sR sR2, long l2) {
-        boolean bl2;
-        if (sR2 == null) {
-            return;
-        }
-        if (this.cQr.q(sR2, l2) && !this.x(player, player2, qQ2, sR2, l2)) {
-            long l3 = this.t(sR2);
-            long l4 = this.a(qQ2, player2);
-            if (l3 <= 0L || l2 - l3 > l4) {
-                this.cQr.n(sR2);
+   void f(Player var1, Player var2, qQ var3, sR var4, long var5) {
+      if (var4 != null) {
+         if (this.cQr.q(var4, var5) && !this.x(var1, var2, var3, var4, var5)) {
+            long var7 = this.t(var4);
+            long var9 = this.a(var3, var2);
+            if (var7 <= 0L || var5 - var7 > var9) {
+               this.cQr.n(var4);
             }
-        }
-        if (sR2.dbB != null && !this.z(player, player2, qQ2, sR2, l2)) {
-            this.cQr.o(sR2);
-        }
-        boolean bl3 = bl2 = sR2.daB || sR2.dbC || l2 < sR2.deh;
-        if (!bl2) {
-            return;
-        }
-        long l5 = Math.max(Math.max(sR2.cZu, sR2.cZv), sR2.ddx);
-        if (l5 > 0L && l2 - l5 < 180L) {
-            return;
-        }
-        if (!this.g(player, player2, qQ2, sR2, l2)) {
-            sR2.daB = false;
-            sR2.dbC = false;
-            sR2.deh = 0L;
-            this.cQr.o(sR2);
-            this.cQr.n(sR2);
-        }
-    }
+         }
 
-    boolean x(Player player, Player player2, qQ qQ2, sR sR2, long l2) {
-        if (!this.cQr.q(sR2, l2)) {
-            return false;
-        }
-        Block block = this.cQr.ak(sR2.ddw);
-        if (this.cQr.Iq().e(sR2, block, l2)) {
-            if (this.cQr.Iq().c(player2, sR2, block, l2)) {
-                return true;
+         if (var4.dbB != null && !this.z(var1, var2, var3, var4, var5)) {
+            this.cQr.o(var4);
+         }
+
+         boolean var11 = var4.daB || var4.dbC || var5 < var4.deh;
+         if (var11) {
+            long var8 = Math.max(Math.max(var4.cZu, var4.cZv), var4.ddx);
+            if (var8 <= 0L || var5 - var8 >= 180L) {
+               if (!this.g(var1, var2, var3, var4, var5)) {
+                  var4.daB = false;
+                  var4.dbC = false;
+                  var4.deh = 0L;
+                  this.cQr.o(var4);
+                  this.cQr.n(var4);
+               }
             }
-            Location location = block.getLocation().add(0.5, 1.0, 0.5);
-            rF rF2 = this.a(player, player2, location, block);
-            return this.cQr.a(block, player2, sR2, l2) && this.cQr.a(player, player2, block, sR2, l2) && rF2.Jh();
-        }
-        return this.b(player, player2, qQ2, sR2, l2, block);
-    }
+         }
+      }
+   }
 
-    boolean g(Player player, Player player2, qQ qQ2, sR sR2, long l2) {
-        if (this.cQr.IG() && sR2 != null && !this.t(sR2, l2) && !this.cQr.b(player, "safe-crystal-action", false)) {
-            sc sc2 = this.k(player, player2, sR2, l2);
-            return sc2 != null && sc2.Kt();
-        }
-        if (this.h(player, player2, qQ2, sR2, l2)) {
-            return true;
-        }
-        return this.i(player, player2, qQ2, sR2, l2);
-    }
-
-    /*
-     * Enabled force condition propagation
-     * Lifted jumps to return sites
-     */
-    boolean y(Player player, Player player2, qQ qQ2, sR sR2, long l2) {
-        if (sR2 == null) return false;
-        if (sR2.dbB == null) {
-            return false;
-        }
-        Entity entity = Bukkit.getEntity((UUID)sR2.dbB);
-        if (!(entity instanceof EnderCrystal)) return false;
-        EnderCrystal enderCrystal = (EnderCrystal)entity;
-        if (!Bukkit.isOwnedByCurrentRegion((Entity)entity)) return false;
-        if (!this.a(player, player2, qQ2, enderCrystal, sR2, l2)) return false;
-        return true;
-    }
-
-    boolean z(Player player, Player player2, qQ qQ2, sR sR2, long l2) {
-        EnderCrystal enderCrystal;
-        block9: {
-            block8: {
-                if (sR2 == null || sR2.dbB == null) {
-                    return false;
-                }
-                Entity entity = Bukkit.getEntity((UUID)sR2.dbB);
-                if (!(entity instanceof EnderCrystal)) break block8;
-                enderCrystal = (EnderCrystal)entity;
-                if (Bukkit.isOwnedByCurrentRegion((Entity)entity) && enderCrystal.isValid() && !enderCrystal.isDead()) break block9;
+   boolean x(Player var1, Player var2, qQ var3, sR var4, long var5) {
+      if (!this.cQr.q(var4, var5)) {
+         return false;
+      } else {
+         Block var7 = this.cQr.ak(var4.ddw);
+         if (this.cQr.Iq().e(var4, var7, var5)) {
+            if (this.cQr.Iq().c(var2, var4, var7, var5)) {
+               return true;
+            } else {
+               Location var8 = var7.getLocation().add(0.5, 1.0, 0.5);
+               rF var9 = this.a(var1, var2, var8, var7);
+               return this.cQr.a(var7, var2, var4, var5) && this.cQr.a(var1, var2, var7, var4, var5) && var9.Jh();
             }
-            this.cQr.o(sR2);
-            return false;
-        }
-        if (player == null || player2 == null || !player.getWorld().equals((Object)enderCrystal.getWorld()) || !player.getWorld().equals((Object)player2.getWorld())) {
-            return false;
-        }
-        Location location = enderCrystal.getLocation();
-        if (player.getEyeLocation().distance(location) > 4.5) {
-            return false;
-        }
-        if (!this.cQr.n(player.getEyeLocation(), location)) {
-            return false;
-        }
-        Block block = this.cQr.a(location, 0, -1, 0);
-        if (!this.cQr.a(player, player2, block, sR2, l2)) {
-            return false;
-        }
-        return this.a(player, player2, qQ2, enderCrystal, sR2, l2);
-    }
+         } else {
+            return this.b(var1, var2, var3, var4, var5, var7);
+         }
+      }
+   }
 
-    boolean h(Player player, Player player2, qQ qQ2, sR sR2, long l2) {
-        if (this.y(player, player2, qQ2, sR2, l2)) {
-            return true;
-        }
-        if (player == null || player2 == null || !player.getWorld().equals((Object)player2.getWorld())) {
-            return false;
-        }
-        for (EnderCrystal enderCrystal : this.cQr.a(player, 6.0)) {
-            if (!this.a(player, player2, qQ2, enderCrystal, sR2, l2)) continue;
-            return true;
-        }
-        return false;
-    }
+   boolean g(Player var1, Player var2, qQ var3, sR var4, long var5) {
+      if (this.cQr.IG() && var4 != null && !this.t(var4, var5) && !this.cQr.b(var1, "safe-crystal-action", false)) {
+         sc var7 = this.k(var1, var2, var4, var5);
+         return var7 != null && var7.Kt();
+      } else {
+         return this.h(var1, var2, var3, var4, var5) ? true : this.i(var1, var2, var3, var4, var5);
+      }
+   }
 
-    private boolean af(Player player, Player player2) {
-        int n2;
-        if (player == null || player2 == null || !player2.isOnGround()) {
-            return false;
-        }
-        int n3 = (int)Math.floor(player.getLocation().getY());
-        return Math.abs(n3 - (n2 = (int)Math.floor(player2.getLocation().getY()))) <= 1;
-    }
+   boolean y(Player var1, Player var2, qQ var3, sR var4, long var5) {
+      if (var4 != null && var4.dbB != null) {
+         Entity var7 = Bukkit.getEntity(var4.dbB);
+         return var7 instanceof EnderCrystal var8 && Bukkit.isOwnedByCurrentRegion(var7) && this.a(var1, var2, var3, var8, var4, var5);
+      } else {
+         return false;
+      }
+   }
 
-    private boolean l(Player player, Player player2, sR sR2, long l2) {
-        if (!this.af(player, player2)) {
+   boolean z(Player var1, Player var2, qQ var3, sR var4, long var5) {
+      if (var4 != null && var4.dbB != null) {
+         Entity var7 = Bukkit.getEntity(var4.dbB);
+         if (!(var7 instanceof EnderCrystal var8 && Bukkit.isOwnedByCurrentRegion(var7) && var8.isValid() && !var8.isDead())) {
+            this.cQr.o(var4);
             return false;
-        }
-        if (this.cQr.Iq().j(player2, sR2, l2)) {
-            return false;
-        }
-        return sR2 == null || l2 - sR2.dbW > 980L;
-    }
-
-    private boolean m(Player player, Player player2, sR sR2, long l2) {
-        return this.af(player, player2) && !this.cQr.Iq().j(player2, sR2, l2);
-    }
-
-    private boolean a(Player player, Player player2, sR sR2, long l2, Block block) {
-        return this.af(player, player2) && !this.cQr.b(player2, sR2, block, l2);
-    }
-
-    private boolean b(Player player, Player player2, sR sR2, long l2, Block block) {
-        return player != null && player2 != null && sR2 != null && block != null && this.cQr.aa(player, player2) && this.cQr.a(player, player2, block, sR2, l2);
-    }
-
-    boolean a(Player player, Player player2, qQ qQ2, EnderCrystal enderCrystal, sR sR2, long l2) {
-        double d2;
-        if (player == null || player2 == null || qQ2 == null || enderCrystal == null) {
-            return false;
-        }
-        if (!enderCrystal.isValid() || enderCrystal.isDead()) {
-            return false;
-        }
-        if (!player.getWorld().equals((Object)enderCrystal.getWorld()) || !player.getWorld().equals((Object)player2.getWorld())) {
-            return false;
-        }
-        Location location = enderCrystal.getLocation();
-        if (player.getEyeLocation().distance(location) > 4.5) {
-            return false;
-        }
-        if (!this.cQr.a(player, location, qQ2) && !this.cQr.aa(player, player2)) {
-            return false;
-        }
-        if (!this.cQr.n(player.getEyeLocation(), location)) {
-            return false;
-        }
-        Block block = this.cQr.a(location, 0, -1, 0);
-        if (!this.cQr.a(player, player2, block, sR2, l2)) {
-            return false;
-        }
-        rF rF2 = this.a(player, player2, location, block);
-        boolean bl2 = this.b(player, player2, sR2, l2, block);
-        double d3 = player2.getLocation().getY() - ((double)block.getY() + 1.0);
-        double d4 = d2 = bl2 ? Math.min(0.05, this.cQr.am(d3)) : 0.75;
-        if (rF2.Jr() < d2) {
-            return false;
-        }
-        if (this.a(player, player2, block, rF2)) {
-            return false;
-        }
-        return rF2.Jh();
-    }
-
-    boolean i(Player player, Player player2, qQ qQ2, sR sR2, long l2) {
-        sc sc2 = this.k(player, player2, qQ2, sR2, l2);
-        if (sc2.KB() == sd.PLACE_SAFE || sc2.KB() == sd.CREATE_OBSIDIAN_PRESSURE) {
-            return true;
-        }
-        if (this.a(sc2)) {
-            return false;
-        }
-        if (sc2.Kw()) {
-            return false;
-        }
-        if (this.cQq.a(player, player2, sR2, qQ2, l2)) {
-            return false;
-        }
-        if (this.cQr.Iw().am(player, player2, qQ2, sR2, l2) != null) {
-            return true;
-        }
-        double d2 = this.cQr.b(player, player2, qQ2);
-        if (this.cQr.q(sR2, l2)) {
-            Block block = this.cQr.ak(sR2.ddw);
-            if (this.b(player, player2, qQ2, sR2, l2, block)) {
-                return true;
+         } else if (var1 != null && var2 != null && var1.getWorld().equals(var8.getWorld()) && var1.getWorld().equals(var2.getWorld())) {
+            Location var9 = var8.getLocation();
+            if (var1.getEyeLocation().distance(var9) > 4.5) {
+               return false;
+            } else if (!this.cQr.n(var1.getEyeLocation(), var9)) {
+               return false;
+            } else {
+               Block var10 = this.cQr.a(var9, 0, -1, 0);
+               return !this.cQr.a(var1, var2, var10, var4, var5) ? false : this.a(var1, var2, var3, var8, var4, var5);
             }
-            this.cQr.n(sR2);
-        }
-        if (l2 < sR2.dbH && sR2.dbI != null) {
-            d2 = Math.max(d2, this.cQr.a(player, player2, qQ2, this.cQr.ak(sR2.dbI)));
-        }
-        if (this.cQr.i(qQ2) && this.cQr.d(sR2, qQ2, l2) && this.cQr.k(player, Material.OBSIDIAN) && !sR2.daH && !this.cQq.a(player, player2, sR2, qQ2, l2)) {
-            d2 = Math.max(d2, this.cQr.a(player, player2, qQ2));
-        }
-        return d2 > 1.5;
-    }
+         } else {
+            return false;
+         }
+      } else {
+         return false;
+      }
+   }
 
-    boolean ao(double d2) {
-        return Double.isFinite(d2) && d2 > -900.0;
-    }
-
-    boolean aa(Player player, Player player2, qQ qQ2, sR sR2, long l2) {
-        Block block;
-        sc sc2 = this.k(player, player2, qQ2, sR2, l2);
-        if (sc2.KB() == sd.PLACE_SAFE || sc2.KB() == sd.BREAK_SAFE || sc2.KB() == sd.CREATE_OBSIDIAN_PRESSURE) {
-            return true;
-        }
-        if (this.a(sc2)) {
-            return false;
-        }
-        if (sc2.Kw()) {
-            return false;
-        }
-        if (player == null || player2 == null || qQ2 == null || sR2 == null) {
-            return false;
-        }
-        if (!player.isValid() || player.isDead() || !player2.isValid() || player2.isDead()) {
-            return false;
-        }
-        if (!player.getWorld().equals((Object)player2.getWorld()) || !this.cQr.k(player, Material.END_CRYSTAL)) {
-            return false;
-        }
-        if (this.cQq.a(player, player2, sR2, qQ2, l2)) {
-            return false;
-        }
-        if (this.cQr.q(sR2, l2)) {
-            block = this.cQr.ak(sR2.ddw);
-            if (this.b(player, player2, qQ2, sR2, l2, block)) {
-                return true;
+   boolean h(Player var1, Player var2, qQ var3, sR var4, long var5) {
+      if (this.y(var1, var2, var3, var4, var5)) {
+         return true;
+      } else if (var1 != null && var2 != null && var1.getWorld().equals(var2.getWorld())) {
+         for (EnderCrystal var8 : this.cQr.a(var1, 6.0)) {
+            if (this.a(var1, var2, var3, var8, var4, var5)) {
+               return true;
             }
-            this.cQr.n(sR2);
-        }
-        if (l2 < sR2.dbH && sR2.dbI != null && this.ao(this.cQr.a(player, player2, qQ2, block = this.cQr.ak(sR2.dbI)))) {
-            return true;
-        }
-        if (this.ae(player, player2, qQ2, sR2, l2)) {
-            return true;
-        }
-        if (this.cQr.Iw().am(player, player2, qQ2, sR2, l2) != null) {
-            return true;
-        }
-        return this.ao(this.cQr.b(player, player2, qQ2));
-    }
+         }
 
-    boolean ab(Player player, Player player2, qQ qQ2, sR sR2, long l2) {
-        Object object;
-        if (player == null || player2 == null || qQ2 == null || sR2 == null) {
-            return false;
-        }
-        if (!player.isValid() || player.isDead() || !player2.isValid() || player2.isDead()) {
-            return false;
-        }
-        if (!player.getWorld().equals((Object)player2.getWorld())) {
-            return false;
-        }
-        if (this.x(player, player2, qQ2, sR2, l2)) {
-            return true;
-        }
-        if (l2 < sR2.dbH && sR2.dbI != null) {
-            return true;
-        }
-        if (sR2.dbB != null) {
-            object = Bukkit.getEntity((UUID)sR2.dbB);
-            if (object instanceof EnderCrystal) {
-                EnderCrystal enderCrystal = (EnderCrystal)object;
-                if (Bukkit.isOwnedByCurrentRegion((Entity)object) && enderCrystal.isValid() && !enderCrystal.isDead()) {
-                    return true;
-                }
+         return false;
+      } else {
+         return false;
+      }
+   }
+
+   private boolean af(Player var1, Player var2) {
+      if (var1 != null && var2 != null && var2.isOnGround()) {
+         int var3 = (int)Math.floor(var1.getLocation().getY());
+         int var4 = (int)Math.floor(var2.getLocation().getY());
+         return Math.abs(var3 - var4) <= 1;
+      } else {
+         return false;
+      }
+   }
+
+   private boolean l(Player var1, Player var2, sR var3, long var4) {
+      if (!this.af(var1, var2)) {
+         return false;
+      } else {
+         return this.cQr.Iq().j(var2, var3, var4) ? false : var3 == null || var4 - var3.dbW > 980L;
+      }
+   }
+
+   private boolean m(Player var1, Player var2, sR var3, long var4) {
+      return this.af(var1, var2) && !this.cQr.Iq().j(var2, var3, var4);
+   }
+
+   private boolean a(Player var1, Player var2, sR var3, long var4, Block var6) {
+      return this.af(var1, var2) && !this.cQr.b(var2, var3, var6, var4);
+   }
+
+   private boolean b(Player var1, Player var2, sR var3, long var4, Block var6) {
+      return var1 != null && var2 != null && var3 != null && var6 != null && this.cQr.aa(var1, var2) && this.cQr.a(var1, var2, var6, var3, var4);
+   }
+
+   boolean a(Player var1, Player var2, qQ var3, EnderCrystal var4, sR var5, long var6) {
+      if (var1 == null || var2 == null || var3 == null || var4 == null) {
+         return false;
+      } else if (var4.isValid() && !var4.isDead()) {
+         if (var1.getWorld().equals(var4.getWorld()) && var1.getWorld().equals(var2.getWorld())) {
+            Location var8 = var4.getLocation();
+            if (var1.getEyeLocation().distance(var8) > 4.5) {
+               return false;
+            } else if (!this.cQr.a(var1, var8, var3) && !this.cQr.aa(var1, var2)) {
+               return false;
+            } else if (!this.cQr.n(var1.getEyeLocation(), var8)) {
+               return false;
+            } else {
+               Block var9 = this.cQr.a(var8, 0, -1, 0);
+               if (!this.cQr.a(var1, var2, var9, var5, var6)) {
+                  return false;
+               } else {
+                  rF var10 = this.a(var1, var2, var8, var9);
+                  boolean var11 = this.b(var1, var2, var5, var6, var9);
+                  double var12 = var2.getLocation().getY() - (var9.getY() + 1.0);
+                  double var14 = var11 ? Math.min(0.05, this.cQr.am(var12)) : 0.75;
+                  if (var10.Jr() < var14) {
+                     return false;
+                  } else {
+                     return this.a(var1, var2, var9, var10) ? false : var10.Jh();
+                  }
+               }
             }
-            this.cQr.o(sR2);
-        }
-        if (this.ae(player, player2, qQ2, sR2, l2)) {
-            return true;
-        }
-        if (this.cQr.IG() && !this.t(sR2, l2) && !this.cQr.b(player, "crystal-spam-continuation", false)) {
-            object = this.k(player, player2, sR2, l2);
-            return object != null && ((sc)object).Kt();
-        }
-        if (this.h(player, player2, qQ2, sR2, l2)) {
-            return true;
-        }
-        return this.aa(player, player2, qQ2, sR2, l2);
-    }
+         } else {
+            return false;
+         }
+      } else {
+         return false;
+      }
+   }
 
-    boolean ac(Player player, Player player2, qQ qQ2, sR sR2, long l2) {
-        if (player == null || player2 == null || qQ2 == null || sR2 == null) {
-            return false;
-        }
-        if (this.cQq.HZ().r(sR2, l2)) {
-            return false;
-        }
-        if (sR2.daB || sR2.daJ || sR2.dbC || l2 < sR2.deh) {
-            return true;
-        }
-        if (l2 < sR2.daI) {
-            return true;
-        }
-        if (this.z(player, player2, qQ2, sR2, l2)) {
-            return true;
-        }
-        if (this.cQr.IG() && !this.t(sR2, l2) && !this.cQr.b(player, "live-crystal-spam", false)) {
-            sc sc2 = this.k(player, player2, sR2, l2);
-            return sc2 != null && sc2.Kt();
-        }
-        if (this.h(player, player2, qQ2, sR2, l2)) {
-            return true;
-        }
-        return this.aa(player, player2, qQ2, sR2, l2);
-    }
-
-    boolean m(Player player, Player player2, qQ qQ2, sR sR2, long l2) {
-        boolean bl2;
-        if (player == null || player2 == null || qQ2 == null || sR2 == null) {
-            return false;
-        }
-        if (!player.isValid() || player.isDead() || !player2.isValid() || player2.isDead()) {
-            return false;
-        }
-        if (!player.getWorld().equals((Object)player2.getWorld())) {
-            return false;
-        }
-        this.f(player, player2, qQ2, sR2, l2);
-        sc sc2 = this.k(player, player2, qQ2, sR2, l2);
-        if (this.a(sc2)) {
-            boolean bl3;
-            boolean bl4 = bl3 = sR2.daB || sR2.daJ || sR2.dbC || sR2.dbB != null || this.cQr.q(sR2, l2) || l2 < sR2.dbH && sR2.dbI != null;
-            if (bl3) {
-                this.cQr.a(sR2, player2, l2 + this.a(qQ2, player2));
-                return true;
+   boolean i(Player var1, Player var2, qQ var3, sR var4, long var5) {
+      sc var7 = this.k(var1, var2, var3, var4, var5);
+      if (var7.KB() == sd.PLACE_SAFE || var7.KB() == sd.CREATE_OBSIDIAN_PRESSURE) {
+         return true;
+      } else if (this.a(var7)) {
+         return false;
+      } else if (var7.Kw()) {
+         return false;
+      } else if (this.cQq.a(var1, var2, var4, var3, var5)) {
+         return false;
+      } else if (this.cQr.Iw().am(var1, var2, var3, var4, var5) != null) {
+         return true;
+      } else {
+         double var8 = this.cQr.b(var1, var2, var3);
+         if (this.cQr.q(var4, var5)) {
+            Block var10 = this.cQr.ak(var4.ddw);
+            if (this.b(var1, var2, var3, var4, var5, var10)) {
+               return true;
             }
-            this.cQr.r(sR2);
-            return false;
-        }
-        if (sc2.Kt()) {
-            this.cQr.a(sR2, player2, l2 + this.a(qQ2, player2));
-            return true;
-        }
-        if (sc2.Kw()) {
-            this.cQr.a(sR2, player2, l2 + this.a(qQ2, player2));
-            return true;
-        }
-        if (sR2.dbS || sR2.dbT) {
-            return true;
-        }
-        if (this.p(player, player2, qQ2, sR2, l2)) {
-            return true;
-        }
-        long l3 = this.a(qQ2, player2);
-        boolean bl5 = this.x(player, player2, qQ2, sR2, l2);
-        boolean bl6 = bl2 = sR2.daB || sR2.daJ || sR2.dbC || bl5 || l2 < sR2.dbH && sR2.dbI != null || this.z(player, player2, qQ2, sR2, l2);
-        if (bl2) {
-            this.cQr.a(sR2, player2, l2 + l3);
-            return true;
-        }
-        this.cQr.r(sR2);
-        return false;
-    }
 
-    boolean n(Player player, Player player2, qQ qQ2, sR sR2, long l2) {
-        return this.m(player, player2, qQ2, sR2, l2);
-    }
+            this.cQr.n(var4);
+         }
 
-    boolean o(Player player, Player player2, qQ qQ2, sR sR2, long l2) {
-        if (player == null || player2 == null || qQ2 == null || sR2 == null) {
-            return false;
-        }
-        if (!player.isValid() || player.isDead() || !player2.isValid() || player2.isDead()) {
-            return false;
-        }
-        if (!player.getWorld().equals((Object)player2.getWorld())) {
-            return false;
-        }
-        this.f(player, player2, qQ2, sR2, l2);
-        sc sc2 = this.k(player, player2, qQ2, sR2, l2);
-        if (sc2.Ku()) {
-            return true;
-        }
-        if (this.a(sc2)) {
-            return false;
-        }
-        Block block = this.ag(player, player2, qQ2, sR2, l2);
-        if (this.b(player, player2, qQ2, sR2, l2, block)) {
-            return true;
-        }
-        if (this.c(player, player2, qQ2, sR2, l2, block).Jl()) {
-            return true;
-        }
-        Block block2 = this.cQr.w1(player2);
-        return !this.b(block, block2) && (this.b(player, player2, qQ2, sR2, l2, block2) || this.c(player, player2, qQ2, sR2, l2, block2).Jl());
-    }
+         if (var5 < var4.dbH && var4.dbI != null) {
+            var8 = Math.max(var8, this.cQr.a(var1, var2, var3, this.cQr.ak(var4.dbI)));
+         }
 
-    boolean q(Player player, Player player2, qQ qQ2, sR sR2, long l2) {
-        if (this.n(player, player2, sR2, l2)) {
-            return sR2.ddc;
-        }
-        sc sc2 = this.k(player, player2, qQ2, sR2, l2);
-        boolean bl2 = sc2.Ku() || sc2.Kw() ? true : (this.a(sc2) ? false : this.o(player, player2, qQ2, sR2, l2) || this.m(player, player2, qQ2, sR2, l2));
-        this.c(player, player2, sR2, l2, bl2);
-        return bl2;
-    }
+         if (this.cQr.i(var3) && this.cQr.d(var4, var3, var5) && this.cQr.k(var1, Material.OBSIDIAN) && !var4.daH && !this.cQq.a(var1, var2, var4, var3, var5)) {
+            var8 = Math.max(var8, this.cQr.a(var1, var2, var3));
+         }
 
-    boolean r(Player player, Player player2, qQ qQ2, sR sR2, long l2) {
-        if (player == null || player2 == null || qQ2 == null || sR2 == null) {
-            return false;
-        }
-        if (!player.isValid() || player.isDead() || !player2.isValid() || player2.isDead()) {
-            return false;
-        }
-        if (!player.getWorld().equals((Object)player2.getWorld())) {
-            return false;
-        }
-        return this.k(player, player2, qQ2, sR2, l2).Kw();
-    }
+         return var8 > 1.5;
+      }
+   }
 
-    boolean p(Player player, Player player2, qQ qQ2, sR sR2, long l2) {
-        if (this.o(player, player2, sR2, l2)) {
-            return sR2.ddl;
-        }
-        if (this.cQr.IG() && sR2 != null && !sR2.dbS && !sR2.dbT && l2 > sR2.dci && sR2.dcf < 3 && !this.cQr.b(player, "anchor-melee-suppression", false)) {
-            this.d(player, player2, sR2, l2, false);
-            return false;
-        }
-        boolean bl2 = this.ad(player, player2, qQ2, sR2, l2);
-        this.d(player, player2, sR2, l2, bl2);
-        return bl2;
-    }
+   boolean ao(double var1) {
+      return Double.isFinite(var1) && var1 > -900.0;
+   }
 
-    private boolean ad(Player player, Player player2, qQ qQ2, sR sR2, long l2) {
-        boolean bl2;
-        boolean bl3;
-        boolean bl4;
-        if (!this.cQr.k(qQ2)) {
-            return false;
-        }
-        if (player == null || player2 == null || sR2 == null) {
-            return false;
-        }
-        if (!this.cQr.i(player.getWorld())) {
-            return false;
-        }
-        boolean bl5 = sR2.dcf >= 3 || l2 <= sR2.dci;
-        boolean bl6 = !this.cQr.i(qQ2);
-        boolean bl7 = bl4 = bl5 || bl6 || sR2.dbS || sR2.dbT || l2 < sR2.dbM || player2.getHealth() <= 10.0 || this.cQr.h(player.getLocation(), player2.getLocation()) <= 4.6;
-        if (!bl4) {
-            return false;
-        }
-        if (this.cQr.l(player, Material.RESPAWN_ANCHOR) <= 0 || this.cQr.l(player, Material.GLOWSTONE) <= 0) {
-            return false;
-        }
-        boolean bl8 = bl3 = bl5 || bl6 || this.cQr.h(player, player2, sR2, l2);
-        if (!bl3) {
-            return false;
-        }
-        boolean bl9 = this.cQr.a(qQ2, sR2, player2, l2, 180L);
-        if (!(bl9 || bl5 || bl6)) {
-            return false;
-        }
-        sb sb2 = this.cQr.b(player, player2, qQ2, sR2, l2);
-        if (sb2 == null) {
-            return false;
-        }
-        double d2 = this.cQr.a(player, player2, qQ2, sR2, l2);
-        boolean bl10 = bl2 = bl5 || this.cQr.a(sb2, d2, player, player2, qQ2, sR2, l2);
-        if (bl9 && bl2) {
-            return true;
-        }
-        if (bl6) {
-            return !this.e(player, player2, sR2, l2, bl9);
-        }
-        if (bl2 && d2 <= 1.5) {
-            return !this.e(player, player2, sR2, l2, bl9);
-        }
-        return false;
-    }
-
-    private boolean n(Player player, Player player2, sR sR2, long l2) {
-        return player != null && player2 != null && sR2 != null && sR2.ddd == l2 && player2.getUniqueId().equals(sR2.dde) && player.getLocation().getBlockX() == sR2.ddf && player.getLocation().getBlockY() == sR2.ddg && player.getLocation().getBlockZ() == sR2.ddh && player2.getLocation().getBlockX() == sR2.ddi && player2.getLocation().getBlockY() == sR2.ddj && player2.getLocation().getBlockZ() == sR2.ddk;
-    }
-
-    private void c(Player player, Player player2, sR sR2, long l2, boolean bl2) {
-        if (player == null || player2 == null || sR2 == null) {
-            return;
-        }
-        sR2.ddc = bl2;
-        sR2.ddd = l2;
-        sR2.dde = player2.getUniqueId();
-        sR2.ddf = player.getLocation().getBlockX();
-        sR2.ddg = player.getLocation().getBlockY();
-        sR2.ddh = player.getLocation().getBlockZ();
-        sR2.ddi = player2.getLocation().getBlockX();
-        sR2.ddj = player2.getLocation().getBlockY();
-        sR2.ddk = player2.getLocation().getBlockZ();
-    }
-
-    private boolean o(Player player, Player player2, sR sR2, long l2) {
-        return player != null && player2 != null && sR2 != null && sR2.ddm == l2 && player2.getUniqueId().equals(sR2.ddn) && player.getLocation().getBlockX() == sR2.ddo && player.getLocation().getBlockY() == sR2.ddp && player.getLocation().getBlockZ() == sR2.ddq && player2.getLocation().getBlockX() == sR2.ddr && player2.getLocation().getBlockY() == sR2.dds && player2.getLocation().getBlockZ() == sR2.ddt;
-    }
-
-    private void d(Player player, Player player2, sR sR2, long l2, boolean bl2) {
-        if (player == null || player2 == null || sR2 == null) {
-            return;
-        }
-        sR2.ddl = bl2;
-        sR2.ddm = l2;
-        sR2.ddn = player2.getUniqueId();
-        sR2.ddo = player.getLocation().getBlockX();
-        sR2.ddp = player.getLocation().getBlockY();
-        sR2.ddq = player.getLocation().getBlockZ();
-        sR2.ddr = player2.getLocation().getBlockX();
-        sR2.dds = player2.getLocation().getBlockY();
-        sR2.ddt = player2.getLocation().getBlockZ();
-    }
-
-    boolean e(Player player, Player player2, sR sR2, long l2, boolean bl2) {
-        if (bl2) {
-            return false;
-        }
-        if (player == null || player2 == null || sR2 == null) {
-            return false;
-        }
-        if (player.getLocation().distance(player2.getLocation()) > 3.25) {
-            return false;
-        }
-        if (!this.cQr.o(player.getEyeLocation(), player2.getEyeLocation())) {
-            return false;
-        }
-        if (l2 - sR2.cZB < 500L) {
-            return false;
-        }
-        if (l2 < sR2.dce) {
-            return true;
-        }
-        if (l2 - sR2.dcd < 350L) {
-            return false;
-        }
-        sR2.dcd = l2;
-        if (this.cQq.Ib().nextInt(100) < 45) {
-            sR2.dce = l2 + 240L;
-            return true;
-        }
-        return false;
-    }
-
-    private long t(sR sR2) {
-        return Math.max(Math.max(Math.max(sR2.cZu, sR2.cZv), Math.max(sR2.cZy, sR2.ddx)), Math.max(sR2.dbK, sR2.dbW));
-    }
-
-    private boolean ae(Player player, Player player2, qQ qQ2, sR sR2, long l2) {
-        if (player == null || player2 == null || qQ2 == null || sR2 == null) {
-            return false;
-        }
-        if (this.l(player, player2, sR2, l2)) {
-            return false;
-        }
-        Block block = this.cQr.w1(player2);
-        if (block == null || !this.n(player2, block)) {
-            return false;
-        }
-        if (this.cQr.k(player, Material.END_CRYSTAL) && this.cQr.z(player, player2) != null) {
-            return true;
-        }
-        return this.af(player, player2, qQ2, sR2, l2);
-    }
-
-    private boolean af(Player player, Player player2, qQ qQ2, sR sR2, long l2) {
-        if (player == null || player2 == null || qQ2 == null || sR2 == null) {
-            return false;
-        }
-        if (this.m(player, player2, sR2, l2)) {
-            return false;
-        }
-        if (!(this.cQr.i(qQ2) && this.cQr.d(sR2, qQ2, l2) && !sR2.daH && this.cQr.k(player, Material.END_CRYSTAL) && this.cQr.k(player, Material.OBSIDIAN))) {
-            return false;
-        }
-        return this.cQr.e(player, player2, qQ2, sR2, l2) != null;
-    }
-
-    private Block ag(Player player, Player player2, qQ qQ2, sR sR2, long l2) {
-        Block block;
-        EnderCrystal enderCrystal;
-        Entity entity;
-        sc sc2 = this.k(player, player2, qQ2, sR2, l2);
-        if (sc.aj(sc2.KE())) {
-            return sc2.KE();
-        }
-        if (this.cQr.q(sR2, l2) && sR2.ddw != null) {
-            entity = this.cQr.ak(sR2.ddw);
-            if (this.af((Block)entity) && this.b(player, player2, qQ2, sR2, l2, (Block)entity)) {
-                return entity;
+   boolean aa(Player var1, Player var2, qQ var3, sR var4, long var5) {
+      sc var7 = this.k(var1, var2, var3, var4, var5);
+      if (var7.KB() == sd.PLACE_SAFE || var7.KB() == sd.BREAK_SAFE || var7.KB() == sd.CREATE_OBSIDIAN_PRESSURE) {
+         return true;
+      } else if (this.a(var7)) {
+         return false;
+      } else if (var7.Kw()) {
+         return false;
+      } else if (var1 == null || var2 == null || var3 == null || var4 == null) {
+         return false;
+      } else if (!var1.isValid() || var1.isDead() || !var2.isValid() || var2.isDead()) {
+         return false;
+      } else if (!var1.getWorld().equals(var2.getWorld()) || !this.cQr.k(var1, Material.END_CRYSTAL)) {
+         return false;
+      } else if (this.cQq.a(var1, var2, var4, var3, var5)) {
+         return false;
+      } else {
+         if (this.cQr.q(var4, var5)) {
+            Block var8 = this.cQr.ak(var4.ddw);
+            if (this.b(var1, var2, var3, var4, var5, var8)) {
+               return true;
             }
-            this.cQr.n(sR2);
-        }
-        if (sR2.dbB != null) {
-            entity = Bukkit.getEntity((UUID)sR2.dbB);
-            if (entity instanceof EnderCrystal) {
-                enderCrystal = (EnderCrystal)entity;
-                if (Bukkit.isOwnedByCurrentRegion((Entity)entity) && enderCrystal.isValid() && !enderCrystal.isDead()) {
-                    return this.cQr.a(enderCrystal.getLocation(), 0, -1, 0);
-                }
+
+            this.cQr.n(var4);
+         }
+
+         if (var5 < var4.dbH && var4.dbI != null) {
+            Block var9 = this.cQr.ak(var4.dbI);
+            if (this.ao(this.cQr.a(var1, var2, var3, var9))) {
+               return true;
             }
-            this.cQr.o(sR2);
-        }
-        if (sc.aj((Block)(entity = this.cQr.w1(player2)))) {
-            return entity;
-        }
-        enderCrystal = this.cQr.Iw().ao(player, player2, qQ2, sR2, l2);
-        if (enderCrystal != null) {
-            return enderCrystal;
-        }
-        Block block2 = this.cQr.Iw().am(player, player2, qQ2, sR2, l2);
-        if (block2 != null) {
-            return block2;
-        }
-        if (l2 < sR2.dbH && sR2.dbI != null && this.b(player, player2, qQ2, sR2, l2, block = this.cQr.ak(sR2.dbI))) {
-            return block;
-        }
-        return null;
-    }
+         }
 
-    private boolean b(Player player, Player player2, qQ qQ2, sR sR2, long l2, Block block) {
-        if (block == null || !this.n(player2, block)) {
-            return false;
-        }
-        if (this.a(player, player2, sR2, l2, block)) {
-            return false;
-        }
-        if (this.e(player, player2, qQ2, sR2, l2, block)) {
+         if (this.ae(var1, var2, var3, var4, var5)) {
             return true;
-        }
-        if (this.d(player, player2, qQ2, sR2, l2, block)) {
-            return true;
-        }
-        if (this.c(player, player2, qQ2, sR2, l2, block).Jl()) {
-            return true;
-        }
-        Block block2 = this.cQr.w1(player2);
-        return this.b(block, block2) && this.ae(player, player2, qQ2, sR2, l2);
-    }
+         } else {
+            return this.cQr.Iw().am(var1, var2, var3, var4, var5) != null ? true : this.ao(this.cQr.b(var1, var2, var3));
+         }
+      }
+   }
 
-    private rC c(Player player, Player player2, qQ qQ2, sR sR2, long l2, Block block) {
-        if (player == null || player2 == null || qQ2 == null || sR2 == null) {
-            return rC.dW("MISSING_CONTEXT");
-        }
-        if (block == null) {
-            return rC.dW("NO_BASE");
-        }
-        if (!this.n(player2, block)) {
-            return rC.dW("TARGET_NOT_ABOVE_BASE_PLANE");
-        }
-        if (!this.cQr.k(player, Material.END_CRYSTAL)) {
-            return rC.dW("NO_END_CRYSTAL");
-        }
-        if (!this.cQr.a(block, player2, sR2, l2)) {
-            return rC.dW("NO_PLACEMENT_SPACE");
-        }
-        Location location = block.getLocation().add(0.5, 1.0, 0.5);
-        double d2 = player.getEyeLocation().distance(location);
-        if (d2 > 4.5 || d2 < 0.8) {
+   boolean ab(Player var1, Player var2, qQ var3, sR var4, long var5) {
+      if (var1 == null || var2 == null || var3 == null || var4 == null) {
+         return false;
+      } else if (var1.isValid() && !var1.isDead() && var2.isValid() && !var2.isDead()) {
+         if (!var1.getWorld().equals(var2.getWorld())) {
+            return false;
+         } else if (this.x(var1, var2, var3, var4, var5)) {
+            return true;
+         } else if (var5 < var4.dbH && var4.dbI != null) {
+            return true;
+         } else {
+            if (var4.dbB != null) {
+               Entity var7 = Bukkit.getEntity(var4.dbB);
+               if (var7 instanceof EnderCrystal var8 && Bukkit.isOwnedByCurrentRegion(var7) && var8.isValid() && !var8.isDead()) {
+                  return true;
+               }
+
+               this.cQr.o(var4);
+            }
+
+            if (this.ae(var1, var2, var3, var4, var5)) {
+               return true;
+            } else if (this.cQr.IG() && !this.t(var4, var5) && !this.cQr.b(var1, "crystal-spam-continuation", false)) {
+               sc var9 = this.k(var1, var2, var4, var5);
+               return var9 != null && var9.Kt();
+            } else {
+               return this.h(var1, var2, var3, var4, var5) ? true : this.aa(var1, var2, var3, var4, var5);
+            }
+         }
+      } else {
+         return false;
+      }
+   }
+
+   boolean ac(Player var1, Player var2, qQ var3, sR var4, long var5) {
+      if (var1 != null && var2 != null && var3 != null && var4 != null) {
+         if (this.cQq.HZ().r(var4, var5)) {
+            return false;
+         } else if (var4.daB || var4.daJ || var4.dbC || var5 < var4.deh) {
+            return true;
+         } else if (var5 < var4.daI) {
+            return true;
+         } else if (this.z(var1, var2, var3, var4, var5)) {
+            return true;
+         } else if (this.cQr.IG() && !this.t(var4, var5) && !this.cQr.b(var1, "live-crystal-spam", false)) {
+            sc var7 = this.k(var1, var2, var4, var5);
+            return var7 != null && var7.Kt();
+         } else {
+            return this.h(var1, var2, var3, var4, var5) ? true : this.aa(var1, var2, var3, var4, var5);
+         }
+      } else {
+         return false;
+      }
+   }
+
+   boolean m(Player var1, Player var2, qQ var3, sR var4, long var5) {
+      if (var1 == null || var2 == null || var3 == null || var4 == null) {
+         return false;
+      } else if (var1.isValid() && !var1.isDead() && var2.isValid() && !var2.isDead()) {
+         if (!var1.getWorld().equals(var2.getWorld())) {
+            return false;
+         } else {
+            this.f(var1, var2, var3, var4, var5);
+            sc var7 = this.k(var1, var2, var3, var4, var5);
+            if (this.a(var7)) {
+               boolean var12 = var4.daB || var4.daJ || var4.dbC || var4.dbB != null || this.cQr.q(var4, var5) || var5 < var4.dbH && var4.dbI != null;
+               if (var12) {
+                  this.cQr.a(var4, var2, var5 + this.a(var3, var2));
+                  return true;
+               } else {
+                  this.cQr.r(var4);
+                  return false;
+               }
+            } else if (var7.Kt()) {
+               this.cQr.a(var4, var2, var5 + this.a(var3, var2));
+               return true;
+            } else if (var7.Kw()) {
+               this.cQr.a(var4, var2, var5 + this.a(var3, var2));
+               return true;
+            } else if (var4.dbS || var4.dbT) {
+               return true;
+            } else if (this.p(var1, var2, var3, var4, var5)) {
+               return true;
+            } else {
+               long var8 = this.a(var3, var2);
+               boolean var10 = this.x(var1, var2, var3, var4, var5);
+               boolean var11 = var4.daB || var4.daJ || var4.dbC || var10 || var5 < var4.dbH && var4.dbI != null || this.z(var1, var2, var3, var4, var5);
+               if (var11) {
+                  this.cQr.a(var4, var2, var5 + var8);
+                  return true;
+               } else {
+                  this.cQr.r(var4);
+                  return false;
+               }
+            }
+         }
+      } else {
+         return false;
+      }
+   }
+
+   boolean n(Player var1, Player var2, qQ var3, sR var4, long var5) {
+      return this.m(var1, var2, var3, var4, var5);
+   }
+
+   boolean o(Player var1, Player var2, qQ var3, sR var4, long var5) {
+      if (var1 == null || var2 == null || var3 == null || var4 == null) {
+         return false;
+      } else if (var1.isValid() && !var1.isDead() && var2.isValid() && !var2.isDead()) {
+         if (!var1.getWorld().equals(var2.getWorld())) {
+            return false;
+         } else {
+            this.f(var1, var2, var3, var4, var5);
+            sc var7 = this.k(var1, var2, var3, var4, var5);
+            if (var7.Ku()) {
+               return true;
+            } else if (this.a(var7)) {
+               return false;
+            } else {
+               Block var8 = this.ag(var1, var2, var3, var4, var5);
+               if (this.b(var1, var2, var3, var4, var5, var8)) {
+                  return true;
+               } else if (this.c(var1, var2, var3, var4, var5, var8).Jl()) {
+                  return true;
+               } else {
+                  Block var9 = this.cQr.w1(var2);
+                  return !this.b(var8, var9) && (this.b(var1, var2, var3, var4, var5, var9) || this.c(var1, var2, var3, var4, var5, var9).Jl());
+               }
+            }
+         }
+      } else {
+         return false;
+      }
+   }
+
+   boolean q(Player var1, Player var2, qQ var3, sR var4, long var5) {
+      if (this.n(var1, var2, var4, var5)) {
+         return var4.ddc;
+      } else {
+         sc var8 = this.k(var1, var2, var3, var4, var5);
+         boolean var7;
+         if (var8.Ku() || var8.Kw()) {
+            var7 = true;
+         } else if (this.a(var8)) {
+            var7 = false;
+         } else {
+            var7 = this.o(var1, var2, var3, var4, var5) || this.m(var1, var2, var3, var4, var5);
+         }
+
+         this.c(var1, var2, var4, var5, var7);
+         return var7;
+      }
+   }
+
+   boolean r(Player var1, Player var2, qQ var3, sR var4, long var5) {
+      if (var1 == null || var2 == null || var3 == null || var4 == null) {
+         return false;
+      } else if (var1.isValid() && !var1.isDead() && var2.isValid() && !var2.isDead()) {
+         return !var1.getWorld().equals(var2.getWorld()) ? false : this.k(var1, var2, var3, var4, var5).Kw();
+      } else {
+         return false;
+      }
+   }
+
+   boolean p(Player var1, Player var2, qQ var3, sR var4, long var5) {
+      if (this.o(var1, var2, var4, var5)) {
+         return var4.ddl;
+      } else if (this.cQr.IG()
+         && var4 != null
+         && !var4.dbS
+         && !var4.dbT
+         && var5 > var4.dci
+         && var4.dcf < 3
+         && !this.cQr.b(var1, "anchor-melee-suppression", false)) {
+         this.d(var1, var2, var4, var5, false);
+         return false;
+      } else {
+         boolean var7 = this.ad(var1, var2, var3, var4, var5);
+         this.d(var1, var2, var4, var5, var7);
+         return var7;
+      }
+   }
+
+   private boolean ad(Player var1, Player var2, qQ var3, sR var4, long var5) {
+      if (!this.cQr.k(var3)) {
+         return false;
+      } else if (var1 != null && var2 != null && var4 != null) {
+         if (!this.cQr.i(var1.getWorld())) {
+            return false;
+         } else {
+            boolean var7 = var4.dcf >= 3 || var5 <= var4.dci;
+            boolean var8 = !this.cQr.i(var3);
+            boolean var9 = var7
+               || var8
+               || var4.dbS
+               || var4.dbT
+               || var5 < var4.dbM
+               || var2.getHealth() <= 10.0
+               || this.cQr.h(var1.getLocation(), var2.getLocation()) <= 4.6;
+            if (!var9) {
+               return false;
+            } else if (this.cQr.l(var1, Material.RESPAWN_ANCHOR) > 0 && this.cQr.l(var1, Material.GLOWSTONE) > 0) {
+               boolean var10 = var7 || var8 || this.cQr.h(var1, var2, var4, var5);
+               if (!var10) {
+                  return false;
+               } else {
+                  boolean var11 = this.cQr.a(var3, var4, var2, var5, 180L);
+                  if (!var11 && !var7 && !var8) {
+                     return false;
+                  } else {
+                     sb var12 = this.cQr.b(var1, var2, var3, var4, var5);
+                     if (var12 == null) {
+                        return false;
+                     } else {
+                        double var13 = this.cQr.a(var1, var2, var3, var4, var5);
+                        boolean var15 = var7 || this.cQr.a(var12, var13, var1, var2, var3, var4, var5);
+                        if (var11 && var15) {
+                           return true;
+                        } else if (var8) {
+                           return !this.e(var1, var2, var4, var5, var11);
+                        } else {
+                           return var15 && var13 <= 1.5 ? !this.e(var1, var2, var4, var5, var11) : false;
+                        }
+                     }
+                  }
+               }
+            } else {
+               return false;
+            }
+         }
+      } else {
+         return false;
+      }
+   }
+
+   private boolean n(Player var1, Player var2, sR var3, long var4) {
+      return var1 != null
+         && var2 != null
+         && var3 != null
+         && var3.ddd == var4
+         && var2.getUniqueId().equals(var3.dde)
+         && var1.getLocation().getBlockX() == var3.ddf
+         && var1.getLocation().getBlockY() == var3.ddg
+         && var1.getLocation().getBlockZ() == var3.ddh
+         && var2.getLocation().getBlockX() == var3.ddi
+         && var2.getLocation().getBlockY() == var3.ddj
+         && var2.getLocation().getBlockZ() == var3.ddk;
+   }
+
+   private void c(Player var1, Player var2, sR var3, long var4, boolean var6) {
+      if (var1 != null && var2 != null && var3 != null) {
+         var3.ddc = var6;
+         var3.ddd = var4;
+         var3.dde = var2.getUniqueId();
+         var3.ddf = var1.getLocation().getBlockX();
+         var3.ddg = var1.getLocation().getBlockY();
+         var3.ddh = var1.getLocation().getBlockZ();
+         var3.ddi = var2.getLocation().getBlockX();
+         var3.ddj = var2.getLocation().getBlockY();
+         var3.ddk = var2.getLocation().getBlockZ();
+      }
+   }
+
+   private boolean o(Player var1, Player var2, sR var3, long var4) {
+      return var1 != null
+         && var2 != null
+         && var3 != null
+         && var3.ddm == var4
+         && var2.getUniqueId().equals(var3.ddn)
+         && var1.getLocation().getBlockX() == var3.ddo
+         && var1.getLocation().getBlockY() == var3.ddp
+         && var1.getLocation().getBlockZ() == var3.ddq
+         && var2.getLocation().getBlockX() == var3.ddr
+         && var2.getLocation().getBlockY() == var3.dds
+         && var2.getLocation().getBlockZ() == var3.ddt;
+   }
+
+   private void d(Player var1, Player var2, sR var3, long var4, boolean var6) {
+      if (var1 != null && var2 != null && var3 != null) {
+         var3.ddl = var6;
+         var3.ddm = var4;
+         var3.ddn = var2.getUniqueId();
+         var3.ddo = var1.getLocation().getBlockX();
+         var3.ddp = var1.getLocation().getBlockY();
+         var3.ddq = var1.getLocation().getBlockZ();
+         var3.ddr = var2.getLocation().getBlockX();
+         var3.dds = var2.getLocation().getBlockY();
+         var3.ddt = var2.getLocation().getBlockZ();
+      }
+   }
+
+   boolean e(Player var1, Player var2, sR var3, long var4, boolean var6) {
+      if (var6) {
+         return false;
+      } else if (var1 != null && var2 != null && var3 != null) {
+         if (var1.getLocation().distance(var2.getLocation()) > 3.25) {
+            return false;
+         } else if (!this.cQr.o(var1.getEyeLocation(), var2.getEyeLocation())) {
+            return false;
+         } else if (var4 - var3.cZB < 500L) {
+            return false;
+         } else if (var4 < var3.dce) {
+            return true;
+         } else if (var4 - var3.dcd < 350L) {
+            return false;
+         } else {
+            var3.dcd = var4;
+            if (this.cQq.Ib().nextInt(100) < 45) {
+               var3.dce = var4 + 240L;
+               return true;
+            } else {
+               return false;
+            }
+         }
+      } else {
+         return false;
+      }
+   }
+
+   private long t(sR var1) {
+      return Math.max(Math.max(Math.max(var1.cZu, var1.cZv), Math.max(var1.cZy, var1.ddx)), Math.max(var1.dbK, var1.dbW));
+   }
+
+   private boolean ae(Player var1, Player var2, qQ var3, sR var4, long var5) {
+      if (var1 == null || var2 == null || var3 == null || var4 == null) {
+         return false;
+      } else if (this.l(var1, var2, var4, var5)) {
+         return false;
+      } else {
+         Block var7 = this.cQr.w1(var2);
+         if (var7 == null || !this.n(var2, var7)) {
+            return false;
+         } else {
+            return this.cQr.k(var1, Material.END_CRYSTAL) && this.cQr.z(var1, var2) != null ? true : this.af(var1, var2, var3, var4, var5);
+         }
+      }
+   }
+
+   private boolean af(Player var1, Player var2, qQ var3, sR var4, long var5) {
+      if (var1 == null || var2 == null || var3 == null || var4 == null) {
+         return false;
+      } else if (this.m(var1, var2, var4, var5)) {
+         return false;
+      } else {
+         return this.cQr.i(var3) && this.cQr.d(var4, var3, var5) && !var4.daH && this.cQr.k(var1, Material.END_CRYSTAL) && this.cQr.k(var1, Material.OBSIDIAN)
+            ? this.cQr.e(var1, var2, var3, var4, var5) != null
+            : false;
+      }
+   }
+
+   private Block ag(Player var1, Player var2, qQ var3, sR var4, long var5) {
+      sc var7 = this.k(var1, var2, var3, var4, var5);
+      if (sc.aj(var7.KE())) {
+         return var7.KE();
+      } else {
+         if (this.cQr.q(var4, var5) && var4.ddw != null) {
+            Block var8 = this.cQr.ak(var4.ddw);
+            if (this.af(var8) && this.b(var1, var2, var3, var4, var5, var8)) {
+               return var8;
+            }
+
+            this.cQr.n(var4);
+         }
+
+         if (var4.dbB != null) {
+            Entity var12 = Bukkit.getEntity(var4.dbB);
+            if (var12 instanceof EnderCrystal var9 && Bukkit.isOwnedByCurrentRegion(var12) && var9.isValid() && !var9.isDead()) {
+               return this.cQr.a(var9.getLocation(), 0, -1, 0);
+            }
+
+            this.cQr.o(var4);
+         }
+
+         Block var13 = this.cQr.w1(var2);
+         if (sc.aj(var13)) {
+            return var13;
+         } else {
+            Block var14 = this.cQr.Iw().ao(var1, var2, var3, var4, var5);
+            if (var14 != null) {
+               return var14;
+            } else {
+               Block var10 = this.cQr.Iw().am(var1, var2, var3, var4, var5);
+               if (var10 != null) {
+                  return var10;
+               } else {
+                  if (var5 < var4.dbH && var4.dbI != null) {
+                     Block var11 = this.cQr.ak(var4.dbI);
+                     if (this.b(var1, var2, var3, var4, var5, var11)) {
+                        return var11;
+                     }
+                  }
+
+                  return null;
+               }
+            }
+         }
+      }
+   }
+
+   private boolean b(Player var1, Player var2, qQ var3, sR var4, long var5, Block var7) {
+      if (var7 == null || !this.n(var2, var7)) {
+         return false;
+      } else if (this.a(var1, var2, var4, var5, var7)) {
+         return false;
+      } else if (this.e(var1, var2, var3, var4, var5, var7)) {
+         return true;
+      } else if (this.d(var1, var2, var3, var4, var5, var7)) {
+         return true;
+      } else if (this.c(var1, var2, var3, var4, var5, var7).Jl()) {
+         return true;
+      } else {
+         Block var8 = this.cQr.w1(var2);
+         return this.b(var7, var8) && this.ae(var1, var2, var3, var4, var5);
+      }
+   }
+
+   private rC c(Player var1, Player var2, qQ var3, sR var4, long var5, Block var7) {
+      if (var1 == null || var2 == null || var3 == null || var4 == null) {
+         return rC.dW("MISSING_CONTEXT");
+      } else if (var7 == null) {
+         return rC.dW("NO_BASE");
+      } else if (!this.n(var2, var7)) {
+         return rC.dW("TARGET_NOT_ABOVE_BASE_PLANE");
+      } else if (!this.cQr.k(var1, Material.END_CRYSTAL)) {
+         return rC.dW("NO_END_CRYSTAL");
+      } else if (!this.cQr.a(var7, var2, var4, var5)) {
+         return rC.dW("NO_PLACEMENT_SPACE");
+      } else {
+         Location var8 = var7.getLocation().add(0.5, 1.0, 0.5);
+         double var9 = var1.getEyeLocation().distance(var8);
+         if (!(var9 > 4.5) && !(var9 < 0.8)) {
+            if (!this.cQr.n(var1.getEyeLocation(), var8)) {
+               return rC.dW("LOS_FAIL");
+            } else if (!this.cQr.a(var1, var8, var3)) {
+               return rC.dW("FOV_FAIL");
+            } else if (!this.cQr.a(var1, var2, var7, var4, var5)) {
+               return rC.dW("VERTICAL_INVALID");
+            } else {
+               rF var11 = this.a(var1, var2, var8, var7);
+               if (var11.Jh()) {
+                  return rC.dW("PLACEMENT_SAFE");
+               } else if (!this.a(var2, var7, var11)) {
+                  return rC.dW("LOW_VALUE_UNSAFE_CANDIDATE");
+               } else {
+                  return !this.c(var11)
+                     ? rC.dW("NON_SELF_DAMAGE_REJECTION")
+                     : rC.a(
+                        "TARGET_BASE_PRESSURE_UNSAFE_SELF_RECOVERY:"
+                           + var11.Jm()
+                           + ":"
+                           + var11.Jn()
+                           + " enemy="
+                           + this.ap(var11.Jr())
+                           + " self="
+                           + this.ap(var11.Js()),
+                        var7
+                     );
+               }
+            }
+         } else {
             return rC.dW("OUT_OF_REACH");
-        }
-        if (!this.cQr.n(player.getEyeLocation(), location)) {
-            return rC.dW("LOS_FAIL");
-        }
-        if (!this.cQr.a(player, location, qQ2)) {
-            return rC.dW("FOV_FAIL");
-        }
-        if (!this.cQr.a(player, player2, block, sR2, l2)) {
-            return rC.dW("VERTICAL_INVALID");
-        }
-        rF rF2 = this.a(player, player2, location, block);
-        if (rF2.Jh()) {
-            return rC.dW("PLACEMENT_SAFE");
-        }
-        if (!this.a(player2, block, rF2)) {
-            return rC.dW("LOW_VALUE_UNSAFE_CANDIDATE");
-        }
-        if (!this.c(rF2)) {
-            return rC.dW("NON_SELF_DAMAGE_REJECTION");
-        }
-        return rC.a("TARGET_BASE_PRESSURE_UNSAFE_SELF_RECOVERY:" + rF2.Jm() + ":" + rF2.Jn() + " enemy=" + this.ap(rF2.Jr()) + " self=" + this.ap(rF2.Js()), block);
-    }
+         }
+      }
+   }
 
-    private boolean a(qQ qQ2, Player player, Block block, rF rF2) {
-        if (qQ2 == null || player == null || rF2 == null || !sc.aj(block)) {
-            return false;
-        }
-        if (!this.n(player, block)) {
-            return false;
-        }
-        if (!this.a(player, block, rF2)) {
-            return false;
-        }
-        return this.a(rF2);
-    }
+   private boolean a(qQ var1, Player var2, Block var3, rF var4) {
+      if (var1 == null || var2 == null || var4 == null || !sc.aj(var3)) {
+         return false;
+      } else if (!this.n(var2, var3)) {
+         return false;
+      } else {
+         return !this.a(var2, var3, var4) ? false : this.a(var4);
+      }
+   }
 
-    private boolean a(Player player, Player player2, Block block, rF rF2) {
-        boolean bl2;
-        boolean bl3;
-        if (player == null || player2 == null || block == null || rF2 == null) {
+   private boolean a(Player var1, Player var2, Block var3, rF var4) {
+      if (var1 != null && var2 != null && var3 != null && var4 != null) {
+         Location var5 = var3.getLocation().add(0.5, 1.0, 0.5);
+         boolean var6 = this.b(var1, var2, var5, var3, var4.Js(), var4.Jr());
+         if (this.c(var1, var5, var3) && !var6) {
             return true;
-        }
-        Location location = block.getLocation().add(0.5, 1.0, 0.5);
-        boolean bl4 = this.b(player, player2, location, block, rF2.Js(), rF2.Jr());
-        if (this.c(player, location, block) && !bl4) {
-            return true;
-        }
-        double d2 = this.cQr.h(player.getLocation(), location);
-        double d3 = Math.abs(player.getLocation().getY() - location.getY());
-        boolean bl5 = bl3 = d2 < 1.15 && d3 < 2.1;
-        if (this.j(player, block) && rF2.Js() > 0.35) {
-            return true;
-        }
-        if (bl4 && rF2.Jx()) {
-            return false;
-        }
-        if (bl3 && rF2.Js() > 0.65) {
-            return true;
-        }
-        boolean bl6 = bl2 = this.cQr.aa(player, player2) && this.cQr.f(player, player2, block);
-        if (bl2 && rF2.Jh()) {
-            return false;
-        }
-        if (rF2.Jr() < 0.75 && rF2.Js() > 0.35) {
-            return true;
-        }
-        return rF2.Jr() < player2.getHealth() && rF2.Js() > Math.max(1.25, rF2.Jr() * 1.35);
-    }
-
-    private boolean a(rF rF2) {
-        if (rF2 == null || rF2.Jh() || rF2.Jx()) {
-            return false;
-        }
-        if (!this.dU(rF2.Jy())) {
-            return false;
-        }
-        return rF2.Jz() || "LETHAL_BUFFER".equals(rF2.JA());
-    }
-
-    private boolean dU(String string) {
-        return "EFFECTIVE_HEALTH_BUFFER".equals(string) || "HIGH_SELF_DAMAGE_RATIO".equals(string);
-    }
-
-    private double b(rF rF2) {
-        return rF2.xn() + rF2.Jt() - rF2.Js();
-    }
-
-    private boolean a(Player player, Block block, rF rF2) {
-        if (player == null || block == null || rF2 == null) {
-            return false;
-        }
-        double d2 = player.getLocation().getY() - ((double)block.getY() + 1.0);
-        double d3 = Math.max(4.0, this.cQq.HZ().am(d2));
-        return rF2.Jr() >= d3 || rF2.Jr() >= player.getHealth();
-    }
-
-    private boolean c(rF rF2) {
-        if (rF2 == null || rF2.Jh()) {
-            return false;
-        }
-        return !rF2.Jx() || !rF2.Jz() && this.dV(rF2.JA());
-    }
-
-    private boolean dV(String string) {
-        if (string == null) {
-            return false;
-        }
-        return string.equals("EFFECTIVE_HEALTH_BUFFER") || string.equals("LETHAL_BUFFER") || string.equals("LOWER_LEVEL_CLOSE_RANGE") || string.equals("HIGH_SELF_DAMAGE_RATIO");
-    }
-
-    private boolean d(Player player, Player player2, qQ qQ2, sR sR2, long l2, Block block) {
-        double d2;
-        if (block == null || !this.cQr.k(player, Material.END_CRYSTAL)) {
-            return false;
-        }
-        if (this.a(player, player2, sR2, l2, block)) {
-            return false;
-        }
-        if (!this.cQr.a(block, player2, sR2, l2)) {
-            return false;
-        }
-        Location location = block.getLocation().add(0.5, 1.0, 0.5);
-        if (player.getEyeLocation().distance(location) > 4.5) {
-            return false;
-        }
-        if (!this.cQr.n(player.getEyeLocation(), location)) {
-            return false;
-        }
-        if (!this.cQr.a(player, player2, block, sR2, l2)) {
-            return false;
-        }
-        rF rF2 = this.a(player, player2, location, block);
-        double d3 = d2 = this.b(player, player2, sR2, l2, block) ? 0.05 : 0.5;
-        if (rF2.Jr() < d2) {
-            return false;
-        }
-        return rF2.Jh();
-    }
-
-    /*
-     * Unable to fully structure code
-     */
-    private boolean e(Player var1_1, Player var2_2, qQ var3_3, sR var4_4, long var5_5, Block var7_6) {
-        block5: {
-            if (var7_6 == null) {
-                return false;
+         } else {
+            double var7 = this.cQr.h(var1.getLocation(), var5);
+            double var9 = Math.abs(var1.getLocation().getY() - var5.getY());
+            boolean var11 = var7 < 1.15 && var9 < 2.1;
+            if (this.j(var1, var3) && var4.Js() > 0.35) {
+               return true;
+            } else if (var6 && var4.Jx()) {
+               return false;
+            } else if (var11 && var4.Js() > 0.65) {
+               return true;
+            } else {
+               boolean var12 = this.cQr.aa(var1, var2) && this.cQr.f(var1, var2, var3);
+               if (var12 && var4.Jh()) {
+                  return false;
+               } else {
+                  return var4.Jr() < 0.75 && var4.Js() > 0.35 ? true : var4.Jr() < var2.getHealth() && var4.Js() > Math.max(1.25, var4.Jr() * 1.35);
+               }
             }
-            if (var4_4.dbB == null) break block5;
-            var8_7 = Bukkit.getEntity((UUID)var4_4.dbB);
-            if (!(var8_7 instanceof EnderCrystal)) ** GOTO lbl-1000
-            var9_8 = (EnderCrystal)var8_7;
-            if (Bukkit.isOwnedByCurrentRegion((Entity)var8_7) && var9_8.isValid() && !var9_8.isDead()) {
-                var10_9 = this.cQr.a(var9_8.getLocation(), 0, -1, 0);
-                if (this.b(var7_6, (Block)var10_9) && this.a(var1_1, var2_2, var3_3, var4_4, var9_8, var5_5)) {
-                    return true;
-                }
-            } else lbl-1000:
-            // 2 sources
+         }
+      } else {
+         return true;
+      }
+   }
 
-            {
-                this.cQr.o(var4_4);
+   private boolean a(rF var1) {
+      if (var1 == null || var1.Jh() || var1.Jx()) {
+         return false;
+      } else {
+         return !this.dU(var1.Jy()) ? false : var1.Jz() || "LETHAL_BUFFER".equals(var1.JA());
+      }
+   }
+
+   private boolean dU(String var1) {
+      return "EFFECTIVE_HEALTH_BUFFER".equals(var1) || "HIGH_SELF_DAMAGE_RATIO".equals(var1);
+   }
+
+   private double b(rF var1) {
+      return var1.xn() + var1.Jt() - var1.Js();
+   }
+
+   private boolean a(Player var1, Block var2, rF var3) {
+      if (var1 != null && var2 != null && var3 != null) {
+         double var4 = var1.getLocation().getY() - (var2.getY() + 1.0);
+         double var6 = Math.max(4.0, this.cQq.HZ().am(var4));
+         return var3.Jr() >= var6 || var3.Jr() >= var1.getHealth();
+      } else {
+         return false;
+      }
+   }
+
+   private boolean c(rF var1) {
+      return var1 != null && !var1.Jh() ? !var1.Jx() || !var1.Jz() && this.dV(var1.JA()) : false;
+   }
+
+   private boolean dV(String var1) {
+      return var1 == null
+         ? false
+         : var1.equals("EFFECTIVE_HEALTH_BUFFER")
+            || var1.equals("LETHAL_BUFFER")
+            || var1.equals("LOWER_LEVEL_CLOSE_RANGE")
+            || var1.equals("HIGH_SELF_DAMAGE_RATIO");
+   }
+
+   private boolean d(Player var1, Player var2, qQ var3, sR var4, long var5, Block var7) {
+      if (var7 == null || !this.cQr.k(var1, Material.END_CRYSTAL)) {
+         return false;
+      } else if (this.a(var1, var2, var4, var5, var7)) {
+         return false;
+      } else if (!this.cQr.a(var7, var2, var4, var5)) {
+         return false;
+      } else {
+         Location var8 = var7.getLocation().add(0.5, 1.0, 0.5);
+         if (var1.getEyeLocation().distance(var8) > 4.5) {
+            return false;
+         } else if (!this.cQr.n(var1.getEyeLocation(), var8)) {
+            return false;
+         } else if (!this.cQr.a(var1, var2, var7, var4, var5)) {
+            return false;
+         } else {
+            rF var9 = this.a(var1, var2, var8, var7);
+            double var10 = this.b(var1, var2, var4, var5, var7) ? 0.05 : 0.5;
+            return var9.Jr() < var10 ? false : var9.Jh();
+         }
+      }
+   }
+
+   private boolean e(Player var1, Player var2, qQ var3, sR var4, long var5, Block var7) {
+      if (var7 == null) {
+         return false;
+      } else {
+         if (var4.dbB != null) {
+            Entity var8 = Bukkit.getEntity(var4.dbB);
+            if (var8 instanceof EnderCrystal var9 && Bukkit.isOwnedByCurrentRegion(var8) && var9.isValid() && !var9.isDead()) {
+               Block var10 = this.cQr.a(var9.getLocation(), 0, -1, 0);
+               if (this.b(var7, var10) && this.a(var1, var2, var3, var4, var9, var5)) {
+                  return true;
+               }
+            } else {
+               this.cQr.o(var4);
             }
-        }
-        var8_7 = var7_6.getLocation().add(0.5, 1.0, 0.5);
-        for (EnderCrystal var10_9 : this.cQr.c((Location)var8_7, 1.1)) {
-            if (!(Math.abs(var10_9.getLocation().getX() - var8_7.getX()) <= 0.7) || !(Math.abs(var10_9.getLocation().getZ() - var8_7.getZ()) <= 0.7) || !this.a(var1_1, var2_2, var3_3, var4_4, var10_9, var5_5)) continue;
-            return true;
-        }
-        return false;
-    }
+         }
 
-    private boolean a(Player player, Player player2, qQ qQ2, sR sR2, EnderCrystal enderCrystal, long l2) {
-        double d2;
-        if (enderCrystal == null || !enderCrystal.isValid() || enderCrystal.isDead()) {
-            return false;
-        }
-        if (!player.getWorld().equals((Object)enderCrystal.getWorld()) || !player.getWorld().equals((Object)player2.getWorld())) {
-            return false;
-        }
-        Location location = enderCrystal.getLocation();
-        if (player.getEyeLocation().distance(location) > 4.5) {
-            return false;
-        }
-        if (!this.cQr.n(player.getEyeLocation(), location)) {
-            return false;
-        }
-        Block block = this.cQr.a(location, 0, -1, 0);
-        if (!this.cQr.a(player, player2, block, sR2, l2)) {
-            return false;
-        }
-        double d3 = this.cQr.c(location, player2);
-        double d4 = d2 = this.b(player, player2, sR2, l2, block) ? 0.05 : 0.75;
-        if (d3 < d2) {
-            return false;
-        }
-        rF rF2 = this.a(player, player2, location, block);
-        if (this.a(player, player2, block, rF2)) {
-            return false;
-        }
-        return rF2.Jh();
-    }
+         Location var11 = var7.getLocation().add(0.5, 1.0, 0.5);
 
-    private Block ah(Player player, Player player2, qQ qQ2, sR sR2, long l2) {
-        Block block;
-        Block block2;
-        EnderCrystal enderCrystal;
-        sc sc2 = this.k(player, player2, qQ2, sR2, l2);
-        if (sc.aj(sc2.KE())) {
-            return sc2.KE();
-        }
-        if (sR2 == null) {
-            Block block3 = player2 == null ? null : this.cQq.HZ().w1(player2);
-            return sc.aj(block3) ? block3 : null;
-        }
-        if (this.u(sR2, l2) && sR2.ddw != null && this.af((Block)(enderCrystal = this.cQr.ak(sR2.ddw)))) {
-            return enderCrystal;
-        }
-        enderCrystal = this.u(sR2);
-        if (enderCrystal != null) {
-            return this.cQr.a(enderCrystal.getLocation(), 0, -1, 0);
-        }
-        Block block4 = block2 = player2 == null ? null : this.cQq.HZ().w1(player2);
-        if (sc.aj(block2)) {
-            return block2;
-        }
-        Block block5 = this.cQq.HZ().Iw().ao(player, player2, qQ2, sR2, l2);
-        if (block5 != null) {
-            return block5;
-        }
-        Block block6 = this.cQq.HZ().Iw().am(player, player2, qQ2, sR2, l2);
-        if (block6 != null) {
-            return block6;
-        }
-        if (l2 < sR2.dbH && sR2.dbI != null && this.b(player, player2, qQ2, sR2, l2, block = this.cQr.ak(sR2.dbI))) {
-            return block;
-        }
-        return null;
-    }
-
-    private boolean u(sR sR2, long l2) {
-        if (sR2 == null || sR2.ddw == null) {
-            return false;
-        }
-        if (l2 - sR2.ddx > 800L) {
-            return false;
-        }
-        Material material = this.cQr.ak(sR2.ddw).getType();
-        return material == Material.OBSIDIAN || material == Material.BEDROCK;
-    }
-
-    /*
-     * Enabled force condition propagation
-     * Lifted jumps to return sites
-     */
-    private EnderCrystal u(sR sR2) {
-        if (sR2 == null) return null;
-        if (sR2.dbB == null) {
-            return null;
-        }
-        Entity entity = Bukkit.getEntity((UUID)sR2.dbB);
-        if (!(entity instanceof EnderCrystal)) return null;
-        EnderCrystal enderCrystal = (EnderCrystal)entity;
-        if (!Bukkit.isOwnedByCurrentRegion((Entity)entity)) return null;
-        if (!enderCrystal.isValid()) return null;
-        if (enderCrystal.isDead()) return null;
-        EnderCrystal enderCrystal2 = enderCrystal;
-        return enderCrystal2;
-    }
-
-    private boolean ai(Player player, Player player2, qQ qQ2, sR sR2, long l2) {
-        EnderCrystal enderCrystal = this.u(sR2);
-        return enderCrystal != null && this.a(player, player2, qQ2, enderCrystal, sR2, l2);
-    }
-
-    private boolean f(Player player, Player player2, qQ qQ2, sR sR2, long l2, Block block) {
-        Location location;
-        if (block == null) {
-            return false;
-        }
-        EnderCrystal enderCrystal = this.u(sR2);
-        if (enderCrystal != null && this.b(block, (Block)(location = this.cQr.a(enderCrystal.getLocation(), 0, -1, 0))) && this.a(player, player2, qQ2, sR2, enderCrystal, l2)) {
-            return true;
-        }
-        location = block.getLocation().add(0.5, 1.0, 0.5);
-        for (EnderCrystal enderCrystal2 : this.cQr.c(location, 1.1)) {
-            if (!(Math.abs(enderCrystal2.getLocation().getX() - location.getX()) <= 0.7) || !(Math.abs(enderCrystal2.getLocation().getZ() - location.getZ()) <= 0.7) || !this.a(player, player2, qQ2, sR2, enderCrystal2, l2)) continue;
-            return true;
-        }
-        return false;
-    }
-
-    private boolean aj(Player player, Player player2, qQ qQ2, sR sR2, long l2) {
-        if (!this.u(sR2, l2) || sR2.ddw == null) {
-            return false;
-        }
-        Block block = this.cQr.ak(sR2.ddw);
-        if (this.cQr.Iq().e(sR2, block, l2)) {
-            if (this.cQr.Iq().c(player2, sR2, block, l2)) {
-                return true;
+         for (EnderCrystal var13 : this.cQr.c(var11, 1.1)) {
+            if (Math.abs(var13.getLocation().getX() - var11.getX()) <= 0.7
+               && Math.abs(var13.getLocation().getZ() - var11.getZ()) <= 0.7
+               && this.a(var1, var2, var3, var4, var13, var5)) {
+               return true;
             }
-            Location location = block.getLocation().add(0.5, 1.0, 0.5);
-            rF rF2 = this.a(player, player2, location, block);
-            return this.cQr.a(block, player2, sR2, l2) && this.cQr.a(player, player2, block, sR2, l2) && rF2.Jh();
-        }
-        return this.b(player, player2, qQ2, sR2, l2, block);
-    }
+         }
 
-    private rA a(Player player, Player player2, Location location, Block block, double d2, double d3) {
-        if (player == null || location == null || block == null) {
-            return new rA(false, "MISSING_CONTEXT", 0.0);
-        }
-        double d4 = player.getHealth() + Math.max(0.0, player.getAbsorptionAmount());
-        double d5 = Math.max(0.0, d4 - 0.01);
-        if (d2 >= d5) {
-            return new rA(false, "LETHAL_SELF_DAMAGE", d5);
-        }
-        if (this.c(player, location, block) && !this.b(player, player2, location, block, d2, d3)) {
-            return new rA(false, "CRYSTAL_TOO_CLOSE_TO_BOT_BODY", d5);
-        }
-        return new rA(true, "SAFE_FOR_BOT", d5);
-    }
+         return false;
+      }
+   }
 
-    private boolean b(Player player, Player player2, Location location, Block block, double d2, double d3) {
-        if (player == null || player2 == null || location == null || block == null || block.getWorld() == null) {
+   private boolean a(Player var1, Player var2, qQ var3, sR var4, EnderCrystal var5, long var6) {
+      if (var5 != null && var5.isValid() && !var5.isDead()) {
+         if (var1.getWorld().equals(var5.getWorld()) && var1.getWorld().equals(var2.getWorld())) {
+            Location var8 = var5.getLocation();
+            if (var1.getEyeLocation().distance(var8) > 4.5) {
+               return false;
+            } else if (!this.cQr.n(var1.getEyeLocation(), var8)) {
+               return false;
+            } else {
+               Block var9 = this.cQr.a(var8, 0, -1, 0);
+               if (!this.cQr.a(var1, var2, var9, var4, var6)) {
+                  return false;
+               } else {
+                  double var10 = this.cQr.c(var8, var2);
+                  double var12 = this.b(var1, var2, var4, var6, var9) ? 0.05 : 0.75;
+                  if (var10 < var12) {
+                     return false;
+                  } else {
+                     rF var14 = this.a(var1, var2, var8, var9);
+                     return this.a(var1, var2, var9, var14) ? false : var14.Jh();
+                  }
+               }
+            }
+         } else {
             return false;
-        }
-        if (!player.getWorld().equals((Object)player2.getWorld()) || !player.getWorld().equals((Object)block.getWorld())) {
-            return false;
-        }
-        Location location2 = player.getLocation();
-        Location location3 = player2.getLocation();
-        double d4 = location3.getY() - location2.getY();
-        if (d4 < 0.75 || d4 > 1.45) {
-            return false;
-        }
-        if (block.getY() != (int)Math.floor(location2.getY())) {
-            return false;
-        }
-        double d5 = this.cQr.h(location2, location);
-        if (d5 < 0.85 || d5 > 1.35) {
-            return false;
-        }
-        if (this.cQr.h(location3, location) > 2.35) {
-            return false;
-        }
-        double d6 = player.getHealth() + Math.max(0.0, player.getAbsorptionAmount());
-        if (d2 >= Math.max(0.0, d6 - 0.01)) {
-            return false;
-        }
-        return d3 >= Math.max(0.75, d2 * 0.65);
-    }
+         }
+      } else {
+         return false;
+      }
+   }
 
-    private boolean c(Player player, Location location, Block block) {
-        if (player == null || location == null || block == null || block.getWorld() == null) {
+   private Block ah(Player var1, Player var2, qQ var3, sR var4, long var5) {
+      sc var7 = this.k(var1, var2, var3, var4, var5);
+      if (sc.aj(var7.KE())) {
+         return var7.KE();
+      } else if (var4 == null) {
+         Block var14 = var2 == null ? null : this.cQq.HZ().w1(var2);
+         return sc.aj(var14) ? var14 : null;
+      } else {
+         if (this.u(var4, var5) && var4.ddw != null) {
+            Block var8 = this.cQr.ak(var4.ddw);
+            if (this.af(var8)) {
+               return var8;
+            }
+         }
+
+         EnderCrystal var13 = this.u(var4);
+         if (var13 != null) {
+            return this.cQr.a(var13.getLocation(), 0, -1, 0);
+         } else {
+            Block var9 = var2 == null ? null : this.cQq.HZ().w1(var2);
+            if (sc.aj(var9)) {
+               return var9;
+            } else {
+               Block var10 = this.cQq.HZ().Iw().ao(var1, var2, var3, var4, var5);
+               if (var10 != null) {
+                  return var10;
+               } else {
+                  Block var11 = this.cQq.HZ().Iw().am(var1, var2, var3, var4, var5);
+                  if (var11 != null) {
+                     return var11;
+                  } else {
+                     if (var5 < var4.dbH && var4.dbI != null) {
+                        Block var12 = this.cQr.ak(var4.dbI);
+                        if (this.b(var1, var2, var3, var4, var5, var12)) {
+                           return var12;
+                        }
+                     }
+
+                     return null;
+                  }
+               }
+            }
+         }
+      }
+   }
+
+   private boolean u(sR var1, long var2) {
+      if (var1 != null && var1.ddw != null) {
+         if (var2 - var1.ddx > 800L) {
+            return false;
+         } else {
+            Material var4 = this.cQr.ak(var1.ddw).getType();
+            return var4 == Material.OBSIDIAN || var4 == Material.BEDROCK;
+         }
+      } else {
+         return false;
+      }
+   }
+
+   private EnderCrystal u(sR var1) {
+      if (var1 != null && var1.dbB != null) {
+         Entity var2 = Bukkit.getEntity(var1.dbB);
+         return var2 instanceof EnderCrystal var3 && Bukkit.isOwnedByCurrentRegion(var2) && var3.isValid() && !var3.isDead() ? var3 : null;
+      } else {
+         return null;
+      }
+   }
+
+   private boolean ai(Player var1, Player var2, qQ var3, sR var4, long var5) {
+      EnderCrystal var7 = this.u(var4);
+      return var7 != null && this.a(var1, var2, var3, var7, var4, var5);
+   }
+
+   private boolean f(Player var1, Player var2, qQ var3, sR var4, long var5, Block var7) {
+      if (var7 == null) {
+         return false;
+      } else {
+         EnderCrystal var8 = this.u(var4);
+         if (var8 != null) {
+            Block var9 = this.cQr.a(var8.getLocation(), 0, -1, 0);
+            if (this.b(var7, var9) && this.a(var1, var2, var3, var4, var8, var5)) {
+               return true;
+            }
+         }
+
+         Location var12 = var7.getLocation().add(0.5, 1.0, 0.5);
+
+         for (EnderCrystal var11 : this.cQr.c(var12, 1.1)) {
+            if (Math.abs(var11.getLocation().getX() - var12.getX()) <= 0.7
+               && Math.abs(var11.getLocation().getZ() - var12.getZ()) <= 0.7
+               && this.a(var1, var2, var3, var4, var11, var5)) {
+               return true;
+            }
+         }
+
+         return false;
+      }
+   }
+
+   private boolean aj(Player var1, Player var2, qQ var3, sR var4, long var5) {
+      if (this.u(var4, var5) && var4.ddw != null) {
+         Block var7 = this.cQr.ak(var4.ddw);
+         if (this.cQr.Iq().e(var4, var7, var5)) {
+            if (this.cQr.Iq().c(var2, var4, var7, var5)) {
+               return true;
+            } else {
+               Location var8 = var7.getLocation().add(0.5, 1.0, 0.5);
+               rF var9 = this.a(var1, var2, var8, var7);
+               return this.cQr.a(var7, var2, var4, var5) && this.cQr.a(var1, var2, var7, var4, var5) && var9.Jh();
+            }
+         } else {
+            return this.b(var1, var2, var3, var4, var5, var7);
+         }
+      } else {
+         return false;
+      }
+   }
+
+   private rA a(Player var1, Player var2, Location var3, Block var4, double var5, double var7) {
+      if (var1 != null && var3 != null && var4 != null) {
+         double var9 = var1.getHealth() + Math.max(0.0, var1.getAbsorptionAmount());
+         double var11 = Math.max(0.0, var9 - 0.01);
+         if (var5 >= var11) {
+            return new rA(false, "LETHAL_SELF_DAMAGE", var11);
+         } else {
+            return this.c(var1, var3, var4) && !this.b(var1, var2, var3, var4, var5, var7)
+               ? new rA(false, "CRYSTAL_TOO_CLOSE_TO_BOT_BODY", var11)
+               : new rA(true, "SAFE_FOR_BOT", var11);
+         }
+      } else {
+         return new rA(false, "MISSING_CONTEXT", 0.0);
+      }
+   }
+
+   private boolean b(Player var1, Player var2, Location var3, Block var4, double var5, double var7) {
+      if (var1 != null && var2 != null && var3 != null && var4 != null && var4.getWorld() != null) {
+         if (var1.getWorld().equals(var2.getWorld()) && var1.getWorld().equals(var4.getWorld())) {
+            Location var9 = var1.getLocation();
+            Location var10 = var2.getLocation();
+            double var11 = var10.getY() - var9.getY();
+            if (var11 < 0.75 || var11 > 1.45) {
+               return false;
+            } else if (var4.getY() != (int)Math.floor(var9.getY())) {
+               return false;
+            } else {
+               double var13 = this.cQr.h(var9, var3);
+               if (var13 < 0.85 || var13 > 1.35) {
+                  return false;
+               } else if (this.cQr.h(var10, var3) > 2.35) {
+                  return false;
+               } else {
+                  double var15 = var1.getHealth() + Math.max(0.0, var1.getAbsorptionAmount());
+                  return var5 >= Math.max(0.0, var15 - 0.01) ? false : var7 >= Math.max(0.75, var5 * 0.65);
+               }
+            }
+         } else {
+            return false;
+         }
+      } else {
+         return false;
+      }
+   }
+
+   private boolean c(Player var1, Location var2, Block var3) {
+      if (var1 != null && var2 != null && var3 != null && var3.getWorld() != null) {
+         Location var4 = var1.getLocation();
+         if (!var4.getWorld().equals(var3.getWorld())) {
             return true;
-        }
-        Location location2 = player.getLocation();
-        if (!location2.getWorld().equals((Object)block.getWorld())) {
+         } else if (this.m(var1, var3)) {
             return true;
-        }
-        if (this.m(player, block)) {
+         } else {
+            double var5 = this.cQr.h(var4, var2);
+            double var7 = var2.getY() - var4.getY();
+            return var5 < 1.25 && var7 > -0.75 && var7 < 2.05;
+         }
+      } else {
+         return true;
+      }
+   }
+
+   private boolean m(Player var1, Block var2) {
+      if (var1 != null && var2 != null && var2.getWorld() != null) {
+         Location var3 = var1.getLocation();
+         if (!var3.getWorld().equals(var2.getWorld())) {
             return true;
-        }
-        double d2 = this.cQr.h(location2, location);
-        double d3 = location.getY() - location2.getY();
-        return d2 < 1.25 && d3 > -0.75 && d3 < 2.05;
-    }
+         } else {
+            double var4 = var2.getX() + 0.5;
+            double var6 = var2.getZ() + 0.5;
+            double var8 = var4 - var3.getX();
+            double var10 = var6 - var3.getZ();
+            if (var8 * var8 + var10 * var10 > 0.81) {
+               return false;
+            } else {
+               int var12 = var2.getY();
+               int var13 = (int)Math.floor(var3.getY());
+               return var12 >= var13 - 1 && var12 <= var13 + 1;
+            }
+         }
+      } else {
+         return true;
+      }
+   }
 
-    private boolean m(Player player, Block block) {
-        int n2;
-        double d2;
-        if (player == null || block == null || block.getWorld() == null) {
-            return true;
-        }
-        Location location = player.getLocation();
-        if (!location.getWorld().equals((Object)block.getWorld())) {
-            return true;
-        }
-        double d3 = (double)block.getX() + 0.5;
-        double d4 = (double)block.getZ() + 0.5;
-        double d5 = d3 - location.getX();
-        if (d5 * d5 + (d2 = d4 - location.getZ()) * d2 > 0.81) {
-            return false;
-        }
-        int n3 = block.getY();
-        return n3 >= (n2 = (int)Math.floor(location.getY())) - 1 && n3 <= n2 + 1;
-    }
+   private boolean c(sR var1, Player var2, long var3) {
+      return var1 != null && var2 != null && var1.daL != null && var1.daL.equals(var2.getUniqueId()) && var3 <= var1.daK;
+   }
 
-    private boolean c(sR sR2, Player player, long l2) {
-        return sR2 != null && player != null && sR2.daL != null && sR2.daL.equals(player.getUniqueId()) && l2 <= sR2.daK;
-    }
+   private boolean i(Player var1, Player var2, Block var3) {
+      if (var1 != null && var2 != null && var3 != null) {
+         return Math.floor(var2.getLocation().getY()) <= var3.getY() ? false : Math.abs(var1.getLocation().getY() - (var3.getY() + 1.0)) <= 0.75;
+      } else {
+         return false;
+      }
+   }
 
-    private boolean i(Player player, Player player2, Block block) {
-        if (player == null || player2 == null || block == null) {
-            return false;
-        }
-        if (Math.floor(player2.getLocation().getY()) <= (double)block.getY()) {
-            return false;
-        }
-        return Math.abs(player.getLocation().getY() - ((double)block.getY() + 1.0)) <= 0.75;
-    }
+   private boolean af(Block var1) {
+      return var1 != null && (var1.getType() == Material.OBSIDIAN || var1.getType() == Material.BEDROCK);
+   }
 
-    private boolean af(Block block) {
-        return block != null && (block.getType() == Material.OBSIDIAN || block.getType() == Material.BEDROCK);
-    }
+   private String ag(Block var1) {
+      return var1 == null ? "null" : var1.getX() + "," + var1.getY() + "," + var1.getZ();
+   }
 
-    private String ag(Block block) {
-        return block == null ? "null" : block.getX() + "," + block.getY() + "," + block.getZ();
-    }
+   private String ap(double var1) {
+      return String.format(Locale.ROOT, "%.2f", var1);
+   }
 
-    private String ap(double d2) {
-        return String.format(Locale.ROOT, "%.2f", d2);
-    }
+   private boolean n(Player var1, Block var2) {
+      return var1 != null && var2 != null ? Math.floor(var1.getLocation().getY()) > var2.getY() : false;
+   }
 
-    private boolean n(Player player, Block block) {
-        if (player == null || block == null) {
-            return false;
-        }
-        return Math.floor(player.getLocation().getY()) > (double)block.getY();
-    }
+   private boolean b(Block var1, Block var2) {
+      return var1 != null && var2 != null
+         ? var1.getWorld() != null
+            && var1.getWorld().equals(var2.getWorld())
+            && var1.getX() == var2.getX()
+            && var1.getY() == var2.getY()
+            && var1.getZ() == var2.getZ()
+         : false;
+   }
 
-    private boolean b(Block block, Block block2) {
-        if (block == null || block2 == null) {
-            return false;
-        }
-        return block.getWorld() != null && block.getWorld().equals((Object)block2.getWorld()) && block.getX() == block2.getX() && block.getY() == block2.getY() && block.getZ() == block2.getZ();
-    }
-
-    private long a(qQ qQ2, Player player) {
-        boolean bl2 = this.y1(player);
-        long l2 = this.a(qQ2, bl2);
-        long l3 = this.b(qQ2, bl2);
-        return Math.max(260L, Math.max(l2, l3) + 140L);
-    }
+   private long a(qQ var1, Player var2) {
+      boolean var3 = this.y1(var2);
+      long var4 = this.a(var1, var3);
+      long var6 = this.b(var1, var3);
+      return Math.max(260L, Math.max(var4, var6) + 140L);
+   }
 }
-

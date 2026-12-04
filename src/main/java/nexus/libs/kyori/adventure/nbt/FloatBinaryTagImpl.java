@@ -1,92 +1,83 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.Debug$Renderer
- *  org.jetbrains.annotations.NotNull
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.kyori.adventure.nbt;
 
 import java.util.stream.Stream;
-import nexus.libs.kyori.adventure.nbt.AbstractBinaryTag;
-import nexus.libs.kyori.adventure.nbt.FloatBinaryTag;
-import nexus.libs.kyori.adventure.nbt.ShadyPines;
 import nexus.libs.kyori.examination.ExaminableProperty;
-import org.jetbrains.annotations.Debug;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import org.jetbrains.annotations.Debug.Renderer;
 
-@Debug.Renderer(text="String.valueOf(this.value) + \"f\"", hasChildren="false")
-final class FloatBinaryTagImpl
-extends AbstractBinaryTag
-implements FloatBinaryTag {
-    private final float value;
+@Renderer(
+   text = "String.valueOf(this.value) + \"f\"",
+   hasChildren = "false"
+)
+final class FloatBinaryTagImpl extends AbstractBinaryTag implements FloatBinaryTag {
+   private final float value;
 
-    FloatBinaryTagImpl(float f2) {
-        this.value = f2;
-    }
+   FloatBinaryTagImpl(float var1) {
+      this.value = var1;
+   }
 
-    @Override
-    public float value() {
-        return this.value;
-    }
+   @Override
+   public float value() {
+      return this.value;
+   }
 
-    @Override
-    public byte byteValue() {
-        return (byte)(ShadyPines.floor(this.value) & 0xFF);
-    }
+   @Override
+   public byte byteValue() {
+      return (byte)(ShadyPines.floor(this.value) & 0xFF);
+   }
 
-    @Override
-    public double doubleValue() {
-        return this.value;
-    }
+   @Override
+   public double doubleValue() {
+      return this.value;
+   }
 
-    @Override
-    public float floatValue() {
-        return this.value;
-    }
+   @Override
+   public float floatValue() {
+      return this.value;
+   }
 
-    @Override
-    public int intValue() {
-        return ShadyPines.floor(this.value);
-    }
+   @Override
+   public int intValue() {
+      return ShadyPines.floor(this.value);
+   }
 
-    @Override
-    public long longValue() {
-        return (long)this.value;
-    }
+   @Override
+   public long longValue() {
+      return (long)this.value;
+   }
 
-    @Override
-    public short shortValue() {
-        return (short)(ShadyPines.floor(this.value) & 0xFFFF);
-    }
+   @Override
+   public short shortValue() {
+      return (short)(ShadyPines.floor(this.value) & 65535);
+   }
 
-    @Override
-    @NotNull
-    public Number numberValue() {
-        return Float.valueOf(this.value);
-    }
+   @NotNull
+   @Override
+   public Number numberValue() {
+      return this.value;
+   }
 
-    public boolean equals(@Nullable Object object) {
-        if (this == object) {
-            return true;
-        }
-        if (object == null || this.getClass() != object.getClass()) {
-            return false;
-        }
-        FloatBinaryTagImpl floatBinaryTagImpl = (FloatBinaryTagImpl)object;
-        return Float.floatToIntBits(this.value) == Float.floatToIntBits(floatBinaryTagImpl.value);
-    }
+   @Override
+   public boolean equals(@Nullable Object var1) {
+      if (this == var1) {
+         return true;
+      } else if (var1 != null && this.getClass() == var1.getClass()) {
+         FloatBinaryTagImpl var2 = (FloatBinaryTagImpl)var1;
+         return Float.floatToIntBits(this.value) == Float.floatToIntBits(var2.value);
+      } else {
+         return false;
+      }
+   }
 
-    public int hashCode() {
-        return Float.hashCode(this.value);
-    }
+   @Override
+   public int hashCode() {
+      return Float.hashCode(this.value);
+   }
 
-    @Override
-    @NotNull
-    public Stream<? extends ExaminableProperty> examinableProperties() {
-        return Stream.of(ExaminableProperty.of("value", this.value));
-    }
+   @NotNull
+   @Override
+   public Stream<? extends ExaminableProperty> examinableProperties() {
+      return Stream.of(ExaminableProperty.of("value", this.value));
+   }
 }
-

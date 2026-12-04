@@ -1,15 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.configuration.file.FileConfiguration
- *  org.bukkit.plugin.java.JavaPlugin
- */
 package com.sheldera.practicebot.x;
 
 import com.sheldera.practicebot.PracticeBotPlugin;
-import com.sheldera.practicebot.x.wc;
-import com.sheldera.practicebot.x.wd;
 import java.io.File;
 import java.util.Collections;
 import java.util.List;
@@ -18,120 +9,109 @@ import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.plugin.java.JavaPlugin;
 
 public class nY {
-    private static JavaPlugin cql;
-    private static FileConfiguration cqm;
-    private static String prefix;
-    private static final String cqn = "&cMessage not found: ";
+   private static JavaPlugin cql;
+   private static FileConfiguration cqm;
+   private static String prefix = "";
+   private static final String cqn = "&cMessage not found: ";
 
-    private static void a(JavaPlugin javaPlugin, String string) {
-        if (javaPlugin instanceof PracticeBotPlugin) {
-            PracticeBotPlugin practiceBotPlugin = (PracticeBotPlugin)javaPlugin;
-            practiceBotPlugin.cj(string);
-        }
-    }
+   private static void a(JavaPlugin var0, String var1) {
+      if (var0 instanceof PracticeBotPlugin var2) {
+         var2.cj(var1);
+      }
+   }
 
-    public static void b(JavaPlugin javaPlugin) {
-        cql = javaPlugin;
-        File file = new File(javaPlugin.getDataFolder(), "messages.yml");
-        cqm = wd.a(javaPlugin, file, "messages.yml");
-        prefix = nY.cO(cqm.getString("prefix", "&7[&bPracticeBot&7] "));
-        nY.a(javaPlugin, "Messages loaded successfully.");
-    }
+   public static void b(JavaPlugin var0) {
+      cql = var0;
+      File var1 = new File(var0.getDataFolder(), "messages.yml");
+      cqm = wd.a(var0, var1, "messages.yml");
+      prefix = cO(cqm.getString("prefix", "&7[&bPracticeBot&7] "));
+      a(var0, "Messages loaded successfully.");
+   }
 
-    public static void hs() {
-        if (cql == null) {
-            throw new IllegalStateException("MessageManager not initialized. Call load() first.");
-        }
-        nY.b(cql);
-    }
+   public static void hs() {
+      if (cql == null) {
+         throw new IllegalStateException("MessageManager not initialized. Call load() first.");
+      } else {
+         b(cql);
+      }
+   }
 
-    public static String cK(String string) {
-        String string2 = cqm.getString(string);
-        if (string2 == null) {
-            return prefix + nY.cO(cqn + string);
-        }
-        return prefix + nY.cO(string2);
-    }
+   public static String cK(String var0) {
+      String var1 = cqm.getString(var0);
+      return var1 == null ? prefix + cO("&cMessage not found: " + var0) : prefix + cO(var1);
+   }
 
-    public static String d(String string, String ... stringArray) {
-        String string2 = cqm.getString(string);
-        if (string2 == null) {
-            return prefix + nY.cO(cqn + string);
-        }
-        string2 = nY.g(string2, stringArray);
-        return prefix + nY.cO(string2);
-    }
+   public static String d(String var0, String... var1) {
+      String var2 = cqm.getString(var0);
+      if (var2 == null) {
+         return prefix + cO("&cMessage not found: " + var0);
+      } else {
+         var2 = g(var2, var1);
+         return prefix + cO(var2);
+      }
+   }
 
-    public static String cL(String string) {
-        String string2 = cqm.getString(string);
-        if (string2 == null) {
-            return nY.cO(cqn + string);
-        }
-        return nY.cO(string2);
-    }
+   public static String cL(String var0) {
+      String var1 = cqm.getString(var0);
+      return var1 == null ? cO("&cMessage not found: " + var0) : cO(var1);
+   }
 
-    public static String e(String string, String ... stringArray) {
-        String string2 = cqm.getString(string);
-        if (string2 == null) {
-            return nY.cO(cqn + string);
-        }
-        string2 = nY.g(string2, stringArray);
-        return nY.cO(string2);
-    }
+   public static String e(String var0, String... var1) {
+      String var2 = cqm.getString(var0);
+      if (var2 == null) {
+         return cO("&cMessage not found: " + var0);
+      } else {
+         var2 = g(var2, var1);
+         return cO(var2);
+      }
+   }
 
-    public static List<String> cM(String string) {
-        if (!cqm.isList(string)) {
-            return Collections.emptyList();
-        }
-        return cqm.getStringList(string).stream().map(nY::cO).collect(Collectors.toList());
-    }
+   public static List<String> cM(String var0) {
+      return !cqm.isList(var0) ? Collections.emptyList() : cqm.getStringList(var0).stream().map(nY::cO).collect(Collectors.toList());
+   }
 
-    public static List<String> f(String string2, String ... stringArray) {
-        if (!cqm.isList(string2)) {
-            return Collections.emptyList();
-        }
-        return cqm.getStringList(string2).stream().map(string -> nY.cO(nY.g(string, stringArray))).collect(Collectors.toList());
-    }
+   public static List<String> f(String var0, String... var1) {
+      return !cqm.isList(var0) ? Collections.emptyList() : cqm.getStringList(var0).stream().map(var1x -> cO(g(var1x, var1))).collect(Collectors.toList());
+   }
 
-    public static String Ax() {
-        return prefix;
-    }
+   public static String Ax() {
+      return prefix;
+   }
 
-    public static boolean cN(String string) {
-        return cqm.contains(string);
-    }
+   public static boolean cN(String var0) {
+      return cqm.contains(var0);
+   }
 
-    public static String y(String string, String string2) {
-        return cqm.getString(string, string2);
-    }
+   public static String y(String var0, String var1) {
+      return cqm.getString(var0, var1);
+   }
 
-    public static String z(String string, String string2) {
-        if (string == null || string.isBlank()) {
-            return nY.cO(string2 == null ? "" : string2);
-        }
-        String string3 = cqm == null ? null : cqm.getString("placeholder-labels." + string);
-        return nY.cO(string3 == null ? string2 : string3);
-    }
+   public static String z(String var0, String var1) {
+      if (var0 != null && !var0.isBlank()) {
+         String var2 = cqm == null ? null : cqm.getString("placeholder-labels." + var0);
+         return cO(var2 == null ? var1 : var2);
+      } else {
+         return cO(var1 == null ? "" : var1);
+      }
+   }
 
-    private static String g(String string, String ... stringArray) {
-        if (stringArray == null || stringArray.length < 2) {
-            return string;
-        }
-        for (int i2 = 0; i2 < stringArray.length - 1; i2 += 2) {
-            String string2 = stringArray[i2];
-            String string3 = stringArray[i2 + 1];
-            if (string2 == null || string3 == null) continue;
-            string = string.replace(string2, string3);
-        }
-        return string;
-    }
+   private static String g(String var0, String... var1) {
+      if (var1 != null && var1.length >= 2) {
+         for (byte var2 = 0; var2 < var1.length - 1; var2 += 2) {
+            String var3 = var1[var2];
+            String var4 = var1[var2 + 1];
+            if (var3 != null && var4 != null) {
+               var0 = var0.replace(var3, var4);
+            }
+         }
 
-    private static String cO(String string) {
-        return wc.cO(string);
-    }
+         return var0;
+      } else {
+         return var0;
+      }
+   }
 
-    static {
-        prefix = "";
-    }
+   private static String cO(String var0) {
+      return wc.cO(var0);
+   }
 }
-

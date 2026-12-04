@@ -1,18 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.command.CommandSender
- *  org.bukkit.entity.Display
- *  org.bukkit.entity.Display$Billboard
- *  org.bukkit.entity.Display$Brightness
- *  org.bukkit.entity.EntityType
- *  org.bukkit.util.Transformation
- *  org.joml.Quaternionf
- *  org.joml.Quaternionfc
- *  org.joml.Vector3f
- *  org.joml.Vector3fc
- */
 package com.sheldera.nexusnpc.core.trait.versioned;
 
 import com.sheldera.nexusnpc.api.command.Command;
@@ -24,221 +9,262 @@ import com.sheldera.nexusnpc.api.persistence.Persist;
 import com.sheldera.nexusnpc.api.trait.Trait;
 import com.sheldera.nexusnpc.api.trait.TraitName;
 import com.sheldera.nexusnpc.api.util.Messaging;
-import com.sheldera.practicebot.x.nL;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Display;
 import org.bukkit.entity.EntityType;
+import org.bukkit.entity.Display.Billboard;
+import org.bukkit.entity.Display.Brightness;
 import org.bukkit.util.Transformation;
 import org.joml.Quaternionf;
-import org.joml.Quaternionfc;
 import org.joml.Vector3f;
-import org.joml.Vector3fc;
 
-@TraitName(value="displaytrait")
-public class DisplayTrait
-extends Trait
-implements Cloneable {
-    @Persist
-    private Display.Billboard billboard;
-    @Persist
-    private Integer blockLight;
-    @Persist
-    private Float height;
-    @Persist
-    private Integer interpolationDelay;
-    @Persist
-    private Integer interpolationDuration;
-    @Persist
-    private Quaternionf leftRotation;
-    @Persist
-    private Vector3f offset;
-    @Persist
-    private Quaternionf rightRotation;
-    @Persist
-    private Vector3f scale;
-    @Persist
-    private Float shadowRadius;
-    @Persist
-    private Float shadowStrength;
-    @Persist
-    private Integer skyLight;
-    @Persist
-    private Float viewRange;
-    @Persist
-    private Float width;
-    private static final /* synthetic */ String $e$0;
-    private static final /* synthetic */ String $e$1;
+@TraitName("displaytrait")
+public class DisplayTrait extends Trait implements Cloneable {
+   @Persist
+   private Billboard billboard;
+   @Persist
+   private Integer blockLight;
+   @Persist
+   private Float height;
+   @Persist
+   private Integer interpolationDelay;
+   @Persist
+   private Integer interpolationDuration;
+   @Persist
+   private Quaternionf leftRotation;
+   @Persist
+   private Vector3f offset;
+   @Persist
+   private Quaternionf rightRotation;
+   @Persist
+   private Vector3f scale;
+   @Persist
+   private Float shadowRadius;
+   @Persist
+   private Float shadowStrength;
+   @Persist
+   private Integer skyLight;
+   @Persist
+   private Float viewRange;
+   @Persist
+   private Float width;
 
-    public DisplayTrait() {
-        super($e$0);
-    }
+   public DisplayTrait() {
+      super($e$0);
+   }
 
-    public DisplayTrait clone() {
-        DisplayTrait displayTrait = new DisplayTrait();
-        displayTrait.billboard = this.billboard;
-        displayTrait.blockLight = this.blockLight;
-        displayTrait.height = this.height;
-        displayTrait.interpolationDelay = this.interpolationDelay;
-        displayTrait.interpolationDuration = this.interpolationDuration;
-        displayTrait.leftRotation = this.leftRotation == null ? null : new Quaternionf((Quaternionfc)this.leftRotation);
-        displayTrait.rightRotation = this.rightRotation == null ? null : new Quaternionf((Quaternionfc)this.rightRotation);
-        displayTrait.offset = this.offset == null ? null : new Vector3f((Vector3fc)this.offset);
-        displayTrait.scale = this.scale == null ? null : new Vector3f((Vector3fc)this.scale);
-        displayTrait.shadowRadius = this.shadowRadius;
-        displayTrait.shadowStrength = this.shadowStrength;
-        displayTrait.skyLight = this.skyLight;
-        displayTrait.viewRange = this.viewRange;
-        displayTrait.width = this.width;
-        return displayTrait;
-    }
+   public DisplayTrait clone() {
+      DisplayTrait var1 = new DisplayTrait();
+      var1.billboard = this.billboard;
+      var1.blockLight = this.blockLight;
+      var1.height = this.height;
+      var1.interpolationDelay = this.interpolationDelay;
+      var1.interpolationDuration = this.interpolationDuration;
+      var1.leftRotation = this.leftRotation == null ? null : new Quaternionf(this.leftRotation);
+      var1.rightRotation = this.rightRotation == null ? null : new Quaternionf(this.rightRotation);
+      var1.offset = this.offset == null ? null : new Vector3f(this.offset);
+      var1.scale = this.scale == null ? null : new Vector3f(this.scale);
+      var1.shadowRadius = this.shadowRadius;
+      var1.shadowStrength = this.shadowStrength;
+      var1.skyLight = this.skyLight;
+      var1.viewRange = this.viewRange;
+      var1.width = this.width;
+      return var1;
+   }
 
-    public Display.Billboard getBillboard() {
-        return this.billboard;
-    }
+   public Billboard getBillboard() {
+      return this.billboard;
+   }
 
-    @Override
-    public void onSpawn() {
-        if (!(this.npc.getCosmeticEntity() instanceof Display)) {
-            return;
-        }
-        Display display = (Display)this.npc.getCosmeticEntity();
-        if (this.billboard != null) {
-            display.setBillboard(this.billboard);
-        }
-        if (this.blockLight != null && this.skyLight != null) {
-            display.setBrightness(new Display.Brightness(this.blockLight.intValue(), this.skyLight.intValue()));
-        }
-        if (this.interpolationDelay != null) {
-            display.setInterpolationDelay(this.interpolationDelay.intValue());
-        }
-        if (this.interpolationDuration != null) {
-            display.setInterpolationDuration(this.interpolationDuration.intValue());
-        }
-        if (this.height != null) {
-            display.setDisplayHeight(this.height.floatValue());
-        }
-        if (this.width != null) {
-            display.setDisplayWidth(this.width.floatValue());
-        }
-        Transformation transformation = display.getTransformation();
-        if (this.scale != null) {
-            transformation.getScale().set((Vector3fc)this.scale);
-        }
-        if (this.offset != null) {
-            transformation.getTranslation().set((Vector3fc)this.offset);
-        }
-        if (this.leftRotation != null) {
-            transformation.getLeftRotation().set((Quaternionfc)this.leftRotation);
-        }
-        if (this.rightRotation != null) {
-            transformation.getRightRotation().set((Quaternionfc)this.rightRotation);
-        }
-        display.setTransformation(transformation);
-        if (this.viewRange != null) {
-            display.setViewRange(this.viewRange.floatValue());
-        }
-        if (this.shadowRadius != null) {
-            display.setShadowRadius(this.shadowRadius.floatValue());
-        }
-        if (this.shadowStrength != null) {
-            display.setShadowStrength(this.shadowStrength.floatValue());
-        }
-    }
+   @Override
+   public void onSpawn() {
+      if (this.npc.getCosmeticEntity() instanceof Display) {
+         Display var1 = (Display)this.npc.getCosmeticEntity();
+         if (this.billboard != null) {
+            var1.setBillboard(this.billboard);
+         }
 
-    public void setBillboard(Display.Billboard billboard) {
-        this.billboard = billboard;
-    }
+         if (this.blockLight != null && this.skyLight != null) {
+            var1.setBrightness(new Brightness(this.blockLight, this.skyLight));
+         }
 
-    public void setBrightness(Display.Brightness brightness) {
-        this.blockLight = brightness.getBlockLight();
-        this.skyLight = brightness.getSkyLight();
-    }
+         if (this.interpolationDelay != null) {
+            var1.setInterpolationDelay(this.interpolationDelay);
+         }
 
-    public void setHeight(Float f2) {
-        this.height = f2;
-    }
+         if (this.interpolationDuration != null) {
+            var1.setInterpolationDuration(this.interpolationDuration);
+         }
 
-    public void setInterpolationDelay(Integer n2) {
-        this.interpolationDelay = n2;
-    }
+         if (this.height != null) {
+            var1.setDisplayHeight(this.height);
+         }
 
-    public void setInterpolationDuration(Integer n2) {
-        this.interpolationDuration = n2;
-    }
+         if (this.width != null) {
+            var1.setDisplayWidth(this.width);
+         }
 
-    public void setOffset(Vector3f vector3f) {
-        this.offset = vector3f;
-    }
+         Transformation var2 = var1.getTransformation();
+         if (this.scale != null) {
+            var2.getScale().set(this.scale);
+         }
 
-    public void setScale(Vector3f vector3f) {
-        this.scale = vector3f;
-    }
+         if (this.offset != null) {
+            var2.getTranslation().set(this.offset);
+         }
 
-    public void setShadowRadius(Float f2) {
-        this.shadowRadius = f2;
-    }
+         if (this.leftRotation != null) {
+            var2.getLeftRotation().set(this.leftRotation);
+         }
 
-    public void setShadowStrength(Float f2) {
-        this.shadowStrength = f2;
-    }
+         if (this.rightRotation != null) {
+            var2.getRightRotation().set(this.rightRotation);
+         }
 
-    public void setViewRange(Float f2) {
-        this.viewRange = f2;
-    }
+         var1.setTransformation(var2);
+         if (this.viewRange != null) {
+            var1.setViewRange(this.viewRange);
+         }
 
-    public void setWidth(Float f2) {
-        this.width = f2;
-    }
+         if (this.shadowRadius != null) {
+            var1.setShadowRadius(this.shadowRadius);
+         }
 
-    @Command(km={"npc"}, kv="display --billboard [billboard] --brightness [blockLight,skyLight] --interpolationdelay [delay] --interpolationduration [duration] --height [height] --width [width] --scale [x,y,z] --viewrange [range] --leftrotation [x,y,z,w] --rightrotation [x,y,z,w] --offset [x,y,z]", kn="", ks={"display"}, kr=1, kq=1, fO="nexusnpc.npc.display")
-    @Requirements(kQ=true, kP=true, kM={EntityType.ITEM_DISPLAY, EntityType.TEXT_DISPLAY, EntityType.BLOCK_DISPLAY})
-    public static void display(CommandContext commandContext, CommandSender commandSender, NPC nPC, @Flag(kL={"billboard"}) Display.Billboard billboard, @Flag(kL={"left_rotation"}) Quaternionf quaternionf, @Flag(kL={"right_rotation"}) Quaternionf quaternionf2, @Flag(kL={"scale"}) Vector3f vector3f, @Flag(kL={"offset"}) Vector3f vector3f2, @Flag(kL={"view_range"}) Float f2, @Flag(kL={"brightness"}) String string, @Flag(kL={"interpolation_delay"}) Integer n2, @Flag(kL={"interpolation_duration"}) Integer n3, @Flag(kL={"height"}) Float f3, @Flag(kL={"shadow_radius"}) Float f4, @Flag(kL={"shadow_strength"}) Float f5, @Flag(kL={"width"}) Float f6) {
-        DisplayTrait displayTrait = nPC.l(DisplayTrait.class);
-        String string2 = "";
-        if (billboard != null) {
-            displayTrait.setBillboard(billboard);
-        }
-        if (string != null) {
-            displayTrait.setBrightness(new Display.Brightness(Integer.parseInt(string.split($e$1)[0]), Integer.parseInt(string.split($e$1)[1])));
-        }
-        if (vector3f2 != null) {
-            displayTrait.setOffset(vector3f2);
-        }
-        if (n2 != null) {
-            displayTrait.setInterpolationDelay(n2);
-        }
-        if (n3 != null) {
-            displayTrait.setInterpolationDuration(n3);
-        }
-        if (f5 != null) {
-            displayTrait.setShadowStrength(f5);
-        }
-        if (f4 != null) {
-            displayTrait.setShadowRadius(f4);
-        }
-        if (f6 != null) {
-            displayTrait.setWidth(f6);
-        }
-        if (f3 != null) {
-            displayTrait.setHeight(f3);
-        }
-        if (f2 != null) {
-            displayTrait.setViewRange(f2);
-        }
-        if (vector3f != null) {
-            displayTrait.setScale(vector3f);
-        }
-        if (nPC.nv()) {
-            displayTrait.onSpawn();
-        }
-        if (!string2.isEmpty()) {
-            Messaging.a(commandSender, string2.trim());
-        }
-    }
+         if (this.shadowStrength != null) {
+            var1.setShadowStrength(this.shadowStrength);
+         }
+      }
+   }
 
-    static {
-        $e$0 = nL.h("yMeweHF1ENlGK8RV", -1796875187);
-        $e$1 = nL.h("wQ==", 1431639681);
-    }
+   public void setBillboard(Billboard var1) {
+      this.billboard = var1;
+   }
+
+   public void setBrightness(Brightness var1) {
+      this.blockLight = var1.getBlockLight();
+      this.skyLight = var1.getSkyLight();
+   }
+
+   public void setHeight(Float var1) {
+      this.height = var1;
+   }
+
+   public void setInterpolationDelay(Integer var1) {
+      this.interpolationDelay = var1;
+   }
+
+   public void setInterpolationDuration(Integer var1) {
+      this.interpolationDuration = var1;
+   }
+
+   public void setOffset(Vector3f var1) {
+      this.offset = var1;
+   }
+
+   public void setScale(Vector3f var1) {
+      this.scale = var1;
+   }
+
+   public void setShadowRadius(Float var1) {
+      this.shadowRadius = var1;
+   }
+
+   public void setShadowStrength(Float var1) {
+      this.shadowStrength = var1;
+   }
+
+   public void setViewRange(Float var1) {
+      this.viewRange = var1;
+   }
+
+   public void setWidth(Float var1) {
+      this.width = var1;
+   }
+
+   @Command(
+      km = {"npc"},
+      kv = "display --billboard [billboard] --brightness [blockLight,skyLight] --interpolationdelay [delay] --interpolationduration [duration] --height [height] --width [width] --scale [x,y,z] --viewrange [range] --leftrotation [x,y,z,w] --rightrotation [x,y,z,w] --offset [x,y,z]",
+      kn = "",
+      ks = {"display"},
+      kr = 1,
+      kq = 1,
+      fO = "nexusnpc.npc.display"
+   )
+   @Requirements(
+      kQ = true,
+      kP = true,
+      kM = {EntityType.ITEM_DISPLAY, EntityType.TEXT_DISPLAY, EntityType.BLOCK_DISPLAY}
+   )
+   public static void display(
+      CommandContext var0,
+      CommandSender var1,
+      NPC var2,
+      @Flag(kL = {"billboard"}) Billboard var3,
+      @Flag(kL = {"left_rotation"}) Quaternionf var4,
+      @Flag(kL = {"right_rotation"}) Quaternionf var5,
+      @Flag(kL = {"scale"}) Vector3f var6,
+      @Flag(kL = {"offset"}) Vector3f var7,
+      @Flag(kL = {"view_range"}) Float var8,
+      @Flag(kL = {"brightness"}) String var9,
+      @Flag(kL = {"interpolation_delay"}) Integer var10,
+      @Flag(kL = {"interpolation_duration"}) Integer var11,
+      @Flag(kL = {"height"}) Float var12,
+      @Flag(kL = {"shadow_radius"}) Float var13,
+      @Flag(kL = {"shadow_strength"}) Float var14,
+      @Flag(kL = {"width"}) Float var15
+   ) {
+      DisplayTrait var16 = var2.l(DisplayTrait.class);
+      String var17 = "";
+      if (var3 != null) {
+         var16.setBillboard(var3);
+      }
+
+      if (var9 != null) {
+         var16.setBrightness(new Brightness(Integer.parseInt(var9.split($e$1)[0]), Integer.parseInt(var9.split($e$1)[1])));
+      }
+
+      if (var7 != null) {
+         var16.setOffset(var7);
+      }
+
+      if (var10 != null) {
+         var16.setInterpolationDelay(var10);
+      }
+
+      if (var11 != null) {
+         var16.setInterpolationDuration(var11);
+      }
+
+      if (var14 != null) {
+         var16.setShadowStrength(var14);
+      }
+
+      if (var13 != null) {
+         var16.setShadowRadius(var13);
+      }
+
+      if (var15 != null) {
+         var16.setWidth(var15);
+      }
+
+      if (var12 != null) {
+         var16.setHeight(var12);
+      }
+
+      if (var8 != null) {
+         var16.setViewRange(var8);
+      }
+
+      if (var6 != null) {
+         var16.setScale(var6);
+      }
+
+      if (var2.nv()) {
+         var16.onSpawn();
+      }
+
+      if (!var17.isEmpty()) {
+         Messaging.a(var1, var17.trim());
+      }
+   }
 }
-

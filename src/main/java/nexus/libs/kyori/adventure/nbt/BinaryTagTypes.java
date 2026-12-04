@@ -1,144 +1,235 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package nexus.libs.kyori.adventure.nbt;
 
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.Map;
-import nexus.libs.kyori.adventure.nbt.BinaryTag;
-import nexus.libs.kyori.adventure.nbt.BinaryTagScope;
-import nexus.libs.kyori.adventure.nbt.BinaryTagType;
-import nexus.libs.kyori.adventure.nbt.BinaryTagType$Impl;
-import nexus.libs.kyori.adventure.nbt.ByteArrayBinaryTag;
-import nexus.libs.kyori.adventure.nbt.ByteArrayBinaryTagImpl;
-import nexus.libs.kyori.adventure.nbt.ByteBinaryTag;
-import nexus.libs.kyori.adventure.nbt.CompoundBinaryTag;
-import nexus.libs.kyori.adventure.nbt.CompoundBinaryTagImpl;
-import nexus.libs.kyori.adventure.nbt.DoubleBinaryTag;
-import nexus.libs.kyori.adventure.nbt.EndBinaryTag;
-import nexus.libs.kyori.adventure.nbt.FloatBinaryTag;
-import nexus.libs.kyori.adventure.nbt.IntArrayBinaryTag;
-import nexus.libs.kyori.adventure.nbt.IntArrayBinaryTagImpl;
-import nexus.libs.kyori.adventure.nbt.IntBinaryTag;
-import nexus.libs.kyori.adventure.nbt.ListBinaryTag;
-import nexus.libs.kyori.adventure.nbt.LongArrayBinaryTag;
-import nexus.libs.kyori.adventure.nbt.LongArrayBinaryTagImpl;
-import nexus.libs.kyori.adventure.nbt.LongBinaryTag;
-import nexus.libs.kyori.adventure.nbt.ShortBinaryTag;
-import nexus.libs.kyori.adventure.nbt.StringBinaryTag;
-import nexus.libs.kyori.adventure.nbt.TrackingDataInput;
+import java.util.Map.Entry;
 
 public final class BinaryTagTypes {
-    public static final BinaryTagType<EndBinaryTag> END = BinaryTagType.register(EndBinaryTag.class, (byte)0, dataInput -> EndBinaryTag.endBinaryTag(), null);
-    public static final BinaryTagType<ByteBinaryTag> BYTE = BinaryTagType.registerNumeric(ByteBinaryTag.class, (byte)1, dataInput -> ByteBinaryTag.byteBinaryTag(dataInput.readByte()), (byteBinaryTag, dataOutput) -> dataOutput.writeByte(byteBinaryTag.value()));
-    public static final BinaryTagType<ShortBinaryTag> SHORT = BinaryTagType.registerNumeric(ShortBinaryTag.class, (byte)2, dataInput -> ShortBinaryTag.shortBinaryTag(dataInput.readShort()), (shortBinaryTag, dataOutput) -> dataOutput.writeShort(shortBinaryTag.value()));
-    public static final BinaryTagType<IntBinaryTag> INT = BinaryTagType.registerNumeric(IntBinaryTag.class, (byte)3, dataInput -> IntBinaryTag.intBinaryTag(dataInput.readInt()), (intBinaryTag, dataOutput) -> dataOutput.writeInt(intBinaryTag.value()));
-    public static final BinaryTagType<LongBinaryTag> LONG = BinaryTagType.registerNumeric(LongBinaryTag.class, (byte)4, dataInput -> LongBinaryTag.longBinaryTag(dataInput.readLong()), (longBinaryTag, dataOutput) -> dataOutput.writeLong(longBinaryTag.value()));
-    public static final BinaryTagType<FloatBinaryTag> FLOAT = BinaryTagType.registerNumeric(FloatBinaryTag.class, (byte)5, dataInput -> FloatBinaryTag.floatBinaryTag(dataInput.readFloat()), (floatBinaryTag, dataOutput) -> dataOutput.writeFloat(floatBinaryTag.value()));
-    public static final BinaryTagType<DoubleBinaryTag> DOUBLE = BinaryTagType.registerNumeric(DoubleBinaryTag.class, (byte)6, dataInput -> DoubleBinaryTag.doubleBinaryTag(dataInput.readDouble()), (doubleBinaryTag, dataOutput) -> dataOutput.writeDouble(doubleBinaryTag.value()));
-    public static final BinaryTagType<ByteArrayBinaryTag> BYTE_ARRAY = BinaryTagType.register(ByteArrayBinaryTag.class, (byte)7, dataInput -> {
-        int n2 = dataInput.readInt();
-        try (BinaryTagScope binaryTagScope = TrackingDataInput.enter(dataInput, n2);){
-            byte[] byArray = new byte[n2];
-            dataInput.readFully(byArray);
-            ByteArrayBinaryTag byteArrayBinaryTag = ByteArrayBinaryTag.byteArrayBinaryTag(byArray);
-            return byteArrayBinaryTag;
-        }
-    }, (byteArrayBinaryTag, dataOutput) -> {
-        byte[] byArray = ByteArrayBinaryTagImpl.value(byteArrayBinaryTag);
-        dataOutput.writeInt(byArray.length);
-        dataOutput.write(byArray);
-    });
-    public static final BinaryTagType<StringBinaryTag> STRING = BinaryTagType.register(StringBinaryTag.class, (byte)8, dataInput -> StringBinaryTag.stringBinaryTag(dataInput.readUTF()), (stringBinaryTag, dataOutput) -> dataOutput.writeUTF(stringBinaryTag.value()));
-    public static final BinaryTagType<ListBinaryTag> LIST = BinaryTagType.register(ListBinaryTag.class, (byte)9, dataInput -> {
-        BinaryTagType<BinaryTag> binaryTagType = BinaryTagType.binaryTagType(dataInput.readByte());
-        int n2 = dataInput.readInt();
-        try (BinaryTagScope binaryTagScope = TrackingDataInput.enter(dataInput, (long)n2 * 8L);){
-            ArrayList<BinaryTag> arrayList = new ArrayList<BinaryTag>(n2);
-            for (int i2 = 0; i2 < n2; ++i2) {
-                arrayList.add(binaryTagType.read(dataInput));
-            }
-            ListBinaryTag listBinaryTag = ListBinaryTag.listBinaryTag(binaryTagType, arrayList);
-            return listBinaryTag;
-        }
-    }, (listBinaryTag, dataOutput) -> {
-        ListBinaryTag listBinaryTag2 = listBinaryTag.wrapHeterogeneity();
-        dataOutput.writeByte(listBinaryTag2.elementType().id());
-        int n2 = listBinaryTag2.size();
-        dataOutput.writeInt(n2);
-        for (BinaryTag binaryTag : listBinaryTag2) {
-            BinaryTagType.writeUntyped(binaryTag.type(), binaryTag, dataOutput);
-        }
-    });
-    public static final BinaryTagType<CompoundBinaryTag> COMPOUND = BinaryTagType.register(CompoundBinaryTag.class, (byte)10, dataInput -> {
-        try (BinaryTagScope binaryTagScope = TrackingDataInput.enter(dataInput);){
-            Object object;
-            BinaryTagType<BinaryTag> binaryTagType;
-            HashMap<String, BinaryTag> hashMap = new HashMap<String, BinaryTag>();
-            while ((binaryTagType = BinaryTagType.binaryTagType(dataInput.readByte())) != END) {
-                object = dataInput.readUTF();
-                BinaryTag binaryTag = binaryTagType.read(dataInput);
-                hashMap.put((String)object, binaryTag);
-            }
-            object = new CompoundBinaryTagImpl(hashMap);
-            return object;
-        }
-    }, (compoundBinaryTag, dataOutput) -> {
-        for (Map.Entry entry : compoundBinaryTag) {
-            BinaryTag binaryTag = (BinaryTag)entry.getValue();
-            if (binaryTag == null) continue;
-            BinaryTagType<? extends BinaryTag> binaryTagType = binaryTag.type();
-            dataOutput.writeByte(binaryTagType.id());
-            if (binaryTagType == END) continue;
-            dataOutput.writeUTF((String)entry.getKey());
-            BinaryTagType.writeUntyped(binaryTagType, binaryTag, dataOutput);
-        }
-        dataOutput.writeByte(END.id());
-    });
-    public static final BinaryTagType<IntArrayBinaryTag> INT_ARRAY = BinaryTagType.register(IntArrayBinaryTag.class, (byte)11, dataInput -> {
-        int n2 = dataInput.readInt();
-        try (BinaryTagScope binaryTagScope = TrackingDataInput.enter(dataInput, (long)n2 * 4L);){
-            int[] nArray = new int[n2];
-            for (int i2 = 0; i2 < n2; ++i2) {
-                nArray[i2] = dataInput.readInt();
-            }
-            IntArrayBinaryTag intArrayBinaryTag = IntArrayBinaryTag.intArrayBinaryTag(nArray);
-            return intArrayBinaryTag;
-        }
-    }, (intArrayBinaryTag, dataOutput) -> {
-        int[] nArray = IntArrayBinaryTagImpl.value(intArrayBinaryTag);
-        int n2 = nArray.length;
-        dataOutput.writeInt(n2);
-        for (int i2 = 0; i2 < n2; ++i2) {
-            dataOutput.writeInt(nArray[i2]);
-        }
-    });
-    public static final BinaryTagType<LongArrayBinaryTag> LONG_ARRAY = BinaryTagType.register(LongArrayBinaryTag.class, (byte)12, dataInput -> {
-        int n2 = dataInput.readInt();
-        try (BinaryTagScope binaryTagScope = TrackingDataInput.enter(dataInput, (long)n2 * 8L);){
-            long[] lArray = new long[n2];
-            for (int i2 = 0; i2 < n2; ++i2) {
-                lArray[i2] = dataInput.readLong();
-            }
-            LongArrayBinaryTag longArrayBinaryTag = LongArrayBinaryTag.longArrayBinaryTag(lArray);
-            return longArrayBinaryTag;
-        }
-    }, (longArrayBinaryTag, dataOutput) -> {
-        long[] lArray = LongArrayBinaryTagImpl.value(longArrayBinaryTag);
-        int n2 = lArray.length;
-        dataOutput.writeInt(n2);
-        for (int i2 = 0; i2 < n2; ++i2) {
-            dataOutput.writeLong(lArray[i2]);
-        }
-    });
-    public static final BinaryTagType<BinaryTag> LIST_WILDCARD = new BinaryTagType$Impl<BinaryTag>(BinaryTag.class, 127, dataInput -> {
-        throw new IllegalArgumentException("Unable to read values of placeholder type. This tag type exists only to indicate heterogeneous lists");
-    }, (binaryTag, dataOutput) -> {
-        throw new IllegalArgumentException("Unable to write values of placeholder type. This tag type exists only to indicate heterogeneous lists");
-    });
+   public static final BinaryTagType<EndBinaryTag> END = BinaryTagType.register(EndBinaryTag.class, (byte)0, var0 -> EndBinaryTag.endBinaryTag(), null);
+   public static final BinaryTagType<ByteBinaryTag> BYTE = BinaryTagType.registerNumeric(
+      ByteBinaryTag.class, (byte)1, var0 -> ByteBinaryTag.byteBinaryTag(var0.readByte()), (var0, var1) -> var1.writeByte(var0.value())
+   );
+   public static final BinaryTagType<ShortBinaryTag> SHORT = BinaryTagType.registerNumeric(
+      ShortBinaryTag.class, (byte)2, var0 -> ShortBinaryTag.shortBinaryTag(var0.readShort()), (var0, var1) -> var1.writeShort(var0.value())
+   );
+   public static final BinaryTagType<IntBinaryTag> INT = BinaryTagType.registerNumeric(
+      IntBinaryTag.class, (byte)3, var0 -> IntBinaryTag.intBinaryTag(var0.readInt()), (var0, var1) -> var1.writeInt(var0.value())
+   );
+   public static final BinaryTagType<LongBinaryTag> LONG = BinaryTagType.registerNumeric(
+      LongBinaryTag.class, (byte)4, var0 -> LongBinaryTag.longBinaryTag(var0.readLong()), (var0, var1) -> var1.writeLong(var0.value())
+   );
+   public static final BinaryTagType<FloatBinaryTag> FLOAT = BinaryTagType.registerNumeric(
+      FloatBinaryTag.class, (byte)5, var0 -> FloatBinaryTag.floatBinaryTag(var0.readFloat()), (var0, var1) -> var1.writeFloat(var0.value())
+   );
+   public static final BinaryTagType<DoubleBinaryTag> DOUBLE = BinaryTagType.registerNumeric(
+      DoubleBinaryTag.class, (byte)6, var0 -> DoubleBinaryTag.doubleBinaryTag(var0.readDouble()), (var0, var1) -> var1.writeDouble(var0.value())
+   );
+   public static final BinaryTagType<ByteArrayBinaryTag> BYTE_ARRAY = BinaryTagType.register(ByteArrayBinaryTag.class, (byte)7, var0 -> {
+      int var1 = var0.readInt();
+      BinaryTagScope var2 = TrackingDataInput.enter(var0, var1);
 
-    private BinaryTagTypes() {
-    }
+      ByteArrayBinaryTag var4;
+      try {
+         byte[] var3 = new byte[var1];
+         var0.readFully(var3);
+         var4 = ByteArrayBinaryTag.byteArrayBinaryTag(var3);
+      } catch (Throwable var6) {
+         if (var2 != null) {
+            try {
+               var2.close();
+            } catch (Throwable var5) {
+               var6.addSuppressed(var5);
+            }
+         }
+
+         throw var6;
+      }
+
+      if (var2 != null) {
+         var2.close();
+      }
+
+      return var4;
+   }, (var0, var1) -> {
+      byte[] var2 = ByteArrayBinaryTagImpl.value(var0);
+      var1.writeInt(var2.length);
+      var1.write(var2);
+   });
+   public static final BinaryTagType<StringBinaryTag> STRING = BinaryTagType.register(
+      StringBinaryTag.class, (byte)8, var0 -> StringBinaryTag.stringBinaryTag(var0.readUTF()), (var0, var1) -> var1.writeUTF(var0.value())
+   );
+   public static final BinaryTagType<ListBinaryTag> LIST = BinaryTagType.register(ListBinaryTag.class, (byte)9, var0 -> {
+      BinaryTagType var1 = BinaryTagType.binaryTagType(var0.readByte());
+      int var2 = var0.readInt();
+      BinaryTagScope var3 = TrackingDataInput.enter(var0, var2 * 8L);
+
+      ListBinaryTag var8;
+      try {
+         ArrayList var4 = new ArrayList(var2);
+
+         for (int var5 = 0; var5 < var2; var5++) {
+            var4.add(var1.read(var0));
+         }
+
+         var8 = ListBinaryTag.listBinaryTag(var1, var4);
+      } catch (Throwable var7) {
+         if (var3 != null) {
+            try {
+               var3.close();
+            } catch (Throwable var6) {
+               var7.addSuppressed(var6);
+            }
+         }
+
+         throw var7;
+      }
+
+      if (var3 != null) {
+         var3.close();
+      }
+
+      return var8;
+   }, (var0, var1) -> {
+      ListBinaryTag var2 = var0.wrapHeterogeneity();
+      var1.writeByte(var2.elementType().id());
+      int var3 = var2.size();
+      var1.writeInt(var3);
+
+      for (BinaryTag var5 : var2) {
+         BinaryTagType.writeUntyped(var5.type(), var5, var1);
+      }
+   });
+   public static final BinaryTagType<CompoundBinaryTag> COMPOUND = BinaryTagType.register(CompoundBinaryTag.class, (byte)10, var0 -> {
+      BinaryTagScope var1 = TrackingDataInput.enter(var0);
+
+      CompoundBinaryTagImpl var8;
+      try {
+         HashMap var2 = new HashMap();
+
+         BinaryTagType var3;
+         while ((var3 = BinaryTagType.binaryTagType(var0.readByte())) != END) {
+            String var4 = var0.readUTF();
+            BinaryTag var5 = var3.read(var0);
+            var2.put(var4, var5);
+         }
+
+         var8 = new CompoundBinaryTagImpl(var2);
+      } catch (Throwable var7) {
+         if (var1 != null) {
+            try {
+               var1.close();
+            } catch (Throwable var6) {
+               var7.addSuppressed(var6);
+            }
+         }
+
+         throw var7;
+      }
+
+      if (var1 != null) {
+         var1.close();
+      }
+
+      return var8;
+   }, (var0, var1) -> {
+      for (Entry var3 : var0) {
+         BinaryTag var4 = (BinaryTag)var3.getValue();
+         if (var4 != null) {
+            BinaryTagType var5 = var4.type();
+            var1.writeByte(var5.id());
+            if (var5 != END) {
+               var1.writeUTF((String)var3.getKey());
+               BinaryTagType.writeUntyped(var5, var4, var1);
+            }
+         }
+      }
+
+      var1.writeByte(END.id());
+   });
+   public static final BinaryTagType<IntArrayBinaryTag> INT_ARRAY = BinaryTagType.register(IntArrayBinaryTag.class, (byte)11, var0 -> {
+      int var1 = var0.readInt();
+      BinaryTagScope var2 = TrackingDataInput.enter(var0, var1 * 4L);
+
+      IntArrayBinaryTag var7;
+      try {
+         int[] var3 = new int[var1];
+
+         for (int var4 = 0; var4 < var1; var4++) {
+            var3[var4] = var0.readInt();
+         }
+
+         var7 = IntArrayBinaryTag.intArrayBinaryTag(var3);
+      } catch (Throwable var6) {
+         if (var2 != null) {
+            try {
+               var2.close();
+            } catch (Throwable var5) {
+               var6.addSuppressed(var5);
+            }
+         }
+
+         throw var6;
+      }
+
+      if (var2 != null) {
+         var2.close();
+      }
+
+      return var7;
+   }, (var0, var1) -> {
+      int[] var2 = IntArrayBinaryTagImpl.value(var0);
+      int var3 = var2.length;
+      var1.writeInt(var3);
+
+      for (int var4 = 0; var4 < var3; var4++) {
+         var1.writeInt(var2[var4]);
+      }
+   });
+   public static final BinaryTagType<LongArrayBinaryTag> LONG_ARRAY = BinaryTagType.register(LongArrayBinaryTag.class, (byte)12, var0 -> {
+      int var1 = var0.readInt();
+      BinaryTagScope var2 = TrackingDataInput.enter(var0, var1 * 8L);
+
+      LongArrayBinaryTag var7;
+      try {
+         long[] var3 = new long[var1];
+
+         for (int var4 = 0; var4 < var1; var4++) {
+            var3[var4] = var0.readLong();
+         }
+
+         var7 = LongArrayBinaryTag.longArrayBinaryTag(var3);
+      } catch (Throwable var6) {
+         if (var2 != null) {
+            try {
+               var2.close();
+            } catch (Throwable var5) {
+               var6.addSuppressed(var5);
+            }
+         }
+
+         throw var6;
+      }
+
+      if (var2 != null) {
+         var2.close();
+      }
+
+      return var7;
+   }, (var0, var1) -> {
+      long[] var2 = LongArrayBinaryTagImpl.value(var0);
+      int var3 = var2.length;
+      var1.writeInt(var3);
+
+      for (int var4 = 0; var4 < var3; var4++) {
+         var1.writeLong(var2[var4]);
+      }
+   });
+   public static final BinaryTagType<BinaryTag> LIST_WILDCARD = new BinaryTagType$Impl<>(BinaryTag.class, (byte)127, var0 -> {
+      throw new IllegalArgumentException("Unable to read values of placeholder type. This tag type exists only to indicate heterogeneous lists");
+   }, (var0, var1) -> {
+      throw new IllegalArgumentException("Unable to write values of placeholder type. This tag type exists only to indicate heterogeneous lists");
+   });
+
+   private BinaryTagTypes() {
+   }
 }
-

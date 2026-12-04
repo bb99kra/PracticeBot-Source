@@ -1,11 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.entity.Player
- *  org.jetbrains.annotations.NotNull
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.megavex.scoreboardlibrary.implementation.objective;
 
 import java.util.Collection;
@@ -19,152 +11,151 @@ import nexus.libs.megavex.scoreboardlibrary.api.objective.ObjectiveRenderType;
 import nexus.libs.megavex.scoreboardlibrary.api.objective.ObjectiveScore;
 import nexus.libs.megavex.scoreboardlibrary.api.objective.ScoreFormat;
 import nexus.libs.megavex.scoreboardlibrary.api.objective.ScoreboardObjective;
-import nexus.libs.megavex.scoreboardlibrary.implementation.objective.ObjectiveManagerTask;
-import nexus.libs.megavex.scoreboardlibrary.implementation.objective.ObjectiveManagerTask$UpdateObjective;
-import nexus.libs.megavex.scoreboardlibrary.implementation.objective.ObjectiveManagerTask$UpdateScore;
 import nexus.libs.megavex.scoreboardlibrary.implementation.packetAdapter.PropertiesPacketType;
 import nexus.libs.megavex.scoreboardlibrary.implementation.packetAdapter.objective.ObjectivePacketAdapter;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-public final class ScoreboardObjectiveImpl
-implements ScoreboardObjective {
-    private final ObjectivePacketAdapter packetAdapter;
-    private final Queue<ObjectiveManagerTask> taskQueue;
-    private final String name;
-    private final Map<String, ObjectiveScore> scores = new HashMap<String, ObjectiveScore>();
-    private Component value = Component.empty();
-    private ObjectiveRenderType renderType = ObjectiveRenderType.INTEGER;
-    private ScoreFormat defaultScoreFormat;
-    private boolean closed;
-    private boolean wasDisplayed;
+public final class ScoreboardObjectiveImpl implements ScoreboardObjective {
+   private final ObjectivePacketAdapter packetAdapter;
+   private final Queue<ObjectiveManagerTask> taskQueue;
+   private final String name;
+   private final Map<String, ObjectiveScore> scores = new HashMap<>();
+   private Component value = Component.empty();
+   private ObjectiveRenderType renderType = ObjectiveRenderType.INTEGER;
+   private ScoreFormat defaultScoreFormat;
+   private boolean closed;
+   private boolean wasDisplayed;
 
-    public ScoreboardObjectiveImpl(@NotNull ObjectivePacketAdapter objectivePacketAdapter, @NotNull Queue<ObjectiveManagerTask> queue, @NotNull String string) {
-        this.packetAdapter = objectivePacketAdapter;
-        this.taskQueue = queue;
-        this.name = string;
-    }
+   public ScoreboardObjectiveImpl(@NotNull ObjectivePacketAdapter var1, @NotNull Queue<ObjectiveManagerTask> var2, @NotNull String var3) {
+      this.packetAdapter = var1;
+      this.taskQueue = var2;
+      this.name = var3;
+   }
 
-    public ObjectivePacketAdapter packetAdapter() {
-        return this.packetAdapter;
-    }
+   public ObjectivePacketAdapter packetAdapter() {
+      return this.packetAdapter;
+   }
 
-    @NotNull
-    public Map<String, ObjectiveScore> scores() {
-        return this.scores;
-    }
+   @NotNull
+   public Map<String, ObjectiveScore> scores() {
+      return this.scores;
+   }
 
-    @NotNull
-    public String name() {
-        return this.name;
-    }
+   @NotNull
+   public String name() {
+      return this.name;
+   }
 
-    public void close() {
-        this.closed = true;
-    }
+   public void close() {
+      this.closed = true;
+   }
 
-    @Override
-    @NotNull
-    public Component value() {
-        return this.value;
-    }
+   @NotNull
+   @Override
+   public Component value() {
+      return this.value;
+   }
 
-    @Override
-    @NotNull
-    public ScoreboardObjective value(@NotNull ComponentLike componentLike) {
-        Component component = componentLike.asComponent();
-        if (!this.value.equals(component)) {
-            this.value = component;
-            if (!this.closed) {
-                this.taskQueue.add(new ObjectiveManagerTask$UpdateObjective(this));
-            }
-        }
-        return this;
-    }
-
-    @Override
-    @NotNull
-    public ObjectiveRenderType renderType() {
-        return this.renderType;
-    }
-
-    @Override
-    @NotNull
-    public ScoreboardObjective renderType(@NotNull ObjectiveRenderType objectiveRenderType) {
-        if (this.renderType != objectiveRenderType) {
-            this.renderType = objectiveRenderType;
-            if (!this.closed) {
-                this.taskQueue.add(new ObjectiveManagerTask$UpdateObjective(this));
-            }
-        }
-        return this;
-    }
-
-    @Override
-    @Nullable
-    public ScoreFormat defaultScoreFormat() {
-        return this.defaultScoreFormat;
-    }
-
-    @Override
-    public void defaultScoreFormat(@Nullable ScoreFormat scoreFormat) {
-        if (!Objects.equals(this.defaultScoreFormat, scoreFormat)) {
-            this.defaultScoreFormat = scoreFormat;
+   @NotNull
+   @Override
+   public ScoreboardObjective value(@NotNull ComponentLike var1) {
+      Component var2 = var1.asComponent();
+      if (!this.value.equals(var2)) {
+         this.value = var2;
+         if (!this.closed) {
             this.taskQueue.add(new ObjectiveManagerTask$UpdateObjective(this));
-        }
-    }
+         }
+      }
 
-    @Override
-    public void refreshProperties() {
-        if (!this.closed) {
+      return this;
+   }
+
+   @NotNull
+   @Override
+   public ObjectiveRenderType renderType() {
+      return this.renderType;
+   }
+
+   @NotNull
+   @Override
+   public ScoreboardObjective renderType(@NotNull ObjectiveRenderType var1) {
+      if (this.renderType != var1) {
+         this.renderType = var1;
+         if (!this.closed) {
             this.taskQueue.add(new ObjectiveManagerTask$UpdateObjective(this));
-        }
-    }
+         }
+      }
 
-    @Override
-    @Nullable
-    public ObjectiveScore scoreInfo(@NotNull String string) {
-        return this.scores.get(string);
-    }
+      return this;
+   }
 
-    @Override
-    @NotNull
-    public ScoreboardObjective score(@NotNull String string, ObjectiveScore objectiveScore) {
-        ObjectiveScore objectiveScore2 = this.scores.put(string, objectiveScore);
-        if (!Objects.equals(objectiveScore2, objectiveScore)) {
-            this.taskQueue.add(new ObjectiveManagerTask$UpdateScore(this, string, objectiveScore));
-        }
-        return this;
-    }
+   @Nullable
+   @Override
+   public ScoreFormat defaultScoreFormat() {
+      return this.defaultScoreFormat;
+   }
 
-    @Override
-    @NotNull
-    public ScoreboardObjective removeScore(@NotNull String string) {
-        if (this.scores.remove(string) != null) {
-            this.taskQueue.add(new ObjectiveManagerTask$UpdateScore(this, string, null));
-        }
-        return this;
-    }
+   @Override
+   public void defaultScoreFormat(@Nullable ScoreFormat var1) {
+      if (!Objects.equals(this.defaultScoreFormat, var1)) {
+         this.defaultScoreFormat = var1;
+         this.taskQueue.add(new ObjectiveManagerTask$UpdateObjective(this));
+      }
+   }
 
-    @Override
-    public void refreshScore(@NotNull String string) {
-        ObjectiveScore objectiveScore = this.scores.get(string);
-        if (objectiveScore != null) {
-            this.taskQueue.add(new ObjectiveManagerTask$UpdateScore(this, string, objectiveScore));
-        }
-    }
+   @Override
+   public void refreshProperties() {
+      if (!this.closed) {
+         this.taskQueue.add(new ObjectiveManagerTask$UpdateObjective(this));
+      }
+   }
 
-    public void sendProperties(@NotNull Collection<Player> collection, @NotNull PropertiesPacketType propertiesPacketType) {
-        this.packetAdapter.sendProperties(collection, propertiesPacketType, this.value, this.renderType, this.defaultScoreFormat);
-    }
+   @Nullable
+   @Override
+   public ObjectiveScore scoreInfo(@NotNull String var1) {
+      return this.scores.get(var1);
+   }
 
-    public boolean wasDisplayed() {
-        return this.wasDisplayed;
-    }
+   @NotNull
+   @Override
+   public ScoreboardObjective score(@NotNull String var1, ObjectiveScore var2) {
+      ObjectiveScore var3 = this.scores.put(var1, var2);
+      if (!Objects.equals(var3, var2)) {
+         this.taskQueue.add(new ObjectiveManagerTask$UpdateScore(this, var1, var2));
+      }
 
-    public void wasDisplayed(boolean bl2) {
-        this.wasDisplayed = bl2;
-    }
+      return this;
+   }
+
+   @NotNull
+   @Override
+   public ScoreboardObjective removeScore(@NotNull String var1) {
+      if (this.scores.remove(var1) != null) {
+         this.taskQueue.add(new ObjectiveManagerTask$UpdateScore(this, var1, null));
+      }
+
+      return this;
+   }
+
+   @Override
+   public void refreshScore(@NotNull String var1) {
+      ObjectiveScore var2 = this.scores.get(var1);
+      if (var2 != null) {
+         this.taskQueue.add(new ObjectiveManagerTask$UpdateScore(this, var1, var2));
+      }
+   }
+
+   public void sendProperties(@NotNull Collection<Player> var1, @NotNull PropertiesPacketType var2) {
+      this.packetAdapter.sendProperties(var1, var2, this.value, this.renderType, this.defaultScoreFormat);
+   }
+
+   public boolean wasDisplayed() {
+      return this.wasDisplayed;
+   }
+
+   public void wasDisplayed(boolean var1) {
+      this.wasDisplayed = var1;
+   }
 }
-

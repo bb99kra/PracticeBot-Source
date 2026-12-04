@@ -1,16 +1,10 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
-
-import com.sheldera.practicebot.x.t;
 
 @FunctionalInterface
 public interface df<T, R> {
-    public static <T> df<T, t<T>> dS() {
-        return t2 -> t2;
-    }
+   static <T> df<T, t<T>> dS() {
+      return var0 -> var0;
+   }
 
-    public R map(t<T> var1);
+   R map(t<T> var1);
 }
-

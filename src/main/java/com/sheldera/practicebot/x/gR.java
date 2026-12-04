@@ -1,78 +1,59 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.command.CommandSender
- *  org.bukkit.entity.Player
- *  org.bukkit.event.HandlerList
- *  org.bukkit.event.Listener
- */
 package com.sheldera.practicebot.x;
 
 import com.sheldera.nexusnpc.api.NexusCoreAPI;
 import com.sheldera.nexusnpc.api.util.Messaging;
-import com.sheldera.practicebot.x.nL;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
-import org.bukkit.command.CommandSender;
+import java.util.Map.Entry;
 import org.bukkit.entity.Player;
 import org.bukkit.event.HandlerList;
 import org.bukkit.event.Listener;
 
-public abstract class gR
-implements Listener {
-    private static final Map<UUID, gR> bfj;
-    private static final /* synthetic */ String bfk;
+public abstract class gR implements Listener {
+   private static final Map<UUID, gR> bfj = new HashMap<>();
 
-    public abstract void pw();
+   public abstract void pw();
 
-    public abstract void px();
+   public abstract void px();
 
-    private static void a(Player player, gR gR2) {
-        gR2.pw();
-        player.getServer().getPluginManager().registerEvents((Listener)gR2, NexusCoreAPI.im());
-        bfj.put(player.getUniqueId(), gR2);
-    }
+   private static void a(Player var0, gR var1) {
+      var1.pw();
+      var0.getServer().getPluginManager().registerEvents(var1, NexusCoreAPI.im());
+      bfj.put(var0.getUniqueId(), var1);
+   }
 
-    public static void b(Player player, gR gR2) {
-        if (gR2 == null) {
-            return;
-        }
-        gR gR3 = bfj.get(player.getUniqueId());
-        if (gR3 == null) {
-            gR.a(player, gR2);
-        } else if (gR3.getClass() == gR2.getClass()) {
-            gR.s(player);
-        } else {
-            Messaging.a((CommandSender)player, bfk, new Object[0]);
-        }
-    }
+   public static void b(Player var0, gR var1) {
+      if (var1 != null) {
+         gR var2 = bfj.get(var0.getUniqueId());
+         if (var2 == null) {
+            a(var0, var1);
+         } else if (var2.getClass() == var1.getClass()) {
+            s(var0);
+         } else {
+            Messaging.a(var0, bfk);
+         }
+      }
+   }
 
-    public static boolean r(Player player) {
-        return bfj.containsKey(player.getUniqueId());
-    }
+   public static boolean r(Player var0) {
+      return bfj.containsKey(var0.getUniqueId());
+   }
 
-    public static void s(Player player) {
-        if (!gR.r(player)) {
-            return;
-        }
-        gR gR2 = bfj.remove(player.getUniqueId());
-        HandlerList.unregisterAll((Listener)gR2);
-        gR2.px();
-    }
+   public static void s(Player var0) {
+      if (r(var0)) {
+         gR var1 = bfj.remove(var0.getUniqueId());
+         HandlerList.unregisterAll(var1);
+         var1.px();
+      }
+   }
 
-    public static void py() {
-        for (Map.Entry<UUID, gR> entry : bfj.entrySet()) {
-            entry.getValue().px();
-            HandlerList.unregisterAll((Listener)entry.getValue());
-        }
-        bfj.clear();
-    }
+   public static void py() {
+      for (Entry var1 : bfj.entrySet()) {
+         ((gR)var1.getValue()).px();
+         HandlerList.unregisterAll((Listener)var1.getValue());
+      }
 
-    static {
-        bfk = nL.h("X5A+Ekqu2QnVqSKpAFeg3FAgj9srQ1GkBQ0z2kBOdf0haQ==", -163745849);
-        bfj = new HashMap<UUID, gR>();
-    }
+      bfj.clear();
+   }
 }
-

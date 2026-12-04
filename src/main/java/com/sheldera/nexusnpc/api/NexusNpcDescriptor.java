@@ -1,54 +1,35 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.entity.EntityType
- */
 package com.sheldera.nexusnpc.api;
 
-import com.sheldera.practicebot.x.nL;
 import java.util.Objects;
 import java.util.UUID;
 import org.bukkit.entity.EntityType;
 
 public final class NexusNpcDescriptor {
-    private final String aoC;
-    private final String aoD;
-    private final EntityType aoE;
-    private final UUID aoF;
-    private static final /* synthetic */ String aoG;
-    private static final /* synthetic */ String aoH;
-    private static final /* synthetic */ String aoI;
-    private static final /* synthetic */ String aoJ;
+   private final String aoC;
+   private final String aoD;
+   private final EntityType aoE;
+   private final UUID aoF;
 
-    public NexusNpcDescriptor(UUID uUID, String string, String string2, EntityType entityType) {
-        this.aoF = Objects.requireNonNull(uUID, aoG);
-        this.aoD = Objects.requireNonNull(string, aoH);
-        this.aoC = Objects.requireNonNull(string2, aoI);
-        this.aoE = Objects.requireNonNull(entityType, aoJ);
-    }
+   public NexusNpcDescriptor(UUID var1, String var2, String var3, EntityType var4) {
+      this.aoF = Objects.requireNonNull(var1, aoG);
+      this.aoD = Objects.requireNonNull(var2, aoH);
+      this.aoC = Objects.requireNonNull(var3, aoI);
+      this.aoE = Objects.requireNonNull(var4, aoJ);
+   }
 
-    public String iA() {
-        return this.aoC;
-    }
+   public String iA() {
+      return this.aoC;
+   }
 
-    public String iC() {
-        return this.aoD;
-    }
+   public String iC() {
+      return this.aoD;
+   }
 
-    public EntityType getType() {
-        return this.aoE;
-    }
+   public EntityType getType() {
+      return this.aoE;
+   }
 
-    public UUID iE() {
-        return this.aoF;
-    }
-
-    static {
-        aoG = nL.h("3QMLFrgAztk=", 1801371757);
-        aoH = nL.h("YuPhfVMqobg=", -343021911);
-        aoI = nL.h("vcGDxzhSiwE4aQs=", 1199342674);
-        aoJ = nL.h("OC5wxw==", -2142804497);
-    }
+   public UUID iE() {
+      return this.aoF;
+   }
 }
-

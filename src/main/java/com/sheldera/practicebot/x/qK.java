@@ -1,18 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.command.Command
- *  org.bukkit.command.CommandExecutor
- *  org.bukkit.command.CommandSender
- *  org.bukkit.command.TabCompleter
- *  org.bukkit.entity.Player
- */
 package com.sheldera.practicebot.x;
 
 import com.sheldera.practicebot.PracticeBotPlugin;
-import com.sheldera.practicebot.x.nY;
-import com.sheldera.practicebot.x.qL;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -23,126 +11,141 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.command.TabCompleter;
 import org.bukkit.entity.Player;
 
-public class qK
-implements CommandExecutor,
-TabCompleter {
-    private static final String cKP = "practicebot.spawn.normal";
-    private static final String cKQ = "practicebot.spawn.cpvp";
-    private static final String cKR = "practicebot.spawn.mace";
-    private static final String cKS = "practicebot.spawn.cart";
-    private static final String cKT = "practicebot.spawn.uhc";
-    private final PracticeBotPlugin cKU;
+public class qK implements CommandExecutor, TabCompleter {
+   private static final String cKP = "practicebot.spawn.normal";
+   private static final String cKQ = "practicebot.spawn.cpvp";
+   private static final String cKR = "practicebot.spawn.mace";
+   private static final String cKS = "practicebot.spawn.cart";
+   private static final String cKT = "practicebot.spawn.uhc";
+   private final PracticeBotPlugin cKU;
 
-    public qK(PracticeBotPlugin practiceBotPlugin) {
-        this.cKU = practiceBotPlugin;
-    }
+   public qK(PracticeBotPlugin var1) {
+      this.cKU = var1;
+   }
 
-    public boolean onCommand(CommandSender commandSender, Command command, String string, String[] stringArray) {
-        String string2;
-        if (!this.cKU.Bf()) {
-            commandSender.sendMessage(this.cKU.Bo());
-            return true;
-        }
-        if (stringArray.length == 0) {
-            return this.ad(commandSender);
-        }
-        return switch (string2 = stringArray[0].toLowerCase(Locale.ROOT)) {
-            case "spawn" -> this.a(commandSender, this::l1);
-            case "info" -> this.ah(commandSender);
-            case "help" -> this.ad(commandSender);
+   @Override
+   public boolean onCommand(CommandSender var1, Command var2, String var3, String[] var4) {
+      if (!this.cKU.Bf()) {
+         var1.sendMessage(this.cKU.Bo());
+         return true;
+      } else if (var4.length == 0) {
+         return this.ad(var1);
+      } else {
+         String var5 = var4[0].toLowerCase(Locale.ROOT);
+
+         return switch (var5) {
+            case "spawn" -> this.a(var1, this::l1);
+            case "info" -> this.ah(var1);
+            case "help" -> this.ad(var1);
             default -> {
-                commandSender.sendMessage(nY.cK("invalid-usage.practicebot"));
-                yield true;
+               var1.sendMessage(nY.cK("invalid-usage.practicebot"));
+               yield true;
             }
-        };
-    }
+         };
+      }
+   }
 
-    private boolean l1(Player player) {
-        if (!this.cKU.Br()) {
-            player.sendMessage(nY.cK("npc-engine-not-ready"));
-            return true;
-        }
-        if (!this.an((CommandSender)player)) {
-            player.sendMessage(nY.cK("no-permission"));
-            return true;
-        }
-        this.cKU.BH().aK(player);
-        return true;
-    }
+   private boolean l1(Player var1) {
+      if (!this.cKU.Br()) {
+         var1.sendMessage(nY.cK("npc-engine-not-ready"));
+         return true;
+      } else if (!this.an(var1)) {
+         var1.sendMessage(nY.cK("no-permission"));
+         return true;
+      } else {
+         this.cKU.BH().aK(var1);
+         return true;
+      }
+   }
 
-    private boolean ah(CommandSender commandSender) {
-        String string = this.cKU.Br() ? nY.cL("info.npc-engine-ready") : nY.cL("info.npc-engine-not-ready");
-        List<String> list = nY.f("info.lines", "{version}", this.cKU.getDescription().getVersion(), "{author}", String.join((CharSequence)", ", this.cKU.getDescription().getAuthors()), "{npc_engine_status}", string, "{citizens_status}", string);
-        commandSender.sendMessage(nY.cL("info.header"));
-        for (String string2 : list) {
-            commandSender.sendMessage(string2);
-        }
-        commandSender.sendMessage(nY.cL("info.footer"));
-        return true;
-    }
+   private boolean ah(CommandSender var1) {
+      String var2 = this.cKU.Br() ? nY.cL("info.npc-engine-ready") : nY.cL("info.npc-engine-not-ready");
+      List var3 = nY.f(
+         "info.lines",
+         "{version}",
+         this.cKU.getDescription().getVersion(),
+         "{author}",
+         String.join(", ", this.cKU.getDescription().getAuthors()),
+         "{npc_engine_status}",
+         var2,
+         "{citizens_status}",
+         var2
+      );
+      var1.sendMessage(nY.cL("info.header"));
 
-    private boolean ad(CommandSender commandSender) {
-        commandSender.sendMessage(nY.cL("help.header"));
-        for (String string : nY.cM("help.spawn-commands")) {
-            commandSender.sendMessage(string);
-        }
-        commandSender.sendMessage(nY.cL("help.footer"));
-        return true;
-    }
+      for (String var5 : var3) {
+         var1.sendMessage(var5);
+      }
 
-    public List<String> onTabComplete(CommandSender commandSender, Command command, String string, String[] stringArray) {
-        if (!this.cKU.Bf()) {
-            return Collections.emptyList();
-        }
-        if (stringArray.length != 1) {
-            return Collections.emptyList();
-        }
-        ArrayList<String> arrayList = new ArrayList<String>();
-        if (this.an(commandSender)) {
-            this.a(arrayList, "spawn", stringArray[0]);
-        }
-        this.a(arrayList, "info", stringArray[0]);
-        this.a(arrayList, "help", stringArray[0]);
-        return arrayList;
-    }
+      var1.sendMessage(nY.cL("info.footer"));
+      return true;
+   }
 
-    private boolean a(CommandSender commandSender, qL qL2) {
-        if (!(commandSender instanceof Player)) {
-            commandSender.sendMessage(nY.cL("player-only"));
-            return true;
-        }
-        Player player = (Player)commandSender;
-        return qL2.handle(player);
-    }
+   private boolean ad(CommandSender var1) {
+      var1.sendMessage(nY.cL("help.header"));
 
-    private boolean ai(CommandSender commandSender) {
-        return commandSender.hasPermission(cKP) || commandSender.hasPermission(this.cKU.Bs().yK());
-    }
+      for (String var3 : nY.cM("help.spawn-commands")) {
+         var1.sendMessage(var3);
+      }
 
-    private boolean aj(CommandSender commandSender) {
-        return commandSender.hasPermission(cKQ) || commandSender.hasPermission(this.cKU.Bs().yK());
-    }
+      var1.sendMessage(nY.cL("help.footer"));
+      return true;
+   }
 
-    private boolean ak(CommandSender commandSender) {
-        return commandSender.hasPermission(cKR) || commandSender.hasPermission(this.cKU.Bs().yK());
-    }
+   @Override
+   public List<String> onTabComplete(CommandSender var1, Command var2, String var3, String[] var4) {
+      if (!this.cKU.Bf()) {
+         return Collections.emptyList();
+      } else if (var4.length != 1) {
+         return Collections.emptyList();
+      } else {
+         ArrayList var5 = new ArrayList();
+         if (this.an(var1)) {
+            this.a(var5, "spawn", var4[0]);
+         }
 
-    private boolean al(CommandSender commandSender) {
-        return commandSender.hasPermission(cKS) || commandSender.hasPermission(this.cKU.Bs().yK());
-    }
+         this.a(var5, "info", var4[0]);
+         this.a(var5, "help", var4[0]);
+         return var5;
+      }
+   }
 
-    private boolean am(CommandSender commandSender) {
-        return commandSender.hasPermission(cKT) || commandSender.hasPermission(this.cKU.Bs().yK());
-    }
+   private boolean a(CommandSender var1, qL var2) {
+      if (var1 instanceof Player var3) {
+         return var2.handle(var3);
+      } else {
+         var1.sendMessage(nY.cL("player-only"));
+         return true;
+      }
+   }
 
-    private boolean an(CommandSender commandSender) {
-        return this.ai(commandSender) || this.aj(commandSender) || this.ak(commandSender) || this.al(commandSender) || this.am(commandSender);
-    }
+   private boolean ai(CommandSender var1) {
+      return var1.hasPermission("practicebot.spawn.normal") || var1.hasPermission(this.cKU.Bs().yK());
+   }
 
-    private void a(List<String> list, String string, String string2) {
-        if (string.toLowerCase(Locale.ROOT).startsWith(string2.toLowerCase(Locale.ROOT))) {
-            list.add(string);
-        }
-    }
+   private boolean aj(CommandSender var1) {
+      return var1.hasPermission("practicebot.spawn.cpvp") || var1.hasPermission(this.cKU.Bs().yK());
+   }
+
+   private boolean ak(CommandSender var1) {
+      return var1.hasPermission("practicebot.spawn.mace") || var1.hasPermission(this.cKU.Bs().yK());
+   }
+
+   private boolean al(CommandSender var1) {
+      return var1.hasPermission("practicebot.spawn.cart") || var1.hasPermission(this.cKU.Bs().yK());
+   }
+
+   private boolean am(CommandSender var1) {
+      return var1.hasPermission("practicebot.spawn.uhc") || var1.hasPermission(this.cKU.Bs().yK());
+   }
+
+   private boolean an(CommandSender var1) {
+      return this.ai(var1) || this.aj(var1) || this.ak(var1) || this.al(var1) || this.am(var1);
+   }
+
+   private void a(List<String> var1, String var2, String var3) {
+      if (var2.toLowerCase(Locale.ROOT).startsWith(var3.toLowerCase(Locale.ROOT))) {
+         var1.add(var2);
+      }
+   }
 }
-

@@ -1,49 +1,49 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
 
 import java.util.Arrays;
 
 public class by {
-    private final double[] bK;
-    private final double[] bL;
+   private final double[] bK;
+   private final double[] bL;
 
-    public by(double[] dArray, double[] dArray2) {
-        this.bK = dArray;
-        this.bL = dArray2;
-    }
+   public by(double[] var1, double[] var2) {
+      this.bK = var1;
+      this.bL = var2;
+   }
 
-    public by(double[] dArray) {
-        int n2 = dArray.length >> 1;
-        this.bK = new double[n2];
-        this.bL = new double[n2];
-        System.arraycopy(dArray, 0, this.bK, 0, n2);
-        System.arraycopy(dArray, n2, this.bL, 0, n2);
-    }
+   public by(double[] var1) {
+      int var2 = var1.length >> 1;
+      this.bK = new double[var2];
+      this.bL = new double[var2];
+      System.arraycopy(var1, 0, this.bK, 0, var2);
+      System.arraycopy(var1, var2, this.bL, 0, var2);
+   }
 
-    public double[] u1() {
-        return this.bK;
-    }
+   public double[] u1() {
+      return this.bK;
+   }
 
-    public double[] v0() {
-        return this.bL;
-    }
+   public double[] v0() {
+      return this.bL;
+   }
 
-    public boolean equals(Object object) {
-        if (object == null || !(object instanceof by)) {
-            return false;
-        }
-        by by2 = (by)object;
-        return Arrays.equals(this.bK, by2.bK) && Arrays.equals(this.bL, by2.bL);
-    }
+   @Override
+   public boolean equals(Object var1) {
+      if (var1 != null && var1 instanceof by) {
+         by var2 = (by)var1;
+         return Arrays.equals(this.bK, var2.bK) && Arrays.equals(this.bL, var2.bL);
+      } else {
+         return false;
+      }
+   }
 
-    public int hashCode() {
-        return Arrays.hashCode(this.bK) ^ Arrays.hashCode(this.bL);
-    }
+   @Override
+   public int hashCode() {
+      return Arrays.hashCode(this.bK) ^ Arrays.hashCode(this.bL);
+   }
 
-    public String toString() {
-        return "{" + Arrays.toString(this.bK) + "," + Arrays.toString(this.bL) + "}";
-    }
+   @Override
+   public String toString() {
+      return "{" + Arrays.toString(this.bK) + "," + Arrays.toString(this.bL) + "}";
+   }
 }
-

@@ -1,122 +1,117 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.NotNull
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.kyori.adventure.resource;
 
 import java.util.List;
 import java.util.Objects;
 import java.util.stream.Stream;
 import nexus.libs.kyori.adventure.internal.Internals;
-import nexus.libs.kyori.adventure.resource.ResourcePackCallback;
-import nexus.libs.kyori.adventure.resource.ResourcePackInfo;
-import nexus.libs.kyori.adventure.resource.ResourcePackInfoLike;
-import nexus.libs.kyori.adventure.resource.ResourcePackRequest;
 import nexus.libs.kyori.adventure.text.Component;
 import nexus.libs.kyori.adventure.util.MonkeyBars;
 import nexus.libs.kyori.examination.ExaminableProperty;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-final class ResourcePackRequestImpl
-implements ResourcePackRequest {
-    private final List<ResourcePackInfo> packs;
-    private final ResourcePackCallback cb;
-    private final boolean replace;
-    private final boolean required;
-    @Nullable
-    private final Component prompt;
+final class ResourcePackRequestImpl implements ResourcePackRequest {
+   private final List<ResourcePackInfo> packs;
+   private final ResourcePackCallback cb;
+   private final boolean replace;
+   private final boolean required;
+   @Nullable
+   private final Component prompt;
 
-    ResourcePackRequestImpl(List<ResourcePackInfo> list, ResourcePackCallback resourcePackCallback, boolean bl2, boolean bl3, @Nullable Component component) {
-        this.packs = list;
-        this.cb = resourcePackCallback;
-        this.replace = bl2;
-        this.required = bl3;
-        this.prompt = component;
-    }
+   ResourcePackRequestImpl(List<ResourcePackInfo> var1, ResourcePackCallback var2, boolean var3, boolean var4, @Nullable Component var5) {
+      this.packs = var1;
+      this.cb = var2;
+      this.replace = var3;
+      this.required = var4;
+      this.prompt = var5;
+   }
 
-    @Override
-    @NotNull
-    public List<ResourcePackInfo> packs() {
-        return this.packs;
-    }
+   @NotNull
+   @Override
+   public List<ResourcePackInfo> packs() {
+      return this.packs;
+   }
 
-    @Override
-    @NotNull
-    public ResourcePackRequest packs(@NotNull Iterable<? extends ResourcePackInfoLike> iterable) {
-        if (this.packs.equals(iterable)) {
-            return this;
-        }
-        return new ResourcePackRequestImpl(MonkeyBars.toUnmodifiableList(ResourcePackInfoLike::asResourcePackInfo, iterable), this.cb, this.replace, this.required, this.prompt);
-    }
+   @NotNull
+   @Override
+   public ResourcePackRequest packs(@NotNull Iterable<? extends ResourcePackInfoLike> var1) {
+      return this.packs.equals(var1)
+         ? this
+         : new ResourcePackRequestImpl(
+            MonkeyBars.toUnmodifiableList(ResourcePackInfoLike::asResourcePackInfo, var1), this.cb, this.replace, this.required, this.prompt
+         );
+   }
 
-    @Override
-    @NotNull
-    public ResourcePackCallback callback() {
-        return this.cb;
-    }
+   @NotNull
+   @Override
+   public ResourcePackCallback callback() {
+      return this.cb;
+   }
 
-    @Override
-    @NotNull
-    public ResourcePackRequest callback(@NotNull ResourcePackCallback resourcePackCallback) {
-        if (resourcePackCallback == this.cb) {
-            return this;
-        }
-        return new ResourcePackRequestImpl(this.packs, Objects.requireNonNull(resourcePackCallback, "cb"), this.replace, this.required, this.prompt);
-    }
+   @NotNull
+   @Override
+   public ResourcePackRequest callback(@NotNull ResourcePackCallback var1) {
+      return var1 == this.cb ? this : new ResourcePackRequestImpl(this.packs, Objects.requireNonNull(var1, "cb"), this.replace, this.required, this.prompt);
+   }
 
-    @Override
-    public boolean replace() {
-        return this.replace;
-    }
+   @Override
+   public boolean replace() {
+      return this.replace;
+   }
 
-    @Override
-    public boolean required() {
-        return this.required;
-    }
+   @Override
+   public boolean required() {
+      return this.required;
+   }
 
-    @Override
-    @Nullable
-    public Component prompt() {
-        return this.prompt;
-    }
+   @Nullable
+   @Override
+   public Component prompt() {
+      return this.prompt;
+   }
 
-    @Override
-    @NotNull
-    public ResourcePackRequest replace(boolean bl2) {
-        if (bl2 == this.replace) {
-            return this;
-        }
-        return new ResourcePackRequestImpl(this.packs, this.cb, bl2, this.required, this.prompt);
-    }
+   @NotNull
+   @Override
+   public ResourcePackRequest replace(boolean var1) {
+      return var1 == this.replace ? this : new ResourcePackRequestImpl(this.packs, this.cb, var1, this.required, this.prompt);
+   }
 
-    public boolean equals(@Nullable Object object) {
-        if (this == object) {
-            return true;
-        }
-        if (object == null || this.getClass() != object.getClass()) {
-            return false;
-        }
-        ResourcePackRequestImpl resourcePackRequestImpl = (ResourcePackRequestImpl)object;
-        return this.replace == resourcePackRequestImpl.replace && Objects.equals(this.packs, resourcePackRequestImpl.packs) && Objects.equals(this.cb, resourcePackRequestImpl.cb) && this.required == resourcePackRequestImpl.required && Objects.equals(this.prompt, resourcePackRequestImpl.prompt);
-    }
+   @Override
+   public boolean equals(@Nullable Object var1) {
+      if (this == var1) {
+         return true;
+      } else if (var1 != null && this.getClass() == var1.getClass()) {
+         ResourcePackRequestImpl var2 = (ResourcePackRequestImpl)var1;
+         return this.replace == var2.replace
+            && Objects.equals(this.packs, var2.packs)
+            && Objects.equals(this.cb, var2.cb)
+            && this.required == var2.required
+            && Objects.equals(this.prompt, var2.prompt);
+      } else {
+         return false;
+      }
+   }
 
-    public int hashCode() {
-        return Objects.hash(this.packs, this.cb, this.replace, this.required, this.prompt);
-    }
+   @Override
+   public int hashCode() {
+      return Objects.hash(this.packs, this.cb, this.replace, this.required, this.prompt);
+   }
 
-    @NotNull
-    public String toString() {
-        return Internals.toString(this);
-    }
+   @NotNull
+   @Override
+   public String toString() {
+      return Internals.toString(this);
+   }
 
-    @Override
-    @NotNull
-    public Stream<? extends ExaminableProperty> examinableProperties() {
-        return Stream.of(ExaminableProperty.of("packs", this.packs), ExaminableProperty.of("callback", this.cb), ExaminableProperty.of("replace", this.replace), ExaminableProperty.of("required", this.required), ExaminableProperty.of("prompt", this.prompt));
-    }
+   @NotNull
+   @Override
+   public Stream<? extends ExaminableProperty> examinableProperties() {
+      return Stream.of(
+         ExaminableProperty.of("packs", this.packs),
+         ExaminableProperty.of("callback", this.cb),
+         ExaminableProperty.of("replace", this.replace),
+         ExaminableProperty.of("required", this.required),
+         ExaminableProperty.of("prompt", this.prompt)
+      );
+   }
 }
-

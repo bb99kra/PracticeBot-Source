@@ -1,256 +1,225 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
 
-import com.sheldera.practicebot.x.vk;
-import java.lang.invoke.MethodHandle;
-import java.lang.runtime.ObjectMethods;
 import java.util.SplittableRandom;
 import java.util.UUID;
 
-final class vj
-extends Record {
-    private final vk dBI;
-    private final int dBJ;
-    private final double dBK;
-    private final double dBL;
-    private final double dBM;
-    private final double dBN;
-    private final double dBO;
-    private final double dBP;
-    private final double dBQ;
-    private final double dBR;
-    private final long dBS;
-    private static final long dBT = 6145235768195829836L;
+record vj(vk dBI, int dBJ, double dBK, double dBL, double dBM, double dBN, double dBO, double dBP, double dBQ, double dBR, long dBS) {
+   private static final long dBT = 6145235768195829836L;
 
-    vj(vk vk2, int n2, double d2, double d3, double d4, double d5, double d6, double d7, double d8, double d9, long l2) {
-        if (vk2 == null) {
-            throw new IllegalArgumentException("style cannot be null");
-        }
-        if (n2 != -1 && n2 != 1) {
-            throw new IllegalArgumentException("preferredStrafeSign must be -1 or 1");
-        }
-        vj.a(d2, 0.82, 1.18, "strafeCadenceScale");
-        vj.a(d3, 0.9, 1.1, "strafeAmplitudeScale");
-        vj.a(d4, -0.28, 0.28, "spacingOffset");
-        vj.a(d5, 0.88, 1.12, "reactionScale");
-        vj.a(d6, -0.075, 0.075, "aggressionBias");
-        vj.a(d7, -0.12, 0.12, "utilityBias");
-        vj.a(d8, -0.12, 0.12, "rangedBias");
-        vj.a(d9, 0.88, 1.12, "actionCadenceScale");
-        this.dBI = vk2;
-        this.dBJ = n2;
-        this.dBK = d2;
-        this.dBL = d3;
-        this.dBM = d4;
-        this.dBN = d5;
-        this.dBO = d6;
-        this.dBP = d7;
-        this.dBQ = d8;
-        this.dBR = d9;
-        this.dBS = l2;
-    }
+   vj(vk dBI, int dBJ, double dBK, double dBL, double dBM, double dBN, double dBO, double dBP, double dBQ, double dBR, long dBS) {
+      if (dBI == null) {
+         throw new IllegalArgumentException("style cannot be null");
+      } else if (dBJ != -1 && dBJ != 1) {
+         throw new IllegalArgumentException("preferredStrafeSign must be -1 or 1");
+      } else {
+         a(dBK, 0.82, 1.18, "strafeCadenceScale");
+         a(dBL, 0.9, 1.1, "strafeAmplitudeScale");
+         a(dBM, -0.28, 0.28, "spacingOffset");
+         a(dBN, 0.88, 1.12, "reactionScale");
+         a(dBO, -0.075, 0.075, "aggressionBias");
+         a(dBP, -0.12, 0.12, "utilityBias");
+         a(dBQ, -0.12, 0.12, "rangedBias");
+         a(dBR, 0.88, 1.12, "actionCadenceScale");
+         this.dBI = dBI;
+         this.dBJ = dBJ;
+         this.dBK = dBK;
+         this.dBL = dBL;
+         this.dBM = dBM;
+         this.dBN = dBN;
+         this.dBO = dBO;
+         this.dBP = dBP;
+         this.dBQ = dBQ;
+         this.dBR = dBR;
+         this.dBS = dBS;
+      }
+   }
 
-    static vj bl(UUID uUID) {
-        double d2;
-        double d3;
-        double d4;
-        double d5;
-        double d6;
-        double d7;
-        double d8;
-        if (uUID == null) {
-            throw new IllegalArgumentException("npcUuid cannot be null");
-        }
-        long l2 = vj.bd(uUID.getMostSignificantBits() ^ Long.rotateLeft(uUID.getLeastSignificantBits(), 29) ^ 0x5548435F5056504CL);
-        SplittableRandom splittableRandom = new SplittableRandom(l2);
-        vk vk2 = vk.values()[splittableRandom.nextInt(vk.values().length)];
-        return new vj(vk2, splittableRandom.nextBoolean() ? 1 : -1, d8, d7, d6, d5, d4, d3, d2, switch (vk2.ordinal()) {
-            case 0 -> {
-                d8 = vj.a(splittableRandom, 0.82, 0.98);
-                d7 = vj.a(splittableRandom, 0.92, 1.06);
-                d6 = vj.a(splittableRandom, -0.28, -0.08);
-                d5 = vj.a(splittableRandom, 0.88, 1.02);
-                d4 = vj.a(splittableRandom, 0.035, 0.075);
-                d3 = vj.a(splittableRandom, -0.025, 0.045);
-                d2 = vj.a(splittableRandom, -0.12, -0.025);
-                yield vj.a(splittableRandom, 0.88, 1.0);
-            }
-            case 1 -> {
-                d8 = vj.a(splittableRandom, 0.92, 1.08);
-                d7 = vj.a(splittableRandom, 0.94, 1.08);
-                d6 = vj.a(splittableRandom, -0.1, 0.12);
-                d5 = vj.a(splittableRandom, 0.9, 1.06);
-                d4 = vj.a(splittableRandom, -0.005, 0.045);
-                d3 = vj.a(splittableRandom, 0.055, 0.12);
-                d2 = vj.a(splittableRandom, -0.045, 0.045);
-                yield vj.a(splittableRandom, 0.9, 1.04);
-            }
-            case 2 -> {
-                d8 = vj.a(splittableRandom, 0.98, 1.18);
-                d7 = vj.a(splittableRandom, 0.98, 1.1);
-                d6 = vj.a(splittableRandom, -0.02, 0.18);
-                d5 = vj.a(splittableRandom, 0.94, 1.12);
-                d4 = vj.a(splittableRandom, -0.075, -0.015);
-                d3 = vj.a(splittableRandom, -0.035, 0.055);
-                d2 = vj.a(splittableRandom, -0.025, 0.065);
-                yield vj.a(splittableRandom, 0.98, 1.12);
-            }
-            case 3 -> {
-                d8 = vj.a(splittableRandom, 0.88, 1.1);
-                d7 = vj.a(splittableRandom, 0.96, 1.1);
-                d6 = vj.a(splittableRandom, 0.1, 0.28);
-                d5 = vj.a(splittableRandom, 0.9, 1.08);
-                d4 = vj.a(splittableRandom, -0.045, 0.02);
-                d3 = vj.a(splittableRandom, -0.06, 0.025);
-                d2 = vj.a(splittableRandom, 0.055, 0.12);
-                yield vj.a(splittableRandom, 0.92, 1.08);
-            }
-            default -> throw new IllegalStateException("Unhandled UHC style " + String.valueOf((Object)vk2));
-        }, vj.bd(l2 ^ 0x494E444956494455L));
-    }
+   static vj bl(UUID var0) {
+      if (var0 == null) {
+         throw new IllegalArgumentException("npcUuid cannot be null");
+      } else {
+         long var1 = bd(var0.getMostSignificantBits() ^ Long.rotateLeft(var0.getLeastSignificantBits(), 29) ^ 6145235768195829836L);
+         SplittableRandom var3 = new SplittableRandom(var1);
+         vk var4 = vk.values()[var3.nextInt(vk.values().length)];
+         double var5;
+         double var7;
+         double var9;
+         double var11;
+         double var13;
+         double var15;
+         double var17;
+         double var19;
+         switch (var4) {
+            case PRESSURER:
+               var5 = a(var3, 0.82, 0.98);
+               var7 = a(var3, 0.92, 1.06);
+               var9 = a(var3, -0.28, -0.08);
+               var11 = a(var3, 0.88, 1.02);
+               var13 = a(var3, 0.035, 0.075);
+               var15 = a(var3, -0.025, 0.045);
+               var17 = a(var3, -0.12, -0.025);
+               var19 = a(var3, 0.88, 1.0);
+               break;
+            case TRAPPER:
+               var5 = a(var3, 0.92, 1.08);
+               var7 = a(var3, 0.94, 1.08);
+               var9 = a(var3, -0.1, 0.12);
+               var11 = a(var3, 0.9, 1.06);
+               var13 = a(var3, -0.005, 0.045);
+               var15 = a(var3, 0.055, 0.12);
+               var17 = a(var3, -0.045, 0.045);
+               var19 = a(var3, 0.9, 1.04);
+               break;
+            case COUNTER:
+               var5 = a(var3, 0.98, 1.18);
+               var7 = a(var3, 0.98, 1.1);
+               var9 = a(var3, -0.02, 0.18);
+               var11 = a(var3, 0.94, 1.12);
+               var13 = a(var3, -0.075, -0.015);
+               var15 = a(var3, -0.035, 0.055);
+               var17 = a(var3, -0.025, 0.065);
+               var19 = a(var3, 0.98, 1.12);
+               break;
+            case RANGER:
+               var5 = a(var3, 0.88, 1.1);
+               var7 = a(var3, 0.96, 1.1);
+               var9 = a(var3, 0.1, 0.28);
+               var11 = a(var3, 0.9, 1.08);
+               var13 = a(var3, -0.045, 0.02);
+               var15 = a(var3, -0.06, 0.025);
+               var17 = a(var3, 0.055, 0.12);
+               var19 = a(var3, 0.92, 1.08);
+               break;
+            default:
+               throw new IllegalStateException("Unhandled UHC style " + var4);
+         }
 
-    long c1(long l2) {
-        return Math.max(120L, Math.min(900L, Math.round((double)Math.max(0L, l2) * this.dBK)));
-    }
+         return new vj(var4, var3.nextBoolean() ? 1 : -1, var5, var7, var9, var11, var13, var15, var17, var19, bd(var1 ^ 5282234494723114069L));
+      }
+   }
 
-    long d0(long l2) {
-        return Math.max(35L, Math.min(650L, Math.round((double)Math.max(0L, l2) * this.dBN)));
-    }
+   long c1(long var1) {
+      return Math.max(120L, Math.min(900L, Math.round(Math.max(0L, var1) * this.dBK)));
+   }
 
-    long d1(long l2) {
-        return Math.max(25L, Math.min(6000L, Math.round((double)Math.max(0L, l2) * this.dBR)));
-    }
+   long d0(long var1) {
+      return Math.max(35L, Math.min(650L, Math.round(Math.max(0L, var1) * this.dBN)));
+   }
 
-    long a(long l2, long l3, double d2) {
-        if (l2 < 0L || l3 < l2) {
-            throw new IllegalArgumentException("invalid action delay range");
-        }
-        double d3 = Math.max(0.0, Math.min(1.0, d2));
-        long l4 = l2 + Math.round((double)(l3 - l2) * d3);
-        return Math.max(l2, Math.min(l3, Math.round((double)l4 * this.dBR)));
-    }
+   long d1(long var1) {
+      return Math.max(25L, Math.min(6000L, Math.round(Math.max(0L, var1) * this.dBR)));
+   }
 
-    double ba(double d2) {
-        return vj.g(d2, this.dBO);
-    }
+   long a(long var1, long var3, double var5) {
+      if (var1 >= 0L && var3 >= var1) {
+         double var7 = Math.max(0.0, Math.min(1.0, var5));
+         long var9 = var1 + Math.round((var3 - var1) * var7);
+         return Math.max(var1, Math.min(var3, Math.round(var9 * this.dBR)));
+      } else {
+         throw new IllegalArgumentException("invalid action delay range");
+      }
+   }
 
-    double bb(double d2) {
-        return vj.g(d2, -this.dBO);
-    }
+   double ba(double var1) {
+      return g(var1, this.dBO);
+   }
 
-    double bc(double d2) {
-        return vj.g(d2, this.dBP);
-    }
+   double bb(double var1) {
+      return g(var1, -this.dBO);
+   }
 
-    double y(double d2) {
-        return vj.g(d2, this.dBQ);
-    }
+   double bc(double var1) {
+      return g(var1, this.dBP);
+   }
 
-    double bd(double d2) {
-        double d3 = switch (this.dBI.ordinal()) {
-            default -> throw new MatchException(null, null);
-            case 0 -> 0.88;
-            case 1 -> 0.96;
-            case 2 -> 1.16;
-            case 3 -> 1.06;
-        };
-        return vj.b(d2, d2 * d3);
-    }
+   double y(double var1) {
+      return g(var1, this.dBQ);
+   }
 
-    private static double g(double d2, double d3) {
-        double d4 = 4.0 * d2 * (1.0 - d2);
-        return vj.b(d2, d2 + d3 * Math.max(0.0, d4));
-    }
+   double bd(double var1) {
+      double var3 = switch (this.dBI) {
+         case PRESSURER -> 0.88;
+         case TRAPPER -> 0.96;
+         case COUNTER -> 1.16;
+         case RANGER -> 1.06;
+      };
+      return b(var1, var1 * var3);
+   }
 
-    private static double b(double d2, double d3) {
-        if (d2 <= 0.0) {
-            return 0.0;
-        }
-        if (d2 >= 1.0) {
-            return 1.0;
-        }
-        return vj.be(d3);
-    }
+   private static double g(double var0, double var2) {
+      double var4 = 4.0 * var0 * (1.0 - var0);
+      return b(var0, var0 + var2 * Math.max(0.0, var4));
+   }
 
-    private static double a(SplittableRandom splittableRandom, double d2, double d3) {
-        return d2 + splittableRandom.nextDouble() * (d3 - d2);
-    }
+   private static double b(double var0, double var2) {
+      if (var0 <= 0.0) {
+         return 0.0;
+      } else {
+         return var0 >= 1.0 ? 1.0 : be(var2);
+      }
+   }
 
-    private static double be(double d2) {
-        return Math.max(0.0, Math.min(1.0, d2));
-    }
+   private static double a(SplittableRandom var0, double var1, double var3) {
+      return var1 + var0.nextDouble() * (var3 - var1);
+   }
 
-    private static void a(double d2, double d3, double d4, String string) {
-        if (!Double.isFinite(d2) || d2 < d3 || d2 > d4) {
-            throw new IllegalArgumentException(string + " is out of range");
-        }
-    }
+   private static double be(double var0) {
+      return Math.max(0.0, Math.min(1.0, var0));
+   }
 
-    private static long bd(long l2) {
-        l2 = (l2 ^ l2 >>> 30) * -4658895280553007687L;
-        l2 = (l2 ^ l2 >>> 27) * -7723592293110705685L;
-        return l2 ^ l2 >>> 31;
-    }
+   private static void a(double var0, double var2, double var4, String var6) {
+      if (!Double.isFinite(var0) || var0 < var2 || var0 > var4) {
+         throw new IllegalArgumentException(var6 + " is out of range");
+      }
+   }
 
-    @Override
-    public final String toString() {
-        return ObjectMethods.bootstrap("toString", new MethodHandle[]{vj.class, "style;preferredStrafeSign;strafeCadenceScale;strafeAmplitudeScale;spacingOffset;reactionScale;aggressionBias;utilityBias;rangedBias;actionCadenceScale;randomSeed", "dBI", "dBJ", "dBK", "dBL", "dBM", "dBN", "dBO", "dBP", "dBQ", "dBR", "dBS"}, this);
-    }
+   private static long bd(long var0) {
+      var0 = (var0 ^ var0 >>> 30) * -4658895280553007687L;
+      var0 = (var0 ^ var0 >>> 27) * -7723592293110705685L;
+      return var0 ^ var0 >>> 31;
+   }
 
-    @Override
-    public final int hashCode() {
-        return (int)ObjectMethods.bootstrap("hashCode", new MethodHandle[]{vj.class, "style;preferredStrafeSign;strafeCadenceScale;strafeAmplitudeScale;spacingOffset;reactionScale;aggressionBias;utilityBias;rangedBias;actionCadenceScale;randomSeed", "dBI", "dBJ", "dBK", "dBL", "dBM", "dBN", "dBO", "dBP", "dBQ", "dBR", "dBS"}, this);
-    }
+   public vk QK() {
+      return this.dBI;
+   }
 
-    @Override
-    public final boolean equals(Object object) {
-        return (boolean)ObjectMethods.bootstrap("equals", new MethodHandle[]{vj.class, "style;preferredStrafeSign;strafeCadenceScale;strafeAmplitudeScale;spacingOffset;reactionScale;aggressionBias;utilityBias;rangedBias;actionCadenceScale;randomSeed", "dBI", "dBJ", "dBK", "dBL", "dBM", "dBN", "dBO", "dBP", "dBQ", "dBR", "dBS"}, this, object);
-    }
+   public int QL() {
+      return this.dBJ;
+   }
 
-    public vk QK() {
-        return this.dBI;
-    }
+   public double QM() {
+      return this.dBK;
+   }
 
-    public int QL() {
-        return this.dBJ;
-    }
+   public double QN() {
+      return this.dBL;
+   }
 
-    public double QM() {
-        return this.dBK;
-    }
+   public double QO() {
+      return this.dBM;
+   }
 
-    public double QN() {
-        return this.dBL;
-    }
+   public double QP() {
+      return this.dBN;
+   }
 
-    public double QO() {
-        return this.dBM;
-    }
+   public double QQ() {
+      return this.dBO;
+   }
 
-    public double QP() {
-        return this.dBN;
-    }
+   public double QR() {
+      return this.dBP;
+   }
 
-    public double QQ() {
-        return this.dBO;
-    }
+   public double Ek() {
+      return this.dBQ;
+   }
 
-    public double QR() {
-        return this.dBP;
-    }
+   public double QS() {
+      return this.dBR;
+   }
 
-    public double Ek() {
-        return this.dBQ;
-    }
-
-    public double QS() {
-        return this.dBR;
-    }
-
-    public long Em() {
-        return this.dBS;
-    }
+   public long Em() {
+      return this.dBS;
+   }
 }
-

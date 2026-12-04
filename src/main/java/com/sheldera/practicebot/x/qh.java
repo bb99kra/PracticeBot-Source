@@ -1,26 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.Location
- *  org.bukkit.block.Block
- *  org.bukkit.entity.Entity
- *  org.bukkit.entity.Player
- *  org.bukkit.util.BoundingBox
- *  org.bukkit.util.Vector
- */
 package com.sheldera.practicebot.x;
 
 import com.sheldera.practicebot.PracticeBotPlugin;
-import com.sheldera.practicebot.x.nM;
-import com.sheldera.practicebot.x.nO;
-import com.sheldera.practicebot.x.qd;
-import com.sheldera.practicebot.x.qi;
-import com.sheldera.practicebot.x.qk;
-import com.sheldera.practicebot.x.ub;
-import com.sheldera.practicebot.x.ud;
-import com.sheldera.practicebot.x.uf;
-import com.sheldera.practicebot.x.uk;
 import org.bukkit.Location;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Entity;
@@ -29,692 +9,679 @@ import org.bukkit.util.BoundingBox;
 import org.bukkit.util.Vector;
 
 public class qh {
-    private static final double cHq = 0.4;
-    private static final double cHr = 0.215;
-    private static final double cHs = 0.19;
-    private static final double cHt = 0.2;
-    private static final double cHu = 0.12;
-    private static final double cHv = 0.42;
-    private static final double cHw = -0.0784;
-    private static final double cHx = 0.91;
-    private static final double cHy = 0.08;
-    private final PracticeBotPlugin cHz;
-    private final nO cHA;
+   private static final double cHq = 0.4;
+   private static final double cHr = 0.215;
+   private static final double cHs = 0.19;
+   private static final double cHt = 0.2;
+   private static final double cHu = 0.12;
+   private static final double cHv = 0.42;
+   private static final double cHw = -0.0784;
+   private static final double cHx = 0.91;
+   private static final double cHy = 0.08;
+   private final PracticeBotPlugin cHz;
+   private final nO cHA;
 
-    public qh(PracticeBotPlugin practiceBotPlugin) {
-        this.cHz = practiceBotPlugin;
-        this.cHA = practiceBotPlugin.Bs();
-    }
+   public qh(PracticeBotPlugin var1) {
+      this.cHz = var1;
+      this.cHA = var1.Bs();
+   }
 
-    public static boolean am(Entity entity) {
-        Location location;
-        Block block;
-        if (entity.isOnGround()) {
-            return true;
-        }
-        double d2 = entity.getVelocity().getY();
-        return Math.abs(d2) < 0.08 && (block = (location = entity.getLocation()).clone().add(0.0, -0.3, 0.0).getBlock()).getType().isSolid();
-    }
+   public static boolean am(Entity var0) {
+      if (var0.isOnGround()) {
+         return true;
+      } else {
+         double var1 = var0.getVelocity().getY();
+         if (Math.abs(var1) < 0.08) {
+            Location var3 = var0.getLocation();
+            Block var4 = var3.clone().add(0.0, -0.3, 0.0).getBlock();
+            if (var4.getType().isSolid()) {
+               return true;
+            }
+         }
 
-    private static boolean an(Entity entity) {
-        BoundingBox boundingBox = entity.getBoundingBox();
-        BoundingBox boundingBox2 = new BoundingBox(boundingBox.getMinX() + 0.01, boundingBox.getMinY() - 0.08, boundingBox.getMinZ() + 0.01, boundingBox.getMaxX() - 0.01, boundingBox.getMinY() + 0.01, boundingBox.getMaxZ() - 0.01);
-        Location location = entity.getLocation();
-        int n2 = (int)Math.floor(boundingBox2.getMinX());
-        int n3 = (int)Math.floor(boundingBox2.getMaxX());
-        int n4 = (int)Math.floor(boundingBox2.getMinY());
-        int n5 = (int)Math.floor(boundingBox2.getMaxY());
-        int n6 = (int)Math.floor(boundingBox2.getMinZ());
-        int n7 = (int)Math.floor(boundingBox2.getMaxZ());
-        for (int i2 = n2; i2 <= n3; ++i2) {
-            for (int i3 = n4; i3 <= n5; ++i3) {
-                for (int i4 = n6; i4 <= n7; ++i4) {
-                    Block block = location.getWorld().getBlockAt(i2, i3, i4);
-                    if (block.isPassable()) continue;
-                    for (BoundingBox boundingBox3 : block.getCollisionShape().getBoundingBoxes()) {
-                        BoundingBox boundingBox4 = boundingBox3.clone().shift((double)i2, (double)i3, (double)i4);
-                        if (!boundingBox4.overlaps(boundingBox2)) continue;
+         return false;
+      }
+   }
+
+   private static boolean an(Entity var0) {
+      BoundingBox var1 = var0.getBoundingBox();
+      BoundingBox var2 = new BoundingBox(
+         var1.getMinX() + 0.01, var1.getMinY() - 0.08, var1.getMinZ() + 0.01, var1.getMaxX() - 0.01, var1.getMinY() + 0.01, var1.getMaxZ() - 0.01
+      );
+      Location var3 = var0.getLocation();
+      int var4 = (int)Math.floor(var2.getMinX());
+      int var5 = (int)Math.floor(var2.getMaxX());
+      int var6 = (int)Math.floor(var2.getMinY());
+      int var7 = (int)Math.floor(var2.getMaxY());
+      int var8 = (int)Math.floor(var2.getMinZ());
+      int var9 = (int)Math.floor(var2.getMaxZ());
+
+      for (int var10 = var4; var10 <= var5; var10++) {
+         for (int var11 = var6; var11 <= var7; var11++) {
+            for (int var12 = var8; var12 <= var9; var12++) {
+               Block var13 = var3.getWorld().getBlockAt(var10, var11, var12);
+               if (!var13.isPassable()) {
+                  for (BoundingBox var15 : var13.getCollisionShape().getBoundingBoxes()) {
+                     BoundingBox var16 = var15.clone().shift(var10, var11, var12);
+                     if (var16.overlaps(var2)) {
                         return true;
-                    }
-                }
+                     }
+                  }
+               }
             }
-        }
-        return false;
-    }
+         }
+      }
 
-    public boolean b(ud ud2, Player player, nM nM2, long l2) {
-        boolean bl2;
-        boolean bl3;
-        if (ud2 == null || player == null) {
-            return false;
-        }
-        boolean bl4 = qh.an((Entity)player);
-        boolean bl5 = bl3 = qi.g1(player) || player.isFlying() || player.isGliding() || player.isRiptiding() || player.isClimbing() || !player.hasGravity();
-        if (bl4 || bl3) {
-            if (nM2 != null) {
-                nM2.cfq = false;
+      return false;
+   }
+
+   public boolean b(ud var1, Player var2, nM var3, long var4) {
+      if (var1 != null && var2 != null) {
+         boolean var6 = an(var2);
+         boolean var7 = qi.g1(var2) || var2.isFlying() || var2.isGliding() || var2.isRiptiding() || var2.isClimbing() || !var2.hasGravity();
+         if (!var6 && !var7) {
+            if (var3 != null && var1.NX().isNavigating() && var2.getVelocity().getY() > 0.08) {
+               var3.cfo = var4;
             }
-            return false;
-        }
-        if (nM2 != null && ud2.NX().isNavigating() && player.getVelocity().getY() > 0.08) {
-            nM2.cfo = l2;
-        }
-        boolean bl6 = bl2 = nM2 != null && nM2.cfq;
-        if (!bl2 && !qh.a(player.getVelocity().getY(), l2, nM2 != null ? nM2.cfo : 0L, nM2 != null && nM2.ceg)) {
-            return false;
-        }
-        if (nM2 != null) {
-            nM2.cfq = true;
-        }
-        Vector vector = player.getVelocity().clone();
-        ub ub2 = ud2.ah(ub.class);
-        if (ub2 != null && ub2.getFollowing() != null) {
-            ub2.follow(null);
-        }
-        if (ud2.NX().isNavigating()) {
-            ud2.NX().cancelNavigation();
-        }
-        vector.setY(qh.ad(vector.getY()));
-        player.setGravity(true);
-        player.setVelocity(vector);
-        return true;
-    }
 
-    static boolean a(double d2, long l2, long l3, boolean bl2) {
-        if (Math.abs(d2) >= 0.02 || bl2) {
-            return false;
-        }
-        return l3 <= 0L || l2 - l3 >= 900L;
-    }
-
-    static double ad(double d2) {
-        return Math.abs(d2) < 0.02 ? -0.0784 : d2;
-    }
-
-    public void a(Player player, Player player2, nM nM2, ud ud2) {
-        qk qk2;
-        Location location;
-        Location location2 = null;
-        boolean bl2 = false;
-        if (nM.am(player2) && player.getWorld().equals((Object)player2.getWorld()) && (nM2.tO() || nM2.tX())) {
-            location2 = player2.getLocation();
-            bl2 = true;
-        }
-        Location location3 = location = bl2 ? location2 : player.getLocation();
-        if (!bl2) {
-            ud2.NX().cancelNavigation();
-            ub ub2 = ud2.ah(ub.class);
-            if (ub2 != null && ub2.getFollowing() != null) {
-                ub2.follow(null);
-            }
-            qi.m(player, nM2);
-            player.setSprinting(false);
-            player.setJumping(false);
-            return;
-        }
-        double d2 = location.getX() - player.getLocation().getX();
-        double d3 = location.getZ() - player.getLocation().getZ();
-        double d4 = Math.sqrt(d2 * d2 + d3 * d3);
-        qk qk3 = qk2 = bl2 ? qk.APPROACH : qk.HOLD;
-        if (bl2) {
-            Location location4 = player.getEyeLocation();
-            Location location5 = qd.f0(player2);
-            double d5 = location5.getX() - location4.getX();
-            double d6 = location5.getY() - location4.getY();
-            double d7 = location5.getZ() - location4.getZ();
-            double d8 = Math.sqrt(d5 * d5 + d7 * d7);
-            if (d8 < 0.001) {
-                d8 = 0.001;
-            }
-            float f2 = (float)Math.toDegrees(Math.atan2(-d5, d7));
-            float f3 = (float)(-Math.toDegrees(Math.atan2(d6, d8)));
-            f3 = Math.max(-90.0f, Math.min(90.0f, f3));
-            uk.applyPlayerRotation(player, f2, f3);
-        }
-        qi.a(ud2, player, location, nM2, qi.a(qk2, d4), nM2.cdP ? 1 : -1, 1.0, nM2.cdG, System.currentTimeMillis());
-    }
-
-    public void c(Player player, Player player2, nM nM2, long l2) {
-        if (!qh.am((Entity)player)) {
-            return;
-        }
-        if (l2 - nM2.cfo < 350L) {
-            return;
-        }
-        Location location = player.getLocation();
-        double d2 = location.getX() - nM2.cfl;
-        double d3 = location.getZ() - nM2.cfm;
-        double d4 = d2 * d2 + d3 * d3;
-        nM2.cfl = location.getX();
-        nM2.cfm = location.getZ();
-        Vector vector = this.p(player, player2);
-        if (vector != null && this.c(location, vector)) {
-            Vector vector2 = player.getVelocity();
-            Vector vector3 = vector.clone().multiply(0.2);
-            this.a(vector2, vector3, 0.72);
-            this.b(vector2, 0.215);
-            vector2.setY(0.42);
-            player.setGravity(true);
-            player.setVelocity(vector2);
-            nM2.cfo = l2;
-            nM2.cfn = 0;
-            return;
-        }
-        if (d4 > 0.01) {
-            nM2.cfn = 0;
-            return;
-        }
-        ++nM2.cfn;
-        if (nM2.cfn < 5) {
-            return;
-        }
-    }
-
-    public void d(Player player, Player player2, nM nM2, long l2) {
-        if (!qh.am((Entity)player)) {
-            return;
-        }
-        if (l2 < nM2.cdX) {
-            return;
-        }
-        if (nM2.cdV) {
-            return;
-        }
-        Vector vector = player.getLocation().toVector().subtract(player2.getLocation().toVector());
-        vector.setY(0);
-        if (vector.lengthSquared() < 0.01) {
-            vector = player.getLocation().getDirection().multiply(-1);
-            vector.setY(0);
-        }
-        vector.normalize();
-        nM2.cdV = true;
-        nM2.cdW = l2 + 150L;
-        nM2.cdY = vector.clone();
-        nM2.cdX = l2 + 350L;
-        player.setSprinting(false);
-        Vector vector2 = player.getVelocity();
-        double d2 = vector2.getY();
-        Vector vector3 = vector.multiply(0.12);
-        this.a(vector2, vector3, 0.45);
-        this.b(vector2, 0.215);
-        vector2.setY(d2);
-        player.setVelocity(vector2);
-    }
-
-    public void a(Player player, nM nM2, uf uf2) {
-        if (!qh.am((Entity)player)) {
-            nM2.cdV = false;
-            nM2.cdY = null;
-            return;
-        }
-        if (nM2.cdY == null) {
-            return;
-        }
-        uf2.cancelNavigation();
-        player.setSprinting(false);
-        Vector vector = player.getVelocity();
-        double d2 = vector.getY();
-        Vector vector2 = nM2.cdY.clone().multiply(0.12);
-        this.a(vector, vector2, 0.45);
-        this.b(vector, 0.215);
-        vector.setY(d2);
-        player.setVelocity(vector);
-    }
-
-    public void c(Player player, Player player2, nM nM2, long l2, double d2, double d3) {
-        double d4;
-        long l3;
-        if (!qh.am((Entity)player)) {
-            return;
-        }
-        if (nM2.cdV) {
-            return;
-        }
-        switch (nM2.wM()) {
-            case 0: {
-                long l4 = this.cHA.yo();
-                break;
-            }
-            case 2: {
-                long l4 = this.cHA.yq();
-                break;
-            }
-            default: {
-                long l4 = l3 = this.cHA.yp();
-            }
-        }
-        if (l2 - nM2.cdQ > l3) {
-            nM2.cdP = !nM2.cdP;
-            nM2.cdQ = l2;
-        }
-        Vector vector = player2.getLocation().toVector().subtract(player.getLocation().toVector());
-        vector.setY(0);
-        if (vector.lengthSquared() < 0.01) {
-            return;
-        }
-        vector.normalize();
-        Vector vector2 = nM2.cdP ? new Vector(-vector.getZ(), 0.0, vector.getX()) : new Vector(vector.getZ(), 0.0, -vector.getX());
-        double d5 = switch (nM2.wM()) {
-            case 0 -> this.cHA.yl();
-            case 2 -> this.cHA.yn();
-            default -> this.cHA.ym();
-        };
-        double d6 = vector2.getX() * d5;
-        double d7 = vector2.getZ() * d5;
-        double d8 = d2 - d3;
-        switch (nM2.wM()) {
-            case 0: {
-                double d9 = 0.08;
-                break;
-            }
-            case 2: {
-                double d9 = 0.14;
-                break;
-            }
-            default: {
-                double d9 = d4 = 0.11;
-            }
-        }
-        if (d8 > 0.4) {
-            d6 += vector.getX() * d4;
-            d7 += vector.getZ() * d4;
-        } else if (d8 < -0.2) {
-            d6 -= vector.getX() * (d4 * 0.6);
-            d7 -= vector.getZ() * (d4 * 0.6);
-        }
-        if (Math.random() < 0.15) {
-            double d10 = (Math.random() - 0.5) * 0.06;
-            d6 += d10;
-            d7 += d10;
-        }
-        Vector vector3 = player.getVelocity();
-        vector3.setX(d6);
-        vector3.setZ(d7);
-        this.b(vector3, 0.215);
-        player.setVelocity(vector3);
-    }
-
-    public void e(Player player, Player player2, nM nM2, long l2) {
-        long l3;
-        if (!qh.am((Entity)player)) {
-            return;
-        }
-        switch (nM2.wM()) {
-            case 0: {
-                long l4 = this.cHA.yu();
-                break;
-            }
-            case 2: {
-                long l4 = this.cHA.yw();
-                break;
-            }
-            default: {
-                long l4 = l3 = this.cHA.yv();
-            }
-        }
-        if (l2 - nM2.cdQ > l3) {
-            nM2.cdP = !nM2.cdP;
-            nM2.cdQ = l2;
-        }
-        Vector vector = player2.getLocation().toVector().subtract(player.getLocation().toVector());
-        vector.setY(0);
-        if (vector.lengthSquared() < 0.01) {
-            return;
-        }
-        vector.normalize();
-        Vector vector2 = nM2.cdP ? new Vector(-vector.getZ(), 0.0, vector.getX()) : new Vector(vector.getZ(), 0.0, -vector.getX());
-        double d2 = switch (nM2.wM()) {
-            case 0 -> this.cHA.yr();
-            case 2 -> this.cHA.yt();
-            default -> this.cHA.ys();
-        };
-        double d3 = switch (nM2.wM()) {
-            case 0 -> this.cHA.yx();
-            case 2 -> this.cHA.yz();
-            default -> this.cHA.yy();
-        };
-        double d4 = vector.getX() * d3 + vector2.getX() * d2;
-        double d5 = vector.getZ() * d3 + vector2.getZ() * d2;
-        Vector vector3 = player.getVelocity();
-        vector3.setX(d4);
-        vector3.setZ(d5);
-        this.b(vector3, 0.215);
-        player.setVelocity(vector3);
-    }
-
-    public void a(Player player, Player player2, double d2, double d3) {
-        Vector vector = player2.getLocation().toVector().subtract(player.getLocation().toVector());
-        vector.setY(0);
-        if (vector.lengthSquared() < 0.01) {
-            return;
-        }
-        vector.normalize();
-        Vector vector2 = player.getVelocity();
-        double d4 = vector2.getY();
-        double d5 = d2 - d3;
-        double d6 = qh.ae(d5);
-        if (d6 != 0.0) {
-            Vector vector3 = vector.multiply(d6);
-            this.a(vector2, vector3, 0.72);
-            this.b(vector2, 0.215);
-        } else {
-            vector2.setX(vector2.getX() * 0.35);
-            vector2.setZ(vector2.getZ() * 0.35);
-        }
-        vector2.setY(d4);
-        player.setVelocity(vector2);
-    }
-
-    public void a(Player player, Player player2, nM nM2, double d2, double d3) {
-        long l2 = System.currentTimeMillis();
-        Location location = this.b(player, player2, nM2, d2, l2);
-        if (location == null) {
-            return;
-        }
-        Vector vector = location.toVector().subtract(player.getLocation().toVector());
-        vector.setY(0.0);
-        if (vector.lengthSquared() < 1.0E-6) {
-            return;
-        }
-        if (this.a(player.getLocation(), vector) && l2 >= nM2.cft - 120L) {
-            nM2.cfs = !nM2.cfs;
-            nM2.cft = l2 + 650L;
-            location = this.b(player, player2, nM2, d2, l2);
-            if (location == null) {
-                return;
-            }
-            vector = location.toVector().subtract(player.getLocation().toVector());
-            vector.setY(0.0);
-            if (vector.lengthSquared() < 1.0E-6) {
-                return;
-            }
-        }
-        Vector vector2 = vector.normalize().multiply(d3);
-        Vector vector3 = player.getVelocity();
-        if (qh.am((Entity)player)) {
-            this.a(vector3, vector2, 0.55);
-            this.b(vector3, 0.215);
-        } else {
-            this.b(vector3, vector2, 0.215);
-        }
-        player.setVelocity(vector3);
-    }
-
-    public void a(Player player, Player player2, nM nM2, uf uf2, long l2, double d2, double d3) {
-        double d4;
-        long l3;
-        uf2.cancelNavigation();
-        boolean bl2 = qh.am((Entity)player);
-        Vector vector = player.getLocation().toVector().subtract(player2.getLocation().toVector());
-        vector.setY(0);
-        if (vector.lengthSquared() < 0.01) {
-            vector = player2.getLocation().getDirection().multiply(-1);
-            vector.setY(0);
-        }
-        vector.normalize();
-        switch (nM2.wM()) {
-            case 0: {
-                long l4 = 340L;
-                break;
-            }
-            case 2: {
-                long l4 = 220L;
-                break;
-            }
-            default: {
-                long l4 = l3 = 280L;
-            }
-        }
-        if (l2 - nM2.cdQ > l3) {
-            nM2.cdP = !nM2.cdP;
-            nM2.cdQ = l2;
-        }
-        Vector vector2 = nM2.cdP ? new Vector(-vector.getZ(), 0.0, vector.getX()) : new Vector(vector.getZ(), 0.0, -vector.getX());
-        boolean bl3 = nM2.cdG;
-        double d5 = qh.E(bl3);
-        double d6 = d4 = d2 >= d3 ? 0.03 : 0.055;
-        if (bl3) {
-            d4 *= 0.4;
-        }
-        Vector vector3 = vector.clone().multiply(d5).add(vector2.clone().multiply(d4));
-        if (this.a(player.getLocation(), vector3)) {
-            nM2.cdP = !nM2.cdP;
-            vector2 = nM2.cdP ? new Vector(-vector.getZ(), 0.0, vector.getX()) : new Vector(vector.getZ(), 0.0, -vector.getX());
-            vector3 = vector.clone().multiply(d5 * 0.9).add(vector2.clone().multiply(d4 * 0.5));
-        }
-        Vector vector4 = player.getVelocity();
-        if (bl2 && this.b(player.getLocation(), vector3) && l2 - nM2.cfo >= 350L) {
-            vector4.setY(0.42);
-            player.setGravity(true);
-            nM2.cfo = l2;
-        }
-        if (bl2) {
-            this.a(vector4, vector3, 0.68);
-            this.b(vector4, bl3 ? 0.12 : 0.215);
-        } else {
-            long l5;
-            long l6 = l5 = nM2.cee ? l2 - nM2.cef : Long.MAX_VALUE;
-            if (l5 >= 0L && l5 < 300L) {
-                return;
-            }
-            this.b(vector4, vector3, bl3 ? 0.12 : 0.215);
-        }
-        player.setVelocity(vector4);
-    }
-
-    public void o(Player player, Player player2) {
-        if (player == null || player2 == null || !player.getWorld().equals((Object)player2.getWorld())) {
-            return;
-        }
-        Vector vector = player.getLocation().toVector().subtract(player2.getLocation().toVector()).setY(0.0);
-        if (vector.lengthSquared() < 1.0E-6) {
-            vector = player.getLocation().getDirection().multiply(-1.0).setY(0.0);
-        }
-        if (vector.lengthSquared() < 1.0E-6) {
-            return;
-        }
-        double d2 = qh.Gz();
-        Vector vector2 = vector.normalize().multiply(d2);
-        Vector vector3 = player.getVelocity();
-        double d3 = vector3.getY();
-        if (this.a(player.getLocation(), vector2)) {
-            vector3.setX(vector3.getX() * 0.25);
-            vector3.setZ(vector3.getZ() * 0.25);
-        } else if (qh.am((Entity)player)) {
-            this.a(vector3, vector2, 0.72);
-            this.b(vector3, d2);
-        } else {
-            this.b(vector3, vector2, d2);
-        }
-        vector3.setY(d3);
-        player.setSprinting(false);
-        player.setVelocity(vector3);
-    }
-
-    static double ae(double d2) {
-        if (d2 > 0.2) {
-            return 0.215;
-        }
-        if (d2 < -0.2) {
-            return -0.19;
-        }
-        return 0.0;
-    }
-
-    static double E(boolean bl2) {
-        return 0.215 * (bl2 ? 0.4 : 1.0);
-    }
-
-    static double Gz() {
-        return 0.038000000000000006;
-    }
-
-    public void g0(Player player) {
-        Vector vector = player.getVelocity();
-        this.b(vector, 0.215);
-        vector.setY(0.42);
-        player.setGravity(true);
-        player.setVelocity(vector);
-    }
-
-    public void a(Player player, Player player2, double d2, long l2) {
-        if (player == null || player2 == null || l2 < 75L) {
-            return;
-        }
-        Vector vector = player2.getLocation().toVector().subtract(player.getLocation().toVector()).setY(0.0);
-        if (vector.lengthSquared() < 1.0E-6) {
-            return;
-        }
-        double d3 = Math.max(0.7, Math.min(1.35, d2));
-        Vector vector2 = vector.normalize().multiply(0.215 * d3);
-        Vector vector3 = player.getVelocity();
-        double d4 = vector3.getY();
-        if (qh.am((Entity)player)) {
-            this.a(vector3, vector2, 0.28);
-            this.b(vector3, 0.215 * d3);
-        } else {
-            this.b(vector3, vector2, 0.215 * d3);
-        }
-        vector3.setY(d4);
-        player.setVelocity(vector3);
-    }
-
-    private Location b(Player player, Player player2, nM nM2, double d2, long l2) {
-        if (player == null || player2 == null || nM2 == null) {
-            return null;
-        }
-        Location location = player.getLocation();
-        Location location2 = player2.getLocation();
-        if (l2 >= nM2.cft) {
-            nM2.cfs = nM2.cdP;
-            nM2.cft = l2 + 650L;
-        } else {
-            nM2.cft = Math.max(nM2.cft, l2 + 220L);
-        }
-        Vector vector = location.toVector().subtract(location2.toVector()).setY(0.0);
-        double d3 = Math.sqrt(vector.getX() * vector.getX() + vector.getZ() * vector.getZ());
-        if (d3 < 1.0E-4) {
-            vector = this.a(location, location2, nM2);
-        } else {
-            vector.normalize();
-        }
-        Vector vector2 = nM2.cfs ? new Vector(-vector.getZ(), 0.0, vector.getX()) : new Vector(vector.getZ(), 0.0, -vector.getX());
-        double d4 = Math.max(d2, 1.0);
-        if (d3 < d4 * 0.7) {
-            d4 += 0.18;
-        }
-        double d5 = d3 < d4 ? 0.65 : 0.45;
-        return location2.clone().add(vector.clone().multiply(d4)).add(vector2.multiply(d5));
-    }
-
-    private void b(Vector vector, double d2) {
-        double d3 = Math.sqrt(vector.getX() * vector.getX() + vector.getZ() * vector.getZ());
-        if (d3 <= d2 || d3 < 1.0E-6) {
-            return;
-        }
-        double d4 = d2 / d3;
-        vector.setX(vector.getX() * d4);
-        vector.setZ(vector.getZ() * d4);
-    }
-
-    private void a(Vector vector, Vector vector2, double d2) {
-        double d3 = Math.max(0.0, Math.min(1.0, d2));
-        double d4 = 1.0 - d3;
-        vector.setX(vector.getX() * d4 + vector2.getX() * d3);
-        vector.setZ(vector.getZ() * d4 + vector2.getZ() * d3);
-    }
-
-    private void b(Vector vector, Vector vector2, double d2) {
-        double d3 = Math.sqrt(vector.getX() * vector.getX() + vector.getZ() * vector.getZ());
-        vector.setX(vector.getX() * 0.91 + vector2.getX() * 0.08);
-        vector.setZ(vector.getZ() * 0.91 + vector2.getZ() * 0.08);
-        double d4 = d3 * 0.91 + 0.02;
-        this.b(vector, Math.max(d2, d4));
-    }
-
-    private boolean a(Location location, Vector vector) {
-        Vector vector2 = vector.clone().setY(0.0);
-        if (vector2.lengthSquared() < 1.0E-6) {
-            return false;
-        }
-        vector2.normalize().multiply(0.55);
-        Location location2 = location.clone().add(vector2);
-        Block block = location2.getBlock();
-        Block block2 = location2.clone().add(0.0, 1.0, 0.0).getBlock();
-        return block.getType().isSolid() || block2.getType().isSolid();
-    }
-
-    private boolean b(Location location, Vector vector) {
-        Vector vector2 = vector.clone().setY(0.0);
-        if (vector2.lengthSquared() < 1.0E-6) {
-            return false;
-        }
-        vector2.normalize().multiply(0.6);
-        Location location2 = location.clone().add(vector2);
-        Block block = location2.getBlock();
-        Block block2 = location2.clone().add(0.0, 1.0, 0.0).getBlock();
-        Block block3 = location2.clone().add(0.0, 2.0, 0.0).getBlock();
-        return block.getType().isSolid() && !block2.getType().isSolid() && !block3.getType().isSolid();
-    }
-
-    private Vector p(Player player, Player player2) {
-        Vector vector;
-        Vector vector2 = player.getVelocity().clone().setY(0.0);
-        if (vector2.lengthSquared() > 0.0036) {
-            return vector2.normalize();
-        }
-        if (nM.al(player2) && player.getWorld().equals((Object)player2.getWorld())) {
-            vector = player.getLocation();
-            Location location = player2.getLocation();
-            double d2 = this.h((Location)vector, location);
-            double d3 = location.getY() - vector.getY();
-            if (!(!(d2 > 0.35) || d3 > 0.9 && d2 < 1.2)) {
-                Vector vector3 = location.toVector().subtract(vector.toVector()).setY(0.0);
-                if (vector3.lengthSquared() > 0.01) {
-                    return vector3.normalize();
-                }
+            boolean var8 = var3 != null && var3.cfq;
+            if (!var8 && !a(var2.getVelocity().getY(), var4, var3 != null ? var3.cfo : 0L, var3 != null && var3.ceg)) {
+               return false;
             } else {
-                return null;
+               if (var3 != null) {
+                  var3.cfq = true;
+               }
+
+               Vector var9 = var2.getVelocity().clone();
+               ub var10 = var1.ah(ub.class);
+               if (var10 != null && var10.getFollowing() != null) {
+                  var10.follow(null);
+               }
+
+               if (var1.NX().isNavigating()) {
+                  var1.NX().cancelNavigation();
+               }
+
+               var9.setY(ad(var9.getY()));
+               var2.setGravity(true);
+               var2.setVelocity(var9);
+               return true;
             }
-        }
-        if ((vector = player.getLocation().getDirection().setY(0.0)).lengthSquared() > 0.01) {
-            return vector.normalize();
-        }
-        return null;
-    }
+         } else {
+            if (var3 != null) {
+               var3.cfq = false;
+            }
 
-    private boolean c(Location location, Vector vector) {
-        if (location == null || vector == null || vector.lengthSquared() < 1.0E-6) {
             return false;
-        }
-        Vector vector2 = vector.clone().setY(0.0).normalize().multiply(0.55);
-        Location location2 = location.clone().add(vector2);
-        Block block = location2.getBlock();
-        Block block2 = location2.clone().add(0.0, 1.0, 0.0).getBlock();
-        Block block3 = location2.clone().add(0.0, 2.0, 0.0).getBlock();
-        if (!block.getType().isSolid() || block2.getType().isSolid() || block3.getType().isSolid()) {
+         }
+      } else {
+         return false;
+      }
+   }
+
+   static boolean a(double var0, long var2, long var4, boolean var6) {
+      return !(Math.abs(var0) >= 0.02) && !var6 ? var4 <= 0L || var2 - var4 >= 900L : false;
+   }
+
+   static double ad(double var0) {
+      return Math.abs(var0) < 0.02 ? -0.0784 : var0;
+   }
+
+   public void a(Player var1, Player var2, nM var3, ud var4) {
+      Location var5 = null;
+      boolean var6 = false;
+      if (nM.am(var2) && var1.getWorld().equals(var2.getWorld()) && (var3.tO() || var3.tX())) {
+         var5 = var2.getLocation();
+         var6 = true;
+      }
+
+      Location var7 = var6 ? var5 : var1.getLocation();
+      if (!var6) {
+         var4.NX().cancelNavigation();
+         ub var27 = var4.ah(ub.class);
+         if (var27 != null && var27.getFollowing() != null) {
+            var27.follow(null);
+         }
+
+         qi.m(var1, var3);
+         var1.setSprinting(false);
+         var1.setJumping(false);
+      } else {
+         double var8 = var7.getX() - var1.getLocation().getX();
+         double var10 = var7.getZ() - var1.getLocation().getZ();
+         double var12 = Math.sqrt(var8 * var8 + var10 * var10);
+         qk var14 = var6 ? qk.APPROACH : qk.HOLD;
+         if (var6) {
+            Location var15 = var1.getEyeLocation();
+            Location var16 = qd.f0(var2);
+            double var17 = var16.getX() - var15.getX();
+            double var19 = var16.getY() - var15.getY();
+            double var21 = var16.getZ() - var15.getZ();
+            double var23 = Math.sqrt(var17 * var17 + var21 * var21);
+            if (var23 < 0.001) {
+               var23 = 0.001;
+            }
+
+            float var25 = (float)Math.toDegrees(Math.atan2(-var17, var21));
+            float var26 = (float)(-Math.toDegrees(Math.atan2(var19, var23)));
+            var26 = Math.max(-90.0F, Math.min(90.0F, var26));
+            uk.applyPlayerRotation(var1, var25, var26);
+         }
+
+         qi.a(var4, var1, var7, var3, qi.a(var14, var12), var3.cdP ? 1 : -1, 1.0, var3.cdG, System.currentTimeMillis());
+      }
+   }
+
+   public void c(Player var1, Player var2, nM var3, long var4) {
+      if (am(var1)) {
+         if (var4 - var3.cfo >= 350L) {
+            Location var6 = var1.getLocation();
+            double var7 = var6.getX() - var3.cfl;
+            double var9 = var6.getZ() - var3.cfm;
+            double var11 = var7 * var7 + var9 * var9;
+            var3.cfl = var6.getX();
+            var3.cfm = var6.getZ();
+            Vector var13 = this.p(var1, var2);
+            if (var13 != null && this.c(var6, var13)) {
+               Vector var14 = var1.getVelocity();
+               Vector var15 = var13.clone().multiply(0.2);
+               this.a(var14, var15, 0.72);
+               this.b(var14, 0.215);
+               var14.setY(0.42);
+               var1.setGravity(true);
+               var1.setVelocity(var14);
+               var3.cfo = var4;
+               var3.cfn = 0;
+            } else if (var11 > 0.01) {
+               var3.cfn = 0;
+            } else {
+               var3.cfn++;
+               if (var3.cfn >= 5) {
+                  ;
+               }
+            }
+         }
+      }
+   }
+
+   public void d(Player var1, Player var2, nM var3, long var4) {
+      if (am(var1)) {
+         if (var4 >= var3.cdX) {
+            if (!var3.cdV) {
+               Vector var6 = var1.getLocation().toVector().subtract(var2.getLocation().toVector());
+               var6.setY(0);
+               if (var6.lengthSquared() < 0.01) {
+                  var6 = var1.getLocation().getDirection().multiply(-1);
+                  var6.setY(0);
+               }
+
+               var6.normalize();
+               var3.cdV = true;
+               var3.cdW = var4 + 150L;
+               var3.cdY = var6.clone();
+               var3.cdX = var4 + 350L;
+               var1.setSprinting(false);
+               Vector var7 = var1.getVelocity();
+               double var8 = var7.getY();
+               Vector var10 = var6.multiply(0.12);
+               this.a(var7, var10, 0.45);
+               this.b(var7, 0.215);
+               var7.setY(var8);
+               var1.setVelocity(var7);
+            }
+         }
+      }
+   }
+
+   public void a(Player var1, nM var2, uf var3) {
+      if (!am(var1)) {
+         var2.cdV = false;
+         var2.cdY = null;
+      } else if (var2.cdY != null) {
+         var3.cancelNavigation();
+         var1.setSprinting(false);
+         Vector var4 = var1.getVelocity();
+         double var5 = var4.getY();
+         Vector var7 = var2.cdY.clone().multiply(0.12);
+         this.a(var4, var7, 0.45);
+         this.b(var4, 0.215);
+         var4.setY(var5);
+         var1.setVelocity(var4);
+      }
+   }
+
+   public void c(Player var1, Player var2, nM var3, long var4, double var6, double var8) {
+      if (am(var1)) {
+         if (!var3.cdV) {
+            long var10 = switch (var3.wM()) {
+               case 0 -> this.cHA.yo();
+               case 2 -> this.cHA.yq();
+               default -> this.cHA.yp();
+            };
+            if (var4 - var3.cdQ > var10) {
+               var3.cdP = !var3.cdP;
+               var3.cdQ = var4;
+            }
+
+            Vector var12 = var2.getLocation().toVector().subtract(var1.getLocation().toVector());
+            var12.setY(0);
+            if (!(var12.lengthSquared() < 0.01)) {
+               var12.normalize();
+               Vector var13 = var3.cdP ? new Vector(-var12.getZ(), 0.0, var12.getX()) : new Vector(var12.getZ(), 0.0, -var12.getX());
+
+               double var14 = switch (var3.wM()) {
+                  case 0 -> this.cHA.yl();
+                  case 2 -> this.cHA.yn();
+                  default -> this.cHA.ym();
+               };
+               double var16 = var13.getX() * var14;
+               double var18 = var13.getZ() * var14;
+               double var20 = var6 - var8;
+
+               double var22 = switch (var3.wM()) {
+                  case 0 -> 0.08;
+                  case 2 -> 0.14;
+                  default -> 0.11;
+               };
+               if (var20 > 0.4) {
+                  var16 += var12.getX() * var22;
+                  var18 += var12.getZ() * var22;
+               } else if (var20 < -0.2) {
+                  var16 -= var12.getX() * (var22 * 0.6);
+                  var18 -= var12.getZ() * (var22 * 0.6);
+               }
+
+               if (Math.random() < 0.15) {
+                  double var24 = (Math.random() - 0.5) * 0.06;
+                  var16 += var24;
+                  var18 += var24;
+               }
+
+               Vector var26 = var1.getVelocity();
+               var26.setX(var16);
+               var26.setZ(var18);
+               this.b(var26, 0.215);
+               var1.setVelocity(var26);
+            }
+         }
+      }
+   }
+
+   public void e(Player var1, Player var2, nM var3, long var4) {
+      if (am(var1)) {
+         long var6 = switch (var3.wM()) {
+            case 0 -> this.cHA.yu();
+            case 2 -> this.cHA.yw();
+            default -> this.cHA.yv();
+         };
+         if (var4 - var3.cdQ > var6) {
+            var3.cdP = !var3.cdP;
+            var3.cdQ = var4;
+         }
+
+         Vector var8 = var2.getLocation().toVector().subtract(var1.getLocation().toVector());
+         var8.setY(0);
+         if (!(var8.lengthSquared() < 0.01)) {
+            var8.normalize();
+            Vector var9 = var3.cdP ? new Vector(-var8.getZ(), 0.0, var8.getX()) : new Vector(var8.getZ(), 0.0, -var8.getX());
+
+            double var10 = switch (var3.wM()) {
+               case 0 -> this.cHA.yr();
+               case 2 -> this.cHA.yt();
+               default -> this.cHA.ys();
+            };
+
+            double var12 = switch (var3.wM()) {
+               case 0 -> this.cHA.yx();
+               case 2 -> this.cHA.yz();
+               default -> this.cHA.yy();
+            };
+            double var14 = var8.getX() * var12 + var9.getX() * var10;
+            double var16 = var8.getZ() * var12 + var9.getZ() * var10;
+            Vector var18 = var1.getVelocity();
+            var18.setX(var14);
+            var18.setZ(var16);
+            this.b(var18, 0.215);
+            var1.setVelocity(var18);
+         }
+      }
+   }
+
+   public void a(Player var1, Player var2, double var3, double var5) {
+      Vector var7 = var2.getLocation().toVector().subtract(var1.getLocation().toVector());
+      var7.setY(0);
+      if (!(var7.lengthSquared() < 0.01)) {
+         var7.normalize();
+         Vector var8 = var1.getVelocity();
+         double var9 = var8.getY();
+         double var11 = var3 - var5;
+         double var13 = ae(var11);
+         if (var13 != 0.0) {
+            Vector var15 = var7.multiply(var13);
+            this.a(var8, var15, 0.72);
+            this.b(var8, 0.215);
+         } else {
+            var8.setX(var8.getX() * 0.35);
+            var8.setZ(var8.getZ() * 0.35);
+         }
+
+         var8.setY(var9);
+         var1.setVelocity(var8);
+      }
+   }
+
+   public void a(Player var1, Player var2, nM var3, double var4, double var6) {
+      long var8 = System.currentTimeMillis();
+      Location var10 = this.b(var1, var2, var3, var4, var8);
+      if (var10 != null) {
+         Vector var11 = var10.toVector().subtract(var1.getLocation().toVector());
+         var11.setY(0.0);
+         if (!(var11.lengthSquared() < 1.0E-6)) {
+            if (this.a(var1.getLocation(), var11) && var8 >= var3.cft - 120L) {
+               var3.cfs = !var3.cfs;
+               var3.cft = var8 + 650L;
+               var10 = this.b(var1, var2, var3, var4, var8);
+               if (var10 == null) {
+                  return;
+               }
+
+               var11 = var10.toVector().subtract(var1.getLocation().toVector());
+               var11.setY(0.0);
+               if (var11.lengthSquared() < 1.0E-6) {
+                  return;
+               }
+            }
+
+            Vector var12 = var11.normalize().multiply(var6);
+            Vector var13 = var1.getVelocity();
+            if (am(var1)) {
+               this.a(var13, var12, 0.55);
+               this.b(var13, 0.215);
+            } else {
+               this.b(var13, var12, 0.215);
+            }
+
+            var1.setVelocity(var13);
+         }
+      }
+   }
+
+   public void a(Player var1, Player var2, nM var3, uf var4, long var5, double var7, double var9) {
+      var4.cancelNavigation();
+      boolean var11 = am(var1);
+      Vector var12 = var1.getLocation().toVector().subtract(var2.getLocation().toVector());
+      var12.setY(0);
+      if (var12.lengthSquared() < 0.01) {
+         var12 = var2.getLocation().getDirection().multiply(-1);
+         var12.setY(0);
+      }
+
+      var12.normalize();
+
+      long var13 = switch (var3.wM()) {
+         case 0 -> 340L;
+         case 2 -> 220L;
+         default -> 280L;
+      };
+      if (var5 - var3.cdQ > var13) {
+         var3.cdP = !var3.cdP;
+         var3.cdQ = var5;
+      }
+
+      Vector var15 = var3.cdP ? new Vector(-var12.getZ(), 0.0, var12.getX()) : new Vector(var12.getZ(), 0.0, -var12.getX());
+      boolean var16 = var3.cdG;
+      double var17 = E(var16);
+      double var19 = var7 >= var9 ? 0.03 : 0.055;
+      if (var16) {
+         var19 *= 0.4;
+      }
+
+      Vector var21 = var12.clone().multiply(var17).add(var15.clone().multiply(var19));
+      if (this.a(var1.getLocation(), var21)) {
+         var3.cdP = !var3.cdP;
+         var15 = var3.cdP ? new Vector(-var12.getZ(), 0.0, var12.getX()) : new Vector(var12.getZ(), 0.0, -var12.getX());
+         var21 = var12.clone().multiply(var17 * 0.9).add(var15.clone().multiply(var19 * 0.5));
+      }
+
+      Vector var22 = var1.getVelocity();
+      if (var11 && this.b(var1.getLocation(), var21) && var5 - var3.cfo >= 350L) {
+         var22.setY(0.42);
+         var1.setGravity(true);
+         var3.cfo = var5;
+      }
+
+      if (var11) {
+         this.a(var22, var21, 0.68);
+         this.b(var22, var16 ? 0.12 : 0.215);
+      } else {
+         long var23 = var3.cee ? var5 - var3.cef : Long.MAX_VALUE;
+         if (var23 >= 0L && var23 < 300L) {
+            return;
+         }
+
+         this.b(var22, var21, var16 ? 0.12 : 0.215);
+      }
+
+      var1.setVelocity(var22);
+   }
+
+   public void o(Player var1, Player var2) {
+      if (var1 != null && var2 != null && var1.getWorld().equals(var2.getWorld())) {
+         Vector var3 = var1.getLocation().toVector().subtract(var2.getLocation().toVector()).setY(0.0);
+         if (var3.lengthSquared() < 1.0E-6) {
+            var3 = var1.getLocation().getDirection().multiply(-1.0).setY(0.0);
+         }
+
+         if (!(var3.lengthSquared() < 1.0E-6)) {
+            double var4 = Gz();
+            Vector var6 = var3.normalize().multiply(var4);
+            Vector var7 = var1.getVelocity();
+            double var8 = var7.getY();
+            if (this.a(var1.getLocation(), var6)) {
+               var7.setX(var7.getX() * 0.25);
+               var7.setZ(var7.getZ() * 0.25);
+            } else if (am(var1)) {
+               this.a(var7, var6, 0.72);
+               this.b(var7, var4);
+            } else {
+               this.b(var7, var6, var4);
+            }
+
+            var7.setY(var8);
+            var1.setSprinting(false);
+            var1.setVelocity(var7);
+         }
+      }
+   }
+
+   static double ae(double var0) {
+      if (var0 > 0.2) {
+         return 0.215;
+      } else {
+         return var0 < -0.2 ? -0.19 : 0.0;
+      }
+   }
+
+   static double E(boolean var0) {
+      return 0.215 * (var0 ? 0.4 : 1.0);
+   }
+
+   static double Gz() {
+      return 0.038000000000000006;
+   }
+
+   public void g0(Player var1) {
+      Vector var2 = var1.getVelocity();
+      this.b(var2, 0.215);
+      var2.setY(0.42);
+      var1.setGravity(true);
+      var1.setVelocity(var2);
+   }
+
+   public void a(Player var1, Player var2, double var3, long var5) {
+      if (var1 != null && var2 != null && var5 >= 75L) {
+         Vector var7 = var2.getLocation().toVector().subtract(var1.getLocation().toVector()).setY(0.0);
+         if (!(var7.lengthSquared() < 1.0E-6)) {
+            double var8 = Math.max(0.7, Math.min(1.35, var3));
+            Vector var10 = var7.normalize().multiply(0.215 * var8);
+            Vector var11 = var1.getVelocity();
+            double var12 = var11.getY();
+            if (am(var1)) {
+               this.a(var11, var10, 0.28);
+               this.b(var11, 0.215 * var8);
+            } else {
+               this.b(var11, var10, 0.215 * var8);
+            }
+
+            var11.setY(var12);
+            var1.setVelocity(var11);
+         }
+      }
+   }
+
+   private Location b(Player var1, Player var2, nM var3, double var4, long var6) {
+      if (var1 != null && var2 != null && var3 != null) {
+         Location var8 = var1.getLocation();
+         Location var9 = var2.getLocation();
+         if (var6 >= var3.cft) {
+            var3.cfs = var3.cdP;
+            var3.cft = var6 + 650L;
+         } else {
+            var3.cft = Math.max(var3.cft, var6 + 220L);
+         }
+
+         Vector var10 = var8.toVector().subtract(var9.toVector()).setY(0.0);
+         double var11 = Math.sqrt(var10.getX() * var10.getX() + var10.getZ() * var10.getZ());
+         if (var11 < 1.0E-4) {
+            var10 = this.a(var8, var9, var3);
+         } else {
+            var10.normalize();
+         }
+
+         Vector var13 = var3.cfs ? new Vector(-var10.getZ(), 0.0, var10.getX()) : new Vector(var10.getZ(), 0.0, -var10.getX());
+         double var14 = Math.max(var4, 1.0);
+         if (var11 < var14 * 0.7) {
+            var14 += 0.18;
+         }
+
+         double var16 = var11 < var14 ? 0.65 : 0.45;
+         return var9.clone().add(var10.clone().multiply(var14)).add(var13.multiply(var16));
+      } else {
+         return null;
+      }
+   }
+
+   private void b(Vector var1, double var2) {
+      double var4 = Math.sqrt(var1.getX() * var1.getX() + var1.getZ() * var1.getZ());
+      if (!(var4 <= var2) && !(var4 < 1.0E-6)) {
+         double var6 = var2 / var4;
+         var1.setX(var1.getX() * var6);
+         var1.setZ(var1.getZ() * var6);
+      }
+   }
+
+   private void a(Vector var1, Vector var2, double var3) {
+      double var5 = Math.max(0.0, Math.min(1.0, var3));
+      double var7 = 1.0 - var5;
+      var1.setX(var1.getX() * var7 + var2.getX() * var5);
+      var1.setZ(var1.getZ() * var7 + var2.getZ() * var5);
+   }
+
+   private void b(Vector var1, Vector var2, double var3) {
+      double var5 = Math.sqrt(var1.getX() * var1.getX() + var1.getZ() * var1.getZ());
+      var1.setX(var1.getX() * 0.91 + var2.getX() * 0.08);
+      var1.setZ(var1.getZ() * 0.91 + var2.getZ() * 0.08);
+      double var7 = var5 * 0.91 + 0.02;
+      this.b(var1, Math.max(var3, var7));
+   }
+
+   private boolean a(Location var1, Vector var2) {
+      Vector var3 = var2.clone().setY(0.0);
+      if (var3.lengthSquared() < 1.0E-6) {
+         return false;
+      } else {
+         var3.normalize().multiply(0.55);
+         Location var4 = var1.clone().add(var3);
+         Block var5 = var4.getBlock();
+         Block var6 = var4.clone().add(0.0, 1.0, 0.0).getBlock();
+         return var5.getType().isSolid() || var6.getType().isSolid();
+      }
+   }
+
+   private boolean b(Location var1, Vector var2) {
+      Vector var3 = var2.clone().setY(0.0);
+      if (var3.lengthSquared() < 1.0E-6) {
+         return false;
+      } else {
+         var3.normalize().multiply(0.6);
+         Location var4 = var1.clone().add(var3);
+         Block var5 = var4.getBlock();
+         Block var6 = var4.clone().add(0.0, 1.0, 0.0).getBlock();
+         Block var7 = var4.clone().add(0.0, 2.0, 0.0).getBlock();
+         return var5.getType().isSolid() && !var6.getType().isSolid() && !var7.getType().isSolid();
+      }
+   }
+
+   private Vector p(Player var1, Player var2) {
+      Vector var3 = var1.getVelocity().clone().setY(0.0);
+      if (var3.lengthSquared() > 0.0036) {
+         return var3.normalize();
+      } else {
+         if (nM.al(var2) && var1.getWorld().equals(var2.getWorld())) {
+            Location var4 = var1.getLocation();
+            Location var5 = var2.getLocation();
+            double var6 = this.h(var4, var5);
+            double var8 = var5.getY() - var4.getY();
+            if (!(var6 > 0.35) || var8 > 0.9 && var6 < 1.2) {
+               return null;
+            }
+
+            Vector var10 = var5.toVector().subtract(var4.toVector()).setY(0.0);
+            if (var10.lengthSquared() > 0.01) {
+               return var10.normalize();
+            }
+         }
+
+         Vector var11 = var1.getLocation().getDirection().setY(0.0);
+         return var11.lengthSquared() > 0.01 ? var11.normalize() : null;
+      }
+   }
+
+   private boolean c(Location var1, Vector var2) {
+      if (var1 != null && var2 != null && !(var2.lengthSquared() < 1.0E-6)) {
+         Vector var3 = var2.clone().setY(0.0).normalize().multiply(0.55);
+         Location var4 = var1.clone().add(var3);
+         Block var5 = var4.getBlock();
+         Block var6 = var4.clone().add(0.0, 1.0, 0.0).getBlock();
+         Block var7 = var4.clone().add(0.0, 2.0, 0.0).getBlock();
+         if (var5.getType().isSolid() && !var6.getType().isSolid() && !var7.getType().isSolid()) {
+            Block var8 = var4.clone().add(0.0, 0.9, 0.0).getBlock();
+            return var8.getType().isSolid();
+         } else {
             return false;
-        }
-        Block block4 = location2.clone().add(0.0, 0.9, 0.0).getBlock();
-        return block4.getType().isSolid();
-    }
+         }
+      } else {
+         return false;
+      }
+   }
 
-    private Vector a(Location location, Location location2, nM nM2) {
-        Vector vector = location2.getDirection().clone().setY(0.0);
-        if (vector.lengthSquared() < 1.0E-4) {
-            vector = location.getDirection().clone().setY(0.0);
-        }
-        if (vector.lengthSquared() < 1.0E-4) {
-            vector = new Vector(1.0, 0.0, 0.0);
-        }
-        vector.normalize();
-        return nM2.cfs ? new Vector(-vector.getZ(), 0.0, vector.getX()) : new Vector(vector.getZ(), 0.0, -vector.getX());
-    }
+   private Vector a(Location var1, Location var2, nM var3) {
+      Vector var4 = var2.getDirection().clone().setY(0.0);
+      if (var4.lengthSquared() < 1.0E-4) {
+         var4 = var1.getDirection().clone().setY(0.0);
+      }
 
-    private double h(Location location, Location location2) {
-        double d2 = location.getX() - location2.getX();
-        double d3 = location.getZ() - location2.getZ();
-        return Math.sqrt(d2 * d2 + d3 * d3);
-    }
+      if (var4.lengthSquared() < 1.0E-4) {
+         var4 = new Vector(1.0, 0.0, 0.0);
+      }
+
+      var4.normalize();
+      return var3.cfs ? new Vector(-var4.getZ(), 0.0, var4.getX()) : new Vector(var4.getZ(), 0.0, -var4.getX());
+   }
+
+   private double h(Location var1, Location var2) {
+      double var3 = var1.getX() - var2.getX();
+      double var5 = var1.getZ() - var2.getZ();
+      return Math.sqrt(var3 * var3 + var5 * var5);
+   }
 }
-

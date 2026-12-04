@@ -1,58 +1,48 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.NotNull
- */
 package nexus.libs.kyori.adventure.pointer;
 
-import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.Map.Entry;
 import java.util.function.Function;
-import nexus.libs.kyori.adventure.pointer.Pointer;
-import nexus.libs.kyori.adventure.pointer.Pointers;
-import nexus.libs.kyori.adventure.pointer.Pointers$Builder;
-import nexus.libs.kyori.adventure.pointer.PointersSupplier;
-import nexus.libs.kyori.adventure.pointer.PointersSupplierImpl;
 import org.jetbrains.annotations.NotNull;
 
-final class PointersSupplierImpl$ForwardingPointers<U>
-implements Pointers {
-    private final U instance;
-    private final PointersSupplierImpl<U> supplier;
+final class PointersSupplierImpl$ForwardingPointers<U> implements Pointers {
+   private final U instance;
+   private final PointersSupplierImpl<U> supplier;
 
-    PointersSupplierImpl$ForwardingPointers(@NotNull U u2, @NotNull PointersSupplierImpl<U> pointersSupplierImpl) {
-        this.instance = u2;
-        this.supplier = pointersSupplierImpl;
-    }
+   PointersSupplierImpl$ForwardingPointers(@NotNull U var1, @NotNull PointersSupplierImpl<U> var2) {
+      this.instance = (U)var1;
+      this.supplier = var2;
+   }
 
-    @Override
-    @NotNull
-    public <T> Optional<T> get(@NotNull Pointer<T> pointer) {
-        PointersSupplier pointersSupplier;
-        Function<U, U> function = (Function<U, U>)PointersSupplierImpl.access$200(this.supplier).get(Objects.requireNonNull(pointer, "pointer"));
-        if (function == null && (pointersSupplier = PointersSupplierImpl.access$300(this.supplier)) != null) {
-            function = pointersSupplier.resolver(pointer);
-        }
-        if (function == null) {
-            return Optional.empty();
-        }
-        return Optional.ofNullable(function.apply(this.instance));
-    }
+   @NotNull
+   @Override
+   public <T> Optional<T> get(@NotNull Pointer<T> var1) {
+      Function var2 = (Function)PointersSupplierImpl.access$200(this.supplier).get(Objects.requireNonNull(var1, "pointer"));
+      if (var2 == null) {
+         PointersSupplier var3 = PointersSupplierImpl.access$300(this.supplier);
+         if (var3 != null) {
+            var2 = var3.resolver(var1);
+         }
+      }
 
-    @Override
-    public <T> boolean supports(@NotNull Pointer<T> pointer) {
-        return this.supplier.supports(pointer);
-    }
+      return var2 == null ? Optional.empty() : Optional.ofNullable((T)var2.apply(this.instance));
+   }
 
-    @Override
-    public Pointers$Builder toBuilder() {
-        Pointers$Builder pointers$Builder = PointersSupplierImpl.access$300(this.supplier) == null ? Pointers.builder() : (Pointers$Builder)PointersSupplierImpl.access$300(this.supplier).view(this.instance).toBuilder();
-        for (Map.Entry entry : PointersSupplierImpl.access$200(this.supplier).entrySet()) {
-            pointers$Builder.withDynamic((Pointer)entry.getKey(), () -> ((Function)entry.getValue()).apply(this.instance));
-        }
-        return pointers$Builder;
-    }
+   @Override
+   public <T> boolean supports(@NotNull Pointer<T> var1) {
+      return this.supplier.supports(var1);
+   }
+
+   public Pointers$Builder toBuilder() {
+      Pointers$Builder var1 = PointersSupplierImpl.access$300(this.supplier) == null
+         ? Pointers.builder()
+         : PointersSupplierImpl.access$300(this.supplier).view(this.instance).toBuilder();
+
+      for (Entry var3 : PointersSupplierImpl.access$200(this.supplier).entrySet()) {
+         var1.withDynamic((Pointer)var3.getKey(), () -> ((Function)var3.getValue()).apply(this.instance));
+      }
+
+      return var1;
+   }
 }
-

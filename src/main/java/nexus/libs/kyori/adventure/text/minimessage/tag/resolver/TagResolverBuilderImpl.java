@@ -1,9 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.NotNull
- */
 package nexus.libs.kyori.adventure.text.minimessage.tag.resolver;
 
 import java.util.ArrayList;
@@ -16,110 +10,107 @@ import java.util.Objects;
 import java.util.stream.Collector;
 import nexus.libs.kyori.adventure.text.minimessage.internal.TagInternals;
 import nexus.libs.kyori.adventure.text.minimessage.tag.Tag;
-import nexus.libs.kyori.adventure.text.minimessage.tag.resolver.EmptyTagResolver;
-import nexus.libs.kyori.adventure.text.minimessage.tag.resolver.MapTagResolver;
-import nexus.libs.kyori.adventure.text.minimessage.tag.resolver.MappableResolver;
-import nexus.libs.kyori.adventure.text.minimessage.tag.resolver.SequentialTagResolver;
-import nexus.libs.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
-import nexus.libs.kyori.adventure.text.minimessage.tag.resolver.TagResolver$Builder;
 import org.jetbrains.annotations.NotNull;
 
-final class TagResolverBuilderImpl
-implements TagResolver$Builder {
-    static final Collector<TagResolver, TagResolver$Builder, TagResolver> COLLECTOR = Collector.of(TagResolver::builder, TagResolver$Builder::resolver, (tagResolver$Builder, tagResolver$Builder2) -> TagResolver.builder().resolvers(tagResolver$Builder.build(), tagResolver$Builder2.build()), TagResolver$Builder::build, new Collector.Characteristics[0]);
-    private final Map<String, Tag> replacements = new HashMap<String, Tag>();
-    private final List<TagResolver> resolvers = new ArrayList<TagResolver>();
+final class TagResolverBuilderImpl implements TagResolver$Builder {
+   static final Collector<TagResolver, TagResolver$Builder, TagResolver> COLLECTOR = Collector.of(
+      TagResolver::builder,
+      TagResolver$Builder::resolver,
+      (var0, var1) -> TagResolver.builder().resolvers(var0.build(), var1.build()),
+      TagResolver$Builder::build
+   );
+   private final Map<String, Tag> replacements = new HashMap<>();
+   private final List<TagResolver> resolvers = new ArrayList<>();
 
-    TagResolverBuilderImpl() {
-    }
+   @Override
+   public TagResolver$Builder tag(@NotNull String var1, @NotNull Tag var2) {
+      TagInternals.assertValidTagName(Objects.requireNonNull(var1, "name"));
+      this.replacements.put(var1, Objects.requireNonNull(var2, "tag"));
+      return this;
+   }
 
-    @Override
-    public TagResolver$Builder tag(@NotNull String string, @NotNull Tag tag) {
-        TagInternals.assertValidTagName(Objects.requireNonNull(string, "name"));
-        this.replacements.put(string, Objects.requireNonNull(tag, "tag"));
-        return this;
-    }
+   @Override
+   public TagResolver$Builder resolver(@NotNull TagResolver var1) {
+      if (var1 instanceof SequentialTagResolver) {
+         this.resolvers(((SequentialTagResolver)var1).resolvers, false);
+      } else if (!this.consumePotentialMappable(var1)) {
+         this.popMap();
+         this.resolvers.add(Objects.requireNonNull(var1, "resolver"));
+      }
 
-    @Override
-    public TagResolver$Builder resolver(@NotNull TagResolver tagResolver) {
-        if (tagResolver instanceof SequentialTagResolver) {
-            this.resolvers(((SequentialTagResolver)tagResolver).resolvers, false);
-        } else if (!this.consumePotentialMappable(tagResolver)) {
+      return this;
+   }
+
+   @Override
+   public TagResolver$Builder resolvers(@NotNull TagResolver... var1) {
+      return this.resolvers(var1, true);
+   }
+
+   private TagResolver$Builder resolvers(@NotNull TagResolver[] var1, boolean var2) {
+      boolean var3 = false;
+      Objects.requireNonNull(var1, "resolvers");
+      if (var2) {
+         for (TagResolver var7 : var1) {
+            var3 = this.single(var7, var3);
+         }
+      } else {
+         for (int var8 = var1.length - 1; var8 >= 0; var8--) {
+            var3 = this.single(var1[var8], var3);
+         }
+      }
+
+      return this;
+   }
+
+   @Override
+   public TagResolver$Builder resolvers(@NotNull Iterable<? extends TagResolver> var1) {
+      boolean var2 = false;
+
+      for (TagResolver var4 : Objects.requireNonNull(var1, "resolvers")) {
+         var2 = this.single(var4, var2);
+      }
+
+      return this;
+   }
+
+   private boolean single(TagResolver var1, boolean var2) {
+      if (var1 instanceof SequentialTagResolver) {
+         this.resolvers(((SequentialTagResolver)var1).resolvers, false);
+      } else if (!this.consumePotentialMappable(var1)) {
+         if (!var2) {
             this.popMap();
-            this.resolvers.add(Objects.requireNonNull(tagResolver, "resolver"));
-        }
-        return this;
-    }
+         }
 
-    @Override
-    public TagResolver$Builder resolvers(TagResolver ... tagResolverArray) {
-        return this.resolvers(tagResolverArray, true);
-    }
+         this.resolvers.add(Objects.requireNonNull(var1, "resolvers[?]"));
+         return true;
+      }
 
-    private TagResolver$Builder resolvers(@NotNull TagResolver[] tagResolverArray, boolean bl2) {
-        boolean bl3 = false;
-        Objects.requireNonNull(tagResolverArray, "resolvers");
-        if (bl2) {
-            for (TagResolver tagResolver : tagResolverArray) {
-                bl3 = this.single(tagResolver, bl3);
-            }
-        } else {
-            for (int i2 = tagResolverArray.length - 1; i2 >= 0; --i2) {
-                bl3 = this.single(tagResolverArray[i2], bl3);
-            }
-        }
-        return this;
-    }
+      return false;
+   }
 
-    @Override
-    public TagResolver$Builder resolvers(@NotNull Iterable<? extends TagResolver> iterable) {
-        boolean bl2 = false;
-        for (TagResolver tagResolver : Objects.requireNonNull(iterable, "resolvers")) {
-            bl2 = this.single(tagResolver, bl2);
-        }
-        return this;
-    }
+   private void popMap() {
+      if (!this.replacements.isEmpty()) {
+         this.resolvers.add(new MapTagResolver(new HashMap<>(this.replacements)));
+         this.replacements.clear();
+      }
+   }
 
-    private boolean single(TagResolver tagResolver, boolean bl2) {
-        if (tagResolver instanceof SequentialTagResolver) {
-            this.resolvers(((SequentialTagResolver)tagResolver).resolvers, false);
-        } else if (!this.consumePotentialMappable(tagResolver)) {
-            if (!bl2) {
-                this.popMap();
-            }
-            this.resolvers.add(Objects.requireNonNull(tagResolver, "resolvers[?]"));
-            return true;
-        }
-        return false;
-    }
+   private boolean consumePotentialMappable(TagResolver var1) {
+      return var1 instanceof MappableResolver ? ((MappableResolver)var1).contributeToMap(this.replacements) : false;
+   }
 
-    private void popMap() {
-        if (!this.replacements.isEmpty()) {
-            this.resolvers.add(new MapTagResolver(new HashMap<String, Tag>(this.replacements)));
-            this.replacements.clear();
-        }
-    }
-
-    private boolean consumePotentialMappable(TagResolver tagResolver) {
-        if (tagResolver instanceof MappableResolver) {
-            return ((MappableResolver)((Object)tagResolver)).contributeToMap(this.replacements);
-        }
-        return false;
-    }
-
-    @Override
-    @NotNull
-    public TagResolver build() {
-        this.popMap();
-        if (this.resolvers.size() == 0) {
-            return EmptyTagResolver.INSTANCE;
-        }
-        if (this.resolvers.size() == 1) {
-            return this.resolvers.get(0);
-        }
-        TagResolver[] tagResolverArray = this.resolvers.toArray(new TagResolver[0]);
-        Collections.reverse(Arrays.asList(tagResolverArray));
-        return new SequentialTagResolver(tagResolverArray);
-    }
+   @NotNull
+   @Override
+   public TagResolver build() {
+      this.popMap();
+      if (this.resolvers.size() == 0) {
+         return EmptyTagResolver.INSTANCE;
+      } else if (this.resolvers.size() == 1) {
+         return this.resolvers.get(0);
+      } else {
+         TagResolver[] var1 = this.resolvers.toArray(new TagResolver[0]);
+         Collections.reverse(Arrays.asList(var1));
+         return new SequentialTagResolver(var1);
+      }
+   }
 }
-

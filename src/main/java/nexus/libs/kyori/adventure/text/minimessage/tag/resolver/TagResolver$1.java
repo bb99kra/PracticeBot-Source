@@ -1,43 +1,26 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.NotNull
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.kyori.adventure.text.minimessage.tag.resolver;
 
 import java.util.Set;
 import java.util.function.BiFunction;
 import nexus.libs.kyori.adventure.text.minimessage.Context;
 import nexus.libs.kyori.adventure.text.minimessage.tag.Tag;
-import nexus.libs.kyori.adventure.text.minimessage.tag.resolver.ArgumentQueue;
-import nexus.libs.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-class TagResolver$1
-implements TagResolver {
-    final /* synthetic */ Set val$names;
-    final /* synthetic */ BiFunction val$handler;
+class TagResolver$1 implements TagResolver {
+   TagResolver$1(Set var1, BiFunction var2) {
+      this.val$names = var1;
+      this.val$handler = var2;
+   }
 
-    TagResolver$1() {
-        this.val$names = var1_1;
-        this.val$handler = var2_2;
-    }
+   @Nullable
+   @Override
+   public Tag resolve(@NotNull String var1, @NotNull ArgumentQueue var2, @NotNull Context var3) {
+      return !this.val$names.contains(var1) ? null : (Tag)this.val$handler.apply(var2, var3);
+   }
 
-    @Override
-    @Nullable
-    public Tag resolve(@NotNull String string, @NotNull ArgumentQueue argumentQueue, @NotNull Context context) {
-        if (!this.val$names.contains(string)) {
-            return null;
-        }
-        return (Tag)this.val$handler.apply(argumentQueue, context);
-    }
-
-    @Override
-    public boolean has(@NotNull String string) {
-        return this.val$names.contains(string);
-    }
+   @Override
+   public boolean has(@NotNull String var1) {
+      return this.val$names.contains(var1);
+   }
 }
-

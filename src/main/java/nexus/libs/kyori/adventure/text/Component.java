@@ -1,13 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.ApiStatus$NonExtendable
- *  org.jetbrains.annotations.ApiStatus$ScheduledForRemoval
- *  org.jetbrains.annotations.Contract
- *  org.jetbrains.annotations.NotNull
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.kyori.adventure.text;
 
 import java.util.ArrayList;
@@ -30,62 +20,6 @@ import java.util.stream.Collector;
 import java.util.stream.Stream;
 import nexus.libs.kyori.adventure.builder.AbstractBuilder;
 import nexus.libs.kyori.adventure.key.Key;
-import nexus.libs.kyori.adventure.text.BlockNBTComponent;
-import nexus.libs.kyori.adventure.text.BlockNBTComponent$Builder;
-import nexus.libs.kyori.adventure.text.BlockNBTComponent$Pos;
-import nexus.libs.kyori.adventure.text.BlockNBTComponentImpl;
-import nexus.libs.kyori.adventure.text.BlockNBTComponentImpl$BuilderImpl;
-import nexus.libs.kyori.adventure.text.ComponentBuilder;
-import nexus.libs.kyori.adventure.text.ComponentBuilderApplicable;
-import nexus.libs.kyori.adventure.text.ComponentCompaction;
-import nexus.libs.kyori.adventure.text.ComponentIterator;
-import nexus.libs.kyori.adventure.text.ComponentIteratorFlag;
-import nexus.libs.kyori.adventure.text.ComponentIteratorType;
-import nexus.libs.kyori.adventure.text.ComponentLike;
-import nexus.libs.kyori.adventure.text.EntityNBTComponent;
-import nexus.libs.kyori.adventure.text.EntityNBTComponent$Builder;
-import nexus.libs.kyori.adventure.text.EntityNBTComponentImpl$BuilderImpl;
-import nexus.libs.kyori.adventure.text.JoinConfiguration;
-import nexus.libs.kyori.adventure.text.JoinConfiguration$Builder;
-import nexus.libs.kyori.adventure.text.JoinConfigurationImpl;
-import nexus.libs.kyori.adventure.text.KeybindComponent;
-import nexus.libs.kyori.adventure.text.KeybindComponent$Builder;
-import nexus.libs.kyori.adventure.text.KeybindComponent$KeybindLike;
-import nexus.libs.kyori.adventure.text.KeybindComponentImpl;
-import nexus.libs.kyori.adventure.text.KeybindComponentImpl$BuilderImpl;
-import nexus.libs.kyori.adventure.text.ObjectComponent;
-import nexus.libs.kyori.adventure.text.ObjectComponent$Builder;
-import nexus.libs.kyori.adventure.text.ObjectComponentImpl;
-import nexus.libs.kyori.adventure.text.ObjectComponentImpl$BuilderImpl;
-import nexus.libs.kyori.adventure.text.PatternReplacementResult;
-import nexus.libs.kyori.adventure.text.ScopedComponentOverrideNotRequired;
-import nexus.libs.kyori.adventure.text.ScoreComponent;
-import nexus.libs.kyori.adventure.text.ScoreComponent$Builder;
-import nexus.libs.kyori.adventure.text.ScoreComponentImpl;
-import nexus.libs.kyori.adventure.text.ScoreComponentImpl$BuilderImpl;
-import nexus.libs.kyori.adventure.text.SelectorComponent;
-import nexus.libs.kyori.adventure.text.SelectorComponent$Builder;
-import nexus.libs.kyori.adventure.text.SelectorComponentImpl;
-import nexus.libs.kyori.adventure.text.SelectorComponentImpl$BuilderImpl;
-import nexus.libs.kyori.adventure.text.StorageNBTComponent;
-import nexus.libs.kyori.adventure.text.StorageNBTComponent$Builder;
-import nexus.libs.kyori.adventure.text.StorageNBTComponentImpl;
-import nexus.libs.kyori.adventure.text.StorageNBTComponentImpl$BuilderImpl;
-import nexus.libs.kyori.adventure.text.TextComponent;
-import nexus.libs.kyori.adventure.text.TextComponent$Builder;
-import nexus.libs.kyori.adventure.text.TextComponentImpl;
-import nexus.libs.kyori.adventure.text.TextComponentImpl$BuilderImpl;
-import nexus.libs.kyori.adventure.text.TextReplacementConfig;
-import nexus.libs.kyori.adventure.text.TextReplacementConfig$Builder;
-import nexus.libs.kyori.adventure.text.TextReplacementConfigImpl;
-import nexus.libs.kyori.adventure.text.TextReplacementRenderer;
-import nexus.libs.kyori.adventure.text.TranslatableComponent;
-import nexus.libs.kyori.adventure.text.TranslatableComponent$Builder;
-import nexus.libs.kyori.adventure.text.TranslatableComponentImpl;
-import nexus.libs.kyori.adventure.text.TranslatableComponentImpl$BuilderImpl;
-import nexus.libs.kyori.adventure.text.VirtualComponent;
-import nexus.libs.kyori.adventure.text.VirtualComponentImpl;
-import nexus.libs.kyori.adventure.text.VirtualComponentRenderer;
 import nexus.libs.kyori.adventure.text.event.ClickEvent;
 import nexus.libs.kyori.adventure.text.event.HoverEvent;
 import nexus.libs.kyori.adventure.text.event.HoverEvent$ShowEntity;
@@ -109,1322 +43,1745 @@ import nexus.libs.kyori.adventure.util.IntFunction2;
 import nexus.libs.kyori.adventure.util.MonkeyBars;
 import nexus.libs.kyori.examination.Examinable;
 import nexus.libs.kyori.examination.ExaminableProperty;
-import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import org.jetbrains.annotations.ApiStatus.NonExtendable;
+import org.jetbrains.annotations.ApiStatus.ScheduledForRemoval;
 
-@ApiStatus.NonExtendable
-public interface Component
-extends ComponentBuilderApplicable,
-ComponentLike,
-HoverEventSource<Component>,
-StyleGetter,
-StyleSetter<Component>,
-Examinable {
-    public static final BiPredicate<? super Component, ? super Component> EQUALS = Objects::equals;
-    public static final BiPredicate<? super Component, ? super Component> EQUALS_IDENTITY = (component, component2) -> component == component2;
-    public static final Predicate<? super Component> IS_NOT_EMPTY = component -> component != Component.empty();
+@NonExtendable
+public interface Component extends ComponentBuilderApplicable, ComponentLike, HoverEventSource<Component>, StyleGetter, StyleSetter<Component>, Examinable {
+   BiPredicate<? super Component, ? super Component> EQUALS = Objects::equals;
+   BiPredicate<? super Component, ? super Component> EQUALS_IDENTITY = (var0, var1) -> var0 == var1;
+   Predicate<? super Component> IS_NOT_EMPTY = var0 -> var0 != empty();
 
-    @NotNull
-    public static TextComponent empty() {
-        return TextComponentImpl.EMPTY;
-    }
+   @NotNull
+   static TextComponent empty() {
+      return TextComponentImpl.EMPTY;
+   }
 
-    @NotNull
-    public static TextComponent newline() {
-        return TextComponentImpl.NEWLINE;
-    }
+   @NotNull
+   static TextComponent newline() {
+      return TextComponentImpl.NEWLINE;
+   }
 
-    @NotNull
-    public static TextComponent space() {
-        return TextComponentImpl.SPACE;
-    }
+   @NotNull
+   static TextComponent space() {
+      return TextComponentImpl.SPACE;
+   }
 
-    @Deprecated
-    @ApiStatus.ScheduledForRemoval(inVersion="5.0.0")
-    @Contract(value="_, _ -> new", pure=true)
-    @NotNull
-    public static TextComponent join(@NotNull ComponentLike componentLike, ComponentLike ... componentLikeArray) {
-        return Component.join(componentLike, Arrays.asList(componentLikeArray));
-    }
+   @Deprecated
+   @ScheduledForRemoval(
+      inVersion = "5.0.0"
+   )
+   @Contract(
+      value = "_, _ -> new",
+      pure = true
+   )
+   @NotNull
+   static TextComponent join(@NotNull ComponentLike var0, @NotNull ComponentLike... var1) {
+      return join(var0, Arrays.asList(var1));
+   }
 
-    @Deprecated
-    @ApiStatus.ScheduledForRemoval(inVersion="5.0.0")
-    @Contract(value="_, _ -> new", pure=true)
-    @NotNull
-    public static TextComponent join(@NotNull ComponentLike componentLike, Iterable<? extends ComponentLike> iterable) {
-        Component component = Component.join(JoinConfiguration.separator(componentLike), iterable);
-        if (component instanceof TextComponent) {
-            return (TextComponent)component;
-        }
-        return (TextComponent)((TextComponent$Builder)Component.text().append(component)).build();
-    }
+   @Deprecated
+   @ScheduledForRemoval(
+      inVersion = "5.0.0"
+   )
+   @Contract(
+      value = "_, _ -> new",
+      pure = true
+   )
+   @NotNull
+   static TextComponent join(@NotNull ComponentLike var0, Iterable<? extends ComponentLike> var1) {
+      Component var2 = join(JoinConfiguration.separator(var0), var1);
+      return var2 instanceof TextComponent ? (TextComponent)var2 : text().append(var2).build();
+   }
 
-    @Contract(pure=true)
-    @NotNull
-    public static Component join(JoinConfiguration$Builder joinConfiguration$Builder, ComponentLike ... componentLikeArray) {
-        return Component.join(joinConfiguration$Builder, Arrays.asList(componentLikeArray));
-    }
+   @Contract(
+      pure = true
+   )
+   @NotNull
+   static Component join(JoinConfiguration$Builder var0, @NotNull ComponentLike... var1) {
+      return join(var0, Arrays.asList(var1));
+   }
 
-    @Contract(pure=true)
-    @NotNull
-    public static Component join(JoinConfiguration$Builder joinConfiguration$Builder, @NotNull Iterable<? extends ComponentLike> iterable) {
-        return JoinConfigurationImpl.join((JoinConfiguration)joinConfiguration$Builder.build(), iterable);
-    }
+   @Contract(
+      pure = true
+   )
+   @NotNull
+   static Component join(JoinConfiguration$Builder var0, @NotNull Iterable<? extends ComponentLike> var1) {
+      return JoinConfigurationImpl.join(var0.build(), var1);
+   }
 
-    @Contract(pure=true)
-    @NotNull
-    public static Component join(@NotNull JoinConfiguration joinConfiguration, ComponentLike ... componentLikeArray) {
-        return Component.join(joinConfiguration, Arrays.asList(componentLikeArray));
-    }
+   @Contract(
+      pure = true
+   )
+   @NotNull
+   static Component join(@NotNull JoinConfiguration var0, @NotNull ComponentLike... var1) {
+      return join(var0, Arrays.asList(var1));
+   }
 
-    @Contract(pure=true)
-    @NotNull
-    public static Component join(@NotNull JoinConfiguration joinConfiguration, @NotNull Iterable<? extends ComponentLike> iterable) {
-        return JoinConfigurationImpl.join(joinConfiguration, iterable);
-    }
+   @Contract(
+      pure = true
+   )
+   @NotNull
+   static Component join(@NotNull JoinConfiguration var0, @NotNull Iterable<? extends ComponentLike> var1) {
+      return JoinConfigurationImpl.join(var0, var1);
+   }
 
-    @NotNull
-    public static Collector<Component, ? extends ComponentBuilder<?, ?>, Component> toComponent() {
-        return Component.toComponent(Component.empty());
-    }
+   @NotNull
+   static Collector<Component, ? extends ComponentBuilder<?, ?>, Component> toComponent() {
+      return toComponent(empty());
+   }
 
-    @NotNull
-    public static Collector<Component, ? extends ComponentBuilder<?, ?>, Component> toComponent(@NotNull Component component) {
-        return Collector.of(Component::text, (textComponent$Builder, component2) -> {
-            if (component != Component.empty() && !textComponent$Builder.children().isEmpty()) {
-                textComponent$Builder.append(component);
+   @NotNull
+   static Collector<Component, ? extends ComponentBuilder<?, ?>, Component> toComponent(@NotNull Component var0) {
+      return Collector.of(Component::text, (var1, var2) -> {
+         if (var0 != empty() && !var1.children().isEmpty()) {
+            var1.append(var0);
+         }
+
+         var1.append(var2);
+      }, (var1, var2) -> {
+         List var3 = var1.children();
+         TextComponent$Builder var4 = text().append(var3);
+         if (!var3.isEmpty()) {
+            var4.append(var0);
+         }
+
+         var4.append(var2.children());
+         return var4;
+      }, ComponentBuilder::build);
+   }
+
+   @Contract(
+      pure = true
+   )
+   static BlockNBTComponent$Builder blockNBT() {
+      return new BlockNBTComponentImpl$BuilderImpl();
+   }
+
+   @Contract("_ -> new")
+   @NotNull
+   static BlockNBTComponent blockNBT(@NotNull Consumer<? super BlockNBTComponent$Builder> var0) {
+      return AbstractBuilder.configureAndBuild(blockNBT(), var0);
+   }
+
+   @Contract(
+      value = "_, _ -> new",
+      pure = true
+   )
+   @NotNull
+   static BlockNBTComponent blockNBT(@NotNull String var0, BlockNBTComponent$Pos var1) {
+      return blockNBT(var0, false, var1);
+   }
+
+   @Contract(
+      value = "_, _, _ -> new",
+      pure = true
+   )
+   @NotNull
+   static BlockNBTComponent blockNBT(@NotNull String var0, boolean var1, BlockNBTComponent$Pos var2) {
+      return blockNBT(var0, var1, null, var2);
+   }
+
+   @Contract(
+      value = "_, _, _, _ -> new",
+      pure = true
+   )
+   @NotNull
+   static BlockNBTComponent blockNBT(@NotNull String var0, boolean var1, @Nullable ComponentLike var2, BlockNBTComponent$Pos var3) {
+      return BlockNBTComponentImpl.create(Collections.emptyList(), Style.empty(), var0, var1, var2, var3);
+   }
+
+   @Contract(
+      pure = true
+   )
+   static EntityNBTComponent$Builder entityNBT() {
+      return new EntityNBTComponentImpl$BuilderImpl();
+   }
+
+   @Contract("_ -> new")
+   @NotNull
+   static EntityNBTComponent entityNBT(@NotNull Consumer<? super EntityNBTComponent$Builder> var0) {
+      return AbstractBuilder.configureAndBuild(entityNBT(), var0);
+   }
+
+   @Contract("_, _ -> new")
+   @NotNull
+   static EntityNBTComponent entityNBT(@NotNull String var0, @NotNull String var1) {
+      return entityNBT().nbtPath(var0).selector(var1).build();
+   }
+
+   @Contract(
+      pure = true
+   )
+   static KeybindComponent$Builder keybind() {
+      return new KeybindComponentImpl$BuilderImpl();
+   }
+
+   @Contract("_ -> new")
+   @NotNull
+   static KeybindComponent keybind(@NotNull Consumer<? super KeybindComponent$Builder> var0) {
+      return AbstractBuilder.configureAndBuild(keybind(), var0);
+   }
+
+   @Contract(
+      value = "_ -> new",
+      pure = true
+   )
+   @NotNull
+   static KeybindComponent keybind(@NotNull String var0) {
+      return keybind(var0, Style.empty());
+   }
+
+   @Contract(
+      value = "_ -> new",
+      pure = true
+   )
+   @NotNull
+   static KeybindComponent keybind(KeybindComponent$KeybindLike var0) {
+      return keybind(Objects.requireNonNull(var0, "keybind").asKeybind(), Style.empty());
+   }
+
+   @Contract(
+      value = "_, _ -> new",
+      pure = true
+   )
+   @NotNull
+   static KeybindComponent keybind(@NotNull String var0, @NotNull Style var1) {
+      return KeybindComponentImpl.create(Collections.emptyList(), Objects.requireNonNull(var1, "style"), var0);
+   }
+
+   @Contract(
+      value = "_, _ -> new",
+      pure = true
+   )
+   @NotNull
+   static KeybindComponent keybind(KeybindComponent$KeybindLike var0, @NotNull Style var1) {
+      return KeybindComponentImpl.create(Collections.emptyList(), Objects.requireNonNull(var1, "style"), Objects.requireNonNull(var0, "keybind").asKeybind());
+   }
+
+   @Contract(
+      value = "_, _ -> new",
+      pure = true
+   )
+   @NotNull
+   static KeybindComponent keybind(@NotNull String var0, @Nullable TextColor var1) {
+      return keybind(var0, Style.style(var1));
+   }
+
+   @Contract(
+      value = "_, _ -> new",
+      pure = true
+   )
+   @NotNull
+   static KeybindComponent keybind(KeybindComponent$KeybindLike var0, @Nullable TextColor var1) {
+      return keybind(Objects.requireNonNull(var0, "keybind").asKeybind(), Style.style(var1));
+   }
+
+   @Contract(
+      value = "_, _, _ -> new",
+      pure = true
+   )
+   @NotNull
+   static KeybindComponent keybind(@NotNull String var0, @Nullable TextColor var1, TextDecoration... var2) {
+      return keybind(var0, Style.style(var1, var2));
+   }
+
+   @Contract(
+      value = "_, _, _ -> new",
+      pure = true
+   )
+   @NotNull
+   static KeybindComponent keybind(KeybindComponent$KeybindLike var0, @Nullable TextColor var1, TextDecoration... var2) {
+      return keybind(Objects.requireNonNull(var0, "keybind").asKeybind(), Style.style(var1, var2));
+   }
+
+   @Contract(
+      value = "_, _, _ -> new",
+      pure = true
+   )
+   @NotNull
+   static KeybindComponent keybind(@NotNull String var0, @Nullable TextColor var1, @NotNull Set<TextDecoration> var2) {
+      return keybind(var0, Style.style(var1, var2));
+   }
+
+   @Contract(
+      value = "_, _, _ -> new",
+      pure = true
+   )
+   @NotNull
+   static KeybindComponent keybind(KeybindComponent$KeybindLike var0, @Nullable TextColor var1, @NotNull Set<TextDecoration> var2) {
+      return keybind(Objects.requireNonNull(var0, "keybind").asKeybind(), Style.style(var1, var2));
+   }
+
+   @Contract(
+      pure = true
+   )
+   static ObjectComponent$Builder object() {
+      return new ObjectComponentImpl$BuilderImpl();
+   }
+
+   @Contract("_ -> new")
+   @NotNull
+   static ObjectComponent object(@NotNull Consumer<? super ObjectComponent$Builder> var0) {
+      return AbstractBuilder.configureAndBuild(object(), var0);
+   }
+
+   @Contract(
+      value = "_ -> new",
+      pure = true
+   )
+   @NotNull
+   static ObjectComponent object(@NotNull ObjectContents var0) {
+      return ObjectComponentImpl.create(Collections.emptyList(), Style.empty(), var0);
+   }
+
+   @Contract(
+      pure = true
+   )
+   static ScoreComponent$Builder score() {
+      return new ScoreComponentImpl$BuilderImpl();
+   }
+
+   @Contract("_ -> new")
+   @NotNull
+   static ScoreComponent score(@NotNull Consumer<? super ScoreComponent$Builder> var0) {
+      return AbstractBuilder.configureAndBuild(score(), var0);
+   }
+
+   @Contract(
+      value = "_, _ -> new",
+      pure = true
+   )
+   @NotNull
+   static ScoreComponent score(@NotNull String var0, @NotNull String var1) {
+      return score(var0, var1, null);
+   }
+
+   @Deprecated
+   @Contract(
+      value = "_, _, _ -> new",
+      pure = true
+   )
+   @NotNull
+   static ScoreComponent score(@NotNull String var0, @NotNull String var1, @Nullable String var2) {
+      return ScoreComponentImpl.create(Collections.emptyList(), Style.empty(), var0, var1, var2);
+   }
+
+   @Contract(
+      pure = true
+   )
+   static SelectorComponent$Builder selector() {
+      return new SelectorComponentImpl$BuilderImpl();
+   }
+
+   @Contract("_ -> new")
+   @NotNull
+   static SelectorComponent selector(@NotNull Consumer<? super SelectorComponent$Builder> var0) {
+      return AbstractBuilder.configureAndBuild(selector(), var0);
+   }
+
+   @Contract(
+      value = "_ -> new",
+      pure = true
+   )
+   @NotNull
+   static SelectorComponent selector(@NotNull String var0) {
+      return selector(var0, null);
+   }
+
+   @Contract(
+      value = "_, _ -> new",
+      pure = true
+   )
+   @NotNull
+   static SelectorComponent selector(@NotNull String var0, @Nullable ComponentLike var1) {
+      return SelectorComponentImpl.create(Collections.emptyList(), Style.empty(), var0, var1);
+   }
+
+   @Contract(
+      pure = true
+   )
+   static StorageNBTComponent$Builder storageNBT() {
+      return new StorageNBTComponentImpl$BuilderImpl();
+   }
+
+   @Contract("_ -> new")
+   @NotNull
+   static StorageNBTComponent storageNBT(@NotNull Consumer<? super StorageNBTComponent$Builder> var0) {
+      return AbstractBuilder.configureAndBuild(storageNBT(), var0);
+   }
+
+   @Contract(
+      value = "_, _ -> new",
+      pure = true
+   )
+   @NotNull
+   static StorageNBTComponent storageNBT(@NotNull String var0, @NotNull Key var1) {
+      return storageNBT(var0, false, var1);
+   }
+
+   @Contract(
+      value = "_, _, _ -> new",
+      pure = true
+   )
+   @NotNull
+   static StorageNBTComponent storageNBT(@NotNull String var0, boolean var1, @NotNull Key var2) {
+      return storageNBT(var0, var1, null, var2);
+   }
+
+   @Contract(
+      value = "_, _, _, _ -> new",
+      pure = true
+   )
+   @NotNull
+   static StorageNBTComponent storageNBT(@NotNull String var0, boolean var1, @Nullable ComponentLike var2, @NotNull Key var3) {
+      return StorageNBTComponentImpl.create(Collections.emptyList(), Style.empty(), var0, var1, var2, var3);
+   }
+
+   @Contract(
+      pure = true
+   )
+   static TextComponent$Builder text() {
+      return new TextComponentImpl$BuilderImpl();
+   }
+
+   @NotNull
+   static TextComponent textOfChildren(@NotNull ComponentLike... var0) {
+      return var0.length == 0 ? empty() : TextComponentImpl.create(Arrays.asList(var0), Style.empty(), "");
+   }
+
+   @Contract("_ -> new")
+   @NotNull
+   static TextComponent text(@NotNull Consumer<? super TextComponent$Builder> var0) {
+      return AbstractBuilder.configureAndBuild(text(), var0);
+   }
+
+   @Contract(
+      value = "_ -> new",
+      pure = true
+   )
+   @NotNull
+   static TextComponent text(@NotNull String var0) {
+      return var0.isEmpty() ? empty() : text(var0, Style.empty());
+   }
+
+   @Contract(
+      value = "_, _ -> new",
+      pure = true
+   )
+   @NotNull
+   static TextComponent text(@NotNull String var0, @NotNull Style var1) {
+      return TextComponentImpl.create(Collections.emptyList(), Objects.requireNonNull(var1, "style"), var0);
+   }
+
+   @Contract(
+      value = "_, _ -> new",
+      pure = true
+   )
+   @NotNull
+   static TextComponent text(@NotNull String var0, @Nullable TextColor var1) {
+      return text(var0, Style.style(var1));
+   }
+
+   @Contract(
+      value = "_, _, _ -> new",
+      pure = true
+   )
+   @NotNull
+   static TextComponent text(@NotNull String var0, @Nullable TextColor var1, TextDecoration... var2) {
+      return text(var0, Style.style(var1, var2));
+   }
+
+   @Contract(
+      value = "_, _, _ -> new",
+      pure = true
+   )
+   @NotNull
+   static TextComponent text(@NotNull String var0, @Nullable TextColor var1, @NotNull Set<TextDecoration> var2) {
+      return text(var0, Style.style(var1, var2));
+   }
+
+   @Contract(
+      value = "_ -> new",
+      pure = true
+   )
+   @NotNull
+   static TextComponent text(boolean var0) {
+      return text(String.valueOf(var0));
+   }
+
+   @Contract(
+      value = "_, _ -> new",
+      pure = true
+   )
+   @NotNull
+   static TextComponent text(boolean var0, @NotNull Style var1) {
+      return text(String.valueOf(var0), var1);
+   }
+
+   @Contract(
+      value = "_, _ -> new",
+      pure = true
+   )
+   @NotNull
+   static TextComponent text(boolean var0, @Nullable TextColor var1) {
+      return text(String.valueOf(var0), var1);
+   }
+
+   @Contract(
+      value = "_, _, _ -> new",
+      pure = true
+   )
+   @NotNull
+   static TextComponent text(boolean var0, @Nullable TextColor var1, TextDecoration... var2) {
+      return text(String.valueOf(var0), var1, var2);
+   }
+
+   @Contract(
+      value = "_, _, _ -> new",
+      pure = true
+   )
+   @NotNull
+   static TextComponent text(boolean var0, @Nullable TextColor var1, @NotNull Set<TextDecoration> var2) {
+      return text(String.valueOf(var0), var1, var2);
+   }
+
+   @Contract(
+      pure = true
+   )
+   @NotNull
+   static TextComponent text(char var0) {
+      if (var0 == '\n') {
+         return newline();
+      } else {
+         return var0 == ' ' ? space() : text(String.valueOf(var0));
+      }
+   }
+
+   @Contract(
+      value = "_, _ -> new",
+      pure = true
+   )
+   @NotNull
+   static TextComponent text(char var0, @NotNull Style var1) {
+      return text(String.valueOf(var0), var1);
+   }
+
+   @Contract(
+      value = "_, _ -> new",
+      pure = true
+   )
+   @NotNull
+   static TextComponent text(char var0, @Nullable TextColor var1) {
+      return text(String.valueOf(var0), var1);
+   }
+
+   @Contract(
+      value = "_, _, _ -> new",
+      pure = true
+   )
+   @NotNull
+   static TextComponent text(char var0, @Nullable TextColor var1, TextDecoration... var2) {
+      return text(String.valueOf(var0), var1, var2);
+   }
+
+   @Contract(
+      value = "_, _, _ -> new",
+      pure = true
+   )
+   @NotNull
+   static TextComponent text(char var0, @Nullable TextColor var1, @NotNull Set<TextDecoration> var2) {
+      return text(String.valueOf(var0), var1, var2);
+   }
+
+   @Contract(
+      value = "_ -> new",
+      pure = true
+   )
+   @NotNull
+   static TextComponent text(double var0) {
+      return text(String.valueOf(var0));
+   }
+
+   @Contract(
+      value = "_, _ -> new",
+      pure = true
+   )
+   @NotNull
+   static TextComponent text(double var0, @NotNull Style var2) {
+      return text(String.valueOf(var0), var2);
+   }
+
+   @Contract(
+      value = "_, _ -> new",
+      pure = true
+   )
+   @NotNull
+   static TextComponent text(double var0, @Nullable TextColor var2) {
+      return text(String.valueOf(var0), var2);
+   }
+
+   @Contract(
+      value = "_, _, _ -> new",
+      pure = true
+   )
+   @NotNull
+   static TextComponent text(double var0, @Nullable TextColor var2, TextDecoration... var3) {
+      return text(String.valueOf(var0), var2, var3);
+   }
+
+   @Contract(
+      value = "_, _, _ -> new",
+      pure = true
+   )
+   @NotNull
+   static TextComponent text(double var0, @Nullable TextColor var2, @NotNull Set<TextDecoration> var3) {
+      return text(String.valueOf(var0), var2, var3);
+   }
+
+   @Contract(
+      value = "_ -> new",
+      pure = true
+   )
+   @NotNull
+   static TextComponent text(float var0) {
+      return text(String.valueOf(var0));
+   }
+
+   @Contract(
+      value = "_, _ -> new",
+      pure = true
+   )
+   @NotNull
+   static TextComponent text(float var0, @NotNull Style var1) {
+      return text(String.valueOf(var0), var1);
+   }
+
+   @Contract(
+      value = "_, _ -> new",
+      pure = true
+   )
+   @NotNull
+   static TextComponent text(float var0, @Nullable TextColor var1) {
+      return text(String.valueOf(var0), var1);
+   }
+
+   @Contract(
+      value = "_, _, _ -> new",
+      pure = true
+   )
+   @NotNull
+   static TextComponent text(float var0, @Nullable TextColor var1, TextDecoration... var2) {
+      return text(String.valueOf(var0), var1, var2);
+   }
+
+   @Contract(
+      value = "_, _, _ -> new",
+      pure = true
+   )
+   @NotNull
+   static TextComponent text(float var0, @Nullable TextColor var1, @NotNull Set<TextDecoration> var2) {
+      return text(String.valueOf(var0), var1, var2);
+   }
+
+   @Contract(
+      value = "_ -> new",
+      pure = true
+   )
+   @NotNull
+   static TextComponent text(int var0) {
+      return text(String.valueOf(var0));
+   }
+
+   @Contract(
+      value = "_, _ -> new",
+      pure = true
+   )
+   @NotNull
+   static TextComponent text(int var0, @NotNull Style var1) {
+      return text(String.valueOf(var0), var1);
+   }
+
+   @Contract(
+      value = "_, _ -> new",
+      pure = true
+   )
+   @NotNull
+   static TextComponent text(int var0, @Nullable TextColor var1) {
+      return text(String.valueOf(var0), var1);
+   }
+
+   @Contract(
+      value = "_, _, _ -> new",
+      pure = true
+   )
+   @NotNull
+   static TextComponent text(int var0, @Nullable TextColor var1, TextDecoration... var2) {
+      return text(String.valueOf(var0), var1, var2);
+   }
+
+   @Contract(
+      value = "_, _, _ -> new",
+      pure = true
+   )
+   @NotNull
+   static TextComponent text(int var0, @Nullable TextColor var1, @NotNull Set<TextDecoration> var2) {
+      return text(String.valueOf(var0), var1, var2);
+   }
+
+   @Contract(
+      value = "_ -> new",
+      pure = true
+   )
+   @NotNull
+   static TextComponent text(long var0) {
+      return text(String.valueOf(var0));
+   }
+
+   @Contract(
+      value = "_, _ -> new",
+      pure = true
+   )
+   @NotNull
+   static TextComponent text(long var0, @NotNull Style var2) {
+      return text(String.valueOf(var0), var2);
+   }
+
+   @Contract(
+      value = "_, _ -> new",
+      pure = true
+   )
+   @NotNull
+   static TextComponent text(long var0, @Nullable TextColor var2) {
+      return text(String.valueOf(var0), var2);
+   }
+
+   @Contract(
+      value = "_, _, _ -> new",
+      pure = true
+   )
+   @NotNull
+   static TextComponent text(long var0, @Nullable TextColor var2, TextDecoration... var3) {
+      return text(String.valueOf(var0), var2, var3);
+   }
+
+   @Contract(
+      value = "_, _, _ -> new",
+      pure = true
+   )
+   @NotNull
+   static TextComponent text(long var0, @Nullable TextColor var2, @NotNull Set<TextDecoration> var3) {
+      return text(String.valueOf(var0), var2, var3);
+   }
+
+   @Contract(
+      value = "_, _ -> new",
+      pure = true
+   )
+   @NotNull
+   static <C> VirtualComponent virtual(@NotNull Class<C> var0, @NotNull VirtualComponentRenderer<C> var1) {
+      Objects.requireNonNull(var0, "context type");
+      Objects.requireNonNull(var1, "renderer");
+      return VirtualComponentImpl.createVirtual(var0, var1);
+   }
+
+   @Contract(
+      value = "_, _, _ -> new",
+      pure = true
+   )
+   @NotNull
+   static <C> VirtualComponent virtual(@NotNull Class<C> var0, @NotNull VirtualComponentRenderer<C> var1, @NotNull Style var2) {
+      Objects.requireNonNull(var0, "context type");
+      Objects.requireNonNull(var1, "renderer");
+      return VirtualComponentImpl.createVirtual(var0, var1, Collections.emptyList(), var2);
+   }
+
+   @Contract(
+      value = "_, _, _ -> new",
+      pure = true
+   )
+   @NotNull
+   static <C> VirtualComponent virtual(@NotNull Class<C> var0, @NotNull VirtualComponentRenderer<C> var1, @NotNull StyleBuilderApplicable... var2) {
+      Objects.requireNonNull(var0, "context type");
+      Objects.requireNonNull(var1, "renderer");
+      return VirtualComponentImpl.createVirtual(var0, var1, Collections.emptyList(), Style.style(var2));
+   }
+
+   @Contract(
+      value = "_, _, _ -> new",
+      pure = true
+   )
+   @NotNull
+   static <C> VirtualComponent virtual(@NotNull Class<C> var0, @NotNull VirtualComponentRenderer<C> var1, @NotNull Iterable<StyleBuilderApplicable> var2) {
+      Objects.requireNonNull(var0, "context type");
+      Objects.requireNonNull(var1, "renderer");
+      return VirtualComponentImpl.createVirtual(var0, var1, Collections.emptyList(), Style.style(var2));
+   }
+
+   @Contract(
+      pure = true
+   )
+   static TranslatableComponent$Builder translatable() {
+      return new TranslatableComponentImpl$BuilderImpl();
+   }
+
+   @Contract("_ -> new")
+   @NotNull
+   static TranslatableComponent translatable(@NotNull Consumer<? super TranslatableComponent$Builder> var0) {
+      return AbstractBuilder.configureAndBuild(translatable(), var0);
+   }
+
+   @Contract(
+      value = "_ -> new",
+      pure = true
+   )
+   @NotNull
+   static TranslatableComponent translatable(@NotNull String var0) {
+      return translatable(var0, Style.empty());
+   }
+
+   @Contract(
+      value = "_ -> new",
+      pure = true
+   )
+   @NotNull
+   static TranslatableComponent translatable(@NotNull Translatable var0) {
+      return translatable(Objects.requireNonNull(var0, "translatable").translationKey(), Style.empty());
+   }
+
+   @Contract(
+      value = "_, _ -> new",
+      pure = true
+   )
+   @NotNull
+   static TranslatableComponent translatable(@NotNull String var0, @Nullable String var1) {
+      return translatable(var0, var1, Style.empty());
+   }
+
+   @Contract(
+      value = "_, _ -> new",
+      pure = true
+   )
+   @NotNull
+   static TranslatableComponent translatable(@NotNull Translatable var0, @Nullable String var1) {
+      return translatable(Objects.requireNonNull(var0, "translatable").translationKey(), var1, Style.empty());
+   }
+
+   @Contract(
+      value = "_, _ -> new",
+      pure = true
+   )
+   @NotNull
+   static TranslatableComponent translatable(@NotNull String var0, @NotNull Style var1) {
+      return TranslatableComponentImpl.create(Collections.emptyList(), Objects.requireNonNull(var1, "style"), var0, null, Collections.emptyList());
+   }
+
+   @Contract(
+      value = "_, _ -> new",
+      pure = true
+   )
+   @NotNull
+   static TranslatableComponent translatable(@NotNull Translatable var0, @NotNull Style var1) {
+      return translatable(Objects.requireNonNull(var0, "translatable").translationKey(), var1);
+   }
+
+   @Contract(
+      value = "_, _, _ -> new",
+      pure = true
+   )
+   @NotNull
+   static TranslatableComponent translatable(@NotNull String var0, @Nullable String var1, @NotNull Style var2) {
+      return TranslatableComponentImpl.create(Collections.emptyList(), Objects.requireNonNull(var2, "style"), var0, var1, Collections.emptyList());
+   }
+
+   @Contract(
+      value = "_, _, _ -> new",
+      pure = true
+   )
+   @NotNull
+   static TranslatableComponent translatable(@NotNull Translatable var0, @Nullable String var1, @NotNull Style var2) {
+      return translatable(Objects.requireNonNull(var0, "translatable").translationKey(), var1, var2);
+   }
+
+   @Contract(
+      value = "_, _, _ -> new",
+      pure = true
+   )
+   @NotNull
+   static TranslatableComponent translatable(@NotNull String var0, @Nullable String var1, @NotNull StyleBuilderApplicable... var2) {
+      return translatable(Objects.requireNonNull(var0, "key"), var1, Style.style(var2));
+   }
+
+   @Contract(
+      value = "_, _, _ -> new",
+      pure = true
+   )
+   @NotNull
+   static TranslatableComponent translatable(@NotNull Translatable var0, @Nullable String var1, @NotNull Iterable<StyleBuilderApplicable> var2) {
+      return translatable(Objects.requireNonNull(var0, "translatable").translationKey(), var1, Style.style(var2));
+   }
+
+   @Contract(
+      value = "_, _, _ -> new",
+      pure = true
+   )
+   @NotNull
+   static TranslatableComponent translatable(@NotNull String var0, @Nullable String var1, @NotNull ComponentLike... var2) {
+      return translatable(var0, var1, Style.empty(), var2);
+   }
+
+   @Contract(
+      value = "_, _, _ -> new",
+      pure = true
+   )
+   @NotNull
+   static TranslatableComponent translatable(@NotNull Translatable var0, @Nullable String var1, @NotNull ComponentLike... var2) {
+      return translatable(Objects.requireNonNull(var0, "translatable").translationKey(), var1, var2);
+   }
+
+   @Contract(
+      value = "_, _, _, _ -> new",
+      pure = true
+   )
+   @NotNull
+   static TranslatableComponent translatable(@NotNull String var0, @Nullable String var1, @NotNull Style var2, @NotNull ComponentLike... var3) {
+      return TranslatableComponentImpl.create(Collections.emptyList(), Objects.requireNonNull(var2, "style"), var0, var1, Objects.requireNonNull(var3, "args"));
+   }
+
+   @Contract(
+      value = "_, _, _, _ -> new",
+      pure = true
+   )
+   @NotNull
+   static TranslatableComponent translatable(@NotNull Translatable var0, @Nullable String var1, @NotNull Style var2, @NotNull ComponentLike... var3) {
+      return translatable(Objects.requireNonNull(var0, "translatable").translationKey(), var1, var2, var3);
+   }
+
+   @Contract(
+      value = "_, _, _, _ -> new",
+      pure = true
+   )
+   @NotNull
+   static TranslatableComponent translatable(@NotNull String var0, @Nullable String var1, @NotNull Style var2, @NotNull List<? extends ComponentLike> var3) {
+      return TranslatableComponentImpl.create(Collections.emptyList(), var2, var0, var1, Objects.requireNonNull(var3, "args"));
+   }
+
+   @Contract(
+      value = "_, _, _, _ -> new",
+      pure = true
+   )
+   @NotNull
+   static TranslatableComponent translatable(
+      @NotNull Translatable var0, @Nullable String var1, @NotNull Style var2, @NotNull List<? extends ComponentLike> var3
+   ) {
+      return translatable(Objects.requireNonNull(var0, "translatable").translationKey(), var1, var2, var3);
+   }
+
+   @Contract(
+      value = "_, _, _, _ -> new",
+      pure = true
+   )
+   @NotNull
+   static TranslatableComponent translatable(
+      @NotNull String var0, @Nullable String var1, @NotNull List<? extends ComponentLike> var2, @NotNull Iterable<StyleBuilderApplicable> var3
+   ) {
+      return TranslatableComponentImpl.create(Collections.emptyList(), Style.style(var3), var0, var1, Objects.requireNonNull(var2, "args"));
+   }
+
+   @Contract(
+      value = "_, _, _, _ -> new",
+      pure = true
+   )
+   @NotNull
+   static TranslatableComponent translatable(
+      @NotNull Translatable var0, @Nullable String var1, @NotNull List<? extends ComponentLike> var2, @NotNull Iterable<StyleBuilderApplicable> var3
+   ) {
+      return translatable(Objects.requireNonNull(var0, "translatable").translationKey(), var1, var2, var3);
+   }
+
+   @Contract(
+      value = "_, _, _, _ -> new",
+      pure = true
+   )
+   @NotNull
+   static TranslatableComponent translatable(
+      @NotNull String var0, @Nullable String var1, @NotNull List<? extends ComponentLike> var2, @NotNull StyleBuilderApplicable... var3
+   ) {
+      return TranslatableComponentImpl.create(Collections.emptyList(), Style.style(var3), var0, var1, Objects.requireNonNull(var2, "args"));
+   }
+
+   @Contract(
+      value = "_, _, _, _ -> new",
+      pure = true
+   )
+   @NotNull
+   static TranslatableComponent translatable(
+      @NotNull Translatable var0, @Nullable String var1, @NotNull List<? extends ComponentLike> var2, @NotNull StyleBuilderApplicable... var3
+   ) {
+      return translatable(Objects.requireNonNull(var0, "translatable").translationKey(), var1, var2, var3);
+   }
+
+   @Contract(
+      value = "_, _ -> new",
+      pure = true
+   )
+   @NotNull
+   static TranslatableComponent translatable(@NotNull String var0, @Nullable TextColor var1) {
+      return translatable(var0, Style.style(var1));
+   }
+
+   @Contract(
+      value = "_, _ -> new",
+      pure = true
+   )
+   @NotNull
+   static TranslatableComponent translatable(@NotNull Translatable var0, @Nullable TextColor var1) {
+      return translatable(Objects.requireNonNull(var0, "translatable").translationKey(), var1);
+   }
+
+   @Contract(
+      value = "_, _, _ -> new",
+      pure = true
+   )
+   @NotNull
+   static TranslatableComponent translatable(@NotNull String var0, @Nullable TextColor var1, TextDecoration... var2) {
+      return translatable(var0, Style.style(var1, var2));
+   }
+
+   @Contract(
+      value = "_, _, _ -> new",
+      pure = true
+   )
+   @NotNull
+   static TranslatableComponent translatable(@NotNull Translatable var0, @Nullable TextColor var1, TextDecoration... var2) {
+      return translatable(Objects.requireNonNull(var0, "translatable").translationKey(), var1, var2);
+   }
+
+   @Contract(
+      value = "_, _, _ -> new",
+      pure = true
+   )
+   @NotNull
+   static TranslatableComponent translatable(@NotNull String var0, @Nullable TextColor var1, @NotNull Set<TextDecoration> var2) {
+      return translatable(var0, Style.style(var1, var2));
+   }
+
+   @Contract(
+      value = "_, _, _ -> new",
+      pure = true
+   )
+   @NotNull
+   static TranslatableComponent translatable(@NotNull Translatable var0, @Nullable TextColor var1, @NotNull Set<TextDecoration> var2) {
+      return translatable(Objects.requireNonNull(var0, "translatable").translationKey(), var1, var2);
+   }
+
+   @Contract(
+      value = "_, _ -> new",
+      pure = true
+   )
+   @NotNull
+   static TranslatableComponent translatable(@NotNull String var0, @NotNull ComponentLike... var1) {
+      return translatable(var0, Style.empty(), var1);
+   }
+
+   @Contract(
+      value = "_, _ -> new",
+      pure = true
+   )
+   @NotNull
+   static TranslatableComponent translatable(@NotNull Translatable var0, @NotNull ComponentLike... var1) {
+      return translatable(Objects.requireNonNull(var0, "translatable").translationKey(), var1);
+   }
+
+   @Contract(
+      value = "_, _, _ -> new",
+      pure = true
+   )
+   @NotNull
+   static TranslatableComponent translatable(@NotNull String var0, @NotNull Style var1, @NotNull ComponentLike... var2) {
+      return TranslatableComponentImpl.create(Collections.emptyList(), Objects.requireNonNull(var1, "style"), var0, null, Objects.requireNonNull(var2, "args"));
+   }
+
+   @Contract(
+      value = "_, _, _ -> new",
+      pure = true
+   )
+   @NotNull
+   static TranslatableComponent translatable(@NotNull Translatable var0, @NotNull Style var1, @NotNull ComponentLike... var2) {
+      return translatable(Objects.requireNonNull(var0, "translatable").translationKey(), var1, var2);
+   }
+
+   @Contract(
+      value = "_, _, _ -> new",
+      pure = true
+   )
+   @NotNull
+   static TranslatableComponent translatable(@NotNull String var0, @Nullable TextColor var1, @NotNull ComponentLike... var2) {
+      return translatable(var0, Style.style(var1), var2);
+   }
+
+   @Contract(
+      value = "_, _, _ -> new",
+      pure = true
+   )
+   @NotNull
+   static TranslatableComponent translatable(@NotNull Translatable var0, @Nullable TextColor var1, @NotNull ComponentLike... var2) {
+      return translatable(Objects.requireNonNull(var0, "translatable").translationKey(), var1, var2);
+   }
+
+   @Contract(
+      value = "_, _, _, _ -> new",
+      pure = true
+   )
+   @NotNull
+   static TranslatableComponent translatable(@NotNull String var0, @Nullable TextColor var1, @NotNull Set<TextDecoration> var2, @NotNull ComponentLike... var3) {
+      return translatable(var0, Style.style(var1, var2), var3);
+   }
+
+   @Contract(
+      value = "_, _, _, _ -> new",
+      pure = true
+   )
+   @NotNull
+   static TranslatableComponent translatable(
+      @NotNull Translatable var0, @Nullable TextColor var1, @NotNull Set<TextDecoration> var2, @NotNull ComponentLike... var3
+   ) {
+      return translatable(Objects.requireNonNull(var0, "translatable").translationKey(), var1, var2, var3);
+   }
+
+   @Contract(
+      value = "_, _ -> new",
+      pure = true
+   )
+   @NotNull
+   static TranslatableComponent translatable(@NotNull String var0, @NotNull List<? extends ComponentLike> var1) {
+      return TranslatableComponentImpl.create(Collections.emptyList(), Style.empty(), var0, null, Objects.requireNonNull(var1, "args"));
+   }
+
+   @Contract(
+      value = "_, _ -> new",
+      pure = true
+   )
+   @NotNull
+   static TranslatableComponent translatable(@NotNull Translatable var0, @NotNull List<? extends ComponentLike> var1) {
+      return translatable(Objects.requireNonNull(var0, "translatable").translationKey(), var1);
+   }
+
+   @Contract(
+      value = "_, _, _ -> new",
+      pure = true
+   )
+   @NotNull
+   static TranslatableComponent translatable(@NotNull String var0, @NotNull Style var1, @NotNull List<? extends ComponentLike> var2) {
+      return TranslatableComponentImpl.create(Collections.emptyList(), Objects.requireNonNull(var1, "style"), var0, null, Objects.requireNonNull(var2, "args"));
+   }
+
+   @Contract(
+      value = "_, _, _ -> new",
+      pure = true
+   )
+   @NotNull
+   static TranslatableComponent translatable(@NotNull Translatable var0, @NotNull Style var1, @NotNull List<? extends ComponentLike> var2) {
+      return translatable(Objects.requireNonNull(var0, "translatable").translationKey(), var1, var2);
+   }
+
+   @Contract(
+      value = "_, _, _ -> new",
+      pure = true
+   )
+   static TranslatableComponent translatable(@NotNull String var0, @Nullable TextColor var1, @NotNull List<? extends ComponentLike> var2) {
+      return translatable(var0, Style.style(var1), var2);
+   }
+
+   @Contract(
+      value = "_, _, _ -> new",
+      pure = true
+   )
+   static TranslatableComponent translatable(@NotNull Translatable var0, @Nullable TextColor var1, @NotNull List<? extends ComponentLike> var2) {
+      return translatable(Objects.requireNonNull(var0, "translatable").translationKey(), var1, var2);
+   }
+
+   @Contract(
+      value = "_, _, _, _ -> new",
+      pure = true
+   )
+   @NotNull
+   static TranslatableComponent translatable(
+      @NotNull String var0, @Nullable TextColor var1, @NotNull Set<TextDecoration> var2, @NotNull List<? extends ComponentLike> var3
+   ) {
+      return translatable(var0, Style.style(var1, var2), var3);
+   }
+
+   @Contract(
+      value = "_, _, _, _ -> new",
+      pure = true
+   )
+   @NotNull
+   static TranslatableComponent translatable(
+      @NotNull Translatable var0, @Nullable TextColor var1, @NotNull Set<TextDecoration> var2, @NotNull List<? extends ComponentLike> var3
+   ) {
+      return translatable(Objects.requireNonNull(var0, "translatable").translationKey(), var1, var2, var3);
+   }
+
+   @NotNull
+   List<Component> children();
+
+   @Contract(
+      pure = true
+   )
+   @NotNull
+   Component children(@NotNull List<? extends ComponentLike> var1);
+
+   default boolean contains(@NotNull Component var1) {
+      return this.contains(var1, EQUALS_IDENTITY);
+   }
+
+   default boolean contains(@NotNull Component var1, @NotNull BiPredicate<? super Component, ? super Component> var2) {
+      if (var2.test(this, var1)) {
+         return true;
+      } else {
+         for (Component var4 : this.children()) {
+            if (var4.contains(var1, var2)) {
+               return true;
             }
-            textComponent$Builder.append((Component)component2);
-        }, (textComponent$Builder, textComponent$Builder2) -> {
-            List<Component> list = textComponent$Builder.children();
-            TextComponent$Builder textComponent$Builder3 = (TextComponent$Builder)Component.text().append(list);
-            if (!list.isEmpty()) {
-                textComponent$Builder3.append(component);
+         }
+
+         HoverEvent var8 = this.hoverEvent();
+         if (var8 != null) {
+            Object var9 = var8.value();
+            Component var5 = null;
+            if (var9 instanceof Component) {
+               var5 = (Component)var8.value();
+            } else if (var9 instanceof HoverEvent$ShowEntity) {
+               var5 = ((HoverEvent$ShowEntity)var9).name();
             }
-            textComponent$Builder3.append(textComponent$Builder2.children());
-            return textComponent$Builder3;
-        }, ComponentBuilder::build, new Collector.Characteristics[0]);
-    }
 
-    @Contract(pure=true)
-    public static BlockNBTComponent$Builder blockNBT() {
-        return new BlockNBTComponentImpl$BuilderImpl();
-    }
-
-    @Contract(value="_ -> new")
-    @NotNull
-    public static BlockNBTComponent blockNBT(@NotNull Consumer<? super BlockNBTComponent$Builder> consumer) {
-        return (BlockNBTComponent)AbstractBuilder.configureAndBuild(Component.blockNBT(), consumer);
-    }
-
-    @Contract(value="_, _ -> new", pure=true)
-    @NotNull
-    public static BlockNBTComponent blockNBT(@NotNull String string, BlockNBTComponent$Pos blockNBTComponent$Pos) {
-        return Component.blockNBT(string, false, blockNBTComponent$Pos);
-    }
-
-    @Contract(value="_, _, _ -> new", pure=true)
-    @NotNull
-    public static BlockNBTComponent blockNBT(@NotNull String string, boolean bl2, BlockNBTComponent$Pos blockNBTComponent$Pos) {
-        return Component.blockNBT(string, bl2, null, blockNBTComponent$Pos);
-    }
-
-    @Contract(value="_, _, _, _ -> new", pure=true)
-    @NotNull
-    public static BlockNBTComponent blockNBT(@NotNull String string, boolean bl2, @Nullable ComponentLike componentLike, BlockNBTComponent$Pos blockNBTComponent$Pos) {
-        return BlockNBTComponentImpl.create(Collections.emptyList(), Style.empty(), string, bl2, componentLike, blockNBTComponent$Pos);
-    }
-
-    @Contract(pure=true)
-    public static EntityNBTComponent$Builder entityNBT() {
-        return new EntityNBTComponentImpl$BuilderImpl();
-    }
-
-    @Contract(value="_ -> new")
-    @NotNull
-    public static EntityNBTComponent entityNBT(@NotNull Consumer<? super EntityNBTComponent$Builder> consumer) {
-        return (EntityNBTComponent)AbstractBuilder.configureAndBuild(Component.entityNBT(), consumer);
-    }
-
-    @Contract(value="_, _ -> new")
-    @NotNull
-    public static EntityNBTComponent entityNBT(@NotNull String string, @NotNull String string2) {
-        return (EntityNBTComponent)((EntityNBTComponent$Builder)Component.entityNBT().nbtPath(string)).selector(string2).build();
-    }
-
-    @Contract(pure=true)
-    public static KeybindComponent$Builder keybind() {
-        return new KeybindComponentImpl$BuilderImpl();
-    }
-
-    @Contract(value="_ -> new")
-    @NotNull
-    public static KeybindComponent keybind(@NotNull Consumer<? super KeybindComponent$Builder> consumer) {
-        return (KeybindComponent)AbstractBuilder.configureAndBuild(Component.keybind(), consumer);
-    }
-
-    @Contract(value="_ -> new", pure=true)
-    @NotNull
-    public static KeybindComponent keybind(@NotNull String string) {
-        return Component.keybind(string, Style.empty());
-    }
-
-    @Contract(value="_ -> new", pure=true)
-    @NotNull
-    public static KeybindComponent keybind(KeybindComponent$KeybindLike keybindComponent$KeybindLike) {
-        return Component.keybind(Objects.requireNonNull(keybindComponent$KeybindLike, "keybind").asKeybind(), Style.empty());
-    }
-
-    @Contract(value="_, _ -> new", pure=true)
-    @NotNull
-    public static KeybindComponent keybind(@NotNull String string, @NotNull Style style) {
-        return KeybindComponentImpl.create(Collections.emptyList(), Objects.requireNonNull(style, "style"), string);
-    }
-
-    @Contract(value="_, _ -> new", pure=true)
-    @NotNull
-    public static KeybindComponent keybind(KeybindComponent$KeybindLike keybindComponent$KeybindLike, @NotNull Style style) {
-        return KeybindComponentImpl.create(Collections.emptyList(), Objects.requireNonNull(style, "style"), Objects.requireNonNull(keybindComponent$KeybindLike, "keybind").asKeybind());
-    }
-
-    @Contract(value="_, _ -> new", pure=true)
-    @NotNull
-    public static KeybindComponent keybind(@NotNull String string, @Nullable TextColor textColor) {
-        return Component.keybind(string, Style.style(textColor));
-    }
-
-    @Contract(value="_, _ -> new", pure=true)
-    @NotNull
-    public static KeybindComponent keybind(KeybindComponent$KeybindLike keybindComponent$KeybindLike, @Nullable TextColor textColor) {
-        return Component.keybind(Objects.requireNonNull(keybindComponent$KeybindLike, "keybind").asKeybind(), Style.style(textColor));
-    }
-
-    @Contract(value="_, _, _ -> new", pure=true)
-    @NotNull
-    public static KeybindComponent keybind(@NotNull String string, @Nullable TextColor textColor, TextDecoration ... textDecorationArray) {
-        return Component.keybind(string, Style.style(textColor, textDecorationArray));
-    }
-
-    @Contract(value="_, _, _ -> new", pure=true)
-    @NotNull
-    public static KeybindComponent keybind(KeybindComponent$KeybindLike keybindComponent$KeybindLike, @Nullable TextColor textColor, TextDecoration ... textDecorationArray) {
-        return Component.keybind(Objects.requireNonNull(keybindComponent$KeybindLike, "keybind").asKeybind(), Style.style(textColor, textDecorationArray));
-    }
-
-    @Contract(value="_, _, _ -> new", pure=true)
-    @NotNull
-    public static KeybindComponent keybind(@NotNull String string, @Nullable TextColor textColor, @NotNull Set<TextDecoration> set) {
-        return Component.keybind(string, Style.style(textColor, set));
-    }
-
-    @Contract(value="_, _, _ -> new", pure=true)
-    @NotNull
-    public static KeybindComponent keybind(KeybindComponent$KeybindLike keybindComponent$KeybindLike, @Nullable TextColor textColor, @NotNull Set<TextDecoration> set) {
-        return Component.keybind(Objects.requireNonNull(keybindComponent$KeybindLike, "keybind").asKeybind(), Style.style(textColor, set));
-    }
-
-    @Contract(pure=true)
-    public static ObjectComponent$Builder object() {
-        return new ObjectComponentImpl$BuilderImpl();
-    }
-
-    @Contract(value="_ -> new")
-    @NotNull
-    public static ObjectComponent object(@NotNull Consumer<? super ObjectComponent$Builder> consumer) {
-        return (ObjectComponent)AbstractBuilder.configureAndBuild(Component.object(), consumer);
-    }
-
-    @Contract(value="_ -> new", pure=true)
-    @NotNull
-    public static ObjectComponent object(@NotNull ObjectContents objectContents) {
-        return ObjectComponentImpl.create(Collections.emptyList(), Style.empty(), objectContents);
-    }
-
-    @Contract(pure=true)
-    public static ScoreComponent$Builder score() {
-        return new ScoreComponentImpl$BuilderImpl();
-    }
-
-    @Contract(value="_ -> new")
-    @NotNull
-    public static ScoreComponent score(@NotNull Consumer<? super ScoreComponent$Builder> consumer) {
-        return (ScoreComponent)AbstractBuilder.configureAndBuild(Component.score(), consumer);
-    }
-
-    @Contract(value="_, _ -> new", pure=true)
-    @NotNull
-    public static ScoreComponent score(@NotNull String string, @NotNull String string2) {
-        return Component.score(string, string2, null);
-    }
-
-    @Deprecated
-    @Contract(value="_, _, _ -> new", pure=true)
-    @NotNull
-    public static ScoreComponent score(@NotNull String string, @NotNull String string2, @Nullable String string3) {
-        return ScoreComponentImpl.create(Collections.emptyList(), Style.empty(), string, string2, string3);
-    }
-
-    @Contract(pure=true)
-    public static SelectorComponent$Builder selector() {
-        return new SelectorComponentImpl$BuilderImpl();
-    }
-
-    @Contract(value="_ -> new")
-    @NotNull
-    public static SelectorComponent selector(@NotNull Consumer<? super SelectorComponent$Builder> consumer) {
-        return (SelectorComponent)AbstractBuilder.configureAndBuild(Component.selector(), consumer);
-    }
-
-    @Contract(value="_ -> new", pure=true)
-    @NotNull
-    public static SelectorComponent selector(@NotNull String string) {
-        return Component.selector(string, null);
-    }
-
-    @Contract(value="_, _ -> new", pure=true)
-    @NotNull
-    public static SelectorComponent selector(@NotNull String string, @Nullable ComponentLike componentLike) {
-        return SelectorComponentImpl.create(Collections.emptyList(), Style.empty(), string, componentLike);
-    }
-
-    @Contract(pure=true)
-    public static StorageNBTComponent$Builder storageNBT() {
-        return new StorageNBTComponentImpl$BuilderImpl();
-    }
-
-    @Contract(value="_ -> new")
-    @NotNull
-    public static StorageNBTComponent storageNBT(@NotNull Consumer<? super StorageNBTComponent$Builder> consumer) {
-        return (StorageNBTComponent)AbstractBuilder.configureAndBuild(Component.storageNBT(), consumer);
-    }
-
-    @Contract(value="_, _ -> new", pure=true)
-    @NotNull
-    public static StorageNBTComponent storageNBT(@NotNull String string, @NotNull Key key) {
-        return Component.storageNBT(string, false, key);
-    }
-
-    @Contract(value="_, _, _ -> new", pure=true)
-    @NotNull
-    public static StorageNBTComponent storageNBT(@NotNull String string, boolean bl2, @NotNull Key key) {
-        return Component.storageNBT(string, bl2, null, key);
-    }
-
-    @Contract(value="_, _, _, _ -> new", pure=true)
-    @NotNull
-    public static StorageNBTComponent storageNBT(@NotNull String string, boolean bl2, @Nullable ComponentLike componentLike, @NotNull Key key) {
-        return StorageNBTComponentImpl.create(Collections.emptyList(), Style.empty(), string, bl2, componentLike, key);
-    }
-
-    @Contract(pure=true)
-    public static TextComponent$Builder text() {
-        return new TextComponentImpl$BuilderImpl();
-    }
-
-    @NotNull
-    public static TextComponent textOfChildren(ComponentLike ... componentLikeArray) {
-        if (componentLikeArray.length == 0) {
-            return Component.empty();
-        }
-        return TextComponentImpl.create(Arrays.asList(componentLikeArray), Style.empty(), "");
-    }
-
-    @Contract(value="_ -> new")
-    @NotNull
-    public static TextComponent text(@NotNull Consumer<? super TextComponent$Builder> consumer) {
-        return (TextComponent)AbstractBuilder.configureAndBuild(Component.text(), consumer);
-    }
-
-    @Contract(value="_ -> new", pure=true)
-    @NotNull
-    public static TextComponent text(@NotNull String string) {
-        if (string.isEmpty()) {
-            return Component.empty();
-        }
-        return Component.text(string, Style.empty());
-    }
-
-    @Contract(value="_, _ -> new", pure=true)
-    @NotNull
-    public static TextComponent text(@NotNull String string, @NotNull Style style) {
-        return TextComponentImpl.create(Collections.emptyList(), Objects.requireNonNull(style, "style"), string);
-    }
-
-    @Contract(value="_, _ -> new", pure=true)
-    @NotNull
-    public static TextComponent text(@NotNull String string, @Nullable TextColor textColor) {
-        return Component.text(string, Style.style(textColor));
-    }
-
-    @Contract(value="_, _, _ -> new", pure=true)
-    @NotNull
-    public static TextComponent text(@NotNull String string, @Nullable TextColor textColor, TextDecoration ... textDecorationArray) {
-        return Component.text(string, Style.style(textColor, textDecorationArray));
-    }
-
-    @Contract(value="_, _, _ -> new", pure=true)
-    @NotNull
-    public static TextComponent text(@NotNull String string, @Nullable TextColor textColor, @NotNull Set<TextDecoration> set) {
-        return Component.text(string, Style.style(textColor, set));
-    }
-
-    @Contract(value="_ -> new", pure=true)
-    @NotNull
-    public static TextComponent text(boolean bl2) {
-        return Component.text(String.valueOf(bl2));
-    }
-
-    @Contract(value="_, _ -> new", pure=true)
-    @NotNull
-    public static TextComponent text(boolean bl2, @NotNull Style style) {
-        return Component.text(String.valueOf(bl2), style);
-    }
-
-    @Contract(value="_, _ -> new", pure=true)
-    @NotNull
-    public static TextComponent text(boolean bl2, @Nullable TextColor textColor) {
-        return Component.text(String.valueOf(bl2), textColor);
-    }
-
-    @Contract(value="_, _, _ -> new", pure=true)
-    @NotNull
-    public static TextComponent text(boolean bl2, @Nullable TextColor textColor, TextDecoration ... textDecorationArray) {
-        return Component.text(String.valueOf(bl2), textColor, textDecorationArray);
-    }
-
-    @Contract(value="_, _, _ -> new", pure=true)
-    @NotNull
-    public static TextComponent text(boolean bl2, @Nullable TextColor textColor, @NotNull Set<TextDecoration> set) {
-        return Component.text(String.valueOf(bl2), textColor, set);
-    }
-
-    @Contract(pure=true)
-    @NotNull
-    public static TextComponent text(char c2) {
-        if (c2 == '\n') {
-            return Component.newline();
-        }
-        if (c2 == ' ') {
-            return Component.space();
-        }
-        return Component.text(String.valueOf(c2));
-    }
-
-    @Contract(value="_, _ -> new", pure=true)
-    @NotNull
-    public static TextComponent text(char c2, @NotNull Style style) {
-        return Component.text(String.valueOf(c2), style);
-    }
-
-    @Contract(value="_, _ -> new", pure=true)
-    @NotNull
-    public static TextComponent text(char c2, @Nullable TextColor textColor) {
-        return Component.text(String.valueOf(c2), textColor);
-    }
-
-    @Contract(value="_, _, _ -> new", pure=true)
-    @NotNull
-    public static TextComponent text(char c2, @Nullable TextColor textColor, TextDecoration ... textDecorationArray) {
-        return Component.text(String.valueOf(c2), textColor, textDecorationArray);
-    }
-
-    @Contract(value="_, _, _ -> new", pure=true)
-    @NotNull
-    public static TextComponent text(char c2, @Nullable TextColor textColor, @NotNull Set<TextDecoration> set) {
-        return Component.text(String.valueOf(c2), textColor, set);
-    }
-
-    @Contract(value="_ -> new", pure=true)
-    @NotNull
-    public static TextComponent text(double d2) {
-        return Component.text(String.valueOf(d2));
-    }
-
-    @Contract(value="_, _ -> new", pure=true)
-    @NotNull
-    public static TextComponent text(double d2, @NotNull Style style) {
-        return Component.text(String.valueOf(d2), style);
-    }
-
-    @Contract(value="_, _ -> new", pure=true)
-    @NotNull
-    public static TextComponent text(double d2, @Nullable TextColor textColor) {
-        return Component.text(String.valueOf(d2), textColor);
-    }
-
-    @Contract(value="_, _, _ -> new", pure=true)
-    @NotNull
-    public static TextComponent text(double d2, @Nullable TextColor textColor, TextDecoration ... textDecorationArray) {
-        return Component.text(String.valueOf(d2), textColor, textDecorationArray);
-    }
-
-    @Contract(value="_, _, _ -> new", pure=true)
-    @NotNull
-    public static TextComponent text(double d2, @Nullable TextColor textColor, @NotNull Set<TextDecoration> set) {
-        return Component.text(String.valueOf(d2), textColor, set);
-    }
-
-    @Contract(value="_ -> new", pure=true)
-    @NotNull
-    public static TextComponent text(float f2) {
-        return Component.text(String.valueOf(f2));
-    }
-
-    @Contract(value="_, _ -> new", pure=true)
-    @NotNull
-    public static TextComponent text(float f2, @NotNull Style style) {
-        return Component.text(String.valueOf(f2), style);
-    }
-
-    @Contract(value="_, _ -> new", pure=true)
-    @NotNull
-    public static TextComponent text(float f2, @Nullable TextColor textColor) {
-        return Component.text(String.valueOf(f2), textColor);
-    }
-
-    @Contract(value="_, _, _ -> new", pure=true)
-    @NotNull
-    public static TextComponent text(float f2, @Nullable TextColor textColor, TextDecoration ... textDecorationArray) {
-        return Component.text(String.valueOf(f2), textColor, textDecorationArray);
-    }
-
-    @Contract(value="_, _, _ -> new", pure=true)
-    @NotNull
-    public static TextComponent text(float f2, @Nullable TextColor textColor, @NotNull Set<TextDecoration> set) {
-        return Component.text(String.valueOf(f2), textColor, set);
-    }
-
-    @Contract(value="_ -> new", pure=true)
-    @NotNull
-    public static TextComponent text(int n2) {
-        return Component.text(String.valueOf(n2));
-    }
-
-    @Contract(value="_, _ -> new", pure=true)
-    @NotNull
-    public static TextComponent text(int n2, @NotNull Style style) {
-        return Component.text(String.valueOf(n2), style);
-    }
-
-    @Contract(value="_, _ -> new", pure=true)
-    @NotNull
-    public static TextComponent text(int n2, @Nullable TextColor textColor) {
-        return Component.text(String.valueOf(n2), textColor);
-    }
-
-    @Contract(value="_, _, _ -> new", pure=true)
-    @NotNull
-    public static TextComponent text(int n2, @Nullable TextColor textColor, TextDecoration ... textDecorationArray) {
-        return Component.text(String.valueOf(n2), textColor, textDecorationArray);
-    }
-
-    @Contract(value="_, _, _ -> new", pure=true)
-    @NotNull
-    public static TextComponent text(int n2, @Nullable TextColor textColor, @NotNull Set<TextDecoration> set) {
-        return Component.text(String.valueOf(n2), textColor, set);
-    }
-
-    @Contract(value="_ -> new", pure=true)
-    @NotNull
-    public static TextComponent text(long l2) {
-        return Component.text(String.valueOf(l2));
-    }
-
-    @Contract(value="_, _ -> new", pure=true)
-    @NotNull
-    public static TextComponent text(long l2, @NotNull Style style) {
-        return Component.text(String.valueOf(l2), style);
-    }
-
-    @Contract(value="_, _ -> new", pure=true)
-    @NotNull
-    public static TextComponent text(long l2, @Nullable TextColor textColor) {
-        return Component.text(String.valueOf(l2), textColor);
-    }
-
-    @Contract(value="_, _, _ -> new", pure=true)
-    @NotNull
-    public static TextComponent text(long l2, @Nullable TextColor textColor, TextDecoration ... textDecorationArray) {
-        return Component.text(String.valueOf(l2), textColor, textDecorationArray);
-    }
-
-    @Contract(value="_, _, _ -> new", pure=true)
-    @NotNull
-    public static TextComponent text(long l2, @Nullable TextColor textColor, @NotNull Set<TextDecoration> set) {
-        return Component.text(String.valueOf(l2), textColor, set);
-    }
-
-    @Contract(value="_, _ -> new", pure=true)
-    @NotNull
-    public static <C> VirtualComponent virtual(@NotNull Class<C> clazz, @NotNull VirtualComponentRenderer<C> virtualComponentRenderer) {
-        Objects.requireNonNull(clazz, "context type");
-        Objects.requireNonNull(virtualComponentRenderer, "renderer");
-        return VirtualComponentImpl.createVirtual(clazz, virtualComponentRenderer);
-    }
-
-    @Contract(value="_, _, _ -> new", pure=true)
-    @NotNull
-    public static <C> VirtualComponent virtual(@NotNull Class<C> clazz, @NotNull VirtualComponentRenderer<C> virtualComponentRenderer, @NotNull Style style) {
-        Objects.requireNonNull(clazz, "context type");
-        Objects.requireNonNull(virtualComponentRenderer, "renderer");
-        return VirtualComponentImpl.createVirtual(clazz, virtualComponentRenderer, Collections.emptyList(), style);
-    }
-
-    @Contract(value="_, _, _ -> new", pure=true)
-    @NotNull
-    public static <C> VirtualComponent virtual(@NotNull Class<C> clazz, @NotNull VirtualComponentRenderer<C> virtualComponentRenderer, StyleBuilderApplicable ... styleBuilderApplicableArray) {
-        Objects.requireNonNull(clazz, "context type");
-        Objects.requireNonNull(virtualComponentRenderer, "renderer");
-        return VirtualComponentImpl.createVirtual(clazz, virtualComponentRenderer, Collections.emptyList(), Style.style(styleBuilderApplicableArray));
-    }
-
-    @Contract(value="_, _, _ -> new", pure=true)
-    @NotNull
-    public static <C> VirtualComponent virtual(@NotNull Class<C> clazz, @NotNull VirtualComponentRenderer<C> virtualComponentRenderer, @NotNull Iterable<StyleBuilderApplicable> iterable) {
-        Objects.requireNonNull(clazz, "context type");
-        Objects.requireNonNull(virtualComponentRenderer, "renderer");
-        return VirtualComponentImpl.createVirtual(clazz, virtualComponentRenderer, Collections.emptyList(), Style.style(iterable));
-    }
-
-    @Contract(pure=true)
-    public static TranslatableComponent$Builder translatable() {
-        return new TranslatableComponentImpl$BuilderImpl();
-    }
-
-    @Contract(value="_ -> new")
-    @NotNull
-    public static TranslatableComponent translatable(@NotNull Consumer<? super TranslatableComponent$Builder> consumer) {
-        return (TranslatableComponent)AbstractBuilder.configureAndBuild(Component.translatable(), consumer);
-    }
-
-    @Contract(value="_ -> new", pure=true)
-    @NotNull
-    public static TranslatableComponent translatable(@NotNull String string) {
-        return Component.translatable(string, Style.empty());
-    }
-
-    @Contract(value="_ -> new", pure=true)
-    @NotNull
-    public static TranslatableComponent translatable(@NotNull Translatable translatable) {
-        return Component.translatable(Objects.requireNonNull(translatable, "translatable").translationKey(), Style.empty());
-    }
-
-    @Contract(value="_, _ -> new", pure=true)
-    @NotNull
-    public static TranslatableComponent translatable(@NotNull String string, @Nullable String string2) {
-        return Component.translatable(string, string2, Style.empty());
-    }
-
-    @Contract(value="_, _ -> new", pure=true)
-    @NotNull
-    public static TranslatableComponent translatable(@NotNull Translatable translatable, @Nullable String string) {
-        return Component.translatable(Objects.requireNonNull(translatable, "translatable").translationKey(), string, Style.empty());
-    }
-
-    @Contract(value="_, _ -> new", pure=true)
-    @NotNull
-    public static TranslatableComponent translatable(@NotNull String string, @NotNull Style style) {
-        return TranslatableComponentImpl.create(Collections.emptyList(), Objects.requireNonNull(style, "style"), string, null, Collections.emptyList());
-    }
-
-    @Contract(value="_, _ -> new", pure=true)
-    @NotNull
-    public static TranslatableComponent translatable(@NotNull Translatable translatable, @NotNull Style style) {
-        return Component.translatable(Objects.requireNonNull(translatable, "translatable").translationKey(), style);
-    }
-
-    @Contract(value="_, _, _ -> new", pure=true)
-    @NotNull
-    public static TranslatableComponent translatable(@NotNull String string, @Nullable String string2, @NotNull Style style) {
-        return TranslatableComponentImpl.create(Collections.emptyList(), Objects.requireNonNull(style, "style"), string, string2, Collections.emptyList());
-    }
-
-    @Contract(value="_, _, _ -> new", pure=true)
-    @NotNull
-    public static TranslatableComponent translatable(@NotNull Translatable translatable, @Nullable String string, @NotNull Style style) {
-        return Component.translatable(Objects.requireNonNull(translatable, "translatable").translationKey(), string, style);
-    }
-
-    @Contract(value="_, _, _ -> new", pure=true)
-    @NotNull
-    public static TranslatableComponent translatable(@NotNull String string, @Nullable String string2, StyleBuilderApplicable ... styleBuilderApplicableArray) {
-        return Component.translatable(Objects.requireNonNull(string, "key"), string2, Style.style(styleBuilderApplicableArray));
-    }
-
-    @Contract(value="_, _, _ -> new", pure=true)
-    @NotNull
-    public static TranslatableComponent translatable(@NotNull Translatable translatable, @Nullable String string, @NotNull Iterable<StyleBuilderApplicable> iterable) {
-        return Component.translatable(Objects.requireNonNull(translatable, "translatable").translationKey(), string, Style.style(iterable));
-    }
-
-    @Contract(value="_, _, _ -> new", pure=true)
-    @NotNull
-    public static TranslatableComponent translatable(@NotNull String string, @Nullable String string2, ComponentLike ... componentLikeArray) {
-        return Component.translatable(string, string2, Style.empty(), componentLikeArray);
-    }
-
-    @Contract(value="_, _, _ -> new", pure=true)
-    @NotNull
-    public static TranslatableComponent translatable(@NotNull Translatable translatable, @Nullable String string, ComponentLike ... componentLikeArray) {
-        return Component.translatable(Objects.requireNonNull(translatable, "translatable").translationKey(), string, componentLikeArray);
-    }
-
-    @Contract(value="_, _, _, _ -> new", pure=true)
-    @NotNull
-    public static TranslatableComponent translatable(@NotNull String string, @Nullable String string2, @NotNull Style style, ComponentLike ... componentLikeArray) {
-        return TranslatableComponentImpl.create(Collections.emptyList(), Objects.requireNonNull(style, "style"), string, string2, Objects.requireNonNull(componentLikeArray, "args"));
-    }
-
-    @Contract(value="_, _, _, _ -> new", pure=true)
-    @NotNull
-    public static TranslatableComponent translatable(@NotNull Translatable translatable, @Nullable String string, @NotNull Style style, ComponentLike ... componentLikeArray) {
-        return Component.translatable(Objects.requireNonNull(translatable, "translatable").translationKey(), string, style, componentLikeArray);
-    }
-
-    @Contract(value="_, _, _, _ -> new", pure=true)
-    @NotNull
-    public static TranslatableComponent translatable(@NotNull String string, @Nullable String string2, @NotNull Style style, @NotNull List<? extends ComponentLike> list) {
-        return TranslatableComponentImpl.create(Collections.emptyList(), style, string, string2, Objects.requireNonNull(list, "args"));
-    }
-
-    @Contract(value="_, _, _, _ -> new", pure=true)
-    @NotNull
-    public static TranslatableComponent translatable(@NotNull Translatable translatable, @Nullable String string, @NotNull Style style, @NotNull List<? extends ComponentLike> list) {
-        return Component.translatable(Objects.requireNonNull(translatable, "translatable").translationKey(), string, style, list);
-    }
-
-    @Contract(value="_, _, _, _ -> new", pure=true)
-    @NotNull
-    public static TranslatableComponent translatable(@NotNull String string, @Nullable String string2, @NotNull List<? extends ComponentLike> list, @NotNull Iterable<StyleBuilderApplicable> iterable) {
-        return TranslatableComponentImpl.create(Collections.emptyList(), Style.style(iterable), string, string2, Objects.requireNonNull(list, "args"));
-    }
-
-    @Contract(value="_, _, _, _ -> new", pure=true)
-    @NotNull
-    public static TranslatableComponent translatable(@NotNull Translatable translatable, @Nullable String string, @NotNull List<? extends ComponentLike> list, @NotNull Iterable<StyleBuilderApplicable> iterable) {
-        return Component.translatable(Objects.requireNonNull(translatable, "translatable").translationKey(), string, list, iterable);
-    }
-
-    @Contract(value="_, _, _, _ -> new", pure=true)
-    @NotNull
-    public static TranslatableComponent translatable(@NotNull String string, @Nullable String string2, @NotNull List<? extends ComponentLike> list, StyleBuilderApplicable ... styleBuilderApplicableArray) {
-        return TranslatableComponentImpl.create(Collections.emptyList(), Style.style(styleBuilderApplicableArray), string, string2, Objects.requireNonNull(list, "args"));
-    }
-
-    @Contract(value="_, _, _, _ -> new", pure=true)
-    @NotNull
-    public static TranslatableComponent translatable(@NotNull Translatable translatable, @Nullable String string, @NotNull List<? extends ComponentLike> list, StyleBuilderApplicable ... styleBuilderApplicableArray) {
-        return Component.translatable(Objects.requireNonNull(translatable, "translatable").translationKey(), string, list, styleBuilderApplicableArray);
-    }
-
-    @Contract(value="_, _ -> new", pure=true)
-    @NotNull
-    public static TranslatableComponent translatable(@NotNull String string, @Nullable TextColor textColor) {
-        return Component.translatable(string, Style.style(textColor));
-    }
-
-    @Contract(value="_, _ -> new", pure=true)
-    @NotNull
-    public static TranslatableComponent translatable(@NotNull Translatable translatable, @Nullable TextColor textColor) {
-        return Component.translatable(Objects.requireNonNull(translatable, "translatable").translationKey(), textColor);
-    }
-
-    @Contract(value="_, _, _ -> new", pure=true)
-    @NotNull
-    public static TranslatableComponent translatable(@NotNull String string, @Nullable TextColor textColor, TextDecoration ... textDecorationArray) {
-        return Component.translatable(string, Style.style(textColor, textDecorationArray));
-    }
-
-    @Contract(value="_, _, _ -> new", pure=true)
-    @NotNull
-    public static TranslatableComponent translatable(@NotNull Translatable translatable, @Nullable TextColor textColor, TextDecoration ... textDecorationArray) {
-        return Component.translatable(Objects.requireNonNull(translatable, "translatable").translationKey(), textColor, textDecorationArray);
-    }
-
-    @Contract(value="_, _, _ -> new", pure=true)
-    @NotNull
-    public static TranslatableComponent translatable(@NotNull String string, @Nullable TextColor textColor, @NotNull Set<TextDecoration> set) {
-        return Component.translatable(string, Style.style(textColor, set));
-    }
-
-    @Contract(value="_, _, _ -> new", pure=true)
-    @NotNull
-    public static TranslatableComponent translatable(@NotNull Translatable translatable, @Nullable TextColor textColor, @NotNull Set<TextDecoration> set) {
-        return Component.translatable(Objects.requireNonNull(translatable, "translatable").translationKey(), textColor, set);
-    }
-
-    @Contract(value="_, _ -> new", pure=true)
-    @NotNull
-    public static TranslatableComponent translatable(@NotNull String string, ComponentLike ... componentLikeArray) {
-        return Component.translatable(string, Style.empty(), componentLikeArray);
-    }
-
-    @Contract(value="_, _ -> new", pure=true)
-    @NotNull
-    public static TranslatableComponent translatable(@NotNull Translatable translatable, ComponentLike ... componentLikeArray) {
-        return Component.translatable(Objects.requireNonNull(translatable, "translatable").translationKey(), componentLikeArray);
-    }
-
-    @Contract(value="_, _, _ -> new", pure=true)
-    @NotNull
-    public static TranslatableComponent translatable(@NotNull String string, @NotNull Style style, ComponentLike ... componentLikeArray) {
-        return TranslatableComponentImpl.create(Collections.emptyList(), Objects.requireNonNull(style, "style"), string, null, Objects.requireNonNull(componentLikeArray, "args"));
-    }
-
-    @Contract(value="_, _, _ -> new", pure=true)
-    @NotNull
-    public static TranslatableComponent translatable(@NotNull Translatable translatable, @NotNull Style style, ComponentLike ... componentLikeArray) {
-        return Component.translatable(Objects.requireNonNull(translatable, "translatable").translationKey(), style, componentLikeArray);
-    }
-
-    @Contract(value="_, _, _ -> new", pure=true)
-    @NotNull
-    public static TranslatableComponent translatable(@NotNull String string, @Nullable TextColor textColor, ComponentLike ... componentLikeArray) {
-        return Component.translatable(string, Style.style(textColor), componentLikeArray);
-    }
-
-    @Contract(value="_, _, _ -> new", pure=true)
-    @NotNull
-    public static TranslatableComponent translatable(@NotNull Translatable translatable, @Nullable TextColor textColor, ComponentLike ... componentLikeArray) {
-        return Component.translatable(Objects.requireNonNull(translatable, "translatable").translationKey(), textColor, componentLikeArray);
-    }
-
-    @Contract(value="_, _, _, _ -> new", pure=true)
-    @NotNull
-    public static TranslatableComponent translatable(@NotNull String string, @Nullable TextColor textColor, @NotNull Set<TextDecoration> set, ComponentLike ... componentLikeArray) {
-        return Component.translatable(string, Style.style(textColor, set), componentLikeArray);
-    }
-
-    @Contract(value="_, _, _, _ -> new", pure=true)
-    @NotNull
-    public static TranslatableComponent translatable(@NotNull Translatable translatable, @Nullable TextColor textColor, @NotNull Set<TextDecoration> set, ComponentLike ... componentLikeArray) {
-        return Component.translatable(Objects.requireNonNull(translatable, "translatable").translationKey(), textColor, set, componentLikeArray);
-    }
-
-    @Contract(value="_, _ -> new", pure=true)
-    @NotNull
-    public static TranslatableComponent translatable(@NotNull String string, @NotNull List<? extends ComponentLike> list) {
-        return TranslatableComponentImpl.create(Collections.emptyList(), Style.empty(), string, null, Objects.requireNonNull(list, "args"));
-    }
-
-    @Contract(value="_, _ -> new", pure=true)
-    @NotNull
-    public static TranslatableComponent translatable(@NotNull Translatable translatable, @NotNull List<? extends ComponentLike> list) {
-        return Component.translatable(Objects.requireNonNull(translatable, "translatable").translationKey(), list);
-    }
-
-    @Contract(value="_, _, _ -> new", pure=true)
-    @NotNull
-    public static TranslatableComponent translatable(@NotNull String string, @NotNull Style style, @NotNull List<? extends ComponentLike> list) {
-        return TranslatableComponentImpl.create(Collections.emptyList(), Objects.requireNonNull(style, "style"), string, null, Objects.requireNonNull(list, "args"));
-    }
-
-    @Contract(value="_, _, _ -> new", pure=true)
-    @NotNull
-    public static TranslatableComponent translatable(@NotNull Translatable translatable, @NotNull Style style, @NotNull List<? extends ComponentLike> list) {
-        return Component.translatable(Objects.requireNonNull(translatable, "translatable").translationKey(), style, list);
-    }
-
-    @Contract(value="_, _, _ -> new", pure=true)
-    public static TranslatableComponent translatable(@NotNull String string, @Nullable TextColor textColor, @NotNull List<? extends ComponentLike> list) {
-        return Component.translatable(string, Style.style(textColor), list);
-    }
-
-    @Contract(value="_, _, _ -> new", pure=true)
-    public static TranslatableComponent translatable(@NotNull Translatable translatable, @Nullable TextColor textColor, @NotNull List<? extends ComponentLike> list) {
-        return Component.translatable(Objects.requireNonNull(translatable, "translatable").translationKey(), textColor, list);
-    }
-
-    @Contract(value="_, _, _, _ -> new", pure=true)
-    @NotNull
-    public static TranslatableComponent translatable(@NotNull String string, @Nullable TextColor textColor, @NotNull Set<TextDecoration> set, @NotNull List<? extends ComponentLike> list) {
-        return Component.translatable(string, Style.style(textColor, set), list);
-    }
-
-    @Contract(value="_, _, _, _ -> new", pure=true)
-    @NotNull
-    public static TranslatableComponent translatable(@NotNull Translatable translatable, @Nullable TextColor textColor, @NotNull Set<TextDecoration> set, @NotNull List<? extends ComponentLike> list) {
-        return Component.translatable(Objects.requireNonNull(translatable, "translatable").translationKey(), textColor, set, list);
-    }
-
-    @NotNull
-    public List<Component> children();
-
-    @Contract(pure=true)
-    @NotNull
-    public Component children(@NotNull List<? extends ComponentLike> var1);
-
-    default public boolean contains(@NotNull Component component) {
-        return this.contains(component, EQUALS_IDENTITY);
-    }
-
-    default public boolean contains(@NotNull Component component, @NotNull BiPredicate<? super Component, ? super Component> biPredicate) {
-        if (biPredicate.test(this, component)) {
-            return true;
-        }
-        for (Component component2 : this.children()) {
-            if (!component2.contains(component, biPredicate)) continue;
-            return true;
-        }
-        HoverEvent<?> hoverEvent = this.hoverEvent();
-        if (hoverEvent != null) {
-            Component component2;
-            component2 = hoverEvent.value();
-            Component component3 = null;
-            if (component2 instanceof Component) {
-                component3 = (Component)hoverEvent.value();
-            } else if (component2 instanceof HoverEvent$ShowEntity) {
-                component3 = ((HoverEvent$ShowEntity)((Object)component2)).name();
+            if (var5 != null) {
+               if (var2.test(var1, var5)) {
+                  return true;
+               }
+
+               for (Component var7 : var5.children()) {
+                  if (var7.contains(var1, var2)) {
+                     return true;
+                  }
+               }
             }
-            if (component3 != null) {
-                if (biPredicate.test(component, component3)) {
-                    return true;
-                }
-                for (Component component4 : component3.children()) {
-                    if (!component4.contains(component, biPredicate)) continue;
-                    return true;
-                }
-            }
-        }
-        return false;
-    }
-
-    @Deprecated
-    @ApiStatus.ScheduledForRemoval(inVersion="5.0.0")
-    default public void detectCycle(@NotNull Component component) {
-        if (component.contains(this)) {
-            throw new IllegalStateException("Component cycle detected between " + this + " and " + component);
-        }
-    }
-
-    @Contract(pure=true)
-    @NotNull
-    default public Component append(@NotNull Component component) {
-        return this.append((ComponentLike)component);
-    }
-
-    @NotNull
-    default public Component append(@NotNull ComponentLike componentLike) {
-        Objects.requireNonNull(componentLike, "like");
-        Component component = componentLike.asComponent();
-        Objects.requireNonNull(component, "component");
-        if (component == Component.empty()) {
-            return this;
-        }
-        List<Component> list = this.children();
-        return this.children(MonkeyBars.addOne(list, component));
-    }
-
-    @Contract(pure=true)
-    @NotNull
-    default public Component append(@NotNull ComponentBuilder<?, ?> componentBuilder) {
-        return this.append((Component)componentBuilder.build());
-    }
-
-    @Contract(pure=true)
-    @NotNull
-    default public Component appendNewline() {
-        return this.append(Component.newline());
-    }
-
-    @Contract(pure=true)
-    @NotNull
-    default public Component appendSpace() {
-        return this.append(Component.space());
-    }
-
-    @Contract(pure=true)
-    @NotNull
-    default public Component append(ComponentLike ... componentLikeArray) {
-        if (componentLikeArray.length == 0) {
-            return this;
-        }
-        ArrayList<Component> arrayList = new ArrayList<Component>(componentLikeArray.length + this.children().size());
-        arrayList.addAll(this.children());
-        Collections.addAll(arrayList, componentLikeArray);
-        return this.children(arrayList);
-    }
-
-    @Contract(pure=true)
-    @NotNull
-    default public Component append(@NotNull List<? extends ComponentLike> list) {
-        if (list.isEmpty()) {
-            return this;
-        }
-        if (this.children().isEmpty()) {
-            return this.children(list);
-        }
-        ArrayList<? extends ComponentLike> arrayList = new ArrayList<ComponentLike>(list.size() + this.children().size());
-        arrayList.addAll(this.children());
-        arrayList.addAll(list);
-        return this.children(arrayList);
-    }
-
-    @Contract(pure=true)
-    @NotNull
-    default public Component applyFallbackStyle(@NotNull Style style) {
-        Objects.requireNonNull(style, "style");
-        return this.style(this.style().merge(style, Style$Merge$Strategy.IF_ABSENT_ON_TARGET));
-    }
-
-    @Contract(pure=true)
-    @NotNull
-    default public Component applyFallbackStyle(StyleBuilderApplicable ... styleBuilderApplicableArray) {
-        return this.applyFallbackStyle(Style.style(styleBuilderApplicableArray));
-    }
-
-    @NotNull
-    public Style style();
-
-    @Contract(pure=true)
-    @NotNull
-    public Component style(@NotNull Style var1);
-
-    @Contract(pure=true)
-    @NotNull
-    default public Component style(@NotNull Consumer<Style$Builder> consumer) {
-        return this.style(this.style().edit(consumer));
-    }
-
-    @Contract(pure=true)
-    @NotNull
-    default public Component style(@NotNull Consumer<Style$Builder> consumer, Style$Merge$Strategy style$Merge$Strategy) {
-        return this.style(this.style().edit(consumer, style$Merge$Strategy));
-    }
-
-    @Contract(pure=true)
-    @NotNull
-    default public Component style(Style$Builder style$Builder) {
-        return this.style(style$Builder.build());
-    }
-
-    @Contract(pure=true)
-    @NotNull
-    default public Component mergeStyle(@NotNull Component component) {
-        return this.mergeStyle(component, Style$Merge.all());
-    }
-
-    @Contract(pure=true)
-    @NotNull
-    default public Component mergeStyle(@NotNull Component component, Style$Merge ... style$MergeArray) {
-        return this.mergeStyle(component, Style$Merge.merges(style$MergeArray));
-    }
-
-    @Contract(pure=true)
-    @NotNull
-    default public Component mergeStyle(@NotNull Component component, @NotNull Set<Style$Merge> set) {
-        return this.style(this.style().merge(component.style(), set));
-    }
-
-    @Override
-    @Nullable
-    default public Key font() {
-        return this.style().font();
-    }
-
-    @Override
-    @NotNull
-    default public Component font(@Nullable Key key) {
-        return this.style(this.style().font(key));
-    }
-
-    @Override
-    @Nullable
-    default public TextColor color() {
-        return this.style().color();
-    }
-
-    @Override
-    @Nullable
-    default public ShadowColor shadowColor() {
-        return this.style().shadowColor();
-    }
-
-    @Override
-    @Contract(pure=true)
-    @NotNull
-    default public Component color(@Nullable TextColor textColor) {
-        return this.style(this.style().color(textColor));
-    }
-
-    @Override
-    @Contract(pure=true)
-    @NotNull
-    default public Component colorIfAbsent(@Nullable TextColor textColor) {
-        if (this.color() == null) {
-            return this.color(textColor);
-        }
-        return this;
-    }
-
-    @Override
-    @Contract(pure=true)
-    @NotNull
-    default public Component shadowColor(@Nullable ARGBLike aRGBLike) {
-        return this.style((Style)this.style().shadowColor(aRGBLike));
-    }
-
-    @Override
-    @Contract(pure=true)
-    @NotNull
-    default public Component shadowColorIfAbsent(@Nullable ARGBLike aRGBLike) {
-        if (this.shadowColor() == null) {
-            return this.shadowColor(aRGBLike);
-        }
-        return this;
-    }
-
-    @Override
-    default public boolean hasDecoration(@NotNull TextDecoration textDecoration) {
-        return StyleGetter.super.hasDecoration(textDecoration);
-    }
-
-    @Override
-    @Contract(pure=true)
-    @NotNull
-    default public Component decorate(@NotNull TextDecoration textDecoration) {
-        return (Component)StyleSetter.super.decorate(textDecoration);
-    }
-
-    @Override
-    default public TextDecoration$State decoration(@NotNull TextDecoration textDecoration) {
-        return this.style().decoration(textDecoration);
-    }
-
-    @Override
-    @Contract(pure=true)
-    @NotNull
-    default public Component decoration(@NotNull TextDecoration textDecoration, boolean bl2) {
-        return (Component)StyleSetter.super.decoration(textDecoration, bl2);
-    }
-
-    @Override
-    @Contract(pure=true)
-    @NotNull
-    default public Component decoration(@NotNull TextDecoration textDecoration, TextDecoration$State textDecoration$State) {
-        return this.style(this.style().decoration(textDecoration, textDecoration$State));
-    }
-
-    @Override
-    @NotNull
-    default public Component decorationIfAbsent(@NotNull TextDecoration textDecoration, TextDecoration$State textDecoration$State) {
-        Objects.requireNonNull(textDecoration$State, "state");
-        TextDecoration$State textDecoration$State2 = this.decoration(textDecoration);
-        if (textDecoration$State2 == TextDecoration$State.NOT_SET) {
-            return this.style(this.style().decoration(textDecoration, textDecoration$State));
-        }
-        return this;
-    }
-
-    @Override
-    @NotNull
-    default public Map<TextDecoration, TextDecoration$State> decorations() {
-        return this.style().decorations();
-    }
-
-    @Override
-    @Contract(pure=true)
-    @NotNull
-    default public Component decorations(@NotNull Map<TextDecoration, TextDecoration$State> map) {
-        return this.style((Style)this.style().decorations((Map)map));
-    }
-
-    @Override
-    @Nullable
-    default public ClickEvent clickEvent() {
-        return this.style().clickEvent();
-    }
-
-    @Override
-    @Contract(pure=true)
-    @NotNull
-    default public Component clickEvent(@Nullable ClickEvent clickEvent) {
-        return this.style(this.style().clickEvent(clickEvent));
-    }
-
-    @Override
-    @Nullable
-    default public HoverEvent<?> hoverEvent() {
-        return this.style().hoverEvent();
-    }
-
-    @Override
-    @Contract(pure=true)
-    @NotNull
-    default public Component hoverEvent(@Nullable HoverEventSource<?> hoverEventSource) {
-        return this.style((Style)this.style().hoverEvent((HoverEventSource)hoverEventSource));
-    }
-
-    @Override
-    @Nullable
-    default public String insertion() {
-        return this.style().insertion();
-    }
-
-    @Override
-    @Contract(pure=true)
-    @NotNull
-    default public Component insertion(@Nullable String string) {
-        return this.style(this.style().insertion(string));
-    }
-
-    default public boolean hasStyling() {
-        return !this.style().isEmpty();
-    }
-
-    @ScopedComponentOverrideNotRequired
-    @Contract(pure=true)
-    @NotNull
-    default public Component replaceText(@NotNull Consumer<TextReplacementConfig$Builder> consumer) {
-        Objects.requireNonNull(consumer, "configurer");
-        return this.replaceText((TextReplacementConfig)AbstractBuilder.configureAndBuild(TextReplacementConfig.builder(), consumer));
-    }
-
-    @ScopedComponentOverrideNotRequired
-    @Contract(pure=true)
-    @NotNull
-    default public Component replaceText(@NotNull TextReplacementConfig textReplacementConfig) {
-        Objects.requireNonNull(textReplacementConfig, "replacement");
-        if (!(textReplacementConfig instanceof TextReplacementConfigImpl)) {
-            throw new IllegalArgumentException("Provided replacement was a custom TextReplacementConfig implementation, which is not supported.");
-        }
-        return TextReplacementRenderer.INSTANCE.render(this, ((TextReplacementConfigImpl)textReplacementConfig).createState());
-    }
-
-    @ScopedComponentOverrideNotRequired
-    @NotNull
-    default public Component compact() {
-        return this.compact(null);
-    }
-
-    @ScopedComponentOverrideNotRequired
-    @NotNull
-    default public Component compact(@Nullable Style style) {
-        return ComponentCompaction.compact(this, style);
-    }
-
-    @NotNull
-    default public Iterable<Component> iterable(@NotNull ComponentIteratorType componentIteratorType, ComponentIteratorFlag ... componentIteratorFlagArray) {
-        return this.iterable(componentIteratorType, componentIteratorFlagArray == null ? Collections.emptySet() : MonkeyBars.enumSet(ComponentIteratorFlag.class, (Enum[])componentIteratorFlagArray));
-    }
-
-    @NotNull
-    default public Iterable<Component> iterable(@NotNull ComponentIteratorType componentIteratorType, @NotNull Set<ComponentIteratorFlag> set) {
-        Objects.requireNonNull(componentIteratorType, "type");
-        Objects.requireNonNull(set, "flags");
-        return new ForwardingIterator<Component>(() -> this.iterator(componentIteratorType, set), () -> this.spliterator(componentIteratorType, set));
-    }
-
-    @NotNull
-    default public Iterator<Component> iterator(@NotNull ComponentIteratorType componentIteratorType, ComponentIteratorFlag ... componentIteratorFlagArray) {
-        return this.iterator(componentIteratorType, componentIteratorFlagArray == null ? Collections.emptySet() : MonkeyBars.enumSet(ComponentIteratorFlag.class, (Enum[])componentIteratorFlagArray));
-    }
-
-    @NotNull
-    default public Iterator<Component> iterator(@NotNull ComponentIteratorType componentIteratorType, @NotNull Set<ComponentIteratorFlag> set) {
-        return new ComponentIterator(this, Objects.requireNonNull(componentIteratorType, "type"), Objects.requireNonNull(set, "flags"));
-    }
-
-    @NotNull
-    default public Spliterator<Component> spliterator(@NotNull ComponentIteratorType componentIteratorType, ComponentIteratorFlag ... componentIteratorFlagArray) {
-        return this.spliterator(componentIteratorType, componentIteratorFlagArray == null ? Collections.emptySet() : MonkeyBars.enumSet(ComponentIteratorFlag.class, (Enum[])componentIteratorFlagArray));
-    }
-
-    @NotNull
-    default public Spliterator<Component> spliterator(@NotNull ComponentIteratorType componentIteratorType, @NotNull Set<ComponentIteratorFlag> set) {
-        return Spliterators.spliteratorUnknownSize(this.iterator(componentIteratorType, set), 1296);
-    }
-
-    @Deprecated
-    @ApiStatus.ScheduledForRemoval(inVersion="5.0.0")
-    @Contract(pure=true)
-    @NotNull
-    default public Component replaceText(@NotNull String string, @Nullable ComponentLike componentLike) {
-        return this.replaceText((TextReplacementConfig$Builder textReplacementConfig$Builder) -> textReplacementConfig$Builder.matchLiteral(string).replacement(componentLike));
-    }
-
-    @Deprecated
-    @ApiStatus.ScheduledForRemoval(inVersion="5.0.0")
-    @Contract(pure=true)
-    @NotNull
-    default public Component replaceText(@NotNull Pattern pattern, @NotNull Function<TextComponent$Builder, ComponentLike> function) {
-        return this.replaceText((TextReplacementConfig$Builder textReplacementConfig$Builder) -> textReplacementConfig$Builder.match(pattern).replacement(function));
-    }
-
-    @Deprecated
-    @ApiStatus.ScheduledForRemoval(inVersion="5.0.0")
-    @Contract(pure=true)
-    @NotNull
-    default public Component replaceFirstText(@NotNull String string, @Nullable ComponentLike componentLike) {
-        return this.replaceText((TextReplacementConfig$Builder textReplacementConfig$Builder) -> textReplacementConfig$Builder.matchLiteral(string).once().replacement(componentLike));
-    }
-
-    @Deprecated
-    @ApiStatus.ScheduledForRemoval(inVersion="5.0.0")
-    @Contract(pure=true)
-    @NotNull
-    default public Component replaceFirstText(@NotNull Pattern pattern, @NotNull Function<TextComponent$Builder, ComponentLike> function) {
-        return this.replaceText((TextReplacementConfig$Builder textReplacementConfig$Builder) -> textReplacementConfig$Builder.match(pattern).once().replacement(function));
-    }
-
-    @Deprecated
-    @ApiStatus.ScheduledForRemoval(inVersion="5.0.0")
-    @Contract(pure=true)
-    @NotNull
-    default public Component replaceText(@NotNull String string, @Nullable ComponentLike componentLike, int n2) {
-        return this.replaceText((TextReplacementConfig$Builder textReplacementConfig$Builder) -> textReplacementConfig$Builder.matchLiteral(string).times(n2).replacement(componentLike));
-    }
-
-    @Deprecated
-    @ApiStatus.ScheduledForRemoval(inVersion="5.0.0")
-    @Contract(pure=true)
-    @NotNull
-    default public Component replaceText(@NotNull Pattern pattern, @NotNull Function<TextComponent$Builder, ComponentLike> function, int n2) {
-        return this.replaceText((TextReplacementConfig$Builder textReplacementConfig$Builder) -> textReplacementConfig$Builder.match(pattern).times(n2).replacement(function));
-    }
-
-    @Deprecated
-    @ApiStatus.ScheduledForRemoval(inVersion="5.0.0")
-    @Contract(pure=true)
-    @NotNull
-    default public Component replaceText(@NotNull String string, @Nullable ComponentLike componentLike, @NotNull IntFunction2<PatternReplacementResult> intFunction2) {
-        return this.replaceText((TextReplacementConfig$Builder textReplacementConfig$Builder) -> textReplacementConfig$Builder.matchLiteral(string).replacement(componentLike).condition(intFunction2));
-    }
-
-    @Deprecated
-    @ApiStatus.ScheduledForRemoval(inVersion="5.0.0")
-    @Contract(pure=true)
-    @NotNull
-    default public Component replaceText(@NotNull Pattern pattern, @NotNull Function<TextComponent$Builder, ComponentLike> function, @NotNull IntFunction2<PatternReplacementResult> intFunction2) {
-        return this.replaceText((TextReplacementConfig$Builder textReplacementConfig$Builder) -> textReplacementConfig$Builder.match(pattern).replacement(function).condition(intFunction2));
-    }
-
-    @NotNull
-    public ComponentBuilder<?, ?> toBuilder();
-
-    @Override
-    default public void componentBuilderApply(@NotNull ComponentBuilder<?, ?> componentBuilder) {
-        componentBuilder.append(this);
-    }
-
-    @Override
-    @NotNull
-    default public Component asComponent() {
-        return this;
-    }
-
-    @Override
-    @NotNull
-    default public HoverEvent<Component> asHoverEvent(@NotNull UnaryOperator<Component> unaryOperator) {
-        return HoverEvent.showText((Component)unaryOperator.apply(this));
-    }
-
-    @Override
-    @NotNull
-    default public Stream<? extends ExaminableProperty> examinableProperties() {
-        return Stream.of(ExaminableProperty.of("style", this.style()), ExaminableProperty.of("children", this.children()));
-    }
+         }
+
+         return false;
+      }
+   }
+
+   @Deprecated
+   @ScheduledForRemoval(
+      inVersion = "5.0.0"
+   )
+   default void detectCycle(@NotNull Component var1) {
+      if (var1.contains(this)) {
+         throw new IllegalStateException("Component cycle detected between " + this + " and " + var1);
+      }
+   }
+
+   @Contract(
+      pure = true
+   )
+   @NotNull
+   default Component append(@NotNull Component var1) {
+      return this.append((ComponentLike)var1);
+   }
+
+   @NotNull
+   default Component append(@NotNull ComponentLike var1) {
+      Objects.requireNonNull(var1, "like");
+      Component var2 = var1.asComponent();
+      Objects.requireNonNull(var2, "component");
+      if (var2 == empty()) {
+         return this;
+      } else {
+         List var3 = this.children();
+         return this.children(MonkeyBars.addOne(var3, var2));
+      }
+   }
+
+   @Contract(
+      pure = true
+   )
+   @NotNull
+   default Component append(@NotNull ComponentBuilder<?, ?> var1) {
+      return this.append((Component)var1.build());
+   }
+
+   @Contract(
+      pure = true
+   )
+   @NotNull
+   default Component appendNewline() {
+      return this.append((Component)newline());
+   }
+
+   @Contract(
+      pure = true
+   )
+   @NotNull
+   default Component appendSpace() {
+      return this.append((Component)space());
+   }
+
+   @Contract(
+      pure = true
+   )
+   @NotNull
+   default Component append(@NotNull ComponentLike... var1) {
+      if (var1.length == 0) {
+         return this;
+      } else {
+         ArrayList var2 = new ArrayList(var1.length + this.children().size());
+         var2.addAll(this.children());
+         Collections.addAll(var2, var1);
+         return this.children(var2);
+      }
+   }
+
+   @Contract(
+      pure = true
+   )
+   @NotNull
+   default Component append(@NotNull List<? extends ComponentLike> var1) {
+      if (var1.isEmpty()) {
+         return this;
+      } else if (this.children().isEmpty()) {
+         return this.children(var1);
+      } else {
+         ArrayList var2 = new ArrayList(var1.size() + this.children().size());
+         var2.addAll(this.children());
+         var2.addAll(var1);
+         return this.children(var2);
+      }
+   }
+
+   @Contract(
+      pure = true
+   )
+   @NotNull
+   default Component applyFallbackStyle(@NotNull Style var1) {
+      Objects.requireNonNull(var1, "style");
+      return this.style(this.style().merge(var1, Style$Merge$Strategy.IF_ABSENT_ON_TARGET));
+   }
+
+   @Contract(
+      pure = true
+   )
+   @NotNull
+   default Component applyFallbackStyle(@NotNull StyleBuilderApplicable... var1) {
+      return this.applyFallbackStyle(Style.style(var1));
+   }
+
+   @NotNull
+   Style style();
+
+   @Contract(
+      pure = true
+   )
+   @NotNull
+   Component style(@NotNull Style var1);
+
+   @Contract(
+      pure = true
+   )
+   @NotNull
+   default Component style(@NotNull Consumer<Style$Builder> var1) {
+      return this.style(this.style().edit(var1));
+   }
+
+   @Contract(
+      pure = true
+   )
+   @NotNull
+   default Component style(@NotNull Consumer<Style$Builder> var1, Style$Merge$Strategy var2) {
+      return this.style(this.style().edit(var1, var2));
+   }
+
+   @Contract(
+      pure = true
+   )
+   @NotNull
+   default Component style(Style$Builder var1) {
+      return this.style(var1.build());
+   }
+
+   @Contract(
+      pure = true
+   )
+   @NotNull
+   default Component mergeStyle(@NotNull Component var1) {
+      return this.mergeStyle(var1, Style$Merge.all());
+   }
+
+   @Contract(
+      pure = true
+   )
+   @NotNull
+   default Component mergeStyle(@NotNull Component var1, Style$Merge... var2) {
+      return this.mergeStyle(var1, Style$Merge.merges(var2));
+   }
+
+   @Contract(
+      pure = true
+   )
+   @NotNull
+   default Component mergeStyle(@NotNull Component var1, @NotNull Set<Style$Merge> var2) {
+      return this.style(this.style().merge(var1.style(), var2));
+   }
+
+   @Nullable
+   @Override
+   default Key font() {
+      return this.style().font();
+   }
+
+   @NotNull
+   default Component font(@Nullable Key var1) {
+      return this.style(this.style().font(var1));
+   }
+
+   @Nullable
+   @Override
+   default TextColor color() {
+      return this.style().color();
+   }
+
+   @Nullable
+   @Override
+   default ShadowColor shadowColor() {
+      return this.style().shadowColor();
+   }
+
+   @Contract(
+      pure = true
+   )
+   @NotNull
+   default Component color(@Nullable TextColor var1) {
+      return this.style(this.style().color(var1));
+   }
+
+   @Contract(
+      pure = true
+   )
+   @NotNull
+   default Component colorIfAbsent(@Nullable TextColor var1) {
+      return this.color() == null ? this.color(var1) : this;
+   }
+
+   @Contract(
+      pure = true
+   )
+   @NotNull
+   default Component shadowColor(@Nullable ARGBLike var1) {
+      return this.style(this.style().shadowColor(var1));
+   }
+
+   @Contract(
+      pure = true
+   )
+   @NotNull
+   default Component shadowColorIfAbsent(@Nullable ARGBLike var1) {
+      return this.shadowColor() == null ? this.shadowColor(var1) : this;
+   }
+
+   @Override
+   default boolean hasDecoration(@NotNull TextDecoration var1) {
+      return StyleGetter.super.hasDecoration(var1);
+   }
+
+   @Contract(
+      pure = true
+   )
+   @NotNull
+   default Component decorate(@NotNull TextDecoration var1) {
+      return (Component)StyleSetter.super.decorate(var1);
+   }
+
+   @Override
+   default TextDecoration$State decoration(@NotNull TextDecoration var1) {
+      return this.style().decoration(var1);
+   }
+
+   @Contract(
+      pure = true
+   )
+   @NotNull
+   default Component decoration(@NotNull TextDecoration var1, boolean var2) {
+      return (Component)StyleSetter.super.decoration(var1, var2);
+   }
+
+   @Contract(
+      pure = true
+   )
+   @NotNull
+   default Component decoration(@NotNull TextDecoration var1, TextDecoration$State var2) {
+      return this.style(this.style().decoration(var1, var2));
+   }
+
+   @NotNull
+   default Component decorationIfAbsent(@NotNull TextDecoration var1, TextDecoration$State var2) {
+      Objects.requireNonNull(var2, "state");
+      TextDecoration$State var3 = this.decoration(var1);
+      return var3 == TextDecoration$State.NOT_SET ? this.style(this.style().decoration(var1, var2)) : this;
+   }
+
+   @NotNull
+   @Override
+   default Map<TextDecoration, TextDecoration$State> decorations() {
+      return this.style().decorations();
+   }
+
+   @Contract(
+      pure = true
+   )
+   @NotNull
+   default Component decorations(@NotNull Map<TextDecoration, TextDecoration$State> var1) {
+      return this.style(this.style().decorations(var1));
+   }
+
+   @Nullable
+   @Override
+   default ClickEvent clickEvent() {
+      return this.style().clickEvent();
+   }
+
+   @Contract(
+      pure = true
+   )
+   @NotNull
+   default Component clickEvent(@Nullable ClickEvent var1) {
+      return this.style(this.style().clickEvent(var1));
+   }
+
+   @Nullable
+   @Override
+   default HoverEvent<?> hoverEvent() {
+      return this.style().hoverEvent();
+   }
+
+   @Contract(
+      pure = true
+   )
+   @NotNull
+   default Component hoverEvent(@Nullable HoverEventSource<?> var1) {
+      return this.style(this.style().hoverEvent(var1));
+   }
+
+   @Nullable
+   @Override
+   default String insertion() {
+      return this.style().insertion();
+   }
+
+   @Contract(
+      pure = true
+   )
+   @NotNull
+   default Component insertion(@Nullable String var1) {
+      return this.style(this.style().insertion(var1));
+   }
+
+   default boolean hasStyling() {
+      return !this.style().isEmpty();
+   }
+
+   @ScopedComponentOverrideNotRequired
+   @Contract(
+      pure = true
+   )
+   @NotNull
+   default Component replaceText(@NotNull Consumer<TextReplacementConfig$Builder> var1) {
+      Objects.requireNonNull(var1, "configurer");
+      return this.replaceText(AbstractBuilder.configureAndBuild(TextReplacementConfig.builder(), var1));
+   }
+
+   @ScopedComponentOverrideNotRequired
+   @Contract(
+      pure = true
+   )
+   @NotNull
+   default Component replaceText(@NotNull TextReplacementConfig var1) {
+      Objects.requireNonNull(var1, "replacement");
+      if (!(var1 instanceof TextReplacementConfigImpl)) {
+         throw new IllegalArgumentException("Provided replacement was a custom TextReplacementConfig implementation, which is not supported.");
+      } else {
+         return TextReplacementRenderer.INSTANCE.render(this, ((TextReplacementConfigImpl)var1).createState());
+      }
+   }
+
+   @ScopedComponentOverrideNotRequired
+   @NotNull
+   default Component compact() {
+      return this.compact(null);
+   }
+
+   @ScopedComponentOverrideNotRequired
+   @NotNull
+   default Component compact(@Nullable Style var1) {
+      return ComponentCompaction.compact(this, var1);
+   }
+
+   @NotNull
+   default Iterable<Component> iterable(@NotNull ComponentIteratorType var1, @NotNull ComponentIteratorFlag... var2) {
+      return this.iterable(var1, var2 == null ? Collections.emptySet() : MonkeyBars.enumSet(ComponentIteratorFlag.class, var2));
+   }
+
+   @NotNull
+   default Iterable<Component> iterable(@NotNull ComponentIteratorType var1, @NotNull Set<ComponentIteratorFlag> var2) {
+      Objects.requireNonNull(var1, "type");
+      Objects.requireNonNull(var2, "flags");
+      return new ForwardingIterator<>(() -> this.iterator(var1, var2), () -> this.spliterator(var1, var2));
+   }
+
+   @NotNull
+   default Iterator<Component> iterator(@NotNull ComponentIteratorType var1, @NotNull ComponentIteratorFlag... var2) {
+      return this.iterator(var1, var2 == null ? Collections.emptySet() : MonkeyBars.enumSet(ComponentIteratorFlag.class, var2));
+   }
+
+   @NotNull
+   default Iterator<Component> iterator(@NotNull ComponentIteratorType var1, @NotNull Set<ComponentIteratorFlag> var2) {
+      return new ComponentIterator(this, Objects.requireNonNull(var1, "type"), Objects.requireNonNull(var2, "flags"));
+   }
+
+   @NotNull
+   default Spliterator<Component> spliterator(@NotNull ComponentIteratorType var1, @NotNull ComponentIteratorFlag... var2) {
+      return this.spliterator(var1, var2 == null ? Collections.emptySet() : MonkeyBars.enumSet(ComponentIteratorFlag.class, var2));
+   }
+
+   @NotNull
+   default Spliterator<Component> spliterator(@NotNull ComponentIteratorType var1, @NotNull Set<ComponentIteratorFlag> var2) {
+      return Spliterators.spliteratorUnknownSize(this.iterator(var1, var2), 1296);
+   }
+
+   @Deprecated
+   @ScheduledForRemoval(
+      inVersion = "5.0.0"
+   )
+   @Contract(
+      pure = true
+   )
+   @NotNull
+   default Component replaceText(@NotNull String var1, @Nullable ComponentLike var2) {
+      return this.replaceText(var2x -> var2x.matchLiteral(var1).replacement(var2));
+   }
+
+   @Deprecated
+   @ScheduledForRemoval(
+      inVersion = "5.0.0"
+   )
+   @Contract(
+      pure = true
+   )
+   @NotNull
+   default Component replaceText(@NotNull Pattern var1, @NotNull Function<TextComponent$Builder, ComponentLike> var2) {
+      return this.replaceText(var2x -> var2x.match(var1).replacement(var2));
+   }
+
+   @Deprecated
+   @ScheduledForRemoval(
+      inVersion = "5.0.0"
+   )
+   @Contract(
+      pure = true
+   )
+   @NotNull
+   default Component replaceFirstText(@NotNull String var1, @Nullable ComponentLike var2) {
+      return this.replaceText(var2x -> var2x.matchLiteral(var1).once().replacement(var2));
+   }
+
+   @Deprecated
+   @ScheduledForRemoval(
+      inVersion = "5.0.0"
+   )
+   @Contract(
+      pure = true
+   )
+   @NotNull
+   default Component replaceFirstText(@NotNull Pattern var1, @NotNull Function<TextComponent$Builder, ComponentLike> var2) {
+      return this.replaceText(var2x -> var2x.match(var1).once().replacement(var2));
+   }
+
+   @Deprecated
+   @ScheduledForRemoval(
+      inVersion = "5.0.0"
+   )
+   @Contract(
+      pure = true
+   )
+   @NotNull
+   default Component replaceText(@NotNull String var1, @Nullable ComponentLike var2, int var3) {
+      return this.replaceText(var3x -> var3x.matchLiteral(var1).times(var3).replacement(var2));
+   }
+
+   @Deprecated
+   @ScheduledForRemoval(
+      inVersion = "5.0.0"
+   )
+   @Contract(
+      pure = true
+   )
+   @NotNull
+   default Component replaceText(@NotNull Pattern var1, @NotNull Function<TextComponent$Builder, ComponentLike> var2, int var3) {
+      return this.replaceText(var3x -> var3x.match(var1).times(var3).replacement(var2));
+   }
+
+   @Deprecated
+   @ScheduledForRemoval(
+      inVersion = "5.0.0"
+   )
+   @Contract(
+      pure = true
+   )
+   @NotNull
+   default Component replaceText(@NotNull String var1, @Nullable ComponentLike var2, @NotNull IntFunction2<PatternReplacementResult> var3) {
+      return this.replaceText(var3x -> var3x.matchLiteral(var1).replacement(var2).condition(var3));
+   }
+
+   @Deprecated
+   @ScheduledForRemoval(
+      inVersion = "5.0.0"
+   )
+   @Contract(
+      pure = true
+   )
+   @NotNull
+   default Component replaceText(
+      @NotNull Pattern var1, @NotNull Function<TextComponent$Builder, ComponentLike> var2, @NotNull IntFunction2<PatternReplacementResult> var3
+   ) {
+      return this.replaceText(var3x -> var3x.match(var1).replacement(var2).condition(var3));
+   }
+
+   @NotNull
+   ComponentBuilder<?, ?> toBuilder();
+
+   @Override
+   default void componentBuilderApply(@NotNull ComponentBuilder<?, ?> var1) {
+      var1.append(this);
+   }
+
+   @NotNull
+   @Override
+   default Component asComponent() {
+      return this;
+   }
+
+   @NotNull
+   @Override
+   default HoverEvent<Component> asHoverEvent(@NotNull UnaryOperator<Component> var1) {
+      return HoverEvent.showText(var1.apply(this));
+   }
+
+   @NotNull
+   @Override
+   default Stream<? extends ExaminableProperty> examinableProperties() {
+      return Stream.of(ExaminableProperty.of("style", this.style()), ExaminableProperty.of("children", this.children()));
+   }
 }
-

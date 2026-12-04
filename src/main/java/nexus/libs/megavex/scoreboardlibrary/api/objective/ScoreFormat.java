@@ -1,46 +1,34 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.google.common.base.Preconditions
- *  org.jetbrains.annotations.ApiStatus$NonExtendable
- *  org.jetbrains.annotations.NotNull
- */
 package nexus.libs.megavex.scoreboardlibrary.api.objective;
 
 import com.google.common.base.Preconditions;
 import nexus.libs.kyori.adventure.text.ComponentLike;
 import nexus.libs.kyori.adventure.text.format.Style;
 import nexus.libs.kyori.adventure.text.format.StyleBuilderApplicable;
-import nexus.libs.megavex.scoreboardlibrary.api.objective.ScoreFormat$Blank;
-import nexus.libs.megavex.scoreboardlibrary.api.objective.ScoreFormat$Fixed;
-import nexus.libs.megavex.scoreboardlibrary.api.objective.ScoreFormat$Styled;
-import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.ApiStatus.NonExtendable;
 
-@ApiStatus.NonExtendable
+@NonExtendable
 public interface ScoreFormat {
-    @NotNull
-    public static ScoreFormat$Blank blank() {
-        return ScoreFormat$Blank.access$000();
-    }
+   @NotNull
+   static ScoreFormat$Blank blank() {
+      return ScoreFormat$Blank.access$000();
+   }
 
-    @NotNull
-    public static ScoreFormat$Fixed fixed(@NotNull ComponentLike componentLike) {
-        Preconditions.checkNotNull((Object)componentLike);
-        return new ScoreFormat$Fixed(componentLike.asComponent());
-    }
+   @NotNull
+   static ScoreFormat$Fixed fixed(@NotNull ComponentLike var0) {
+      Preconditions.checkNotNull(var0);
+      return new ScoreFormat$Fixed(var0.asComponent());
+   }
 
-    @NotNull
-    public static ScoreFormat$Styled styled(@NotNull Style style) {
-        Preconditions.checkNotNull((Object)style);
-        return new ScoreFormat$Styled(style);
-    }
+   @NotNull
+   static ScoreFormat$Styled styled(@NotNull Style var0) {
+      Preconditions.checkNotNull(var0);
+      return new ScoreFormat$Styled(var0);
+   }
 
-    @NotNull
-    public static ScoreFormat$Styled styled(StyleBuilderApplicable ... styleBuilderApplicableArray) {
-        Preconditions.checkNotNull((Object)styleBuilderApplicableArray);
-        return new ScoreFormat$Styled(Style.style(styleBuilderApplicableArray));
-    }
+   @NotNull
+   static ScoreFormat$Styled styled(@NotNull StyleBuilderApplicable... var0) {
+      Preconditions.checkNotNull(var0);
+      return new ScoreFormat$Styled(Style.style(var0));
+   }
 }
-

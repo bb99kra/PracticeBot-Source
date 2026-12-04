@@ -1,60 +1,43 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.event.inventory.InventoryAction
- */
 package com.sheldera.nexusnpc.api.gui;
 
 import org.bukkit.event.inventory.InventoryAction;
 
+// $VF: synthetic class
 class NexusInventoryClickEvent$1 {
-    static final /* synthetic */ int[] aCM;
+   static {
+      try {
+         aCM[InventoryAction.PICKUP_ONE.ordinal()] = 1;
+      } catch (NoSuchFieldError var7) {
+      }
 
-    static {
-        aCM = new int[InventoryAction.values().length];
-        try {
-            NexusInventoryClickEvent$1.aCM[InventoryAction.PICKUP_ONE.ordinal()] = 1;
-        }
-        catch (NoSuchFieldError noSuchFieldError) {
-            // empty catch block
-        }
-        try {
-            NexusInventoryClickEvent$1.aCM[InventoryAction.PICKUP_SOME.ordinal()] = 2;
-        }
-        catch (NoSuchFieldError noSuchFieldError) {
-            // empty catch block
-        }
-        try {
-            NexusInventoryClickEvent$1.aCM[InventoryAction.PICKUP_HALF.ordinal()] = 3;
-        }
-        catch (NoSuchFieldError noSuchFieldError) {
-            // empty catch block
-        }
-        try {
-            NexusInventoryClickEvent$1.aCM[InventoryAction.PICKUP_ALL.ordinal()] = 4;
-        }
-        catch (NoSuchFieldError noSuchFieldError) {
-            // empty catch block
-        }
-        try {
-            NexusInventoryClickEvent$1.aCM[InventoryAction.PLACE_ALL.ordinal()] = 5;
-        }
-        catch (NoSuchFieldError noSuchFieldError) {
-            // empty catch block
-        }
-        try {
-            NexusInventoryClickEvent$1.aCM[InventoryAction.PLACE_SOME.ordinal()] = 6;
-        }
-        catch (NoSuchFieldError noSuchFieldError) {
-            // empty catch block
-        }
-        try {
-            NexusInventoryClickEvent$1.aCM[InventoryAction.PLACE_ONE.ordinal()] = 7;
-        }
-        catch (NoSuchFieldError noSuchFieldError) {
-            // empty catch block
-        }
-    }
+      try {
+         aCM[InventoryAction.PICKUP_SOME.ordinal()] = 2;
+      } catch (NoSuchFieldError var6) {
+      }
+
+      try {
+         aCM[InventoryAction.PICKUP_HALF.ordinal()] = 3;
+      } catch (NoSuchFieldError var5) {
+      }
+
+      try {
+         aCM[InventoryAction.PICKUP_ALL.ordinal()] = 4;
+      } catch (NoSuchFieldError var4) {
+      }
+
+      try {
+         aCM[InventoryAction.PLACE_ALL.ordinal()] = 5;
+      } catch (NoSuchFieldError var3) {
+      }
+
+      try {
+         aCM[InventoryAction.PLACE_SOME.ordinal()] = 6;
+      } catch (NoSuchFieldError var2) {
+      }
+
+      try {
+         aCM[InventoryAction.PLACE_ONE.ordinal()] = 7;
+      } catch (NoSuchFieldError var1) {
+      }
+   }
 }
-

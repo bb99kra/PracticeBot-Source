@@ -1,26 +1,23 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
 
 public class K {
-    private static final String ee = System.lineSeparator();
-    private final StringBuilder ef = new StringBuilder();
+   private static final String ee = System.lineSeparator();
+   private final StringBuilder ef = new StringBuilder();
 
-    public void b(String string) {
-        this.ef.append(string);
-    }
+   public void b(String var1) {
+      this.ef.append(var1);
+   }
 
-    public void c(String string) {
-        this.ef.append(string).append(ee);
-    }
+   public void c(String var1) {
+      this.ef.append(var1).append(ee);
+   }
 
-    public void aT() {
-        this.ef.append(ee);
-    }
+   public void aT() {
+      this.ef.append(ee);
+   }
 
-    public String toString() {
-        return this.ef.toString();
-    }
+   @Override
+   public String toString() {
+      return this.ef.toString();
+   }
 }
-

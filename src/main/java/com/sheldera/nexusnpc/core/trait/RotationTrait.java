@@ -1,17 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.google.common.collect.ImmutableList
- *  com.google.common.collect.Iterables
- *  com.google.common.collect.Lists
- *  com.google.common.collect.Maps
- *  com.google.common.collect.Sets
- *  org.bukkit.Bukkit
- *  org.bukkit.Location
- *  org.bukkit.entity.LivingEntity
- *  org.bukkit.entity.Player
- */
 package com.sheldera.nexusnpc.core.trait;
 
 import com.google.common.collect.ImmutableList;
@@ -19,7 +5,6 @@ import com.google.common.collect.Iterables;
 import com.google.common.collect.Lists;
 import com.google.common.collect.Maps;
 import com.google.common.collect.Sets;
-import com.sheldera.nexusnpc.api.npc.NPC;
 import com.sheldera.nexusnpc.api.npc.NPC$Metadata;
 import com.sheldera.nexusnpc.api.persistence.Persist;
 import com.sheldera.nexusnpc.api.trait.Trait;
@@ -30,7 +15,6 @@ import com.sheldera.practicebot.x.iV;
 import com.sheldera.practicebot.x.iX;
 import com.sheldera.practicebot.x.iY;
 import com.sheldera.practicebot.x.lc;
-import com.sheldera.practicebot.x.nL;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -42,113 +26,107 @@ import org.bukkit.Location;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 
-@TraitName(value="rotationtrait")
-public class RotationTrait
-extends Trait {
-    @Persist(nG=true)
-    private final iX globalParameters = new iX();
-    private final iY globalSession = new iY(this, this.globalParameters);
-    private List<iV> packetSessions = Lists.newCopyOnWriteArrayList();
-    private final Map<UUID, iV> packetSessionsByUUID = Maps.newConcurrentMap();
-    private static final /* synthetic */ String $e$0;
-    private static final /* synthetic */ String $e$1;
+@TraitName("rotationtrait")
+public class RotationTrait extends Trait {
+   @Persist(
+      nG = true
+   )
+   private final iX globalParameters = new iX();
+   private final iY globalSession = new iY(this, this.globalParameters);
+   private List<iV> packetSessions = Lists.newCopyOnWriteArrayList();
+   private final Map<UUID, iV> packetSessionsByUUID = Maps.newConcurrentMap();
 
-    public RotationTrait() {
-        super($e$0);
-    }
+   public RotationTrait() {
+      super($e$0);
+   }
 
-    public void clearPacketSessions() {
-        this.packetSessions.clear();
-        this.packetSessionsByUUID.clear();
-    }
+   public void clearPacketSessions() {
+      this.packetSessions.clear();
+      this.packetSessionsByUUID.clear();
+   }
 
-    public iV createPacketSession(iX iX2) {
-        if (iX2.filter == null) {
-            throw new IllegalStateException();
-        }
-        iY iY2 = new iY(this, iX2);
-        iV iV2 = new iV(iY2);
-        if (iX2.bpp != null) {
-            for (UUID uUID : iX2.bpp) {
-                this.packetSessionsByUUID.put(uUID, iV2);
+   public iV createPacketSession(iX var1) {
+      if (var1.filter == null) {
+         throw new IllegalStateException();
+      } else {
+         iY var2 = new iY(this, var1);
+         iV var3 = new iV(var2);
+         if (var1.bpp != null) {
+            for (UUID var5 : var1.bpp) {
+               this.packetSessionsByUUID.put(var5, var3);
             }
-        } else {
-            this.packetSessions.add(iV2);
-        }
-        return iV2;
-    }
+         } else {
+            this.packetSessions.add(var3);
+         }
 
-    public Location getEyeLocation() {
-        return this.npc.jw() instanceof LivingEntity ? ((LivingEntity)this.npc.jw()).getEyeLocation() : this.npc.jw().getLocation();
-    }
+         return var3;
+      }
+   }
 
-    public iX getGlobalParameters() {
-        return this.globalParameters;
-    }
+   public Location getEyeLocation() {
+      return this.npc.jw() instanceof LivingEntity ? ((LivingEntity)this.npc.jw()).getEyeLocation() : this.npc.jw().getLocation();
+   }
 
-    public iV getPacketSession(Player player) {
-        iV iV2 = this.packetSessionsByUUID.get(player.getUniqueId());
-        if (iV2 != null && iV2.bpk != null) {
-            return iV2;
-        }
-        for (iV iV3 : this.packetSessions) {
-            if (!iV3.ab(player) || iV3.bpk == null) continue;
-            return iV3;
-        }
-        return null;
-    }
+   public iX getGlobalParameters() {
+      return this.globalParameters;
+   }
 
-    public iY getPhysicalSession() {
-        return this.globalSession;
-    }
+   public iV getPacketSession(Player var1) {
+      iV var2 = this.packetSessionsByUUID.get(var1.getUniqueId());
+      if (var2 != null && var2.bpk != null) {
+         return var2;
+      } else {
+         for (iV var4 : this.packetSessions) {
+            if (var4.ab(var1) && var4.bpk != null) {
+               return var4;
+            }
+         }
 
-    public void resetPlayerToPhysicalSession(UUID uUID) {
-        iV iV2 = this.packetSessionsByUUID.remove(uUID);
-        if (iV2 == null || !this.npc.nv()) {
-            return;
-        }
-        iV2.px();
-        Player player = Bukkit.getPlayer((UUID)uUID);
-        if (player == null) {
-            return;
-        }
-        lc.b(this.npc.jw(), (Iterable<Player>)ImmutableList.of((Object)player));
-        Messaging.d($e$1, uUID);
-    }
+         return null;
+      }
+   }
 
-    @Override
-    public void run() {
-        if (!this.npc.nv()) {
-            return;
-        }
-        if (this.npc.mU().a(NPC$Metadata.RESET_PITCH_ON_TICK, false).booleanValue()) {
-            lc.setPitch(this.npc.jw(), 0.0f);
-        }
-        HashSet hashSet = Sets.newHashSet();
-        for (iV iV3 : Iterables.concat(this.packetSessions, this.packetSessionsByUUID.values())) {
-            if (hashSet.contains(iV3)) continue;
-            hashSet.add(iV3);
-            iV3.k(this.npc.jw());
-        }
-        this.packetSessions = this.packetSessions.stream().filter(iV2 -> iV2.isActive()).collect(Collectors.toCollection(CopyOnWriteArrayList::new));
-        this.packetSessionsByUUID.values().removeIf(iV2 -> !iV2.isActive());
-        if (this.npc.jn().isNavigating()) {
-            return;
-        }
-        this.globalSession.a(new iU(this.npc.jw()));
-    }
+   public iY getPhysicalSession() {
+      return this.globalSession;
+   }
 
-    public static float clamp(float f2, float f3, float f4) {
-        return Math.max(f3, Math.min(f4, f2));
-    }
+   public void resetPlayerToPhysicalSession(UUID var1) {
+      iV var2 = this.packetSessionsByUUID.remove(var1);
+      if (var2 != null && this.npc.nv()) {
+         var2.px();
+         Player var3 = Bukkit.getPlayer(var1);
+         if (var3 != null) {
+            lc.b(this.npc.jw(), ImmutableList.of(var3));
+            Messaging.d($e$1, var1);
+         }
+      }
+   }
 
-    public static /* synthetic */ NPC access$000(RotationTrait rotationTrait) {
-        return rotationTrait.npc;
-    }
+   @Override
+   public void run() {
+      if (this.npc.nv()) {
+         if (this.npc.mU().a(NPC$Metadata.RESET_PITCH_ON_TICK, false)) {
+            lc.setPitch(this.npc.jw(), 0.0F);
+         }
 
-    static {
-        $e$0 = nL.h("fHbWs/1KDQ8mbqKlKg==", -108248470);
-        $e$1 = nL.h("5KzsXg8HHYQSOqtsdHS4FrHy49bnq5Wc", 2002109826);
-    }
+         HashSet var1 = Sets.newHashSet();
+
+         for (iV var3 : Iterables.concat(this.packetSessions, this.packetSessionsByUUID.values())) {
+            if (!var1.contains(var3)) {
+               var1.add(var3);
+               var3.k(this.npc.jw());
+            }
+         }
+
+         this.packetSessions = this.packetSessions.stream().filter(var0 -> var0.isActive()).collect(Collectors.toCollection(CopyOnWriteArrayList::new));
+         this.packetSessionsByUUID.values().removeIf(var0 -> !var0.isActive());
+         if (!this.npc.jn().isNavigating()) {
+            this.globalSession.a(new iU(this.npc.jw()));
+         }
+      }
+   }
+
+   public static float clamp(float var0, float var1, float var2) {
+      return Math.max(var1, Math.min(var2, var0));
+   }
 }
-

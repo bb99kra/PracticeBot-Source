@@ -1,29 +1,20 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.Location
- *  org.bukkit.entity.Player
- */
 package com.sheldera.practicebot.x;
 
-import com.sheldera.practicebot.x.ug;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 
 public interface uf {
-    public void cancelNavigation();
+   void cancelNavigation();
 
-    public ug getDefaultParameters();
+   ug getDefaultParameters();
 
-    public ug getLocalParameters();
+   ug getLocalParameters();
 
-    public boolean isNavigating();
+   boolean isNavigating();
 
-    public void setTarget(Location var1);
+   void setTarget(Location var1);
 
-    public void setMaceGroundTarget(Player var1);
+   void setMaceGroundTarget(Player var1);
 
-    public boolean isMaceGroundTarget(Player var1);
+   boolean isMaceGroundTarget(Player var1);
 }
-

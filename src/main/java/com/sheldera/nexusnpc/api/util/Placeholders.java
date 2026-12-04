@@ -1,245 +1,233 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.google.common.collect.ImmutableSet
- *  me.clip.placeholderapi.PlaceholderAPI
- *  org.bukkit.Location
- *  org.bukkit.OfflinePlayer
- *  org.bukkit.command.CommandSender
- *  org.bukkit.entity.Entity
- *  org.bukkit.event.EventHandler
- *  org.bukkit.event.Listener
- *  org.bukkit.event.server.PluginDisableEvent
- */
 package com.sheldera.nexusnpc.api.util;
 
 import com.google.common.collect.ImmutableSet;
+import com.google.common.collect.Iterables;
+import com.google.common.collect.Lists;
+import com.sheldera.nexusnpc.api.NexusCoreAPI;
 import com.sheldera.nexusnpc.api.npc.NPC;
-import com.sheldera.nexusnpc.api.util.Placeholders$PlaceholderFunction;
-import com.sheldera.nexusnpc.api.util.Placeholders$PlaceholderProvider;
-import com.sheldera.practicebot.x.nL;
+import com.sheldera.nexusnpc.api.trait.trait.Owner;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
+import java.util.Optional;
+import java.util.Random;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import me.clip.placeholderapi.PlaceholderAPI;
+import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.OfflinePlayer;
+import org.bukkit.command.BlockCommandSender;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Entity;
+import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.server.PluginDisableEvent;
 
-public class Placeholders
-implements Listener {
-    private static final Pattern aLL;
-    private static Boolean aLM;
-    private static final List<Placeholders$PlaceholderProvider> aLN;
-    private static final Pattern aLO;
-    private static final Collection<String> aLP;
-    private static final Collection<String> aLQ;
-    private static final /* synthetic */ String aLR;
-    private static final /* synthetic */ String aLS;
-    private static final /* synthetic */ String aLT;
-    private static final /* synthetic */ String aLU;
-    private static final /* synthetic */ String aLV;
-    private static final /* synthetic */ String aLW;
-    private static final /* synthetic */ String aLX;
-    private static final /* synthetic */ String aLY;
-    private static final /* synthetic */ String aLZ;
-    private static final /* synthetic */ String aMa;
-    private static final /* synthetic */ String aMb;
-    private static final /* synthetic */ String aMc;
-    private static final /* synthetic */ String aMd;
-    private static final /* synthetic */ String aMe;
-    private static final /* synthetic */ String aMf;
-    private static final /* synthetic */ String aMg;
-    private static final /* synthetic */ String aMh;
-    private static final /* synthetic */ String aMi;
-    private static final /* synthetic */ String aMj;
+public class Placeholders implements Listener {
+   private static final Pattern aLL = Pattern.compile(Placeholders.aMe);
+   private static Boolean aLM = null;
+   private static final List<Placeholders$PlaceholderProvider> aLN = new ArrayList<>();
+   private static final Pattern aLO = Pattern.compile(Placeholders.aMf);
+   private static final Collection<String> aLP = ImmutableSet.of(Placeholders.aMg);
+   private static final Collection<String> aLQ = ImmutableSet.of(Placeholders.aMh, Placeholders.aMi, Placeholders.aMj);
 
-    private static boolean oD() {
-        if (aLM == null) {
-            try {
-                Class.forName(aLR);
-                aLM = true;
+   private static boolean oD() {
+      if (aLM == null) {
+         try {
+            Class.forName(aLR);
+            aLM = true;
+         } catch (ClassNotFoundException var1) {
+            aLM = false;
+         }
+      }
+
+      return aLM;
+   }
+
+   public static boolean T(String var0) {
+      try {
+         if (oD() && PlaceholderAPI.containsPlaceholders(var0)) {
+            return true;
+         }
+      } catch (Throwable var2) {
+         var2.printStackTrace();
+      }
+
+      return aLO.matcher(var0).find();
+   }
+
+   private static String a(Location var0, String var1, Entity var2) {
+      if (var1.charAt(0) != '<') {
+         var1 = '<' + var1 + '>';
+      }
+
+      switch (var1) {
+         case aLS:
+         case aLT:
+            Object var5 = var1.equals(aLS) ? Bukkit.getServer().getOnlinePlayers() : var0.getWorld().getPlayers();
+            Player var6 = (Player)Iterables.get((Iterable)var5, new Random().nextInt(var5.size()), null);
+            if (var6 != null) {
+               return var6.getName();
             }
-            catch (ClassNotFoundException classNotFoundException) {
-                aLM = false;
+            break;
+         case aLU:
+         case aLV:
+            ArrayList var7 = Lists.newArrayList(NexusCoreAPI.il());
+            if (var7.size() > 0) {
+               NPC var16 = (NPC)var7.get(new Random().nextInt(var7.size()));
+               return var1.equals(aLU) ? var16.mX() : Integer.toString(var16.mY());
             }
-        }
-        return aLM;
-    }
-
-    public static boolean T(String string) {
-        try {
-            if (Placeholders.oD() && PlaceholderAPI.containsPlaceholders((String)string)) {
-                return true;
+            break;
+         case aLW:
+            Optional var8 = var0.getWorld()
+               .getNearbyEntities(var0, 25.0, 25.0, 25.0)
+               .stream()
+               .map(NexusCoreAPI.il()::e)
+               .filter(var1x -> var1x != null && var1x.jw() != var2)
+               .min((var1x, var2x) -> Double.compare(var1x.jw().getLocation().distanceSquared(var0), var2x.jw().getLocation().distanceSquared(var0)));
+            if (var8.isPresent()) {
+               return Integer.toString(((NPC)var8.get()).mY());
             }
-        }
-        catch (Throwable throwable) {
-            throwable.printStackTrace();
-        }
-        return aLO.matcher(string).find();
-    }
+            break;
+         case aLX:
+            double var9 = Double.MAX_VALUE;
+            Player var11 = null;
 
-    /*
-     * Exception decompiling
-     */
-    private static String a(Location var0, String var1_1, Entity var2_2) {
-        /*
-         * This method has failed to decompile.  When submitting a bug report, please provide this stack trace, and (if you hold appropriate legal rights) the relevant class file.
-         * 
-         * org.benf.cfr.reader.bytecode.analysis.opgraph.op4rewriters.SwitchStringRewriter$TooOptimisticMatchException
-         *     at org.benf.cfr.reader.bytecode.analysis.opgraph.op4rewriters.SwitchStringRewriter.getString(SwitchStringRewriter.java:404)
-         *     at org.benf.cfr.reader.bytecode.analysis.opgraph.op4rewriters.SwitchStringRewriter.access$600(SwitchStringRewriter.java:53)
-         *     at org.benf.cfr.reader.bytecode.analysis.opgraph.op4rewriters.SwitchStringRewriter$SwitchStringMatchResultCollector.collectMatches(SwitchStringRewriter.java:368)
-         *     at org.benf.cfr.reader.bytecode.analysis.opgraph.op4rewriters.matchutil.ResetAfterTest.match(ResetAfterTest.java:24)
-         *     at org.benf.cfr.reader.bytecode.analysis.opgraph.op4rewriters.matchutil.KleeneN.match(KleeneN.java:24)
-         *     at org.benf.cfr.reader.bytecode.analysis.opgraph.op4rewriters.matchutil.MatchSequence.match(MatchSequence.java:26)
-         *     at org.benf.cfr.reader.bytecode.analysis.opgraph.op4rewriters.matchutil.ResetAfterTest.match(ResetAfterTest.java:23)
-         *     at org.benf.cfr.reader.bytecode.analysis.opgraph.op4rewriters.SwitchStringRewriter.rewriteComplex(SwitchStringRewriter.java:201)
-         *     at org.benf.cfr.reader.bytecode.analysis.opgraph.op4rewriters.SwitchStringRewriter.rewrite(SwitchStringRewriter.java:73)
-         *     at org.benf.cfr.reader.bytecode.CodeAnalyser.getAnalysisInner(CodeAnalyser.java:881)
-         *     at org.benf.cfr.reader.bytecode.CodeAnalyser.getAnalysisOrWrapFail(CodeAnalyser.java:278)
-         *     at org.benf.cfr.reader.bytecode.CodeAnalyser.getAnalysis(CodeAnalyser.java:201)
-         *     at org.benf.cfr.reader.entities.attributes.AttributeCode.analyse(AttributeCode.java:94)
-         *     at org.benf.cfr.reader.entities.Method.analyse(Method.java:531)
-         *     at org.benf.cfr.reader.entities.ClassFile.analyseMid(ClassFile.java:1055)
-         *     at org.benf.cfr.reader.entities.ClassFile.analyseTop(ClassFile.java:942)
-         *     at org.benf.cfr.reader.Driver.doJarVersionTypes(Driver.java:257)
-         *     at org.benf.cfr.reader.Driver.doJar(Driver.java:139)
-         *     at org.benf.cfr.reader.CfrDriverImpl.analyse(CfrDriverImpl.java:76)
-         *     at org.benf.cfr.reader.Main.main(Main.java:54)
-         */
-        throw new IllegalStateException("Decompilation failed");
-    }
+            for (Player var13 : NexusCoreAPI.ii().b(var0, 25.0)) {
+               if (var13 != var2 && !NexusCoreAPI.il().f(var13)) {
+                  double var14 = var13.getLocation().distanceSquared(var0);
+                  if (!(var14 > var9)) {
+                     var9 = var14;
+                     var11 = var13;
+                  }
+               }
+            }
 
-    @EventHandler
-    private static void onNexusDisable(PluginDisableEvent pluginDisableEvent) {
-        if (pluginDisableEvent.getPlugin().getName().equals(aLZ)) {
-            aLN.clear();
-        }
-    }
+            if (var11 != null) {
+               return var11.getName();
+            }
+            break;
+         case aLY:
+            return var0.getWorld().getName();
+      }
 
-    public static void a(Pattern pattern, Placeholders$PlaceholderFunction placeholders$PlaceholderFunction) {
-        if (pattern.pattern().charAt(0) != '<') {
-            pattern = Pattern.compile('<' + pattern.pattern() + '>', pattern.flags());
-        }
-        aLN.add(new Placeholders$PlaceholderProvider(pattern, placeholders$PlaceholderFunction));
-    }
+      return "";
+   }
 
-    public static String a(String string, CommandSender commandSender, NPC nPC) {
-        return Placeholders.a(string, commandSender, nPC, false);
-    }
+   @EventHandler
+   private static void onNexusDisable(PluginDisableEvent var0) {
+      if (var0.getPlugin().getName().equals(aLZ)) {
+         aLN.clear();
+      }
+   }
 
-    /*
-     * Exception decompiling
-     */
-    private static String a(String var0, CommandSender var1_1, NPC var2_2, boolean var3_3) {
-        /*
-         * This method has failed to decompile.  When submitting a bug report, please provide this stack trace, and (if you hold appropriate legal rights) the relevant class file.
-         * 
-         * org.benf.cfr.reader.bytecode.analysis.opgraph.op4rewriters.SwitchStringRewriter$TooOptimisticMatchException
-         *     at org.benf.cfr.reader.bytecode.analysis.opgraph.op4rewriters.SwitchStringRewriter.getString(SwitchStringRewriter.java:404)
-         *     at org.benf.cfr.reader.bytecode.analysis.opgraph.op4rewriters.SwitchStringRewriter.access$600(SwitchStringRewriter.java:53)
-         *     at org.benf.cfr.reader.bytecode.analysis.opgraph.op4rewriters.SwitchStringRewriter$SwitchStringMatchResultCollector.collectMatches(SwitchStringRewriter.java:368)
-         *     at org.benf.cfr.reader.bytecode.analysis.opgraph.op4rewriters.matchutil.ResetAfterTest.match(ResetAfterTest.java:24)
-         *     at org.benf.cfr.reader.bytecode.analysis.opgraph.op4rewriters.matchutil.KleeneN.match(KleeneN.java:24)
-         *     at org.benf.cfr.reader.bytecode.analysis.opgraph.op4rewriters.matchutil.MatchSequence.match(MatchSequence.java:26)
-         *     at org.benf.cfr.reader.bytecode.analysis.opgraph.op4rewriters.matchutil.ResetAfterTest.match(ResetAfterTest.java:23)
-         *     at org.benf.cfr.reader.bytecode.analysis.opgraph.op4rewriters.SwitchStringRewriter.rewriteComplex(SwitchStringRewriter.java:201)
-         *     at org.benf.cfr.reader.bytecode.analysis.opgraph.op4rewriters.SwitchStringRewriter.rewrite(SwitchStringRewriter.java:73)
-         *     at org.benf.cfr.reader.bytecode.CodeAnalyser.getAnalysisInner(CodeAnalyser.java:881)
-         *     at org.benf.cfr.reader.bytecode.CodeAnalyser.getAnalysisOrWrapFail(CodeAnalyser.java:278)
-         *     at org.benf.cfr.reader.bytecode.CodeAnalyser.getAnalysis(CodeAnalyser.java:201)
-         *     at org.benf.cfr.reader.entities.attributes.AttributeCode.analyse(AttributeCode.java:94)
-         *     at org.benf.cfr.reader.entities.Method.analyse(Method.java:531)
-         *     at org.benf.cfr.reader.entities.ClassFile.analyseMid(ClassFile.java:1055)
-         *     at org.benf.cfr.reader.entities.ClassFile.analyseTop(ClassFile.java:942)
-         *     at org.benf.cfr.reader.Driver.doJarVersionTypes(Driver.java:257)
-         *     at org.benf.cfr.reader.Driver.doJar(Driver.java:139)
-         *     at org.benf.cfr.reader.CfrDriverImpl.analyse(CfrDriverImpl.java:76)
-         *     at org.benf.cfr.reader.Main.main(Main.java:54)
-         */
-        throw new IllegalStateException("Decompilation failed");
-    }
+   public static void a(Pattern var0, Placeholders$PlaceholderFunction var1) {
+      if (var0.pattern().charAt(0) != '<') {
+         var0 = Pattern.compile('<' + var0.pattern() + '>', var0.flags());
+      }
 
-    public static String a(String string, OfflinePlayer offlinePlayer) {
-        if (offlinePlayer == null || !offlinePlayer.isOnline() && !offlinePlayer.hasPlayedBefore()) {
-            return Placeholders.b(string, offlinePlayer);
-        }
-        if (string == null) {
-            return string;
-        }
-        StringBuffer stringBuffer = new StringBuffer();
-        Matcher matcher = aLO.matcher(string);
-        while (matcher.find()) {
-            String string2 = "";
-            String string3 = matcher.group(1);
-            string2 = aLQ.contains(string3) ? offlinePlayer.getName() : (aLP.contains(string3) ? offlinePlayer.getUniqueId().toString() : (offlinePlayer.getPlayer() != null ? Placeholders.a(offlinePlayer.getPlayer().getLocation(), string3, (Entity)offlinePlayer.getPlayer()) : string3));
-            matcher.appendReplacement(stringBuffer, "");
-            stringBuffer.append(string2);
-        }
-        matcher.appendTail(stringBuffer);
-        string = stringBuffer.toString();
-        return Placeholders.b(string, offlinePlayer);
-    }
+      aLN.add(new Placeholders$PlaceholderProvider(var0, var1));
+   }
 
-    public static String b(String string, CommandSender commandSender, NPC nPC) {
-        return Placeholders.a(string, commandSender, nPC, true);
-    }
+   public static String a(String var0, CommandSender var1, NPC var2) {
+      return a(var0, var1, var2, false);
+   }
 
-    private static String b(String string, OfflinePlayer offlinePlayer) {
-        if (!Placeholders.oD()) {
-            return string;
-        }
-        try {
-            return PlaceholderAPI.setPlaceholders((OfflinePlayer)offlinePlayer, (String)string);
-        }
-        catch (Throwable throwable) {
-            throwable.printStackTrace();
-            return string;
-        }
-    }
+   private static String a(String var0, CommandSender var1, NPC var2, boolean var3) {
+      var0 = a(
+         var0,
+         var1 instanceof OfflinePlayer ? (OfflinePlayer)var1 : (var1 instanceof BlockCommandSender ? NexusCoreAPI.ij().a((BlockCommandSender)var1) : null)
+      );
+      if (var2 != null && var0 != null) {
+         StringBuffer var4 = new StringBuffer();
+         Matcher var5 = aLL.matcher(var0);
 
-    private static /* synthetic */ int a(Location location, NPC nPC, NPC nPC2) {
-        return Double.compare(nPC.jw().getLocation().distanceSquared(location), nPC2.jw().getLocation().distanceSquared(location));
-    }
+         while (var5.find()) {
+            String var6 = "";
+            String var7 = var5.group(1);
 
-    private static /* synthetic */ boolean a(Entity entity, NPC nPC) {
-        return nPC != null && nPC.jw() != entity;
-    }
+            var6 = switch (var7) {
+               case aMa -> var2.iE().toString();
+               case aMb -> Integer.toString(var2.mY());
+               case aMc -> var3 ? var0 : var2.mX();
+               case aMd -> var2.l(Owner.class).getOwner();
+               default -> a(var2.jw().getLocation(), var7, var2.jw());
+            };
+            var5.appendReplacement(var4, "");
+            var4.append(var6);
+         }
 
-    static {
-        aLR = nL.h("NaK62SHtGOhtvJa9RXgYozjuJaxqnJZjH54QbzLxX3HD2mjRiw==", 1621375040);
-        aLS = nL.h("jc1ngsL5mde9OEI5lkLs", -818092734);
-        aLT = nL.h("xkaREnAL+c3BWj9AQ3Yn1qzZAnAH", -1076684843);
-        aLU = nL.h("SY+Cern/pMgF9L+n", -2080036969);
-        aLV = nL.h("k8ByDIFJBWWSFXA6/yEE", 734446039);
-        aLW = nL.h("Nb+O1hza3TTpNYNsqWewTA==", -922529811);
-        aLX = nL.h("tMfZd8mVO9r8BrpP/FyNAQ==", -2020528301);
-        aLY = nL.h("jo/3fjsxUg==", 2140731372);
-        aLZ = nL.h("QtEp4ZMkH+A=", 590237088);
-        aMa = nL.h("nDpc7Q==", 95159780);
-        aMb = nL.h("Xak=", -242558930);
-        aMc = nL.h("Ye/R", -38289361);
-        aMd = nL.h("2T4C/2k=", 1893540111);
-        aMe = nL.h("PWCB422+IswXQJAamtUecqy7t8bpuMmTUSdVytQU3IW2Ag4bk5ylueaXvW2tVMECXbbUqCqo03ppeLtcmt3lr0gNjkpU8W/WuXR/DZw5h2KA+aYDdHhRKdgzRq1KMS2nnuhsPxe2xU1FijDrGQk+", -1062931739);
-        aMf = nL.h("/ZIyd+xjMonVX+hs26Aonw67yHKKvLX+Ly+n5fOXVr8raxS90QnKpDOk/jiyl02mO/w6NoFv4yFJ6lChkmRYcNvIi1fckl9Q5Qwp4ErkxqsbqJCaF786WZUUbXdUgCf574MjSwCSq4pLUFXHPefGJJ37lflTgUCGatMwAkGiBUe1R1QXSDFz6NPwbpxJoC/VRYc=", 494073238);
-        aMg = nL.h("Iq/7PNdpKwdMNkXV8w==", -1405021390);
-        aMh = nL.h("mtu+M+33ZVw=", -1003677832);
-        aMi = nL.h("czmQ", 1921395089);
-        aMj = nL.h("KnPUqNs2Vwk=", 1610662665);
-        aLL = Pattern.compile(aMe);
-        aLM = null;
-        aLN = new ArrayList<Placeholders$PlaceholderProvider>();
-        aLO = Pattern.compile(aMf);
-        aLP = ImmutableSet.of((Object)aMg);
-        aLQ = ImmutableSet.of((Object)aMh, (Object)aMi, (Object)aMj);
-    }
+         var5.appendTail(var4);
+
+         for (Placeholders$PlaceholderProvider var14 : aLN) {
+            var5 = var14.aMl.matcher(var4.toString());
+            var4 = new StringBuffer();
+
+            while (var5.find()) {
+               String var8 = var5.group().substring(1, var5.group().length() - 1);
+               var5.appendReplacement(var4, "");
+               var4.append(var14.aMk.c(var2, var1, var8));
+            }
+
+            var5.appendTail(var4);
+         }
+
+         return var4.toString();
+      } else {
+         return var0;
+      }
+   }
+
+   public static String a(String var0, OfflinePlayer var1) {
+      if (var1 != null && (var1.isOnline() || var1.hasPlayedBefore())) {
+         if (var0 == null) {
+            return var0;
+         } else {
+            StringBuffer var2 = new StringBuffer();
+            Matcher var3 = aLO.matcher(var0);
+
+            while (var3.find()) {
+               String var4 = "";
+               String var5 = var3.group(1);
+               if (aLQ.contains(var5)) {
+                  var4 = var1.getName();
+               } else if (aLP.contains(var5)) {
+                  var4 = var1.getUniqueId().toString();
+               } else if (var1.getPlayer() != null) {
+                  var4 = a(var1.getPlayer().getLocation(), var5, var1.getPlayer());
+               } else {
+                  var4 = var5;
+               }
+
+               var3.appendReplacement(var2, "");
+               var2.append(var4);
+            }
+
+            var3.appendTail(var2);
+            var0 = var2.toString();
+            return b(var0, var1);
+         }
+      } else {
+         return b(var0, var1);
+      }
+   }
+
+   public static String b(String var0, CommandSender var1, NPC var2) {
+      return a(var0, var1, var2, true);
+   }
+
+   private static String b(String var0, OfflinePlayer var1) {
+      if (!oD()) {
+         return var0;
+      } else {
+         try {
+            return PlaceholderAPI.setPlaceholders(var1, var0);
+         } catch (Throwable var3) {
+            var3.printStackTrace();
+            return var0;
+         }
+      }
+   }
 }
-

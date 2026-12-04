@@ -1,12 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.Location
- *  org.bukkit.entity.Player
- *  org.bukkit.entity.Pose
- *  org.bukkit.util.BoundingBox
- */
 package com.sheldera.practicebot.x;
 
 import org.bukkit.Location;
@@ -15,41 +6,41 @@ import org.bukkit.entity.Pose;
 import org.bukkit.util.BoundingBox;
 
 public final class qd {
-    private static final double cGZ = 0.68;
-    private static final double cHa = 0.06;
+   private static final double cGZ = 0.68;
+   private static final double cHa = 0.06;
 
-    private qd() {
-    }
+   private qd() {
+   }
 
-    public static Location f0(Player player) {
-        if (player == null) {
-            return null;
-        }
-        if (!qd.f1(player)) {
-            return player.getEyeLocation();
-        }
-        BoundingBox boundingBox = player.getBoundingBox();
-        return new Location(player.getWorld(), (boundingBox.getMinX() + boundingBox.getMaxX()) * 0.5, qd.b(boundingBox), (boundingBox.getMinZ() + boundingBox.getMaxZ()) * 0.5);
-    }
+   public static Location f0(Player var0) {
+      if (var0 == null) {
+         return null;
+      } else if (!f1(var0)) {
+         return var0.getEyeLocation();
+      } else {
+         BoundingBox var1 = var0.getBoundingBox();
+         return new Location(var0.getWorld(), (var1.getMinX() + var1.getMaxX()) * 0.5, b(var1), (var1.getMinZ() + var1.getMaxZ()) * 0.5);
+      }
+   }
 
-    public static boolean f1(Player player) {
-        if (player == null) {
-            return false;
-        }
-        Pose pose = player.getPose();
-        return pose == Pose.SWIMMING || pose == Pose.FALL_FLYING || pose == Pose.SPIN_ATTACK || player.isSwimming() || player.isGliding();
-    }
+   public static boolean f1(Player var0) {
+      if (var0 == null) {
+         return false;
+      } else {
+         Pose var1 = var0.getPose();
+         return var1 == Pose.SWIMMING || var1 == Pose.FALL_FLYING || var1 == Pose.SPIN_ATTACK || var0.isSwimming() || var0.isGliding();
+      }
+   }
 
-    static double b(BoundingBox boundingBox) {
-        double d2 = boundingBox.getMinY();
-        double d3 = boundingBox.getMaxY();
-        double d4 = Math.max(0.0, d3 - d2);
-        double d5 = Math.min(0.06, d4 * 0.2);
-        return qd.d(d2 + d4 * 0.68, d2 + d5, d3 - d5);
-    }
+   static double b(BoundingBox var0) {
+      double var1 = var0.getMinY();
+      double var3 = var0.getMaxY();
+      double var5 = Math.max(0.0, var3 - var1);
+      double var7 = Math.min(0.06, var5 * 0.2);
+      return d(var1 + var5 * 0.68, var1 + var7, var3 - var7);
+   }
 
-    private static double d(double d2, double d3, double d4) {
-        return Math.max(d3, Math.min(d4, d2));
-    }
+   private static double d(double var0, double var2, double var4) {
+      return Math.max(var2, Math.min(var4, var0));
+   }
 }
-

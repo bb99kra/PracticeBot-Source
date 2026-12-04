@@ -1,36 +1,24 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.entity.FishHook
- *  org.bukkit.event.entity.ProjectileHitEvent
- */
 package com.sheldera.practicebot.x;
 
 import com.sheldera.nexusnpc.api.util.schedulers.SchedulerRunnable;
-import com.sheldera.practicebot.x.fL;
-import com.sheldera.practicebot.x.lc;
 import org.bukkit.entity.FishHook;
 import org.bukkit.event.entity.ProjectileHitEvent;
 
-class fQ
-extends SchedulerRunnable {
-    int aPp = 0;
-    final /* synthetic */ ProjectileHitEvent aPq;
-    final /* synthetic */ fL aPr;
+class fQ extends SchedulerRunnable {
+   int aPp;
 
-    fQ(fL fL2, ProjectileHitEvent projectileHitEvent) {
-        this.aPq = projectileHitEvent;
-        this.aPr = fL2;
-    }
+   fQ(fL var1, ProjectileHitEvent var2) {
+      this.aPq = var2;
+      this.aPr = var1;
+      this.aPp = 0;
+   }
 
-    @Override
-    public void run() {
-        if (this.aPp++ > 5 || !this.aPr.aOj.isEnabled()) {
-            this.cancel();
-            return;
-        }
-        lc.removeHookIfNecessary((FishHook)this.aPq.getEntity());
-    }
+   @Override
+   public void run() {
+      if (this.aPp++ <= 5 && this.aPr.aOj.isEnabled()) {
+         lc.removeHookIfNecessary((FishHook)this.aPq.getEntity());
+      } else {
+         this.cancel();
+      }
+   }
 }
-

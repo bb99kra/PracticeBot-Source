@@ -1,24 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.Bukkit
- *  org.bukkit.Location
- *  org.bukkit.Material
- *  org.bukkit.World
- *  org.bukkit.attribute.Attribute
- *  org.bukkit.block.Block
- *  org.bukkit.enchantments.Enchantment
- *  org.bukkit.entity.Player
- *  org.bukkit.inventory.ItemStack
- */
 package com.sheldera.practicebot.x;
 
-import com.sheldera.practicebot.x.rl;
-import com.sheldera.practicebot.x.sH;
-import com.sheldera.practicebot.x.sI;
-import com.sheldera.practicebot.x.sJ;
-import com.sheldera.practicebot.x.sN;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -30,224 +11,288 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
 public final class sG {
-    private static final double[][] cYy = new double[][]{{0.0, 0.1, 0.0}, {-0.3, 0.1, 0.0}, {0.3, 0.1, 0.0}, {0.0, 0.1, -0.3}, {0.0, 0.1, 0.3}, {-0.3, 0.1, -0.3}, {0.3, 0.1, 0.3}, {-0.3, 0.1, 0.3}, {0.3, 0.1, -0.3}, {0.0, 0.9, 0.0}, {-0.3, 0.9, 0.0}, {0.3, 0.9, 0.0}, {0.0, 0.9, -0.3}, {0.0, 0.9, 0.3}, {-0.3, 0.9, -0.3}, {0.3, 0.9, 0.3}, {-0.3, 0.9, 0.3}, {0.3, 0.9, -0.3}, {0.0, 1.7, 0.0}, {-0.3, 1.5, 0.0}, {0.3, 1.5, 0.0}, {0.0, 1.5, -0.3}, {0.0, 1.5, 0.3}, {-0.3, 1.5, -0.3}, {0.3, 1.5, 0.3}, {-0.3, 1.5, 0.3}, {0.3, 1.5, -0.3}};
-    private final sN cYz;
-    private final rl cYA;
-    private final ThreadLocal<sJ> cYB = ThreadLocal.withInitial(sJ::new);
+   private static final double[][] cYy = new double[][]{
+      {0.0, 0.1, 0.0},
+      {-0.3, 0.1, 0.0},
+      {0.3, 0.1, 0.0},
+      {0.0, 0.1, -0.3},
+      {0.0, 0.1, 0.3},
+      {-0.3, 0.1, -0.3},
+      {0.3, 0.1, 0.3},
+      {-0.3, 0.1, 0.3},
+      {0.3, 0.1, -0.3},
+      {0.0, 0.9, 0.0},
+      {-0.3, 0.9, 0.0},
+      {0.3, 0.9, 0.0},
+      {0.0, 0.9, -0.3},
+      {0.0, 0.9, 0.3},
+      {-0.3, 0.9, -0.3},
+      {0.3, 0.9, 0.3},
+      {-0.3, 0.9, 0.3},
+      {0.3, 0.9, -0.3},
+      {0.0, 1.7, 0.0},
+      {-0.3, 1.5, 0.0},
+      {0.3, 1.5, 0.0},
+      {0.0, 1.5, -0.3},
+      {0.0, 1.5, 0.3},
+      {-0.3, 1.5, -0.3},
+      {0.3, 1.5, 0.3},
+      {-0.3, 1.5, 0.3},
+      {0.3, 1.5, -0.3}
+   };
+   private final sN cYz;
+   private final rl cYA;
+   private final ThreadLocal<sJ> cYB = ThreadLocal.withInitial(sJ::new);
 
-    public sG(sN sN2) {
-        this(sN2, null);
-    }
+   public sG(sN var1) {
+      this(var1, null);
+   }
 
-    public sG(sN sN2, rl rl2) {
-        this.cYz = sN2;
-        this.cYA = rl2;
-    }
+   public sG(sN var1, rl var2) {
+      this.cYz = var1;
+      this.cYA = var2;
+   }
 
-    public sH a(Player player, double d2, double d3) {
-        if (player == null) {
-            return new sH(false, "NO_BOT", 0.0, 0.0);
-        }
-        return this.b(d2, player.getHealth(), Math.max(0.0, player.getAbsorptionAmount()), d3);
-    }
+   public sH a(Player var1, double var2, double var4) {
+      return var1 == null ? new sH(false, "NO_BOT", 0.0, 0.0) : this.b(var2, var1.getHealth(), Math.max(0.0, var1.getAbsorptionAmount()), var4);
+   }
 
-    public boolean j(double d2, double d3, double d4) {
-        return this.b(d2, d3, 0.0, d4).Jh();
-    }
+   public boolean j(double var1, double var3, double var5) {
+      return this.b(var1, var3, 0.0, var5).Jh();
+   }
 
-    private sH b(double d2, double d3, double d4, double d5) {
-        double d6 = Math.max(0.0, d3) + Math.max(0.0, d4);
-        double d7 = Math.max(0.0, d6 - 0.01);
-        if (d2 >= d7) {
-            return new sH(false, "LETHAL_SELF_DAMAGE", d6, d7);
-        }
-        if (d5 < 1.5 && d2 > 3.0) {
-            return new sH(false, "LOW_VALUE_TRADE", d6, Math.min(d7, 3.0));
-        }
-        if (d5 < 4.0 && d2 > 5.0) {
-            return new sH(false, "MEDIUM_VALUE_TRADE", d6, Math.min(d7, 5.0));
-        }
-        if (d2 > 4.0 && d5 < d2 * 0.75) {
-            return new sH(false, "BAD_DAMAGE_TRADE", d6, Math.min(d7, Math.max(3.0, d5 / 0.75)));
-        }
-        double d8 = Math.max(8.0, d5 / 1.8);
-        if (d2 > 8.0 && d5 < d2 * 1.8) {
-            return new sH(false, "HIGH_SELF_DAMAGE_RATIO", d6, Math.min(d7, d8));
-        }
-        return new sH(true, "SELF_DAMAGE_SAFE", d6, Math.min(d7, d8));
-    }
+   private sH b(double var1, double var3, double var5, double var7) {
+      double var9 = Math.max(0.0, var3) + Math.max(0.0, var5);
+      double var11 = Math.max(0.0, var9 - 0.01);
+      if (var1 >= var11) {
+         return new sH(false, "LETHAL_SELF_DAMAGE", var9, var11);
+      } else if (var7 < 1.5 && var1 > 3.0) {
+         return new sH(false, "LOW_VALUE_TRADE", var9, Math.min(var11, 3.0));
+      } else if (var7 < 4.0 && var1 > 5.0) {
+         return new sH(false, "MEDIUM_VALUE_TRADE", var9, Math.min(var11, 5.0));
+      } else if (var1 > 4.0 && var7 < var1 * 0.75) {
+         return new sH(false, "BAD_DAMAGE_TRADE", var9, Math.min(var11, Math.max(3.0, var7 / 0.75)));
+      } else {
+         double var13 = Math.max(8.0, var7 / 1.8);
+         return var1 > 8.0 && var7 < var1 * 1.8
+            ? new sH(false, "HIGH_SELF_DAMAGE_RATIO", var9, Math.min(var11, var13))
+            : new sH(true, "SELF_DAMAGE_SAFE", var9, Math.min(var11, var13));
+      }
+   }
 
-    public double c(Location location, Player player) {
-        Location location2 = player.getLocation().add(0.0, 1.0, 0.0);
-        double d2 = location.distance(location2);
-        if (d2 > 12.0) {
+   public double c(Location var1, Player var2) {
+      Location var3 = var2.getLocation().add(0.0, 1.0, 0.0);
+      double var4 = var1.distance(var3);
+      if (var4 > 12.0) {
+         return 0.0;
+      } else {
+         double var6 = this.f(var1, var2);
+         if (var6 < 0.1) {
             return 0.0;
-        }
-        double d3 = this.f(location, player);
-        if (d3 < 0.1) {
-            return 0.0;
-        }
-        double d4 = (1.0 - d2 / 12.0) * d3;
-        double d5 = (d4 * d4 + d4) * 42.0 + 1.0;
-        sI sI2 = this.Z(player);
-        if (sI2.LB()) {
-            double d6 = sI2.Ly();
-            double d7 = sI2.Lz();
-            double d8 = Math.min(20.0, Math.max(d6 / 5.0, d6 - 4.0 * d5 / (d7 + 8.0)));
-            d5 *= 1.0 - d8 / 25.0;
-        } else {
-            d5 *= 0.5;
-        }
-        int n2 = sI2.LA();
-        if (n2 > 0) {
-            double d9 = (double)Math.min(20, n2) * 0.04;
-            d5 *= 1.0 - Math.min(0.8, d9);
-        }
-        return Math.max(0.0, d5 *= 0.52);
-    }
+         } else {
+            double var8 = (1.0 - var4 / 12.0) * var6;
+            double var10 = (var8 * var8 + var8) * 42.0 + 1.0;
+            sI var12 = this.Z(var2);
+            if (var12.LB()) {
+               double var13 = var12.Ly();
+               double var15 = var12.Lz();
+               double var17 = Math.min(20.0, Math.max(var13 / 5.0, var13 - 4.0 * var10 / (var15 + 8.0)));
+               var10 *= 1.0 - var17 / 25.0;
+            } else {
+               var10 *= 0.5;
+            }
 
-    public double b(Location location, Player player) {
-        return this.c(location, player) * 0.9;
-    }
+            int var21 = var12.LA();
+            if (var21 > 0) {
+               double var14 = Math.min(20, var21) * 0.04;
+               var10 *= 1.0 - Math.min(0.8, var14);
+            }
 
-    public int X(Player player) {
-        int n2 = 0;
-        for (ItemStack itemStack : player.getInventory().getArmorContents()) {
-            if (itemStack == null || !itemStack.hasItemMeta()) continue;
-            n2 += itemStack.getEnchantmentLevel(Enchantment.PROTECTION);
-            n2 += itemStack.getEnchantmentLevel(Enchantment.BLAST_PROTECTION) * 2;
-        }
-        return Math.min(20, n2);
-    }
+            var10 *= 0.52;
+            return Math.max(0.0, var10);
+         }
+      }
+   }
 
-    public int Y(Player player) {
-        int n2 = 0;
-        for (ItemStack itemStack : player.getInventory().getArmorContents()) {
-            if (itemStack == null || !itemStack.hasItemMeta()) continue;
-            n2 += itemStack.getEnchantmentLevel(Enchantment.BLAST_PROTECTION);
-        }
-        return n2;
-    }
+   public double b(Location var1, Player var2) {
+      return this.c(var1, var2) * 0.9;
+   }
 
-    public boolean k(Player player, Location location) {
-        int n2;
-        if (player == null || location == null) {
+   public int X(Player var1) {
+      int var2 = 0;
+
+      for (ItemStack var6 : var1.getInventory().getArmorContents()) {
+         if (var6 != null && var6.hasItemMeta()) {
+            var2 += var6.getEnchantmentLevel(Enchantment.PROTECTION);
+            var2 += var6.getEnchantmentLevel(Enchantment.BLAST_PROTECTION) * 2;
+         }
+      }
+
+      return Math.min(20, var2);
+   }
+
+   public int Y(Player var1) {
+      int var2 = 0;
+
+      for (ItemStack var6 : var1.getInventory().getArmorContents()) {
+         if (var6 != null && var6.hasItemMeta()) {
+            var2 += var6.getEnchantmentLevel(Enchantment.BLAST_PROTECTION);
+         }
+      }
+
+      return var2;
+   }
+
+   public boolean k(Player var1, Location var2) {
+      if (var1 != null && var2 != null) {
+         Location var3 = var1.getLocation();
+         World var4 = var3.getWorld();
+         if (var4 == null) {
             return false;
-        }
-        Location location2 = player.getLocation();
-        World world = location2.getWorld();
-        if (world == null) {
+         } else {
+            boolean var5 = false;
+            boolean var6 = false;
+            boolean var7 = false;
+            boolean var8 = false;
+
+            for (int var9 = 0; var9 <= 1; var9++) {
+               int var10 = (int)Math.floor(var3.getY() + var9);
+               Block var11 = this.c(var4, (int)Math.floor(var3.getX()), var10, (int)Math.floor(var3.getZ() - 0.6));
+               if (var11.getType().isSolid() && this.ab(var11.getType())) {
+                  var5 = true;
+               }
+
+               Block var12 = this.c(var4, (int)Math.floor(var3.getX()), var10, (int)Math.floor(var3.getZ() + 0.6));
+               if (var12.getType().isSolid() && this.ab(var12.getType())) {
+                  var6 = true;
+               }
+
+               Block var13 = this.c(var4, (int)Math.floor(var3.getX() + 0.6), var10, (int)Math.floor(var3.getZ()));
+               if (var13.getType().isSolid() && this.ab(var13.getType())) {
+                  var7 = true;
+               }
+
+               Block var14 = this.c(var4, (int)Math.floor(var3.getX() - 0.6), var10, (int)Math.floor(var3.getZ()));
+               if (var14.getType().isSolid() && this.ab(var14.getType())) {
+                  var8 = true;
+               }
+            }
+
+            int var15 = 0;
+            if (var5) {
+               var15++;
+            }
+
+            if (var6) {
+               var15++;
+            }
+
+            if (var7) {
+               var15++;
+            }
+
+            if (var8) {
+               var15++;
+            }
+
+            if (var15 >= 2) {
+               double var16 = var2.getX() - var3.getX();
+               double var17 = var2.getZ() - var3.getZ();
+               if (var16 > 0.3 && var7) {
+                  return true;
+               }
+
+               if (var16 < -0.3 && var8) {
+                  return true;
+               }
+
+               if (var17 > 0.3 && var6) {
+                  return true;
+               }
+
+               if (var17 < -0.3 && var5) {
+                  return true;
+               }
+
+               if (var16 > 0.1 && var17 > 0.1 && var7 && var6) {
+                  return true;
+               }
+
+               if (var16 > 0.1 && var17 < -0.1 && var7 && var5) {
+                  return true;
+               }
+
+               if (var16 < -0.1 && var17 > 0.1 && var8 && var6) {
+                  return true;
+               }
+
+               if (var16 < -0.1 && var17 < -0.1 && var8 && var5) {
+                  return true;
+               }
+            }
+
             return false;
-        }
-        boolean bl2 = false;
-        boolean bl3 = false;
-        boolean bl4 = false;
-        boolean bl5 = false;
-        for (n2 = 0; n2 <= 1; ++n2) {
-            Block block;
-            Block block2;
-            Block block3;
-            int n3 = (int)Math.floor(location2.getY() + (double)n2);
-            Block block4 = this.c(world, (int)Math.floor(location2.getX()), n3, (int)Math.floor(location2.getZ() - 0.6));
-            if (block4.getType().isSolid() && this.ab(block4.getType())) {
-                bl2 = true;
-            }
-            if ((block3 = this.c(world, (int)Math.floor(location2.getX()), n3, (int)Math.floor(location2.getZ() + 0.6))).getType().isSolid() && this.ab(block3.getType())) {
-                bl3 = true;
-            }
-            if ((block2 = this.c(world, (int)Math.floor(location2.getX() + 0.6), n3, (int)Math.floor(location2.getZ()))).getType().isSolid() && this.ab(block2.getType())) {
-                bl4 = true;
-            }
-            if (!(block = this.c(world, (int)Math.floor(location2.getX() - 0.6), n3, (int)Math.floor(location2.getZ()))).getType().isSolid() || !this.ab(block.getType())) continue;
-            bl5 = true;
-        }
-        n2 = 0;
-        if (bl2) {
-            ++n2;
-        }
-        if (bl3) {
-            ++n2;
-        }
-        if (bl4) {
-            ++n2;
-        }
-        if (bl5) {
-            ++n2;
-        }
-        if (n2 >= 2) {
-            double d2 = location.getX() - location2.getX();
-            double d3 = location.getZ() - location2.getZ();
-            if (d2 > 0.3 && bl4) {
-                return true;
-            }
-            if (d2 < -0.3 && bl5) {
-                return true;
-            }
-            if (d3 > 0.3 && bl3) {
-                return true;
-            }
-            if (d3 < -0.3 && bl2) {
-                return true;
-            }
-            if (d2 > 0.1 && d3 > 0.1 && bl4 && bl3) {
-                return true;
-            }
-            if (d2 > 0.1 && d3 < -0.1 && bl4 && bl2) {
-                return true;
-            }
-            if (d2 < -0.1 && d3 > 0.1 && bl5 && bl3) {
-                return true;
-            }
-            if (d2 < -0.1 && d3 < -0.1 && bl5 && bl2) {
-                return true;
-            }
-        }
-        return false;
-    }
+         }
+      } else {
+         return false;
+      }
+   }
 
-    private Block c(World world, int n2, int n3, int n4) {
-        return this.cYA == null ? world.getBlockAt(n2, n3, n4) : this.cYA.c(world, n2, n3, n4);
-    }
+   private Block c(World var1, int var2, int var3, int var4) {
+      return this.cYA == null ? var1.getBlockAt(var2, var3, var4) : this.cYA.c(var1, var2, var3, var4);
+   }
 
-    public boolean ab(Material material) {
-        return material == Material.OBSIDIAN || material == Material.BEDROCK || material == Material.CRYING_OBSIDIAN || material == Material.ANCIENT_DEBRIS || material == Material.RESPAWN_ANCHOR || material == Material.NETHERITE_BLOCK || material == Material.REINFORCED_DEEPSLATE || material == Material.END_STONE || material == Material.ENDER_CHEST;
-    }
+   public boolean ab(Material var1) {
+      return var1 == Material.OBSIDIAN
+         || var1 == Material.BEDROCK
+         || var1 == Material.CRYING_OBSIDIAN
+         || var1 == Material.ANCIENT_DEBRIS
+         || var1 == Material.RESPAWN_ANCHOR
+         || var1 == Material.NETHERITE_BLOCK
+         || var1 == Material.REINFORCED_DEEPSLATE
+         || var1 == Material.END_STONE
+         || var1 == Material.ENDER_CHEST;
+   }
 
-    public double f(Location location, Player player) {
-        Location location2 = player.getLocation();
-        if (location2 == null || location == null) {
+   public double f(Location var1, Player var2) {
+      Location var3 = var2.getLocation();
+      if (var3 != null && var1 != null) {
+         if (this.k(var2, var1)) {
             return 0.0;
-        }
-        if (this.k(player, location)) {
-            return 0.0;
-        }
-        int n2 = 0;
-        int n3 = 0;
-        for (double[] dArray : cYy) {
-            ++n2;
-            if (!this.cYz.b(location, location2.getX() + dArray[0], location2.getY() + dArray[1], location2.getZ() + dArray[2])) continue;
-            ++n3;
-        }
-        return n2 > 0 ? (double)n3 / (double)n2 : 0.0;
-    }
+         } else {
+            int var4 = 0;
+            int var5 = 0;
 
-    private sI Z(Player player) {
-        int n2 = Bukkit.getCurrentTick();
-        sJ sJ2 = this.cYB.get();
-        if (sJ2.tick != n2) {
-            sJ2.tick = n2;
-            sJ2.cYK.clear();
-        }
-        return sJ2.cYK.computeIfAbsent(player.getUniqueId(), uUID -> {
-            try {
-                double d2 = player.getAttribute(Attribute.ARMOR).getValue();
-                double d3 = player.getAttribute(Attribute.ARMOR_TOUGHNESS).getValue();
-                return new sI(d2, d3, this.X(player), true);
+            for (double[] var9 : cYy) {
+               var4++;
+               if (this.cYz.b(var1, var3.getX() + var9[0], var3.getY() + var9[1], var3.getZ() + var9[2])) {
+                  var5++;
+               }
             }
-            catch (RuntimeException runtimeException) {
-                return new sI(0.0, 0.0, this.X(player), false);
-            }
-        });
-    }
+
+            return var4 > 0 ? (double)var5 / var4 : 0.0;
+         }
+      } else {
+         return 0.0;
+      }
+   }
+
+   private sI Z(Player var1) {
+      int var2 = Bukkit.getCurrentTick();
+      sJ var3 = this.cYB.get();
+      if (var3.tick != var2) {
+         var3.tick = var2;
+         var3.cYK.clear();
+      }
+
+      return var3.cYK.computeIfAbsent(var1.getUniqueId(), var2x -> {
+         try {
+            double var3x = var1.getAttribute(Attribute.ARMOR).getValue();
+            double var5 = var1.getAttribute(Attribute.ARMOR_TOUGHNESS).getValue();
+            return new sI(var3x, var5, this.X(var1), true);
+         } catch (RuntimeException var7) {
+            return new sI(0.0, 0.0, this.X(var1), false);
+         }
+      });
+   }
 }
-

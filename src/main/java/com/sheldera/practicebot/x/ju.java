@@ -1,32 +1,29 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.scoreboard.Team$OptionStatus
- */
 package com.sheldera.practicebot.x;
 
-import org.bukkit.scoreboard.Team;
+import org.bukkit.scoreboard.Team.OptionStatus;
 
 public interface ju<P> {
-    public Team.OptionStatus getBukkitValue();
+   OptionStatus getBukkitValue();
 
-    public P getFoliaValue();
+   P getFoliaValue();
 
-    public static <E extends ju<?>> E a(E[] EArray, Team.OptionStatus optionStatus) {
-        for (E e2 : EArray) {
-            if (e2.getBukkitValue() != optionStatus) continue;
-            return e2;
-        }
-        return EArray[0];
-    }
+   static <E extends ju<?>> E a(E[] var0, OptionStatus var1) {
+      for (ju var5 : var0) {
+         if (var5.getBukkitValue() == var1) {
+            return (E)var5;
+         }
+      }
 
-    public static <E extends ju<P>, P> E a(E[] EArray, P p2) {
-        for (E e2 : EArray) {
-            if (!e2.getFoliaValue().equals(p2)) continue;
-            return e2;
-        }
-        return EArray[0];
-    }
+      return (E)var0[0];
+   }
+
+   static <E extends ju<P>, P> E a(E[] var0, P var1) {
+      for (ju var5 : var0) {
+         if (var5.getFoliaValue().equals(var1)) {
+            return (E)var5;
+         }
+      }
+
+      return (E)var0[0];
+   }
 }
-

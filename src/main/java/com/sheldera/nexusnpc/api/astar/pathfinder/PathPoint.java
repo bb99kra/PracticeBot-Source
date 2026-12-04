@@ -1,40 +1,32 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.util.Vector
- */
 package com.sheldera.nexusnpc.api.astar.pathfinder;
 
-import com.sheldera.nexusnpc.api.astar.pathfinder.PathPoint$PathCallback;
 import java.util.List;
 import org.bukkit.util.Vector;
 
 public interface PathPoint {
-    public void a(PathPoint$PathCallback var1);
+   void a(PathPoint$PathCallback var1);
 
-    default public PathPoint e(Vector vector) {
-        return this.r(vector.getBlockX(), vector.getBlockY(), vector.getBlockZ());
-    }
+   default PathPoint e(Vector var1) {
+      return this.r(var1.getBlockX(), var1.getBlockY(), var1.getBlockZ());
+   }
 
-    default public PathPoint a(Vector vector, float f2) {
-        return this.a(vector.getBlockX(), vector.getBlockY(), vector.getBlockZ(), f2);
-    }
+   default PathPoint a(Vector var1, float var2) {
+      return this.a(var1.getBlockX(), var1.getBlockY(), var1.getBlockZ(), var2);
+   }
 
-    public PathPoint r(int var1, int var2, int var3);
+   PathPoint r(int var1, int var2, int var3);
 
-    public PathPoint a(int var1, int var2, int var3, float var4);
+   PathPoint a(int var1, int var2, int var3, float var4);
 
-    public Vector kb();
+   Vector kb();
 
-    public PathPoint kc();
+   PathPoint kc();
 
-    public List<Vector> kd();
+   List<Vector> kd();
 
-    public Vector ke();
+   Vector ke();
 
-    public void g(List<Vector> var1);
+   void g(List<Vector> var1);
 
-    public void f(Vector var1);
+   void f(Vector var1);
 }
-

@@ -1,21 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.world.entity.Entity
- *  net.minecraft.world.entity.EntityInsentient
- *  net.minecraft.world.entity.EntityLiving
- *  net.minecraft.world.entity.ai.attributes.GenericAttributes
- *  net.minecraft.world.entity.ai.control.ControllerJump
- *  net.minecraft.world.entity.ai.control.ControllerMove
- *  net.minecraft.world.entity.ai.navigation.NavigationAbstract
- *  net.minecraft.world.level.pathfinder.PathType
- *  org.bukkit.entity.Entity
- */
 package com.sheldera.practicebot.x;
 
 import com.sheldera.nexusnpc.nms.v1_21_R7.util.NMSImpl;
-import com.sheldera.practicebot.x.lR;
 import java.util.Map;
 import net.minecraft.world.entity.EntityInsentient;
 import net.minecraft.world.entity.EntityLiving;
@@ -27,47 +12,43 @@ import net.minecraft.world.level.pathfinder.PathType;
 import org.bukkit.entity.Entity;
 
 public interface lQ {
-    public Entity getBukkitEntity();
+   Entity getBukkitEntity();
 
-    public ControllerJump getJumpControl();
+   ControllerJump getJumpControl();
 
-    public Map<PathType, Float> getMalus();
+   Map<PathType, Float> getMalus();
 
-    public ControllerMove getMoveControl();
+   ControllerMove getMoveControl();
 
-    public NavigationAbstract getNavigation();
+   NavigationAbstract getNavigation();
 
-    default public float getPathfindingMalus(PathType pathType) {
-        Map<PathType, Float> map = this.getMalus();
-        return map.containsKey(pathType) ? map.get(pathType).floatValue() : pathType.a();
-    }
+   default float getPathfindingMalus(PathType var1) {
+      Map var2 = this.getMalus();
+      return var2.containsKey(var1) ? (Float)var2.get(var1) : var1.a();
+   }
 
-    default public void setPathfindingMalus(PathType pathType, float f2) {
-        this.getMalus().put(pathType, Float.valueOf(f2));
-    }
+   default void setPathfindingMalus(PathType var1, float var2) {
+      this.getMalus().put(var1, var2);
+   }
 
-    default public void tickAI() {
-        this.getJumpControl().b();
-        this.getMoveControl().a();
-        NavigationAbstract navigationAbstract = this.getNavigation();
-        if (!navigationAbstract.l()) {
-            navigationAbstract.d();
-        }
-    }
+   default void tickAI() {
+      this.getJumpControl().b();
+      this.getMoveControl().a();
+      NavigationAbstract var1 = this.getNavigation();
+      if (!var1.l()) {
+         var1.d();
+      }
+   }
 
-    default public void updatePathfindingRange(float f2) {
-        ((EntityLiving)NMSImpl.getHandle(this.getBukkitEntity())).h(GenericAttributes.o).a((double)f2);
-    }
+   default void updatePathfindingRange(float var1) {
+      ((EntityLiving)NMSImpl.getHandle(this.getBukkitEntity())).h(GenericAttributes.o).a(var1);
+   }
 
-    public static lQ from(net.minecraft.world.entity.Entity entity) {
-        if (entity instanceof EntityInsentient) {
-            EntityInsentient entityInsentient = (EntityInsentient)entity;
-            return new lR(entityInsentient);
-        }
-        if (entity instanceof lQ) {
-            return (lQ)entity;
-        }
-        return null;
-    }
+   static lQ from(net.minecraft.world.entity.Entity var0) {
+      if (var0 instanceof EntityInsentient var1) {
+         return new lR(var1);
+      } else {
+         return var0 instanceof lQ ? (lQ)var0 : null;
+      }
+   }
 }
-

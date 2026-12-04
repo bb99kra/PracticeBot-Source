@@ -1,32 +1,26 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package nexus.libs.kyori.adventure.nbt;
 
 import java.util.NoSuchElementException;
-import java.util.PrimitiveIterator;
-import nexus.libs.kyori.adventure.nbt.IntArrayBinaryTagImpl;
+import java.util.PrimitiveIterator.OfInt;
 
-class IntArrayBinaryTagImpl$1
-implements PrimitiveIterator.OfInt {
-    private int index;
-    final /* synthetic */ IntArrayBinaryTagImpl this$0;
+class IntArrayBinaryTagImpl$1 implements OfInt {
+   private int index;
 
-    IntArrayBinaryTagImpl$1(IntArrayBinaryTagImpl intArrayBinaryTagImpl) {
-        this.this$0 = intArrayBinaryTagImpl;
-    }
+   IntArrayBinaryTagImpl$1(IntArrayBinaryTagImpl var1) {
+      this.this$0 = var1;
+   }
 
-    @Override
-    public boolean hasNext() {
-        return this.index < this.this$0.value.length - 1;
-    }
+   @Override
+   public boolean hasNext() {
+      return this.index < this.this$0.value.length - 1;
+   }
 
-    @Override
-    public int nextInt() {
-        if (!this.hasNext()) {
-            throw new NoSuchElementException();
-        }
-        return this.this$0.value[this.index++];
-    }
+   @Override
+   public int nextInt() {
+      if (!this.hasNext()) {
+         throw new NoSuchElementException();
+      } else {
+         return this.this$0.value[this.index++];
+      }
+   }
 }
-

@@ -1,10 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.NotNull
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.kyori.adventure.text.format;
 
 import java.util.Objects;
@@ -13,45 +6,43 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 public enum TextDecoration$State {
-    NOT_SET("not_set"),
-    FALSE("false"),
-    TRUE("true");
+   NOT_SET("not_set"),
+   FALSE("false"),
+   TRUE("true");
 
-    private final String name;
+   private final String name;
 
-    private TextDecoration$State(String string2) {
-        this.name = string2;
-    }
+   private TextDecoration$State(String var3) {
+      this.name = var3;
+   }
 
-    public String toString() {
-        return this.name;
-    }
+   @Override
+   public String toString() {
+      return this.name;
+   }
 
-    @NotNull
-    public static TextDecoration$State byBoolean(boolean bl2) {
-        return bl2 ? TRUE : FALSE;
-    }
+   @NotNull
+   public static TextDecoration$State byBoolean(boolean var0) {
+      return var0 ? TRUE : FALSE;
+   }
 
-    @NotNull
-    public static TextDecoration$State byBoolean(@Nullable Boolean bl2) {
-        return bl2 == null ? NOT_SET : TextDecoration$State.byBoolean((boolean)bl2);
-    }
+   @NotNull
+   public static TextDecoration$State byBoolean(@Nullable Boolean var0) {
+      return var0 == null ? NOT_SET : byBoolean(var0.booleanValue());
+   }
 
-    @NotNull
-    public static TextDecoration$State byTriState(@NotNull TriState triState) {
-        Objects.requireNonNull(triState);
-        switch (triState) {
-            case TRUE: {
-                return TRUE;
-            }
-            case FALSE: {
-                return FALSE;
-            }
-            case NOT_SET: {
-                return NOT_SET;
-            }
-        }
-        throw new IllegalArgumentException("Unable to turn TriState: " + (Object)((Object)triState) + " into a TextDecoration.State");
-    }
+   @NotNull
+   public static TextDecoration$State byTriState(@NotNull TriState var0) {
+      Objects.requireNonNull(var0);
+      switch (var0) {
+         case TRUE:
+            return TRUE;
+         case FALSE:
+            return FALSE;
+         case NOT_SET:
+            return NOT_SET;
+         default:
+            throw new IllegalArgumentException("Unable to turn TriState: " + var0 + " into a TextDecoration.State");
+      }
+   }
 }
-

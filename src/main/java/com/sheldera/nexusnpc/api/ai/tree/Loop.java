@@ -1,46 +1,40 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.nexusnpc.api.ai.tree;
 
-import com.sheldera.nexusnpc.api.ai.tree.Behavior;
-import com.sheldera.nexusnpc.api.ai.tree.BehaviorStatus;
 import java.util.function.Supplier;
 
-public class Loop
-implements Behavior {
-    private final Supplier<Boolean> ass;
-    private final Behavior ast;
+public class Loop implements Behavior {
+   private final Supplier<Boolean> ass;
+   private final Behavior ast;
 
-    public Loop(Behavior behavior, Supplier<Boolean> supplier) {
-        this.ast = behavior;
-        this.ass = supplier;
-    }
+   public Loop(Behavior var1, Supplier<Boolean> var2) {
+      this.ast = var1;
+      this.ass = var2;
+   }
 
-    @Override
-    public void reset() {
-        this.ast.reset();
-    }
+   @Override
+   public void reset() {
+      this.ast.reset();
+   }
 
-    @Override
-    public BehaviorStatus run() {
-        BehaviorStatus behaviorStatus = this.ast.run();
-        if (behaviorStatus == BehaviorStatus.SUCCESS) {
-            this.ast.reset();
-            if (this.ass.get().booleanValue() && this.ast.shouldExecute()) {
-                return BehaviorStatus.RUNNING;
-            }
-        }
-        return behaviorStatus;
-    }
+   @Override
+   public BehaviorStatus run() {
+      BehaviorStatus var1 = this.ast.run();
+      if (var1 == BehaviorStatus.SUCCESS) {
+         this.ast.reset();
+         if (this.ass.get() && this.ast.shouldExecute()) {
+            return BehaviorStatus.RUNNING;
+         }
+      }
 
-    @Override
-    public boolean shouldExecute() {
-        return this.ast.shouldExecute();
-    }
+      return var1;
+   }
 
-    public static Loop a(Behavior behavior, Supplier<Boolean> supplier) {
-        return new Loop(behavior, supplier);
-    }
+   @Override
+   public boolean shouldExecute() {
+      return this.ast.shouldExecute();
+   }
+
+   public static Loop a(Behavior var0, Supplier<Boolean> var1) {
+      return new Loop(var0, var1);
+   }
 }
-

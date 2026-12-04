@@ -1,11 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.command.CommandSender
- *  org.bukkit.entity.EntityType
- *  org.bukkit.entity.Phantom
- */
 package com.sheldera.nexusnpc.core.trait.versioned;
 
 import com.sheldera.nexusnpc.api.command.Command;
@@ -18,60 +10,65 @@ import com.sheldera.nexusnpc.api.persistence.Persist;
 import com.sheldera.nexusnpc.api.trait.Trait;
 import com.sheldera.nexusnpc.api.trait.TraitName;
 import com.sheldera.nexusnpc.api.util.Messaging;
-import com.sheldera.practicebot.x.nL;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Phantom;
 
-@TraitName(value="phantomtrait")
-public class PhantomTrait
-extends Trait {
-    @Persist
-    private int size = 1;
-    private static final /* synthetic */ String $e$0;
-    private static final /* synthetic */ String $e$1;
+@TraitName("phantomtrait")
+public class PhantomTrait extends Trait {
+   @Persist
+   private int size = 1;
 
-    public PhantomTrait() {
-        super($e$0);
-    }
+   public PhantomTrait() {
+      super($e$0);
+   }
 
-    public int getSize() {
-        return this.size;
-    }
+   public int getSize() {
+      return this.size;
+   }
 
-    @Override
-    public void run() {
-        if (this.npc.nv() && this.npc.getCosmeticEntity() instanceof Phantom) {
-            Phantom phantom = (Phantom)this.npc.getCosmeticEntity();
-            phantom.setSize(this.size);
-        }
-    }
+   @Override
+   public void run() {
+      if (this.npc.nv() && this.npc.getCosmeticEntity() instanceof Phantom) {
+         Phantom var1 = (Phantom)this.npc.getCosmeticEntity();
+         var1.setSize(this.size);
+      }
+   }
 
-    public void setSize(int n2) {
-        this.size = n2;
-    }
+   public void setSize(int var1) {
+      this.size = var1;
+   }
 
-    @Command(km={"npc"}, kv="phantom (--size size)", kn="", ks={"phantom"}, kr=1, kq=1, fO="nexusnpc.npc.phantom")
-    @Requirements(kQ=true, kP=true, kM={EntityType.PHANTOM})
-    public static void phantom(CommandContext commandContext, CommandSender commandSender, NPC nPC, @Flag(kL={"size"}) Integer n2) {
-        PhantomTrait phantomTrait = nPC.l(PhantomTrait.class);
-        String string = "";
-        if (n2 != null) {
-            if (n2 <= 0) {
-                throw new CommandUsageException();
-            }
-            phantomTrait.setSize(n2);
-            string = string + Messaging.c($e$1, n2);
-        }
-        if (string.isEmpty()) {
+   @Command(
+      km = {"npc"},
+      kv = "phantom (--size size)",
+      kn = "",
+      ks = {"phantom"},
+      kr = 1,
+      kq = 1,
+      fO = "nexusnpc.npc.phantom"
+   )
+   @Requirements(
+      kQ = true,
+      kP = true,
+      kM = {EntityType.PHANTOM}
+   )
+   public static void phantom(CommandContext var0, CommandSender var1, NPC var2, @Flag(kL = {"size"}) Integer var3) {
+      PhantomTrait var4 = var2.l(PhantomTrait.class);
+      String var5 = "";
+      if (var3 != null) {
+         if (var3 <= 0) {
             throw new CommandUsageException();
-        }
-        Messaging.a(commandSender, string);
-    }
+         }
 
-    static {
-        $e$0 = nL.h("s4B6HUp3Ds8EKXFN", 1748335965);
-        $e$1 = nL.h("S4XCTFrG/4w2ydlpEmQglRnx2PSEPzTm7UXWojqMdPrFzN9auWPCL4Y=", -766176612);
-    }
+         var4.setSize(var3);
+         var5 = var5 + Messaging.c($e$1, var3);
+      }
+
+      if (!var5.isEmpty()) {
+         Messaging.a(var1, var5);
+      } else {
+         throw new CommandUsageException();
+      }
+   }
 }
-

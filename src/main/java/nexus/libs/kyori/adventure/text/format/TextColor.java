@@ -1,21 +1,9 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.NotNull
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.kyori.adventure.text.format;
 
 import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
 import java.util.stream.Stream;
-import nexus.libs.kyori.adventure.text.format.NamedTextColor;
-import nexus.libs.kyori.adventure.text.format.Style$Builder;
-import nexus.libs.kyori.adventure.text.format.StyleBuilderApplicable;
-import nexus.libs.kyori.adventure.text.format.TextColorImpl;
-import nexus.libs.kyori.adventure.text.format.TextFormat;
 import nexus.libs.kyori.adventure.util.HSVLike;
 import nexus.libs.kyori.adventure.util.RGBLike;
 import nexus.libs.kyori.examination.Examinable;
@@ -23,183 +11,179 @@ import nexus.libs.kyori.examination.ExaminableProperty;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-public interface TextColor
-extends Comparable<TextColor>,
-StyleBuilderApplicable,
-TextFormat,
-RGBLike,
-Examinable {
-    public static final char HEX_CHARACTER = '#';
-    public static final String HEX_PREFIX = "#";
+public interface TextColor extends Comparable<TextColor>, StyleBuilderApplicable, TextFormat, RGBLike, Examinable {
+   char HEX_CHARACTER = '#';
+   String HEX_PREFIX = "#";
 
-    @NotNull
-    public static TextColor color(int n2) {
-        int n3 = n2 & 0xFFFFFF;
-        NamedTextColor namedTextColor = NamedTextColor.namedColor(n3);
-        return namedTextColor != null ? namedTextColor : new TextColorImpl(n3);
-    }
+   @NotNull
+   static TextColor color(int var0) {
+      int var1 = var0 & 16777215;
+      NamedTextColor var2 = NamedTextColor.namedColor(var1);
+      return (TextColor)(var2 != null ? var2 : new TextColorImpl(var1));
+   }
 
-    @NotNull
-    public static TextColor color(@NotNull RGBLike rGBLike) {
-        if (rGBLike instanceof TextColor) {
-            return (TextColor)rGBLike;
-        }
-        return TextColor.color(rGBLike.red(), rGBLike.green(), rGBLike.blue());
-    }
+   @NotNull
+   static TextColor color(@NotNull RGBLike var0) {
+      return var0 instanceof TextColor ? (TextColor)var0 : color(var0.red(), var0.green(), var0.blue());
+   }
 
-    @NotNull
-    public static TextColor color(@NotNull HSVLike hSVLike) {
-        float f2 = hSVLike.s();
-        float f3 = hSVLike.v();
-        if (f2 == 0.0f) {
-            return TextColor.color(f3, f3, f3);
-        }
-        float f4 = hSVLike.h() * 6.0f;
-        int n2 = (int)Math.floor(f4);
-        float f5 = f4 - (float)n2;
-        float f6 = f3 * (1.0f - f2);
-        float f7 = f3 * (1.0f - f2 * f5);
-        float f8 = f3 * (1.0f - f2 * (1.0f - f5));
-        if (n2 == 0) {
-            return TextColor.color(f3, f8, f6);
-        }
-        if (n2 == 1) {
-            return TextColor.color(f7, f3, f6);
-        }
-        if (n2 == 2) {
-            return TextColor.color(f6, f3, f8);
-        }
-        if (n2 == 3) {
-            return TextColor.color(f6, f7, f3);
-        }
-        if (n2 == 4) {
-            return TextColor.color(f8, f6, f3);
-        }
-        return TextColor.color(f3, f6, f7);
-    }
+   @NotNull
+   static TextColor color(@NotNull HSVLike var0) {
+      float var1 = var0.s();
+      float var2 = var0.v();
+      if (var1 == 0.0F) {
+         return color(var2, var2, var2);
+      } else {
+         float var3 = var0.h() * 6.0F;
+         int var4 = (int)Math.floor(var3);
+         float var5 = var3 - var4;
+         float var6 = var2 * (1.0F - var1);
+         float var7 = var2 * (1.0F - var1 * var5);
+         float var8 = var2 * (1.0F - var1 * (1.0F - var5));
+         if (var4 == 0) {
+            return color(var2, var8, var6);
+         } else if (var4 == 1) {
+            return color(var7, var2, var6);
+         } else if (var4 == 2) {
+            return color(var6, var2, var8);
+         } else if (var4 == 3) {
+            return color(var6, var7, var2);
+         } else {
+            return var4 == 4 ? color(var8, var6, var2) : color(var2, var6, var7);
+         }
+      }
+   }
 
-    @NotNull
-    public static TextColor color(int n2, int n3, int n4) {
-        return TextColor.color((n2 & 0xFF) << 16 | (n3 & 0xFF) << 8 | n4 & 0xFF);
-    }
+   @NotNull
+   static TextColor color(int var0, int var1, int var2) {
+      return color((var0 & 0xFF) << 16 | (var1 & 0xFF) << 8 | var2 & 0xFF);
+   }
 
-    @NotNull
-    public static TextColor color(float f2, float f3, float f4) {
-        return TextColor.color((int)(f2 * 255.0f), (int)(f3 * 255.0f), (int)(f4 * 255.0f));
-    }
+   @NotNull
+   static TextColor color(float var0, float var1, float var2) {
+      return color((int)(var0 * 255.0F), (int)(var1 * 255.0F), (int)(var2 * 255.0F));
+   }
 
-    @Nullable
-    public static TextColor fromHexString(@NotNull String string) {
-        if (string.startsWith(HEX_PREFIX)) {
+   @Nullable
+   static TextColor fromHexString(@NotNull String var0) {
+      if (var0.startsWith("#")) {
+         try {
+            int var1 = Integer.parseInt(var0.substring(1), 16);
+            return color(var1);
+         } catch (NumberFormatException var2) {
+            return null;
+         }
+      } else {
+         return null;
+      }
+   }
+
+   @Nullable
+   static TextColor fromCSSHexString(@NotNull String var0) {
+      if (var0.startsWith("#")) {
+         String var1 = var0.substring(1);
+         if (var1.length() != 3 && var1.length() != 6) {
+            return null;
+         } else {
+            int var2;
             try {
-                int n2 = Integer.parseInt(string.substring(1), 16);
-                return TextColor.color(n2);
+               var2 = Integer.parseInt(var1, 16);
+            } catch (NumberFormatException var6) {
+               return null;
             }
-            catch (NumberFormatException numberFormatException) {
-                return null;
+
+            if (var1.length() == 6) {
+               return color(var2);
+            } else {
+               int var3 = (var2 & 3840) >> 8 | (var2 & 3840) >> 4;
+               int var4 = (var2 & 240) >> 4 | var2 & 240;
+               int var5 = (var2 & 15) << 4 | var2 & 15;
+               return color(var3, var4, var5);
             }
-        }
-        return null;
-    }
+         }
+      } else {
+         return null;
+      }
+   }
 
-    @Nullable
-    public static TextColor fromCSSHexString(@NotNull String string) {
-        if (string.startsWith(HEX_PREFIX)) {
-            int n2;
-            String string2 = string.substring(1);
-            if (string2.length() != 3 && string2.length() != 6) {
-                return null;
-            }
-            try {
-                n2 = Integer.parseInt(string2, 16);
-            }
-            catch (NumberFormatException numberFormatException) {
-                return null;
-            }
-            if (string2.length() == 6) {
-                return TextColor.color(n2);
-            }
-            int n3 = (n2 & 0xF00) >> 8 | (n2 & 0xF00) >> 4;
-            int n4 = (n2 & 0xF0) >> 4 | n2 & 0xF0;
-            int n5 = (n2 & 0xF) << 4 | n2 & 0xF;
-            return TextColor.color(n3, n4, n5);
-        }
-        return null;
-    }
+   int value();
 
-    public int value();
+   @NotNull
+   default String asHexString() {
+      StringBuilder var1 = new StringBuilder();
+      var1.append("#");
+      String var2 = Integer.toHexString(this.value());
 
-    @NotNull
-    default public String asHexString() {
-        StringBuilder stringBuilder = new StringBuilder();
-        stringBuilder.append(HEX_PREFIX);
-        String string = Integer.toHexString(this.value());
-        for (int i2 = 0; i2 < 6 - string.length(); ++i2) {
-            stringBuilder.append('0');
-        }
-        stringBuilder.append(string);
-        return stringBuilder.toString().toUpperCase(Locale.ROOT);
-    }
+      for (int var3 = 0; var3 < 6 - var2.length(); var3++) {
+         var1.append('0');
+      }
 
-    @Override
-    default public int red() {
-        return this.value() >> 16 & 0xFF;
-    }
+      var1.append(var2);
+      return var1.toString().toUpperCase(Locale.ROOT);
+   }
 
-    @Override
-    default public int green() {
-        return this.value() >> 8 & 0xFF;
-    }
+   @Override
+   default int red() {
+      return this.value() >> 16 & 0xFF;
+   }
 
-    @Override
-    default public int blue() {
-        return this.value() & 0xFF;
-    }
+   @Override
+   default int green() {
+      return this.value() >> 8 & 0xFF;
+   }
 
-    @NotNull
-    public static TextColor lerp(float f2, @NotNull RGBLike rGBLike, @NotNull RGBLike rGBLike2) {
-        float f3 = Math.min(1.0f, Math.max(0.0f, f2));
-        int n2 = rGBLike.red();
-        int n3 = rGBLike2.red();
-        int n4 = rGBLike.green();
-        int n5 = rGBLike2.green();
-        int n6 = rGBLike.blue();
-        int n7 = rGBLike2.blue();
-        return TextColor.color(Math.round((float)n2 + f3 * (float)(n3 - n2)), Math.round((float)n4 + f3 * (float)(n5 - n4)), Math.round((float)n6 + f3 * (float)(n7 - n6)));
-    }
+   @Override
+   default int blue() {
+      return this.value() & 0xFF;
+   }
 
-    @NotNull
-    public static <C extends TextColor> C nearestColorTo(@NotNull List<C> list, @NotNull TextColor textColor) {
-        Objects.requireNonNull(textColor, "color");
-        float f2 = Float.MAX_VALUE;
-        TextColor textColor2 = (TextColor)list.get(0);
-        int n2 = list.size();
-        for (int i2 = 0; i2 < n2; ++i2) {
-            TextColor textColor3 = (TextColor)list.get(i2);
-            float f3 = TextColorImpl.distance(textColor.asHSV(), textColor3.asHSV());
-            if (f3 < f2) {
-                textColor2 = textColor3;
-                f2 = f3;
-            }
-            if (f3 == 0.0f) break;
-        }
-        return (C)textColor2;
-    }
+   @NotNull
+   static TextColor lerp(float var0, @NotNull RGBLike var1, @NotNull RGBLike var2) {
+      float var3 = Math.min(1.0F, Math.max(0.0F, var0));
+      int var4 = var1.red();
+      int var5 = var2.red();
+      int var6 = var1.green();
+      int var7 = var2.green();
+      int var8 = var1.blue();
+      int var9 = var2.blue();
+      return color(Math.round(var4 + var3 * (var5 - var4)), Math.round(var6 + var3 * (var7 - var6)), Math.round(var8 + var3 * (var9 - var8)));
+   }
 
-    @Override
-    default public void styleApply(Style$Builder style$Builder) {
-        style$Builder.color(this);
-    }
+   @NotNull
+   static <C extends TextColor> C nearestColorTo(@NotNull List<C> var0, @NotNull TextColor var1) {
+      Objects.requireNonNull(var1, "color");
+      float var2 = Float.MAX_VALUE;
+      TextColor var3 = (TextColor)var0.get(0);
+      int var4 = 0;
 
-    @Override
-    default public int compareTo(TextColor textColor) {
-        return Integer.compare(this.value(), textColor.value());
-    }
+      for (int var5 = var0.size(); var4 < var5; var4++) {
+         TextColor var6 = (TextColor)var0.get(var4);
+         float var7 = TextColorImpl.distance(var1.asHSV(), var6.asHSV());
+         if (var7 < var2) {
+            var3 = var6;
+            var2 = var7;
+         }
 
-    @Override
-    @NotNull
-    default public Stream<? extends ExaminableProperty> examinableProperties() {
-        return Stream.of(ExaminableProperty.of("value", this.asHexString()));
-    }
+         if (var7 == 0.0F) {
+            break;
+         }
+      }
+
+      return (C)var3;
+   }
+
+   @Override
+   default void styleApply(Style$Builder var1) {
+      var1.color(this);
+   }
+
+   default int compareTo(TextColor var1) {
+      return Integer.compare(this.value(), var1.value());
+   }
+
+   @NotNull
+   @Override
+   default Stream<? extends ExaminableProperty> examinableProperties() {
+      return Stream.of(ExaminableProperty.of("value", this.asHexString()));
+   }
 }
-

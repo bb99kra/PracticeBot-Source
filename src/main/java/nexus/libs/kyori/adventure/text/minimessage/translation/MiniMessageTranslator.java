@@ -1,10 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.NotNull
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.kyori.adventure.text.minimessage.translation;
 
 import java.text.MessageFormat;
@@ -23,96 +16,99 @@ import nexus.libs.kyori.adventure.text.format.Style;
 import nexus.libs.kyori.adventure.text.minimessage.MiniMessage;
 import nexus.libs.kyori.adventure.text.minimessage.tag.Tag;
 import nexus.libs.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
-import nexus.libs.kyori.adventure.text.minimessage.translation.ArgumentTag;
-import nexus.libs.kyori.adventure.text.minimessage.translation.LocalePointered;
-import nexus.libs.kyori.adventure.text.minimessage.translation.MiniMessageTranslatorArgument;
-import nexus.libs.kyori.adventure.text.minimessage.translation.MiniMessageTranslatorTarget;
+import nexus.libs.kyori.adventure.text.minimessage.tag.resolver.TagResolver$Builder;
 import nexus.libs.kyori.adventure.translation.Translator;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-public abstract class MiniMessageTranslator
-implements Translator {
-    private final MiniMessage miniMessage;
+public abstract class MiniMessageTranslator implements Translator {
+   private final MiniMessage miniMessage;
 
-    public MiniMessageTranslator() {
-        this(MiniMessage.miniMessage());
-    }
+   public MiniMessageTranslator() {
+      this(MiniMessage.miniMessage());
+   }
 
-    public MiniMessageTranslator(@NotNull MiniMessage miniMessage) {
-        this.miniMessage = Objects.requireNonNull(miniMessage, "miniMessage");
-    }
+   public MiniMessageTranslator(@NotNull MiniMessage var1) {
+      this.miniMessage = Objects.requireNonNull(var1, "miniMessage");
+   }
 
-    @Nullable
-    protected abstract String getMiniMessageString(@NotNull String var1, @NotNull Locale var2);
+   @Nullable
+   protected abstract String getMiniMessageString(@NotNull String var1, @NotNull Locale var2);
 
-    @Override
-    @Nullable
-    public final MessageFormat translate(@NotNull String string, @NotNull Locale locale) {
-        return null;
-    }
+   @Nullable
+   @Override
+   public final MessageFormat translate(@NotNull String var1, @NotNull Locale var2) {
+      return null;
+   }
 
-    @Override
-    @Nullable
-    public final Component translate(@NotNull TranslatableComponent translatableComponent, @NotNull Locale locale) {
-        Object object;
-        Component component;
-        String string = this.getMiniMessageString(translatableComponent.key(), locale);
-        if (string == null) {
-            return null;
-        }
-        Pointered pointered = new LocalePointered(locale);
-        List<TranslationArgument> list = translatableComponent.arguments();
-        if (list.isEmpty()) {
-            component = this.miniMessage.deserialize(string, pointered);
-        } else {
-            object = TagResolver.builder();
-            ArrayList<Tag> arrayList = new ArrayList<Tag>(list.size());
-            boolean bl2 = false;
-            for (TranslationArgument translationArgument : list) {
-                Object object2 = translationArgument.value();
-                if (object2 instanceof VirtualComponent) {
-                    VirtualComponentRenderer<?> virtualComponentRenderer = ((VirtualComponent)object2).renderer();
-                    if (virtualComponentRenderer instanceof MiniMessageTranslatorTarget) {
-                        if (bl2) {
-                            throw new IllegalArgumentException("Multiple Argument.target() translation arguments have been set!");
-                        }
-                        pointered = ((MiniMessageTranslatorTarget)virtualComponentRenderer).pointered();
-                        bl2 = true;
+   @Nullable
+   @Override
+   public final Component translate(@NotNull TranslatableComponent var1, @NotNull Locale var2) {
+      String var3 = this.getMiniMessageString(var1.key(), var2);
+      if (var3 == null) {
+         return null;
+      } else {
+         Object var5 = new LocalePointered(var2);
+         List var6 = var1.arguments();
+         Component var4;
+         if (var6.isEmpty()) {
+            var4 = this.miniMessage.deserialize(var3, (Pointered)var5);
+         } else {
+            TagResolver$Builder var7 = TagResolver.builder();
+            ArrayList var8 = new ArrayList(var6.size());
+            boolean var9 = false;
+
+            for (TranslationArgument var11 : var6) {
+               Object var12 = var11.value();
+               if (var12 instanceof VirtualComponent) {
+                  VirtualComponentRenderer var13 = ((VirtualComponent)var12).renderer();
+                  if (var13 instanceof MiniMessageTranslatorTarget) {
+                     if (var9) {
+                        throw new IllegalArgumentException("Multiple Argument.target() translation arguments have been set!");
+                     }
+
+                     var5 = ((MiniMessageTranslatorTarget)var13).pointered();
+                     var9 = true;
+                     continue;
+                  }
+
+                  if (var13 instanceof MiniMessageTranslatorArgument) {
+                     MiniMessageTranslatorArgument var14 = (MiniMessageTranslatorArgument)var13;
+                     Object var15 = var14.data();
+                     if (var15 instanceof TranslationArgumentLike) {
+                        Tag var18 = Tag.selfClosingInserting((TranslationArgumentLike)var15);
+                        var7.tag(var14.name(), var18);
+                        var8.add(var18);
                         continue;
-                    }
-                    if (virtualComponentRenderer instanceof MiniMessageTranslatorArgument) {
-                        Tag tag;
-                        MiniMessageTranslatorArgument miniMessageTranslatorArgument = (MiniMessageTranslatorArgument)virtualComponentRenderer;
-                        Object t2 = miniMessageTranslatorArgument.data();
-                        if (t2 instanceof TranslationArgumentLike) {
-                            tag = Tag.selfClosingInserting((TranslationArgumentLike)t2);
-                            object.tag(miniMessageTranslatorArgument.name(), tag);
-                            arrayList.add(tag);
-                            continue;
-                        }
-                        if (t2 instanceof Tag) {
-                            tag = (Tag)t2;
-                            object.tag(miniMessageTranslatorArgument.name(), tag);
-                            arrayList.add(tag);
-                            continue;
-                        }
-                        if (t2 instanceof TagResolver) {
-                            object.resolvers((TagResolver)t2);
-                        } else {
-                            throw new IllegalArgumentException("Unknown translator argument type: " + t2.getClass());
-                        }
-                    }
-                }
-                arrayList.add(Tag.selfClosingInserting(translationArgument));
-            }
-            component = this.miniMessage.deserialize(string, pointered, (TagResolver)new ArgumentTag(arrayList, object.build()));
-        }
-        object = translatableComponent.style();
-        if (!object.isEmpty()) {
-            component = component.applyFallbackStyle((Style)object);
-        }
-        return component.append(translatableComponent.children());
-    }
-}
+                     }
 
+                     if (var15 instanceof Tag) {
+                        Tag var16 = (Tag)var15;
+                        var7.tag(var14.name(), var16);
+                        var8.add(var16);
+                        continue;
+                     }
+
+                     if (!(var15 instanceof TagResolver)) {
+                        throw new IllegalArgumentException("Unknown translator argument type: " + var15.getClass());
+                     }
+
+                     var7.resolvers((TagResolver)var15);
+                  }
+               }
+
+               var8.add(Tag.selfClosingInserting(var11));
+            }
+
+            var4 = this.miniMessage.deserialize(var3, (Pointered)var5, new ArgumentTag(var8, var7.build()));
+         }
+
+         Style var17 = var1.style();
+         if (!var17.isEmpty()) {
+            var4 = var4.applyFallbackStyle(var17);
+         }
+
+         return var4.append(var1.children());
+      }
+   }
+}

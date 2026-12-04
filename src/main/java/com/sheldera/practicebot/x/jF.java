@@ -1,10 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.entity.Entity
- *  org.bukkit.entity.Player
- */
 package com.sheldera.practicebot.x;
 
 import com.sheldera.nexusnpc.api.NexusCoreAPI;
@@ -12,70 +5,67 @@ import com.sheldera.nexusnpc.api.expr.CompiledExpression;
 import com.sheldera.nexusnpc.api.expr.ExpressionEngine$ExpressionCompileException;
 import com.sheldera.nexusnpc.api.expr.ExpressionScope;
 import com.sheldera.nexusnpc.api.persistence.Persist;
-import com.sheldera.practicebot.x.jO;
-import com.sheldera.practicebot.x.jQ;
-import com.sheldera.practicebot.x.jj;
-import com.sheldera.practicebot.x.kZ;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 
-public class jF
-extends jO {
-    @Persist
-    String condition;
-    private CompiledExpression aAM;
+public class jF extends jO {
+   @Persist
+   String condition;
+   private CompiledExpression aAM;
 
-    public jF() {
-    }
+   public jF() {
+   }
 
-    public jF(String string) {
-        this.condition = string;
-    }
+   public jF(String var1) {
+      this.condition = var1;
+   }
 
-    private void rr() {
-        try {
-            this.aAM = NexusCoreAPI.ig().i1(this.condition);
-        }
-        catch (ExpressionEngine$ExpressionCompileException expressionEngine$ExpressionCompileException) {
-            expressionEngine$ExpressionCompileException.printStackTrace();
-        }
-    }
+   private void rr() {
+      try {
+         this.aAM = NexusCoreAPI.ig().i1(this.condition);
+      } catch (ExpressionEngine$ExpressionCompileException var2) {
+         var2.printStackTrace();
+      }
+   }
 
-    @Override
-    public String qF() {
-        return this.condition;
-    }
+   @Override
+   public String qF() {
+      return this.condition;
+   }
 
-    @Override
-    public int a(Entity entity, kZ kZ2) {
-        return -1;
-    }
+   @Override
+   public int a(Entity var1, kZ var2) {
+      return -1;
+   }
 
-    @Override
-    public jQ a(jj jj2, Entity entity, kZ kZ2, int n2) {
-        if (this.condition == null) {
-            return jQ.rA();
-        }
-        if (this.aAM == null) {
+   @Override
+   public jQ a(jj var1, Entity var2, kZ var3, int var4) {
+      if (this.condition == null) {
+         return jQ.rA();
+      } else {
+         if (this.aAM == null) {
             this.rr();
-        }
-        return jQ.a(() -> this.aAM.b(ExpressionScope.p(entity instanceof Player ? (Player)entity : null)), () -> {}, () -> {});
-    }
+         }
 
-    public void bB(String string) {
-        this.condition = NexusCoreAPI.ig().j0(string);
-        this.aAM = null;
-    }
+         return jQ.a(() -> this.aAM.b(ExpressionScope.p(var2 instanceof Player ? (Player)var2 : null)), () -> {}, () -> {});
+      }
+   }
 
-    @Override
-    public jQ b(jj jj2, Entity entity, kZ kZ2, int n2) {
-        if (this.condition == null) {
-            return jQ.rA();
-        }
-        if (this.aAM == null) {
+   public void bB(String var1) {
+      this.condition = NexusCoreAPI.ig().j0(var1);
+      this.aAM = null;
+   }
+
+   @Override
+   public jQ b(jj var1, Entity var2, kZ var3, int var4) {
+      if (this.condition == null) {
+         return jQ.rA();
+      } else {
+         if (this.aAM == null) {
             this.rr();
-        }
-        return jQ.a(() -> this.aAM.b(ExpressionScope.p(entity instanceof Player ? (Player)entity : null)), () -> {}, () -> {});
-    }
+         }
+
+         return jQ.a(() -> this.aAM.b(ExpressionScope.p(var2 instanceof Player ? (Player)var2 : null)), () -> {}, () -> {});
+      }
+   }
 }
-

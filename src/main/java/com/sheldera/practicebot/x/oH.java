@@ -1,49 +1,20 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.util.Vector
- */
 package com.sheldera.practicebot.x;
 
-import com.sheldera.practicebot.x.oE;
-import java.lang.invoke.MethodHandle;
-import java.lang.runtime.ObjectMethods;
 import org.bukkit.util.Vector;
 
-final class oH
-extends Record {
-    private final Vector cyD;
-    private final double cyE;
+record oH(Vector cyD, double cyE) {
+   oH(Vector cyD, double cyE) {
+      cyD = cyD.clone().setY(0.0).normalize();
+      cyE = oE.d(cyE, 0.8, 2.25);
+      this.cyD = cyD;
+      this.cyE = cyE;
+   }
 
-    oH(Vector vector, double d2) {
-        vector = vector.clone().setY(0.0).normalize();
-        d2 = oE.d(d2, 0.8, 2.25);
-        this.cyD = vector;
-        this.cyE = d2;
-    }
+   public Vector Dp() {
+      return this.cyD.clone();
+   }
 
-    public Vector Dp() {
-        return this.cyD.clone();
-    }
-
-    @Override
-    public final String toString() {
-        return ObjectMethods.bootstrap("toString", new MethodHandle[]{oH.class, "lane;leadBlocks", "cyD", "cyE"}, this);
-    }
-
-    @Override
-    public final int hashCode() {
-        return (int)ObjectMethods.bootstrap("hashCode", new MethodHandle[]{oH.class, "lane;leadBlocks", "cyD", "cyE"}, this);
-    }
-
-    @Override
-    public final boolean equals(Object object) {
-        return (boolean)ObjectMethods.bootstrap("equals", new MethodHandle[]{oH.class, "lane;leadBlocks", "cyD", "cyE"}, this, object);
-    }
-
-    public double Dq() {
-        return this.cyE;
-    }
+   public double Dq() {
+      return this.cyE;
+   }
 }
-

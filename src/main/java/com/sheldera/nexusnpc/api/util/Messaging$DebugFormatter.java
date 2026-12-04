@@ -1,9 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.nexusnpc.api.util;
 
-import com.sheldera.practicebot.x.nL;
 import java.io.PrintWriter;
 import java.io.StringWriter;
 import java.text.SimpleDateFormat;
@@ -11,34 +7,25 @@ import java.util.Locale;
 import java.util.logging.Formatter;
 import java.util.logging.LogRecord;
 
-class Messaging$DebugFormatter
-extends Formatter {
-    private final SimpleDateFormat aKX = new SimpleDateFormat(aKY);
-    private static final /* synthetic */ String aKY;
-    private static final /* synthetic */ String aKZ;
-    private static final /* synthetic */ String aLa;
+class Messaging$DebugFormatter extends Formatter {
+   private final SimpleDateFormat aKX;
 
-    Messaging$DebugFormatter() {
-    }
+   Messaging$DebugFormatter() {
+      this.aKX = new SimpleDateFormat(aKY);
+   }
 
-    @Override
-    public String format(LogRecord logRecord) {
-        Throwable throwable = logRecord.getThrown();
-        String string = this.aKX.format(logRecord.getMillis());
-        string = string + aKZ + logRecord.getLevel().getName().toUpperCase(Locale.ROOT) + aLa;
-        string = string + logRecord.getMessage() + '\n';
-        if (throwable != null) {
-            StringWriter stringWriter = new StringWriter();
-            throwable.printStackTrace(new PrintWriter(stringWriter));
-            return string + stringWriter;
-        }
-        return string;
-    }
-
-    static {
-        aKY = nL.h("bEsvY0ffh9zufSotxq1WR2JpGyE=", -1547260059);
-        aKZ = nL.h("1g==", 1388486826);
-        aLa = nL.h("m4M=", 1295168778);
-    }
+   @Override
+   public String format(LogRecord var1) {
+      Throwable var2 = var1.getThrown();
+      String var3 = this.aKX.format(var1.getMillis());
+      var3 = var3 + aKZ + var1.getLevel().getName().toUpperCase(Locale.ROOT) + aLa;
+      var3 = var3 + var1.getMessage() + '\n';
+      if (var2 != null) {
+         StringWriter var4 = new StringWriter();
+         var2.printStackTrace(new PrintWriter(var4));
+         return var3 + var4;
+      } else {
+         return var3;
+      }
+   }
 }
-

@@ -1,15 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.Bukkit
- *  org.bukkit.Location
- *  org.bukkit.entity.Entity
- *  org.bukkit.entity.EntityType
- *  org.bukkit.entity.Player
- *  org.bukkit.event.Listener
- *  org.bukkit.plugin.Plugin
- */
 package com.sheldera.practicebot.npc.nexus;
 
 import com.sheldera.nexusnpc.api.NexusCoreAPI;
@@ -24,13 +12,6 @@ import com.sheldera.nexusnpc.core.trait.RotationTrait;
 import com.sheldera.nexusnpc.core.trait.ScoreboardTrait;
 import com.sheldera.nexusnpc.core.trait.SkinTrait;
 import com.sheldera.practicebot.PracticeBotPlugin;
-import com.sheldera.practicebot.npc.nexus.MojangSkinResolver;
-import com.sheldera.practicebot.npc.nexus.NexusBotTrait;
-import com.sheldera.practicebot.npc.nexus.NexusFollowTrait;
-import com.sheldera.practicebot.npc.nexus.NexusLookClose;
-import com.sheldera.practicebot.npc.nexus.NexusNavigator;
-import com.sheldera.practicebot.npc.nexus.NexusNpcEventBridge;
-import com.sheldera.practicebot.npc.nexus.NexusSkinTrait;
 import com.sheldera.practicebot.x.lc;
 import com.sheldera.practicebot.x.nM;
 import com.sheldera.practicebot.x.ub;
@@ -53,303 +34,291 @@ import org.bukkit.Location;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Player;
-import org.bukkit.event.Listener;
-import org.bukkit.plugin.Plugin;
 
-public final class NexusNpcBackend
-implements uh {
-    private static volatile NexusNpcBackend instance;
-    private final ConcurrentHashMap<UUID, ud> wrappers = new ConcurrentHashMap();
-    private final MojangSkinResolver skinResolver = new MojangSkinResolver();
+public final class NexusNpcBackend implements uh {
+   private static volatile NexusNpcBackend instance;
+   private final ConcurrentHashMap<UUID, ud> wrappers = new ConcurrentHashMap<>();
+   private final MojangSkinResolver skinResolver = new MojangSkinResolver();
 
-    public NexusNpcBackend() {
-        instance = this;
-    }
+   public NexusNpcBackend() {
+      instance = this;
+   }
 
-    static NexusNpcBackend instance() {
-        NexusNpcBackend nexusNpcBackend = instance;
-        if (nexusNpcBackend == null) {
-            throw new IllegalStateException("Nexus backend has not been created");
-        }
-        return nexusNpcBackend;
-    }
+   static NexusNpcBackend instance() {
+      NexusNpcBackend var0 = instance;
+      if (var0 == null) {
+         throw new IllegalStateException("Nexus backend has not been created");
+      } else {
+         return var0;
+      }
+   }
 
-    @Override
-    public String id() {
-        return "embedded";
-    }
+   @Override
+   public String id() {
+      return "embedded";
+   }
 
-    @Override
-    public String pluginName() {
-        return "Embedded NPC Engine";
-    }
+   @Override
+   public String pluginName() {
+      return "Embedded NPC Engine";
+   }
 
-    @Override
-    public boolean isReady() {
-        return NexusCoreAPI.ir();
-    }
+   @Override
+   public boolean isReady() {
+      return NexusCoreAPI.ir();
+   }
 
-    @Override
-    public void initialize(PracticeBotPlugin practiceBotPlugin) {
-        block2: {
-            try {
-                NexusCoreAPI.iq().b(TraitInfo.x(NexusBotTrait.class).x0("practicebot"));
-            }
-            catch (IllegalArgumentException illegalArgumentException) {
-                String string = illegalArgumentException.getMessage();
-                if (string != null && string.toLowerCase().contains("already")) break block2;
-                throw illegalArgumentException;
-            }
-        }
-        Bukkit.getPluginManager().registerEvents((Listener)new NexusNpcEventBridge(practiceBotPlugin, this), (Plugin)practiceBotPlugin);
-    }
+   @Override
+   public void initialize(PracticeBotPlugin var1) {
+      try {
+         NexusCoreAPI.iq().b(TraitInfo.x(NexusBotTrait.class).x0("practicebot"));
+      } catch (IllegalArgumentException var4) {
+         String var3 = var4.getMessage();
+         if (var3 == null || !var3.toLowerCase().contains("already")) {
+            throw var4;
+         }
+      }
 
-    @Override
-    public List<ud> allNpcs() {
-        ArrayList<ud> arrayList = new ArrayList<ud>();
-        for (NPC nPC : NexusCoreAPI.il()) {
-            arrayList.add(this.wrap(nPC));
-        }
-        return arrayList;
-    }
+      Bukkit.getPluginManager().registerEvents(new NexusNpcEventBridge(var1, this), var1);
+   }
 
-    @Override
-    public ud createNpc(EntityType entityType, String string) {
-        return this.wrap(NexusCoreAPI.il().a(entityType, string));
-    }
+   @Override
+   public List<ud> allNpcs() {
+      ArrayList var1 = new ArrayList();
 
-    @Override
-    public ud createNpc(EntityType entityType, UUID uUID, int n2, String string) {
-        return this.wrap(NexusCoreAPI.il().a(entityType, uUID, n2, string));
-    }
+      for (NPC var3 : NexusCoreAPI.il()) {
+         var1.add(this.wrap(var3));
+      }
 
-    @Override
-    public ud getById(int n2) {
-        return this.wrapNullable(NexusCoreAPI.il().N(n2));
-    }
+      return var1;
+   }
 
-    @Override
-    public ud getByUniqueId(UUID uUID) {
-        return this.wrapNullable(NexusCoreAPI.il().h(uUID));
-    }
+   @Override
+   public ud createNpc(EntityType var1, String var2) {
+      return this.wrap(NexusCoreAPI.il().a(var1, var2));
+   }
 
-    @Override
-    public ud getByEntity(Entity entity) {
-        return this.wrapNullable(NexusCoreAPI.il().e(entity));
-    }
+   @Override
+   public ud createNpc(EntityType var1, UUID var2, int var3, String var4) {
+      return this.wrap(NexusCoreAPI.il().a(var1, var2, var3, var4));
+   }
 
-    @Override
-    public boolean isNpc(Entity entity) {
-        return entity != null && NexusCoreAPI.il().f(entity);
-    }
+   @Override
+   public ud getById(int var1) {
+      return this.wrapNullable(NexusCoreAPI.il().N(var1));
+   }
 
-    @Override
-    public void deregister(ud ud2) {
-        NPC nPC = this.handle(ud2);
-        NexusCoreAPI.il().aj(nPC);
-        this.wrappers.remove(nPC.iE(), ud2);
-    }
+   @Override
+   public ud getByUniqueId(UUID var1) {
+      return this.wrapNullable(NexusCoreAPI.il().h(var1));
+   }
 
-    @Override
-    public ud wrap(Object object) {
-        NPC nPC = (NPC)object;
-        return this.wrappers.compute(nPC.iE(), (uUID, ud2) -> ud2 != null && ud2.NV() == nPC ? ud2 : new ud(this, nPC));
-    }
+   @Override
+   public ud getByEntity(Entity var1) {
+      return this.wrapNullable(NexusCoreAPI.il().e(var1));
+   }
 
-    private ud wrapNullable(Object object) {
-        return object == null ? null : this.wrap(object);
-    }
+   @Override
+   public boolean isNpc(Entity var1) {
+      return var1 != null && NexusCoreAPI.il().f(var1);
+   }
 
-    private NPC handle(ud ud2) {
-        return (NPC)ud2.NV();
-    }
+   @Override
+   public void deregister(ud var1) {
+      NPC var2 = this.handle(var1);
+      NexusCoreAPI.il().aj(var2);
+      this.wrappers.remove(var2.iE(), var1);
+   }
 
-    @Override
-    public Entity getEntity(ud ud2) {
-        return this.handle(ud2).jw();
-    }
+   @Override
+   public ud wrap(Object var1) {
+      NPC var2 = (NPC)var1;
+      return this.wrappers.compute(var2.iE(), (var2x, var3) -> (ud)(var3 != null && var3.NV() == var2 ? var3 : new ud(this, var2)));
+   }
 
-    @Override
-    public int getId(ud ud2) {
-        return this.handle(ud2).mY();
-    }
+   private ud wrapNullable(Object var1) {
+      return var1 == null ? null : this.wrap(var1);
+   }
 
-    @Override
-    public String getName(ud ud2) {
-        return this.handle(ud2).jx();
-    }
+   private NPC handle(ud var1) {
+      return (NPC)var1.NV();
+   }
 
-    @Override
-    public void setName(ud ud2, String string) {
-        this.handle(ud2).s0(string);
-    }
+   @Override
+   public Entity getEntity(ud var1) {
+      return this.handle(var1).jw();
+   }
 
-    @Override
-    public UUID getUniqueId(ud ud2) {
-        return this.handle(ud2).iE();
-    }
+   @Override
+   public int getId(ud var1) {
+      return this.handle(var1).mY();
+   }
 
-    @Override
-    public Location getStoredLocation(ud ud2) {
-        return this.handle(ud2).nr();
-    }
+   @Override
+   public String getName(ud var1) {
+      return this.handle(var1).jx();
+   }
 
-    @Override
-    public boolean isSpawned(ud ud2) {
-        return this.handle(ud2).nv();
-    }
+   @Override
+   public void setName(ud var1, String var2) {
+      this.handle(var1).s0(var2);
+   }
 
-    @Override
-    public boolean spawn(ud ud2, Location location, up up2, Consumer<Entity> consumer) {
-        return this.handle(ud2).a(location, SpawnReason.PLUGIN, consumer);
-    }
+   @Override
+   public UUID getUniqueId(ud var1) {
+      return this.handle(var1).iE();
+   }
 
-    @Override
-    public void despawn(ud ud2) {
-        this.handle(ud2).np();
-    }
+   @Override
+   public Location getStoredLocation(ud var1) {
+      return this.handle(var1).nr();
+   }
 
-    @Override
-    public void setProtected(ud ud2, boolean bl2) {
-        this.handle(ud2).ac(bl2);
-    }
+   @Override
+   public boolean isSpawned(ud var1) {
+      return this.handle(var1).nv();
+   }
 
-    @Override
-    public void useExternalNameplate(ud ud2) {
-        this.handle(ud2).p(ScoreboardTrait.class);
-    }
+   @Override
+   public boolean spawn(ud var1, Location var2, up var3, Consumer<Entity> var4) {
+      return this.handle(var1).a(var2, SpawnReason.PLUGIN, var4);
+   }
 
-    @Override
-    public void resetProviderRotation(ud ud2) {
-        NPC nPC = this.handle(ud2);
-        Navigator navigator = nPC.jn();
-        if (navigator.iH()) {
-            navigator.q(false);
-        }
-        navigator.cancelNavigation();
-        RotationTrait rotationTrait = nPC.n(RotationTrait.class);
-        Entity entity = nPC.jw();
-        if (rotationTrait == null || entity == null) {
-            return;
-        }
-        rotationTrait.clearPacketSessions();
-        rotationTrait.getPhysicalSession().clear();
-    }
+   @Override
+   public void despawn(ud var1) {
+      this.handle(var1).np();
+   }
 
-    @Override
-    public void applyPlayerRotation(Player player, float f2, float f3) {
-        player.setRotation(f2, f3);
-        lc.setHeadAndBodyYaw((Entity)player, f2);
-    }
+   @Override
+   public void setProtected(ud var1, boolean var2) {
+      this.handle(var1).ac(var2);
+   }
 
-    @Override
-    public uf navigator(ud ud2) {
-        return new NexusNavigator(this.handle(ud2));
-    }
+   @Override
+   public void useExternalNameplate(ud var1) {
+      this.handle(var1).p(ScoreboardTrait.class);
+   }
 
-    @Override
-    public boolean hasTrait(ud ud2, Class<?> clazz) {
-        if (clazz == nM.class) {
-            return this.handle(ud2).o(NexusBotTrait.class);
-        }
-        if (clazz == ub.class) {
-            return this.handle(ud2).o(FollowTrait.class);
-        }
-        if (clazz == uc.class) {
-            return this.handle(ud2).o(LookClose.class);
-        }
-        if (clazz == uo.class) {
-            return this.handle(ud2).o(SkinTrait.class);
-        }
-        return false;
-    }
+   @Override
+   public void resetProviderRotation(ud var1) {
+      NPC var2 = this.handle(var1);
+      Navigator var3 = var2.jn();
+      if (var3.iH()) {
+         var3.q(false);
+      }
 
-    @Override
-    public <T> T getTrait(ud ud2, Class<T> clazz, boolean bl2) {
-        Object object;
-        if (clazz == nM.class) {
-            NexusBotTrait nexusBotTrait = bl2 ? this.handle(ud2).l(NexusBotTrait.class) : this.handle(ud2).n(NexusBotTrait.class);
-            object = nexusBotTrait == null ? null : nexusBotTrait.state();
-        } else if (clazz == ub.class) {
-            FollowTrait followTrait = bl2 ? this.handle(ud2).l(FollowTrait.class) : this.handle(ud2).n(FollowTrait.class);
-            object = followTrait == null ? null : new NexusFollowTrait(followTrait, this.handle(ud2).jn());
-        } else if (clazz == uc.class) {
-            LookClose lookClose = bl2 ? this.handle(ud2).l(LookClose.class) : this.handle(ud2).n(LookClose.class);
-            object = lookClose == null ? null : new NexusLookClose(lookClose);
-        } else if (clazz == uo.class) {
-            SkinTrait skinTrait = bl2 ? this.handle(ud2).l(SkinTrait.class) : this.handle(ud2).n(SkinTrait.class);
-            object = skinTrait == null ? null : new NexusSkinTrait(skinTrait);
-        } else {
-            object = null;
-        }
-        return clazz.cast(object);
-    }
+      var3.cancelNavigation();
+      RotationTrait var4 = var2.n(RotationTrait.class);
+      Entity var5 = var2.jw();
+      if (var4 != null && var5 != null) {
+         var4.clearPacketSessions();
+         var4.getPhysicalSession().clear();
+      }
+   }
 
-    @Override
-    public Object dataGet(ud ud2, Object object) {
-        if (object == ue.PLAYER_FOOD_TICK) {
-            return this.handle(ud2).mU().a(NPC$Metadata.PLAYER_FOOD_TICK);
-        }
-        return this.handle(ud2).mU().l1(this.resolveMetadata(object));
-    }
+   @Override
+   public void applyPlayerRotation(Player var1, float var2, float var3) {
+      var1.setRotation(var2, var3);
+      lc.setHeadAndBodyYaw(var1, var2);
+   }
 
-    @Override
-    public boolean dataHas(ud ud2, Object object) {
-        if (object == ue.PLAYER_FOOD_TICK) {
-            return this.handle(ud2).mU().b(NPC$Metadata.PLAYER_FOOD_TICK);
-        }
-        return this.handle(ud2).mU().has(this.resolveMetadata(object));
-    }
+   @Override
+   public uf navigator(ud var1) {
+      return new NexusNavigator(this.handle(var1));
+   }
 
-    @Override
-    public void dataSet(ud ud2, Object object, Object object2, boolean bl2) {
-        if (object == ue.PLAYER_FOOD_TICK) {
-            if (bl2) {
-                this.handle(ud2).mU().c(NPC$Metadata.PLAYER_FOOD_TICK, object2);
-            } else {
-                this.handle(ud2).mU().b(NPC$Metadata.PLAYER_FOOD_TICK, object2);
-            }
-            return;
-        }
-        String string = this.resolveMetadata(object);
-        if (bl2) {
-            this.handle(ud2).mU().f(string, object2);
-        } else {
-            this.handle(ud2).mU().a(string, object2);
-        }
-    }
+   @Override
+   public boolean hasTrait(ud var1, Class<?> var2) {
+      if (var2 == nM.class) {
+         return this.handle(var1).o(NexusBotTrait.class);
+      } else if (var2 == ub.class) {
+         return this.handle(var1).o(FollowTrait.class);
+      } else if (var2 == uc.class) {
+         return this.handle(var1).o(LookClose.class);
+      } else {
+         return var2 == uo.class ? this.handle(var1).o(SkinTrait.class) : false;
+      }
+   }
 
-    @Override
-    public void dataRemove(ud ud2, Object object) {
-        if (object == ue.PLAYER_FOOD_TICK) {
-            this.handle(ud2).mU().c(NPC$Metadata.PLAYER_FOOD_TICK);
-            return;
-        }
-        this.handle(ud2).mU().n0(this.resolveMetadata(object));
-    }
+   @Override
+   public <T> T getTrait(ud var1, Class<T> var2, boolean var3) {
+      Object var4;
+      if (var2 == nM.class) {
+         NexusBotTrait var5 = var3 ? this.handle(var1).l(NexusBotTrait.class) : this.handle(var1).n(NexusBotTrait.class);
+         var4 = var5 == null ? null : var5.state();
+      } else if (var2 == ub.class) {
+         FollowTrait var6 = var3 ? this.handle(var1).l(FollowTrait.class) : this.handle(var1).n(FollowTrait.class);
+         var4 = var6 == null ? null : new NexusFollowTrait(var6, this.handle(var1).jn());
+      } else if (var2 == uc.class) {
+         LookClose var7 = var3 ? this.handle(var1).l(LookClose.class) : this.handle(var1).n(LookClose.class);
+         var4 = var7 == null ? null : new NexusLookClose(var7);
+      } else if (var2 == uo.class) {
+         SkinTrait var8 = var3 ? this.handle(var1).l(SkinTrait.class) : this.handle(var1).n(SkinTrait.class);
+         var4 = var8 == null ? null : new NexusSkinTrait(var8);
+      } else {
+         var4 = null;
+      }
 
-    private String resolveMetadata(Object object) {
-        if (!(object instanceof ue)) {
-            return String.valueOf(object);
-        }
-        ue ue2 = (ue)((Object)object);
-        return switch (ue2) {
-            default -> throw new MatchException(null, null);
-            case ue.COLLIDABLE -> NPC$Metadata.COLLIDABLE.getKey();
-            case ue.FLUID_PUSHABLE -> NPC$Metadata.FLUID_PUSHABLE.getKey();
-            case ue.FORCE_PACKET_UPDATE -> NPC$Metadata.FORCE_PACKET_UPDATE.getKey();
-            case ue.KNOCKBACK -> NPC$Metadata.KNOCKBACK.getKey();
-            case ue.PLAYER_FOOD_TICK -> NPC$Metadata.PLAYER_FOOD_TICK.getKey();
-            case ue.REMOVE_FROM_PLAYERLIST -> NPC$Metadata.REMOVE_FROM_PLAYERLIST.getKey();
-            case ue.REMOVE_FROM_TABLIST -> NPC$Metadata.REMOVE_FROM_TABLIST.getKey();
-            case ue.SHOULD_SAVE -> NPC$Metadata.SHOULD_SAVE.getKey();
-            case ue.SWIM -> NPC$Metadata.SWIM.getKey();
-        };
-    }
+      return (T)var2.cast(var4);
+   }
 
-    @Override
-    public CompletableFuture<un> fetchSkin(String string) {
-        return this.skinResolver.resolve(string);
-    }
+   @Override
+   public Object dataGet(ud var1, Object var2) {
+      return var2 == ue.PLAYER_FOOD_TICK ? this.handle(var1).mU().a(NPC$Metadata.PLAYER_FOOD_TICK) : this.handle(var1).mU().l1(this.resolveMetadata(var2));
+   }
+
+   @Override
+   public boolean dataHas(ud var1, Object var2) {
+      return var2 == ue.PLAYER_FOOD_TICK ? this.handle(var1).mU().b(NPC$Metadata.PLAYER_FOOD_TICK) : this.handle(var1).mU().has(this.resolveMetadata(var2));
+   }
+
+   @Override
+   public void dataSet(ud var1, Object var2, Object var3, boolean var4) {
+      if (var2 == ue.PLAYER_FOOD_TICK) {
+         if (var4) {
+            this.handle(var1).mU().c(NPC$Metadata.PLAYER_FOOD_TICK, var3);
+         } else {
+            this.handle(var1).mU().b(NPC$Metadata.PLAYER_FOOD_TICK, var3);
+         }
+      } else {
+         String var5 = this.resolveMetadata(var2);
+         if (var4) {
+            this.handle(var1).mU().f(var5, var3);
+         } else {
+            this.handle(var1).mU().a(var5, var3);
+         }
+      }
+   }
+
+   @Override
+   public void dataRemove(ud var1, Object var2) {
+      if (var2 == ue.PLAYER_FOOD_TICK) {
+         this.handle(var1).mU().c(NPC$Metadata.PLAYER_FOOD_TICK);
+      } else {
+         this.handle(var1).mU().n0(this.resolveMetadata(var2));
+      }
+   }
+
+   private String resolveMetadata(Object var1) {
+      if (var1 instanceof ue var2) {
+         return switch (var2) {
+            case COLLIDABLE -> NPC$Metadata.COLLIDABLE.getKey();
+            case FLUID_PUSHABLE -> NPC$Metadata.FLUID_PUSHABLE.getKey();
+            case FORCE_PACKET_UPDATE -> NPC$Metadata.FORCE_PACKET_UPDATE.getKey();
+            case KNOCKBACK -> NPC$Metadata.KNOCKBACK.getKey();
+            case PLAYER_FOOD_TICK -> NPC$Metadata.PLAYER_FOOD_TICK.getKey();
+            case REMOVE_FROM_PLAYERLIST -> NPC$Metadata.REMOVE_FROM_PLAYERLIST.getKey();
+            case REMOVE_FROM_TABLIST -> NPC$Metadata.REMOVE_FROM_TABLIST.getKey();
+            case SHOULD_SAVE -> NPC$Metadata.SHOULD_SAVE.getKey();
+            case SWIM -> NPC$Metadata.SWIM.getKey();
+         };
+      } else {
+         return String.valueOf(var1);
+      }
+   }
+
+   @Override
+   public CompletableFuture<un> fetchSkin(String var1) {
+      return this.skinResolver.resolve(var1);
+   }
 }
-

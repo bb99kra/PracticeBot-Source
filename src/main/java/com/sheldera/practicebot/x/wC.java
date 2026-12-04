@@ -1,27 +1,23 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
 
 class wC<V> {
-    V dLr;
-    V dLs;
-    wC<V> dLt;
-    wC<V> dLu;
-    long[] dLv;
-    long[] dLw;
-    long[] dLx;
-    int dLy;
-    int dLz;
+   V dLr;
+   V dLs;
+   wC<V> dLt;
+   wC<V> dLu;
+   long[] dLv;
+   long[] dLw;
+   long[] dLx;
+   int dLy;
+   int dLz;
 
-    wC(int n2, long[] lArray, V v2, long[] lArray2, V v3, long[] lArray3, int n3) {
-        this.dLv = lArray;
-        this.dLr = v2;
-        this.dLw = lArray2;
-        this.dLs = v3;
-        this.dLx = lArray3;
-        this.dLy = n2;
-        this.dLz = n3;
-    }
+   wC(int var1, long[] var2, V var3, long[] var4, V var5, long[] var6, int var7) {
+      this.dLv = var2;
+      this.dLr = (V)var3;
+      this.dLw = var4;
+      this.dLs = (V)var5;
+      this.dLx = var6;
+      this.dLy = var1;
+      this.dLz = var7;
+   }
 }
-

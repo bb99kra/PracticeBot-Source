@@ -1,49 +1,40 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.block.Block
- *  org.bukkit.event.Cancellable
- *  org.bukkit.event.HandlerList
- */
 package com.sheldera.nexusnpc.api.event;
 
-import com.sheldera.nexusnpc.api.event.NPCEvent;
 import com.sheldera.nexusnpc.api.npc.NPC;
 import org.bukkit.block.Block;
 import org.bukkit.event.Cancellable;
 import org.bukkit.event.HandlerList;
 
-public class NPCOpenDoorEvent
-extends NPCEvent
-implements Cancellable {
-    private final Block azB;
-    private boolean aqm;
-    private static final HandlerList azC = new HandlerList();
+public class NPCOpenDoorEvent extends NPCEvent implements Cancellable {
+   private final Block azB;
+   private boolean aqm;
+   private static final HandlerList azC = new HandlerList();
 
-    public NPCOpenDoorEvent(NPC nPC, Block block) {
-        super(nPC);
-        this.azB = block;
-    }
+   public NPCOpenDoorEvent(NPC var1, Block var2) {
+      super(var1);
+      this.azB = var2;
+   }
 
-    public Block lv() {
-        return this.azB;
-    }
+   public Block lv() {
+      return this.azB;
+   }
 
-    public HandlerList getHandlers() {
-        return azC;
-    }
+   @Override
+   public HandlerList getHandlers() {
+      return azC;
+   }
 
-    public boolean isCancelled() {
-        return this.aqm;
-    }
+   @Override
+   public boolean isCancelled() {
+      return this.aqm;
+   }
 
-    public void setCancelled(boolean bl2) {
-        this.aqm = bl2;
-    }
+   @Override
+   public void setCancelled(boolean var1) {
+      this.aqm = var1;
+   }
 
-    public static HandlerList getHandlerList() {
-        return azC;
-    }
+   public static HandlerList getHandlerList() {
+      return azC;
+   }
 }
-

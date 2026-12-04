@@ -1,733 +1,781 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
 
-import com.sheldera.practicebot.x.aX;
-import com.sheldera.practicebot.x.aq;
-import com.sheldera.practicebot.x.bR;
 import java.util.function.BiFunction;
 
 public class aY {
-    private static final int hx = 32;
-    private static final int hy = 0;
-    private static final int hz = 0;
-    public static final double hA = 2.0;
-    private Object[] eI;
-    private int eJ = 0;
-    private long[] eK = null;
-    private boolean eL = false;
-    private byte hB = 0;
-    private byte hC = 0;
-    private static int eP = 0;
-    private static int eQ = 0;
+   private static final int hx = 32;
+   private static final int hy = 0;
+   private static final int hz = 0;
+   public static final double hA = 2.0;
+   private Object[] eI;
+   private int eJ = 0;
+   private long[] eK = null;
+   private boolean eL = false;
+   private byte hB = 0;
+   private byte hC = 0;
+   private static int eP = 0;
+   private static int eQ = 0;
 
-    static final int bm(int n2) {
-        return n2;
-    }
+   static final int bm(int var0) {
+      return var0;
+   }
 
-    private aY() {
-    }
+   private aY() {
+   }
 
-    protected aY(aY aY2, bR<?> bR2) {
-        if (aY2.eI != null) {
-            this.eI = bR2.df().a((Object[])aY2.eI);
-        }
-        this.eJ = aY2.eJ;
-        this.eL = aY2.eL;
-        this.hB = aY2.hB;
-        this.hC = aY2.hC;
-        if (aY2.eK != null) {
-            this.eK = bR2.dg().m(aY2.eK);
-        }
-    }
+   protected aY(aY var1, bR<?> var2) {
+      if (var1.eI != null) {
+         this.eI = var2.df().a(var1.eI);
+      }
 
-    static aY cM() {
-        return new aY();
-    }
+      this.eJ = var1.eJ;
+      this.eL = var1.eL;
+      this.hB = var1.hB;
+      this.hC = var1.hC;
+      if (var1.eK != null) {
+         this.eK = var2.dg().m(var1.eK);
+      }
+   }
 
-    private void a(int n2, int n3, int n4, bR<?> bR2) {
-        this.hC = (byte)(n2 + 1);
-        this.hB = (byte)(n3 + 1);
-        this.eJ = 0;
-        this.eL = false;
-        int n5 = this.e(2, n4);
-        this.eK = bR2.dg().v(n5);
-        this.eI = bR2.df().am(2);
-    }
+   static aY cM() {
+      return new aY();
+   }
 
-    static aY b(int n2, int n3, int n4, bR<?> bR2) {
-        aY aY2 = bR2.de().get();
-        aY2.a(n3, n4, n2, bR2);
-        return aY2;
-    }
+   private void a(int var1, int var2, int var3, bR<?> var4) {
+      this.hC = (byte)(var1 + 1);
+      this.hB = (byte)(var2 + 1);
+      this.eJ = 0;
+      this.eL = false;
+      int var5 = this.e(2, var3);
+      this.eK = var4.dg().v(var5);
+      this.eI = var4.df().am(2);
+   }
 
-    private void a(bR<?> bR2) {
-        bR2.dg().o(this.eK, null);
-        bR2.df().a((T[])this.eI, (T[])null);
-        this.eJ = 0;
-        bR2.de().p(this);
-    }
+   static aY b(int var0, int var1, int var2, bR<?> var3) {
+      aY var4 = var3.de().get();
+      var4.a(var1, var2, var0, var3);
+      return var4;
+   }
 
-    int e(int n2, int n3) {
-        int n4 = this.bJ();
-        n4 = this.bE() ? (n4 += (0 + n3 * this.cP()) * (1 << n3)) : (n4 += n2 * (aY.bm(n3) + n3 * this.cP()));
-        return n4;
-    }
+   private void a(bR<?> var1) {
+      var1.dg().o(this.eK, null);
+      var1.df().a(this.eI, null);
+      this.eJ = 0;
+      var1.de().p(this);
+   }
 
-    private boolean a(int n2, long l2, long[] lArray) {
-        int n3 = this.a(n2, l2, lArray.length);
-        if (!this.i(n3, lArray.length)) {
-            this.g(l2, lArray);
+   int e(int var1, int var2) {
+      int var3 = this.bJ();
+      if (this.bE()) {
+         var3 += (0 + var2 * this.cP()) * (1 << var2);
+      } else {
+         var3 += var1 * (bm(var2) + var2 * this.cP());
+      }
+
+      return var3;
+   }
+
+   private boolean a(int var1, long var2, long[] var4) {
+      int var5 = this.a(var1, var2, var4.length);
+      if (!this.i(var5, var4.length)) {
+         this.g(var2, var4);
+         return false;
+      } else {
+         long var6 = bn(this.cP());
+
+         for (int var8 = 0; var8 < var4.length; var8++) {
+            var4[var8] = var6 & var4[var8] | aX.g(this.eK, var5, this.cP());
+            var5 += this.cP();
+         }
+
+         return true;
+      }
+   }
+
+   Object a(long[] var1, Object var2, bR<?> var3) {
+      long var4 = aq.a(var1, this.bM());
+      int var6 = this.d(var4, var1.length);
+      if (var6 < 0) {
+         var3.cw();
+         this.a(var4, var6, var1, var2, var3);
+         return null;
+      } else {
+         int var9 = var1.length;
+         Object var7;
+         int var8;
+         if (this.bE()) {
+            var7 = this.eI[(int)var4];
+            var8 = this.b(var4, this.bJ(), var9);
+         } else {
+            var7 = this.eI[var6];
+            var8 = this.e(var6, this.bJ(), var9);
+         }
+
+         if (var7 instanceof aY) {
+            aY var13 = (aY)var7;
+            if (this.i(var8, var9)) {
+               long var11 = this.ax(var13.bM());
+               return this.a(var1, var2, var7, var6, var4, var3, var8, var11);
+            } else {
+               return var7;
+            }
+         } else if (this.bM() > 0) {
+            long var10 = this.bC();
+            return this.a(var1, var2, var7, var6, var4, var3, var8, var10);
+         } else {
+            this.eI[var6] = var2;
+            return var7;
+         }
+      }
+   }
+
+   Object a(long[] var1, boolean var2, aY var3, long[] var4, int[] var5, bR<?> var6) {
+      long var7 = aq.a(var1, this.bM());
+      int var12 = var1.length;
+      int var9;
+      Object var10;
+      int var11;
+      if (this.bE()) {
+         var10 = this.eI[(int)var7];
+         if (var10 == null) {
+            return null;
+         }
+
+         var9 = (int)var7;
+         var11 = this.b(var7, this.bJ(), var12);
+      } else {
+         var9 = this.d(var7, var1.length);
+         if (var9 < 0) {
+            return null;
+         }
+
+         var10 = this.eI[var9];
+         var11 = this.e(var9, this.bJ(), var12);
+      }
+
+      if (var10 instanceof aY) {
+         aY var16 = (aY)var10;
+         if (this.i(var11, var12)) {
+            long var14 = this.ax(var16.bM());
+            if (!this.a(var11, var1, var14)) {
+               return null;
+            }
+         }
+
+         return var10;
+      } else {
+         long var13 = this.bC();
+         if (!this.a(var11, var1, var13)) {
+            return null;
+         } else {
+            return var2 ? var10 : this.a(var9, var7, var1, var3, var4, var5, var10, var6);
+         }
+      }
+   }
+
+   <T> Object a(long[] var1, boolean var2, aY var3, bR<?> var4, BiFunction<long[], ? super T, ? extends T> var5) {
+      long var6 = aq.a(var1, this.bM());
+      int var8 = this.d(var6, var1.length);
+      if (var8 < 0) {
+         if (var2) {
+            Object var15 = var5.apply(var1, null);
+            if (var15 != null) {
+               var4.cw();
+               this.a(var6, var8, var1, var15, var4);
+            }
+
+            return var15;
+         } else {
+            return null;
+         }
+      } else {
+         int var11 = var1.length;
+         Object var9;
+         int var10;
+         if (this.bE()) {
+            var9 = this.eI[(int)var6];
+            var10 = this.b(var6, this.bJ(), var11);
+         } else {
+            var9 = this.eI[var8];
+            var10 = this.e(var8, this.bJ(), var11);
+         }
+
+         if (var9 instanceof aY) {
+            aY var17 = (aY)var9;
+            if (this.i(var10, var11)) {
+               long var13 = this.ax(var17.bM());
+               return this.a(var1, var9, var2, var3, var8, var6, var4, var10, var13, var5);
+            } else {
+               return var9;
+            }
+         } else if (this.bM() > 0) {
+            long var16 = this.bC();
+            return this.a(var1, var9, var2, var3, var8, var6, var4, var10, var16, var5);
+         } else {
+            Object var12 = var5.apply(var1, aq.k(var9));
+            if (var12 == null) {
+               this.a(var8, var6, var1, var3, null, null, var9, var4);
+            } else {
+               this.eI[var8] = var12;
+            }
+
+            return var12;
+         }
+      }
+   }
+
+   private boolean a(int var1, long[] var2, long var3) {
+      for (int var5 = 0; var5 < var2.length; var5++) {
+         long var6 = aX.g(this.eK, var1, this.cP());
+         if (((var6 ^ var2[var5]) & var3) != 0L) {
             return false;
-        }
-        long l3 = aY.bn(this.cP());
-        for (int i2 = 0; i2 < lArray.length; ++i2) {
-            lArray[i2] = l3 & lArray[i2] | aX.g(this.eK, n3, this.cP());
-            n3 += this.cP();
-        }
-        return true;
-    }
+         }
 
-    Object a(long[] lArray, Object object, bR<?> bR2) {
-        int n2;
-        Object object2;
-        long l2 = aq.a(lArray, this.bM());
-        int n3 = this.d(l2, lArray.length);
-        if (n3 < 0) {
-            bR2.cw();
-            this.a(l2, n3, lArray, object, bR2);
+         var1 += this.cP();
+      }
+
+      return true;
+   }
+
+   private long bC() {
+      return ~(-1L << this.bM());
+   }
+
+   private long ax(int var1) {
+      long var2 = ~(-1L << this.bM() - var1 - 1);
+      return var2 << var1 + 1;
+   }
+
+   private Object a(long[] var1, Object var2, Object var3, int var4, long var5, bR<?> var7, int var8, long var9) {
+      long[] var11 = var7.dg().w(var1.length);
+      int var12 = this.a(var1, var8, var11, var9);
+      if (var12 == 0) {
+         if (!(var3 instanceof aY)) {
+            this.eI[var4] = var2;
+         }
+
+         var7.dg().o(var11);
+         return var3;
+      } else {
+         aY var13 = this.a(var1, var2, var11, var3, var12, var7);
+         var7.dg().o(var11);
+         this.a(var4, var5, var1, var13, var7);
+         var7.cw();
+         return null;
+      }
+   }
+
+   private <T> Object a(
+      long[] var1, Object var2, boolean var3, aY var4, int var5, long var6, bR<?> var8, int var9, long var10, BiFunction<long[], ? super T, ? extends T> var12
+   ) {
+      long[] var13 = var8.dg().w(var1.length);
+      int var14 = this.a(var1, var9, var13, var10);
+      if (var14 == 0) {
+         var8.dg().o(var13);
+         if (var2 instanceof aY) {
+            return var2;
+         } else {
+            Object var17 = var12.apply(var1, aq.k(var2));
+            if (var17 != null) {
+               this.eI[var5] = var17;
+               return var17;
+            } else {
+               this.a(var5, var6, var1, var4, null, null, null, var8);
+               return null;
+            }
+         }
+      } else if (!var3) {
+         var8.dg().o(var13);
+         return null;
+      } else {
+         Object var15 = var12.apply(var1, null);
+         if (var15 == null) {
+            var8.dg().o(var13);
             return null;
-        }
-        int n4 = lArray.length;
-        if (this.bE()) {
-            object2 = this.eI[(int)l2];
-            n2 = this.b(l2, this.bJ(), n4);
-        } else {
-            object2 = this.eI[n3];
-            n2 = this.e(n3, this.bJ(), n4);
-        }
-        if (object2 instanceof aY) {
-            aY aY2 = (aY)object2;
-            if (this.i(n2, n4)) {
-                long l3 = this.ax(aY2.bM());
-                return this.a(lArray, object, object2, n3, l2, bR2, n2, l3);
+         } else {
+            aY var16 = this.a(var1, var15, var13, var2, var14, var8);
+            var8.dg().o(var13);
+            this.a(var5, var6, var1, var16, var8);
+            var8.cw();
+            return var15;
+         }
+      }
+   }
+
+   public aY a(long[] var1, Object var2, long[] var3, Object var4, int var5, bR<?> var6) {
+      int var7 = this.bM() - var5;
+      int var8 = var5 - 1;
+      aY var9 = b(var1.length, var7, var8, var6);
+      long var10 = aq.a(var1, var8);
+      long var12 = aq.a(var3, var8);
+      if (var10 < var12) {
+         var9.a(0, var10, var1, var2, var6);
+         var9.a(1, var12, var3, var4, var6);
+      } else {
+         var9.a(0, var12, var3, var4, var6);
+         var9.a(1, var10, var1, var2, var6);
+      }
+
+      var9.bI();
+      var9.bI();
+      return var9;
+   }
+
+   private static int b(long[] var0, long[] var1, long var2) {
+      long var4 = 0L;
+
+      for (int var6 = 0; var6 < var0.length; var6++) {
+         var4 |= var0[var6] ^ var1[var6];
+      }
+
+      return 64 - Long.numberOfLeadingZeros(var4 & var2);
+   }
+
+   private int a(long[] var1, int var2, long[] var3, long var4) {
+      long var6 = 0L;
+      long[] var8 = this.eK;
+      int var9 = var2;
+
+      for (int var10 = 0; var10 < var1.length; var10++) {
+         long var11 = aX.g(var8, var9, this.cP());
+         var6 |= var1[var10] ^ var11;
+         var3[var10] = var11;
+         var9 += this.cP();
+      }
+
+      return 64 - Long.numberOfLeadingZeros(var6 & var4);
+   }
+
+   private Object a(int var1, long var2, long[] var4, aY var5, long[] var6, int[] var7, Object var8, bR<?> var9) {
+      int var10 = var4.length;
+      if (var6 != null) {
+         int var11 = b(var4, var6, -1L);
+         if (var11 <= this.bM()) {
+            return this.c(var1, var2, var6);
+         }
+
+         var7[0] = var11;
+      }
+
+      var9.cx();
+      if (var5 != null && this.bG() <= 2) {
+         int var21 = -1;
+         long var12 = -1L;
+         Object var14 = null;
+         if (this.bE()) {
+            for (int var15 = 0; var15 < 1 << var4.length; var15++) {
+               if (this.eI[var15] != null && var15 != var1) {
+                  var21 = var15;
+                  var12 = var15;
+                  var14 = this.eI[var15];
+                  break;
+               }
             }
-            return object2;
-        }
-        if (this.bM() > 0) {
-            long l4 = this.bC();
-            return this.a(lArray, object, object2, n3, l2, bR2, n2, l4);
-        }
-        this.eI[n3] = object;
-        return object2;
-    }
+         } else {
+            var21 = var1 == 0 ? 1 : 0;
+            int var22 = this.f(var21, this.bJ(), var10);
+            var12 = aX.g(this.eK, var22, bm(var10));
+            var14 = this.eI[var21];
+         }
 
-    Object a(long[] lArray, boolean bl2, aY aY2, long[] lArray2, int[] nArray, bR<?> bR2) {
-        int n2;
-        int n3;
-        Object object;
-        long l2 = aq.a(lArray, this.bM());
-        int n4 = lArray.length;
-        if (this.bE()) {
-            object = this.eI[(int)l2];
-            if (object == null) {
-                return null;
+         long[] var23 = new long[var10];
+         aX.c(var4, 0, var23, 0, var4.length);
+         long var16 = aq.a(var4, var5.bM());
+         int var18 = var5.d(var16, var10);
+         if (var14 instanceof aY) {
+            this.a(var21, var12, var23);
+            aY var19 = (aY)var14;
+            int var20 = this.bL() + 1 + var19.bL();
+            var19.az(var20);
+            var5.a(var18, var16, var23, var19, var9);
+         } else {
+            this.b(var21, var12, var23);
+            var5.b(var18, var16, var23, var14, var9);
+         }
+
+         this.a(var9);
+         return var8;
+      } else {
+         return this.a(var2, var1, var10, var9);
+      }
+   }
+
+   private Object b(int var1, long var2, long[] var4) {
+      Object var5 = this.eI[var1];
+      if (var5 instanceof aY) {
+         this.a(var1, var2, var4);
+      } else {
+         int var6 = this.a(var1, var2, var4.length);
+         long var7 = bn(this.cP());
+
+         for (int var9 = 0; var9 < var4.length; var9++) {
+            var4[var9] &= var7;
+            var4[var9] |= aX.g(this.eK, var6, this.cP());
+            var6 += this.cP();
+         }
+      }
+
+      return var5;
+   }
+
+   Object b(long var1, long[] var3) {
+      int var4 = this.d(var1, var3.length);
+      return var4 < 0 ? null : this.b(var4, var1, var3);
+   }
+
+   Object a(int var1, long var2, long[] var4, long[] var5) {
+      Object var6 = this.eI[var1];
+      if (var6 == null) {
+         return null;
+      } else {
+         if (var6 instanceof aY) {
+            this.a(var1, var2, var4);
+         } else {
+            int var7 = this.a(var1, var2, var4.length);
+            long var8 = bn(this.cP());
+
+            for (int var10 = 0; var10 < var4.length; var10++) {
+               var5[var10] = var4[var10] & var8 | aX.g(this.eK, var7, this.cP());
+               var7 += this.cP();
             }
-            n3 = (int)l2;
-            n2 = this.b(l2, this.bJ(), n4);
-        } else {
-            n3 = this.d(l2, lArray.length);
-            if (n3 < 0) {
-                return null;
+         }
+
+         return var6;
+      }
+   }
+
+   private boolean f(int var1, int var2) {
+      return this.h(var1, var2);
+   }
+
+   private boolean g(int var1, int var2) {
+      return !this.h(var1 + 2, var2);
+   }
+
+   private boolean h(int var1, int var2) {
+      long var3 = (var2 * this.cP() + 0 + 32) * (1L << var2);
+      long var5 = (long)(var2 * this.cP() + bm(var2) + 32) * var1;
+      return var2 <= 31 && var5 * 2.0 >= var3;
+   }
+
+   private void a(int var1, long var2, long[] var4, Object var5, bR<?> var6) {
+      int var7 = var4.length;
+      int var8 = this.bJ();
+      int var9;
+      if (this.bE()) {
+         this.eI[(int)var2] = var5;
+         var9 = this.b(var2, var8, var7);
+      } else {
+         this.eI[var1] = var5;
+         var9 = this.f(var1, var8, var7);
+         aX.c(this.eK, var9, bm(var7), var2);
+         var9 += bm(var7);
+      }
+
+      if (var5 instanceof aY) {
+         aY var10 = (aY)var5;
+         int var11 = this.cP() - var10.cP() - 1;
+         var10.az(var11);
+         this.a(var1, var2, var4, var10.cN());
+      } else if (this.cP() > 0) {
+         for (int var13 = 0; var13 < var4.length; var13++) {
+            aX.c(this.eK, var9, this.cP(), var4[var13]);
+            var9 += this.cP();
+         }
+      }
+   }
+
+   private Object c(int var1, long var2, long[] var4) {
+      int var5 = this.a(var1, var2, var4.length);
+
+      for (int var6 = 0; var6 < var4.length; var6++) {
+         aX.c(this.eK, var5, this.cP(), var4[var6]);
+         var5 += this.cP();
+      }
+
+      return this.eI[var1];
+   }
+
+   private void a(int var1, long var2, long[] var4, aY var5, bR<?> var6) {
+      this.a(var1, var2, var4, var5.cN());
+      this.eI[var1] = var5;
+   }
+
+   private void a(int var1, long var2, long[] var4, boolean var5) {
+      this.c(var1, var2, var4);
+      int var6 = var4.length;
+      int var7 = this.a(var1, var2, var6) + var6 * this.cP() - 1;
+      this.b(this.eK, var7, var5);
+   }
+
+   private void b(long[] var1, int var2, boolean var3) {
+      aX.a(var1, var2, var3);
+   }
+
+   private boolean i(int var1, int var2) {
+      return aX.d(this.eK, var1 + var2 * this.cP() - 1);
+   }
+
+   private void b(int var1, long var2, long[] var4, Object var5, bR<?> var6) {
+      this.eI[var1] = var5;
+      this.c(var1, var2, var4);
+   }
+
+   private void a(int var1, int var2, bR<?> var3) {
+      int var4 = this.bJ();
+      int var5 = this.b(0L, var4, var2);
+      this.g(true);
+      long[] var6 = var3.dg().v(this.e(var1 + 1, var2));
+      Object[] var7 = var3.df().am(1 << var2);
+      aX.d(this.eK, 0, var6, 0, var4);
+      int var8 = var2 * this.cP();
+
+      for (int var9 = 0; var9 < var1; var9++) {
+         int var10 = var4 + var9 * (bm(var2) + var8);
+         int var11 = (int)aX.g(this.eK, var10, bm(var2));
+         aX.d(this.eK, var10 + bm(var2), var6, var5 + var8 * var11, var8);
+         var7[var11] = this.eI[var9];
+      }
+
+      this.eK = var3.dg().o(this.eK, var6);
+      this.eI = var3.df().a(this.eI, var7);
+   }
+
+   private Object a(int var1, int var2, long var3, bR<?> var5) {
+      Object var6 = null;
+      this.g(false);
+      long[] var7 = var5.dg().v(this.e(var1 - 1, var2));
+      Object[] var8 = var5.df().am(var1 - 1);
+      int var9 = this.bJ();
+      int var10 = var9 + (1 << var2) * 0;
+      aX.d(this.eK, 0, var7, 0, var9);
+      int var11 = var2 * this.cP();
+      int var12 = 0;
+
+      for (int var13 = 0; var13 < 1L << var2; var13++) {
+         if (var13 == var3) {
+            var6 = this.eI[var13];
+         } else if (this.eI[var13] != null) {
+            var8[var12] = this.eI[var13];
+            int var14 = var9 + var12 * (bm(var2) + var11);
+            aX.c(var7, var14, bm(var2), var13);
+            aX.d(this.eK, var10 + var11 * var13, var7, var14 + bm(var2), var11);
+            var12++;
+         }
+      }
+
+      this.eK = var5.dg().o(this.eK, var7);
+      this.eI = var5.df().a(this.eI, var8);
+      return var6;
+   }
+
+   void a(long var1, int var3, long[] var4, Object var5, bR<?> var6) {
+      int var7 = var4.length;
+      int var8 = this.bG();
+      if (!this.bE() && this.f(var8 + 1, var7)) {
+         this.a(var8, var7, var6);
+      }
+
+      this.bI();
+      int var9 = this.bJ();
+      if (this.bE()) {
+         int var10 = this.b(var1, var9, var7);
+
+         for (int var11 = 0; var11 < var4.length; var11++) {
+            aX.c(this.eK, var10 + this.cP() * var11, this.cP(), var4[var11]);
+         }
+
+         this.eI[(int)var1] = var5;
+      } else {
+         var3 = -(var3 + 1);
+         this.eK = var6.dg().g(this.eK, this.e(var8 + 1, var7));
+         long[] var14 = this.eK;
+         int var15 = this.f(var3, var9, var7);
+         aX.c(var14, var15, bm(var7) + var7 * this.hB);
+         aX.c(var14, var15, bm(var7), var1);
+         var15 += bm(var7);
+
+         for (int var12 = 0; var12 < var4.length; var12++) {
+            aX.c(var14, var15, this.cP(), var4[var12]);
+            var15 += this.cP();
+         }
+
+         this.eI = var6.df().a(this.eI, var3, var8 + 1);
+         this.eI[var3] = var5;
+      }
+   }
+
+   Object a(int var1, long var2, long[] var4, long[] var5, long[] var6, long[] var7) {
+      Object var8 = this.eI[var1];
+      if (var8 == null) {
+         return null;
+      } else if (var8 instanceof aY) {
+         return this.a(((aY)var8).bL(), var1, var2, var4, var6, var7) ? var8 : null;
+      } else {
+         return this.b(var1, var2, var4, var5, var6, var7) ? var8 : null;
+      }
+   }
+
+   private boolean a(int var1, int var2, long var3, long[] var5, long[] var6, long[] var7) {
+      int var8 = var5.length;
+      int var9 = this.a(var2, var3, var8);
+      if (!this.i(var9, var8)) {
+         this.g(var3, var5);
+         return true;
+      } else {
+         long var10 = bn(this.cP());
+         long var12 = bn(this.cP() - var1);
+
+         for (int var14 = 0; var14 < var5.length; var14++) {
+            long var15 = var5[var14] & var10 | aX.g(this.eK, var9, this.cP());
+            long var17 = var15 & var12;
+            if (var17 > var7[var14] || (var17 | ~var12) < var6[var14]) {
+               return false;
             }
-            object = this.eI[n3];
-            n2 = this.e(n3, this.bJ(), n4);
-        }
-        if (object instanceof aY) {
-            long l3;
-            aY aY3 = (aY)object;
-            if (this.i(n2, n4) && !this.a(n2, lArray, l3 = this.ax(aY3.bM()))) {
-                return null;
-            }
-            return object;
-        }
-        long l4 = this.bC();
-        if (!this.a(n2, lArray, l4)) {
-            return null;
-        }
-        if (bl2) {
-            return object;
-        }
-        return this.a(n3, l2, lArray, aY2, lArray2, nArray, object, bR2);
-    }
 
-    <T> Object a(long[] lArray, boolean bl2, aY aY2, bR<?> bR2, BiFunction<long[], ? super T, ? extends T> biFunction) {
-        int n2;
-        Object object;
-        long l2 = aq.a(lArray, this.bM());
-        int n3 = this.d(l2, lArray.length);
-        if (n3 < 0) {
-            if (bl2) {
-                T t2 = biFunction.apply(lArray, null);
-                if (t2 != null) {
-                    bR2.cw();
-                    this.a(l2, n3, lArray, t2, bR2);
-                }
-                return t2;
-            }
-            return null;
-        }
-        int n4 = lArray.length;
-        if (this.bE()) {
-            object = this.eI[(int)l2];
-            n2 = this.b(l2, this.bJ(), n4);
-        } else {
-            object = this.eI[n3];
-            n2 = this.e(n3, this.bJ(), n4);
-        }
-        if (object instanceof aY) {
-            aY aY3 = (aY)object;
-            if (this.i(n2, n4)) {
-                long l3 = this.ax(aY3.bM());
-                return this.a(lArray, object, bl2, aY2, n3, l2, bR2, n2, l3, biFunction);
-            }
-            return object;
-        }
-        if (this.bM() > 0) {
-            long l4 = this.bC();
-            return this.a(lArray, object, bl2, aY2, n3, l2, bR2, n2, l4, biFunction);
-        }
-        T t3 = biFunction.apply(lArray, (long[])aq.k(object));
-        if (t3 == null) {
-            this.a(n3, l2, lArray, aY2, null, null, object, bR2);
-        } else {
-            this.eI[n3] = t3;
-        }
-        return t3;
-    }
+            var5[var14] = var15;
+            var9 += this.cP();
+         }
 
-    private boolean a(int n2, long[] lArray, long l2) {
-        for (int i2 = 0; i2 < lArray.length; ++i2) {
-            long l3 = aX.g(this.eK, n2, this.cP());
-            if (((l3 ^ lArray[i2]) & l2) != 0L) {
-                return false;
-            }
-            n2 += this.cP();
-        }
-        return true;
-    }
+         return true;
+      }
+   }
 
-    private long bC() {
-        return -1L << this.bM() ^ 0xFFFFFFFFFFFFFFFFL;
-    }
+   private static long bn(int var0) {
+      return var0 == 64 ? 0L : -1L << var0;
+   }
 
-    private long ax(int n2) {
-        long l2 = -1L << this.bM() - n2 - 1 ^ 0xFFFFFFFFFFFFFFFFL;
-        return l2 << n2 + 1;
-    }
+   private void g(long var1, long[] var3) {
+      aq.a(var1, this.bM(), var3);
+   }
 
-    private Object a(long[] lArray, Object object, Object object2, int n2, long l2, bR<?> bR2, int n3, long l3) {
-        long[] lArray2 = bR2.dg().w(lArray.length);
-        int n4 = this.a(lArray, n3, lArray2, l3);
-        if (n4 == 0) {
-            if (!(object2 instanceof aY)) {
-                this.eI[n2] = object;
-            }
-            bR2.dg().o(lArray2);
-            return object2;
-        }
-        aY aY2 = this.a(lArray, object, lArray2, object2, n4, bR2);
-        bR2.dg().o(lArray2);
-        this.a(n2, l2, lArray, aY2, bR2);
-        bR2.cw();
-        return null;
-    }
+   private boolean b(int var1, long var2, long[] var4, long[] var5, long[] var6, long[] var7) {
+      long[] var8 = this.eK;
+      int var9 = this.a(var1, var2, var6.length);
+      long var10 = bn(this.cP());
 
-    private <T> Object a(long[] lArray, Object object, boolean bl2, aY aY2, int n2, long l2, bR<?> bR2, int n3, long l3, BiFunction<long[], ? super T, ? extends T> biFunction) {
-        long[] lArray2 = bR2.dg().w(lArray.length);
-        int n4 = this.a(lArray, n3, lArray2, l3);
-        if (n4 == 0) {
-            bR2.dg().o(lArray2);
-            if (object instanceof aY) {
-                return object;
-            }
-            T t2 = biFunction.apply(lArray, (long[])aq.k(object));
-            if (t2 != null) {
-                this.eI[n2] = t2;
-                return t2;
-            }
-            this.a(n2, l2, lArray, aY2, null, null, null, bR2);
-            return null;
-        }
-        if (!bl2) {
-            bR2.dg().o(lArray2);
-            return null;
-        }
-        T t3 = biFunction.apply(lArray, null);
-        if (t3 == null) {
-            bR2.dg().o(lArray2);
-            return null;
-        }
-        aY aY3 = this.a(lArray, t3, lArray2, object, n4, bR2);
-        bR2.dg().o(lArray2);
-        this.a(n2, l2, lArray, aY3, bR2);
-        bR2.cw();
-        return t3;
-    }
+      for (int var12 = 0; var12 < var5.length; var12++) {
+         long var13 = var4[var12] & var10 | aX.g(var8, var9, this.cP());
+         if (var13 < var6[var12] || var13 > var7[var12]) {
+            return false;
+         }
 
-    public aY a(long[] lArray, Object object, long[] lArray2, Object object2, int n2, bR<?> bR2) {
-        long l2;
-        int n3 = this.bM() - n2;
-        int n4 = n2 - 1;
-        aY aY2 = aY.b(lArray.length, n3, n4, bR2);
-        long l3 = aq.a(lArray, n4);
-        if (l3 < (l2 = aq.a(lArray2, n4))) {
-            aY2.a(0, l3, lArray, object, bR2);
-            aY2.a(1, l2, lArray2, object2, bR2);
-        } else {
-            aY2.a(0, l2, lArray2, object2, bR2);
-            aY2.a(1, l3, lArray, object, bR2);
-        }
-        aY2.bI();
-        aY2.bI();
-        return aY2;
-    }
+         var5[var12] = var13;
+         var9 += this.cP();
+      }
 
-    private static int b(long[] lArray, long[] lArray2, long l2) {
-        long l3 = 0L;
-        for (int i2 = 0; i2 < lArray.length; ++i2) {
-            l3 |= lArray[i2] ^ lArray2[i2];
-        }
-        return 64 - Long.numberOfLeadingZeros(l3 & l2);
-    }
+      return true;
+   }
 
-    private int a(long[] lArray, int n2, long[] lArray2, long l2) {
-        long l3 = 0L;
-        long[] lArray3 = this.eK;
-        int n3 = n2;
-        for (int i2 = 0; i2 < lArray.length; ++i2) {
-            long l4 = aX.g(lArray3, n3, this.cP());
-            l3 |= lArray[i2] ^ l4;
-            lArray2[i2] = l4;
-            n3 += this.cP();
-        }
-        return 64 - Long.numberOfLeadingZeros(l3 & l2);
-    }
+   private Object a(long var1, int var3, int var4, bR<?> var5) {
+      int var6 = this.bG();
+      if (this.bE() && this.g(var6, var4)) {
+         Object var10 = this.a(var6, var4, var1, var5);
+         this.bH();
+         return var10;
+      } else {
+         int var7 = this.bJ();
+         Object var8;
+         if (this.bE()) {
+            var8 = this.eI[(int)var1];
+            this.eI[(int)var1] = null;
+         } else {
+            int var9 = this.f(var3, var7, var4);
+            aX.d(this.eK, var9, bm(var4) + var4 * this.cP());
+            this.eK = var5.dg().i(this.eK, this.e(var6 - 1, var4));
+            var8 = this.eI[var3];
+            this.eI = var5.df().b(this.eI, var3, var6 - 1);
+         }
 
-    private Object a(int n2, long l2, long[] lArray, aY aY2, long[] lArray2, int[] nArray, Object object, bR<?> bR2) {
-        int n3;
-        int n4;
-        int n5 = lArray.length;
-        if (lArray2 != null) {
-            n4 = aY.b(lArray, lArray2, -1L);
-            if (n4 <= this.bM()) {
-                return this.c(n2, l2, lArray2);
-            }
-            nArray[0] = n4;
-        }
-        bR2.cx();
-        if (aY2 == null || this.bG() > 2) {
-            return this.a(l2, n2, n5, bR2);
-        }
-        n4 = -1;
-        long l3 = -1L;
-        Object object2 = null;
-        if (this.bE()) {
-            for (n3 = 0; n3 < 1 << lArray.length; ++n3) {
-                if (this.eI[n3] == null || n3 == n2) continue;
-                n4 = n3;
-                l3 = n3;
-                object2 = this.eI[n3];
-                break;
-            }
-        } else {
-            n4 = n2 == 0 ? 1 : 0;
-            n3 = this.f(n4, this.bJ(), n5);
-            l3 = aX.g(this.eK, n3, aY.bm(n5));
-            object2 = this.eI[n4];
-        }
-        long[] lArray3 = new long[n5];
-        aX.c(lArray, 0, lArray3, 0, lArray.length);
-        long l4 = aq.a(lArray, aY2.bM());
-        int n6 = aY2.d(l4, n5);
-        if (object2 instanceof aY) {
-            this.a(n4, l3, lArray3);
-            aY aY3 = (aY)object2;
-            int n7 = this.bL() + 1 + aY3.bL();
-            aY3.az(n7);
-            aY2.a(n6, l4, lArray3, aY3, bR2);
-        } else {
-            this.b(n4, l3, lArray3);
-            aY2.b(n6, l4, lArray3, object2, bR2);
-        }
-        this.a(bR2);
-        return object;
-    }
+         this.bH();
+         return var8;
+      }
+   }
 
-    private Object b(int n2, long l2, long[] lArray) {
-        Object object = this.eI[n2];
-        if (object instanceof aY) {
-            this.a(n2, l2, lArray);
-        } else {
-            int n3 = this.a(n2, l2, lArray.length);
-            long l3 = aY.bn(this.cP());
-            int n4 = 0;
-            while (n4 < lArray.length) {
-                int n5 = n4;
-                lArray[n5] = lArray[n5] & l3;
-                int n6 = n4++;
-                lArray[n6] = lArray[n6] | aX.g(this.eK, n3, this.cP());
-                n3 += this.cP();
-            }
-        }
-        return object;
-    }
+   boolean bE() {
+      return this.eL;
+   }
 
-    Object b(long l2, long[] lArray) {
-        int n2 = this.d(l2, lArray.length);
-        if (n2 < 0) {
-            return null;
-        }
-        return this.b(n2, l2, lArray);
-    }
+   void g(boolean var1) {
+      this.eL = var1;
+   }
 
-    Object a(int n2, long l2, long[] lArray, long[] lArray2) {
-        Object object = this.eI[n2];
-        if (object == null) {
-            return null;
-        }
-        if (object instanceof aY) {
-            this.a(n2, l2, lArray);
-        } else {
-            int n3 = this.a(n2, l2, lArray.length);
-            long l3 = aY.bn(this.cP());
-            for (int i2 = 0; i2 < lArray.length; ++i2) {
-                lArray2[i2] = lArray[i2] & l3 | aX.g(this.eK, n3, this.cP());
-                n3 += this.cP();
-            }
-        }
-        return object;
-    }
+   public int bG() {
+      return this.eJ;
+   }
 
-    private boolean f(int n2, int n3) {
-        return this.h(n2, n3);
-    }
+   public void bH() {
+      this.eJ--;
+   }
 
-    private boolean g(int n2, int n3) {
-        return !this.h(n2 + 2, n3);
-    }
+   public void bI() {
+      this.eJ++;
+   }
 
-    private boolean h(int n2, int n3) {
-        long l2 = (long)(n3 * this.cP() + 0 + 32) * (1L << n3);
-        long l3 = (long)(n3 * this.cP() + aY.bm(n3) + 32) * (long)n2;
-        return n3 <= 31 && (double)l3 * 2.0 >= (double)l2;
-    }
+   int bJ() {
+      return this.bK();
+   }
 
-    private void a(int n2, long l2, long[] lArray, Object object, bR<?> bR2) {
-        int n3;
-        int n4 = lArray.length;
-        int n5 = this.bJ();
-        if (this.bE()) {
-            this.eI[(int)l2] = object;
-            n3 = this.b(l2, n5, n4);
-        } else {
-            this.eI[n2] = object;
-            n3 = this.f(n2, n5, n4);
-            aX.c(this.eK, n3, aY.bm(n4), l2);
-            n3 += aY.bm(n4);
-        }
-        if (object instanceof aY) {
-            aY aY2 = (aY)object;
-            int n6 = this.cP() - aY2.cP() - 1;
-            aY2.az(n6);
-            this.a(n2, l2, lArray, aY2.cN());
-        } else if (this.cP() > 0) {
-            for (int i2 = 0; i2 < lArray.length; ++i2) {
-                aX.c(this.eK, n3, this.cP(), lArray[i2]);
-                n3 += this.cP();
-            }
-        }
-    }
+   private int bK() {
+      return 0;
+   }
 
-    private Object c(int n2, long l2, long[] lArray) {
-        int n3 = this.a(n2, l2, lArray.length);
-        for (int i2 = 0; i2 < lArray.length; ++i2) {
-            aX.c(this.eK, n3, this.cP(), lArray[i2]);
-            n3 += this.cP();
-        }
-        return this.eI[n2];
-    }
+   private int b(long var1, int var3, int var4) {
+      return var3 + 0 * (1 << var4) + this.cP() * var4 * (int)var1;
+   }
 
-    private void a(int n2, long l2, long[] lArray, aY aY2, bR<?> bR2) {
-        this.a(n2, l2, lArray, aY2.cN());
-        this.eI[n2] = aY2;
-    }
+   private int e(int var1, int var2, int var3) {
+      return var2 + (bm(var3) + this.cP() * var3) * var1 + bm(var3);
+   }
 
-    private void a(int n2, long l2, long[] lArray, boolean bl2) {
-        this.c(n2, l2, lArray);
-        int n3 = lArray.length;
-        int n4 = this.a(n2, l2, n3) + n3 * this.cP() - 1;
-        this.b(this.eK, n4, bl2);
-    }
+   int f(int var1, int var2, int var3) {
+      return var2 + (bm(var3) + this.cP() * var3) * var1;
+   }
 
-    private void b(long[] lArray, int n2, boolean bl2) {
-        aX.a(lArray, n2, bl2);
-    }
+   private int a(int var1, long var2, int var4) {
+      int var5 = this.bJ();
+      return this.bE() ? this.b(var2, var5, var4) : this.f(var1, var5, var4) + bm(var4);
+   }
 
-    private boolean i(int n2, int n3) {
-        return aX.d(this.eK, n2 + n3 * this.cP() - 1);
-    }
+   int d(long var1, int var3) {
+      if (this.bE()) {
+         int var5 = (int)var1;
+         return this.eI[var5] != null ? var5 : -var5 - 1;
+      } else {
+         int var4 = this.bJ();
+         return aX.a(this.eK, var4, this.bG(), var1, bm(var3), var3 * this.cP());
+      }
+   }
 
-    private void b(int n2, long l2, long[] lArray, Object object, bR<?> bR2) {
-        this.eI[n2] = object;
-        this.c(n2, l2, lArray);
-    }
+   int bL() {
+      return this.cO() - 1;
+   }
 
-    private void a(int n2, int n3, bR<?> bR2) {
-        int n4 = this.bJ();
-        int n5 = this.b(0L, n4, n3);
-        this.g(true);
-        long[] lArray = bR2.dg().v(this.e(n2 + 1, n3));
-        Object[] objectArray = bR2.df().am(1 << n3);
-        aX.d(this.eK, 0, lArray, 0, n4);
-        int n6 = n3 * this.cP();
-        for (int i2 = 0; i2 < n2; ++i2) {
-            int n7 = n4 + i2 * (aY.bm(n3) + n6);
-            int n8 = (int)aX.g(this.eK, n7, aY.bm(n3));
-            aX.d(this.eK, n7 + aY.bm(n3), lArray, n5 + n6 * n8, n6);
-            objectArray[n8] = this.eI[i2];
-        }
-        this.eK = bR2.dg().o(this.eK, lArray);
-        this.eI = bR2.df().a((Object[])this.eI, (Object[])objectArray);
-    }
+   private boolean cN() {
+      return this.bL() > 0;
+   }
 
-    private Object a(int n2, int n3, long l2, bR<?> bR2) {
-        Object object = null;
-        this.g(false);
-        long[] lArray = bR2.dg().v(this.e(n2 - 1, n3));
-        Object[] objectArray = bR2.df().am(n2 - 1);
-        int n4 = this.bJ();
-        int n5 = n4 + (1 << n3) * 0;
-        aX.d(this.eK, 0, lArray, 0, n4);
-        int n6 = n3 * this.cP();
-        int n7 = 0;
-        int n8 = 0;
-        while ((long)n8 < 1L << n3) {
-            if ((long)n8 == l2) {
-                object = this.eI[n8];
-            } else if (this.eI[n8] != null) {
-                objectArray[n7] = this.eI[n8];
-                int n9 = n4 + n7 * (aY.bm(n3) + n6);
-                aX.c(lArray, n9, aY.bm(n3), n8);
-                aX.d(this.eK, n5 + n6 * n8, lArray, n9 + aY.bm(n3), n6);
-                ++n7;
-            }
-            ++n8;
-        }
-        this.eK = bR2.dg().o(this.eK, lArray);
-        this.eI = bR2.df().a((Object[])this.eI, (Object[])objectArray);
-        return object;
-    }
+   private int cO() {
+      return this.hC;
+   }
 
-    void a(long l2, int n2, long[] lArray, Object object, bR<?> bR2) {
-        int n3 = lArray.length;
-        int n4 = this.bG();
-        if (!this.bE() && this.f(n4 + 1, n3)) {
-            this.a(n4, n3, bR2);
-        }
-        this.bI();
-        int n5 = this.bJ();
-        if (this.bE()) {
-            int n6 = this.b(l2, n5, n3);
-            for (int i2 = 0; i2 < lArray.length; ++i2) {
-                aX.c(this.eK, n6 + this.cP() * i2, this.cP(), lArray[i2]);
-            }
-            this.eI[(int)l2] = object;
-        } else {
-            n2 = -(n2 + 1);
-            long[] lArray2 = this.eK = bR2.dg().g(this.eK, this.e(n4 + 1, n3));
-            int n7 = this.f(n2, n5, n3);
-            aX.c(lArray2, n7, aY.bm(n3) + n3 * this.hB);
-            aX.c(lArray2, n7, aY.bm(n3), l2);
-            n7 += aY.bm(n3);
-            for (int i3 = 0; i3 < lArray.length; ++i3) {
-                aX.c(lArray2, n7, this.cP(), lArray[i3]);
-                n7 += this.cP();
-            }
-            this.eI = bR2.df().a((Object[])this.eI, n2, n4 + 1);
-            this.eI[n2] = object;
-        }
-    }
+   void az(int var1) {
+      this.hC = (byte)(var1 + 1);
+   }
 
-    Object a(int n2, long l2, long[] lArray, long[] lArray2, long[] lArray3, long[] lArray4) {
-        Object object = this.eI[n2];
-        if (object == null) {
-            return null;
-        }
-        if (object instanceof aY) {
-            return this.a(((aY)object).bL(), n2, l2, lArray, lArray3, lArray4) ? object : null;
-        }
-        if (this.b(n2, l2, lArray, lArray2, lArray3, lArray4)) {
-            return object;
-        }
-        return null;
-    }
+   public int bM() {
+      return this.hB - 1;
+   }
 
-    private boolean a(int n2, int n3, long l2, long[] lArray, long[] lArray2, long[] lArray3) {
-        int n4 = lArray.length;
-        int n5 = this.a(n3, l2, n4);
-        if (!this.i(n5, n4)) {
-            this.g(l2, lArray);
-            return true;
-        }
-        long l3 = aY.bn(this.cP());
-        long l4 = aY.bn(this.cP() - n2);
-        for (int i2 = 0; i2 < lArray.length; ++i2) {
-            long l5 = lArray[i2] & l3 | aX.g(this.eK, n5, this.cP());
-            long l6 = l5 & l4;
-            if (l6 > lArray3[i2] || (l6 | l4 ^ 0xFFFFFFFFFFFFFFFFL) < lArray2[i2]) {
-                return false;
-            }
-            lArray[i2] = l5;
-            n5 += this.cP();
-        }
-        return true;
-    }
+   public int cP() {
+      return this.hB;
+   }
 
-    private static long bn(int n2) {
-        return n2 == 64 ? 0L : -1L << n2;
-    }
+   Object[] bO() {
+      return this.eI;
+   }
 
-    private void g(long l2, long[] lArray) {
-        aq.a(l2, this.bM(), lArray);
-    }
-
-    private boolean b(int n2, long l2, long[] lArray, long[] lArray2, long[] lArray3, long[] lArray4) {
-        long[] lArray5 = this.eK;
-        int n3 = this.a(n2, l2, lArray3.length);
-        long l3 = aY.bn(this.cP());
-        for (int i2 = 0; i2 < lArray2.length; ++i2) {
-            long l4 = lArray[i2] & l3 | aX.g(lArray5, n3, this.cP());
-            if (l4 < lArray3[i2] || l4 > lArray4[i2]) {
-                return false;
-            }
-            lArray2[i2] = l4;
-            n3 += this.cP();
-        }
-        return true;
-    }
-
-    private Object a(long l2, int n2, int n3, bR<?> bR2) {
-        Object object;
-        int n4 = this.bG();
-        if (this.bE() && this.g(n4, n3)) {
-            Object object2 = this.a(n4, n3, l2, bR2);
-            this.bH();
-            return object2;
-        }
-        int n5 = this.bJ();
-        if (this.bE()) {
-            object = this.eI[(int)l2];
-            this.eI[(int)l2] = null;
-        } else {
-            int n6 = this.f(n2, n5, n3);
-            aX.d(this.eK, n6, aY.bm(n3) + n3 * this.cP());
-            this.eK = bR2.dg().i(this.eK, this.e(n4 - 1, n3));
-            object = this.eI[n2];
-            this.eI = bR2.df().b((Object[])this.eI, n2, n4 - 1);
-        }
-        this.bH();
-        return object;
-    }
-
-    boolean bE() {
-        return this.eL;
-    }
-
-    void g(boolean bl2) {
-        this.eL = bl2;
-    }
-
-    public int bG() {
-        return this.eJ;
-    }
-
-    public void bH() {
-        --this.eJ;
-    }
-
-    public void bI() {
-        ++this.eJ;
-    }
-
-    int bJ() {
-        return this.bK();
-    }
-
-    private int bK() {
-        return 0;
-    }
-
-    private int b(long l2, int n2, int n3) {
-        return n2 + 0 * (1 << n3) + this.cP() * n3 * (int)l2;
-    }
-
-    private int e(int n2, int n3, int n4) {
-        return n3 + (aY.bm(n4) + this.cP() * n4) * n2 + aY.bm(n4);
-    }
-
-    int f(int n2, int n3, int n4) {
-        return n3 + (aY.bm(n4) + this.cP() * n4) * n2;
-    }
-
-    private int a(int n2, long l2, int n3) {
-        int n4 = this.bJ();
-        if (this.bE()) {
-            return this.b(l2, n4, n3);
-        }
-        return this.f(n2, n4, n3) + aY.bm(n3);
-    }
-
-    int d(long l2, int n2) {
-        if (this.bE()) {
-            int n3 = (int)l2;
-            return this.eI[n3] != null ? n3 : -n3 - 1;
-        }
-        int n4 = this.bJ();
-        return aX.a(this.eK, n4, this.bG(), l2, aY.bm(n2), n2 * this.cP());
-    }
-
-    int bL() {
-        return this.cO() - 1;
-    }
-
-    private boolean cN() {
-        return this.bL() > 0;
-    }
-
-    private int cO() {
-        return this.hC;
-    }
-
-    void az(int n2) {
-        this.hC = (byte)(n2 + 1);
-    }
-
-    public int bM() {
-        return this.hB - 1;
-    }
-
-    public int cP() {
-        return this.hB;
-    }
-
-    Object[] bO() {
-        return this.eI;
-    }
-
-    long[] cQ() {
-        return this.eK;
-    }
+   long[] cQ() {
+      return this.eK;
+   }
 }
-

@@ -1,39 +1,26 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.sheldera.practicebot.x.dw$com.sheldera.practicebot.x.dy
- */
 package com.sheldera.practicebot.x;
 
-import com.sheldera.practicebot.x.E;
-import com.sheldera.practicebot.x.dw;
-import com.sheldera.practicebot.x.dx;
-import com.sheldera.practicebot.x.dy;
+class dz<T, R> {
+   private final dy<T, R>[] mP;
+   private int size;
 
-class dz {
-    private final dw.dy[] mP = E.a(dy.class, 64);
-    private int size = 0;
-    final /* synthetic */ dw mQ;
+   private dz(dw var1) {
+      this.mQ = var1;
+      this.mP = E.a((Class<dy<T, R>>)dy.class, 64);
+      this.size = 0;
+   }
 
-    private dz(dw dw2) {
-        this.mQ = dw2;
-    }
+   dy<T, R> ex() {
+      dy var1 = this.mP[this.size++];
+      if (var1 == null) {
+         var1 = new dy(this.mQ, dw.a(this.mQ), null);
+         this.mP[this.size - 1] = var1;
+      }
 
-    dw.dy ex() {
-        Object object;
-        if ((object = this.mP[this.size++]) == null) {
-            this.mP[this.size - 1] = object = new dy(this.mQ, dw.a(this.mQ), null);
-        }
-        return object;
-    }
+      return var1;
+   }
 
-    dw.dy ey() {
-        return this.mP[--this.size];
-    }
-
-    /* synthetic */ dz(dw dw2, dx dx2) {
-        this(dw2);
-    }
+   dy<T, R> ey() {
+      return this.mP[--this.size];
+   }
 }
-

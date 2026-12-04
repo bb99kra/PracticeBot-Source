@@ -1,88 +1,62 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.github.retrooper.packetevents.event.PacketListener
- *  com.github.retrooper.packetevents.event.PacketSendEvent
- *  com.github.retrooper.packetevents.manager.server.ServerVersion
- *  com.github.retrooper.packetevents.protocol.entity.data.EntityData
- *  com.github.retrooper.packetevents.protocol.packettype.PacketType$Play$Server
- *  com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerEntityMetadata
- *  io.github.retrooper.packetevents.util.SpigotConversionUtil
- *  org.bukkit.World
- *  org.bukkit.entity.Entity
- *  org.bukkit.entity.EntityType
- *  org.bukkit.entity.Player
- */
 package com.sheldera.practicebot.x;
 
 import com.github.retrooper.packetevents.event.PacketListener;
 import com.github.retrooper.packetevents.event.PacketSendEvent;
 import com.github.retrooper.packetevents.manager.server.ServerVersion;
 import com.github.retrooper.packetevents.protocol.entity.data.EntityData;
-import com.github.retrooper.packetevents.protocol.packettype.PacketType;
+import com.github.retrooper.packetevents.protocol.packettype.PacketType.Play.Server;
 import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerEntityMetadata;
 import com.sheldera.nexusnpc.api.npc.NPC;
 import com.sheldera.nexusnpc.api.npc.NPC$Metadata;
-import com.sheldera.practicebot.x.gh;
-import com.sheldera.practicebot.x.gn;
-import com.sheldera.practicebot.x.iI;
 import io.github.retrooper.packetevents.util.SpigotConversionUtil;
 import java.util.Optional;
-import org.bukkit.World;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Player;
 
-class gq
-implements PacketListener {
-    final /* synthetic */ gh aTS;
-    final /* synthetic */ gn aTT;
+class gq implements PacketListener {
+   gq(gn var1, gh var2) {
+      this.aTS = var2;
+      this.aTT = var1;
+   }
 
-    /*
-     * Ignored method signature, as it can't be verified against descriptor
-     */
-    gq(gn gn2, gh gh2) {
-        this.aTS = gh2;
-        this.aTT = gn2;
-    }
+   public void a(PacketSendEvent var1) {
+      if (var1.getPacketType() == Server.ENTITY_METADATA) {
+         WrapperPlayServerEntityMetadata var2 = new WrapperPlayServerEntityMetadata(var1);
+         Entity var3 = SpigotConversionUtil.getEntityById(((Player)var1.getPlayer()).getWorld(), var2.getEntityId());
+         NPC var4 = this.aTS.il().e(var3);
+         if (var4 != null && var4.mU().b(NPC$Metadata.HOLOGRAM_RENDERER)) {
+            int var5 = var1.getUser().getPacketVersion().getProtocolVersion();
+            iI var6 = var4.mU().a(NPC$Metadata.HOLOGRAM_RENDERER);
+            Object var7 = null;
+            String var8 = var6.c(var4, (Player)var1.getPlayer());
+            var7 = var5 <= ServerVersion.V_1_12_2.getProtocolVersion() ? var8 : Optional.of(this.aTT.aE(var8));
+            boolean var9 = var6.d(var4, (Player)var1.getPlayer());
+            boolean var10 = false;
 
-    public void a(PacketSendEvent packetSendEvent) {
-        if (packetSendEvent.getPacketType() != PacketType.Play.Server.ENTITY_METADATA) {
-            return;
-        }
-        WrapperPlayServerEntityMetadata wrapperPlayServerEntityMetadata = new WrapperPlayServerEntityMetadata(packetSendEvent);
-        Entity entity = SpigotConversionUtil.getEntityById((World)((Player)packetSendEvent.getPlayer()).getWorld(), (int)wrapperPlayServerEntityMetadata.getEntityId());
-        NPC nPC = this.aTS.il().e(entity);
-        if (nPC == null || !nPC.mU().b(NPC$Metadata.HOLOGRAM_RENDERER)) {
-            return;
-        }
-        int n2 = packetSendEvent.getUser().getPacketVersion().getProtocolVersion();
-        iI iI2 = (iI)nPC.mU().a(NPC$Metadata.HOLOGRAM_RENDERER);
-        String string = null;
-        String string2 = iI2.c(nPC, (Player)packetSendEvent.getPlayer());
-        string = n2 <= ServerVersion.V_1_12_2.getProtocolVersion() ? string2 : Optional.of(this.aTT.aE(string2));
-        boolean bl2 = iI2.d(nPC, (Player)packetSendEvent.getPlayer());
-        boolean bl3 = false;
-        for (EntityData entityData : wrapperPlayServerEntityMetadata.getEntityMetadata()) {
-            if (bl2 && entityData.getIndex() == 0) {
-                byte by2 = (byte)(((Number)entityData.getValue()).byteValue() | 2);
-                entityData.setValue((Object)by2);
-                bl3 = true;
-                continue;
+            for (EntityData var12 : var2.getEntityMetadata()) {
+               if (var9 && var12.getIndex() == 0) {
+                  byte var13 = (byte)(((Number)var12.getValue()).byteValue() | 2);
+                  var12.setValue(var13);
+                  var10 = true;
+               } else if (var7 != null && var12.getIndex() == 2) {
+                  var12.setValue(var7);
+                  var10 = true;
+               } else if ((
+                     var12.getIndex() == 22 && var5 <= ServerVersion.V_1_19_4.getProtocolVersion()
+                        || var12.getIndex() == 23 && var5 > ServerVersion.V_1_19_4.getProtocolVersion()
+                  )
+                  && var7 != null
+                  && var4.jw().getType() == EntityType.TEXT_DISPLAY) {
+                  var12.setValue(((Optional)var7).get());
+                  var10 = true;
+               }
             }
-            if (string != null && entityData.getIndex() == 2) {
-                entityData.setValue((Object)string);
-                bl3 = true;
-                continue;
+
+            if (var10) {
+               var2.write();
             }
-            if ((entityData.getIndex() != 22 || n2 > ServerVersion.V_1_19_4.getProtocolVersion()) && (entityData.getIndex() != 23 || n2 <= ServerVersion.V_1_19_4.getProtocolVersion()) || string == null || nPC.jw().getType() != EntityType.TEXT_DISPLAY) continue;
-            entityData.setValue(((Optional)((Object)string)).get());
-            bl3 = true;
-        }
-        if (bl3) {
-            wrapperPlayServerEntityMetadata.write();
-        }
-    }
+         }
+      }
+   }
 }
-

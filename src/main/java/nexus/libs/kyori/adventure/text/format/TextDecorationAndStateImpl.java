@@ -1,60 +1,50 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.NotNull
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.kyori.adventure.text.format;
 
 import java.util.Objects;
 import nexus.libs.kyori.adventure.internal.Internals;
-import nexus.libs.kyori.adventure.text.format.TextDecoration;
-import nexus.libs.kyori.adventure.text.format.TextDecoration$State;
-import nexus.libs.kyori.adventure.text.format.TextDecorationAndState;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-final class TextDecorationAndStateImpl
-implements TextDecorationAndState {
-    private final TextDecoration decoration;
-    private final TextDecoration$State state;
+final class TextDecorationAndStateImpl implements TextDecorationAndState {
+   private final TextDecoration decoration;
+   private final TextDecoration$State state;
 
-    TextDecorationAndStateImpl(TextDecoration textDecoration, TextDecoration$State textDecoration$State) {
-        this.decoration = textDecoration;
-        this.state = Objects.requireNonNull(textDecoration$State, "state");
-    }
+   TextDecorationAndStateImpl(TextDecoration var1, TextDecoration$State var2) {
+      this.decoration = var1;
+      this.state = Objects.requireNonNull(var2, "state");
+   }
 
-    @Override
-    @NotNull
-    public TextDecoration decoration() {
-        return this.decoration;
-    }
+   @NotNull
+   @Override
+   public TextDecoration decoration() {
+      return this.decoration;
+   }
 
-    @Override
-    public TextDecoration$State state() {
-        return this.state;
-    }
+   @Override
+   public TextDecoration$State state() {
+      return this.state;
+   }
 
-    public String toString() {
-        return Internals.toString(this);
-    }
+   @Override
+   public String toString() {
+      return Internals.toString(this);
+   }
 
-    public boolean equals(@Nullable Object object) {
-        if (this == object) {
-            return true;
-        }
-        if (object == null || this.getClass() != object.getClass()) {
-            return false;
-        }
-        TextDecorationAndStateImpl textDecorationAndStateImpl = (TextDecorationAndStateImpl)object;
-        return this.decoration == textDecorationAndStateImpl.decoration && this.state == textDecorationAndStateImpl.state;
-    }
+   @Override
+   public boolean equals(@Nullable Object var1) {
+      if (this == var1) {
+         return true;
+      } else if (var1 != null && this.getClass() == var1.getClass()) {
+         TextDecorationAndStateImpl var2 = (TextDecorationAndStateImpl)var1;
+         return this.decoration == var2.decoration && this.state == var2.state;
+      } else {
+         return false;
+      }
+   }
 
-    public int hashCode() {
-        int n2 = this.decoration.hashCode();
-        n2 = 31 * n2 + this.state.hashCode();
-        return n2;
-    }
+   @Override
+   public int hashCode() {
+      int var1 = this.decoration.hashCode();
+      return 31 * var1 + this.state.hashCode();
+   }
 }
-

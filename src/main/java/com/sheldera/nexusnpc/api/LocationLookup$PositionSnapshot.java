@@ -1,19 +1,15 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.nexusnpc.api;
 
 import java.util.UUID;
 
 final class LocationLookup$PositionSnapshot<T> {
-    final double[] aoa;
-    final T aob;
-    final UUID aoc;
+   final double[] aoa;
+   final T aob;
+   final UUID aoc;
 
-    LocationLookup$PositionSnapshot(UUID uUID, double d2, double d3, double d4, T t2) {
-        this.aoc = uUID;
-        this.aoa = new double[]{d2, d3, d4};
-        this.aob = t2;
-    }
+   LocationLookup$PositionSnapshot(UUID var1, double var2, double var4, double var6, T var8) {
+      this.aoc = var1;
+      this.aoa = new double[]{var2, var4, var6};
+      this.aob = (T)var8;
+   }
 }
-

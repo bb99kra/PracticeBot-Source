@@ -1,9 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.command.CommandSender
- */
 package com.sheldera.nexusnpc.core.trait.waypoint;
 
 import com.sheldera.nexusnpc.api.command.CommandContext;
@@ -18,138 +12,124 @@ import com.sheldera.practicebot.x.kl;
 import com.sheldera.practicebot.x.ks;
 import com.sheldera.practicebot.x.kx;
 import com.sheldera.practicebot.x.lo;
-import com.sheldera.practicebot.x.nL;
 import java.lang.reflect.Constructor;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
 import org.bukkit.command.CommandSender;
 
-@TraitName(value="waypoints")
-public class Waypoints
-extends Trait {
-    private kx provider = new kl();
-    private String providerName = $e$1;
-    private static final Map<String, Constructor<? extends kx>> PROVIDERS;
-    private static final /* synthetic */ String $e$0;
-    private static final /* synthetic */ String $e$1;
-    private static final /* synthetic */ String $e$2;
-    private static final /* synthetic */ String $e$3;
-    private static final /* synthetic */ String $e$4;
-    private static final /* synthetic */ String $e$5;
-    private static final /* synthetic */ String $e$6;
+@TraitName("waypoints")
+public class Waypoints extends Trait {
+   private kx provider = new kl();
+   private String providerName;
+   private static final Map<String, Constructor<? extends kx>> PROVIDERS = new HashMap<>();
 
-    public Waypoints() {
-        super($e$0);
-    }
+   public Waypoints() {
+      super($e$0);
+      this.providerName = $e$1;
+   }
 
-    private kx create(String string, Constructor<? extends kx> constructor) {
-        if (constructor == null) {
+   private kx create(String var1, Constructor<? extends kx> var2) {
+      if (var2 == null) {
+         return null;
+      } else {
+         try {
+            return (kx)var2.newInstance();
+         } catch (Exception var4) {
+            var4.printStackTrace();
             return null;
-        }
-        try {
-            return constructor.newInstance(new Object[0]);
-        }
-        catch (Exception exception) {
-            exception.printStackTrace();
-            return null;
-        }
-    }
+         }
+      }
+   }
 
-    public void describeProviders(CommandSender commandSender) {
-        Messaging.b(commandSender, $e$2, new Object[0]);
-        for (String string : PROVIDERS.keySet()) {
-            Messaging.a(commandSender, $e$3 + lo.ax(string));
-        }
-    }
+   public void describeProviders(CommandSender var1) {
+      Messaging.b(var1, $e$2);
 
-    public kx getCurrentProvider() {
-        return this.provider;
-    }
+      for (String var3 : PROVIDERS.keySet()) {
+         Messaging.a(var1, $e$3 + lo.ax(var3));
+      }
+   }
 
-    public String getCurrentProviderName() {
-        return this.providerName;
-    }
+   public kx getCurrentProvider() {
+      return this.provider;
+   }
 
-    public gR getEditor(CommandSender commandSender, CommandContext commandContext) {
-        return this.provider.a(commandSender, commandContext);
-    }
+   public String getCurrentProviderName() {
+      return this.providerName;
+   }
 
-    @Override
-    public void load(DataKey dataKey) {
-        this.providerName = dataKey.getString($e$4, $e$1);
-        this.provider = this.create(this.providerName, PROVIDERS.get(this.providerName));
-        if (this.provider == null) {
-            return;
-        }
-        PersistenceLoader.b(this.provider, dataKey.z1(this.providerName));
-        if (this.npc != null) {
+   public gR getEditor(CommandSender var1, CommandContext var2) {
+      return this.provider.a(var1, var2);
+   }
+
+   @Override
+   public void load(DataKey var1) {
+      this.providerName = var1.getString($e$4, $e$1);
+      this.provider = this.create(this.providerName, PROVIDERS.get(this.providerName));
+      if (this.provider != null) {
+         PersistenceLoader.b(this.provider, var1.z1(this.providerName));
+         if (this.npc != null) {
             this.provider.bx(this.npc);
-        }
-    }
+         }
+      }
+   }
 
-    @Override
-    public void onSpawn() {
-        if (this.provider != null) {
-            this.provider.bx(this.getNPC());
-        }
-    }
+   @Override
+   public void onSpawn() {
+      if (this.provider != null) {
+         this.provider.bx(this.getNPC());
+      }
+   }
 
-    @Override
-    public void save(DataKey dataKey) {
-        if (this.provider == null) {
-            return;
-        }
-        PersistenceLoader.a(this.provider, dataKey.z1(this.providerName));
-        dataKey.setString($e$4, this.providerName);
-    }
+   @Override
+   public void save(DataKey var1) {
+      if (this.provider != null) {
+         PersistenceLoader.a(this.provider, var1.z1(this.providerName));
+         var1.setString($e$4, this.providerName);
+      }
+   }
 
-    public boolean setWaypointProvider(String string) {
-        if (string == null || string.isEmpty()) {
-            if (this.provider != null) {
-                this.provider.onRemove();
-            }
-            this.provider = null;
-            return true;
-        }
-        string = string.toLowerCase(Locale.ROOT);
-        Constructor<? extends kx> constructor = PROVIDERS.get(string);
-        if (this.provider != null) {
+   public boolean setWaypointProvider(String var1) {
+      if (var1 != null && !var1.isEmpty()) {
+         var1 = var1.toLowerCase(Locale.ROOT);
+         Constructor var2 = PROVIDERS.get(var1);
+         if (this.provider != null) {
             this.provider.onRemove();
-        }
-        this.provider = null;
-        this.providerName = null;
-        if (constructor == null || (this.provider = this.create(string, constructor)) == null) {
+         }
+
+         this.provider = null;
+         this.providerName = null;
+         if (var2 != null && (this.provider = this.create(var1, var2)) != null) {
+            this.providerName = var1;
+            if (this.npc != null && this.npc.nv()) {
+               this.provider.bx(this.npc);
+            }
+
+            return true;
+         } else {
             return false;
-        }
-        this.providerName = string;
-        if (this.npc != null && this.npc.nv()) {
-            this.provider.bx(this.npc);
-        }
-        return true;
-    }
+         }
+      } else {
+         if (this.provider != null) {
+            this.provider.onRemove();
+         }
 
-    public static void registerWaypointProvider(Class<? extends kx> clazz, String string) {
-        try {
-            PROVIDERS.put(string, clazz.getConstructor(new Class[0]));
-        }
-        catch (Exception exception) {
-            exception.printStackTrace();
-        }
-    }
+         this.provider = null;
+         return true;
+      }
+   }
 
-    static {
-        $e$0 = nL.h("xA9Dxya6ayUY", 163585508);
-        $e$1 = nL.h("6S12b5C8", -2020975332);
-        $e$2 = nL.h("C/Jp8x3DQhY31p1InbxSgJaKMJ9NNCTmCwihSKeQIXsiuBGLQRsYXpkJhEgW", 1501358663);
-        $e$3 = nL.h("NmJMUTB/", -811831833);
-        $e$4 = nL.h("A4n8ThM5bzs=", 2104564428);
-        $e$5 = nL.h("17afHSxK", 1725194653);
-        $e$6 = nL.h("hWuexcJA", 1494771661);
-        PROVIDERS = new HashMap<String, Constructor<? extends kx>>();
-        Waypoints.registerWaypointProvider(kl.class, $e$1);
-        Waypoints.registerWaypointProvider(ks.class, $e$5);
-        Waypoints.registerWaypointProvider(kf.class, $e$6);
-    }
+   public static void registerWaypointProvider(Class<? extends kx> var0, String var1) {
+      try {
+         PROVIDERS.put(var1, var0.getConstructor());
+      } catch (Exception var3) {
+         var3.printStackTrace();
+      }
+   }
+
+   static {
+      registerWaypointProvider(kl.class, $e$1);
+      registerWaypointProvider(ks.class, $e$5);
+      registerWaypointProvider(kf.class, $e$6);
+   }
 }
-

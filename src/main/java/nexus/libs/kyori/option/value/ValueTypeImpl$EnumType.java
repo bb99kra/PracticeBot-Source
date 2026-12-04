@@ -1,31 +1,26 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package nexus.libs.kyori.option.value;
 
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
-import nexus.libs.kyori.option.value.ValueTypeImpl;
 
-final class ValueTypeImpl$EnumType<E extends Enum<E>>
-extends ValueTypeImpl<E> {
-    private final Map<String, E> values = new HashMap<String, E>();
+final class ValueTypeImpl$EnumType<E extends Enum<E>> extends ValueTypeImpl<E> {
+   private final Map<String, E> values = new HashMap<>();
 
-    ValueTypeImpl$EnumType(Class<E> clazz) {
-        super(clazz);
-        for (Enum enum_ : (Enum[])clazz.getEnumConstants()) {
-            this.values.put(enum_.name().toLowerCase(Locale.ROOT), enum_);
-        }
-    }
+   ValueTypeImpl$EnumType(Class<E> var1) {
+      super(var1);
 
-    @Override
-    public E parse(String string) {
-        Enum enum_ = (Enum)this.values.get(string.toLowerCase(Locale.ROOT));
-        if (enum_ == null) {
-            throw ValueTypeImpl$EnumType.doNotKnowHowToTurn(string, this.type(), null);
-        }
-        return (E)enum_;
-    }
+      for (Enum var5 : (Enum[])var1.getEnumConstants()) {
+         this.values.put(var5.name().toLowerCase(Locale.ROOT), (E)var5);
+      }
+   }
+
+   public E parse(String var1) {
+      Enum var2 = this.values.get(var1.toLowerCase(Locale.ROOT));
+      if (var2 == null) {
+         throw doNotKnowHowToTurn(var1, this.type(), null);
+      } else {
+         return (E)var2;
+      }
+   }
 }
-

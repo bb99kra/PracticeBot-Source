@@ -1,11 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.command.CommandSender
- *  org.bukkit.entity.EntityType
- *  org.bukkit.entity.Goat
- */
 package com.sheldera.nexusnpc.core.trait.versioned;
 
 import com.sheldera.nexusnpc.api.command.Command;
@@ -16,90 +8,95 @@ import com.sheldera.nexusnpc.api.persistence.Persist;
 import com.sheldera.nexusnpc.api.trait.Trait;
 import com.sheldera.nexusnpc.api.trait.TraitName;
 import com.sheldera.nexusnpc.api.util.Messaging;
-import com.sheldera.practicebot.x.nL;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Goat;
 
-@TraitName(value="goattrait")
-public class GoatTrait
-extends Trait {
-    @Persist
-    private boolean leftHorn = true;
-    @Persist
-    private boolean rightHorn = true;
-    private static boolean SUPPORTS_HORNS;
-    private static final /* synthetic */ String $e$0;
-    private static final /* synthetic */ String $e$1;
+@TraitName("goattrait")
+public class GoatTrait extends Trait {
+   @Persist
+   private boolean leftHorn = true;
+   @Persist
+   private boolean rightHorn = true;
+   private static boolean SUPPORTS_HORNS = true;
 
-    public GoatTrait() {
-        super($e$0);
-    }
+   public GoatTrait() {
+      super($e$0);
+   }
 
-    public boolean isLeftHorn() {
-        return this.leftHorn;
-    }
+   public boolean isLeftHorn() {
+      return this.leftHorn;
+   }
 
-    public boolean isRightHorn() {
-        return this.rightHorn;
-    }
+   public boolean isRightHorn() {
+      return this.rightHorn;
+   }
 
-    @Override
-    public void run() {
-        if (this.npc.nv() && this.npc.getCosmeticEntity() instanceof Goat) {
-            Goat goat = (Goat)this.npc.getCosmeticEntity();
-            if (SUPPORTS_HORNS) {
-                try {
-                    goat.setRightHorn(this.rightHorn);
-                    goat.setLeftHorn(this.leftHorn);
-                }
-                catch (Throwable throwable) {
-                    SUPPORTS_HORNS = false;
-                }
+   @Override
+   public void run() {
+      if (this.npc.nv() && this.npc.getCosmeticEntity() instanceof Goat) {
+         Goat var1 = (Goat)this.npc.getCosmeticEntity();
+         if (SUPPORTS_HORNS) {
+            try {
+               var1.setRightHorn(this.rightHorn);
+               var1.setLeftHorn(this.leftHorn);
+            } catch (Throwable var3) {
+               SUPPORTS_HORNS = false;
             }
-        }
-    }
+         }
+      }
+   }
 
-    public void setLeftHorn(boolean bl2) {
-        this.leftHorn = bl2;
-    }
+   public void setLeftHorn(boolean var1) {
+      this.leftHorn = var1;
+   }
 
-    public void setRightHorn(boolean bl2) {
-        this.rightHorn = bl2;
-    }
+   public void setRightHorn(boolean var1) {
+      this.rightHorn = var1;
+   }
 
-    @Command(km={"npc"}, kv="goat -l(eft) -r(ight) -n(either) -b(oth) horn", kn="", ks={"goat"}, ko="lrnb", kr=1, kq=1, fO="nexusnpc.npc.goat")
-    @Requirements(kQ=true, kP=true, kM={EntityType.GOAT})
-    public static void goat(CommandContext commandContext, CommandSender commandSender, NPC nPC) {
-        GoatTrait goatTrait = nPC.l(GoatTrait.class);
-        boolean bl2 = goatTrait.isLeftHorn();
-        boolean bl3 = goatTrait.isRightHorn();
-        if (commandContext.a('l')) {
-            boolean bl4 = bl2 = !bl2;
-        }
-        if (commandContext.a('r')) {
-            boolean bl5 = bl3 = !bl3;
-        }
-        if (commandContext.a('b')) {
-            bl3 = true;
-            bl2 = true;
-        }
-        if (commandContext.a('n')) {
-            bl3 = false;
-            bl2 = false;
-        }
-        goatTrait.setLeftHorn(bl2);
-        goatTrait.setRightHorn(bl3);
-        String string = Messaging.c($e$1, nPC.jx(), bl2, bl3);
-        if (!string.isEmpty()) {
-            Messaging.a(commandSender, string);
-        }
-    }
+   @Command(
+      km = {"npc"},
+      kv = "goat -l(eft) -r(ight) -n(either) -b(oth) horn",
+      kn = "",
+      ks = {"goat"},
+      ko = "lrnb",
+      kr = 1,
+      kq = 1,
+      fO = "nexusnpc.npc.goat"
+   )
+   @Requirements(
+      kQ = true,
+      kP = true,
+      kM = {EntityType.GOAT}
+   )
+   public static void goat(CommandContext var0, CommandSender var1, NPC var2) {
+      GoatTrait var3 = var2.l(GoatTrait.class);
+      boolean var4 = var3.isLeftHorn();
+      boolean var5 = var3.isRightHorn();
+      if (var0.a('l')) {
+         var4 = !var4;
+      }
 
-    static {
-        $e$0 = nL.h("Fp3/6PBy4Ayc", 1199403858);
-        $e$1 = nL.h("xpiE59GvMyrtwmFBd9MZmZ38N1g6mOqVOiU9JBr6mVKhyfoV", -221752935);
-        SUPPORTS_HORNS = true;
-    }
+      if (var0.a('r')) {
+         var5 = !var5;
+      }
+
+      if (var0.a('b')) {
+         var5 = true;
+         var4 = true;
+      }
+
+      if (var0.a('n')) {
+         var5 = false;
+         var4 = false;
+      }
+
+      var3.setLeftHorn(var4);
+      var3.setRightHorn(var5);
+      String var6 = Messaging.c($e$1, var2.jx(), var4, var5);
+      if (!var6.isEmpty()) {
+         Messaging.a(var1, var6);
+      }
+   }
 }
-

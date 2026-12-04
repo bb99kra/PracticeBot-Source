@@ -1,11 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.google.common.collect.Iterables
- *  com.google.common.collect.Lists
- *  org.bukkit.NamespacedKey
- */
 package com.sheldera.nexusnpc.api.npc.templates;
 
 import com.google.common.collect.Iterables;
@@ -17,111 +9,78 @@ import com.sheldera.nexusnpc.api.event.NPCLeftClickEvent;
 import com.sheldera.nexusnpc.api.event.NPCRightClickEvent;
 import com.sheldera.nexusnpc.api.event.NPCSpawnEvent;
 import com.sheldera.nexusnpc.api.npc.NPC;
-import com.sheldera.nexusnpc.api.npc.templates.CommandEventAction;
-import com.sheldera.nexusnpc.api.npc.templates.CommandListExecutor;
-import com.sheldera.nexusnpc.api.npc.templates.TemplateRegistry$TemplateErrorReporter;
-import com.sheldera.nexusnpc.api.npc.templates.TemplateWorkspace;
-import com.sheldera.nexusnpc.api.npc.templates.TraitLoaderAction;
-import com.sheldera.nexusnpc.api.npc.templates.YamlReplacementAction;
 import com.sheldera.nexusnpc.api.persistence.PersistenceLoader;
 import com.sheldera.nexusnpc.api.util.DataKey;
-import com.sheldera.practicebot.x.nL;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
 import org.bukkit.NamespacedKey;
 
 public class Template {
-    private final List<Consumer<NPC>> aFS = new ArrayList<Consumer<NPC>>();
-    private final NamespacedKey aFT;
-    private static final /* synthetic */ String aFU;
-    private static final /* synthetic */ String aFV;
-    private static final /* synthetic */ String aFW;
-    private static final /* synthetic */ String aFX;
-    private static final /* synthetic */ String aFY;
-    private static final /* synthetic */ String aFZ;
-    private static final /* synthetic */ String aGa;
-    private static final /* synthetic */ String aGb;
-    private static final /* synthetic */ String aGc;
+   private final List<Consumer<NPC>> aFS = new ArrayList<>();
+   private final NamespacedKey aFT;
 
-    private Template(NamespacedKey namespacedKey) {
-        this.aFT = namespacedKey;
-    }
+   private Template(NamespacedKey var1) {
+      this.aFT = var1;
+   }
 
-    private void c(Consumer<NPC> consumer) {
-        this.aFS.add(consumer);
-    }
+   private void c(Consumer<NPC> var1) {
+      this.aFS.add(var1);
+   }
 
-    public void al(NPC nPC) {
-        boolean bl2 = nPC.nv();
-        if (bl2) {
-            nPC.a(DespawnReason.PENDING_RESPAWN);
-        }
-        for (Consumer<NPC> consumer : this.aFS) {
-            consumer.accept(nPC);
-        }
-        if (bl2) {
-            nPC.i(nPC.nr());
-        }
-    }
+   public void al(NPC var1) {
+      boolean var2 = var1.nv();
+      if (var2) {
+         var1.a(DespawnReason.PENDING_RESPAWN);
+      }
 
-    public NamespacedKey nC() {
-        return this.aFT;
-    }
+      for (Consumer var4 : this.aFS) {
+         var4.accept(var1);
+      }
 
-    public static Template a(TemplateRegistry.TemplateErrorReporter templateErrorReporter, TemplateWorkspace templateWorkspace, NamespacedKey namespacedKey, DataKey dataKey) {
-        Template template = new Template(namespacedKey);
-        if (dataKey.A(aFU)) {
-            template.c(PersistenceLoader.a(YamlReplacementAction.class, dataKey.z1(aFU)));
-        }
-        if (dataKey.A(aFV)) {
-            template.c(new TraitLoaderAction(templateErrorReporter, templateWorkspace, dataKey.z1(aFV)));
-        }
-        if (dataKey.A(aFW)) {
-            Template.a(template, templateWorkspace, dataKey.z1(aFW));
-        }
-        return template;
-    }
+      if (var2) {
+         var1.i(var1.nr());
+      }
+   }
 
-    private static void a(Template template, TemplateWorkspace templateWorkspace, DataKey dataKey2) {
-        for (DataKey dataKey3 : dataKey2.om()) {
-            ArrayList arrayList = Lists.newArrayList((Iterable)Iterables.transform(dataKey3.ok(), dataKey -> dataKey.getString("")));
-            if (dataKey3.name().equals(aFX)) {
-                template.c(new CommandEventAction(NPCSpawnEvent.class, new CommandListExecutor(arrayList)));
-                continue;
-            }
-            if (dataKey3.name().equals(aFY)) {
-                template.c(new CommandEventAction(NPCDeathEvent.class, new CommandListExecutor(arrayList)));
-                continue;
-            }
-            if (dataKey3.name().equals(aFZ)) {
-                template.c(new CommandEventAction(NPCDamageEvent.class, new CommandListExecutor(arrayList)));
-                continue;
-            }
-            if (dataKey3.name().equals(aGa)) {
-                template.c(new CommandEventAction(NPCLeftClickEvent.class, new CommandListExecutor(arrayList)));
-                continue;
-            }
-            if (dataKey3.name().equals(aGb)) {
-                template.c(new CommandEventAction(NPCRightClickEvent.class, new CommandListExecutor(arrayList)));
-                continue;
-            }
-            if (!dataKey3.name().equals(aGc)) continue;
-            CommandListExecutor commandListExecutor = new CommandListExecutor(arrayList);
-            template.c(nPC -> commandListExecutor.ak((NPC)nPC));
-        }
-    }
+   public NamespacedKey nC() {
+      return this.aFT;
+   }
 
-    static {
-        aFU = nL.h("QEDY5BQlOuHt/faJ", -1508401465);
-        aFV = nL.h("uhljjsb0", 695275435);
-        aFW = nL.h("3D1GabYStLk=", 428410428);
-        aFX = nL.h("2VFhjNmkvoU=", -794729476);
-        aFY = nL.h("mklgOvrRF4U=", -190737681);
-        aFZ = nL.h("Z5qDFcA+aIk4", -40923370);
-        aGa = nL.h("dSPpWqqQE/VWCgzZQQ==", 143737483);
-        aGb = nL.h("/9sR685lKIN3mJC4XWQ=", -848029528);
-        aGc = nL.h("+2l/5bfwP/v7/RpL2qzXeB4=", -231190969);
-    }
+   public static Template a(TemplateRegistry$TemplateErrorReporter var0, TemplateWorkspace var1, NamespacedKey var2, DataKey var3) {
+      Template var4 = new Template(var2);
+      if (var3.A(aFU)) {
+         var4.c(PersistenceLoader.a(YamlReplacementAction.class, var3.z1(aFU)));
+      }
+
+      if (var3.A(aFV)) {
+         var4.c(new TraitLoaderAction(var0, var1, var3.z1(aFV)));
+      }
+
+      if (var3.A(aFW)) {
+         a(var4, var1, var3.z1(aFW));
+      }
+
+      return var4;
+   }
+
+   private static void a(Template var0, TemplateWorkspace var1, DataKey var2) {
+      for (DataKey var4 : var2.om()) {
+         ArrayList var5 = Lists.newArrayList(Iterables.transform(var4.ok(), var0x -> var0x.getString("")));
+         if (var4.name().equals(aFX)) {
+            var0.c(new CommandEventAction(NPCSpawnEvent.class, new CommandListExecutor(var5)));
+         } else if (var4.name().equals(aFY)) {
+            var0.c(new CommandEventAction(NPCDeathEvent.class, new CommandListExecutor(var5)));
+         } else if (var4.name().equals(aFZ)) {
+            var0.c(new CommandEventAction(NPCDamageEvent.class, new CommandListExecutor(var5)));
+         } else if (var4.name().equals(aGa)) {
+            var0.c(new CommandEventAction(NPCLeftClickEvent.class, new CommandListExecutor(var5)));
+         } else if (var4.name().equals(aGb)) {
+            var0.c(new CommandEventAction(NPCRightClickEvent.class, new CommandListExecutor(var5)));
+         } else if (var4.name().equals(aGc)) {
+            CommandListExecutor var6 = new CommandListExecutor(var5);
+            var0.c(var1x -> var6.ak(var1x));
+         }
+      }
+   }
 }
-

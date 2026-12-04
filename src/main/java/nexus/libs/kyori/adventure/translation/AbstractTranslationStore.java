@@ -1,10 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.NotNull
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.kyori.adventure.translation;
 
 import java.util.Locale;
@@ -16,144 +9,134 @@ import java.util.function.Function;
 import java.util.stream.Stream;
 import nexus.libs.kyori.adventure.internal.Internals;
 import nexus.libs.kyori.adventure.key.Key;
-import nexus.libs.kyori.adventure.translation.AbstractTranslationStore$Translation;
-import nexus.libs.kyori.adventure.translation.TranslationStore;
 import nexus.libs.kyori.adventure.util.TriState;
 import nexus.libs.kyori.examination.Examinable;
 import nexus.libs.kyori.examination.ExaminableProperty;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-public abstract class AbstractTranslationStore<T>
-implements TranslationStore<T>,
-Examinable {
-    @NotNull
-    private final Key name;
-    private final Map<String, AbstractTranslationStore$Translation> translations = new ConcurrentHashMap<String, AbstractTranslationStore$Translation>();
-    @NotNull
-    private volatile Locale defaultLocale = Locale.US;
+public abstract class AbstractTranslationStore<T> implements TranslationStore<T>, Examinable {
+   @NotNull
+   private final Key name;
+   private final Map<String, AbstractTranslationStore<T>.Translation> translations = new ConcurrentHashMap<>();
+   @NotNull
+   private volatile Locale defaultLocale = Locale.US;
 
-    protected AbstractTranslationStore(@NotNull Key key) {
-        this.name = Objects.requireNonNull(key, "name");
-    }
+   protected AbstractTranslationStore(@NotNull Key var1) {
+      this.name = Objects.requireNonNull(var1, "name");
+   }
 
-    @Nullable
-    public T translationValue(@NotNull String string, @NotNull Locale locale) {
-        AbstractTranslationStore$Translation abstractTranslationStore$Translation = this.translations.get(Objects.requireNonNull(string, "key"));
-        if (abstractTranslationStore$Translation == null) {
-            return null;
-        }
-        return (T)AbstractTranslationStore$Translation.access$000(abstractTranslationStore$Translation, Objects.requireNonNull(locale, "locale"));
-    }
+   @Nullable
+   public T translationValue(@NotNull String var1, @NotNull Locale var2) {
+      AbstractTranslationStore$Translation var3 = this.translations.get(Objects.requireNonNull(var1, "key"));
+      return (T)(var3 == null ? null : AbstractTranslationStore$Translation.access$000(var3, Objects.requireNonNull(var2, "locale")));
+   }
 
-    @Override
-    public final boolean contains(@NotNull String string) {
-        return this.translations.containsKey(string);
-    }
+   @Override
+   public final boolean contains(@NotNull String var1) {
+      return this.translations.containsKey(var1);
+   }
 
-    @Override
-    public final boolean contains(@NotNull String string, @NotNull Locale locale) {
-        AbstractTranslationStore$Translation abstractTranslationStore$Translation = this.translations.get(Objects.requireNonNull(string, "key"));
-        if (abstractTranslationStore$Translation == null) {
-            return false;
-        }
-        return AbstractTranslationStore$Translation.access$100(abstractTranslationStore$Translation).get(Objects.requireNonNull(locale, "locale")) != null;
-    }
+   @Override
+   public final boolean contains(@NotNull String var1, @NotNull Locale var2) {
+      AbstractTranslationStore$Translation var3 = this.translations.get(Objects.requireNonNull(var1, "key"));
+      return var3 == null ? false : AbstractTranslationStore$Translation.access$100(var3).get(Objects.requireNonNull(var2, "locale")) != null;
+   }
 
-    @Override
-    public final boolean canTranslate(@NotNull String string, @NotNull Locale locale) {
-        AbstractTranslationStore$Translation abstractTranslationStore$Translation = this.translations.get(Objects.requireNonNull(string, "key"));
-        if (abstractTranslationStore$Translation == null) {
-            return false;
-        }
-        return AbstractTranslationStore$Translation.access$000(abstractTranslationStore$Translation, Objects.requireNonNull(locale, "locale")) != null;
-    }
+   @Override
+   public final boolean canTranslate(@NotNull String var1, @NotNull Locale var2) {
+      AbstractTranslationStore$Translation var3 = this.translations.get(Objects.requireNonNull(var1, "key"));
+      return var3 == null ? false : AbstractTranslationStore$Translation.access$000(var3, Objects.requireNonNull(var2, "locale")) != null;
+   }
 
-    @Override
-    public final void defaultLocale(@NotNull Locale locale) {
-        this.defaultLocale = Objects.requireNonNull(locale, "locale");
-    }
+   @Override
+   public final void defaultLocale(@NotNull Locale var1) {
+      this.defaultLocale = Objects.requireNonNull(var1, "locale");
+   }
 
-    @Override
-    public final void register(@NotNull String string2, @NotNull Locale locale, @NotNull T t2) {
-        AbstractTranslationStore$Translation.access$200(this.translations.computeIfAbsent(string2, string -> new AbstractTranslationStore$Translation(this, (String)string, null)), locale, t2);
-    }
+   @Override
+   public final void register(@NotNull String var1, @NotNull Locale var2, @NotNull T var3) {
+      AbstractTranslationStore$Translation.access$200(
+         this.translations.computeIfAbsent(var1, var1x -> new AbstractTranslationStore$Translation(this, var1x, null)), var2, var3
+      );
+   }
 
-    @Override
-    public final void registerAll(@NotNull Locale locale, @NotNull Map<String, T> map) {
-        this.registerAll(locale, map.keySet(), map::get);
-    }
+   @Override
+   public final void registerAll(@NotNull Locale var1, @NotNull Map<String, T> var2) {
+      this.registerAll(var1, var2.keySet(), var2::get);
+   }
 
-    @Override
-    public final void registerAll(@NotNull Locale locale, @NotNull Set<String> set, Function<String, T> function) {
-        IllegalArgumentException illegalArgumentException = null;
-        int n2 = 0;
-        for (String string : set) {
-            try {
-                this.register(string, locale, function.apply(string));
+   @Override
+   public final void registerAll(@NotNull Locale var1, @NotNull Set<String> var2, Function<String, T> var3) {
+      IllegalArgumentException var4 = null;
+      int var5 = 0;
+
+      for (String var7 : var2) {
+         try {
+            this.register(var7, var1, (T)var3.apply(var7));
+         } catch (IllegalArgumentException var9) {
+            if (var4 == null) {
+               var4 = var9;
             }
-            catch (IllegalArgumentException illegalArgumentException2) {
-                if (illegalArgumentException == null) {
-                    illegalArgumentException = illegalArgumentException2;
-                }
-                ++n2;
-            }
-        }
-        if (illegalArgumentException != null) {
-            if (n2 == 1) {
-                throw illegalArgumentException;
-            }
-            if (n2 > 1) {
-                throw new IllegalArgumentException(String.format("Invalid key (and %d more)", n2 - 1), illegalArgumentException);
-            }
-        }
-    }
 
-    @Override
-    public final void unregister(@NotNull String string) {
-        this.translations.remove(string);
-    }
+            var5++;
+         }
+      }
 
-    @Override
-    @NotNull
-    public final Key name() {
-        return this.name;
-    }
+      if (var4 != null) {
+         if (var5 == 1) {
+            throw var4;
+         }
 
-    @Override
-    @NotNull
-    public final TriState hasAnyTranslations() {
-        return TriState.byBoolean(!this.translations.isEmpty());
-    }
+         if (var5 > 1) {
+            throw new IllegalArgumentException(String.format("Invalid key (and %d more)", var5 - 1), var4);
+         }
+      }
+   }
 
-    @Override
-    @NotNull
-    public final Stream<? extends ExaminableProperty> examinableProperties() {
-        return Stream.of(ExaminableProperty.of("translations", this.translations));
-    }
+   @Override
+   public final void unregister(@NotNull String var1) {
+      this.translations.remove(var1);
+   }
 
-    public final boolean equals(Object object) {
-        if (this == object) {
-            return true;
-        }
-        if (!(object instanceof AbstractTranslationStore)) {
-            return false;
-        }
-        AbstractTranslationStore abstractTranslationStore = (AbstractTranslationStore)object;
-        return this.name.equals(abstractTranslationStore.name);
-    }
+   @NotNull
+   @Override
+   public final Key name() {
+      return this.name;
+   }
 
-    public final int hashCode() {
-        return this.name.hashCode();
-    }
+   @NotNull
+   @Override
+   public final TriState hasAnyTranslations() {
+      return TriState.byBoolean(!this.translations.isEmpty());
+   }
 
-    @NotNull
-    public final String toString() {
-        return Internals.toString(this);
-    }
+   @NotNull
+   @Override
+   public final Stream<? extends ExaminableProperty> examinableProperties() {
+      return Stream.of(ExaminableProperty.of("translations", this.translations));
+   }
 
-    static /* synthetic */ Locale access$300(AbstractTranslationStore abstractTranslationStore) {
-        return abstractTranslationStore.defaultLocale;
-    }
+   @Override
+   public final boolean equals(Object var1) {
+      if (this == var1) {
+         return true;
+      } else if (!(var1 instanceof AbstractTranslationStore)) {
+         return false;
+      } else {
+         AbstractTranslationStore var2 = (AbstractTranslationStore)var1;
+         return this.name.equals(var2.name);
+      }
+   }
+
+   @Override
+   public final int hashCode() {
+      return this.name.hashCode();
+   }
+
+   @NotNull
+   @Override
+   public final String toString() {
+      return Internals.toString(this);
+   }
 }
-

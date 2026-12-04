@@ -1,12 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.ApiStatus$OverrideOnly
- *  org.jetbrains.annotations.Contract
- *  org.jetbrains.annotations.NotNull
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.kyori.adventure.audience;
 
 import java.util.Collections;
@@ -15,10 +6,6 @@ import java.util.UUID;
 import java.util.function.Consumer;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
-import nexus.libs.kyori.adventure.audience.Audience;
-import nexus.libs.kyori.adventure.audience.Audiences;
-import nexus.libs.kyori.adventure.audience.ForwardingAudience;
-import nexus.libs.kyori.adventure.audience.MessageType;
 import nexus.libs.kyori.adventure.bossbar.BossBar;
 import nexus.libs.kyori.adventure.chat.ChatType$Bound;
 import nexus.libs.kyori.adventure.chat.SignedMessage;
@@ -35,190 +22,188 @@ import nexus.libs.kyori.adventure.sound.Sound$Emitter;
 import nexus.libs.kyori.adventure.sound.SoundStop;
 import nexus.libs.kyori.adventure.text.Component;
 import nexus.libs.kyori.adventure.title.TitlePart;
-import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import org.jetbrains.annotations.ApiStatus.OverrideOnly;
 
-public interface ForwardingAudience$Single
-extends ForwardingAudience {
-    @ApiStatus.OverrideOnly
-    @NotNull
-    public Audience audience();
+public interface ForwardingAudience$Single extends ForwardingAudience {
+   @OverrideOnly
+   @NotNull
+   Audience audience();
 
-    @Override
-    @Deprecated
-    @NotNull
-    default public Iterable<? extends Audience> audiences() {
-        return Collections.singleton(this.audience());
-    }
+   @Deprecated
+   @NotNull
+   @Override
+   default Iterable<? extends Audience> audiences() {
+      return Collections.singleton(this.audience());
+   }
 
-    @Override
-    @NotNull
-    default public <T> Optional<T> get(@NotNull Pointer<T> pointer) {
-        return this.audience().get(pointer);
-    }
+   @NotNull
+   @Override
+   default <T> Optional<T> get(@NotNull Pointer<T> var1) {
+      return this.audience().get(var1);
+   }
 
-    @Override
-    @Contract(value="_, null -> null; _, !null -> !null")
-    @Nullable
-    default public <T> T getOrDefault(@NotNull Pointer<T> pointer, @Nullable T t2) {
-        return this.audience().getOrDefault(pointer, t2);
-    }
+   @Contract("_, null -> null; _, !null -> !null")
+   @Nullable
+   @Override
+   default <T> T getOrDefault(@NotNull Pointer<T> var1, @Nullable T var2) {
+      return this.audience().getOrDefault(var1, (T)var2);
+   }
 
-    @Override
-    default public <T> T getOrDefaultFrom(@NotNull Pointer<T> pointer, @NotNull Supplier<? extends T> supplier) {
-        return this.audience().getOrDefaultFrom(pointer, supplier);
-    }
+   @Override
+   default <T> T getOrDefaultFrom(@NotNull Pointer<T> var1, @NotNull Supplier<? extends T> var2) {
+      return this.audience().getOrDefaultFrom(var1, var2);
+   }
 
-    @Override
-    @NotNull
-    default public Audience filterAudience(@NotNull Predicate<? super Audience> predicate) {
-        Audience audience = this.audience();
-        return predicate.test(audience) ? this : Audience.empty();
-    }
+   @NotNull
+   @Override
+   default Audience filterAudience(@NotNull Predicate<? super Audience> var1) {
+      Audience var2 = this.audience();
+      return (Audience)(var1.test(var2) ? this : Audience.empty());
+   }
 
-    @Override
-    default public void forEachAudience(@NotNull Consumer<? super Audience> consumer) {
-        this.audience().forEachAudience(consumer);
-    }
+   @Override
+   default void forEachAudience(@NotNull Consumer<? super Audience> var1) {
+      this.audience().forEachAudience(var1);
+   }
 
-    @Override
-    @NotNull
-    default public Pointers pointers() {
-        return this.audience().pointers();
-    }
+   @NotNull
+   @Override
+   default Pointers pointers() {
+      return this.audience().pointers();
+   }
 
-    @Override
-    default public void sendMessage(@NotNull Component component) {
-        this.audience().sendMessage(component);
-    }
+   @Override
+   default void sendMessage(@NotNull Component var1) {
+      this.audience().sendMessage(var1);
+   }
 
-    @Override
-    default public void sendMessage(@NotNull Component component, ChatType$Bound chatType$Bound) {
-        this.audience().sendMessage(component, chatType$Bound);
-    }
+   @Override
+   default void sendMessage(@NotNull Component var1, ChatType$Bound var2) {
+      this.audience().sendMessage(var1, var2);
+   }
 
-    @Override
-    default public void sendMessage(@NotNull SignedMessage signedMessage, ChatType$Bound chatType$Bound) {
-        this.audience().sendMessage(signedMessage, chatType$Bound);
-    }
+   @Override
+   default void sendMessage(@NotNull SignedMessage var1, ChatType$Bound var2) {
+      this.audience().sendMessage(var1, var2);
+   }
 
-    @Override
-    default public void deleteMessage(SignedMessage$Signature signedMessage$Signature) {
-        this.audience().deleteMessage(signedMessage$Signature);
-    }
+   @Override
+   default void deleteMessage(SignedMessage$Signature var1) {
+      this.audience().deleteMessage(var1);
+   }
 
-    @Override
-    @Deprecated
-    default public void sendMessage(@NotNull Identified identified, @NotNull Component component, @NotNull MessageType messageType) {
-        this.audience().sendMessage(identified, component, messageType);
-    }
+   @Deprecated
+   @Override
+   default void sendMessage(@NotNull Identified var1, @NotNull Component var2, @NotNull MessageType var3) {
+      this.audience().sendMessage(var1, var2, var3);
+   }
 
-    @Override
-    @Deprecated
-    default public void sendMessage(@NotNull Identity identity, @NotNull Component component, @NotNull MessageType messageType) {
-        this.audience().sendMessage(identity, component, messageType);
-    }
+   @Deprecated
+   @Override
+   default void sendMessage(@NotNull Identity var1, @NotNull Component var2, @NotNull MessageType var3) {
+      this.audience().sendMessage(var1, var2, var3);
+   }
 
-    @Override
-    default public void sendActionBar(@NotNull Component component) {
-        this.audience().sendActionBar(component);
-    }
+   @Override
+   default void sendActionBar(@NotNull Component var1) {
+      this.audience().sendActionBar(var1);
+   }
 
-    @Override
-    default public void sendPlayerListHeader(@NotNull Component component) {
-        this.audience().sendPlayerListHeader(component);
-    }
+   @Override
+   default void sendPlayerListHeader(@NotNull Component var1) {
+      this.audience().sendPlayerListHeader(var1);
+   }
 
-    @Override
-    default public void sendPlayerListFooter(@NotNull Component component) {
-        this.audience().sendPlayerListFooter(component);
-    }
+   @Override
+   default void sendPlayerListFooter(@NotNull Component var1) {
+      this.audience().sendPlayerListFooter(var1);
+   }
 
-    @Override
-    default public void sendPlayerListHeaderAndFooter(@NotNull Component component, @NotNull Component component2) {
-        this.audience().sendPlayerListHeaderAndFooter(component, component2);
-    }
+   @Override
+   default void sendPlayerListHeaderAndFooter(@NotNull Component var1, @NotNull Component var2) {
+      this.audience().sendPlayerListHeaderAndFooter(var1, var2);
+   }
 
-    @Override
-    default public <T> void sendTitlePart(@NotNull TitlePart<T> titlePart, @NotNull T t2) {
-        this.audience().sendTitlePart(titlePart, t2);
-    }
+   @Override
+   default <T> void sendTitlePart(@NotNull TitlePart<T> var1, @NotNull T var2) {
+      this.audience().sendTitlePart(var1, var2);
+   }
 
-    @Override
-    default public void clearTitle() {
-        this.audience().clearTitle();
-    }
+   @Override
+   default void clearTitle() {
+      this.audience().clearTitle();
+   }
 
-    @Override
-    default public void resetTitle() {
-        this.audience().resetTitle();
-    }
+   @Override
+   default void resetTitle() {
+      this.audience().resetTitle();
+   }
 
-    @Override
-    default public void showBossBar(@NotNull BossBar bossBar) {
-        this.audience().showBossBar(bossBar);
-    }
+   @Override
+   default void showBossBar(@NotNull BossBar var1) {
+      this.audience().showBossBar(var1);
+   }
 
-    @Override
-    default public void hideBossBar(@NotNull BossBar bossBar) {
-        this.audience().hideBossBar(bossBar);
-    }
+   @Override
+   default void hideBossBar(@NotNull BossBar var1) {
+      this.audience().hideBossBar(var1);
+   }
 
-    @Override
-    default public void playSound(@NotNull Sound sound) {
-        this.audience().playSound(sound);
-    }
+   @Override
+   default void playSound(@NotNull Sound var1) {
+      this.audience().playSound(var1);
+   }
 
-    @Override
-    default public void playSound(@NotNull Sound sound, double d2, double d3, double d4) {
-        this.audience().playSound(sound, d2, d3, d4);
-    }
+   @Override
+   default void playSound(@NotNull Sound var1, double var2, double var4, double var6) {
+      this.audience().playSound(var1, var2, var4, var6);
+   }
 
-    @Override
-    default public void playSound(@NotNull Sound sound, Sound$Emitter sound$Emitter) {
-        this.audience().playSound(sound, sound$Emitter);
-    }
+   @Override
+   default void playSound(@NotNull Sound var1, Sound$Emitter var2) {
+      this.audience().playSound(var1, var2);
+   }
 
-    @Override
-    default public void stopSound(@NotNull SoundStop soundStop) {
-        this.audience().stopSound(soundStop);
-    }
+   @Override
+   default void stopSound(@NotNull SoundStop var1) {
+      this.audience().stopSound(var1);
+   }
 
-    @Override
-    default public void openBook(@NotNull Book book) {
-        this.audience().openBook(book);
-    }
+   @Override
+   default void openBook(@NotNull Book var1) {
+      this.audience().openBook(var1);
+   }
 
-    @Override
-    default public void sendResourcePacks(@NotNull ResourcePackRequest resourcePackRequest) {
-        this.audience().sendResourcePacks(resourcePackRequest.callback(Audiences.unwrapCallback(this, this.audience(), resourcePackRequest.callback())));
-    }
+   @Override
+   default void sendResourcePacks(@NotNull ResourcePackRequest var1) {
+      this.audience().sendResourcePacks(var1.callback(Audiences.unwrapCallback(this, this.audience(), var1.callback())));
+   }
 
-    @Override
-    default public void removeResourcePacks(@NotNull Iterable<UUID> iterable) {
-        this.audience().removeResourcePacks(iterable);
-    }
+   @Override
+   default void removeResourcePacks(@NotNull Iterable<UUID> var1) {
+      this.audience().removeResourcePacks(var1);
+   }
 
-    @Override
-    default public void removeResourcePacks(@NotNull UUID uUID, UUID ... uUIDArray) {
-        this.audience().removeResourcePacks(uUID, uUIDArray);
-    }
+   @Override
+   default void removeResourcePacks(@NotNull UUID var1, @NotNull UUID... var2) {
+      this.audience().removeResourcePacks(var1, var2);
+   }
 
-    @Override
-    default public void clearResourcePacks() {
-        this.audience().clearResourcePacks();
-    }
+   @Override
+   default void clearResourcePacks() {
+      this.audience().clearResourcePacks();
+   }
 
-    @Override
-    default public void showDialog(@NotNull DialogLike dialogLike) {
-        this.audience().showDialog(dialogLike);
-    }
+   @Override
+   default void showDialog(@NotNull DialogLike var1) {
+      this.audience().showDialog(var1);
+   }
 
-    @Override
-    default public void closeDialog() {
-        this.audience().closeDialog();
-    }
+   @Override
+   default void closeDialog() {
+      this.audience().closeDialog();
+   }
 }
-

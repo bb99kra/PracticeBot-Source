@@ -1,144 +1,154 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.util.Vector
- */
 package com.sheldera.practicebot.x;
 
-import com.sheldera.practicebot.x.pO;
 import org.bukkit.util.Vector;
 
 final class px {
-    static final double cEu = 0.99;
-    static final double cEv = 0.05;
-    private static final long cEw = 300L;
-    private static final long cEx = 700L;
+   static final double cEu = 0.99;
+   static final double cEv = 0.05;
+   private static final long cEw = 300L;
+   private static final long cEx = 700L;
 
-    private px() {
-    }
+   private px() {
+   }
 
-    static long a(pO pO2, double d2, int n2, double d3) {
-        double d4 = px.d(d2, 2.0, 11.0);
-        int n3 = Math.max(0, Math.min(3, n2));
-        double d5 = switch (pO2) {
-            default -> throw new MatchException(null, null);
-            case pO.PRE_CART, pO.LEDGE -> 35.0;
-            case pO.PRE_RAIL -> -25.0;
-            case pO.INSTA, pO.BLOCK_CART -> -80.0;
-            case pO.PEARL_CART -> 10.0;
-            case pO.CHAIN -> -10.0;
-            case pO.XBOW -> 0.0;
-        };
-        double d6 = (double)(3 - n3) * 24.0;
-        double d7 = px.d(d3, 0.85, 1.18);
-        long l2 = Math.round((260.0 + d4 * 40.0 + d5 + d6) * d7);
-        long l3 = switch (pO2) {
-            case pO.INSTA, pO.BLOCK_CART -> 250L;
-            case pO.PEARL_CART -> 275L;
-            default -> 300L;
-        };
-        long l4 = switch (pO2) {
-            case pO.INSTA, pO.BLOCK_CART -> 375L;
-            case pO.PEARL_CART -> 425L;
-            default -> 700L;
-        };
-        return Math.max(l3, Math.min(l4, l2));
-    }
+   static long a(pO var0, double var1, int var3, double var4) {
+      double var6 = d(var1, 2.0, 11.0);
+      int var8 = Math.max(0, Math.min(3, var3));
 
-    static long s(long l2, long l3) {
-        long l4 = Math.max(0L, l3);
-        return l2 > 0L ? Math.min(l2, l4) : l4;
-    }
+      double var9 = switch (var0) {
+         case PRE_CART, LEDGE -> 35.0;
+         case PRE_RAIL -> -25.0;
+         case INSTA, BLOCK_CART -> -80.0;
+         case PEARL_CART -> 10.0;
+         case CHAIN -> -10.0;
+         case XBOW -> 0.0;
+      };
+      double var11 = (3 - var8) * 24.0;
+      double var13 = d(var4, 0.85, 1.18);
+      long var15 = Math.round((260.0 + var6 * 40.0 + var9 + var11) * var13);
 
-    static float bg(long l2) {
-        float f2 = Math.min(1.0f, Math.max(0.0f, (float)l2) / 1000.0f);
-        return Math.min(1.0f, (f2 * f2 + f2 * 2.0f) / 3.0f);
-    }
+      long var17 = switch (var0) {
+         case INSTA, BLOCK_CART -> 250L;
+         case PEARL_CART -> 275L;
+         default -> 300L;
+      };
 
-    static Vector b(Vector vector, float f2) {
-        double d2;
-        double d3;
-        if (vector == null || !px.m(vector) || vector.lengthSquared() < 1.0E-8 || f2 < 0.1f) {
-            return null;
-        }
-        double d4 = 3.0 * Math.min(1.0, (double)f2);
-        double d5 = Math.hypot(vector.getX(), vector.getZ());
-        if (d5 < 1.0E-5) {
-            return vector.clone().normalize().multiply(d4);
-        }
-        Vector vector2 = new Vector(vector.getX(), 0.0, vector.getZ()).normalize();
-        double d6 = vector.getY();
-        double d7 = d3 = px.f(d5, d6, d4);
-        double d8 = Double.POSITIVE_INFINITY;
-        for (d2 = Math.max(-68.0, d3 - 18.0); d2 <= Math.min(55.0, d3 + 18.0); d2 += 0.5) {
-            double d9;
-            Vector vector3 = px.a(vector2, d4, d2);
-            double d10 = px.a(vector3, d5);
-            if (!Double.isFinite(d10) || !((d9 = Math.abs(d10 - d6)) < d8)) continue;
-            d8 = d9;
-            d7 = d2;
-        }
-        d2 = Math.max(-68.0, d7 - 0.55);
-        double d11 = Math.min(55.0, d7 + 0.55);
-        for (double d12 = d2; d12 <= d11; d12 += 0.025) {
-            double d13;
-            Vector vector4 = px.a(vector2, d4, d12);
-            double d14 = px.a(vector4, d5);
-            if (!Double.isFinite(d14) || !((d13 = Math.abs(d14 - d6)) < d8)) continue;
-            d8 = d13;
-            d7 = d12;
-        }
-        Vector vector5 = px.a(vector2, d4, d7);
-        return px.m(vector5) ? vector5 : null;
-    }
+      long var19 = switch (var0) {
+         case INSTA, BLOCK_CART -> 375L;
+         case PEARL_CART -> 425L;
+         default -> 700L;
+      };
+      return Math.max(var17, Math.min(var19, var15));
+   }
 
-    static double a(Vector vector, double d2) {
-        if (vector == null || !px.m(vector) || d2 < 0.0) {
-            return Double.NaN;
-        }
-        Vector vector2 = new Vector();
-        Vector vector3 = vector.clone();
-        double d3 = 0.0;
-        double d4 = 0.0;
-        for (int i2 = 0; i2 < 80; ++i2) {
-            Vector vector4 = vector2.clone().add(vector3);
-            double d5 = Math.hypot(vector4.getX(), vector4.getZ());
-            if (d5 >= d2 && d5 > d3 + 1.0E-8) {
-                double d6 = (d2 - d3) / (d5 - d3);
-                return d4 + (vector4.getY() - d4) * px.d(d6, 0.0, 1.0);
+   static long s(long var0, long var2) {
+      long var4 = Math.max(0L, var2);
+      return var0 > 0L ? Math.min(var0, var4) : var4;
+   }
+
+   static float bg(long var0) {
+      float var2 = Math.min(1.0F, Math.max(0.0F, (float)var0) / 1000.0F);
+      return Math.min(1.0F, (var2 * var2 + var2 * 2.0F) / 3.0F);
+   }
+
+   static Vector b(Vector var0, float var1) {
+      if (var0 != null && m(var0) && !(var0.lengthSquared() < 1.0E-8) && !(var1 < 0.1F)) {
+         double var2 = 3.0 * Math.min(1.0, (double)var1);
+         double var4 = Math.hypot(var0.getX(), var0.getZ());
+         if (var4 < 1.0E-5) {
+            return var0.clone().normalize().multiply(var2);
+         } else {
+            Vector var6 = new Vector(var0.getX(), 0.0, var0.getZ()).normalize();
+            double var7 = var0.getY();
+            double var9 = f(var4, var7, var2);
+            double var11 = var9;
+            double var13 = Double.POSITIVE_INFINITY;
+
+            for (double var15 = Math.max(-68.0, var9 - 18.0); var15 <= Math.min(55.0, var9 + 18.0); var15 += 0.5) {
+               Vector var17 = a(var6, var2, var15);
+               double var18 = a(var17, var4);
+               if (Double.isFinite(var18)) {
+                  double var20 = Math.abs(var18 - var7);
+                  if (var20 < var13) {
+                     var13 = var20;
+                     var11 = var15;
+                  }
+               }
             }
-            vector2 = vector4;
-            d3 = d5;
-            d4 = vector4.getY();
-            vector3.multiply(0.99);
-            vector3.setY(vector3.getY() - 0.05);
-        }
-        return Double.NaN;
-    }
 
-    private static double f(double d2, double d3, double d4) {
-        double d5 = d4 * d4;
-        double d6 = d5 * d5 - 0.05 * (0.05 * d2 * d2 + 2.0 * d3 * d5);
-        if (d6 < 0.0) {
-            return Math.toDegrees(Math.atan2(d3, d2));
-        }
-        double d7 = (d5 - Math.sqrt(d6)) / (0.05 * d2);
-        return Math.toDegrees(Math.atan(d7));
-    }
+            double var26 = Math.max(-68.0, var11 - 0.55);
+            double var27 = Math.min(55.0, var11 + 0.55);
 
-    private static Vector a(Vector vector, double d2, double d3) {
-        double d4 = Math.toRadians(d3);
-        double d5 = Math.cos(d4) * d2;
-        return vector.clone().multiply(d5).setY(Math.sin(d4) * d2);
-    }
+            for (double var19 = var26; var19 <= var27; var19 += 0.025) {
+               Vector var21 = a(var6, var2, var19);
+               double var22 = a(var21, var4);
+               if (Double.isFinite(var22)) {
+                  double var24 = Math.abs(var22 - var7);
+                  if (var24 < var13) {
+                     var13 = var24;
+                     var11 = var19;
+                  }
+               }
+            }
 
-    private static boolean m(Vector vector) {
-        return Double.isFinite(vector.getX()) && Double.isFinite(vector.getY()) && Double.isFinite(vector.getZ());
-    }
+            Vector var28 = a(var6, var2, var11);
+            return m(var28) ? var28 : null;
+         }
+      } else {
+         return null;
+      }
+   }
 
-    private static double d(double d2, double d3, double d4) {
-        return Math.max(d3, Math.min(d4, d2));
-    }
+   static double a(Vector var0, double var1) {
+      if (var0 != null && m(var0) && !(var1 < 0.0)) {
+         Vector var3 = new Vector();
+         Vector var4 = var0.clone();
+         double var5 = 0.0;
+         double var7 = 0.0;
+
+         for (int var9 = 0; var9 < 80; var9++) {
+            Vector var10 = var3.clone().add(var4);
+            double var11 = Math.hypot(var10.getX(), var10.getZ());
+            if (var11 >= var1 && var11 > var5 + 1.0E-8) {
+               double var13 = (var1 - var5) / (var11 - var5);
+               return var7 + (var10.getY() - var7) * d(var13, 0.0, 1.0);
+            }
+
+            var3 = var10;
+            var5 = var11;
+            var7 = var10.getY();
+            var4.multiply(0.99);
+            var4.setY(var4.getY() - 0.05);
+         }
+
+         return Double.NaN;
+      } else {
+         return Double.NaN;
+      }
+   }
+
+   private static double f(double var0, double var2, double var4) {
+      double var6 = var4 * var4;
+      double var8 = var6 * var6 - 0.05 * (0.05 * var0 * var0 + 2.0 * var2 * var6);
+      if (var8 < 0.0) {
+         return Math.toDegrees(Math.atan2(var2, var0));
+      } else {
+         double var10 = (var6 - Math.sqrt(var8)) / (0.05 * var0);
+         return Math.toDegrees(Math.atan(var10));
+      }
+   }
+
+   private static Vector a(Vector var0, double var1, double var3) {
+      double var5 = Math.toRadians(var3);
+      double var7 = Math.cos(var5) * var1;
+      return var0.clone().multiply(var7).setY(Math.sin(var5) * var1);
+   }
+
+   private static boolean m(Vector var0) {
+      return Double.isFinite(var0.getX()) && Double.isFinite(var0.getY()) && Double.isFinite(var0.getZ());
+   }
+
+   private static double d(double var0, double var2, double var4) {
+      return Math.max(var2, Math.min(var4, var0));
+   }
 }
-

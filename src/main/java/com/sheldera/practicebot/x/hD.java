@@ -1,6 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
 
 import com.sheldera.nexusnpc.api.ai.tree.Behavior;
@@ -27,390 +24,345 @@ import com.sheldera.nexusnpc.api.expr.Memory;
 import com.sheldera.nexusnpc.api.npc.NPC;
 import com.sheldera.nexusnpc.api.util.DataKey;
 import com.sheldera.nexusnpc.api.util.Messaging;
-import com.sheldera.practicebot.x.hE;
-import com.sheldera.practicebot.x.hF;
-import com.sheldera.practicebot.x.hG;
-import com.sheldera.practicebot.x.nL;
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.List;
 import java.util.function.Supplier;
 
 public class hD {
-    private final BehaviorRegistry bjo;
-    private static final Behavior bjp;
-    private static final /* synthetic */ String bjq;
-    private static final /* synthetic */ String bjr;
-    private static final /* synthetic */ String bjs;
-    private static final /* synthetic */ String bjt;
-    private static final /* synthetic */ String bju;
-    private static final /* synthetic */ String bjv;
-    private static final /* synthetic */ String bjw;
-    private static final /* synthetic */ String bjx;
-    private static final /* synthetic */ String bjy;
-    private static final /* synthetic */ String bjz;
-    private static final /* synthetic */ String bjA;
-    private static final /* synthetic */ String bjB;
-    private static final /* synthetic */ String bjC;
-    private static final /* synthetic */ String bjD;
-    private static final /* synthetic */ String bjE;
-    private static final /* synthetic */ String bjF;
-    private static final /* synthetic */ String bjG;
-    private static final /* synthetic */ String bjH;
-    private static final /* synthetic */ String bjI;
-    private static final /* synthetic */ String bjJ;
+   private final BehaviorRegistry bjo;
+   private static final Behavior bjp = new hG();
 
-    public hD(BehaviorRegistry behaviorRegistry) {
-        this.bjo = behaviorRegistry;
-    }
+   public hD(BehaviorRegistry var1) {
+      this.bjo = var1;
+   }
 
-    private List<Behavior> i(List<Behavior> list) {
-        ArrayList<Behavior> arrayList = new ArrayList<Behavior>();
-        ArrayList<Behavior> arrayList2 = new ArrayList<Behavior>();
-        for (Behavior behavior : list) {
-            if (behavior instanceof InstantBehavior) {
-                arrayList2.add(behavior);
-                continue;
+   private List<Behavior> i(List<Behavior> var1) {
+      ArrayList var2 = new ArrayList();
+      ArrayList var3 = new ArrayList();
+
+      for (Behavior var5 : var1) {
+         if (var5 instanceof InstantBehavior) {
+            var3.add(var5);
+         } else {
+            if (!var3.isEmpty()) {
+               var2.add(var3.size() == 1 ? (Behavior)var3.get(0) : new CoalescedBehavior(var3));
+               var3 = new ArrayList();
             }
-            if (!arrayList2.isEmpty()) {
-                arrayList.add(arrayList2.size() == 1 ? (Behavior)arrayList2.get(0) : new CoalescedBehavior(arrayList2));
-                arrayList2 = new ArrayList();
-            }
-            arrayList.add(behavior);
-        }
-        if (!arrayList2.isEmpty()) {
-            arrayList.add(arrayList2.size() == 1 ? (Behavior)arrayList2.get(0) : new CoalescedBehavior(arrayList2));
-        }
-        return arrayList;
-    }
 
-    private Behavior a(String string, BehaviorRegistry$BehaviorContext behaviorRegistry$BehaviorContext) {
-        ExpressionRegistry expressionRegistry = this.bjo.ig();
-        ExpressionRegistry$ExpressionValue expressionRegistry$ExpressionValue = expressionRegistry.k1(string);
-        return new hE(this, expressionRegistry$ExpressionValue, behaviorRegistry$BehaviorContext, string);
-    }
+            var2.add(var5);
+         }
+      }
 
-    private Behavior b(String string, BehaviorRegistry$BehaviorContext behaviorRegistry$BehaviorContext) {
-        ExpressionRegistry expressionRegistry = this.bjo.ig();
-        ExpressionRegistry$ExpressionValue expressionRegistry$ExpressionValue = expressionRegistry.k1(string);
-        return new hF(this, expressionRegistry$ExpressionValue, behaviorRegistry$BehaviorContext, string);
-    }
+      if (!var3.isEmpty()) {
+         var2.add(var3.size() == 1 ? (Behavior)var3.get(0) : new CoalescedBehavior(var3));
+      }
 
-    public Behavior a(DataKey dataKey, NPC nPC, ExpressionScope expressionScope, Memory memory) {
-        expressionScope.a(memory);
-        expressionScope.ag(nPC);
-        BehaviorRegistry$BehaviorContext behaviorRegistry$BehaviorContext = new BehaviorRegistry$BehaviorContext(nPC, expressionScope, this.bjo.ig(), memory);
-        return this.r(dataKey, behaviorRegistry$BehaviorContext);
-    }
+      return var2;
+   }
 
-    private Supplier<Boolean> c(String string, BehaviorRegistry$BehaviorContext behaviorRegistry$BehaviorContext) {
-        ExpressionRegistry expressionRegistry = this.bjo.ig();
-        if (expressionRegistry.k0(string)) {
-            try {
-                CompiledExpression compiledExpression = expressionRegistry.i1(string);
-                return () -> compiledExpression.b(behaviorRegistry$BehaviorContext.jF());
-            }
-            catch (ExpressionEngine$ExpressionCompileException expressionEngine$ExpressionCompileException) {
-                expressionEngine$ExpressionCompileException.printStackTrace();
-                return () -> false;
-            }
-        }
-        if (string.equalsIgnoreCase(bjq) || string.equals(bjr)) {
-            return () -> true;
-        }
-        if (string.equalsIgnoreCase(bjs) || string.equals(bjt)) {
+   private Behavior a(String var1, BehaviorRegistry$BehaviorContext var2) {
+      ExpressionRegistry var3 = this.bjo.ig();
+      ExpressionRegistry$ExpressionValue var4 = var3.k1(var1);
+      return new hE(this, var4, var2, var1);
+   }
+
+   private Behavior b(String var1, BehaviorRegistry$BehaviorContext var2) {
+      ExpressionRegistry var3 = this.bjo.ig();
+      ExpressionRegistry$ExpressionValue var4 = var3.k1(var1);
+      return new hF(this, var4, var2, var1);
+   }
+
+   public Behavior a(DataKey var1, NPC var2, ExpressionScope var3, Memory var4) {
+      var3.a(var4);
+      var3.ag(var2);
+      BehaviorRegistry$BehaviorContext var5 = new BehaviorRegistry$BehaviorContext(var2, var3, this.bjo.ig(), var4);
+      return this.r(var1, var5);
+   }
+
+   private Supplier<Boolean> c(String var1, BehaviorRegistry$BehaviorContext var2) {
+      ExpressionRegistry var3 = this.bjo.ig();
+      if (var3.k0(var1)) {
+         try {
+            CompiledExpression var4 = var3.i1(var1);
+            return () -> var4.b(var2.jF());
+         } catch (ExpressionEngine$ExpressionCompileException var5) {
+            var5.printStackTrace();
             return () -> false;
-        }
-        return () -> {
-            Object object = behaviorRegistry$BehaviorContext.jF().l1(string);
-            if (object instanceof Boolean) {
-                return (Boolean)object;
-            }
-            if (object instanceof Number) {
-                return ((Number)object).doubleValue() != 0.0;
-            }
-            return object != null;
-        };
-    }
-
-    private Behavior b(String string, DataKey dataKey, BehaviorRegistry$BehaviorContext behaviorRegistry$BehaviorContext) {
-        if (string.startsWith(bju)) {
-            String string2 = string.substring(8).trim();
-            ExpressionRegistry expressionRegistry = this.bjo.ig();
-            ExpressionRegistry$ExpressionValue expressionRegistry$ExpressionValue = expressionRegistry.k1(string2);
-            int n2 = (int)expressionRegistry$ExpressionValue.c(behaviorRegistry$BehaviorContext.jF());
-            List<Behavior> list = this.q(dataKey, behaviorRegistry$BehaviorContext);
-            Behavior behavior = list.size() == 1 ? list.get(0) : Sequence.c(this.i(list));
-            return new TimeoutDecorator(behavior, n2);
-        }
-        if (string.equalsIgnoreCase(bjv)) {
-            List<Behavior> list = this.q(dataKey, behaviorRegistry$BehaviorContext);
-            Behavior behavior = list.size() == 1 ? list.get(0) : Sequence.c(this.i(list));
-            return new InverterDecorator(behavior);
-        }
-        if (string.startsWith(bjw)) {
-            String string3 = string.substring(5).trim();
-            Supplier<Boolean> supplier = this.c(string3, behaviorRegistry$BehaviorContext);
-            List<Behavior> list = this.q(dataKey, behaviorRegistry$BehaviorContext);
-            Behavior behavior = list.size() == 1 ? list.get(0) : Sequence.c(this.i(list));
-            return Loop.a(behavior, supplier);
-        }
-        if (string.equalsIgnoreCase(bjx) || string.equalsIgnoreCase(bjy)) {
-            List<Behavior> list = this.q(dataKey, behaviorRegistry$BehaviorContext);
-            return Sequence.c(this.i(list));
-        }
-        if (string.equalsIgnoreCase(bjz) || string.equalsIgnoreCase(bjA)) {
-            List<Behavior> list = this.q(dataKey, behaviorRegistry$BehaviorContext);
-            return Selector.b(list).jM();
-        }
-        if (string.equalsIgnoreCase(bjB)) {
-            ArrayList<Behavior> arrayList = new ArrayList<Behavior>();
-            for (Behavior behavior : this.q(dataKey, behaviorRegistry$BehaviorContext)) {
-                arrayList.add(new ParallelBehaviorWrapper(behavior));
-            }
-            return new ParallelComposite(arrayList);
-        }
-        if (string.equalsIgnoreCase(bjC) || string.toLowerCase().startsWith(bjD)) {
-            String string4 = null;
-            if (string.length() > 5) {
-                string4 = string.substring(5).trim();
-            }
-            return this.a(dataKey, string4, behaviorRegistry$BehaviorContext);
-        }
-        return this.c(string, dataKey, behaviorRegistry$BehaviorContext);
-    }
-
-    private List<Behavior> q(DataKey dataKey, BehaviorRegistry$BehaviorContext behaviorRegistry$BehaviorContext) {
-        ArrayList<Behavior> arrayList = new ArrayList<Behavior>();
-        DataKey dataKey2 = null;
-        DataKey dataKey3 = null;
-        Object object = dataKey.ok().iterator();
-        while (object.hasNext()) {
-            Behavior behavior;
-            DataKey dataKey4 = object.next();
-            if (dataKey4.oo()) {
-                dataKey4 = dataKey4.om().iterator().next();
-            }
-            if (dataKey2 != null) {
-                if (dataKey4.name().equals(bjE)) {
-                    dataKey3 = dataKey4;
-                }
-                if ((behavior = this.a(dataKey2, dataKey3, behaviorRegistry$BehaviorContext)) != null) {
-                    arrayList.add(behavior);
-                }
-                dataKey2 = null;
-                dataKey3 = null;
-                continue;
-            }
-            if (dataKey4.name().startsWith(bjF)) {
-                dataKey2 = dataKey4;
-                continue;
-            }
-            behavior = this.r(dataKey4, behaviorRegistry$BehaviorContext);
-            if (behavior == null) continue;
-            arrayList.add(behavior);
-        }
-        if (dataKey2 != null && (object = this.a(dataKey2, dataKey3, behaviorRegistry$BehaviorContext)) != null) {
-            arrayList.add((Behavior)object);
-        }
-        return arrayList;
-    }
-
-    private Behavior a(DataKey dataKey, String string, BehaviorRegistry$BehaviorContext behaviorRegistry$BehaviorContext) {
-        ExpressionRegistry expressionRegistry = this.bjo.ig();
-        ArrayList<CompiledExpression> arrayList = new ArrayList<CompiledExpression>();
-        String string2 = string != null ? string : expressionRegistry.lO();
-        ExpressionEngine expressionEngine = expressionRegistry.j1(string2);
-        if (expressionEngine == null) {
-            Messaging.f(bjG, string2);
-            return bjp;
-        }
-        for (DataKey dataKey2 : dataKey.ok()) {
-            String string3 = dataKey2.getString("");
-            if (string3 == null || string3.isEmpty()) continue;
-            try {
-                arrayList.add(expressionEngine.i1(string3));
-            }
-            catch (ExpressionEngine$ExpressionCompileException expressionEngine$ExpressionCompileException) {
-                expressionEngine$ExpressionCompileException.printStackTrace();
-            }
-        }
-        return () -> {
-            for (CompiledExpression compiledExpression : arrayList) {
-                compiledExpression.a(behaviorRegistry$BehaviorContext.jF());
-            }
-            return BehaviorStatus.SUCCESS;
-        };
-    }
-
-    /*
-     * WARNING - void declaration
-     */
-    private Behavior a(DataKey dataKey, DataKey dataKey2, BehaviorRegistry$BehaviorContext behaviorRegistry$BehaviorContext) {
-        Behavior behavior;
-        Object object;
-        String string = dataKey.name().substring(3).trim();
-        Supplier<Boolean> supplier = this.c(string, behaviorRegistry$BehaviorContext);
-        if (dataKey.oo()) {
-            object = new ArrayList();
-            for (DataKey dataKey3 : dataKey.ok()) {
-                void object2;
-                Behavior behavior2;
-                if (dataKey3.oo()) {
-                    DataKey dataKey4 = dataKey3.om().iterator().next();
-                }
-                if ((behavior2 = this.r((DataKey)object2, behaviorRegistry$BehaviorContext)) == null) continue;
-                object.add(behavior2);
-            }
-            behavior = object.size() == 1 ? (Behavior)object.get(0) : Sequence.c((Collection<Behavior>)object);
-        } else {
-            object = dataKey.getString("");
-            behavior = this.c((String)object, null, behaviorRegistry$BehaviorContext);
-        }
-        object = null;
-        if (dataKey2 != null) {
-            if (dataKey2.oo()) {
-                var8_7 = new ArrayList();
-                for (DataKey dataKey5 : dataKey2.ok()) {
-                    void var10_16;
-                    Behavior behavior3;
-                    if (dataKey5.oo()) {
-                        DataKey dataKey6 = dataKey5.om().iterator().next();
-                    }
-                    if ((behavior3 = this.r((DataKey)var10_16, behaviorRegistry$BehaviorContext)) == null) continue;
-                    var8_7.add(behavior3);
-                }
-                object = var8_7.size() == 1 ? (Behavior)var8_7.get(0) : Sequence.c((Collection<Behavior>)var8_7);
+         }
+      } else if (var1.equalsIgnoreCase(bjq) || var1.equals(bjr)) {
+         return () -> true;
+      } else {
+         return !var1.equalsIgnoreCase(bjs) && !var1.equals(bjt) ? () -> {
+            Object var2x = var2.jF().l1(var1);
+            if (var2x instanceof Boolean) {
+               return (Boolean)var2x;
             } else {
-                var8_7 = dataKey2.getString("");
-                if (var8_7 != null && !((String)var8_7).isEmpty()) {
-                    object = this.c((String)var8_7, null, behaviorRegistry$BehaviorContext);
-                }
+               return var2x instanceof Number ? ((Number)var2x).doubleValue() != 0.0 : var2x != null;
             }
-        }
-        return IfElse.a(supplier, behavior, (Behavior)object);
-    }
+         } : () -> false;
+      }
+   }
 
-    private String[] aH(String string) {
-        ArrayList<String> arrayList = new ArrayList<String>();
-        StringBuilder stringBuilder = new StringBuilder();
-        boolean bl2 = false;
-        char c2 = '\u0000';
-        boolean bl3 = false;
-        for (int i2 = 0; i2 < string.length(); ++i2) {
-            char c3 = string.charAt(i2);
-            if (bl3) {
-                stringBuilder.append(c3);
-                bl3 = false;
-                continue;
+   private Behavior b(String var1, DataKey var2, BehaviorRegistry$BehaviorContext var3) {
+      if (var1.startsWith(bju)) {
+         String var15 = var1.substring(8).trim();
+         ExpressionRegistry var18 = this.bjo.ig();
+         ExpressionRegistry$ExpressionValue var20 = var18.k1(var15);
+         int var21 = (int)var20.c(var3.jF());
+         List var8 = this.q(var2, var3);
+         Object var9 = var8.size() == 1 ? (Behavior)var8.get(0) : Sequence.c(this.i(var8));
+         return new TimeoutDecorator((Behavior)var9, var21);
+      } else if (var1.equalsIgnoreCase(bjv)) {
+         List var14 = this.q(var2, var3);
+         Object var17 = var14.size() == 1 ? (Behavior)var14.get(0) : Sequence.c(this.i(var14));
+         return new InverterDecorator((Behavior)var17);
+      } else if (var1.startsWith(bjw)) {
+         String var13 = var1.substring(5).trim();
+         Supplier var16 = this.c(var13, var3);
+         List var19 = this.q(var2, var3);
+         Object var7 = var19.size() == 1 ? (Behavior)var19.get(0) : Sequence.c(this.i(var19));
+         return Loop.a((Behavior)var7, var16);
+      } else if (var1.equalsIgnoreCase(bjx) || var1.equalsIgnoreCase(bjy)) {
+         List var12 = this.q(var2, var3);
+         return Sequence.c(this.i(var12));
+      } else if (var1.equalsIgnoreCase(bjz) || var1.equalsIgnoreCase(bjA)) {
+         List var11 = this.q(var2, var3);
+         return Selector.b(var11).jM();
+      } else if (!var1.equalsIgnoreCase(bjB)) {
+         if (!var1.equalsIgnoreCase(bjC) && !var1.toLowerCase().startsWith(bjD)) {
+            return this.c(var1, var2, var3);
+         } else {
+            String var10 = null;
+            if (var1.length() > 5) {
+               var10 = var1.substring(5).trim();
             }
-            if (c3 == '\\') {
-                bl3 = true;
-                continue;
-            }
-            if (!(bl2 || c3 != '\"' && c3 != '\'' && c3 != '`')) {
-                bl2 = true;
-                c2 = c3;
-                if (c3 != '`') continue;
-                stringBuilder.append(c3);
-                continue;
-            }
-            if (bl2 && c3 == c2) {
-                bl2 = false;
-                c2 = '\u0000';
-                if (c3 != '`') continue;
-                stringBuilder.append(c3);
-                continue;
-            }
-            if (!bl2 && Character.isWhitespace(c3)) {
-                if (stringBuilder.length() <= 0) continue;
-                arrayList.add(stringBuilder.toString());
-                stringBuilder = new StringBuilder();
-                continue;
-            }
-            stringBuilder.append(c3);
-        }
-        if (stringBuilder.length() > 0) {
-            arrayList.add(stringBuilder.toString());
-        }
-        return arrayList.toArray(new String[0]);
-    }
 
-    private Behavior c(String string, DataKey dataKey, BehaviorRegistry$BehaviorContext behaviorRegistry$BehaviorContext) {
-        String[] stringArray;
-        if (string == null || string.isEmpty()) {
+            return this.a(var2, var10, var3);
+         }
+      } else {
+         ArrayList var4 = new ArrayList();
+
+         for (Behavior var6 : this.q(var2, var3)) {
+            var4.add(new ParallelBehaviorWrapper(var6));
+         }
+
+         return new ParallelComposite(var4);
+      }
+   }
+
+   private List<Behavior> q(DataKey var1, BehaviorRegistry$BehaviorContext var2) {
+      ArrayList var3 = new ArrayList();
+      DataKey var4 = null;
+      DataKey var5 = null;
+
+      for (DataKey var7 : var1.ok()) {
+         if (var7.oo()) {
+            var7 = var7.om().iterator().next();
+         }
+
+         if (var4 != null) {
+            if (var7.name().equals(bjE)) {
+               var5 = var7;
+            }
+
+            Behavior var8 = this.a(var4, var5, var2);
+            if (var8 != null) {
+               var3.add(var8);
+            }
+
+            var4 = null;
+            var5 = null;
+         } else if (var7.name().startsWith(bjF)) {
+            var4 = var7;
+         } else {
+            Behavior var10 = this.r(var7, var2);
+            if (var10 != null) {
+               var3.add(var10);
+            }
+         }
+      }
+
+      if (var4 != null) {
+         Behavior var9 = this.a(var4, var5, var2);
+         if (var9 != null) {
+            var3.add(var9);
+         }
+      }
+
+      return var3;
+   }
+
+   private Behavior a(DataKey var1, String var2, BehaviorRegistry$BehaviorContext var3) {
+      ExpressionRegistry var4 = this.bjo.ig();
+      ArrayList var5 = new ArrayList();
+      String var6 = var2 != null ? var2 : var4.lO();
+      ExpressionEngine var7 = var4.j1(var6);
+      if (var7 == null) {
+         Messaging.f(bjG, var6);
+         return bjp;
+      } else {
+         for (DataKey var9 : var1.ok()) {
+            String var10 = var9.getString("");
+            if (var10 != null && !var10.isEmpty()) {
+               try {
+                  var5.add(var7.i1(var10));
+               } catch (ExpressionEngine$ExpressionCompileException var12) {
+                  var12.printStackTrace();
+               }
+            }
+         }
+
+         return () -> {
+            for (CompiledExpression var3x : var5) {
+               var3x.a(var3.jF());
+            }
+
+            return BehaviorStatus.SUCCESS;
+         };
+      }
+   }
+
+   private Behavior a(DataKey var1, DataKey var2, BehaviorRegistry$BehaviorContext var3) {
+      String var4 = var1.name().substring(3).trim();
+      Supplier var5 = this.c(var4, var3);
+      Object var6;
+      if (var1.oo()) {
+         ArrayList var7 = new ArrayList();
+
+         for (DataKey var9 : var1.ok()) {
+            if (var9.oo()) {
+               var9 = var9.om().iterator().next();
+            }
+
+            Behavior var10 = this.r(var9, var3);
+            if (var10 != null) {
+               var7.add(var10);
+            }
+         }
+
+         var6 = var7.size() == 1 ? (Behavior)var7.get(0) : Sequence.c(var7);
+      } else {
+         String var12 = var1.getString("");
+         var6 = this.c(var12, null, var3);
+      }
+
+      Object var13 = null;
+      if (var2 != null) {
+         if (var2.oo()) {
+            ArrayList var14 = new ArrayList();
+
+            for (DataKey var17 : var2.ok()) {
+               if (var17.oo()) {
+                  var17 = var17.om().iterator().next();
+               }
+
+               Behavior var11 = this.r(var17, var3);
+               if (var11 != null) {
+                  var14.add(var11);
+               }
+            }
+
+            var13 = var14.size() == 1 ? (Behavior)var14.get(0) : Sequence.c(var14);
+         } else {
+            String var15 = var2.getString("");
+            if (var15 != null && !var15.isEmpty()) {
+               var13 = this.c(var15, null, var3);
+            }
+         }
+      }
+
+      return IfElse.a(var5, (Behavior)var6, (Behavior)var13);
+   }
+
+   private String[] aH(String var1) {
+      ArrayList var2 = new ArrayList();
+      StringBuilder var3 = new StringBuilder();
+      boolean var4 = false;
+      char var5 = 0;
+      boolean var6 = false;
+
+      for (int var7 = 0; var7 < var1.length(); var7++) {
+         char var8 = var1.charAt(var7);
+         if (var6) {
+            var3.append(var8);
+            var6 = false;
+         } else if (var8 == '\\') {
+            var6 = true;
+         } else if (var4 || var8 != '"' && var8 != '\'' && var8 != '`') {
+            if (var4 && var8 == var5) {
+               var4 = false;
+               var5 = 0;
+               if (var8 == '`') {
+                  var3.append(var8);
+               }
+            } else if (var4 || !Character.isWhitespace(var8)) {
+               var3.append(var8);
+            } else if (var3.length() > 0) {
+               var2.add(var3.toString());
+               var3 = new StringBuilder();
+            }
+         } else {
+            var4 = true;
+            var5 = var8;
+            if (var8 == '`') {
+               var3.append(var8);
+            }
+         }
+      }
+
+      if (var3.length() > 0) {
+         var2.add(var3.toString());
+      }
+
+      return var2.toArray(new String[0]);
+   }
+
+   private Behavior c(String var1, DataKey var2, BehaviorRegistry$BehaviorContext var3) {
+      if (var1 == null || var1.isEmpty()) {
+         return bjp;
+      } else if (var1.startsWith(bjH)) {
+         return this.a(var1.substring(1), var3);
+      } else if (var1.startsWith(bjI)) {
+         return this.b(var1, var3);
+      } else {
+         String[] var4 = this.aH(var1);
+         String var5 = var4[0];
+         if (var4.length > 1) {
+            String[] var6 = new String[var4.length - 1];
+            System.arraycopy(var4, 1, var6, 0, var4.length - 1);
+            var3.b(var6);
+         } else {
+            var3.b(null);
+         }
+
+         Behavior var7 = this.bjo.a(var5, var2, var3);
+         if (var7 == null) {
+            Messaging.f(bjJ, var5);
             return bjp;
-        }
-        if (string.startsWith(bjH)) {
-            return this.a(string.substring(1), behaviorRegistry$BehaviorContext);
-        }
-        if (string.startsWith(bjI)) {
-            return this.b(string, behaviorRegistry$BehaviorContext);
-        }
-        String[] stringArray2 = this.aH(string);
-        String string2 = stringArray2[0];
-        if (stringArray2.length > 1) {
-            stringArray = new String[stringArray2.length - 1];
-            System.arraycopy(stringArray2, 1, stringArray, 0, stringArray2.length - 1);
-            behaviorRegistry$BehaviorContext.b(stringArray);
-        } else {
-            behaviorRegistry$BehaviorContext.b(null);
-        }
-        stringArray = this.bjo.a(string2, dataKey, behaviorRegistry$BehaviorContext);
-        if (stringArray == null) {
-            Messaging.f(bjJ, string2);
-            return bjp;
-        }
-        return stringArray;
-    }
+         } else {
+            return var7;
+         }
+      }
+   }
 
-    private Behavior r(DataKey dataKey, BehaviorRegistry$BehaviorContext behaviorRegistry$BehaviorContext) {
-        if (dataKey.oo()) {
-            DataKey dataKey2 = null;
-            DataKey dataKey3 = null;
-            for (DataKey dataKey4 : dataKey.om()) {
-                String string = dataKey4.name();
-                if (string.startsWith(bjF)) {
-                    dataKey2 = dataKey4;
-                    continue;
-                }
-                if (!string.equals(bjE)) continue;
-                dataKey3 = dataKey4;
-            }
-            if (dataKey2 != null) {
-                return this.a(dataKey2, dataKey3, behaviorRegistry$BehaviorContext);
-            }
-            return this.b(dataKey.name(), dataKey, behaviorRegistry$BehaviorContext);
-        }
-        String string = dataKey.getString("");
-        if (string != null && !string.isEmpty()) {
-            return this.c(string, null, behaviorRegistry$BehaviorContext);
-        }
-        return this.c(dataKey.name(), dataKey, behaviorRegistry$BehaviorContext);
-    }
+   private Behavior r(DataKey var1, BehaviorRegistry$BehaviorContext var2) {
+      if (var1.oo()) {
+         DataKey var8 = null;
+         DataKey var4 = null;
 
-    static {
-        bjq = nL.h("sWdpFQ==", -1367927125);
-        bjr = nL.h("hg==", -1212775929);
-        bjs = nL.h("AwfHbbw=", -1543339009);
-        bjt = nL.h("Hg==", 2102020080);
-        bju = nL.h("aLWMAroTTpA=", -1997920726);
-        bjv = nL.h("Uox6gzSH", -1933299865);
-        bjw = nL.h("fxHvsHE=", 2135798495);
-        bjx = nL.h("L7DUGIJDS04=", -1893050226);
-        bjy = nL.h("2DeW", -75964498);
-        bjz = nL.h("DiWlszo1", 392976870);
-        bjA = nL.h("VSZwhvh/d40=", 689052053);
-        bjB = nL.h("PuaEpdmE/kM=", 300826980);
-        bjC = nL.h("qK07Uw==", 1064067983);
-        bjD = nL.h("sFir7Cs=", -72993853);
-        bjE = nL.h("964cCg==", 1477535197);
-        bjF = nL.h("PHDR", -1372684146);
-        bjG = nL.h("mn7+Xcvgv59ZhU5L2WkUqFyMpm1px7sh915A", -252416041);
-        bjH = nL.h("Wg==", 931979257);
-        bjI = nL.h("Eg==", 803842573);
-        bjJ = nL.h("m2HcfbPXOAa3x4s7zDDgZQ==", 1665574501);
-        bjp = new hG();
-    }
+         for (DataKey var6 : var1.om()) {
+            String var7 = var6.name();
+            if (var7.startsWith(bjF)) {
+               var8 = var6;
+            } else if (var7.equals(bjE)) {
+               var4 = var6;
+            }
+         }
+
+         return var8 != null ? this.a(var8, var4, var2) : this.b(var1.name(), var1, var2);
+      } else {
+         String var3 = var1.getString("");
+         return var3 != null && !var3.isEmpty() ? this.c(var3, null, var2) : this.c(var1.name(), var1, var2);
+      }
+   }
 }
-

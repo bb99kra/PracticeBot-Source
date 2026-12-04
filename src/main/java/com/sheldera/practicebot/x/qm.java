@@ -1,11 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.entity.Player
- *  org.bukkit.potion.PotionEffect
- *  org.bukkit.potion.PotionEffectType
- */
 package com.sheldera.practicebot.x;
 
 import org.bukkit.entity.Player;
@@ -13,58 +5,58 @@ import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 
 final class qm {
-    static final int cHT = 1;
-    static final int cHU = 2;
-    static final int cHV = 4;
-    private static final int cHW = 200;
-    private static final float cHX = 16.0f;
-    private static final long cHY = 300L;
-    private static final double cHZ = 0.24;
+   static final int cHT = 1;
+   static final int cHU = 2;
+   static final int cHV = 4;
+   private static final int cHW = 200;
+   private static final float cHX = 16.0F;
+   private static final long cHY = 300L;
+   private static final double cHZ = 0.24;
 
-    private qm() {
-    }
+   private qm() {
+   }
 
-    static boolean a(boolean bl2, double d2, double d3, double d4, long l2, long l3) {
-        return bl2 && l2 >= l3 && d3 < 0.5 && d2 <= qm.ag(d4) * 2.0;
-    }
+   static boolean a(boolean var0, double var1, double var3, double var5, long var7, long var9) {
+      return var0 && var7 >= var9 && var3 < 0.5 && var1 <= ag(var5) * 2.0;
+   }
 
-    static double ag(double d2) {
-        return Math.max(1.0, Math.min(10.0, (double)Math.round(d2 * 2.0) / 2.0));
-    }
+   static double ag(double var0) {
+      return Math.max(1.0, Math.min(10.0, Math.round(var0 * 2.0) / 2.0));
+   }
 
-    static int b(int n2, float f2) {
-        float f3 = Math.max(0.0f, Math.min(20.0f, (float)n2));
-        float f4 = Math.max(0.0f, Math.min(f3, f2));
-        return f4 < 16.0f ? 3 : 2;
-    }
+   static int b(int var0, float var1) {
+      float var2 = Math.max(0.0F, Math.min(20.0F, (float)var0));
+      float var3 = Math.max(0.0F, Math.min(var2, var1));
+      return var3 < 16.0F ? 3 : 2;
+   }
 
-    static boolean a(boolean bl2, long l2, boolean bl3, double d2) {
-        if (!bl2 || l2 < 0L) {
-            return false;
-        }
-        return l2 < 300L || !bl3 || d2 > 0.24;
-    }
+   static boolean a(boolean var0, long var1, boolean var3, double var4) {
+      return var0 && var1 >= 0L ? var1 < 300L || !var3 || var4 > 0.24 : false;
+   }
 
-    static int a(Player player, boolean bl2, boolean bl3, boolean bl4) {
-        if (player == null) {
-            return 0;
-        }
-        int n2 = 0;
-        if (bl2 && !qm.d(player, PotionEffectType.STRENGTH)) {
-            n2 |= 1;
-        }
-        if (bl3 && !qm.d(player, PotionEffectType.SPEED)) {
-            n2 |= 2;
-        }
-        if (bl4 && !qm.d(player, PotionEffectType.FIRE_RESISTANCE)) {
-            n2 |= 4;
-        }
-        return n2;
-    }
+   static int a(Player var0, boolean var1, boolean var2, boolean var3) {
+      if (var0 == null) {
+         return 0;
+      } else {
+         byte var4 = 0;
+         if (var1 && !d(var0, PotionEffectType.STRENGTH)) {
+            var4 |= 1;
+         }
 
-    static boolean d(Player player, PotionEffectType potionEffectType) {
-        PotionEffect potionEffect = player.getPotionEffect(potionEffectType);
-        return potionEffect != null && potionEffect.getDuration() > 200;
-    }
+         if (var2 && !d(var0, PotionEffectType.SPEED)) {
+            var4 |= 2;
+         }
+
+         if (var3 && !d(var0, PotionEffectType.FIRE_RESISTANCE)) {
+            var4 |= 4;
+         }
+
+         return var4;
+      }
+   }
+
+   static boolean d(Player var0, PotionEffectType var1) {
+      PotionEffect var2 = var0.getPotionEffect(var1);
+      return var2 != null && var2.getDuration() > 200;
+   }
 }
-

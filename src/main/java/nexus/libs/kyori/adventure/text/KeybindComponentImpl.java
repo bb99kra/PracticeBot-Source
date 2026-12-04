@@ -1,97 +1,75 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.NotNull
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.kyori.adventure.text;
 
 import java.util.List;
 import java.util.Objects;
 import nexus.libs.kyori.adventure.internal.Internals;
-import nexus.libs.kyori.adventure.text.AbstractComponent;
-import nexus.libs.kyori.adventure.text.Component;
-import nexus.libs.kyori.adventure.text.ComponentLike;
-import nexus.libs.kyori.adventure.text.KeybindComponent;
-import nexus.libs.kyori.adventure.text.KeybindComponent$Builder;
-import nexus.libs.kyori.adventure.text.KeybindComponentImpl$BuilderImpl;
 import nexus.libs.kyori.adventure.text.format.Style;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-final class KeybindComponentImpl
-extends AbstractComponent
-implements KeybindComponent {
-    private final String keybind;
+final class KeybindComponentImpl extends AbstractComponent implements KeybindComponent {
+   private final String keybind;
 
-    static KeybindComponent create(@NotNull List<? extends ComponentLike> list, @NotNull Style style, @NotNull String string) {
-        return new KeybindComponentImpl(ComponentLike.asComponents(list, IS_NOT_EMPTY), Objects.requireNonNull(style, "style"), Objects.requireNonNull(string, "keybind"));
-    }
+   static KeybindComponent create(@NotNull List<? extends ComponentLike> var0, @NotNull Style var1, @NotNull String var2) {
+      return new KeybindComponentImpl(
+         ComponentLike.asComponents(var0, IS_NOT_EMPTY), Objects.requireNonNull(var1, "style"), Objects.requireNonNull(var2, "keybind")
+      );
+   }
 
-    KeybindComponentImpl(@NotNull List<Component> list, @NotNull Style style, @NotNull String string) {
-        super(list, style);
-        this.keybind = string;
-    }
+   KeybindComponentImpl(@NotNull List<Component> var1, @NotNull Style var2, @NotNull String var3) {
+      super(var1, var2);
+      this.keybind = var3;
+   }
 
-    @Override
-    @NotNull
-    public String keybind() {
-        return this.keybind;
-    }
+   @NotNull
+   @Override
+   public String keybind() {
+      return this.keybind;
+   }
 
-    @Override
-    @NotNull
-    public KeybindComponent keybind(@NotNull String string) {
-        if (Objects.equals(this.keybind, string)) {
-            return this;
-        }
-        return KeybindComponentImpl.create(this.children, this.style, string);
-    }
+   @NotNull
+   @Override
+   public KeybindComponent keybind(@NotNull String var1) {
+      return (KeybindComponent)(Objects.equals(this.keybind, var1) ? this : create(this.children, this.style, var1));
+   }
 
-    @Override
-    @NotNull
-    public KeybindComponent children(@NotNull List<? extends ComponentLike> list) {
-        return KeybindComponentImpl.create(list, this.style, this.keybind);
-    }
+   @NotNull
+   public KeybindComponent children(@NotNull List<? extends ComponentLike> var1) {
+      return create(var1, this.style, this.keybind);
+   }
 
-    @Override
-    @NotNull
-    public KeybindComponent style(@NotNull Style style) {
-        return KeybindComponentImpl.create(this.children, style, this.keybind);
-    }
+   @NotNull
+   public KeybindComponent style(@NotNull Style var1) {
+      return create(this.children, var1, this.keybind);
+   }
 
-    @Override
-    public boolean equals(@Nullable Object object) {
-        if (this == object) {
-            return true;
-        }
-        if (!(object instanceof KeybindComponent)) {
-            return false;
-        }
-        if (!super.equals(object)) {
-            return false;
-        }
-        KeybindComponent keybindComponent = (KeybindComponent)object;
-        return Objects.equals(this.keybind, keybindComponent.keybind());
-    }
+   @Override
+   public boolean equals(@Nullable Object var1) {
+      if (this == var1) {
+         return true;
+      } else if (!(var1 instanceof KeybindComponent)) {
+         return false;
+      } else if (!super.equals(var1)) {
+         return false;
+      } else {
+         KeybindComponent var2 = (KeybindComponent)var1;
+         return Objects.equals(this.keybind, var2.keybind());
+      }
+   }
 
-    @Override
-    public int hashCode() {
-        int n2 = super.hashCode();
-        n2 = 31 * n2 + this.keybind.hashCode();
-        return n2;
-    }
+   @Override
+   public int hashCode() {
+      int var1 = super.hashCode();
+      return 31 * var1 + this.keybind.hashCode();
+   }
 
-    @Override
-    public String toString() {
-        return Internals.toString(this);
-    }
+   @Override
+   public String toString() {
+      return Internals.toString(this);
+   }
 
-    @Override
-    @NotNull
-    public KeybindComponent$Builder toBuilder() {
-        return new KeybindComponentImpl$BuilderImpl(this);
-    }
+   @NotNull
+   public KeybindComponent$Builder toBuilder() {
+      return new KeybindComponentImpl$BuilderImpl(this);
+   }
 }
-

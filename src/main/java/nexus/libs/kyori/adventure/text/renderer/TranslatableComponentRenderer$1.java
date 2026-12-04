@@ -1,45 +1,38 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.NotNull
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.kyori.adventure.text.renderer;
 
 import java.text.MessageFormat;
 import java.util.Locale;
 import nexus.libs.kyori.adventure.text.Component;
 import nexus.libs.kyori.adventure.text.TranslatableComponent;
-import nexus.libs.kyori.adventure.text.renderer.TranslatableComponentRenderer;
 import nexus.libs.kyori.adventure.translation.Translator;
 import nexus.libs.kyori.adventure.util.TriState;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-class TranslatableComponentRenderer$1
-extends TranslatableComponentRenderer<Locale> {
-    final /* synthetic */ Translator val$source;
+class TranslatableComponentRenderer$1 extends TranslatableComponentRenderer<Locale> {
+   TranslatableComponentRenderer$1(Translator var1) {
+      this.val$source = var1;
+   }
 
-    TranslatableComponentRenderer$1(Translator translator) {
-        this.val$source = translator;
-    }
+   @Nullable
+   protected MessageFormat translate(@NotNull String var1, @NotNull Locale var2) {
+      return this.val$source.translate(var1, var2);
+   }
 
-    @Override
-    @Nullable
-    protected MessageFormat translate(@NotNull String string, @NotNull Locale locale) {
-        return this.val$source.translate(string, locale);
-    }
+   @NotNull
+   protected Component renderTranslatableInner(@NotNull TranslatableComponent var1, @NotNull Locale var2) {
+      TriState var3 = this.val$source.hasAnyTranslations();
+      if (var3 == TriState.FALSE) {
+         return var1;
+      } else {
+         Component var4;
+         if (this.val$source.canTranslate(var1.key(), var2)) {
+            var4 = this.val$source.translate(var1, var2);
+         } else {
+            var4 = null;
+         }
 
-    @Override
-    @NotNull
-    protected Component renderTranslatableInner(@NotNull TranslatableComponent translatableComponent, @NotNull Locale locale) {
-        TriState triState = this.val$source.hasAnyTranslations();
-        if (triState == TriState.FALSE) {
-            return translatableComponent;
-        }
-        Component component = this.val$source.canTranslate(translatableComponent.key(), locale) ? this.val$source.translate(translatableComponent, locale) : null;
-        return component != null ? this.render(component, locale) : super.renderTranslatableInner(translatableComponent, locale);
-    }
+         return var4 != null ? this.render(var4, var2) : super.renderTranslatableInner(var1, var2);
+      }
+   }
 }
-

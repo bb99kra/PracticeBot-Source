@@ -1,11 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.Location
- *  org.bukkit.command.CommandSender
- *  org.bukkit.command.ConsoleCommandSender
- */
 package com.sheldera.nexusnpc.core.trait;
 
 import com.sheldera.nexusnpc.api.command.exception.CommandException;
@@ -16,157 +8,129 @@ import com.sheldera.nexusnpc.api.trait.TraitName;
 import com.sheldera.nexusnpc.api.util.DataKey;
 import com.sheldera.nexusnpc.api.util.Messaging;
 import com.sheldera.nexusnpc.api.util.Paginator;
-import com.sheldera.nexusnpc.core.trait.LookClose;
-import com.sheldera.nexusnpc.core.trait.RotationTrait;
 import com.sheldera.practicebot.x.lm;
-import com.sheldera.practicebot.x.nL;
 import java.util.HashMap;
 import java.util.Map;
 import org.bukkit.Location;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.ConsoleCommandSender;
 
-@TraitName(value="poses")
-public class Poses
-extends Trait {
-    @Persist
-    private String defaultPose;
-    private final Map<String, lm> poses = new HashMap<String, lm>();
-    private static final /* synthetic */ String $e$0;
-    private static final /* synthetic */ String $e$1;
-    private static final /* synthetic */ String $e$2;
-    private static final /* synthetic */ String $e$3;
-    private static final /* synthetic */ String $e$4;
-    private static final /* synthetic */ String $e$5;
-    private static final /* synthetic */ String $e$6;
-    private static final /* synthetic */ String $e$7;
-    private static final /* synthetic */ String $e$8;
-    private static final /* synthetic */ String $e$9;
-    private static final /* synthetic */ String $e$a;
-    private static final /* synthetic */ String $e$b;
+@TraitName("poses")
+public class Poses extends Trait {
+   @Persist
+   private String defaultPose;
+   private final Map<String, lm> poses = new HashMap<>();
 
-    public Poses() {
-        super($e$0);
-    }
+   public Poses() {
+      super($e$0);
+   }
 
-    public boolean addPose(String string, Location location) {
-        return this.addPose(string, location, false);
-    }
+   public boolean addPose(String var1, Location var2) {
+      return this.addPose(var1, var2, false);
+   }
 
-    public boolean addPose(String string, Location location, boolean bl2) {
-        string = string.toLowerCase();
-        lm lm2 = new lm(string, location.getPitch(), location.getYaw());
-        if (this.poses.containsKey(string)) {
-            return false;
-        }
-        this.poses.put(string, lm2);
-        if (bl2) {
-            this.defaultPose = string;
-        }
-        return true;
-    }
+   public boolean addPose(String var1, Location var2, boolean var3) {
+      var1 = var1.toLowerCase();
+      lm var4 = new lm(var1, var2.getPitch(), var2.getYaw());
+      if (this.poses.containsKey(var1)) {
+         return false;
+      } else {
+         this.poses.put(var1, var4);
+         if (var3) {
+            this.defaultPose = var1;
+         }
 
-    private void assumePose(float f2, float f3) {
-        if (!this.npc.nv()) {
-            this.npc.a(this.npc.nr(), SpawnReason.COMMAND);
-        }
-        this.npc.l(RotationTrait.class).getPhysicalSession().a(f2, f3);
-    }
+         return true;
+      }
+   }
 
-    public void assumePose(Location location) {
-        this.assumePose(location.getYaw(), location.getPitch());
-    }
+   private void assumePose(float var1, float var2) {
+      if (!this.npc.nv()) {
+         this.npc.a(this.npc.nr(), SpawnReason.COMMAND);
+      }
 
-    public void assumePose(String string) {
-        if (string == null) {
-            return;
-        }
-        lm lm2 = this.poses.get(string.toLowerCase());
-        this.assumePose(lm2.sV(), lm2.qA());
-    }
+      this.npc.l(RotationTrait.class).getPhysicalSession().a(var1, var2);
+   }
 
-    public void describe(CommandSender commandSender, int n2) {
-        Paginator paginator = new Paginator().S($e$1).ae(commandSender instanceof ConsoleCommandSender);
-        paginator.addLine($e$2);
-        int n3 = 0;
-        for (lm lm2 : this.poses.values()) {
-            String string = $e$3 + n3 + $e$4 + lm2.jx() + $e$5 + lm2.qA() + $e$6 + lm2.sV();
-            paginator.addLine(string);
-            ++n3;
-        }
-        if (!paginator.sendPage(commandSender, n2)) {
-            throw new CommandException($e$7, n2);
-        }
-    }
+   public void assumePose(Location var1) {
+      this.assumePose(var1.getYaw(), var1.getPitch());
+   }
 
-    public lm getPose(String string) {
-        return string == null ? null : this.poses.get(string.toLowerCase());
-    }
+   public void assumePose(String var1) {
+      if (var1 != null) {
+         lm var2 = this.poses.get(var1.toLowerCase());
+         this.assumePose(var2.sV(), var2.qA());
+      }
+   }
 
-    public boolean hasPose(String string) {
-        if (string == null) {
-            return false;
-        }
-        return this.poses.containsKey(string.toLowerCase());
-    }
+   public void describe(CommandSender var1, int var2) {
+      Paginator var3 = new Paginator().S($e$1).ae(var1 instanceof ConsoleCommandSender);
+      var3.addLine($e$2);
+      int var4 = 0;
 
-    @Override
-    public void load(DataKey dataKey) {
-        this.poses.clear();
-        for (DataKey dataKey2 : dataKey.z1($e$8).ok()) {
-            try {
-                String[] stringArray = dataKey2.getString("").split($e$9);
-                this.poses.put(stringArray[0].toLowerCase(), new lm(stringArray[0], Float.parseFloat(stringArray[1]), Float.parseFloat(stringArray[2])));
+      for (lm var6 : this.poses.values()) {
+         String var7 = $e$3 + var4 + $e$4 + var6.jx() + $e$5 + var6.qA() + $e$6 + var6.sV();
+         var3.addLine(var7);
+         var4++;
+      }
+
+      if (!var3.sendPage(var1, var2)) {
+         throw new CommandException($e$7, var2);
+      }
+   }
+
+   public lm getPose(String var1) {
+      return var1 == null ? null : this.poses.get(var1.toLowerCase());
+   }
+
+   public boolean hasPose(String var1) {
+      return var1 == null ? false : this.poses.containsKey(var1.toLowerCase());
+   }
+
+   @Override
+   public void load(DataKey var1) {
+      this.poses.clear();
+
+      for (DataKey var3 : var1.z1($e$8).ok()) {
+         try {
+            String[] var4 = var3.getString("").split($e$9);
+            this.poses.put(var4[0].toLowerCase(), new lm(var4[0], Float.parseFloat(var4[1]), Float.parseFloat(var4[2])));
+         } catch (NumberFormatException var5) {
+            Messaging.a($e$a, var3.name(), var5.getMessage());
+         }
+      }
+   }
+
+   public boolean removePose(String var1) {
+      return var1 == null ? false : this.poses.remove(var1.toLowerCase()) != null;
+   }
+
+   @Override
+   public void run() {
+      if (this.hasPose(this.defaultPose) && !this.npc.jn().isNavigating()) {
+         if (this.npc.o(LookClose.class)) {
+            LookClose var1 = this.npc.l(LookClose.class);
+            if (var1.isEnabled() && var1.canSeeTarget()) {
+               return;
             }
-            catch (NumberFormatException numberFormatException) {
-                Messaging.a($e$a, dataKey2.name(), numberFormatException.getMessage());
-            }
-        }
-    }
+         }
 
-    public boolean removePose(String string) {
-        return string == null ? false : this.poses.remove(string.toLowerCase()) != null;
-    }
+         this.assumePose(this.defaultPose);
+      }
+   }
 
-    @Override
-    public void run() {
-        LookClose lookClose;
-        if (!this.hasPose(this.defaultPose) || this.npc.jn().isNavigating()) {
-            return;
-        }
-        if (this.npc.o(LookClose.class) && (lookClose = this.npc.l(LookClose.class)).isEnabled() && lookClose.canSeeTarget()) {
-            return;
-        }
-        this.assumePose(this.defaultPose);
-    }
+   @Override
+   public void save(DataKey var1) {
+      var1.B($e$8);
+      int var2 = 0;
 
-    @Override
-    public void save(DataKey dataKey) {
-        dataKey.B($e$8);
-        int n2 = 0;
-        for (lm lm2 : this.poses.values()) {
-            dataKey.setString($e$b + n2, lm2.sB());
-            ++n2;
-        }
-    }
+      for (lm var4 : this.poses.values()) {
+         var1.setString($e$b + var2, var4.sB());
+         var2++;
+      }
+   }
 
-    public void setDefaultPose(String string) {
-        this.defaultPose = string;
-    }
-
-    static {
-        $e$0 = nL.h("ZGjJ108=", 1208411042);
-        $e$1 = nL.h("0IhXXg==", -1014350048);
-        $e$2 = nL.h("LGtZmospaJPN3ptdHVST0q9mereOuoj0n+IiwRUvvYkZGIKhD6aC", -969810615);
-        $e$3 = nL.h("GC3GjZWrXg==", 2083923765);
-        $e$4 = nL.h("pcBO2aWAir0hOw==", -2127202914);
-        $e$5 = nL.h("TNSJIFE5lQ==", -1427827470);
-        $e$6 = nL.h("bg==", 1390699077);
-        $e$7 = nL.h("gyI+4Xlw5TL8pEgTdnNcIKf4GM+UrjFSq10Rl+3g", 1235474392);
-        $e$8 = nL.h("DAJiwg==", -214569813);
-        $e$9 = nL.h("eA==", 1494322555);
-        $e$a = nL.h("Nur3WXoqo4Obk0aTleqiIr9vIynseqGfD0gMo57+N8oJv8CR45+HBJ+JhPY=", 1574929179);
-        $e$b = nL.h("78RBvsw=", 1148255607);
-    }
+   public void setDefaultPose(String var1) {
+      this.defaultPose = var1;
+   }
 }
-

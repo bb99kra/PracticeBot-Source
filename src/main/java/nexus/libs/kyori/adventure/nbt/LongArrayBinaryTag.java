@@ -1,58 +1,46 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.ApiStatus$NonExtendable
- *  org.jetbrains.annotations.ApiStatus$ScheduledForRemoval
- *  org.jetbrains.annotations.NotNull
- */
 package nexus.libs.kyori.adventure.nbt;
 
-import java.util.PrimitiveIterator;
-import java.util.Spliterator;
+import java.util.PrimitiveIterator.OfLong;
 import java.util.function.LongConsumer;
 import java.util.stream.LongStream;
-import nexus.libs.kyori.adventure.nbt.ArrayBinaryTag;
-import nexus.libs.kyori.adventure.nbt.BinaryTagType;
-import nexus.libs.kyori.adventure.nbt.BinaryTagTypes;
-import nexus.libs.kyori.adventure.nbt.LongArrayBinaryTagImpl;
-import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.ApiStatus.NonExtendable;
+import org.jetbrains.annotations.ApiStatus.ScheduledForRemoval;
 
-@ApiStatus.NonExtendable
-public interface LongArrayBinaryTag
-extends Iterable<Long>,
-ArrayBinaryTag {
-    @NotNull
-    public static LongArrayBinaryTag longArrayBinaryTag(long ... lArray) {
-        return new LongArrayBinaryTagImpl(lArray);
-    }
+@NonExtendable
+public interface LongArrayBinaryTag extends Iterable<Long>, ArrayBinaryTag {
+   @NotNull
+   static LongArrayBinaryTag longArrayBinaryTag(long... var0) {
+      return new LongArrayBinaryTagImpl(var0);
+   }
 
-    @Deprecated
-    @ApiStatus.ScheduledForRemoval(inVersion="5.0.0")
-    @NotNull
-    public static LongArrayBinaryTag of(long ... lArray) {
-        return new LongArrayBinaryTagImpl(lArray);
-    }
+   @Deprecated
+   @ScheduledForRemoval(
+      inVersion = "5.0.0"
+   )
+   @NotNull
+   static LongArrayBinaryTag of(long... var0) {
+      return new LongArrayBinaryTagImpl(var0);
+   }
 
-    @NotNull
-    default public BinaryTagType<LongArrayBinaryTag> type() {
-        return BinaryTagTypes.LONG_ARRAY;
-    }
+   @NotNull
+   @Override
+   default BinaryTagType<LongArrayBinaryTag> type() {
+      return BinaryTagTypes.LONG_ARRAY;
+   }
 
-    public long[] value();
+   long[] value();
 
-    public int size();
+   int size();
 
-    public long get(int var1);
+   long get(int var1);
 
-    public PrimitiveIterator.OfLong iterator();
+   OfLong iterator();
 
-    public Spliterator.OfLong spliterator();
+   java.util.Spliterator.OfLong spliterator();
 
-    @NotNull
-    public LongStream stream();
+   @NotNull
+   LongStream stream();
 
-    public void forEachLong(@NotNull LongConsumer var1);
+   void forEachLong(@NotNull LongConsumer var1);
 }
-

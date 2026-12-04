@@ -1,10 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.ApiStatus$ScheduledForRemoval
- *  org.jetbrains.annotations.NotNull
- */
 package nexus.libs.kyori.adventure.audience;
 
 import java.util.ArrayList;
@@ -17,11 +10,6 @@ import java.util.UUID;
 import java.util.function.Consumer;
 import java.util.function.Predicate;
 import java.util.stream.Collector;
-import nexus.libs.kyori.adventure.audience.Audiences;
-import nexus.libs.kyori.adventure.audience.EmptyAudience;
-import nexus.libs.kyori.adventure.audience.ForwardingAudience;
-import nexus.libs.kyori.adventure.audience.ForwardingAudienceOverrideNotRequired;
-import nexus.libs.kyori.adventure.audience.MessageType;
 import nexus.libs.kyori.adventure.bossbar.BossBar;
 import nexus.libs.kyori.adventure.chat.ChatType$Bound;
 import nexus.libs.kyori.adventure.chat.SignedMessage;
@@ -44,308 +32,324 @@ import nexus.libs.kyori.adventure.text.ComponentLike;
 import nexus.libs.kyori.adventure.title.Title;
 import nexus.libs.kyori.adventure.title.Title$Times;
 import nexus.libs.kyori.adventure.title.TitlePart;
-import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.ApiStatus.ScheduledForRemoval;
 
-public interface Audience
-extends Pointered {
-    @NotNull
-    public static Audience empty() {
-        return EmptyAudience.INSTANCE;
-    }
+public interface Audience extends Pointered {
+   @NotNull
+   static Audience empty() {
+      return EmptyAudience.INSTANCE;
+   }
 
-    @NotNull
-    public static Audience audience(Audience ... audienceArray) {
-        int n2 = audienceArray.length;
-        if (n2 == 0) {
-            return Audience.empty();
-        }
-        if (n2 == 1) {
-            return audienceArray[0];
-        }
-        return Audience.audience(Arrays.asList(audienceArray));
-    }
+   @NotNull
+   static Audience audience(@NotNull Audience... var0) {
+      int var1 = var0.length;
+      if (var1 == 0) {
+         return empty();
+      } else {
+         return (Audience)(var1 == 1 ? var0[0] : audience(Arrays.asList(var0)));
+      }
+   }
 
-    @NotNull
-    public static ForwardingAudience audience(@NotNull Iterable<? extends Audience> iterable) {
-        return () -> iterable;
-    }
+   @NotNull
+   static ForwardingAudience audience(@NotNull Iterable<? extends Audience> var0) {
+      return () -> var0;
+   }
 
-    @NotNull
-    public static Collector<? super Audience, ?, ForwardingAudience> toAudience() {
-        return Audiences.COLLECTOR;
-    }
+   @NotNull
+   static Collector<? super Audience, ?, ForwardingAudience> toAudience() {
+      return Audiences.COLLECTOR;
+   }
 
-    @NotNull
-    default public Audience filterAudience(@NotNull Predicate<? super Audience> predicate) {
-        return predicate.test(this) ? this : Audience.empty();
-    }
+   @NotNull
+   default Audience filterAudience(@NotNull Predicate<? super Audience> var1) {
+      return var1.test(this) ? this : empty();
+   }
 
-    default public void forEachAudience(@NotNull Consumer<? super Audience> consumer) {
-        consumer.accept(this);
-    }
+   default void forEachAudience(@NotNull Consumer<? super Audience> var1) {
+      var1.accept(this);
+   }
 
-    @ForwardingAudienceOverrideNotRequired
-    default public void sendMessage(@NotNull ComponentLike componentLike) {
-        this.sendMessage(componentLike.asComponent());
-    }
+   @ForwardingAudienceOverrideNotRequired
+   default void sendMessage(@NotNull ComponentLike var1) {
+      this.sendMessage(var1.asComponent());
+   }
 
-    default public void sendMessage(@NotNull Component component) {
-        this.sendMessage(component, MessageType.SYSTEM);
-    }
+   default void sendMessage(@NotNull Component var1) {
+      this.sendMessage(var1, MessageType.SYSTEM);
+   }
 
-    @Deprecated
-    @ForwardingAudienceOverrideNotRequired
-    @ApiStatus.ScheduledForRemoval(inVersion="5.0.0")
-    default public void sendMessage(@NotNull ComponentLike componentLike, @NotNull MessageType messageType) {
-        this.sendMessage(componentLike.asComponent(), messageType);
-    }
+   @Deprecated
+   @ForwardingAudienceOverrideNotRequired
+   @ScheduledForRemoval(
+      inVersion = "5.0.0"
+   )
+   default void sendMessage(@NotNull ComponentLike var1, @NotNull MessageType var2) {
+      this.sendMessage(var1.asComponent(), var2);
+   }
 
-    @Deprecated
-    @ForwardingAudienceOverrideNotRequired
-    @ApiStatus.ScheduledForRemoval(inVersion="5.0.0")
-    default public void sendMessage(@NotNull Component component, @NotNull MessageType messageType) {
-        this.sendMessage(Identity.nil(), component, messageType);
-    }
+   @Deprecated
+   @ForwardingAudienceOverrideNotRequired
+   @ScheduledForRemoval(
+      inVersion = "5.0.0"
+   )
+   default void sendMessage(@NotNull Component var1, @NotNull MessageType var2) {
+      this.sendMessage(Identity.nil(), var1, var2);
+   }
 
-    @Deprecated
-    @ForwardingAudienceOverrideNotRequired
-    default public void sendMessage(@NotNull Identified identified, @NotNull ComponentLike componentLike) {
-        this.sendMessage(identified, componentLike.asComponent());
-    }
+   @Deprecated
+   @ForwardingAudienceOverrideNotRequired
+   default void sendMessage(@NotNull Identified var1, @NotNull ComponentLike var2) {
+      this.sendMessage(var1, var2.asComponent());
+   }
 
-    @Deprecated
-    @ForwardingAudienceOverrideNotRequired
-    default public void sendMessage(@NotNull Identity identity, @NotNull ComponentLike componentLike) {
-        this.sendMessage(identity, componentLike.asComponent());
-    }
+   @Deprecated
+   @ForwardingAudienceOverrideNotRequired
+   default void sendMessage(@NotNull Identity var1, @NotNull ComponentLike var2) {
+      this.sendMessage(var1, var2.asComponent());
+   }
 
-    @Deprecated
-    @ForwardingAudienceOverrideNotRequired
-    default public void sendMessage(@NotNull Identified identified, @NotNull Component component) {
-        this.sendMessage(identified, component, MessageType.CHAT);
-    }
+   @Deprecated
+   @ForwardingAudienceOverrideNotRequired
+   default void sendMessage(@NotNull Identified var1, @NotNull Component var2) {
+      this.sendMessage(var1, var2, MessageType.CHAT);
+   }
 
-    @Deprecated
-    @ForwardingAudienceOverrideNotRequired
-    default public void sendMessage(@NotNull Identity identity, @NotNull Component component) {
-        this.sendMessage(identity, component, MessageType.CHAT);
-    }
+   @Deprecated
+   @ForwardingAudienceOverrideNotRequired
+   default void sendMessage(@NotNull Identity var1, @NotNull Component var2) {
+      this.sendMessage(var1, var2, MessageType.CHAT);
+   }
 
-    @Deprecated
-    @ForwardingAudienceOverrideNotRequired
-    @ApiStatus.ScheduledForRemoval(inVersion="5.0.0")
-    default public void sendMessage(@NotNull Identified identified, @NotNull ComponentLike componentLike, @NotNull MessageType messageType) {
-        this.sendMessage(identified, componentLike.asComponent(), messageType);
-    }
+   @Deprecated
+   @ForwardingAudienceOverrideNotRequired
+   @ScheduledForRemoval(
+      inVersion = "5.0.0"
+   )
+   default void sendMessage(@NotNull Identified var1, @NotNull ComponentLike var2, @NotNull MessageType var3) {
+      this.sendMessage(var1, var2.asComponent(), var3);
+   }
 
-    @Deprecated
-    @ForwardingAudienceOverrideNotRequired
-    @ApiStatus.ScheduledForRemoval(inVersion="5.0.0")
-    default public void sendMessage(@NotNull Identity identity, @NotNull ComponentLike componentLike, @NotNull MessageType messageType) {
-        this.sendMessage(identity, componentLike.asComponent(), messageType);
-    }
+   @Deprecated
+   @ForwardingAudienceOverrideNotRequired
+   @ScheduledForRemoval(
+      inVersion = "5.0.0"
+   )
+   default void sendMessage(@NotNull Identity var1, @NotNull ComponentLike var2, @NotNull MessageType var3) {
+      this.sendMessage(var1, var2.asComponent(), var3);
+   }
 
-    @Deprecated
-    @ApiStatus.ScheduledForRemoval(inVersion="5.0.0")
-    default public void sendMessage(@NotNull Identified identified, @NotNull Component component, @NotNull MessageType messageType) {
-        this.sendMessage(identified.identity(), component, messageType);
-    }
+   @Deprecated
+   @ScheduledForRemoval(
+      inVersion = "5.0.0"
+   )
+   default void sendMessage(@NotNull Identified var1, @NotNull Component var2, @NotNull MessageType var3) {
+      this.sendMessage(var1.identity(), var2, var3);
+   }
 
-    @Deprecated
-    @ApiStatus.ScheduledForRemoval(inVersion="5.0.0")
-    default public void sendMessage(@NotNull Identity identity, @NotNull Component component, @NotNull MessageType messageType) {
-    }
+   @Deprecated
+   @ScheduledForRemoval(
+      inVersion = "5.0.0"
+   )
+   default void sendMessage(@NotNull Identity var1, @NotNull Component var2, @NotNull MessageType var3) {
+   }
 
-    default public void sendMessage(@NotNull Component component, ChatType$Bound bound) {
-        this.sendMessage(component, MessageType.CHAT);
-    }
+   default void sendMessage(@NotNull Component var1, ChatType$Bound var2) {
+      this.sendMessage(var1, MessageType.CHAT);
+   }
 
-    @ForwardingAudienceOverrideNotRequired
-    default public void sendMessage(@NotNull ComponentLike componentLike, ChatType$Bound chatType$Bound) {
-        this.sendMessage(componentLike.asComponent(), chatType$Bound);
-    }
+   @ForwardingAudienceOverrideNotRequired
+   default void sendMessage(@NotNull ComponentLike var1, ChatType$Bound var2) {
+      this.sendMessage(var1.asComponent(), var2);
+   }
 
-    default public void sendMessage(@NotNull SignedMessage signedMessage, ChatType$Bound chatType$Bound) {
-        Component component;
-        Component component2 = component = signedMessage.unsignedContent() != null ? signedMessage.unsignedContent() : Component.text(signedMessage.message());
-        if (signedMessage.isSystem()) {
-            this.sendMessage(component);
-        } else {
-            this.sendMessage(signedMessage.identity(), component, MessageType.CHAT);
-        }
-    }
+   default void sendMessage(@NotNull SignedMessage var1, ChatType$Bound var2) {
+      Object var3 = var1.unsignedContent() != null ? var1.unsignedContent() : Component.text(var1.message());
+      if (var1.isSystem()) {
+         this.sendMessage((Component)var3);
+      } else {
+         this.sendMessage(var1.identity(), (Component)var3, MessageType.CHAT);
+      }
+   }
 
-    @ForwardingAudienceOverrideNotRequired
-    default public void deleteMessage(@NotNull SignedMessage signedMessage) {
-        if (signedMessage.canDelete()) {
-            this.deleteMessage(Objects.requireNonNull(signedMessage.signature()));
-        }
-    }
+   @ForwardingAudienceOverrideNotRequired
+   default void deleteMessage(@NotNull SignedMessage var1) {
+      if (var1.canDelete()) {
+         this.deleteMessage(Objects.requireNonNull(var1.signature()));
+      }
+   }
 
-    default public void deleteMessage(SignedMessage$Signature signedMessage$Signature) {
-    }
+   default void deleteMessage(SignedMessage$Signature var1) {
+   }
 
-    @ForwardingAudienceOverrideNotRequired
-    default public void sendActionBar(@NotNull ComponentLike componentLike) {
-        this.sendActionBar(componentLike.asComponent());
-    }
+   @ForwardingAudienceOverrideNotRequired
+   default void sendActionBar(@NotNull ComponentLike var1) {
+      this.sendActionBar(var1.asComponent());
+   }
 
-    default public void sendActionBar(@NotNull Component component) {
-    }
+   default void sendActionBar(@NotNull Component var1) {
+   }
 
-    @ForwardingAudienceOverrideNotRequired
-    default public void sendPlayerListHeader(@NotNull ComponentLike componentLike) {
-        this.sendPlayerListHeader(componentLike.asComponent());
-    }
+   @ForwardingAudienceOverrideNotRequired
+   default void sendPlayerListHeader(@NotNull ComponentLike var1) {
+      this.sendPlayerListHeader(var1.asComponent());
+   }
 
-    default public void sendPlayerListHeader(@NotNull Component component) {
-        this.sendPlayerListHeaderAndFooter(component, Component.empty());
-    }
+   default void sendPlayerListHeader(@NotNull Component var1) {
+      this.sendPlayerListHeaderAndFooter(var1, Component.empty());
+   }
 
-    @ForwardingAudienceOverrideNotRequired
-    default public void sendPlayerListFooter(@NotNull ComponentLike componentLike) {
-        this.sendPlayerListFooter(componentLike.asComponent());
-    }
+   @ForwardingAudienceOverrideNotRequired
+   default void sendPlayerListFooter(@NotNull ComponentLike var1) {
+      this.sendPlayerListFooter(var1.asComponent());
+   }
 
-    default public void sendPlayerListFooter(@NotNull Component component) {
-        this.sendPlayerListHeaderAndFooter(Component.empty(), component);
-    }
+   default void sendPlayerListFooter(@NotNull Component var1) {
+      this.sendPlayerListHeaderAndFooter(Component.empty(), var1);
+   }
 
-    @ForwardingAudienceOverrideNotRequired
-    default public void sendPlayerListHeaderAndFooter(@NotNull ComponentLike componentLike, @NotNull ComponentLike componentLike2) {
-        this.sendPlayerListHeaderAndFooter(componentLike.asComponent(), componentLike2.asComponent());
-    }
+   @ForwardingAudienceOverrideNotRequired
+   default void sendPlayerListHeaderAndFooter(@NotNull ComponentLike var1, @NotNull ComponentLike var2) {
+      this.sendPlayerListHeaderAndFooter(var1.asComponent(), var2.asComponent());
+   }
 
-    default public void sendPlayerListHeaderAndFooter(@NotNull Component component, @NotNull Component component2) {
-    }
+   default void sendPlayerListHeaderAndFooter(@NotNull Component var1, @NotNull Component var2) {
+   }
 
-    @ForwardingAudienceOverrideNotRequired
-    default public void showTitle(@NotNull Title title) {
-        Title$Times title$Times = title.times();
-        if (title$Times != null) {
-            this.sendTitlePart(TitlePart.TIMES, title$Times);
-        }
-        this.sendTitlePart(TitlePart.SUBTITLE, title.subtitle());
-        this.sendTitlePart(TitlePart.TITLE, title.title());
-    }
+   @ForwardingAudienceOverrideNotRequired
+   default void showTitle(@NotNull Title var1) {
+      Title$Times var2 = var1.times();
+      if (var2 != null) {
+         this.sendTitlePart(TitlePart.TIMES, var2);
+      }
 
-    default public <T> void sendTitlePart(@NotNull TitlePart<T> titlePart, @NotNull T t2) {
-    }
+      this.sendTitlePart(TitlePart.SUBTITLE, var1.subtitle());
+      this.sendTitlePart(TitlePart.TITLE, var1.title());
+   }
 
-    default public void clearTitle() {
-    }
+   default <T> void sendTitlePart(@NotNull TitlePart<T> var1, @NotNull T var2) {
+   }
 
-    default public void resetTitle() {
-    }
+   default void clearTitle() {
+   }
 
-    default public void showBossBar(@NotNull BossBar bossBar) {
-    }
+   default void resetTitle() {
+   }
 
-    default public void hideBossBar(@NotNull BossBar bossBar) {
-    }
+   default void showBossBar(@NotNull BossBar var1) {
+   }
 
-    default public void playSound(@NotNull Sound sound) {
-    }
+   default void hideBossBar(@NotNull BossBar var1) {
+   }
 
-    default public void playSound(@NotNull Sound sound, double d2, double d3, double d4) {
-    }
+   default void playSound(@NotNull Sound var1) {
+   }
 
-    default public void playSound(@NotNull Sound sound, Sound.Emitter emitter) {
-    }
+   default void playSound(@NotNull Sound var1, double var2, double var4, double var6) {
+   }
 
-    @ForwardingAudienceOverrideNotRequired
-    default public void stopSound(@NotNull Sound sound) {
-        this.stopSound(Objects.requireNonNull(sound, "sound").asStop());
-    }
+   default void playSound(@NotNull Sound var1, Sound$Emitter var2) {
+   }
 
-    default public void stopSound(@NotNull SoundStop soundStop) {
-    }
+   @ForwardingAudienceOverrideNotRequired
+   default void stopSound(@NotNull Sound var1) {
+      this.stopSound(Objects.requireNonNull(var1, "sound").asStop());
+   }
 
-    @ForwardingAudienceOverrideNotRequired
-    default public void openBook(Book$Builder book$Builder) {
-        this.openBook(book$Builder.build());
-    }
+   default void stopSound(@NotNull SoundStop var1) {
+   }
 
-    default public void openBook(@NotNull Book book) {
-    }
+   @ForwardingAudienceOverrideNotRequired
+   default void openBook(Book$Builder var1) {
+      this.openBook(var1.build());
+   }
 
-    @ForwardingAudienceOverrideNotRequired
-    default public void sendResourcePacks(@NotNull ResourcePackInfoLike resourcePackInfoLike, ResourcePackInfoLike ... resourcePackInfoLikeArray) {
-        this.sendResourcePacks(ResourcePackRequest.addingRequest(resourcePackInfoLike, resourcePackInfoLikeArray));
-    }
+   default void openBook(@NotNull Book var1) {
+   }
 
-    @ForwardingAudienceOverrideNotRequired
-    default public void sendResourcePacks(@NotNull ResourcePackRequestLike resourcePackRequestLike) {
-        this.sendResourcePacks(resourcePackRequestLike.asResourcePackRequest());
-    }
+   @ForwardingAudienceOverrideNotRequired
+   default void sendResourcePacks(@NotNull ResourcePackInfoLike var1, @NotNull ResourcePackInfoLike... var2) {
+      this.sendResourcePacks(ResourcePackRequest.addingRequest(var1, var2));
+   }
 
-    default public void sendResourcePacks(@NotNull ResourcePackRequest resourcePackRequest) {
-    }
+   @ForwardingAudienceOverrideNotRequired
+   default void sendResourcePacks(@NotNull ResourcePackRequestLike var1) {
+      this.sendResourcePacks(var1.asResourcePackRequest());
+   }
 
-    @ForwardingAudienceOverrideNotRequired
-    default public void removeResourcePacks(@NotNull ResourcePackRequestLike resourcePackRequestLike) {
-        this.removeResourcePacks(resourcePackRequestLike.asResourcePackRequest());
-    }
+   default void sendResourcePacks(@NotNull ResourcePackRequest var1) {
+   }
 
-    @ForwardingAudienceOverrideNotRequired
-    default public void removeResourcePacks(@NotNull ResourcePackRequest resourcePackRequest) {
-        List<ResourcePackInfo> list = resourcePackRequest.packs();
-        if (list.size() == 1) {
-            this.removeResourcePacks(list.get(0).id(), new UUID[0]);
-        } else if (list.isEmpty()) {
-            return;
-        }
-        UUID[] uUIDArray = new UUID[list.size() - 1];
-        for (int i2 = 0; i2 < uUIDArray.length; ++i2) {
-            uUIDArray[i2] = list.get(i2 + 1).id();
-        }
-        this.removeResourcePacks(list.get(0).id(), uUIDArray);
-    }
+   @ForwardingAudienceOverrideNotRequired
+   default void removeResourcePacks(@NotNull ResourcePackRequestLike var1) {
+      this.removeResourcePacks(var1.asResourcePackRequest());
+   }
 
-    @ForwardingAudienceOverrideNotRequired
-    default public void removeResourcePacks(@NotNull ResourcePackInfoLike resourcePackInfoLike, ResourcePackInfoLike ... resourcePackInfoLikeArray) {
-        UUID[] uUIDArray = new UUID[resourcePackInfoLikeArray.length];
-        for (int i2 = 0; i2 < resourcePackInfoLikeArray.length; ++i2) {
-            uUIDArray[i2] = resourcePackInfoLikeArray[i2].asResourcePackInfo().id();
-        }
-        this.removeResourcePacks(resourcePackInfoLike.asResourcePackInfo().id(), uUIDArray);
-    }
+   @ForwardingAudienceOverrideNotRequired
+   default void removeResourcePacks(@NotNull ResourcePackRequest var1) {
+      List var2 = var1.packs();
+      if (var2.size() == 1) {
+         this.removeResourcePacks(((ResourcePackInfo)var2.get(0)).id());
+      } else if (var2.isEmpty()) {
+         return;
+      }
 
-    default public void removeResourcePacks(@NotNull Iterable<UUID> iterable) {
-        UUID[] uUIDArray;
-        Iterator<UUID> iterator = iterable.iterator();
-        if (!iterator.hasNext()) {
-            return;
-        }
-        UUID uUID = iterator.next();
-        if (!iterator.hasNext()) {
-            uUIDArray = new UUID[]{};
-        } else if (iterable instanceof Collection) {
-            uUIDArray = new UUID[((Collection)iterable).size() - 1];
-            for (int i2 = 0; i2 < uUIDArray.length; ++i2) {
-                uUIDArray[i2] = iterator.next();
+      UUID[] var3 = new UUID[var2.size() - 1];
+
+      for (int var4 = 0; var4 < var3.length; var4++) {
+         var3[var4] = ((ResourcePackInfo)var2.get(var4 + 1)).id();
+      }
+
+      this.removeResourcePacks(((ResourcePackInfo)var2.get(0)).id(), var3);
+   }
+
+   @ForwardingAudienceOverrideNotRequired
+   default void removeResourcePacks(@NotNull ResourcePackInfoLike var1, @NotNull ResourcePackInfoLike... var2) {
+      UUID[] var3 = new UUID[var2.length];
+
+      for (int var4 = 0; var4 < var2.length; var4++) {
+         var3[var4] = var2[var4].asResourcePackInfo().id();
+      }
+
+      this.removeResourcePacks(var1.asResourcePackInfo().id(), var3);
+   }
+
+   default void removeResourcePacks(@NotNull Iterable<UUID> var1) {
+      Iterator var2 = var1.iterator();
+      if (var2.hasNext()) {
+         UUID var3 = (UUID)var2.next();
+         UUID[] var4;
+         if (!var2.hasNext()) {
+            var4 = new UUID[0];
+         } else if (var1 instanceof Collection) {
+            var4 = new UUID[((Collection)var1).size() - 1];
+
+            for (int var5 = 0; var5 < var4.length; var5++) {
+               var4[var5] = (UUID)var2.next();
             }
-        } else {
-            ArrayList<UUID> arrayList = new ArrayList<UUID>();
-            while (iterator.hasNext()) {
-                arrayList.add(iterator.next());
+         } else {
+            ArrayList var6 = new ArrayList();
+
+            while (var2.hasNext()) {
+               var6.add((UUID)var2.next());
             }
-            uUIDArray = arrayList.toArray(new UUID[0]);
-        }
-        this.removeResourcePacks(uUID, uUIDArray);
-    }
 
-    default public void removeResourcePacks(@NotNull UUID uUID, UUID ... uUIDArray) {
-    }
+            var4 = var6.toArray(new UUID[0]);
+         }
 
-    default public void clearResourcePacks() {
-    }
+         this.removeResourcePacks(var3, var4);
+      }
+   }
 
-    default public void showDialog(@NotNull DialogLike dialogLike) {
-    }
+   default void removeResourcePacks(@NotNull UUID var1, @NotNull UUID... var2) {
+   }
 
-    default public void closeDialog() {
-    }
+   default void clearResourcePacks() {
+   }
+
+   default void showDialog(@NotNull DialogLike var1) {
+   }
+
+   default void closeDialog() {
+   }
 }
-

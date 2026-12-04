@@ -1,36 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  io.papermc.paper.threadedregions.scheduler.ScheduledTask
- *  org.bukkit.Bukkit
- *  org.bukkit.Color
- *  org.bukkit.Location
- *  org.bukkit.World
- *  org.bukkit.entity.Display$Billboard
- *  org.bukkit.entity.Entity
- *  org.bukkit.entity.LivingEntity
- *  org.bukkit.entity.Player
- *  org.bukkit.entity.TextDisplay
- *  org.bukkit.entity.TextDisplay$TextAlignment
- *  org.bukkit.scoreboard.Scoreboard
- *  org.bukkit.scoreboard.Team
- *  org.bukkit.scoreboard.Team$Option
- *  org.bukkit.scoreboard.Team$OptionStatus
- *  org.bukkit.util.Transformation
- *  org.joml.Quaternionf
- *  org.joml.Vector3f
- */
 package com.sheldera.practicebot.x;
 
 import com.sheldera.practicebot.PracticeBotPlugin;
-import com.sheldera.practicebot.x.or;
-import com.sheldera.practicebot.x.os;
-import com.sheldera.practicebot.x.ot;
-import com.sheldera.practicebot.x.ou;
-import com.sheldera.practicebot.x.oz;
-import com.sheldera.practicebot.x.ud;
-import com.sheldera.practicebot.x.wc;
 import io.papermc.paper.threadedregions.scheduler.ScheduledTask;
 import java.util.Collections;
 import java.util.HashMap;
@@ -47,654 +17,665 @@ import org.bukkit.Bukkit;
 import org.bukkit.Color;
 import org.bukkit.Location;
 import org.bukkit.World;
-import org.bukkit.entity.Display;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.TextDisplay;
+import org.bukkit.entity.Display.Billboard;
+import org.bukkit.entity.TextDisplay.TextAlignment;
 import org.bukkit.scoreboard.Scoreboard;
 import org.bukkit.scoreboard.Team;
+import org.bukkit.scoreboard.Team.Option;
+import org.bukkit.scoreboard.Team.OptionStatus;
 import org.bukkit.util.Transformation;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
 public final class oq {
-    static final int cwc = 16;
-    private static final String cwd = "practicebot_nameplate";
-    private static final String cwe = "practicebot_nameplate_npc_";
-    private final PracticeBotPlugin cwf;
-    private final oz cwg;
-    private final Map<Integer, String> cwh = new ConcurrentHashMap<Integer, String>();
-    private final Map<Integer, os> cwi = new ConcurrentHashMap<Integer, os>();
-    private final Map<Integer, or> cwj = new ConcurrentHashMap<Integer, or>();
-    private final Map<Integer, Long> cwk = new ConcurrentHashMap<Integer, Long>();
-    private final Map<String, String> cwl = new ConcurrentHashMap<String, String>();
-    private final AtomicBoolean cwm = new AtomicBoolean();
-    private final Map<String, ou> cwn = new HashMap<String, ou>();
+   static final int cwc = 16;
+   private static final String cwd = "practicebot_nameplate";
+   private static final String cwe = "practicebot_nameplate_npc_";
+   private final PracticeBotPlugin cwf;
+   private final oz cwg;
+   private final Map<Integer, String> cwh = new ConcurrentHashMap<>();
+   private final Map<Integer, os> cwi = new ConcurrentHashMap<>();
+   private final Map<Integer, or> cwj = new ConcurrentHashMap<>();
+   private final Map<Integer, Long> cwk = new ConcurrentHashMap<>();
+   private final Map<String, String> cwl = new ConcurrentHashMap<>();
+   private final AtomicBoolean cwm = new AtomicBoolean();
+   private final Map<String, ou> cwn = new HashMap<>();
 
-    public oq(PracticeBotPlugin practiceBotPlugin) {
-        this.cwf = practiceBotPlugin;
-        this.cwg = practiceBotPlugin.BD().Og() ? new oz(practiceBotPlugin) : null;
-        practiceBotPlugin.BD().c(this::CV, 20L, 40L);
-    }
+   public oq(PracticeBotPlugin var1) {
+      this.cwf = var1;
+      this.cwg = var1.BD().Og() ? new oz(var1) : null;
+      var1.BD().c(this::CV, 20L, 40L);
+   }
 
-    public os ac(String string, String string2) {
-        String string3 = string == null ? "" : string;
-        String string4 = string2 == null ? "Bot" : string2;
-        String string5 = wc.K(string3);
-        String string6 = wc.K(string4).trim();
-        if (string6.isEmpty()) {
-            string4 = string6 = "Bot";
-        }
-        String string7 = string5 + string6;
-        os os2 = this.dc(string7);
-        return this.cwf.Bs().xs() ? os2.dh(string3 + string4) : os2;
-    }
+   public os ac(String var1, String var2) {
+      String var3 = var1 == null ? "" : var1;
+      String var4 = var2 == null ? "Bot" : var2;
+      String var5 = wc.K(var3);
+      String var6 = wc.K(var4).trim();
+      if (var6.isEmpty()) {
+         var6 = "Bot";
+         var4 = var6;
+      }
 
-    public boolean xs() {
-        return this.cwf.Bs().xs();
-    }
+      String var7 = var5 + var6;
+      os var8 = this.dc(var7);
+      return this.cwf.Bs().xs() ? var8.dh(var3 + var4) : var8;
+   }
 
-    public os db(String string) {
-        String string2 = string == null ? "Bot" : string;
-        String string3 = wc.K(string2).trim();
-        if (string3.isEmpty()) {
-            string3 = string2 = "Bot";
-        }
-        return this.dc(string3).dh(string2);
-    }
+   public boolean xs() {
+      return this.cwf.Bs().xs();
+   }
 
-    private os dc(String string) {
-        os os2 = oq.a(string, (String string2) -> {
-            String string3 = this.cwl.get(string2);
-            if (string3 != null && !string3.equals(string)) {
-                return true;
+   public os db(String var1) {
+      String var2 = var1 == null ? "Bot" : var1;
+      String var3 = wc.K(var2).trim();
+      if (var3.isEmpty()) {
+         var2 = "Bot";
+         var3 = var2;
+      }
+
+      return this.dc(var3).dh(var2);
+   }
+
+   private os dc(String var1) {
+      os var2 = a(var1, var2x -> {
+         String var3 = this.cwl.get(var2x);
+         return var3 != null && !var3.equals(var1) ? true : Bukkit.getOnlinePlayers().stream().anyMatch(var1xx -> var1xx.getName().equals(var2x));
+      });
+      this.cwl.putIfAbsent(var2.CX(), var1);
+      return var2;
+   }
+
+   static os a(String var0, Predicate<String> var1) {
+      String var2 = var0 != null && !var0.isBlank() ? var0 : "Bot";
+      if (var2.length() <= 16) {
+         return new os(var2, "", "");
+      } else {
+         int var3 = Math.min(16, var2.length());
+
+         for (int var4 = var3; var4 >= 1; var4--) {
+            for (int var5 = 0; var5 + var4 <= var2.length(); var5++) {
+               String var6 = var2.substring(var5, var5 + var4);
+               if (!var6.isBlank() && var6.equals(var6.strip()) && !var1.test(var6)) {
+                  return new os(var6, var2.substring(0, var5), var2.substring(var5 + var4));
+               }
             }
-            return Bukkit.getOnlinePlayers().stream().anyMatch(player -> player.getName().equals(string2));
-        });
-        this.cwl.putIfAbsent(os2.CX(), string);
-        return os2;
-    }
+         }
 
-    static os a(String string, Predicate<String> predicate) {
-        int n2;
-        String string2;
-        String string3 = string2 = string == null || string.isBlank() ? "Bot" : string;
-        if (string2.length() <= 16) {
-            return new os(string2, "", "");
-        }
-        for (int i2 = n2 = Math.min(16, string2.length()); i2 >= 1; --i2) {
-            int n3 = 0;
-            while (n3 + i2 <= string2.length()) {
-                String string4 = string2.substring(n3, n3 + i2);
-                if (!string4.isBlank() && string4.equals(string4.strip()) && !predicate.test(string4)) {
-                    return new os(string4, string2.substring(0, n3), string2.substring(n3 + i2));
-                }
-                ++n3;
-            }
-        }
-        return new os(string2.substring(0, 16), "", string2.substring(16));
-    }
+         return new os(var2.substring(0, 16), "", var2.substring(16));
+      }
+   }
 
-    public void a(ud ud2, os os2, boolean bl2) {
-        if (ud2 == null || os2 == null) {
-            return;
-        }
-        int n2 = ud2.mY();
-        this.cwi.put(n2, os2);
-        if (os2.CZ()) {
-            this.a(ud2, os2);
-        }
-        if (!os2.CW()) {
-            return;
-        }
-        String string = this.cwh.putIfAbsent(n2, os2.CX());
-        if (string != null) {
-            return;
-        }
-        this.cwf.BD().m(() -> {
-            if (!os2.CX().equals(this.cwh.get(n2))) {
-                return;
-            }
-            ou ou2 = this.cwn.get(os2.CX());
-            if (ou2 == null) {
-                ou2 = new ou(os2, bl2, 0);
-                this.cwn.put(os2.CX(), ou2);
-            }
-            ++ou2.cwM;
-            this.a(ou2, true);
-        });
-    }
+   public void a(ud var1, os var2, boolean var3) {
+      if (var1 != null && var2 != null) {
+         int var4 = var1.mY();
+         this.cwi.put(var4, var2);
+         if (var2.CZ()) {
+            this.a(var1, var2);
+         }
 
-    public boolean b(ud ud2, String string) {
-        String string2;
-        if (ud2 == null) {
+         if (var2.CW()) {
+            String var5 = this.cwh.putIfAbsent(var4, var2.CX());
+            if (var5 == null) {
+               this.cwf.BD().m(() -> {
+                  if (var2.CX().equals(this.cwh.get(var4))) {
+                     ou var4x = this.cwn.get(var2.CX());
+                     if (var4x == null) {
+                        var4x = new ou(var2, var3, 0);
+                        this.cwn.put(var2.CX(), var4x);
+                     }
+
+                     var4x.cwM++;
+                     this.a(var4x, true);
+                  }
+               });
+            }
+         }
+      }
+   }
+
+   public boolean b(ud var1, String var2) {
+      if (var1 == null) {
+         return false;
+      } else {
+         int var3 = var1.mY();
+         os var4 = this.cwi.get(var3);
+         if (var4 != null && var4.CZ()) {
+            String var5 = var2 != null && !var2.isBlank() ? var2 : "Bot";
+            if (var5.equals(var4.CY())) {
+               return true;
+            } else {
+               os var6 = var4.di(var5);
+               this.cwi.put(var3, var6);
+               this.cwl.put(var4.CX(), wc.K(var5).trim());
+               this.a(var1, var6);
+               return true;
+            }
+         } else {
             return false;
-        }
-        int n2 = ud2.mY();
-        os os2 = this.cwi.get(n2);
-        if (os2 == null || !os2.CZ()) {
-            return false;
-        }
-        String string3 = string2 = string == null || string.isBlank() ? "Bot" : string;
-        if (string2.equals(os2.CY())) {
-            return true;
-        }
-        os os3 = os2.di(string2);
-        this.cwi.put(n2, os3);
-        this.cwl.put(os2.CX(), wc.K(string2).trim());
-        this.a(ud2, os3);
-        return true;
-    }
+         }
+      }
+   }
 
-    public void ae(ud ud2) {
-        if (ud2 == null) {
-            return;
-        }
-        int n2 = ud2.mY();
-        os os2 = this.cwi.get(n2);
-        if (os2 == null) {
-            return;
-        }
-        if (os2.CZ()) {
-            LivingEntity livingEntity;
-            or or2 = this.cwj.get(n2);
-            Entity entity = ud2.jw();
-            LivingEntity livingEntity2 = entity instanceof LivingEntity && (livingEntity = (LivingEntity)entity).isValid() ? livingEntity : null;
-            boolean bl2 = false;
-            if (or2 != null && livingEntity2 != null && or2.cwp == livingEntity2 && or2.cwq.isValid()) {
-                try {
-                    bl2 = or2.cwq.getVehicle() == livingEntity2;
-                }
-                catch (RuntimeException runtimeException) {
-                    // empty catch block
-                }
+   public void ae(ud var1) {
+      if (var1 != null) {
+         int var2 = var1.mY();
+         os var3 = this.cwi.get(var2);
+         if (var3 != null) {
+            if (var3.CZ()) {
+               or var4 = this.cwj.get(var2);
+               LivingEntity var5 = var1.jw() instanceof LivingEntity var6 && var6.isValid() ? var6 : null;
+               boolean var9 = false;
+               if (var4 != null && var5 != null && var4.cwp == var5 && var4.cwq.isValid()) {
+                  try {
+                     var9 = var4.cwq.getVehicle() == var5;
+                  } catch (RuntimeException var8) {
+                  }
+               }
+
+               if (!var9) {
+                  this.a(var1, var3);
+               }
             }
-            if (!bl2) {
-                this.a(ud2, os2);
+
+            if (var3.CW()) {
+               this.cwf.BD().m(() -> {
+                  ou var3x = this.cwn.get(var3.CX());
+                  if (var3x != null && var3.CX().equals(this.cwh.get(var2))) {
+                     this.a(var3x, true);
+                  }
+               });
             }
-        }
-        if (os2.CW()) {
-            this.cwf.BD().m(() -> {
-                ou ou2 = this.cwn.get(os2.CX());
-                if (ou2 != null && os2.CX().equals(this.cwh.get(n2))) {
-                    this.a(ou2, true);
-                }
-            });
-        }
-    }
+         }
+      }
+   }
 
-    public void af(ud ud2) {
-        if (ud2 == null) {
-            return;
-        }
-        int n2 = ud2.mY();
-        os os2 = this.cwi.get(n2);
-        if (os2 == null || !os2.CZ()) {
-            return;
-        }
-        long l2 = this.cwk.merge(n2, 1L, Long::sum);
-        this.cp(n2);
-        this.a(ud2, l2, 0, 1L);
-    }
+   public void af(ud var1) {
+      if (var1 != null) {
+         int var2 = var1.mY();
+         os var3 = this.cwi.get(var2);
+         if (var3 != null && var3.CZ()) {
+            long var4 = this.cwk.merge(var2, 1L, Long::sum);
+            this.cp(var2);
+            this.a(var1, var4, 0, 1L);
+         }
+      }
+   }
 
-    private void a(ud ud2, long l2, int n2, long l3) {
-        LivingEntity livingEntity;
-        if (!this.b(ud2, l2)) {
-            return;
-        }
-        Entity entity = ud2.jw();
-        if (!(entity instanceof LivingEntity) || !(livingEntity = (LivingEntity)entity).isValid()) {
-            this.a(ud2, l2, n2);
-            return;
-        }
-        this.cwf.BD().a((Entity)livingEntity, () -> this.a(ud2, livingEntity, l2, n2), () -> this.a(ud2, l2, n2), l3);
-    }
+   private void a(ud var1, long var2, int var4, long var5) {
+      if (this.b(var1, var2)) {
+         if (var1.jw() instanceof LivingEntity var7 && var7.isValid()) {
+            this.cwf.BD().a(var7, () -> this.a(var1, var7, var2, var4), () -> this.a(var1, var2, var4), var5);
+         } else {
+            this.a(var1, var2, var4);
+         }
+      }
+   }
 
-    private void a(ud ud2, LivingEntity livingEntity, long l2, int n2) {
-        if (!this.b(ud2, l2)) {
-            return;
-        }
-        os os2 = this.cwi.get(ud2.mY());
-        if (os2 == null || !os2.CZ()) {
-            this.cwk.remove(ud2.mY(), l2);
-            return;
-        }
-        if (ud2.jw() != livingEntity || !livingEntity.isValid()) {
-            this.a(ud2, l2, n2);
-            return;
-        }
-        or or2 = this.cwj.get(ud2.mY());
-        if (!oq.a(or2, livingEntity)) {
-            this.a(ud2.mY(), livingEntity, os2);
-            or2 = this.cwj.get(ud2.mY());
-        }
-        if (oq.a(or2, livingEntity)) {
-            this.cwk.remove(ud2.mY(), l2);
-        } else {
-            this.a(ud2, l2, n2);
-        }
-    }
+   private void a(ud var1, LivingEntity var2, long var3, int var5) {
+      if (this.b(var1, var3)) {
+         os var6 = this.cwi.get(var1.mY());
+         if (var6 != null && var6.CZ()) {
+            if (var1.jw() == var2 && var2.isValid()) {
+               or var7 = this.cwj.get(var1.mY());
+               if (!a(var7, var2)) {
+                  this.a(var1.mY(), var2, var6);
+                  var7 = this.cwj.get(var1.mY());
+               }
 
-    private void a(ud ud2, long l2, int n2) {
-        if (!this.b(ud2, l2)) {
-            return;
-        }
-        if (n2 >= 5) {
-            return;
-        }
-        this.cwf.BD().c(() -> this.a(ud2, l2, n2 + 1, 1L), 1L);
-    }
-
-    private boolean b(ud ud2, long l2) {
-        return ud2 != null && l2 == this.cwk.getOrDefault(ud2.mY(), -1L) && this.cwi.containsKey(ud2.mY());
-    }
-
-    private static boolean a(or or2, LivingEntity livingEntity) {
-        if (or2 == null || or2.cwp != livingEntity || !or2.cwq.isValid()) {
-            return false;
-        }
-        try {
-            return or2.cwq.getVehicle() == livingEntity;
-        }
-        catch (RuntimeException runtimeException) {
-            return false;
-        }
-    }
-
-    public void remove(int n2) {
-        this.cwk.remove(n2);
-        this.cwi.remove(n2);
-        this.cp(n2);
-        String string = this.cwh.remove(n2);
-        if (string == null || this.cwf.BD() == null) {
-            return;
-        }
-        this.cwf.BD().m(() -> this.dd(string));
-    }
-
-    public void shutdown() {
-        for (Integer n2 : (Integer[])this.cwj.keySet().toArray(Integer[]::new)) {
-            this.cp(n2);
-        }
-        for (ou ou2 : this.cwn.values()) {
-            this.a(ou2);
-        }
-        this.cwn.clear();
-        this.cwh.clear();
-        this.cwi.clear();
-        this.cwk.clear();
-        this.cwl.clear();
-    }
-
-    public Set<UUID> CU() {
-        HashSet<UUID> hashSet = new HashSet<UUID>();
-        for (or or2 : this.cwj.values()) {
-            hashSet.add(or2.cwq.getUniqueId());
-        }
-        return Set.copyOf(hashSet);
-    }
-
-    public boolean ac(Entity entity) {
-        if (!(entity instanceof TextDisplay)) {
-            return false;
-        }
-        UUID uUID = entity.getUniqueId();
-        for (or or2 : this.cwj.values()) {
-            if (!or2.cwq.getUniqueId().equals(uUID)) continue;
-            return true;
-        }
-        return false;
-    }
-
-    public static boolean ad(Entity entity) {
-        return entity instanceof TextDisplay && entity.getScoreboardTags().contains(cwd);
-    }
-
-    private void dd(String string) {
-        ou ou2 = this.cwn.get(string);
-        if (ou2 == null || --ou2.cwM > 0) {
-            return;
-        }
-        this.cwn.remove(string);
-        this.a(ou2);
-    }
-
-    public String b(int n2, String string) {
-        os os2 = this.cwi.get(n2);
-        return os2 == null ? string : os2.displayName();
-    }
-
-    private void CV() {
-        if (this.cwn.isEmpty()) {
-            return;
-        }
-        for (ou ou2 : this.cwn.values()) {
-            this.a(ou2, false);
-        }
-    }
-
-    private void a(ou ou2, boolean bl2) {
-        if (this.cwg != null) {
-            this.b(ou2, bl2);
-            return;
-        }
-        Set<Scoreboard> set = Collections.newSetFromMap(new IdentityHashMap());
-        set.add(Bukkit.getScoreboardManager().getMainScoreboard());
-        Bukkit.getOnlinePlayers().forEach(player -> set.add(player.getScoreboard()));
-        for (Scoreboard scoreboard : set) {
-            Team team = ou2.cwK.get(scoreboard);
-            if (team != null && !bl2) continue;
-            if (team == null) {
-                team = scoreboard.registerNewTeam(this.a(scoreboard, ou2.cwH.CX()));
-                ou2.cwK.put(scoreboard, team);
+               if (a(var7, var2)) {
+                  this.cwk.remove(var1.mY(), var3);
+               } else {
+                  this.a(var1, var3, var5);
+               }
+            } else {
+               this.a(var1, var3, var5);
             }
-            team.setPrefix(ou2.cwH.prefix());
-            team.setSuffix(ou2.cwH.suffix());
-            team.setOption(Team.Option.NAME_TAG_VISIBILITY, ou2.cwH.CZ() ? Team.OptionStatus.NEVER : Team.OptionStatus.ALWAYS);
-            team.setOption(Team.Option.COLLISION_RULE, ou2.cwI ? Team.OptionStatus.ALWAYS : Team.OptionStatus.NEVER);
-            team.addEntry(ou2.cwH.CX());
-        }
-    }
+         } else {
+            this.cwk.remove(var1.mY(), var3);
+         }
+      }
+   }
 
-    private void b(ou ou2, boolean bl2) {
-        for (Player player : Bukkit.getOnlinePlayers()) {
-            boolean bl3;
-            int n2;
-            UUID uUID = player.getUniqueId();
-            Integer n3 = ou2.cwL.put(uUID, n2 = player.getEntityId());
-            boolean bl4 = bl3 = n3 != null && n3 == n2;
-            if (bl3 && !bl2) continue;
-            this.cwf.BD().b((Entity)player, () -> {
-                if (player.isValid() && player.isOnline() && ou2.cwL.getOrDefault(uUID, -1) == n2) {
-                    if (bl3) {
-                        this.cwg.b(player, ou2.cwJ, ou2.cwH, ou2.cwI);
-                    } else {
-                        this.cwg.a(player, ou2.cwJ, ou2.cwH, ou2.cwI);
-                    }
-                }
-            }, () -> ou2.cwL.remove(uUID, n2));
-        }
-    }
+   private void a(ud var1, long var2, int var4) {
+      if (this.b(var1, var2)) {
+         if (var4 < 5) {
+            this.cwf.BD().c(() -> this.a(var1, var2, var4 + 1, 1L), 1L);
+         }
+      }
+   }
 
-    private void a(ou ou2) {
-        if (this.cwg != null) {
-            for (Player player : Bukkit.getOnlinePlayers()) {
-                UUID uUID = player.getUniqueId();
-                if (!ou2.cwL.containsKey(uUID)) continue;
-                this.cwf.BD().c((Entity)player, () -> this.cwg.i(player, ou2.cwJ));
+   private boolean b(ud var1, long var2) {
+      return var1 != null && var2 == this.cwk.getOrDefault(var1.mY(), -1L) && this.cwi.containsKey(var1.mY());
+   }
+
+   private static boolean a(or var0, LivingEntity var1) {
+      if (var0 != null && var0.cwp == var1 && var0.cwq.isValid()) {
+         try {
+            return var0.cwq.getVehicle() == var1;
+         } catch (RuntimeException var3) {
+            return false;
+         }
+      } else {
+         return false;
+      }
+   }
+
+   public void remove(int var1) {
+      this.cwk.remove(var1);
+      this.cwi.remove(var1);
+      this.cp(var1);
+      String var2 = this.cwh.remove(var1);
+      if (var2 != null && this.cwf.BD() != null) {
+         this.cwf.BD().m(() -> this.dd(var2));
+      }
+   }
+
+   public void shutdown() {
+      for (Integer var4 : this.cwj.keySet().toArray(Integer[]::new)) {
+         this.cp(var4);
+      }
+
+      for (ou var6 : this.cwn.values()) {
+         this.a(var6);
+      }
+
+      this.cwn.clear();
+      this.cwh.clear();
+      this.cwi.clear();
+      this.cwk.clear();
+      this.cwl.clear();
+   }
+
+   public Set<UUID> CU() {
+      HashSet var1 = new HashSet();
+
+      for (or var3 : this.cwj.values()) {
+         var1.add(var3.cwq.getUniqueId());
+      }
+
+      return Set.copyOf(var1);
+   }
+
+   public boolean ac(Entity var1) {
+      if (!(var1 instanceof TextDisplay)) {
+         return false;
+      } else {
+         UUID var2 = var1.getUniqueId();
+
+         for (or var4 : this.cwj.values()) {
+            if (var4.cwq.getUniqueId().equals(var2)) {
+               return true;
             }
-            ou2.cwL.clear();
-            return;
-        }
-        for (Team team : ou2.cwK.values()) {
+         }
+
+         return false;
+      }
+   }
+
+   public static boolean ad(Entity var0) {
+      return var0 instanceof TextDisplay && var0.getScoreboardTags().contains("practicebot_nameplate");
+   }
+
+   private void dd(String var1) {
+      ou var2 = this.cwn.get(var1);
+      if (var2 != null && --var2.cwM <= 0) {
+         this.cwn.remove(var1);
+         this.a(var2);
+      }
+   }
+
+   public String b(int var1, String var2) {
+      os var3 = this.cwi.get(var1);
+      return var3 == null ? var2 : var3.displayName();
+   }
+
+   private void CV() {
+      if (!this.cwn.isEmpty()) {
+         for (ou var2 : this.cwn.values()) {
+            this.a(var2, false);
+         }
+      }
+   }
+
+   private void a(ou var1, boolean var2) {
+      if (this.cwg != null) {
+         this.b(var1, var2);
+      } else {
+         Set var3 = Collections.newSetFromMap(new IdentityHashMap());
+         var3.add(Bukkit.getScoreboardManager().getMainScoreboard());
+         Bukkit.getOnlinePlayers().forEach(var1x -> var3.add(var1x.getScoreboard()));
+
+         for (Scoreboard var5 : var3) {
+            Team var6 = var1.cwK.get(var5);
+            if (var6 == null || var2) {
+               if (var6 == null) {
+                  var6 = var5.registerNewTeam(this.a(var5, var1.cwH.CX()));
+                  var1.cwK.put(var5, var6);
+               }
+
+               var6.setPrefix(var1.cwH.prefix());
+               var6.setSuffix(var1.cwH.suffix());
+               var6.setOption(Option.NAME_TAG_VISIBILITY, var1.cwH.CZ() ? OptionStatus.NEVER : OptionStatus.ALWAYS);
+               var6.setOption(Option.COLLISION_RULE, var1.cwI ? OptionStatus.ALWAYS : OptionStatus.NEVER);
+               var6.addEntry(var1.cwH.CX());
+            }
+         }
+      }
+   }
+
+   private void b(ou var1, boolean var2) {
+      for (Player var4 : Bukkit.getOnlinePlayers()) {
+         UUID var5 = var4.getUniqueId();
+         int var6 = var4.getEntityId();
+         Integer var7 = var1.cwL.put(var5, var6);
+         boolean var8 = var7 != null && var7 == var6;
+         if (!var8 || var2) {
+            this.cwf.BD().b(var4, () -> {
+               if (var4.isValid() && var4.isOnline() && var1.cwL.getOrDefault(var5, -1) == var6) {
+                  if (var8) {
+                     this.cwg.b(var4, var1.cwJ, var1.cwH, var1.cwI);
+                  } else {
+                     this.cwg.a(var4, var1.cwJ, var1.cwH, var1.cwI);
+                  }
+               }
+            }, () -> var1.cwL.remove(var5, var6));
+         }
+      }
+   }
+
+   private void a(ou var1) {
+      if (this.cwg != null) {
+         for (Player var7 : Bukkit.getOnlinePlayers()) {
+            UUID var4 = var7.getUniqueId();
+            if (var1.cwL.containsKey(var4)) {
+               this.cwf.BD().c(var7, () -> this.cwg.i(var7, var1.cwJ));
+            }
+         }
+
+         var1.cwL.clear();
+      } else {
+         for (Team var3 : var1.cwK.values()) {
             try {
-                team.unregister();
+               var3.unregister();
+            } catch (IllegalStateException var5) {
             }
-            catch (IllegalStateException illegalStateException) {}
-        }
-        ou2.cwK.clear();
-    }
+         }
 
-    private String a(Scoreboard scoreboard, String string) {
-        String string2 = Integer.toUnsignedString(string.hashCode(), 36);
-        Object object = "pb_" + string2;
-        if (((String)object).length() > 16) {
-            object = ((String)object).substring(0, 16);
-        }
-        String string3 = object;
-        int n2 = 0;
-        while (scoreboard.getTeam(string3) != null) {
-            String string4 = Integer.toString(n2, 36);
-            string3 = ((String)object).substring(0, Math.min(((String)object).length(), 16 - string4.length())) + string4;
-            ++n2;
-        }
-        return string3;
-    }
+         var1.cwK.clear();
+      }
+   }
 
-    static String de(String string) {
-        long l2 = -3750763034362895579L;
-        String string2 = string == null ? "" : string;
-        for (int i2 = 0; i2 < string2.length(); ++i2) {
-            l2 ^= (long)string2.charAt(i2);
-            l2 *= 1099511628211L;
-        }
-        String string3 = Long.toUnsignedString(l2, 36);
-        return "pbn_" + string3.substring(0, Math.min(12, string3.length()));
-    }
+   private String a(Scoreboard var1, String var2) {
+      String var3 = Integer.toUnsignedString(var2.hashCode(), 36);
+      String var4 = "pb_" + var3;
+      if (var4.length() > 16) {
+         var4 = var4.substring(0, 16);
+      }
 
-    private void a(ud ud2, os os2) {
-        LivingEntity livingEntity;
-        Entity entity = ud2.jw();
-        if (!(entity instanceof LivingEntity) || !(livingEntity = (LivingEntity)entity).isValid()) {
-            return;
-        }
-        this.a(ud2.mY(), livingEntity, os2);
-    }
+      String var5 = var4;
 
-    private void a(int n2, LivingEntity livingEntity, os os2) {
-        this.cp(n2);
-        this.a(livingEntity, null);
-        try {
-            TextDisplay textDisplay2 = (TextDisplay)livingEntity.getWorld().spawn(livingEntity.getLocation(), TextDisplay.class, textDisplay -> {
-                textDisplay.setPersistent(false);
-                textDisplay.setInvulnerable(true);
-                textDisplay.setGravity(false);
-                textDisplay.setSilent(true);
-                textDisplay.setAlignment(TextDisplay.TextAlignment.CENTER);
-                textDisplay.setTeleportDuration(0);
-                this.a((TextDisplay)textDisplay, livingEntity.isSneaking());
-                textDisplay.addScoreboardTag(cwd);
-                textDisplay.addScoreboardTag(cwe + n2);
-            });
+      for (int var6 = 0; var1.getTeam(var5) != null; var6++) {
+         String var7 = Integer.toString(var6, 36);
+         var5 = var4.substring(0, Math.min(var4.length(), 16 - var7.length())) + var7;
+      }
+
+      return var5;
+   }
+
+   static String de(String var0) {
+      long var1 = -3750763034362895579L;
+      String var3 = var0 == null ? "" : var0;
+
+      for (int var4 = 0; var4 < var3.length(); var4++) {
+         var1 ^= var3.charAt(var4);
+         var1 *= 1099511628211L;
+      }
+
+      String var6 = Long.toUnsignedString(var1, 36);
+      return "pbn_" + var6.substring(0, Math.min(12, var6.length()));
+   }
+
+   private void a(ud var1, os var2) {
+      if (var1.jw() instanceof LivingEntity var3 && var3.isValid()) {
+         this.a(var1.mY(), var3, var2);
+      }
+   }
+
+   private void a(int var1, LivingEntity var2, os var3) {
+      this.cp(var1);
+      this.a(var2, null);
+
+      try {
+         TextDisplay var4 = var2.getWorld().spawn(var2.getLocation(), TextDisplay.class, var3x -> {
+            var3x.setPersistent(false);
+            var3x.setInvulnerable(true);
+            var3x.setGravity(false);
+            var3x.setSilent(true);
+            var3x.setAlignment(TextAlignment.CENTER);
+            var3x.setTeleportDuration(0);
+            this.a(var3x, var2.isSneaking());
+            var3x.addScoreboardTag("practicebot_nameplate");
+            var3x.addScoreboardTag("practicebot_nameplate_npc_" + var1);
+         });
+
+         try {
+            if (!var2.addPassenger(var4)) {
+               var4.remove();
+               this.df("Minecraft rejected the nameplate attachment");
+               return;
+            }
+         } catch (RuntimeException var6) {
+            var4.remove();
+            throw var6;
+         }
+
+         or var5 = new or(var1, var2, var4, var3);
+         var5.cwu = this.cwf.Bs().xm();
+         var5.cwv = var2.isSneaking();
+         this.cwj.put(var1, var5);
+         this.a(var5, true);
+         var5.aOf = this.cwf.BD().b(var2, () -> this.a(var5, false), () -> this.b(var5), 1L, 1L);
+      } catch (RuntimeException var7) {
+         this.df(var7.getClass().getSimpleName() + ": " + var7.getMessage());
+      }
+   }
+
+   private void a(or var1, boolean var2) {
+      if (this.cwj.get(var1.cwo) != var1 || !var1.cwp.isValid() || !var1.cwq.isValid()) {
+         this.b(var1);
+      } else if (this.a(var1)) {
+         long var3 = this.cwf.Bs().xm();
+         if (var1.cwu != var3) {
+            this.a(var1.cwq, var1.cwp.isSneaking());
+            var1.cwu = var3;
+            var1.cwv = var1.cwp.isSneaking();
+            var2 = true;
+         }
+
+         double var5 = var1.cwp.getHealth();
+         double var7 = var1.cwp.getMaxHealth();
+         boolean var9 = Double.compare(var5, var1.cww) != 0 || Double.compare(var7, var1.cwx) != 0;
+         boolean var10 = var1.cwp.isSneaking();
+         if (var1.cwv != var10) {
+            var1.cwq.setTextOpacity((byte)this.cwf.Bs().z1(var10));
+            var1.cwv = var10;
+         }
+
+         boolean var11 = ++var1.cws >= this.cwf.Bs().xD();
+         if (var2 || var9 || var11) {
+            var1.cws = 0L;
+            var1.cww = var5;
+            var1.cwx = var7;
+            String var12 = a(this.cwf.Bs().xE(), this.cwf.Bs().xI(), var1.cwr.CY(), var5, var7, this.cwf.Bs().xH(), this.cwf.Bs().xF(), this.cwf.Bs().xG());
+            if (!var12.equals(var1.cwt)) {
+               var1.cwq.setText(var12);
+               var1.cwt = var12;
+            }
+         }
+      }
+   }
+
+   private void a(TextDisplay var1, boolean var2) {
+      var1.setBillboard(Billboard.valueOf(this.cwf.Bs().xy()));
+      var1.setShadowed(this.cwf.Bs().xt());
+      var1.setSeeThrough(this.cwf.Bs().xu());
+      var1.setViewRange(this.cwf.Bs().xB());
+      var1.setLineWidth(this.cwf.Bs().xC());
+      var1.setTextOpacity((byte)this.cwf.Bs().z1(var2));
+      String var3 = this.cwf.Bs().xv();
+      var1.setDefaultBackground("VANILLA".equals(var3));
+      if (!"VANILLA".equals(var3)) {
+         int var4 = this.cwf.Bs().xw();
+         int var5 = "CUSTOM".equals(var3) ? this.cwf.Bs().xx() : 0;
+         var1.setBackgroundColor(Color.fromARGB(var5, var4 >>> 16 & 0xFF, var4 >>> 8 & 0xFF, var4 & 0xFF));
+      }
+
+      float var6 = this.cwf.Bs().xz();
+      var1.setTransformation(
+         new Transformation(new Vector3f(0.0F, this.cwf.Bs().xA(), 0.0F), new Quaternionf(), new Vector3f(var6, var6, var6), new Quaternionf())
+      );
+   }
+
+   private boolean a(or var1) {
+      if (var1.cwq.getVehicle() == var1.cwp) {
+         if (++var1.cwy >= 20L) {
+            var1.cwy = 0L;
+            this.a(var1.cwp, var1.cwq);
+         }
+
+         return true;
+      } else {
+         try {
+            if (Bukkit.isOwnedByCurrentRegion(var1.cwq) && var1.cwp.addPassenger(var1.cwq)) {
+               return true;
+            }
+         } catch (RuntimeException var5) {
+         }
+
+         int var2 = var1.cwo;
+         LivingEntity var3 = var1.cwp;
+         os var4 = var1.cwr;
+         this.b(var1);
+         if (var3.isValid() && this.cwi.get(var2) == var4) {
+            this.a(var2, var3, var4);
+         }
+
+         return false;
+      }
+   }
+
+   private void a(LivingEntity var1, TextDisplay var2) {
+      for (Entity var4 : var1.getPassengers()) {
+         if (var4 != var2 && var4 instanceof TextDisplay var5 && var5.getScoreboardTags().contains("practicebot_nameplate")) {
             try {
-                if (!livingEntity.addPassenger((Entity)textDisplay2)) {
-                    textDisplay2.remove();
-                    this.df("Minecraft rejected the nameplate attachment");
-                    return;
-                }
+               var5.remove();
+            } catch (RuntimeException var7) {
             }
-            catch (RuntimeException runtimeException) {
-                textDisplay2.remove();
-                throw runtimeException;
-            }
-            or or2 = new or(n2, livingEntity, textDisplay2, os2);
-            or2.cwu = this.cwf.Bs().xm();
-            or2.cwv = livingEntity.isSneaking();
-            this.cwj.put(n2, or2);
-            this.a(or2, true);
-            or2.aOf = this.cwf.BD().b((Entity)livingEntity, () -> this.a(or2, false), () -> this.b(or2), 1L, 1L);
-        }
-        catch (RuntimeException runtimeException) {
-            this.df(runtimeException.getClass().getSimpleName() + ": " + runtimeException.getMessage());
-        }
-    }
+         }
+      }
+   }
 
-    private void a(or or2, boolean bl2) {
-        boolean bl3;
-        if (this.cwj.get(or2.cwo) != or2 || !or2.cwp.isValid() || !or2.cwq.isValid()) {
-            this.b(or2);
-            return;
-        }
-        if (!this.a(or2)) {
-            return;
-        }
-        long l2 = this.cwf.Bs().xm();
-        if (or2.cwu != l2) {
-            this.a(or2.cwq, or2.cwp.isSneaking());
-            or2.cwu = l2;
-            or2.cwv = or2.cwp.isSneaking();
-            bl2 = true;
-        }
-        double d2 = or2.cwp.getHealth();
-        double d3 = or2.cwp.getMaxHealth();
-        boolean bl4 = Double.compare(d2, or2.cww) != 0 || Double.compare(d3, or2.cwx) != 0;
-        boolean bl5 = or2.cwp.isSneaking();
-        if (or2.cwv != bl5) {
-            or2.cwq.setTextOpacity((byte)this.cwf.Bs().z1(bl5));
-            or2.cwv = bl5;
-        }
-        boolean bl6 = bl3 = ++or2.cws >= this.cwf.Bs().xD();
-        if (!(bl2 || bl4 || bl3)) {
-            return;
-        }
-        or2.cws = 0L;
-        or2.cww = d2;
-        or2.cwx = d3;
-        String string = oq.a(this.cwf.Bs().xE(), this.cwf.Bs().xI(), or2.cwr.CY(), d2, d3, this.cwf.Bs().xH(), this.cwf.Bs().xF(), this.cwf.Bs().xG());
-        if (!string.equals(or2.cwt)) {
-            or2.cwq.setText(string);
-            or2.cwt = string;
-        }
-    }
+   static String a(String var0, String var1, String var2, double var3, double var5, int var7, boolean var8, boolean var9) {
+      double var10 = Math.max(0.0, var5);
+      double var12 = Math.max(0.0, Math.min(var3, var10));
+      String var14 = (var0 == null ? "{name}" : var0).replace("{name}", var2 == null ? "Bot" : var2);
+      if (!var8) {
+         return wc.cO(var14);
+      } else {
+         String var15 = var1 == null ? "&c{health}❤" : var1;
+         var15 = var15.replace("{max_health}", a(var10, var7))
+            .replace("{health}", a(var12, var7))
+            .replace("{max_hearts}", a(var10 / 2.0, var7))
+            .replace("{hearts}", a(var12 / 2.0, var7))
+            .replace("{percent}", a(var10 <= 0.0 ? 0.0 : var12 * 100.0 / var10, var7));
+         return wc.cO(var9 ? var15 + "\n" + var14 : var14 + "\n" + var15);
+      }
+   }
 
-    private void a(TextDisplay textDisplay, boolean bl2) {
-        textDisplay.setBillboard(Display.Billboard.valueOf((String)this.cwf.Bs().xy()));
-        textDisplay.setShadowed(this.cwf.Bs().xt());
-        textDisplay.setSeeThrough(this.cwf.Bs().xu());
-        textDisplay.setViewRange(this.cwf.Bs().xB());
-        textDisplay.setLineWidth(this.cwf.Bs().xC());
-        textDisplay.setTextOpacity((byte)this.cwf.Bs().z1(bl2));
-        String string = this.cwf.Bs().xv();
-        textDisplay.setDefaultBackground("VANILLA".equals(string));
-        if (!"VANILLA".equals(string)) {
-            int n2 = this.cwf.Bs().xw();
-            int n3 = "CUSTOM".equals(string) ? this.cwf.Bs().xx() : 0;
-            textDisplay.setBackgroundColor(Color.fromARGB((int)n3, (int)(n2 >>> 16 & 0xFF), (int)(n2 >>> 8 & 0xFF), (int)(n2 & 0xFF)));
-        }
-        float f2 = this.cwf.Bs().xz();
-        textDisplay.setTransformation(new Transformation(new Vector3f(0.0f, this.cwf.Bs().xA(), 0.0f), new Quaternionf(), new Vector3f(f2, f2, f2), new Quaternionf()));
-    }
+   private static String a(double var0, int var2) {
+      int var3 = Math.max(0, Math.min(2, var2));
+      return String.format(Locale.ROOT, "%." + var3 + "f", var0);
+   }
 
-    private boolean a(or or2) {
-        if (or2.cwq.getVehicle() == or2.cwp) {
-            if (++or2.cwy >= 20L) {
-                or2.cwy = 0L;
-                this.a(or2.cwp, or2.cwq);
-            }
-            return true;
-        }
-        try {
-            if (Bukkit.isOwnedByCurrentRegion((Entity)or2.cwq) && or2.cwp.addPassenger((Entity)or2.cwq)) {
-                return true;
-            }
-        }
-        catch (RuntimeException runtimeException) {
-            // empty catch block
-        }
-        int n2 = or2.cwo;
-        LivingEntity livingEntity = or2.cwp;
-        os os2 = or2.cwr;
-        this.b(or2);
-        if (livingEntity.isValid() && this.cwi.get(n2) == os2) {
-            this.a(n2, livingEntity, os2);
-        }
-        return false;
-    }
+   private void cp(int var1) {
+      or var2 = this.cwj.remove(var1);
+      if (var2 != null) {
+         this.c(var2);
+      }
+   }
 
-    private void a(LivingEntity livingEntity, TextDisplay textDisplay) {
-        for (Entity entity : livingEntity.getPassengers()) {
-            TextDisplay textDisplay2;
-            if (entity == textDisplay || !(entity instanceof TextDisplay) || !(textDisplay2 = (TextDisplay)entity).getScoreboardTags().contains(cwd)) continue;
-            try {
-                textDisplay2.remove();
-            }
-            catch (RuntimeException runtimeException) {}
-        }
-    }
+   private void b(or var1) {
+      if (var1 != null) {
+         this.cwj.remove(var1.cwo, var1);
+         this.c(var1);
+      }
+   }
 
-    static String a(String string, String string2, String string3, double d2, double d3, int n2, boolean bl2, boolean bl3) {
-        double d4 = Math.max(0.0, d3);
-        double d5 = Math.max(0.0, Math.min(d2, d4));
-        String string4 = (string == null ? "{name}" : string).replace("{name}", string3 == null ? "Bot" : string3);
-        if (!bl2) {
-            return wc.cO(string4);
-        }
-        String string5 = string2 == null ? "&c{health}\u2764" : string2;
-        string5 = string5.replace("{max_health}", oq.a(d4, n2)).replace("{health}", oq.a(d5, n2)).replace("{max_hearts}", oq.a(d4 / 2.0, n2)).replace("{hearts}", oq.a(d5 / 2.0, n2)).replace("{percent}", oq.a(d4 <= 0.0 ? 0.0 : d5 * 100.0 / d4, n2));
-        return wc.cO(bl3 ? string5 + "\n" + string4 : string4 + "\n" + string5);
-    }
+   private void c(or var1) {
+      ScheduledTask var2 = var1.aOf;
+      if (var2 != null) {
+         var2.cancel();
+      }
 
-    private static String a(double d2, int n2) {
-        int n3 = Math.max(0, Math.min(2, n2));
-        return String.format(Locale.ROOT, "%." + n3 + "f", d2);
-    }
+      UUID var3 = var1.cwq.getUniqueId();
+      ot var4 = ot.ae(var1.cwq);
+      Runnable var5 = () -> {
+         if (var1.cwq.isValid()) {
+            var1.cwq.remove();
+         }
+      };
+      boolean var6 = false;
 
-    private void cp(int n2) {
-        or or2 = this.cwj.remove(n2);
-        if (or2 == null) {
-            return;
-        }
-        this.c(or2);
-    }
+      try {
+         if (!var1.cwq.isValid()) {
+            var6 = true;
+         } else if (var1.cwq.getVehicle() == var1.cwp && Bukkit.isOwnedByCurrentRegion(var1.cwp)) {
+            var1.cwp.removePassenger(var1.cwq);
+            var5.run();
+            var6 = !var1.cwq.isValid();
+         } else if (Bukkit.isOwnedByCurrentRegion(var1.cwq)) {
+            var5.run();
+            var6 = !var1.cwq.isValid();
+         }
+      } catch (RuntimeException var8) {
+      }
 
-    private void b(or or2) {
-        if (or2 == null) {
-            return;
-        }
-        this.cwj.remove(or2.cwo, or2);
-        this.c(or2);
-    }
+      if (!var6 && this.cwf.BD() != null) {
+         this.cwf.BD().c(var1.cwq, var5);
+      }
 
-    private void c(or or2) {
-        ScheduledTask scheduledTask = or2.aOf;
-        if (scheduledTask != null) {
-            scheduledTask.cancel();
-        }
-        UUID uUID = or2.cwq.getUniqueId();
-        ot ot2 = ot.ae((Entity)or2.cwq);
-        Runnable runnable = () -> {
-            if (or2.cwq.isValid()) {
-                or2.cwq.remove();
-            }
-        };
-        boolean bl2 = false;
-        try {
-            if (!or2.cwq.isValid()) {
-                bl2 = true;
-            } else if (or2.cwq.getVehicle() == or2.cwp && Bukkit.isOwnedByCurrentRegion((Entity)or2.cwp)) {
-                or2.cwp.removePassenger((Entity)or2.cwq);
-                runnable.run();
-                bl2 = !or2.cwq.isValid();
-            } else if (Bukkit.isOwnedByCurrentRegion((Entity)or2.cwq)) {
-                runnable.run();
-                bl2 = !or2.cwq.isValid();
-            }
-        }
-        catch (RuntimeException runtimeException) {
-            // empty catch block
-        }
-        if (!bl2 && this.cwf.BD() != null) {
-            this.cwf.BD().c((Entity)or2.cwq, runnable);
-        }
-        this.a(or2.cwo, uUID, ot2);
-    }
+      this.a(var1.cwo, var3, var4);
+   }
 
-    private void a(int n2, UUID uUID, ot ot2) {
-        if (this.cwf.BD() == null || ot2 == null || ot2.cwD == null) {
-            return;
-        }
-        World world = Bukkit.getWorld((UUID)ot2.cwD);
-        if (world == null) {
-            return;
-        }
-        Location location = new Location(world, ot2.cwE, ot2.cwF, ot2.cwG);
-        this.cwf.BD().b(location, () -> {
-            Entity entity = world.getEntity(uUID);
-            if (oq.a(entity, n2)) {
-                entity.remove();
-            }
-        }, 1L);
-    }
+   private void a(int var1, UUID var2, ot var3) {
+      if (this.cwf.BD() != null && var3 != null && var3.cwD != null) {
+         World var4 = Bukkit.getWorld(var3.cwD);
+         if (var4 != null) {
+            Location var5 = new Location(var4, var3.cwE, var3.cwF, var3.cwG);
+            this.cwf.BD().b(var5, () -> {
+               Entity var3x = var4.getEntity(var2);
+               if (a(var3x, var1)) {
+                  var3x.remove();
+               }
+            }, 1L);
+         }
+      }
+   }
 
-    private static boolean a(Entity entity, int n2) {
-        return entity instanceof TextDisplay && entity.getScoreboardTags().contains(cwd) && entity.getScoreboardTags().contains(cwe + n2);
-    }
+   private static boolean a(Entity var0, int var1) {
+      return var0 instanceof TextDisplay
+         && var0.getScoreboardTags().contains("practicebot_nameplate")
+         && var0.getScoreboardTags().contains("practicebot_nameplate_npc_" + var1);
+   }
 
-    private void df(String string) {
-        if (this.cwm.compareAndSet(false, true)) {
-            this.cwf.getLogger().warning("Could not create a bot TextDisplay nameplate: " + string);
-        }
-    }
+   private void df(String var1) {
+      if (this.cwm.compareAndSet(false, true)) {
+         this.cwf.getLogger().warning("Could not create a bot TextDisplay nameplate: " + var1);
+      }
+   }
 }
-

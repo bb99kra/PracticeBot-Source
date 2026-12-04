@@ -1,79 +1,69 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.NotNull
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.kyori.examination;
 
 import java.util.stream.Stream;
-import nexus.libs.kyori.examination.Examinable;
-import nexus.libs.kyori.examination.ExaminableProperty;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 public interface Examiner<R> {
-    @NotNull
-    default public R examine(@NotNull Examinable examinable) {
-        return this.examine(examinable.examinableName(), examinable.examinableProperties());
-    }
+   @NotNull
+   default R examine(@NotNull Examinable var1) {
+      return this.examine(var1.examinableName(), var1.examinableProperties());
+   }
 
-    @NotNull
-    public R examine(@NotNull String var1, @NotNull Stream<? extends ExaminableProperty> var2);
+   @NotNull
+   R examine(@NotNull String var1, @NotNull Stream<? extends ExaminableProperty> var2);
 
-    @NotNull
-    public R examine(@Nullable Object var1);
+   @NotNull
+   R examine(@Nullable Object var1);
 
-    @NotNull
-    public R examine(boolean var1);
+   @NotNull
+   R examine(boolean var1);
 
-    @NotNull
-    public R examine(boolean[] var1);
+   @NotNull
+   R examine(boolean[] var1);
 
-    @NotNull
-    public R examine(byte var1);
+   @NotNull
+   R examine(byte var1);
 
-    @NotNull
-    public R examine(byte[] var1);
+   @NotNull
+   R examine(byte[] var1);
 
-    @NotNull
-    public R examine(char var1);
+   @NotNull
+   R examine(char var1);
 
-    @NotNull
-    public R examine(char[] var1);
+   @NotNull
+   R examine(char[] var1);
 
-    @NotNull
-    public R examine(double var1);
+   @NotNull
+   R examine(double var1);
 
-    @NotNull
-    public R examine(double[] var1);
+   @NotNull
+   R examine(double[] var1);
 
-    @NotNull
-    public R examine(float var1);
+   @NotNull
+   R examine(float var1);
 
-    @NotNull
-    public R examine(float[] var1);
+   @NotNull
+   R examine(float[] var1);
 
-    @NotNull
-    public R examine(int var1);
+   @NotNull
+   R examine(int var1);
 
-    @NotNull
-    public R examine(int[] var1);
+   @NotNull
+   R examine(int[] var1);
 
-    @NotNull
-    public R examine(long var1);
+   @NotNull
+   R examine(long var1);
 
-    @NotNull
-    public R examine(long[] var1);
+   @NotNull
+   R examine(long[] var1);
 
-    @NotNull
-    public R examine(short var1);
+   @NotNull
+   R examine(short var1);
 
-    @NotNull
-    public R examine(short[] var1);
+   @NotNull
+   R examine(short[] var1);
 
-    @NotNull
-    public R examine(@Nullable String var1);
+   @NotNull
+   R examine(@Nullable String var1);
 }
-

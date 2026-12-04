@@ -1,8 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package nexus.libs.megavex.scoreboardlibrary.api.sidebar.component;
 
+// $VF: synthetic class
 class ComponentSidebarLayout$1 {
 }
-

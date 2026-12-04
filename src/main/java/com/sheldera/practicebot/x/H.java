@@ -1,66 +1,50 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
 
-import com.sheldera.practicebot.x.G;
-import com.sheldera.practicebot.x.aq;
 import java.util.Arrays;
 
 class H {
-    private final int dX;
-    private final int dY;
-    byte[][][] dZ;
-    int[] cL;
+   private final int dX;
+   private final int dY;
+   byte[][][] dZ;
+   int[] cL;
 
-    H(int n2, int n3) {
-        this.dX = n2;
-        this.dY = n3;
-        this.dZ = new byte[n2 + 1][n3][];
-        this.cL = new int[n2 + 1];
-    }
+   H(int var1, int var2) {
+      this.dX = var1;
+      this.dY = var2;
+      this.dZ = new byte[var1 + 1][var2][];
+      this.cL = new int[var1 + 1];
+   }
 
-    /*
-     * WARNING - Removed try catching itself - possible behaviour change.
-     */
-    byte[] ap(int n2) {
-        if (n2 == 0) {
-            return G.aR();
-        }
-        if (n2 > this.dX || !aq.j1) {
-            return new byte[n2];
-        }
-        H h2 = this;
-        synchronized (h2) {
-            int n3 = this.cL[n2];
-            if (n3 > 0) {
-                int n4 = n2;
-                this.cL[n4] = this.cL[n4] - 1;
-                byte[] byArray = this.dZ[n2][n3 - 1];
-                Arrays.fill(byArray, (byte)0);
-                return byArray;
+   byte[] ap(int var1) {
+      if (var1 == 0) {
+         return G.aR();
+      } else if (var1 <= this.dX && aq.j1) {
+         synchronized (this) {
+            int var3 = this.cL[var1];
+            if (var3 > 0) {
+               this.cL[var1]--;
+               byte[] var4 = this.dZ[var1][var3 - 1];
+               Arrays.fill(var4, (byte)0);
+               return var4;
             }
-        }
-        return new byte[n2];
-    }
+         }
 
-    /*
-     * WARNING - Removed try catching itself - possible behaviour change.
-     */
-    synchronized void c(byte[] byArray) {
-        int n2 = byArray.length;
-        if (n2 == 0 || n2 > this.dX || !aq.j1) {
-            return;
-        }
-        H h2 = this;
-        synchronized (h2) {
-            int n3 = this.cL[n2];
-            if (n3 < this.dY) {
-                this.dZ[n2][n3] = byArray;
-                int n4 = n2;
-                this.cL[n4] = this.cL[n4] + 1;
+         return new byte[var1];
+      } else {
+         return new byte[var1];
+      }
+   }
+
+   synchronized void c(byte[] var1) {
+      int var2 = var1.length;
+      if (var2 != 0 && var2 <= this.dX && aq.j1) {
+         synchronized (this) {
+            int var4 = this.cL[var2];
+            if (var4 < this.dY) {
+               this.dZ[var2][var4] = var1;
+               this.cL[var2]++;
             }
-        }
-    }
+         }
+      }
+   }
 }
-

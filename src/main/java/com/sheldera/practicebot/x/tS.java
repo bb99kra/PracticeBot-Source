@@ -1,26 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.Location
- *  org.bukkit.Material
- *  org.bukkit.World
- *  org.bukkit.block.Block
- *  org.bukkit.entity.Player
- *  org.bukkit.util.Vector
- */
 package com.sheldera.practicebot.x;
 
-import com.sheldera.practicebot.x.tT;
-import com.sheldera.practicebot.x.tU;
-import com.sheldera.practicebot.x.tV;
-import com.sheldera.practicebot.x.tW;
-import com.sheldera.practicebot.x.tX;
-import com.sheldera.practicebot.x.tY;
-import com.sheldera.practicebot.x.tZ;
-import com.sheldera.practicebot.x.ua;
 import java.util.ArrayDeque;
-import java.util.Collection;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.PriorityQueue;
@@ -33,461 +13,530 @@ import org.bukkit.entity.Player;
 import org.bukkit.util.Vector;
 
 public final class tS {
-    private static final int dnK = 112;
-    private static final int dnL = 7;
-    private static final int dnM = 3;
-    private static final int dnN = 3;
-    private static final int dnO = 64;
-    private static final int dnP = 4;
-    private static final int dnQ = 6;
-    private static final long dnR = 950L;
-    private static final long dnS = 250L;
-    private static final long dnT = 650L;
-    private static final double dnU = 0.0256;
-    private static final double dnV = 0.2304;
-    private static final int[][] dnW = new int[][]{{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
-    private static final double[] dnX = new double[]{35.0, -35.0, 60.0, -60.0, 90.0, -90.0, 125.0, -125.0, 180.0};
-    private static final double[] dnY = new double[]{0.78, 1.35, 1.9, 2.35};
-    private static final AtomicLong dnZ = new AtomicLong(-1L);
+   private static final int dnK = 112;
+   private static final int dnL = 7;
+   private static final int dnM = 3;
+   private static final int dnN = 3;
+   private static final int dnO = 64;
+   private static final int dnP = 4;
+   private static final int dnQ = 6;
+   private static final long dnR = 950L;
+   private static final long dnS = 250L;
+   private static final long dnT = 650L;
+   private static final double dnU = 0.0256;
+   private static final double dnV = 0.2304;
+   private static final int[][] dnW = new int[][]{{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+   private static final double[] dnX = new double[]{35.0, -35.0, 60.0, -60.0, 90.0, -90.0, 125.0, -125.0, 180.0};
+   private static final double[] dnY = new double[]{0.78, 1.35, 1.9, 2.35};
+   private static final AtomicLong dnZ = new AtomicLong(-1L);
 
-    public tU a(Player player, Location location, tY tY2, tV tV2, long l2) {
-        return this.a(player, location, tY2, tV2, l2, null);
-    }
+   public tU a(Player var1, Location var2, tY var3, tV var4, long var5) {
+      return this.a(var1, var2, var3, var4, var5, null);
+   }
 
-    public tU a(Player player, Location location, Vector vector, tY tY2, tV tV2, long l2) {
-        if (vector == null || vector.lengthSquared() < 1.0E-8) {
-            return this.NH();
-        }
-        return this.a(player, location, tY2, tV2, l2, vector.clone().setY(0.0).normalize());
-    }
+   public tU a(Player var1, Location var2, Vector var3, tY var4, tV var5, long var6) {
+      return var3 != null && !(var3.lengthSquared() < 1.0E-8) ? this.a(var1, var2, var4, var5, var6, var3.clone().setY(0.0).normalize()) : this.NH();
+   }
 
-    private tU a(Player player, Location location, tY tY2, tV tV2, long l2, Vector vector) {
-        tU tU2;
-        tU tU3;
-        boolean bl2;
-        boolean bl3;
-        if (player == null || location == null || tY2 == null || tV2 == null || location.getWorld() == null || !location.getWorld().equals((Object)player.getWorld())) {
-            return this.NH();
-        }
-        this.a(player, tY2);
-        Location location2 = player.getLocation();
-        Vector vector2 = location.toVector().subtract(location2.toVector()).setY(0.0);
-        boolean bl4 = bl3 = Math.abs(location.getY() - location2.getY()) >= 0.75;
-        if (vector2.lengthSquared() < 1.0E-8 && !bl3) {
-            this.b(tY2);
+   private tU a(Player var1, Location var2, tY var3, tV var4, long var5, Vector var7) {
+      if (var1 != null && var2 != null && var3 != null && var4 != null && var2.getWorld() != null && var2.getWorld().equals(var1.getWorld())) {
+         this.a(var1, var3);
+         Location var8 = var1.getLocation();
+         Vector var9 = var2.toVector().subtract(var8.toVector()).setY(0.0);
+         boolean var10 = Math.abs(var2.getY() - var8.getY()) >= 0.75;
+         if (var9.lengthSquared() < 1.0E-8 && !var10) {
+            this.b(var3);
             return new tU(new Vector(), false, false, tW.DIRECT);
-        }
-        if (vector2.lengthSquared() < 1.0E-8 && (vector2 = location2.getDirection().setY(0.0)).lengthSquared() < 1.0E-8) {
-            vector2 = new Vector((double)tY2.dov, 0.0, 0.0);
-        }
-        vector2.normalize();
-        boolean bl5 = this.a(location2, tY2, l2);
-        if (bl5) {
-            this.b(tY2);
-            ++tY2.dou;
-            tY2.dov *= -1;
-            tY2.cAs = l2 + Math.min(1250L, 500L + (long)tY2.dou * 175L);
-            tY2.dor = 0L;
-        }
-        tZ tZ2 = this.b(player, vector2, tV2, 0.78);
-        boolean bl6 = bl2 = !bl3 && tZ2 != tZ.BLOCKED && tZ2 != tZ.DROP && this.a(player, vector2, tV2, 2.35);
-        if (!bl5 && bl2 && tY2.don.isEmpty()) {
-            tY2.dou = Math.max(0, tY2.dou - 1);
-            return new tU(vector2, tZ2 == tZ.JUMP, false, tW.DIRECT);
-        }
-        if (!this.a(tY2, location, vector, l2)) {
-            this.b(tY2);
-        }
-        if (!((tU3 = this.a(player, tY2, tV2)) == null || bl2 && tY2.don.size() <= 1)) {
-            return tU3;
-        }
-        if (bl2 && tU3 != null) {
-            this.b(tY2);
-            return new tU(vector2, tZ2 == tZ.JUMP, false, tW.DIRECT);
-        }
-        if (l2 >= tY2.dor && tS.bw(l2)) {
-            tY2.dor = l2 + 250L + Math.floorMod((long)player.getEntityId() * 37L, 151L);
-            if (this.a(player, location, tY2, tV2, vector, l2) && (tU2 = this.a(player, tY2, tV2)) != null) {
-                return new tU(tU2.NK(), tU2.NL(), tU2.NM(), true, tW.LOCAL_ROUTE);
+         } else {
+            if (var9.lengthSquared() < 1.0E-8) {
+               var9 = var8.getDirection().setY(0.0);
+               if (var9.lengthSquared() < 1.0E-8) {
+                  var9 = new Vector((double)var3.dov, 0.0, 0.0);
+               }
             }
-        }
-        if ((tU2 = this.a(player, vector2, vector, tY2, tV2, bl5, l2)).NJ()) {
-            return tU2;
-        }
-        return this.NH();
-    }
 
-    public void a(tY tY2) {
-        if (tY2 == null) {
-            return;
-        }
-        tY2.reset();
-    }
+            var9.normalize();
+            boolean var11 = this.a(var8, var3, var5);
+            if (var11) {
+               this.b(var3);
+               var3.dou++;
+               var3.dov *= -1;
+               var3.cAs = var5 + Math.min(1250L, 500L + var3.dou * 175L);
+               var3.dor = 0L;
+            }
 
-    private void a(Player player, tY tY2) {
-        if (tY2.dov != 0) {
-            return;
-        }
-        tY2.dov = (player.getUniqueId().hashCode() & 1) == 0 ? 1 : -1;
-    }
+            tZ var12 = this.b(var1, var9, var4, 0.78);
+            boolean var13 = !var10 && var12 != tZ.BLOCKED && var12 != tZ.DROP && this.a(var1, var9, var4, 2.35);
+            if (!var11 && var13 && var3.don.isEmpty()) {
+               var3.dou = Math.max(0, var3.dou - 1);
+               return new tU(var9, var12 == tZ.JUMP, false, tW.DIRECT);
+            } else {
+               if (!this.a(var3, var2, var7, var5)) {
+                  this.b(var3);
+               }
 
-    private boolean a(Location location, tY tY2, long l2) {
-        double d2;
-        if (tY2.dos == null || tY2.dos.getWorld() == null || !tY2.dos.getWorld().equals((Object)location.getWorld())) {
-            tY2.dos = location.clone();
-            tY2.dot = l2;
+               tU var14 = this.a(var1, var3, var4);
+               if (var14 == null || var13 && var3.don.size() <= 1) {
+                  if (var13 && var14 != null) {
+                     this.b(var3);
+                     return new tU(var9, var12 == tZ.JUMP, false, tW.DIRECT);
+                  } else {
+                     if (var5 >= var3.dor && bw(var5)) {
+                        var3.dor = var5 + 250L + Math.floorMod(var1.getEntityId() * 37L, 151L);
+                        if (this.a(var1, var2, var3, var4, var7, var5)) {
+                           tU var15 = this.a(var1, var3, var4);
+                           if (var15 != null) {
+                              return new tU(var15.NK(), var15.NL(), var15.NM(), true, tW.LOCAL_ROUTE);
+                           }
+                        }
+                     }
+
+                     tU var16 = this.a(var1, var9, var7, var3, var4, var11, var5);
+                     return var16.NJ() ? var16 : this.NH();
+                  }
+               } else {
+                  return var14;
+               }
+            }
+         }
+      } else {
+         return this.NH();
+      }
+   }
+
+   public void a(tY var1) {
+      if (var1 != null) {
+         var1.reset();
+      }
+   }
+
+   private void a(Player var1, tY var2) {
+      if (var2.dov == 0) {
+         var2.dov = (var1.getUniqueId().hashCode() & 1) == 0 ? 1 : -1;
+      }
+   }
+
+   private boolean a(Location var1, tY var2, long var3) {
+      if (var2.dos != null && var2.dos.getWorld() != null && var2.dos.getWorld().equals(var1.getWorld())) {
+         double var5 = var1.getX() - var2.dos.getX();
+         tT var7 = var2.don.peekFirst();
+         boolean var8 = var7 != null && Math.abs(var7.Gq() - var2.dos.getY()) >= 0.35 || var2.dop != null && Math.abs(var2.dop.getY() - var1.getY()) >= 0.75;
+         double var9 = 0.0;
+         if (var8) {
+            double var11 = var7 != null ? var7.Gq() : var2.dop.getY();
+            double var13 = Math.signum(var11 - var2.dos.getY());
+            var9 = Math.max(0.0, (var1.getY() - var2.dos.getY()) * var13);
+         }
+
+         double var15 = var1.getZ() - var2.dos.getZ();
+         if (var5 * var5 + var9 * var9 + var15 * var15 >= 0.0256) {
+            var2.dos = var1.clone();
+            var2.dot = var3;
+            var2.dou = 0;
             return false;
-        }
-        double d3 = location.getX() - tY2.dos.getX();
-        tT tT2 = tY2.don.peekFirst();
-        boolean bl2 = tT2 != null && Math.abs((double)tT2.Gq() - tY2.dos.getY()) >= 0.35 || tY2.dop != null && Math.abs(tY2.dop.getY() - location.getY()) >= 0.75;
-        double d4 = 0.0;
-        if (bl2) {
-            d2 = tT2 != null ? (double)tT2.Gq() : tY2.dop.getY();
-            double d5 = Math.signum(d2 - tY2.dos.getY());
-            d4 = Math.max(0.0, (location.getY() - tY2.dos.getY()) * d5);
-        }
-        if (d3 * d3 + d4 * d4 + (d2 = location.getZ() - tY2.dos.getZ()) * d2 >= 0.0256) {
-            tY2.dos = location.clone();
-            tY2.dot = l2;
-            tY2.dou = 0;
+         } else if (var3 - var2.dot < 650L) {
             return false;
-        }
-        if (l2 - tY2.dot < 650L) {
-            return false;
-        }
-        tY2.dos = location.clone();
-        tY2.dot = l2;
-        return true;
-    }
-
-    private boolean a(tY tY2, Location location, Vector vector, long l2) {
-        double d2;
-        if (tY2.don.isEmpty() || tY2.doo == null || !tY2.doo.equals(location.getWorld().getUID()) || tY2.dop == null || l2 >= tY2.doq) {
-            return false;
-        }
-        if (vector == null ? tY2.dow != null : tY2.dow == null || tY2.dow.dot(vector) < 0.94) {
-            return false;
-        }
-        double d3 = location.getX() - tY2.dop.getX();
-        return d3 * d3 + (d2 = location.getZ() - tY2.dop.getZ()) * d2 <= 9.0 && Math.abs(location.getY() - tY2.dop.getY()) <= 1.5;
-    }
-
-    private tU a(Player player, tY tY2, tV tV2) {
-        Location location = player.getLocation();
-        while (!tY2.don.isEmpty()) {
-            boolean bl2;
-            double d2;
-            tT tT2 = tY2.don.peekFirst();
-            double d3 = (double)tT2.Gp() + 0.5 - location.getX();
-            if (d3 * d3 + (d2 = (double)tT2.Gr() + 0.5 - location.getZ()) * d2 <= 0.2304 && Math.abs((double)tT2.Gq() - location.getY()) <= 0.65) {
-                tY2.don.removeFirst();
-                continue;
-            }
-            Vector vector = new Vector(d3, 0.0, d2);
-            if (vector.lengthSquared() < 1.0E-8) {
-                tY2.don.removeFirst();
-                continue;
-            }
-            vector.normalize();
-            tZ tZ2 = this.b(player, vector, tV2, 0.78);
-            boolean bl3 = bl2 = tV2.maximumControlledDrop > 1 && (double)tT2.Gq() < location.getY() - 0.35;
-            if (tZ2 == tZ.BLOCKED || tZ2 == tZ.DROP && !bl2) {
-                this.b(tY2);
-                return null;
-            }
-            boolean bl4 = (double)tT2.Gq() > location.getY() + 0.35 || tZ2 == tZ.JUMP;
-            return new tU(vector, bl4, bl2, true, tW.CACHED_ROUTE);
-        }
-        this.b(tY2);
-        return null;
-    }
-
-    private boolean a(Player player, Location location, tY tY2, tV tV2, Vector vector, long l2) {
-        Object object;
-        World world = player.getWorld();
-        Location location2 = player.getLocation();
-        tT tT2 = new tT(location2.getBlockX(), location2.getBlockY(), location2.getBlockZ());
-        PriorityQueue<tX> priorityQueue = new PriorityQueue<tX>(Comparator.comparingDouble(tX::NS).thenComparingInt(tX::NT));
-        HashMap<tT, tX> hashMap = new HashMap<tT, tX>();
-        int n2 = 0;
-        tX tX2 = new tX(tT2, null, 0.0, this.a(tT2, location), n2++);
-        priorityQueue.add(tX2);
-        hashMap.put(tT2, tX2);
-        Object object2 = tX2;
-        double d2 = this.a(tT2, location);
-        int n3 = 0;
-        while (!priorityQueue.isEmpty() && n3++ < 112) {
-            object = priorityQueue.poll();
-            if (hashMap.get(((tX)object).NP()) != object) continue;
-            double d3 = this.a(((tX)object).NP(), location);
-            if (d3 + 0.001 < d2 || Math.abs(d3 - d2) < 0.001 && ((tX)object).NR() < ((tX)object2).NR()) {
-                object2 = object;
-                d2 = d3;
-            }
-            if (d3 <= 1.15) {
-                object2 = object;
-                break;
-            }
-            for (int[] nArray : this.a(((tX)object).NP(), location, tY2.dov)) {
-                tT tT3;
-                if (!this.a(nArray[0], nArray[1], vector) || (tT3 = this.a(world, ((tX)object).NP(), nArray[0], nArray[1], tT2, location, tV2)) == null) continue;
-                int n4 = Math.max(Math.abs(tT3.Gp() - tT2.Gp()), Math.abs(tT3.Gr() - tT2.Gr()));
-                int n5 = Math.max(3, tV2.maximumControlledDrop);
-                if (n4 > 7 || Math.abs(tT3.Gq() - tT2.Gq()) > n5) continue;
-                double d4 = 1.0 + (double)Math.abs(tT3.Gq() - ((tX)object).NP().Gq()) * 0.35;
-                double d5 = ((tX)object).NR() + d4;
-                tX tX3 = (tX)hashMap.get(tT3);
-                if (tX3 != null && tX3.NR() <= d5) continue;
-                tX tX4 = new tX(tT3, (tX)object, d5, d5 + this.a(tT3, location) * 0.78, n2++);
-                hashMap.put(tT3, tX4);
-                priorityQueue.add(tX4);
-            }
-        }
-        if (object2 == tX2) {
-            return false;
-        }
-        object = new ArrayDeque();
-        for (tX tX5 = object2; tX5 != null && tX5 != tX2; tX5 = tX5.NQ()) {
-            ((ArrayDeque)object).addFirst(tX5.NP());
-        }
-        if (((ArrayDeque)object).isEmpty()) {
-            return false;
-        }
-        tY2.don.clear();
-        tY2.don.addAll((Collection<tT>)object);
-        tY2.doo = world.getUID();
-        tY2.dop = location.clone();
-        tY2.dow = vector == null ? null : vector.clone();
-        tY2.doq = l2 + (tV2 == tV.UHC_MLG ? 2400L : 950L);
-        tY2.cAs = Math.max(tY2.cAs, l2 + 450L);
-        return true;
-    }
-
-    private int[][] a(tT tT2, Location location, int n2) {
-        double d2;
-        double d3 = location.getX() - ((double)tT2.Gp() + 0.5);
-        double d4 = d3 * d3 + (d2 = location.getZ() - ((double)tT2.Gr() + 0.5)) * d2;
-        if (d4 > 1.0E-8) {
-            double d5 = 1.0 / Math.sqrt(d4);
-            d3 *= d5;
-            d2 *= d5;
-        }
-        int[][] nArray = (int[][])dnW.clone();
-        for (int i2 = 1; i2 < nArray.length; ++i2) {
-            int[] nArray2;
-            double d6;
-            int[] nArray3 = nArray[i2];
-            double d7 = this.a(nArray3[0], nArray3[1], d3, d2, n2);
-            for (int i3 = i2; i3 > 0 && !(d7 <= (d6 = this.a((nArray2 = nArray[i3 - 1])[0], nArray2[1], d3, d2, n2))); --i3) {
-                nArray[i3] = nArray2;
-            }
-            nArray[i3] = nArray3;
-        }
-        return nArray;
-    }
-
-    private double a(int n2, int n3, double d2, double d3, int n4) {
-        double d4 = (double)n2 * d2 + (double)n3 * d3;
-        double d5 = d2 * (double)n3 - d3 * (double)n2;
-        return d4 * 3.0 + d5 * (double)n4 * 0.08;
-    }
-
-    private tT a(World world, tT tT2, int n2, int n3, tT tT3, Location location, tV tV2) {
-        int n4;
-        int n5 = tT2.Gp() + n2;
-        if (!this.c(world, n5, n4 = tT2.Gr() + n3)) {
-            return null;
-        }
-        tT tT4 = new tT(n5, tT2.Gq(), n4);
-        if (this.a(world, tT4, tV2)) {
-            return tT4;
-        }
-        tT tT5 = new tT(n5, tT2.Gq() + 1, n4);
-        if (tT2.Gq() + 1 - tT3.Gq() <= 3 && this.a(world.getBlockAt(tT2.Gp(), tT2.Gq() + 2, tT2.Gr()), tV2) && this.a(world, tT5, tV2)) {
-            return tT5;
-        }
-        boolean bl2 = location.getY() <= (double)tT2.Gq() - 0.75;
-        int n6 = tV2 == tV.CART || bl2 ? tV2.maximumControlledDrop : 1;
-        for (int i2 = 1; i2 <= n6; ++i2) {
-            tT tT6 = new tT(n5, tT2.Gq() - i2, n4);
-            int n7 = Math.max(3, tV2.maximumControlledDrop);
-            if (tT3.Gq() - tT6.Gq() > n7) break;
-            if (!this.a(world, tT6, tV2) || tV2 == tV.UHC_MLG && !this.a(world, tT6)) continue;
-            return tT6;
-        }
-        return null;
-    }
-
-    private boolean a(World world, tT tT2) {
-        Block block = world.getBlockAt(tT2.Gp(), tT2.Gq(), tT2.Gr());
-        return block.getType() == Material.WATER || block.isReplaceable();
-    }
-
-    private boolean a(World world, tT tT2, tV tV2) {
-        if (!this.c(world, tT2.Gp(), tT2.Gr())) {
-            return false;
-        }
-        Block block = world.getBlockAt(tT2.Gp(), tT2.Gq(), tT2.Gr());
-        Block block2 = world.getBlockAt(tT2.Gp(), tT2.Gq() + 1, tT2.Gr());
-        Block block3 = world.getBlockAt(tT2.Gp(), tT2.Gq() - 1, tT2.Gr());
-        return this.a(block, tV2) && this.a(block2, tV2) && this.ao(block3);
-    }
-
-    private tU a(Player player, Vector vector, Vector vector2, tY tY2, tV tV2, boolean bl2, long l2) {
-        Vector vector3 = null;
-        tZ tZ2 = tZ.BLOCKED;
-        double d2 = Double.NEGATIVE_INFINITY;
-        for (double d3 : dnX) {
-            tZ tZ3;
-            Vector vector4 = this.h(vector, d3 * (double)tY2.dov);
-            if (!this.a(vector4.getX(), vector4.getZ(), vector2) || (tZ3 = this.b(player, vector4, tV2, 0.78)) == tZ.BLOCKED || tZ3 == tZ.DROP) continue;
-            tZ tZ4 = this.b(player, vector4, tV2, 1.45);
-            double d4 = vector4.dot(vector);
-            double d5 = vector.getX() * vector4.getZ() - vector.getZ() * vector4.getX();
-            double d6 = d4 * (bl2 ? 1.4 : 3.2) + d5 * (double)tY2.dov * 0.8 + (tZ4 == tZ.SAFE ? 3.0 : (tZ4 == tZ.JUMP ? 2.2 : 0.0)) + (tZ3 == tZ.JUMP ? 0.25 : 0.75);
-            if (bl2 && d4 < 0.1) {
-                d6 += 1.2;
-            }
-            if (!(d6 > d2)) continue;
-            d2 = d6;
-            vector3 = vector4;
-            tZ2 = tZ3;
-        }
-        if (vector3 == null) {
-            return this.NH();
-        }
-        tY2.cAs = Math.max(tY2.cAs, l2 + 350L);
-        tW tW2 = vector3.dot(vector) < -0.15 ? tW.ESCAPE : tW.WALL_FOLLOW;
-        return new tU(vector3, tZ2 == tZ.JUMP, true, tW2);
-    }
-
-    private boolean a(double d2, double d3, Vector vector) {
-        if (vector == null) {
+         } else {
+            var2.dos = var1.clone();
+            var2.dot = var3;
             return true;
-        }
-        return ua.c(vector.getX(), vector.getZ(), d2, d3);
-    }
+         }
+      } else {
+         var2.dos = var1.clone();
+         var2.dot = var3;
+         return false;
+      }
+   }
 
-    private boolean a(Player player, Vector vector, tV tV2, double d2) {
-        for (int i2 = 0; i2 < dnY.length; ++i2) {
-            double d3 = i2 == dnY.length - 1 ? d2 : dnY[i2];
-            tZ tZ2 = this.b(player, vector, tV2, d3);
-            if (tZ2 != tZ.BLOCKED && tZ2 != tZ.DROP) continue;
+   private boolean a(tY var1, Location var2, Vector var3, long var4) {
+      if (!var1.don.isEmpty() && var1.doo != null && var1.doo.equals(var2.getWorld().getUID()) && var1.dop != null && var4 < var1.doq) {
+         if (var3 == null) {
+            if (var1.dow != null) {
+               return false;
+            }
+         } else if (var1.dow == null || var1.dow.dot(var3) < 0.94) {
             return false;
-        }
-        return true;
-    }
+         }
 
-    private tZ b(Player player, Vector vector, tV tV2, double d2) {
-        if (vector == null || vector.lengthSquared() < 1.0E-8) {
+         double var6 = var2.getX() - var1.dop.getX();
+         double var8 = var2.getZ() - var1.dop.getZ();
+         return var6 * var6 + var8 * var8 <= 9.0 && Math.abs(var2.getY() - var1.dop.getY()) <= 1.5;
+      } else {
+         return false;
+      }
+   }
+
+   private tU a(Player var1, tY var2, tV var3) {
+      Location var4 = var1.getLocation();
+
+      while (!var2.don.isEmpty()) {
+         tT var5 = var2.don.peekFirst();
+         double var6 = var5.Gp() + 0.5 - var4.getX();
+         double var8 = var5.Gr() + 0.5 - var4.getZ();
+         if (var6 * var6 + var8 * var8 <= 0.2304 && Math.abs(var5.Gq() - var4.getY()) <= 0.65) {
+            var2.don.removeFirst();
+         } else {
+            Vector var10 = new Vector(var6, 0.0, var8);
+            if (!(var10.lengthSquared() < 1.0E-8)) {
+               var10.normalize();
+               tZ var11 = this.b(var1, var10, var3, 0.78);
+               boolean var12 = var3.maximumControlledDrop > 1 && var5.Gq() < var4.getY() - 0.35;
+               if (var11 != tZ.BLOCKED && (var11 != tZ.DROP || var12)) {
+                  boolean var13 = var5.Gq() > var4.getY() + 0.35 || var11 == tZ.JUMP;
+                  return new tU(var10, var13, var12, true, tW.CACHED_ROUTE);
+               }
+
+               this.b(var2);
+               return null;
+            }
+
+            var2.don.removeFirst();
+         }
+      }
+
+      this.b(var2);
+      return null;
+   }
+
+   private boolean a(Player var1, Location var2, tY var3, tV var4, Vector var5, long var6) {
+      World var8 = var1.getWorld();
+      Location var9 = var1.getLocation();
+      tT var10 = new tT(var9.getBlockX(), var9.getBlockY(), var9.getBlockZ());
+      PriorityQueue var11 = new PriorityQueue<>(Comparator.comparingDouble(tX::NS).thenComparingInt(tX::NT));
+      HashMap var12 = new HashMap();
+      int var13 = 0;
+      tX var14 = new tX(var10, null, 0.0, this.a(var10, var2), var13++);
+      var11.add(var14);
+      var12.put(var10, var14);
+      tX var15 = var14;
+      double var16 = this.a(var10, var2);
+      int var18 = 0;
+
+      while (!var11.isEmpty() && var18++ < 112) {
+         tX var19 = (tX)var11.poll();
+         if (var12.get(var19.NP()) == var19) {
+            double var20 = this.a(var19.NP(), var2);
+            if (var20 + 0.001 < var16 || Math.abs(var20 - var16) < 0.001 && var19.NR() < var15.NR()) {
+               var15 = var19;
+               var16 = var20;
+            }
+
+            if (var20 <= 1.15) {
+               var15 = var19;
+               break;
+            }
+
+            for (int[] var25 : this.a(var19.NP(), var2, var3.dov)) {
+               if (this.a(var25[0], var25[1], var5)) {
+                  tT var26 = this.a(var8, var19.NP(), var25[0], var25[1], var10, var2, var4);
+                  if (var26 != null) {
+                     int var27 = Math.max(Math.abs(var26.Gp() - var10.Gp()), Math.abs(var26.Gr() - var10.Gr()));
+                     int var28 = Math.max(3, var4.maximumControlledDrop);
+                     if (var27 <= 7 && Math.abs(var26.Gq() - var10.Gq()) <= var28) {
+                        double var29 = 1.0 + Math.abs(var26.Gq() - var19.NP().Gq()) * 0.35;
+                        double var31 = var19.NR() + var29;
+                        tX var33 = (tX)var12.get(var26);
+                        if (var33 == null || !(var33.NR() <= var31)) {
+                           tX var34 = new tX(var26, var19, var31, var31 + this.a(var26, var2) * 0.78, var13++);
+                           var12.put(var26, var34);
+                           var11.add(var34);
+                        }
+                     }
+                  }
+               }
+            }
+         }
+      }
+
+      if (var15 == var14) {
+         return false;
+      } else {
+         ArrayDeque var36 = new ArrayDeque();
+
+         for (tX var37 = var15; var37 != null && var37 != var14; var37 = var37.NQ()) {
+            var36.addFirst(var37.NP());
+         }
+
+         if (var36.isEmpty()) {
+            return false;
+         } else {
+            var3.don.clear();
+            var3.don.addAll(var36);
+            var3.doo = var8.getUID();
+            var3.dop = var2.clone();
+            var3.dow = var5 == null ? null : var5.clone();
+            var3.doq = var6 + (var4 == tV.UHC_MLG ? 2400L : 950L);
+            var3.cAs = Math.max(var3.cAs, var6 + 450L);
+            return true;
+         }
+      }
+   }
+
+   private int[][] a(tT var1, Location var2, int var3) {
+      double var4 = var2.getX() - (var1.Gp() + 0.5);
+      double var6 = var2.getZ() - (var1.Gr() + 0.5);
+      double var8 = var4 * var4 + var6 * var6;
+      if (var8 > 1.0E-8) {
+         double var10 = 1.0 / Math.sqrt(var8);
+         var4 *= var10;
+         var6 *= var10;
+      }
+
+      int[][] var19 = (int[][])dnW.clone();
+
+      for (int var11 = 1; var11 < var19.length; var11++) {
+         int[] var12 = var19[var11];
+         double var13 = this.a(var12[0], var12[1], var4, var6, var3);
+
+         int var15;
+         for (var15 = var11; var15 > 0; var15--) {
+            int[] var16 = var19[var15 - 1];
+            double var17 = this.a(var16[0], var16[1], var4, var6, var3);
+            if (var13 <= var17) {
+               break;
+            }
+
+            var19[var15] = var16;
+         }
+
+         var19[var15] = var12;
+      }
+
+      return var19;
+   }
+
+   private double a(int var1, int var2, double var3, double var5, int var7) {
+      double var8 = var1 * var3 + var2 * var5;
+      double var10 = var3 * var2 - var5 * var1;
+      return var8 * 3.0 + var10 * var7 * 0.08;
+   }
+
+   private tT a(World var1, tT var2, int var3, int var4, tT var5, Location var6, tV var7) {
+      int var8 = var2.Gp() + var3;
+      int var9 = var2.Gr() + var4;
+      if (!this.c(var1, var8, var9)) {
+         return null;
+      } else {
+         tT var10 = new tT(var8, var2.Gq(), var9);
+         if (this.a(var1, var10, var7)) {
+            return var10;
+         } else {
+            tT var11 = new tT(var8, var2.Gq() + 1, var9);
+            if (var2.Gq() + 1 - var5.Gq() <= 3 && this.a(var1.getBlockAt(var2.Gp(), var2.Gq() + 2, var2.Gr()), var7) && this.a(var1, var11, var7)) {
+               return var11;
+            } else {
+               boolean var12 = var6.getY() <= var2.Gq() - 0.75;
+               int var13 = var7 != tV.CART && !var12 ? 1 : var7.maximumControlledDrop;
+               int var14 = 1;
+
+               while (var14 <= var13) {
+                  tT var15 = new tT(var8, var2.Gq() - var14, var9);
+                  int var16 = Math.max(3, var7.maximumControlledDrop);
+                  if (var5.Gq() - var15.Gq() <= var16) {
+                     if (!this.a(var1, var15, var7) || var7 == tV.UHC_MLG && !this.a(var1, var15)) {
+                        var14++;
+                        continue;
+                     }
+
+                     return var15;
+                  }
+                  break;
+               }
+
+               return null;
+            }
+         }
+      }
+   }
+
+   private boolean a(World var1, tT var2) {
+      Block var3 = var1.getBlockAt(var2.Gp(), var2.Gq(), var2.Gr());
+      return var3.getType() == Material.WATER || var3.isReplaceable();
+   }
+
+   private boolean a(World var1, tT var2, tV var3) {
+      if (!this.c(var1, var2.Gp(), var2.Gr())) {
+         return false;
+      } else {
+         Block var4 = var1.getBlockAt(var2.Gp(), var2.Gq(), var2.Gr());
+         Block var5 = var1.getBlockAt(var2.Gp(), var2.Gq() + 1, var2.Gr());
+         Block var6 = var1.getBlockAt(var2.Gp(), var2.Gq() - 1, var2.Gr());
+         return this.a(var4, var3) && this.a(var5, var3) && this.ao(var6);
+      }
+   }
+
+   private tU a(Player var1, Vector var2, Vector var3, tY var4, tV var5, boolean var6, long var7) {
+      Vector var9 = null;
+      tZ var10 = tZ.BLOCKED;
+      double var11 = Double.NEGATIVE_INFINITY;
+
+      for (double var16 : dnX) {
+         Vector var18 = this.h(var2, var16 * var4.dov);
+         if (this.a(var18.getX(), var18.getZ(), var3)) {
+            tZ var19 = this.b(var1, var18, var5, 0.78);
+            if (var19 != tZ.BLOCKED && var19 != tZ.DROP) {
+               tZ var20 = this.b(var1, var18, var5, 1.45);
+               double var21 = var18.dot(var2);
+               double var23 = var2.getX() * var18.getZ() - var2.getZ() * var18.getX();
+               double var25 = var21 * (var6 ? 1.4 : 3.2)
+                  + var23 * var4.dov * 0.8
+                  + (var20 == tZ.SAFE ? 3.0 : (var20 == tZ.JUMP ? 2.2 : 0.0))
+                  + (var19 == tZ.JUMP ? 0.25 : 0.75);
+               if (var6 && var21 < 0.1) {
+                  var25++;
+               }
+
+               if (var25 > var11) {
+                  var11 = var25;
+                  var9 = var18;
+                  var10 = var19;
+               }
+            }
+         }
+      }
+
+      if (var9 == null) {
+         return this.NH();
+      } else {
+         var4.cAs = Math.max(var4.cAs, var7 + 350L);
+         tW var27 = var9.dot(var2) < -0.15 ? tW.ESCAPE : tW.WALL_FOLLOW;
+         return new tU(var9, var10 == tZ.JUMP, true, var27);
+      }
+   }
+
+   private boolean a(double var1, double var3, Vector var5) {
+      return var5 == null ? true : ua.c(var5.getX(), var5.getZ(), var1, var3);
+   }
+
+   private boolean a(Player var1, Vector var2, tV var3, double var4) {
+      for (int var6 = 0; var6 < dnY.length; var6++) {
+         double var7 = var6 == dnY.length - 1 ? var4 : dnY[var6];
+         tZ var9 = this.b(var1, var2, var3, var7);
+         if (var9 == tZ.BLOCKED || var9 == tZ.DROP) {
+            return false;
+         }
+      }
+
+      return true;
+   }
+
+   private tZ b(Player var1, Vector var2, tV var3, double var4) {
+      if (var2 != null && !(var2.lengthSquared() < 1.0E-8)) {
+         Location var6 = var1.getLocation();
+         Vector var7 = var2.clone().setY(0.0).normalize();
+         Location var8 = var6.clone().add(var7.multiply(var4));
+         if (!this.c(var1.getWorld(), var8.getBlockX(), var8.getBlockZ())) {
             return tZ.BLOCKED;
-        }
-        Location location = player.getLocation();
-        Vector vector2 = vector.clone().setY(0.0).normalize();
-        Location location2 = location.clone().add(vector2.multiply(d2));
-        if (!this.c(player.getWorld(), location2.getBlockX(), location2.getBlockZ())) {
-            return tZ.BLOCKED;
-        }
-        Block block = location2.getBlock();
-        Block block2 = block.getRelative(0, 1, 0);
-        if (this.a(block, tV2) && this.a(block2, tV2)) {
-            Block block3 = block.getRelative(0, -1, 0);
-            if (this.ao(block3)) {
-                return this.k(player, vector2) ? tZ.BLOCKED : tZ.SAFE;
+         } else {
+            Block var9 = var8.getBlock();
+            Block var10 = var9.getRelative(0, 1, 0);
+            if (this.a(var9, var3) && this.a(var10, var3)) {
+               Block var14 = var9.getRelative(0, -1, 0);
+               if (this.ao(var14)) {
+                  return this.k(var1, var7) ? tZ.BLOCKED : tZ.SAFE;
+               } else {
+                  Block var15 = var14.getRelative(0, -1, 0);
+                  if (this.a(var14, var3) && this.ao(var15)) {
+                     return this.k(var1, var7) ? tZ.BLOCKED : tZ.SAFE;
+                  } else {
+                     return tZ.DROP;
+                  }
+               }
+            } else {
+               Block var11 = var9.getRelative(0, 1, 0);
+               Block var12 = var9.getRelative(0, 2, 0);
+               Block var13 = var6.clone().add(0.0, 2.0, 0.0).getBlock();
+               return this.ao(var9) && this.a(var13, var3) && this.a(var11, var3) && this.a(var12, var3) ? tZ.JUMP : tZ.BLOCKED;
             }
-            Block block4 = block3.getRelative(0, -1, 0);
-            if (this.a(block3, tV2) && this.ao(block4)) {
-                return this.k(player, vector2) ? tZ.BLOCKED : tZ.SAFE;
+         }
+      } else {
+         return tZ.BLOCKED;
+      }
+   }
+
+   private boolean k(Player var1, Vector var2) {
+      try {
+         Vector var3 = var2.clone().setY(0.0).normalize().multiply(0.16);
+         return var1.wouldCollideUsing(var1.getBoundingBox().clone().shift(var3));
+      } catch (RuntimeException var4) {
+         return false;
+      }
+   }
+
+   private boolean a(Block var1, tV var2) {
+      Material var3 = var1.getType();
+      return var1.isPassable() && !this.ag(var3) && var3 != Material.COBWEB ? !var2.avoidWater || var3 != Material.WATER : false;
+   }
+
+   private boolean ao(Block var1) {
+      Material var2 = var1.getType();
+      return var2.isSolid() && !this.ag(var2) && var2 != Material.COBWEB;
+   }
+
+   private boolean ag(Material var1) {
+      return var1 == Material.LAVA
+         || var1 == Material.FIRE
+         || var1 == Material.SOUL_FIRE
+         || var1 == Material.CACTUS
+         || var1 == Material.SWEET_BERRY_BUSH
+         || var1 == Material.POWDER_SNOW
+         || var1 == Material.MAGMA_BLOCK
+         || var1 == Material.CAMPFIRE
+         || var1 == Material.SOUL_CAMPFIRE;
+   }
+
+   private boolean c(World var1, int var2, int var3) {
+      return var1.isChunkLoaded(var2 >> 4, var3 >> 4);
+   }
+
+   private double a(tT var1, Location var2) {
+      double var3 = var1.Gp() + 0.5 - var2.getX();
+      double var5 = var1.Gr() + 0.5 - var2.getZ();
+      double var7 = Math.abs(var1.Gq() - var2.getY());
+      return Math.sqrt(var3 * var3 + var5 * var5) + var7 * 1.35;
+   }
+
+   private Vector h(Vector var1, double var2) {
+      double var4 = Math.toRadians(var2);
+      double var6 = Math.cos(var4);
+      double var8 = Math.sin(var4);
+      double var10 = var1.getX() * var6 - var1.getZ() * var8;
+      double var12 = var1.getX() * var8 + var1.getZ() * var6;
+      return new Vector(var10, 0.0, var12).normalize();
+   }
+
+   private void b(tY var1) {
+      var1.don.clear();
+      var1.doo = null;
+      var1.dop = null;
+      var1.doq = 0L;
+      var1.dow = null;
+   }
+
+   private tU NH() {
+      return new tU(new Vector(), false, true, tW.BLOCKED);
+   }
+
+   private static boolean bw(long var0) {
+      long var2 = Math.floorDiv(var0, 50L);
+
+      long var4;
+      long var9;
+      do {
+         var4 = dnZ.get();
+         long var6 = var4 >>> 8;
+         int var8 = (int)(var4 & 255L);
+         if (var6 != var2) {
+            var9 = var2 << 8 | 1L;
+         } else {
+            if (var8 >= 6) {
+               return false;
             }
-            return tZ.DROP;
-        }
-        Block block5 = block.getRelative(0, 1, 0);
-        Block block6 = block.getRelative(0, 2, 0);
-        Block block7 = location.clone().add(0.0, 2.0, 0.0).getBlock();
-        if (this.ao(block) && this.a(block7, tV2) && this.a(block5, tV2) && this.a(block6, tV2)) {
-            return tZ.JUMP;
-        }
-        return tZ.BLOCKED;
-    }
 
-    private boolean k(Player player, Vector vector) {
-        try {
-            Vector vector2 = vector.clone().setY(0.0).normalize().multiply(0.16);
-            return player.wouldCollideUsing(player.getBoundingBox().clone().shift(vector2));
-        }
-        catch (RuntimeException runtimeException) {
-            return false;
-        }
-    }
+            var9 = var2 << 8 | var8 + 1L;
+         }
+      } while (!dnZ.compareAndSet(var4, var9));
 
-    private boolean a(Block block, tV tV2) {
-        Material material = block.getType();
-        if (!block.isPassable() || this.ag(material) || material == Material.COBWEB) {
-            return false;
-        }
-        return !tV2.avoidWater || material != Material.WATER;
-    }
-
-    private boolean ao(Block block) {
-        Material material = block.getType();
-        return material.isSolid() && !this.ag(material) && material != Material.COBWEB;
-    }
-
-    private boolean ag(Material material) {
-        return material == Material.LAVA || material == Material.FIRE || material == Material.SOUL_FIRE || material == Material.CACTUS || material == Material.SWEET_BERRY_BUSH || material == Material.POWDER_SNOW || material == Material.MAGMA_BLOCK || material == Material.CAMPFIRE || material == Material.SOUL_CAMPFIRE;
-    }
-
-    private boolean c(World world, int n2, int n3) {
-        return world.isChunkLoaded(n2 >> 4, n3 >> 4);
-    }
-
-    private double a(tT tT2, Location location) {
-        double d2 = (double)tT2.Gp() + 0.5 - location.getX();
-        double d3 = (double)tT2.Gr() + 0.5 - location.getZ();
-        double d4 = Math.abs((double)tT2.Gq() - location.getY());
-        return Math.sqrt(d2 * d2 + d3 * d3) + d4 * 1.35;
-    }
-
-    private Vector h(Vector vector, double d2) {
-        double d3 = Math.toRadians(d2);
-        double d4 = Math.cos(d3);
-        double d5 = Math.sin(d3);
-        double d6 = vector.getX() * d4 - vector.getZ() * d5;
-        double d7 = vector.getX() * d5 + vector.getZ() * d4;
-        return new Vector(d6, 0.0, d7).normalize();
-    }
-
-    private void b(tY tY2) {
-        tY2.don.clear();
-        tY2.doo = null;
-        tY2.dop = null;
-        tY2.doq = 0L;
-        tY2.dow = null;
-    }
-
-    private tU NH() {
-        return new tU(new Vector(), false, true, tW.BLOCKED);
-    }
-
-    private static boolean bw(long l2) {
-        long l3;
-        long l4;
-        long l5 = Math.floorDiv(l2, 50L);
-        do {
-            l4 = dnZ.get();
-            long l6 = l4 >>> 8;
-            int n2 = (int)(l4 & 0xFFL);
-            if (l6 != l5) {
-                l3 = l5 << 8 | 1L;
-                continue;
-            }
-            if (n2 >= 6) {
-                return false;
-            }
-            l3 = l5 << 8 | (long)n2 + 1L;
-        } while (!dnZ.compareAndSet(l4, l3));
-        return true;
-    }
+      return true;
+   }
 }
-

@@ -1,39 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  it.unimi.dsi.fastutil.longs.Long2ObjectMap
- *  it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap
- *  it.unimi.dsi.fastutil.objects.Object2BooleanMap
- *  it.unimi.dsi.fastutil.objects.Object2BooleanOpenHashMap
- *  net.minecraft.core.BlockPosition
- *  net.minecraft.core.BlockPosition$MutableBlockPosition
- *  net.minecraft.core.EnumDirection
- *  net.minecraft.core.EnumDirection$EnumAxis
- *  net.minecraft.core.EnumDirection$EnumDirectionLimit
- *  net.minecraft.tags.TagsFluid
- *  net.minecraft.util.MathHelper
- *  net.minecraft.world.entity.Entity
- *  net.minecraft.world.entity.EntityInsentient
- *  net.minecraft.world.entity.EntityLiving
- *  net.minecraft.world.level.ChunkCache
- *  net.minecraft.world.level.IBlockAccess
- *  net.minecraft.world.level.ICollisionAccess
- *  net.minecraft.world.level.block.Blocks
- *  net.minecraft.world.level.block.state.IBlockData
- *  net.minecraft.world.level.material.FluidTypes
- *  net.minecraft.world.level.pathfinder.PathDestination
- *  net.minecraft.world.level.pathfinder.PathMode
- *  net.minecraft.world.level.pathfinder.PathPoint
- *  net.minecraft.world.level.pathfinder.PathType
- *  net.minecraft.world.level.pathfinder.PathfindingContext
- *  net.minecraft.world.phys.AxisAlignedBB
- *  net.minecraft.world.phys.Vec3D
- *  net.minecraft.world.phys.shapes.VoxelShape
- */
 package com.sheldera.practicebot.x;
 
-import com.sheldera.practicebot.x.lM;
 import it.unimi.dsi.fastutil.longs.Long2ObjectMap;
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
 import it.unimi.dsi.fastutil.objects.Object2BooleanMap;
@@ -42,9 +8,11 @@ import java.util.EnumSet;
 import java.util.Set;
 import net.minecraft.core.BlockPosition;
 import net.minecraft.core.EnumDirection;
+import net.minecraft.core.BlockPosition.MutableBlockPosition;
+import net.minecraft.core.EnumDirection.EnumAxis;
+import net.minecraft.core.EnumDirection.EnumDirectionLimit;
 import net.minecraft.tags.TagsFluid;
 import net.minecraft.util.MathHelper;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityInsentient;
 import net.minecraft.world.entity.EntityLiving;
 import net.minecraft.world.level.ChunkCache;
@@ -62,401 +30,448 @@ import net.minecraft.world.phys.AxisAlignedBB;
 import net.minecraft.world.phys.Vec3D;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-public class lK
-extends lM {
-    private final Object2BooleanMap bOQ = new Object2BooleanOpenHashMap();
-    protected float oldWaterCost;
-    private final Long2ObjectMap bOR = new Long2ObjectOpenHashMap();
-    private final PathPoint[] bOS = new PathPoint[EnumDirection.EnumDirectionLimit.a.b()];
-    public static final double SPACE_BETWEEN_WALL_POSTS = 0.5;
+public class lK extends lM {
+   private final Object2BooleanMap bOQ = new Object2BooleanOpenHashMap();
+   protected float oldWaterCost;
+   private final Long2ObjectMap bOR = new Long2ObjectOpenHashMap();
+   private final PathPoint[] bOS = new PathPoint[EnumDirectionLimit.a.b()];
+   public static final double SPACE_BETWEEN_WALL_POSTS = 0.5;
 
-    private boolean a(PathPoint pathPoint) {
-        AxisAlignedBB axisAlignedBB = this.mob.dj();
-        Vec3D vec3D = new Vec3D((double)pathPoint.a - this.mob.dP() + axisAlignedBB.b() / 2.0, (double)pathPoint.b - this.mob.dR() + axisAlignedBB.c() / 2.0, (double)pathPoint.c - this.mob.dV() + axisAlignedBB.d() / 2.0);
-        int n2 = MathHelper.e((double)(vec3D.g() / axisAlignedBB.a()));
-        vec3D = vec3D.c((double)(1.0f / (float)n2));
-        for (int i2 = 1; i2 <= n2; ++i2) {
-            if (!this.a(axisAlignedBB = axisAlignedBB.c(vec3D))) continue;
+   private boolean a(PathPoint var1) {
+      AxisAlignedBB var2 = this.mob.dj();
+      Vec3D var3 = new Vec3D(var1.a - this.mob.dP() + var2.b() / 2.0, var1.b - this.mob.dR() + var2.c() / 2.0, var1.c - this.mob.dV() + var2.d() / 2.0);
+      int var4 = MathHelper.e(var3.g() / var2.a());
+      var3 = var3.c(1.0F / var4);
+
+      for (int var5 = 1; var5 <= var4; var5++) {
+         var2 = var2.c(var3);
+         if (this.a(var2)) {
             return false;
-        }
-        return true;
-    }
+         }
+      }
 
-    protected boolean canStartAt(BlockPosition blockPosition) {
-        PathType pathType = this.getCachedPathType(blockPosition.u(), blockPosition.v(), blockPosition.w());
-        return pathType != PathType.b && this.mvmt.getPathfindingMalus(pathType) >= 0.0f;
-    }
+      return true;
+   }
 
-    @Override
-    public void b() {
-        this.mvmt.setPathfindingMalus(PathType.j, this.oldWaterCost);
-        this.bOR.clear();
-        this.bOQ.clear();
-        super.b();
-    }
+   protected boolean canStartAt(BlockPosition var1) {
+      PathType var2 = this.getCachedPathType(var1.u(), var1.v(), var1.w());
+      return var2 != PathType.b && this.mvmt.getPathfindingMalus(var2) >= 0.0F;
+   }
 
-    protected PathPoint findAcceptedNode(int n2, int n3, int n4, int n5, double d2, EnumDirection enumDirection, PathType pathType) {
-        PathPoint pathPoint = null;
-        BlockPosition.MutableBlockPosition mutableBlockPosition = new BlockPosition.MutableBlockPosition();
-        double d3 = this.getFloorLevel((BlockPosition)mutableBlockPosition.d(n2, n3, n4));
-        if (d3 - d2 > this.ti()) {
-            return null;
-        }
-        PathType pathType2 = this.getCachedPathType(n2, n3, n4);
-        float f2 = this.mvmt.getPathfindingMalus(pathType2);
-        if (f2 >= 0.0f) {
-            pathPoint = this.a(n2, n3, n4, pathType2, f2);
-        }
-        if (lK.a(pathType) && pathPoint != null && pathPoint.k >= 0.0f && !this.a(pathPoint)) {
-            pathPoint = null;
-        }
-        if (!(pathType2 == PathType.c || this.isAmphibious() && pathType2 == PathType.j)) {
-            if ((pathPoint == null || pathPoint.k < 0.0f) && n5 > 0 && (pathType2 != PathType.h || this.g()) && pathType2 != PathType.m && pathType2 != PathType.e && pathType2 != PathType.f) {
-                pathPoint = this.a(n2, n3, n4, n5, d2, enumDirection, pathType, mutableBlockPosition);
-            } else if (!this.isAmphibious() && pathType2 == PathType.j && !this.f()) {
-                pathPoint = this.a(n2, n3, n4, pathPoint);
-            } else if (pathType2 == PathType.b) {
-                pathPoint = this.aa(n2, n3, n4);
-            } else if (lK.a(pathType2) && pathPoint == null) {
-                pathPoint = this.a(n2, n3, n4, pathType2);
+   @Override
+   public void b() {
+      this.mvmt.setPathfindingMalus(PathType.j, this.oldWaterCost);
+      this.bOR.clear();
+      this.bOQ.clear();
+      super.b();
+   }
+
+   protected PathPoint findAcceptedNode(int var1, int var2, int var3, int var4, double var5, EnumDirection var7, PathType var8) {
+      PathPoint var9 = null;
+      MutableBlockPosition var10 = new MutableBlockPosition();
+      double var11 = this.getFloorLevel(var10.d(var1, var2, var3));
+      if (var11 - var5 > this.ti()) {
+         return null;
+      } else {
+         PathType var13 = this.getCachedPathType(var1, var2, var3);
+         float var14 = this.mvmt.getPathfindingMalus(var13);
+         if (var14 >= 0.0F) {
+            var9 = this.a(var1, var2, var3, var13, var14);
+         }
+
+         if (a(var8) && var9 != null && var9.k >= 0.0F && !this.a(var9)) {
+            var9 = null;
+         }
+
+         if (var13 != PathType.c && (!this.isAmphibious() || var13 != PathType.j)) {
+            if ((var9 == null || var9.k < 0.0F)
+               && var4 > 0
+               && (var13 != PathType.h || this.g())
+               && var13 != PathType.m
+               && var13 != PathType.e
+               && var13 != PathType.f) {
+               var9 = this.a(var1, var2, var3, var4, var5, var7, var8, var10);
+            } else if (!this.isAmphibious() && var13 == PathType.j && !this.f()) {
+               var9 = this.a(var1, var2, var3, var9);
+            } else if (var13 == PathType.b) {
+               var9 = this.aa(var1, var2, var3);
+            } else if (a(var13) && var9 == null) {
+               var9 = this.a(var1, var2, var3, var13);
             }
-        }
-        return pathPoint;
-    }
+         }
 
-    private PathPoint z(int n2, int n3, int n4) {
-        PathPoint pathPoint = this.c(n2, n3, n4);
-        pathPoint.l = PathType.a;
-        pathPoint.k = -1.0f;
-        return pathPoint;
-    }
+         return var9;
+      }
+   }
 
-    protected PathType getCachedPathType(int n2, int n3, int n4) {
-        return (PathType)this.bOR.computeIfAbsent(BlockPosition.a((int)n2, (int)n3, (int)n4), l2 -> this.getPathTypeOfMob(this.b, n2, n3, n4, this.mob));
-    }
+   private PathPoint z(int var1, int var2, int var3) {
+      PathPoint var4 = this.c(var1, var2, var3);
+      var4.l = PathType.a;
+      var4.k = -1.0F;
+      return var4;
+   }
 
-    private PathPoint a(int n2, int n3, int n4, PathType pathType) {
-        PathPoint pathPoint = this.c(n2, n3, n4);
-        pathPoint.i = true;
-        pathPoint.l = pathType;
-        pathPoint.k = pathType.a();
-        return pathPoint;
-    }
+   protected PathType getCachedPathType(int var1, int var2, int var3) {
+      return (PathType)this.bOR.computeIfAbsent(BlockPosition.a(var1, var2, var3), var4 -> this.getPathTypeOfMob(this.b, var1, var2, var3, this.mob));
+   }
 
-    protected double getFloorLevel(BlockPosition blockPosition) {
-        ICollisionAccess iCollisionAccess = this.b.a();
-        return (this.f() || this.isAmphibious()) && iCollisionAccess.b_(blockPosition).a(TagsFluid.a) ? (double)blockPosition.v() + 0.5 : lK.getFloorLevel((IBlockAccess)iCollisionAccess, blockPosition);
-    }
+   private PathPoint a(int var1, int var2, int var3, PathType var4) {
+      PathPoint var5 = this.c(var1, var2, var3);
+      var5.i = true;
+      var5.l = var4;
+      var5.k = var4.a();
+      return var5;
+   }
 
-    private double ti() {
-        return Math.max(1.125, (double)this.mob.eg());
-    }
+   protected double getFloorLevel(BlockPosition var1) {
+      ICollisionAccess var2 = this.b.a();
+      return (this.f() || this.isAmphibious()) && var2.b_(var1).a(TagsFluid.a) ? var1.v() + 0.5 : getFloorLevel(var2, var1);
+   }
 
-    public int a(PathPoint[] pathPointArray, PathPoint pathPoint) {
-        EnumDirection enumDirection;
-        int n2 = 0;
-        int n3 = 0;
-        PathType pathType = this.getCachedPathType(pathPoint.a, pathPoint.b + 1, pathPoint.c);
-        PathType pathType2 = this.getCachedPathType(pathPoint.a, pathPoint.b, pathPoint.c);
-        if (this.mvmt.getPathfindingMalus(pathType) >= 0.0f && pathType2 != PathType.w) {
-            n3 = MathHelper.b((float)Math.max(1.0f, this.mob.eg()));
-        }
-        double d2 = this.getFloorLevel(new BlockPosition(pathPoint.a, pathPoint.b, pathPoint.c));
-        for (EnumDirection enumDirection2 : EnumDirection.EnumDirectionLimit.a) {
-            enumDirection = this.findAcceptedNode(pathPoint.a + enumDirection2.j(), pathPoint.b, pathPoint.c + enumDirection2.l(), n3, d2, enumDirection2, pathType2);
-            this.bOS[enumDirection2.e()] = enumDirection;
-            if (!this.isNeighborValid((PathPoint)enumDirection, pathPoint)) continue;
-            pathPointArray[n2++] = enumDirection;
-        }
-        for (EnumDirection enumDirection2 : EnumDirection.EnumDirectionLimit.a) {
-            PathPoint pathPoint2;
-            enumDirection = enumDirection2.h();
-            if (!this.isDiagonalValid(pathPoint, this.bOS[enumDirection2.e()], this.bOS[enumDirection.e()]) || !this.isDiagonalValid(pathPoint2 = this.findAcceptedNode(pathPoint.a + enumDirection2.j() + enumDirection.j(), pathPoint.b, pathPoint.c + enumDirection2.l() + enumDirection.l(), n3, d2, enumDirection2, pathType2))) continue;
-            pathPointArray[n2++] = pathPoint2;
-        }
-        return n2;
-    }
+   private double ti() {
+      return Math.max(1.125, (double)this.mob.eg());
+   }
 
-    private PathPoint a(int n2, int n3, int n4, PathType pathType, float f2) {
-        PathPoint pathPoint = this.c(n2, n3, n4);
-        pathPoint.l = pathType;
-        pathPoint.k = Math.max(pathPoint.k, f2);
-        return pathPoint;
-    }
+   public int a(PathPoint[] var1, PathPoint var2) {
+      int var3 = 0;
+      int var4 = 0;
+      PathType var5 = this.getCachedPathType(var2.a, var2.b + 1, var2.c);
+      PathType var6 = this.getCachedPathType(var2.a, var2.b, var2.c);
+      if (this.mvmt.getPathfindingMalus(var5) >= 0.0F && var6 != PathType.w) {
+         var4 = MathHelper.b(Math.max(1.0F, this.mob.eg()));
+      }
 
-    public PathType a(PathfindingContext pathfindingContext, int n2, int n3, int n4) {
-        return lK.getPathTypeStatic(pathfindingContext, new BlockPosition.MutableBlockPosition(n2, n3, n4));
-    }
+      double var7 = this.getFloorLevel(new BlockPosition(var2.a, var2.b, var2.c));
 
-    public PathType getPathTypeOfMob(PathfindingContext pathfindingContext, int n2, int n3, int n4, EntityLiving entityLiving) {
-        Set set = this.getPathTypeWithinMobBB(pathfindingContext, n2, n3, n4);
-        if (set.contains(PathType.h)) {
-            return PathType.h;
-        }
-        if (set.contains(PathType.m)) {
-            return PathType.m;
-        }
-        PathType pathType = PathType.a;
-        for (PathType pathType2 : set) {
-            if (this.mvmt.getPathfindingMalus(pathType2) < 0.0f) {
-                return pathType2;
+      for (EnumDirection var10 : EnumDirectionLimit.a) {
+         PathPoint var11 = this.findAcceptedNode(var2.a + var10.j(), var2.b, var2.c + var10.l(), var4, var7, var10, var6);
+         this.bOS[var10.e()] = var11;
+         if (this.isNeighborValid(var11, var2)) {
+            var1[var3++] = var11;
+         }
+      }
+
+      for (EnumDirection var14 : EnumDirectionLimit.a) {
+         EnumDirection var15 = var14.h();
+         if (this.isDiagonalValid(var2, this.bOS[var14.e()], this.bOS[var15.e()])) {
+            PathPoint var12 = this.findAcceptedNode(var2.a + var14.j() + var15.j(), var2.b, var2.c + var14.l() + var15.l(), var4, var7, var14, var6);
+            if (this.isDiagonalValid(var12)) {
+               var1[var3++] = var12;
             }
-            if (!(this.mvmt.getPathfindingMalus(pathType2) >= this.mvmt.getPathfindingMalus(pathType))) continue;
-            pathType = pathType2;
-        }
-        if (this.e <= 1 && pathType != PathType.b && this.mvmt.getPathfindingMalus(pathType) == 0.0f && this.a(pathfindingContext, n2, n3, n4) == PathType.b) {
-            return PathType.b;
-        }
-        return pathType;
-    }
+         }
+      }
 
-    public PathType a(PathfindingContext pathfindingContext, int n2, int n3, int n4, EntityInsentient entityInsentient) {
-        Set set = this.getPathTypeWithinMobBB(pathfindingContext, n2, n3, n4);
-        if (set.contains(PathType.h)) {
-            return PathType.h;
-        }
-        if (set.contains(PathType.m)) {
-            return PathType.m;
-        }
-        PathType pathType = PathType.a;
-        for (PathType pathType2 : set) {
-            if (entityInsentient.a(pathType2) < 0.0f) {
-                return pathType2;
+      return var3;
+   }
+
+   private PathPoint a(int var1, int var2, int var3, PathType var4, float var5) {
+      PathPoint var6 = this.c(var1, var2, var3);
+      var6.l = var4;
+      var6.k = Math.max(var6.k, var5);
+      return var6;
+   }
+
+   public PathType a(PathfindingContext var1, int var2, int var3, int var4) {
+      return getPathTypeStatic(var1, new MutableBlockPosition(var2, var3, var4));
+   }
+
+   public PathType getPathTypeOfMob(PathfindingContext var1, int var2, int var3, int var4, EntityLiving var5) {
+      Set var6 = this.getPathTypeWithinMobBB(var1, var2, var3, var4);
+      if (var6.contains(PathType.h)) {
+         return PathType.h;
+      } else if (var6.contains(PathType.m)) {
+         return PathType.m;
+      } else {
+         PathType var7 = PathType.a;
+
+         for (PathType var9 : var6) {
+            if (this.mvmt.getPathfindingMalus(var9) < 0.0F) {
+               return var9;
             }
-            if (!(entityInsentient.a(pathType2) >= entityInsentient.a(pathType))) continue;
-            pathType = pathType2;
-        }
-        if (this.e <= 1 && pathType != PathType.b && entityInsentient.a(pathType) == 0.0f && this.a(pathfindingContext, n2, n3, n4) == PathType.b) {
-            return PathType.b;
-        }
-        return pathType;
-    }
 
-    public Set getPathTypeWithinMobBB(PathfindingContext pathfindingContext, int n2, int n3, int n4) {
-        EnumSet<PathType> enumSet = EnumSet.noneOf(PathType.class);
-        for (int i2 = 0; i2 < this.e; ++i2) {
-            for (int i3 = 0; i3 < this.f; ++i3) {
-                for (int i4 = 0; i4 < this.g; ++i4) {
-                    int n5 = i2 + n2;
-                    int n6 = i3 + n3;
-                    int n7 = i4 + n4;
-                    PathType pathType = this.a(pathfindingContext, n5, n6, n7);
-                    BlockPosition blockPosition = this.mob.dK();
-                    boolean bl2 = this.d();
-                    if (pathType == PathType.s && this.e() && bl2) {
-                        pathType = PathType.d;
-                    }
-                    if (pathType == PathType.r && !bl2) {
-                        pathType = PathType.a;
-                    }
-                    if (pathType == PathType.l && this.a(pathfindingContext, blockPosition.u(), blockPosition.v(), blockPosition.w()) != PathType.l && this.a(pathfindingContext, blockPosition.u(), blockPosition.v() - 1, blockPosition.w()) != PathType.l) {
-                        pathType = PathType.m;
-                    }
-                    enumSet.add(pathType);
-                }
+            if (this.mvmt.getPathfindingMalus(var9) >= this.mvmt.getPathfindingMalus(var7)) {
+               var7 = var9;
             }
-        }
-        return enumSet;
-    }
+         }
 
-    public PathPoint a() {
-        BlockPosition blockPosition;
-        int n2;
-        BlockPosition.MutableBlockPosition mutableBlockPosition;
-        block12: {
-            mutableBlockPosition = new BlockPosition.MutableBlockPosition();
-            n2 = this.mob.dQ();
-            IBlockData iBlockData = this.b.a((BlockPosition)mutableBlockPosition.b(this.mob.dP(), (double)n2, this.mob.dV()));
-            if (!this.mob.a(iBlockData.y())) {
-                if (this.f() && this.mob.by()) {
-                    while (true) {
-                        if (!iBlockData.a(Blocks.J) && iBlockData.y() != FluidTypes.c.a(false)) {
-                            --n2;
-                            break block12;
-                        }
-                        iBlockData = this.b.a((BlockPosition)mutableBlockPosition.b(this.mob.dP(), (double)(++n2), this.mob.dV()));
-                    }
-                }
-                if (this.mob.aV()) {
-                    n2 = MathHelper.c((double)(this.mob.dR() + 0.5));
-                } else {
-                    mutableBlockPosition.b(this.mob.dP(), this.mob.dR() + 1.0, this.mob.dV());
-                    while (mutableBlockPosition.v() > this.b.a().K_()) {
-                        n2 = mutableBlockPosition.v();
-                        mutableBlockPosition.q(mutableBlockPosition.v() - 1);
-                        blockPosition = this.b.a((BlockPosition)mutableBlockPosition);
-                        if (blockPosition.l() || blockPosition.a(PathMode.a)) continue;
-                        break;
-                    }
-                }
-            } else {
-                while (true) {
-                    if (!this.mob.a(iBlockData.y())) {
-                        --n2;
-                        break;
-                    }
-                    iBlockData = this.b.a((BlockPosition)mutableBlockPosition.b(this.mob.dP(), (double)(++n2), this.mob.dV()));
-                }
+         return this.e <= 1 && var7 != PathType.b && this.mvmt.getPathfindingMalus(var7) == 0.0F && this.a(var1, var2, var3, var4) == PathType.b
+            ? PathType.b
+            : var7;
+      }
+   }
+
+   public PathType a(PathfindingContext var1, int var2, int var3, int var4, EntityInsentient var5) {
+      Set var6 = this.getPathTypeWithinMobBB(var1, var2, var3, var4);
+      if (var6.contains(PathType.h)) {
+         return PathType.h;
+      } else if (var6.contains(PathType.m)) {
+         return PathType.m;
+      } else {
+         PathType var7 = PathType.a;
+
+         for (PathType var9 : var6) {
+            if (var5.a(var9) < 0.0F) {
+               return var9;
             }
-        }
-        blockPosition = this.mob.dK();
-        if (!this.canStartAt((BlockPosition)mutableBlockPosition.d(blockPosition.u(), n2, blockPosition.w()))) {
-            AxisAlignedBB axisAlignedBB = this.mob.dj();
-            if (this.canStartAt((BlockPosition)mutableBlockPosition.b(axisAlignedBB.a, (double)n2, axisAlignedBB.c)) || this.canStartAt((BlockPosition)mutableBlockPosition.b(axisAlignedBB.a, (double)n2, axisAlignedBB.f)) || this.canStartAt((BlockPosition)mutableBlockPosition.b(axisAlignedBB.d, (double)n2, axisAlignedBB.c)) || this.canStartAt((BlockPosition)mutableBlockPosition.b(axisAlignedBB.d, (double)n2, axisAlignedBB.f))) {
-                return this.getStartNode((BlockPosition)mutableBlockPosition);
+
+            if (var5.a(var9) >= var5.a(var7)) {
+               var7 = var9;
             }
-        }
-        return this.getStartNode(new BlockPosition(blockPosition.u(), n2, blockPosition.w()));
-    }
+         }
 
-    protected PathPoint getStartNode(BlockPosition blockPosition) {
-        PathPoint pathPoint = this.b(blockPosition);
-        pathPoint.l = this.getCachedPathType(pathPoint.a, pathPoint.b, pathPoint.c);
-        pathPoint.k = this.mvmt.getPathfindingMalus(pathPoint.l);
-        return pathPoint;
-    }
+         return this.e <= 1 && var7 != PathType.b && var5.a(var7) == 0.0F && this.a(var1, var2, var3, var4) == PathType.b ? PathType.b : var7;
+      }
+   }
 
-    public PathDestination a(double d2, double d3, double d4) {
-        return this.b(d2, d3, d4);
-    }
+   public Set getPathTypeWithinMobBB(PathfindingContext var1, int var2, int var3, int var4) {
+      EnumSet var5 = EnumSet.noneOf(PathType.class);
 
-    private boolean a(AxisAlignedBB axisAlignedBB) {
-        return this.bOQ.computeIfAbsent((Object)axisAlignedBB, object -> !this.b.a().a((Entity)this.mob, axisAlignedBB));
-    }
+      for (int var6 = 0; var6 < this.e; var6++) {
+         for (int var7 = 0; var7 < this.f; var7++) {
+            for (int var8 = 0; var8 < this.g; var8++) {
+               int var9 = var6 + var2;
+               int var10 = var7 + var3;
+               int var11 = var8 + var4;
+               PathType var12 = this.a(var1, var9, var10, var11);
+               BlockPosition var13 = this.mob.dK();
+               boolean var14 = this.d();
+               if (var12 == PathType.s && this.e() && var14) {
+                  var12 = PathType.d;
+               }
 
-    protected boolean isAmphibious() {
-        return false;
-    }
+               if (var12 == PathType.r && !var14) {
+                  var12 = PathType.a;
+               }
 
-    protected boolean isDiagonalValid(PathPoint pathPoint) {
-        if (pathPoint == null || pathPoint.i || pathPoint.l == PathType.d) {
-            return false;
-        }
-        return pathPoint.k >= 0.0f;
-    }
+               if (var12 == PathType.l
+                  && this.a(var1, var13.u(), var13.v(), var13.w()) != PathType.l
+                  && this.a(var1, var13.u(), var13.v() - 1, var13.w()) != PathType.l) {
+                  var12 = PathType.m;
+               }
 
-    protected boolean isDiagonalValid(PathPoint pathPoint, PathPoint pathPoint2, PathPoint pathPoint3) {
-        if (pathPoint3 != null && pathPoint2 != null && pathPoint3.b <= pathPoint.b && pathPoint2.b <= pathPoint.b) {
-            if (pathPoint2.l != PathType.d && pathPoint3.l != PathType.d) {
-                boolean bl2 = pathPoint3.l == PathType.h && pathPoint2.l == PathType.h && (double)this.mob.dF() < 0.5;
-                return (pathPoint3.b < pathPoint.b || pathPoint3.k >= 0.0f || bl2) && (pathPoint2.b < pathPoint.b || pathPoint2.k >= 0.0f || bl2);
+               var5.add(var12);
             }
-            return false;
-        }
-        return false;
-    }
+         }
+      }
 
-    protected boolean isNeighborValid(PathPoint pathPoint, PathPoint pathPoint2) {
-        return pathPoint != null && !pathPoint.i && (pathPoint.k >= 0.0f || pathPoint2.k < 0.0f);
-    }
+      return var5;
+   }
 
-    @Override
-    public void prepare(ChunkCache chunkCache, EntityLiving entityLiving) {
-        super.prepare(chunkCache, entityLiving);
-        this.oldWaterCost = this.mvmt.getPathfindingMalus(PathType.j);
-    }
+   public PathPoint a() {
+      MutableBlockPosition var1 = new MutableBlockPosition();
+      int var2 = this.mob.dQ();
+      IBlockData var3 = this.b.a(var1.b(this.mob.dP(), var2, this.mob.dV()));
+      if (!this.mob.a(var3.y())) {
+         if (this.f() && this.mob.by()) {
+            while (true) {
+               if (!var3.a(Blocks.J) && var3.y() != FluidTypes.c.a(false)) {
+                  var2--;
+                  break;
+               }
 
-    @Override
-    public void a(ChunkCache chunkCache, EntityInsentient entityInsentient) {
-        super.a(chunkCache, entityInsentient);
-        this.oldWaterCost = this.mvmt.getPathfindingMalus(PathType.j);
-    }
-
-    private PathPoint aa(int n2, int n3, int n4) {
-        for (int i2 = n3 - 1; i2 >= this.mob.ao().K_(); --i2) {
-            if (n3 - i2 > this.mob.cW()) {
-                return this.z(n2, i2, n4);
+               var3 = this.b.a(var1.b(this.mob.dP(), ++var2, this.mob.dV()));
             }
-            PathType pathType = this.getCachedPathType(n2, i2, n4);
-            float f2 = this.mvmt.getPathfindingMalus(pathType);
-            if (pathType == PathType.b) continue;
-            if (f2 >= 0.0f) {
-                return this.a(n2, i2, n4, pathType, f2);
+         } else if (this.mob.aV()) {
+            var2 = MathHelper.c(this.mob.dR() + 0.5);
+         } else {
+            var1.b(this.mob.dP(), this.mob.dR() + 1.0, this.mob.dV());
+
+            while (var1.v() > this.b.a().K_()) {
+               var2 = var1.v();
+               var1.q(var1.v() - 1);
+               IBlockData var4 = this.b.a(var1);
+               if (!var4.l() && !var4.a(PathMode.a)) {
+                  break;
+               }
             }
-            return this.z(n2, i2, n4);
-        }
-        return this.z(n2, n3, n4);
-    }
+         }
+      } else {
+         while (this.mob.a(var3.y())) {
+            var3 = this.b.a(var1.b(this.mob.dP(), ++var2, this.mob.dV()));
+         }
 
-    private PathPoint a(int n2, int n3, int n4, PathPoint pathPoint) {
-        --n3;
-        while (n3 > this.mob.ao().K_()) {
-            PathType pathType = this.getCachedPathType(n2, n3, n4);
-            if (pathType != PathType.j) {
-                return pathPoint;
+         var2--;
+      }
+
+      BlockPosition var6 = this.mob.dK();
+      if (!this.canStartAt(var1.d(var6.u(), var2, var6.w()))) {
+         AxisAlignedBB var5 = this.mob.dj();
+         if (this.canStartAt(var1.b(var5.a, var2, var5.c))
+            || this.canStartAt(var1.b(var5.a, var2, var5.f))
+            || this.canStartAt(var1.b(var5.d, var2, var5.c))
+            || this.canStartAt(var1.b(var5.d, var2, var5.f))) {
+            return this.getStartNode(var1);
+         }
+      }
+
+      return this.getStartNode(new BlockPosition(var6.u(), var2, var6.w()));
+   }
+
+   protected PathPoint getStartNode(BlockPosition var1) {
+      PathPoint var2 = this.b(var1);
+      var2.l = this.getCachedPathType(var2.a, var2.b, var2.c);
+      var2.k = this.mvmt.getPathfindingMalus(var2.l);
+      return var2;
+   }
+
+   public PathDestination a(double var1, double var3, double var5) {
+      return this.b(var1, var3, var5);
+   }
+
+   private boolean a(AxisAlignedBB var1) {
+      return this.bOQ.computeIfAbsent(var1, var2 -> !this.b.a().a(this.mob, var1));
+   }
+
+   protected boolean isAmphibious() {
+      return false;
+   }
+
+   protected boolean isDiagonalValid(PathPoint var1) {
+      return var1 != null && !var1.i && var1.l != PathType.d ? var1.k >= 0.0F : false;
+   }
+
+   protected boolean isDiagonalValid(PathPoint var1, PathPoint var2, PathPoint var3) {
+      if (var3 == null || var2 == null || var3.b > var1.b || var2.b > var1.b) {
+         return false;
+      } else if (var2.l != PathType.d && var3.l != PathType.d) {
+         boolean var4 = var3.l == PathType.h && var2.l == PathType.h && this.mob.dF() < 0.5;
+         return (var3.b < var1.b || var3.k >= 0.0F || var4) && (var2.b < var1.b || var2.k >= 0.0F || var4);
+      } else {
+         return false;
+      }
+   }
+
+   protected boolean isNeighborValid(PathPoint var1, PathPoint var2) {
+      return var1 != null && !var1.i && (var1.k >= 0.0F || var2.k < 0.0F);
+   }
+
+   @Override
+   public void prepare(ChunkCache var1, EntityLiving var2) {
+      super.prepare(var1, var2);
+      this.oldWaterCost = this.mvmt.getPathfindingMalus(PathType.j);
+   }
+
+   @Override
+   public void a(ChunkCache var1, EntityInsentient var2) {
+      super.a(var1, var2);
+      this.oldWaterCost = this.mvmt.getPathfindingMalus(PathType.j);
+   }
+
+   private PathPoint aa(int var1, int var2, int var3) {
+      for (int var4 = var2 - 1; var4 >= this.mob.ao().K_(); var4--) {
+         if (var2 - var4 > this.mob.cW()) {
+            return this.z(var1, var4, var3);
+         }
+
+         PathType var5 = this.getCachedPathType(var1, var4, var3);
+         float var6 = this.mvmt.getPathfindingMalus(var5);
+         if (var5 != PathType.b) {
+            if (var6 >= 0.0F) {
+               return this.a(var1, var4, var3, var5, var6);
             }
-            pathPoint = this.a(n2, n3, n4, pathType, this.mvmt.getPathfindingMalus(pathType));
-            --n3;
-        }
-        return pathPoint;
-    }
 
-    private PathPoint a(int n2, int n3, int n4, int n5, double d2, EnumDirection enumDirection, PathType pathType, BlockPosition.MutableBlockPosition mutableBlockPosition) {
-        PathPoint pathPoint = this.findAcceptedNode(n2, n3 + 1, n4, n5 - 1, d2, enumDirection, pathType);
-        if (pathPoint == null) {
-            return null;
-        }
-        if (this.mob.dF() >= 1.0f || pathPoint.l != PathType.b && pathPoint.l != PathType.c) {
-            return pathPoint;
-        }
-        double d3 = (double)(n2 - enumDirection.j()) + 0.5;
-        double d4 = (double)(n4 - enumDirection.l()) + 0.5;
-        double d5 = (double)this.mob.dF() / 2.0;
-        AxisAlignedBB axisAlignedBB = new AxisAlignedBB(d3 - d5, this.getFloorLevel((BlockPosition)mutableBlockPosition.b(d3, (double)(n3 + 1), d4)) + 0.001, d4 - d5, d3 + d5, (double)this.mob.dG() + this.getFloorLevel((BlockPosition)mutableBlockPosition.b((double)pathPoint.a, (double)pathPoint.b, (double)pathPoint.c)) - 0.002, d4 + d5);
-        return this.a(axisAlignedBB) ? null : pathPoint;
-    }
+            return this.z(var1, var4, var3);
+         }
+      }
 
-    public static PathType checkNeighbourBlocks(PathfindingContext pathfindingContext, int n2, int n3, int n4, PathType pathType) {
-        for (int i2 = -1; i2 <= 1; ++i2) {
-            for (int i3 = -1; i3 <= 1; ++i3) {
-                for (int i4 = -1; i4 <= 1; ++i4) {
-                    if (i2 == 0 && i4 == 0) continue;
-                    PathType pathType2 = pathfindingContext.a(n2 + i2, n3 + i3, n4 + i4);
-                    if (pathType2 == PathType.q) {
-                        return PathType.p;
-                    }
-                    if (pathType2 == PathType.o || pathType2 == PathType.i) {
-                        return PathType.n;
-                    }
-                    if (pathType2 == PathType.j) {
-                        return PathType.k;
-                    }
-                    if (pathType2 != PathType.y) continue;
-                    return PathType.y;
-                }
+      return this.z(var1, var2, var3);
+   }
+
+   private PathPoint a(int var1, int var2, int var3, PathPoint var4) {
+      var2--;
+
+      while (var2 > this.mob.ao().K_()) {
+         PathType var5 = this.getCachedPathType(var1, var2, var3);
+         if (var5 != PathType.j) {
+            return var4;
+         }
+
+         var4 = this.a(var1, var2, var3, var5, this.mvmt.getPathfindingMalus(var5));
+         var2--;
+      }
+
+      return var4;
+   }
+
+   private PathPoint a(int var1, int var2, int var3, int var4, double var5, EnumDirection var7, PathType var8, MutableBlockPosition var9) {
+      PathPoint var10 = this.findAcceptedNode(var1, var2 + 1, var3, var4 - 1, var5, var7, var8);
+      if (var10 == null) {
+         return null;
+      } else if (!(this.mob.dF() >= 1.0F) && (var10.l == PathType.b || var10.l == PathType.c)) {
+         double var11 = var1 - var7.j() + 0.5;
+         double var13 = var3 - var7.l() + 0.5;
+         double var15 = this.mob.dF() / 2.0;
+         AxisAlignedBB var17 = new AxisAlignedBB(
+            var11 - var15,
+            this.getFloorLevel(var9.b(var11, var2 + 1, var13)) + 0.001,
+            var13 - var15,
+            var11 + var15,
+            this.mob.dG() + this.getFloorLevel(var9.b(var10.a, var10.b, var10.c)) - 0.002,
+            var13 + var15
+         );
+         return this.a(var17) ? null : var10;
+      } else {
+         return var10;
+      }
+   }
+
+   public static PathType checkNeighbourBlocks(PathfindingContext var0, int var1, int var2, int var3, PathType var4) {
+      for (int var5 = -1; var5 <= 1; var5++) {
+         for (int var6 = -1; var6 <= 1; var6++) {
+            for (int var7 = -1; var7 <= 1; var7++) {
+               if (var5 != 0 || var7 != 0) {
+                  PathType var8 = var0.a(var1 + var5, var2 + var6, var3 + var7);
+                  if (var8 == PathType.q) {
+                     return PathType.p;
+                  }
+
+                  if (var8 == PathType.o || var8 == PathType.i) {
+                     return PathType.n;
+                  }
+
+                  if (var8 == PathType.j) {
+                     return PathType.k;
+                  }
+
+                  if (var8 == PathType.y) {
+                     return PathType.y;
+                  }
+               }
             }
-        }
-        return pathType;
-    }
+         }
+      }
 
-    private static boolean a(PathType pathType) {
-        return pathType == PathType.h || pathType == PathType.s || pathType == PathType.t;
-    }
+      return var4;
+   }
 
-    public static double getFloorLevel(IBlockAccess iBlockAccess, BlockPosition blockPosition) {
-        BlockPosition blockPosition2 = blockPosition.e();
-        VoxelShape voxelShape = iBlockAccess.a_(blockPosition2).g(iBlockAccess, blockPosition2);
-        return (double)blockPosition2.v() + (voxelShape.c() ? 0.0 : voxelShape.c(EnumDirection.EnumAxis.b));
-    }
+   private static boolean a(PathType var0) {
+      return var0 == PathType.h || var0 == PathType.s || var0 == PathType.t;
+   }
 
-    public static PathType getPathTypeStatic(PathfindingContext pathfindingContext, BlockPosition.MutableBlockPosition mutableBlockPosition) {
-        int n2;
-        int n3;
-        int n4 = mutableBlockPosition.u();
-        PathType pathType = pathfindingContext.a(n4, n3 = mutableBlockPosition.v(), n2 = mutableBlockPosition.w());
-        if (pathType == PathType.b && n3 >= pathfindingContext.a().K_() + 1) {
-            return switch (pathfindingContext.a(n4, n3 - 1, n2)) {
-                case PathType.b, PathType.j, PathType.i, PathType.c -> PathType.b;
-                case PathType.o -> PathType.o;
-                case PathType.q -> PathType.q;
-                case PathType.w -> PathType.w;
-                case PathType.f -> PathType.g;
-                case PathType.y -> PathType.y;
-                case PathType.e -> PathType.z;
-                default -> lK.checkNeighbourBlocks(pathfindingContext, n4, n3, n2, PathType.c);
-            };
-        }
-        return pathType;
-    }
+   public static double getFloorLevel(IBlockAccess var0, BlockPosition var1) {
+      BlockPosition var2 = var1.e();
+      VoxelShape var3 = var0.a_(var2).g(var0, var2);
+      return var2.v() + (var3.c() ? 0.0 : var3.c(EnumAxis.b));
+   }
+
+   public static PathType getPathTypeStatic(PathfindingContext var0, MutableBlockPosition var1) {
+      int var2 = var1.u();
+      int var3 = var1.v();
+      int var4 = var1.w();
+      PathType var5 = var0.a(var2, var3, var4);
+      if (var5 == PathType.b && var3 >= var0.a().K_() + 1) {
+         return switch (var0.a(var2, var3 - 1, var4)) {
+            case b, j, i, c -> PathType.b;
+            case o -> PathType.o;
+            case q -> PathType.q;
+            case w -> PathType.w;
+            case f -> PathType.g;
+            case y -> PathType.y;
+            case e -> PathType.z;
+            default -> checkNeighbourBlocks(var0, var2, var3, var4, PathType.c);
+         };
+      } else {
+         return var5;
+      }
+   }
 }
-

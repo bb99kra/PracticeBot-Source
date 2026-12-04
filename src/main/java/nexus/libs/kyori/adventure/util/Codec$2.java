@@ -1,36 +1,22 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.NotNull
- */
 package nexus.libs.kyori.adventure.util;
 
-import nexus.libs.kyori.adventure.util.Codec;
-import nexus.libs.kyori.adventure.util.Codec$Decoder;
-import nexus.libs.kyori.adventure.util.Codec$Encoder;
 import org.jetbrains.annotations.NotNull;
 
-class Codec$2
-implements Codec<D, E, DX, EX> {
-    final /* synthetic */ Codec$Decoder val$decoder;
-    final /* synthetic */ Codec$Encoder val$encoder;
+class Codec$2 implements Codec<D, E, DX, EX> {
+   Codec$2(Codec$Decoder var1, Codec$Encoder var2) {
+      this.val$decoder = var1;
+      this.val$encoder = var2;
+   }
 
-    Codec$2() {
-        this.val$decoder = var1_1;
-        this.val$encoder = var2_2;
-    }
+   @NotNull
+   @Override
+   public D decode(@NotNull E var1) throws DX {
+      return (D)this.val$decoder.decode(var1);
+   }
 
-    @Override
-    @NotNull
-    public D decode(@NotNull E e2) {
-        return this.val$decoder.decode(e2);
-    }
-
-    @Override
-    @NotNull
-    public E encode(@NotNull D d2) {
-        return this.val$encoder.encode(d2);
-    }
+   @NotNull
+   @Override
+   public E encode(@NotNull D var1) throws EX {
+      return (E)this.val$encoder.encode(var1);
+   }
 }
-

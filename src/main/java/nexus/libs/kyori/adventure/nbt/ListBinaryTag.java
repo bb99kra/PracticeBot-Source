@@ -1,13 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.ApiStatus$NonExtendable
- *  org.jetbrains.annotations.ApiStatus$ScheduledForRemoval
- *  org.jetbrains.annotations.Contract
- *  org.jetbrains.annotations.NotNull
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.kyori.adventure.nbt;
 
 import java.util.ArrayList;
@@ -15,320 +5,273 @@ import java.util.List;
 import java.util.function.Consumer;
 import java.util.stream.Collector;
 import java.util.stream.Stream;
-import nexus.libs.kyori.adventure.nbt.BinaryTag;
-import nexus.libs.kyori.adventure.nbt.BinaryTagType;
-import nexus.libs.kyori.adventure.nbt.BinaryTagTypes;
-import nexus.libs.kyori.adventure.nbt.ByteArrayBinaryTag;
-import nexus.libs.kyori.adventure.nbt.CompoundBinaryTag;
-import nexus.libs.kyori.adventure.nbt.IntArrayBinaryTag;
-import nexus.libs.kyori.adventure.nbt.ListBinaryTag$Builder;
-import nexus.libs.kyori.adventure.nbt.ListBinaryTagImpl;
-import nexus.libs.kyori.adventure.nbt.ListTagBuilder;
-import nexus.libs.kyori.adventure.nbt.ListTagSetter;
-import nexus.libs.kyori.adventure.nbt.LongArrayBinaryTag;
-import nexus.libs.kyori.adventure.nbt.NumberBinaryTag;
-import nexus.libs.kyori.adventure.nbt.StringBinaryTag;
-import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import org.jetbrains.annotations.ApiStatus.NonExtendable;
+import org.jetbrains.annotations.ApiStatus.ScheduledForRemoval;
 
-@ApiStatus.NonExtendable
-public interface ListBinaryTag
-extends Iterable<BinaryTag>,
-BinaryTag,
-ListTagSetter<ListBinaryTag, BinaryTag> {
-    @NotNull
-    public static ListBinaryTag empty() {
-        return ListBinaryTagImpl.EMPTY;
-    }
+@NonExtendable
+public interface ListBinaryTag extends Iterable<BinaryTag>, BinaryTag, ListTagSetter<ListBinaryTag, BinaryTag> {
+   @NotNull
+   static ListBinaryTag empty() {
+      return ListBinaryTagImpl.EMPTY;
+   }
 
-    @NotNull
-    public static ListBinaryTag from(@NotNull Iterable<? extends BinaryTag> iterable) {
-        return ((ListBinaryTag$Builder)ListBinaryTag.builder().add(iterable)).build();
-    }
+   @NotNull
+   static ListBinaryTag from(@NotNull Iterable<? extends BinaryTag> var0) {
+      return builder().add(var0).build();
+   }
 
-    @NotNull
-    public static ListBinaryTag$Builder<BinaryTag> builder() {
-        return new ListTagBuilder<BinaryTag>(false);
-    }
+   @NotNull
+   static ListBinaryTag$Builder<BinaryTag> builder() {
+      return new ListTagBuilder<>(false);
+   }
 
-    @NotNull
-    public static ListBinaryTag$Builder<BinaryTag> builder(int n2) {
-        return new ListTagBuilder<BinaryTag>(false, n2);
-    }
+   @NotNull
+   static ListBinaryTag$Builder<BinaryTag> builder(int var0) {
+      return new ListTagBuilder<>(false, var0);
+   }
 
-    @NotNull
-    public static ListBinaryTag$Builder<BinaryTag> heterogeneousListBinaryTag() {
-        return new ListTagBuilder<BinaryTag>(true);
-    }
+   @NotNull
+   static ListBinaryTag$Builder<BinaryTag> heterogeneousListBinaryTag() {
+      return new ListTagBuilder<>(true);
+   }
 
-    @NotNull
-    public static ListBinaryTag$Builder<BinaryTag> heterogeneousListBinaryTag(int n2) {
-        return new ListTagBuilder<BinaryTag>(true, n2);
-    }
+   @NotNull
+   static ListBinaryTag$Builder<BinaryTag> heterogeneousListBinaryTag(int var0) {
+      return new ListTagBuilder<>(true, var0);
+   }
 
-    @NotNull
-    public static <T extends BinaryTag> ListBinaryTag$Builder<T> builder(@NotNull BinaryTagType<T> binaryTagType) {
-        if (binaryTagType == BinaryTagTypes.END) {
-            throw new IllegalArgumentException("Cannot create a list of " + BinaryTagTypes.END);
-        }
-        return new ListTagBuilder(false, binaryTagType);
-    }
+   @NotNull
+   static <T extends BinaryTag> ListBinaryTag$Builder<T> builder(@NotNull BinaryTagType<T> var0) {
+      if (var0 == BinaryTagTypes.END) {
+         throw new IllegalArgumentException("Cannot create a list of " + BinaryTagTypes.END);
+      } else {
+         return new ListTagBuilder<>(false, var0);
+      }
+   }
 
-    @NotNull
-    public static <T extends BinaryTag> ListBinaryTag$Builder<T> builder(@NotNull BinaryTagType<T> binaryTagType, int n2) {
-        if (binaryTagType == BinaryTagTypes.END) {
-            throw new IllegalArgumentException("Cannot create a list of " + BinaryTagTypes.END);
-        }
-        return new ListTagBuilder(false, binaryTagType, n2);
-    }
+   @NotNull
+   static <T extends BinaryTag> ListBinaryTag$Builder<T> builder(@NotNull BinaryTagType<T> var0, int var1) {
+      if (var0 == BinaryTagTypes.END) {
+         throw new IllegalArgumentException("Cannot create a list of " + BinaryTagTypes.END);
+      } else {
+         return new ListTagBuilder<>(false, var0, var1);
+      }
+   }
 
-    @NotNull
-    public static ListBinaryTag listBinaryTag(@NotNull BinaryTagType<? extends BinaryTag> binaryTagType, @NotNull List<BinaryTag> list) {
-        if (list.isEmpty()) {
-            return ListBinaryTag.empty();
-        }
-        if (binaryTagType == BinaryTagTypes.END) {
-            throw new IllegalArgumentException("Cannot create a list of " + BinaryTagTypes.END);
-        }
-        ListBinaryTagImpl.validateTagType(list, binaryTagType == BinaryTagTypes.LIST_WILDCARD);
-        return new ListBinaryTagImpl(binaryTagType, binaryTagType == BinaryTagTypes.LIST_WILDCARD, new ArrayList<BinaryTag>(list));
-    }
+   @NotNull
+   static ListBinaryTag listBinaryTag(@NotNull BinaryTagType<? extends BinaryTag> var0, @NotNull List<BinaryTag> var1) {
+      if (var1.isEmpty()) {
+         return empty();
+      } else if (var0 == BinaryTagTypes.END) {
+         throw new IllegalArgumentException("Cannot create a list of " + BinaryTagTypes.END);
+      } else {
+         ListBinaryTagImpl.validateTagType(var1, var0 == BinaryTagTypes.LIST_WILDCARD);
+         return new ListBinaryTagImpl(var0, var0 == BinaryTagTypes.LIST_WILDCARD, new ArrayList<>(var1));
+      }
+   }
 
-    @Deprecated
-    @ApiStatus.ScheduledForRemoval(inVersion="5.0.0")
-    @NotNull
-    public static ListBinaryTag of(@NotNull BinaryTagType<? extends BinaryTag> binaryTagType, @NotNull List<BinaryTag> list) {
-        return ListBinaryTag.listBinaryTag(binaryTagType, list);
-    }
+   @Deprecated
+   @ScheduledForRemoval(
+      inVersion = "5.0.0"
+   )
+   @NotNull
+   static ListBinaryTag of(@NotNull BinaryTagType<? extends BinaryTag> var0, @NotNull List<BinaryTag> var1) {
+      return listBinaryTag(var0, var1);
+   }
 
-    @NotNull
-    public static Collector<BinaryTag, ?, ListBinaryTag> toListTag() {
-        return ListBinaryTag.toListTag(null);
-    }
+   @NotNull
+   static Collector<BinaryTag, ?, ListBinaryTag> toListTag() {
+      return toListTag(null);
+   }
 
-    @NotNull
-    public static Collector<BinaryTag, ?, ListBinaryTag> toListTag(@Nullable ListBinaryTag listBinaryTag) {
-        return Collector.of(listBinaryTag == null ? ListBinaryTag::builder : () -> (ListBinaryTag$Builder)ListBinaryTag.builder().add(listBinaryTag), ListTagSetter::add, (listBinaryTag$Builder, listBinaryTag$Builder2) -> (ListBinaryTag$Builder)listBinaryTag$Builder.add(listBinaryTag$Builder2.build()), ListBinaryTag$Builder::build, new Collector.Characteristics[0]);
-    }
+   @NotNull
+   static Collector<BinaryTag, ?, ListBinaryTag> toListTag(@Nullable ListBinaryTag var0) {
+      return Collector.of(
+         var0 == null ? ListBinaryTag::builder : () -> builder().add(var0),
+         ListTagSetter::add,
+         (var0x, var1) -> var0x.add(var1.build()),
+         ListBinaryTag$Builder::build
+      );
+   }
 
-    @NotNull
-    default public BinaryTagType<ListBinaryTag> type() {
-        return BinaryTagTypes.LIST;
-    }
+   @NotNull
+   @Override
+   default BinaryTagType<ListBinaryTag> type() {
+      return BinaryTagTypes.LIST;
+   }
 
-    @Deprecated
-    @NotNull
-    default public BinaryTagType<? extends BinaryTag> listType() {
-        return this.elementType();
-    }
+   @Deprecated
+   @NotNull
+   default BinaryTagType<? extends BinaryTag> listType() {
+      return this.elementType();
+   }
 
-    @NotNull
-    public BinaryTagType<? extends BinaryTag> elementType();
+   @NotNull
+   BinaryTagType<? extends BinaryTag> elementType();
 
-    public int size();
+   int size();
 
-    public boolean isEmpty();
+   boolean isEmpty();
 
-    @NotNull
-    public BinaryTag get(int var1);
+   @NotNull
+   BinaryTag get(int var1);
 
-    @NotNull
-    public ListBinaryTag set(int var1, @NotNull BinaryTag var2, @Nullable Consumer<? super BinaryTag> var3);
+   @NotNull
+   ListBinaryTag set(int var1, @NotNull BinaryTag var2, @Nullable Consumer<? super BinaryTag> var3);
 
-    @NotNull
-    public ListBinaryTag remove(int var1, @Nullable Consumer<? super BinaryTag> var2);
+   @NotNull
+   ListBinaryTag remove(int var1, @Nullable Consumer<? super BinaryTag> var2);
 
-    default public byte getByte(int n2) {
-        return this.getByte(n2, (byte)0);
-    }
+   default byte getByte(int var1) {
+      return this.getByte(var1, (byte)0);
+   }
 
-    default public byte getByte(int n2, byte by2) {
-        BinaryTag binaryTag = this.get(n2);
-        if (binaryTag.type().numeric()) {
-            return ((NumberBinaryTag)binaryTag).byteValue();
-        }
-        return by2;
-    }
+   default byte getByte(int var1, byte var2) {
+      BinaryTag var3 = this.get(var1);
+      return var3.type().numeric() ? ((NumberBinaryTag)var3).byteValue() : var2;
+   }
 
-    default public short getShort(int n2) {
-        return this.getShort(n2, (short)0);
-    }
+   default short getShort(int var1) {
+      return this.getShort(var1, (short)0);
+   }
 
-    default public short getShort(int n2, short s2) {
-        BinaryTag binaryTag = this.get(n2);
-        if (binaryTag.type().numeric()) {
-            return ((NumberBinaryTag)binaryTag).shortValue();
-        }
-        return s2;
-    }
+   default short getShort(int var1, short var2) {
+      BinaryTag var3 = this.get(var1);
+      return var3.type().numeric() ? ((NumberBinaryTag)var3).shortValue() : var2;
+   }
 
-    default public int getInt(int n2) {
-        return this.getInt(n2, 0);
-    }
+   default int getInt(int var1) {
+      return this.getInt(var1, 0);
+   }
 
-    default public int getInt(int n2, int n3) {
-        BinaryTag binaryTag = this.get(n2);
-        if (binaryTag.type().numeric()) {
-            return ((NumberBinaryTag)binaryTag).intValue();
-        }
-        return n3;
-    }
+   default int getInt(int var1, int var2) {
+      BinaryTag var3 = this.get(var1);
+      return var3.type().numeric() ? ((NumberBinaryTag)var3).intValue() : var2;
+   }
 
-    default public long getLong(int n2) {
-        return this.getLong(n2, 0L);
-    }
+   default long getLong(int var1) {
+      return this.getLong(var1, 0L);
+   }
 
-    default public long getLong(int n2, long l2) {
-        BinaryTag binaryTag = this.get(n2);
-        if (binaryTag.type().numeric()) {
-            return ((NumberBinaryTag)binaryTag).longValue();
-        }
-        return l2;
-    }
+   default long getLong(int var1, long var2) {
+      BinaryTag var4 = this.get(var1);
+      return var4.type().numeric() ? ((NumberBinaryTag)var4).longValue() : var2;
+   }
 
-    default public float getFloat(int n2) {
-        return this.getFloat(n2, 0.0f);
-    }
+   default float getFloat(int var1) {
+      return this.getFloat(var1, 0.0F);
+   }
 
-    default public float getFloat(int n2, float f2) {
-        BinaryTag binaryTag = this.get(n2);
-        if (binaryTag.type().numeric()) {
-            return ((NumberBinaryTag)binaryTag).floatValue();
-        }
-        return f2;
-    }
+   default float getFloat(int var1, float var2) {
+      BinaryTag var3 = this.get(var1);
+      return var3.type().numeric() ? ((NumberBinaryTag)var3).floatValue() : var2;
+   }
 
-    default public double getDouble(int n2) {
-        return this.getDouble(n2, 0.0);
-    }
+   default double getDouble(int var1) {
+      return this.getDouble(var1, 0.0);
+   }
 
-    default public double getDouble(int n2, double d2) {
-        BinaryTag binaryTag = this.get(n2);
-        if (binaryTag.type().numeric()) {
-            return ((NumberBinaryTag)binaryTag).doubleValue();
-        }
-        return d2;
-    }
+   default double getDouble(int var1, double var2) {
+      BinaryTag var4 = this.get(var1);
+      return var4.type().numeric() ? ((NumberBinaryTag)var4).doubleValue() : var2;
+   }
 
-    default public byte[] getByteArray(int n2) {
-        BinaryTag binaryTag = this.get(n2);
-        if (binaryTag.type() == BinaryTagTypes.BYTE_ARRAY) {
-            return ((ByteArrayBinaryTag)binaryTag).value();
-        }
-        return new byte[0];
-    }
+   default byte[] getByteArray(int var1) {
+      BinaryTag var2 = this.get(var1);
+      return var2.type() == BinaryTagTypes.BYTE_ARRAY ? ((ByteArrayBinaryTag)var2).value() : new byte[0];
+   }
 
-    @Contract(value="_, !null -> !null")
-    default public byte[] getByteArray(int n2, byte[] byArray) {
-        BinaryTag binaryTag = this.get(n2);
-        if (binaryTag.type() == BinaryTagTypes.BYTE_ARRAY) {
-            return ((ByteArrayBinaryTag)binaryTag).value();
-        }
-        return byArray;
-    }
+   @Contract("_, !null -> !null")
+   default byte[] getByteArray(int var1, byte[] var2) {
+      BinaryTag var3 = this.get(var1);
+      return var3.type() == BinaryTagTypes.BYTE_ARRAY ? ((ByteArrayBinaryTag)var3).value() : var2;
+   }
 
-    @NotNull
-    default public String getString(int n2) {
-        return this.getString(n2, "");
-    }
+   @NotNull
+   default String getString(int var1) {
+      return this.getString(var1, "");
+   }
 
-    @Contract(value="_, !null -> !null")
-    @Nullable
-    default public String getString(int n2, @Nullable String string) {
-        BinaryTag binaryTag = this.get(n2);
-        if (binaryTag.type() == BinaryTagTypes.STRING) {
-            return ((StringBinaryTag)binaryTag).value();
-        }
-        return string;
-    }
+   @Contract("_, !null -> !null")
+   @Nullable
+   default String getString(int var1, @Nullable String var2) {
+      BinaryTag var3 = this.get(var1);
+      return var3.type() == BinaryTagTypes.STRING ? ((StringBinaryTag)var3).value() : var2;
+   }
 
-    @NotNull
-    default public ListBinaryTag getList(int n2) {
-        return this.getList(n2, null, ListBinaryTag.empty());
-    }
+   @NotNull
+   default ListBinaryTag getList(int var1) {
+      return this.getList(var1, null, empty());
+   }
 
-    @NotNull
-    default public ListBinaryTag getList(int n2, @Nullable BinaryTagType<?> binaryTagType) {
-        return this.getList(n2, binaryTagType, ListBinaryTag.empty());
-    }
+   @NotNull
+   default ListBinaryTag getList(int var1, @Nullable BinaryTagType<?> var2) {
+      return this.getList(var1, var2, empty());
+   }
 
-    @Contract(value="_, !null -> !null")
-    @Nullable
-    default public ListBinaryTag getList(int n2, @Nullable ListBinaryTag listBinaryTag) {
-        return this.getList(n2, null, listBinaryTag);
-    }
+   @Contract("_, !null -> !null")
+   @Nullable
+   default ListBinaryTag getList(int var1, @Nullable ListBinaryTag var2) {
+      return this.getList(var1, null, var2);
+   }
 
-    @Contract(value="_, _, !null -> !null")
-    @Nullable
-    default public ListBinaryTag getList(int n2, @Nullable BinaryTagType<?> binaryTagType, @Nullable ListBinaryTag listBinaryTag) {
-        BinaryTag binaryTag = this.get(n2);
-        if (binaryTag.type() == BinaryTagTypes.LIST) {
-            ListBinaryTag listBinaryTag2 = (ListBinaryTag)binaryTag;
-            if (binaryTagType == null || listBinaryTag2.elementType() == binaryTagType) {
-                return listBinaryTag2;
-            }
-        }
-        return listBinaryTag;
-    }
+   @Contract("_, _, !null -> !null")
+   @Nullable
+   default ListBinaryTag getList(int var1, @Nullable BinaryTagType<?> var2, @Nullable ListBinaryTag var3) {
+      BinaryTag var4 = this.get(var1);
+      if (var4.type() == BinaryTagTypes.LIST) {
+         ListBinaryTag var5 = (ListBinaryTag)var4;
+         if (var2 == null || var5.elementType() == var2) {
+            return var5;
+         }
+      }
 
-    @NotNull
-    default public CompoundBinaryTag getCompound(int n2) {
-        return this.getCompound(n2, CompoundBinaryTag.empty());
-    }
+      return var3;
+   }
 
-    @Contract(value="_, !null -> !null")
-    @Nullable
-    default public CompoundBinaryTag getCompound(int n2, @Nullable CompoundBinaryTag compoundBinaryTag) {
-        BinaryTag binaryTag = this.get(n2);
-        if (binaryTag.type() == BinaryTagTypes.COMPOUND) {
-            return (CompoundBinaryTag)binaryTag;
-        }
-        return compoundBinaryTag;
-    }
+   @NotNull
+   default CompoundBinaryTag getCompound(int var1) {
+      return this.getCompound(var1, CompoundBinaryTag.empty());
+   }
 
-    default public int[] getIntArray(int n2) {
-        BinaryTag binaryTag = this.get(n2);
-        if (binaryTag.type() == BinaryTagTypes.INT_ARRAY) {
-            return ((IntArrayBinaryTag)binaryTag).value();
-        }
-        return new int[0];
-    }
+   @Contract("_, !null -> !null")
+   @Nullable
+   default CompoundBinaryTag getCompound(int var1, @Nullable CompoundBinaryTag var2) {
+      BinaryTag var3 = this.get(var1);
+      return var3.type() == BinaryTagTypes.COMPOUND ? (CompoundBinaryTag)var3 : var2;
+   }
 
-    @Contract(value="_, !null -> !null")
-    default public int[] getIntArray(int n2, int[] nArray) {
-        BinaryTag binaryTag = this.get(n2);
-        if (binaryTag.type() == BinaryTagTypes.INT_ARRAY) {
-            return ((IntArrayBinaryTag)binaryTag).value();
-        }
-        return nArray;
-    }
+   default int[] getIntArray(int var1) {
+      BinaryTag var2 = this.get(var1);
+      return var2.type() == BinaryTagTypes.INT_ARRAY ? ((IntArrayBinaryTag)var2).value() : new int[0];
+   }
 
-    default public long[] getLongArray(int n2) {
-        BinaryTag binaryTag = this.get(n2);
-        if (binaryTag.type() == BinaryTagTypes.LONG_ARRAY) {
-            return ((LongArrayBinaryTag)binaryTag).value();
-        }
-        return new long[0];
-    }
+   @Contract("_, !null -> !null")
+   default int[] getIntArray(int var1, int[] var2) {
+      BinaryTag var3 = this.get(var1);
+      return var3.type() == BinaryTagTypes.INT_ARRAY ? ((IntArrayBinaryTag)var3).value() : var2;
+   }
 
-    @Contract(value="_, !null -> !null")
-    default public long[] getLongArray(int n2, long[] lArray) {
-        BinaryTag binaryTag = this.get(n2);
-        if (binaryTag.type() == BinaryTagTypes.LONG_ARRAY) {
-            return ((LongArrayBinaryTag)binaryTag).value();
-        }
-        return lArray;
-    }
+   default long[] getLongArray(int var1) {
+      BinaryTag var2 = this.get(var1);
+      return var2.type() == BinaryTagTypes.LONG_ARRAY ? ((LongArrayBinaryTag)var2).value() : new long[0];
+   }
 
-    @NotNull
-    public Stream<BinaryTag> stream();
+   @Contract("_, !null -> !null")
+   default long[] getLongArray(int var1, long[] var2) {
+      BinaryTag var3 = this.get(var1);
+      return var3.type() == BinaryTagTypes.LONG_ARRAY ? ((LongArrayBinaryTag)var3).value() : var2;
+   }
 
-    @NotNull
-    public ListBinaryTag unwrapHeterogeneity();
+   @NotNull
+   Stream<BinaryTag> stream();
 
-    @NotNull
-    public ListBinaryTag wrapHeterogeneity();
+   @NotNull
+   ListBinaryTag unwrapHeterogeneity();
+
+   @NotNull
+   ListBinaryTag wrapHeterogeneity();
 }
-

@@ -1,47 +1,35 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
 
-import com.sheldera.practicebot.x.E;
-import com.sheldera.practicebot.x.dB;
-import com.sheldera.practicebot.x.dr;
-import com.sheldera.practicebot.x.dv;
+class dC<T> {
+   private final dv<T>[] mX;
+   private int size;
 
-class dC {
-    private final dv<T>[] mX = E.a(dv.class, 64);
-    private int size = 0;
-    final /* synthetic */ dB mY;
+   dC(dB var1) {
+      this.mY = var1;
+      this.size = 0;
+      this.mX = (dv<T>[])E.a(dv.class, 64);
+   }
 
-    dC(dB dB2) {
-        this.mY = dB2;
-    }
+   public boolean isEmpty() {
+      return this.size == 0;
+   }
 
-    public boolean isEmpty() {
-        return this.size == 0;
-    }
+   public dv<T> a(dr var1) {
+      dv var2 = this.mX[this.size++];
+      if (var2 == null) {
+         var2 = new dv();
+         this.mX[this.size - 1] = var2;
+      }
 
-    public dv<T> a(dr dr2) {
-        dv dv2;
-        if ((dv2 = this.mX[this.size++]) == null) {
-            dv2 = new dv();
-            this.mX[this.size - 1] = dv2;
-        }
-        dv2.a(dr2, dB.a(this.mY));
-        return dv2;
-    }
+      var2.a(var1, dB.a(this.mY));
+      return var2;
+   }
 
-    public dv<T> eA() {
-        return this.mX[this.size - 1];
-    }
+   public dv<T> eA() {
+      return this.mX[this.size - 1];
+   }
 
-    public dv<T> eB() {
-        return this.mX[--this.size];
-    }
-
-    static /* synthetic */ int a(dC dC2, int n2) {
-        dC2.size = n2;
-        return dC2.size;
-    }
+   public dv<T> eB() {
+      return this.mX[--this.size];
+   }
 }
-

@@ -1,68 +1,65 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
 
 import java.io.BufferedReader;
 import java.io.IOException;
 
 public class o0 {
-    private final BufferedReader cZ;
-    private String da = null;
-    private int db = 0;
+   private final BufferedReader cZ;
+   private String da = null;
+   private int db = 0;
 
-    public o0(BufferedReader bufferedReader) {
-        this.cZ = bufferedReader;
-        try {
-            this.da = bufferedReader.readLine();
-        }
-        catch (IOException iOException) {
-            throw new RuntimeException(iOException);
-        }
-    }
+   public o0(BufferedReader var1) {
+      this.cZ = var1;
 
-    public String H() {
-        try {
-            String string = this.da.substring(this.db);
-            this.da = this.cZ.readLine();
-            if (this.da != null) {
-                this.da = this.da.trim();
-            }
-            this.db = 0;
-            return string;
-        }
-        catch (IOException iOException) {
-            throw new RuntimeException(iOException);
-        }
-    }
+      try {
+         this.da = var1.readLine();
+      } catch (IOException var3) {
+         throw new RuntimeException(var3);
+      }
+   }
 
-    public void close() {
-        try {
-            this.cZ.close();
-        }
-        catch (IOException iOException) {
-            throw new RuntimeException(iOException);
-        }
-    }
+   public String H() {
+      try {
+         String var1 = this.da.substring(this.db);
+         this.da = this.cZ.readLine();
+         if (this.da != null) {
+            this.da = this.da.trim();
+         }
 
-    public boolean hasNext() {
-        return this.da != null;
-    }
+         this.db = 0;
+         return var1;
+      } catch (IOException var2) {
+         throw new RuntimeException(var2);
+      }
+   }
 
-    public String I() {
-        String string;
-        int n2;
-        while ((n2 = this.da.indexOf(32, this.db)) == this.db) {
-            ++this.db;
-        }
-        if (n2 < 0) {
-            string = this.da.substring(this.db);
-            this.H();
-        } else {
-            string = this.da.substring(this.db, n2);
-            this.db = n2 + 1;
-        }
-        return string;
-    }
+   public void close() {
+      try {
+         this.cZ.close();
+      } catch (IOException var2) {
+         throw new RuntimeException(var2);
+      }
+   }
+
+   public boolean hasNext() {
+      return this.da != null;
+   }
+
+   public String I() {
+      int var1;
+      while ((var1 = this.da.indexOf(32, this.db)) == this.db) {
+         this.db++;
+      }
+
+      String var2;
+      if (var1 < 0) {
+         var2 = this.da.substring(this.db);
+         this.H();
+      } else {
+         var2 = this.da.substring(this.db, var1);
+         this.db = var1 + 1;
+      }
+
+      return var2;
+   }
 }
-

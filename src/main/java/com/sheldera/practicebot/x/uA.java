@@ -1,91 +1,90 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.entity.Player
- */
 package com.sheldera.practicebot.x;
 
 import com.sheldera.practicebot.PracticeBotPlugin;
-import com.sheldera.practicebot.x.nN;
-import com.sheldera.practicebot.x.nY;
-import com.sheldera.practicebot.x.uC;
 import org.bukkit.entity.Player;
 
 public class uA {
-    private final PracticeBotPlugin dqe;
+   private final PracticeBotPlugin dqe;
 
-    public uA(PracticeBotPlugin practiceBotPlugin) {
-        this.dqe = practiceBotPlugin;
-    }
+   public uA(PracticeBotPlugin var1) {
+      this.dqe = var1;
+   }
 
-    public boolean bP(Player player) {
-        if (!this.dqe.Br()) {
-            player.sendMessage(nY.cK("npc-engine-not-ready"));
-            return false;
-        }
-        return true;
-    }
+   public boolean bP(Player var1) {
+      if (!this.dqe.Br()) {
+         var1.sendMessage(nY.cK("npc-engine-not-ready"));
+         return false;
+      } else {
+         return true;
+      }
+   }
 
-    public boolean f(Player player, nN nN2) {
-        String string = this.dqe.Bs().yK();
-        if (player.hasPermission(string)) {
-            return true;
-        }
-        return switch (nN2) {
-            default -> throw new MatchException(null, null);
-            case nN.NORMAL -> player.hasPermission("practicebot.spawn.normal");
-            case nN.CPVP -> player.hasPermission("practicebot.spawn.cpvp");
-            case nN.MACE -> player.hasPermission("practicebot.spawn.mace");
-            case nN.CART -> player.hasPermission("practicebot.spawn.cart");
-            case nN.UHC -> player.hasPermission("practicebot.spawn.uhc");
-            case nN.DUMMY -> false;
-        };
-    }
+   public boolean f(Player var1, nN var2) {
+      String var3 = this.dqe.Bs().yK();
+      if (var1.hasPermission(var3)) {
+         return true;
+      } else {
+         return switch (var2) {
+            case NORMAL -> var1.hasPermission("practicebot.spawn.normal");
+            case CPVP -> var1.hasPermission("practicebot.spawn.cpvp");
+            case MACE -> var1.hasPermission("practicebot.spawn.mace");
+            case CART -> var1.hasPermission("practicebot.spawn.cart");
+            case UHC -> var1.hasPermission("practicebot.spawn.uhc");
+            case DUMMY -> false;
+         };
+      }
+   }
 
-    public boolean bQ(Player player) {
-        String string = this.dqe.Bs().yK();
-        return player.hasPermission(string) || player.hasPermission("practicebot.spawn.normal") || player.hasPermission("practicebot.spawn.cpvp") || player.hasPermission("practicebot.spawn.mace") || player.hasPermission("practicebot.spawn.cart") || player.hasPermission("practicebot.spawn.uhc");
-    }
+   public boolean bQ(Player var1) {
+      String var2 = this.dqe.Bs().yK();
+      return var1.hasPermission(var2)
+         || var1.hasPermission("practicebot.spawn.normal")
+         || var1.hasPermission("practicebot.spawn.cpvp")
+         || var1.hasPermission("practicebot.spawn.mace")
+         || var1.hasPermission("practicebot.spawn.cart")
+         || var1.hasPermission("practicebot.spawn.uhc");
+   }
 
-    public uC g(Player player, nN nN2) {
-        if (!this.dqe.Br()) {
-            player.sendMessage(nY.cK("npc-engine-not-ready"));
-            return uC.NO_CITIZENS;
-        }
-        if (!this.f(player, nN2)) {
-            player.sendMessage(nY.cK("no-permission"));
-            return uC.NO_PERMISSION;
-        }
-        boolean bl2 = this.dqe.BE().a(player, nN2);
-        return bl2 ? uC.SUCCESS : uC.COOLDOWN;
-    }
+   public uC g(Player var1, nN var2) {
+      if (!this.dqe.Br()) {
+         var1.sendMessage(nY.cK("npc-engine-not-ready"));
+         return uC.NO_CITIZENS;
+      } else if (!this.f(var1, var2)) {
+         var1.sendMessage(nY.cK("no-permission"));
+         return uC.NO_PERMISSION;
+      } else {
+         boolean var3 = this.dqe.BE().a(var1, var2);
+         return var3 ? uC.SUCCESS : uC.COOLDOWN;
+      }
+   }
 
-    public boolean bR(Player player) {
-        if (!this.dqe.Br()) {
-            player.sendMessage(nY.cK("npc-engine-not-ready"));
-            return false;
-        }
-        if (!this.bQ(player)) {
-            player.sendMessage(nY.cK("no-permission"));
-            return false;
-        }
-        this.dqe.BH().aK(player);
-        return true;
-    }
+   public boolean bR(Player var1) {
+      if (!this.dqe.Br()) {
+         var1.sendMessage(nY.cK("npc-engine-not-ready"));
+         return false;
+      } else if (!this.bQ(var1)) {
+         var1.sendMessage(nY.cK("no-permission"));
+         return false;
+      } else {
+         this.dqe.BH().aK(var1);
+         return true;
+      }
+   }
 
-    public nN eN(String string) {
-        if (string == null) {
-            return null;
-        }
-        return switch (string.toLowerCase()) {
+   public nN eN(String var1) {
+      if (var1 == null) {
+         return null;
+      } else {
+         String var2 = var1.toLowerCase();
+
+         return switch (var2) {
             case "normal" -> nN.NORMAL;
             case "crystal" -> nN.CPVP;
             case "mace" -> nN.MACE;
             case "cart", "cartpvp", "cart_pvp" -> nN.CART;
             case "uhc", "uhcpvp", "uhc_pvp" -> nN.UHC;
             default -> null;
-        };
-    }
+         };
+      }
+   }
 }
-

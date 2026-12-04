@@ -1,75 +1,55 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
 
-import com.sheldera.practicebot.x.ak;
-import com.sheldera.practicebot.x.f0;
-import com.sheldera.practicebot.x.t;
-import com.sheldera.practicebot.x.z0;
+public class am<T> implements z0<T, ak<T>> {
+   private final z0<T, ? extends t<T>> bu;
+   protected final f0 bv;
+   private final int bw;
+   private final ak<T> bx;
 
-public class am<T>
-implements z0<T, ak<T>> {
-    private final z0<T, ? extends t<T>> bu;
-    protected final f0 bv;
-    private final int bw;
-    private final ak<T> bx;
+   protected am(z0<T, ? extends t<T>> var1, int var2, f0 var3) {
+      this.bu = var1;
+      this.bv = var3;
+      this.bw = var2;
+      this.bx = new ak<>(new double[var2], null);
+   }
 
-    protected am(z0<T, ? extends t<T>> z02, int n2, f0 f02) {
-        this.bu = z02;
-        this.bv = f02;
-        this.bw = n2;
-        this.bx = new ak<Object>(new double[n2], null);
-    }
+   @Override
+   public boolean hasNext() {
+      return this.bu.hasNext();
+   }
 
-    @Override
-    public boolean hasNext() {
-        return this.bu.hasNext();
-    }
+   @Override
+   public T next() {
+      return this.ak();
+   }
 
-    @Override
-    public T next() {
-        return this.ak();
-    }
+   public ak<T> c0() {
+      double[] var1 = new double[this.bw];
+      t var2 = this.bu.bi();
+      this.bv.a(var2.ae(), var1);
+      return new ak<>(var1, (T)var2.ag());
+   }
 
-    public ak<T> c0() {
-        double[] dArray = new double[this.bw];
-        t<T> t2 = this.bu.bi();
-        this.bv.a(t2.ae(), dArray);
-        return new ak<T>(dArray, t2.ag());
-    }
+   public ak<T> c1() {
+      t var1 = this.bu.bi();
+      this.bv.a(var1.ae(), this.bx.bc());
+      this.bx.c((T)var1.ag());
+      return this.bx;
+   }
 
-    public ak<T> c1() {
-        t<T> t2 = this.bu.bi();
-        this.bv.a(t2.ae(), this.bx.bc());
-        this.bx.c(t2.ag());
-        return this.bx;
-    }
+   public double[] d0() {
+      double[] var1 = new double[this.bw];
+      this.bv.a(this.bu.bi().ae(), var1);
+      return var1;
+   }
 
-    public double[] d0() {
-        double[] dArray = new double[this.bw];
-        this.bv.a(this.bu.bi().ae(), dArray);
-        return dArray;
-    }
+   @Override
+   public T ak() {
+      return this.bu.ak();
+   }
 
-    @Override
-    public T ak() {
-        return this.bu.ak();
-    }
-
-    @Override
-    public void remove() {
-        this.bu.remove();
-    }
-
-    @Override
-    public /* synthetic */ Object bi() {
-        return this.c1();
-    }
-
-    @Override
-    public /* synthetic */ Object bj() {
-        return this.c0();
-    }
+   @Override
+   public void remove() {
+      this.bu.remove();
+   }
 }
-

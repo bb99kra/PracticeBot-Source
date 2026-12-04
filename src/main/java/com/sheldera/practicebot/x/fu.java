@@ -1,200 +1,156 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.ChatColor
- *  org.bukkit.command.CommandSender
- *  org.bukkit.configuration.Configuration
- *  org.bukkit.configuration.file.YamlConfiguration
- */
 package com.sheldera.practicebot.x;
 
 import com.sheldera.nexusnpc.api.npc.NPC;
 import com.sheldera.nexusnpc.api.util.Messaging;
-import com.sheldera.practicebot.x.fI;
-import com.sheldera.practicebot.x.fv;
-import com.sheldera.practicebot.x.fw;
-import com.sheldera.practicebot.x.nL;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
-import java.io.Reader;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.StandardCopyOption;
-import java.nio.file.attribute.FileAttribute;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.Map.Entry;
 import org.bukkit.ChatColor;
 import org.bukkit.command.CommandSender;
-import org.bukkit.configuration.Configuration;
 import org.bukkit.configuration.file.YamlConfiguration;
 
 final class fu {
-    private static final String aiV = nL.h("mI1pJA0zOqidjYn/UAbCy78mialjjj6rtSq+EchOCh+ANCHzTn6SWOK9l2F91rr9HsX3aqsFL1ytDjA=", -633268642);
-    private static final String aiW = nL.h("j7EY0ZowE3xPc8lKFF29ZYjSxU/xD35RfLAJE398p4c=", 1217072352);
-    private static final String aiX = nL.h("W2BQBpdjenNPSz9J", 636708750);
-    private final File aiY;
-    private final fw aiZ;
-    private volatile fv aja = fv.hv();
-    private static final /* synthetic */ String ajb;
-    private static final /* synthetic */ String ajc;
-    private static final /* synthetic */ String ajd;
-    private static final /* synthetic */ String aje;
-    private static final /* synthetic */ String ajf;
-    private static final /* synthetic */ String ajg;
-    private static final /* synthetic */ String ajh;
-    private static final /* synthetic */ String aji;
-    private static final /* synthetic */ String ajj;
-    private static final /* synthetic */ String ajk;
-    private static final /* synthetic */ String ajl;
-    private static final /* synthetic */ String ajm;
-    private static final /* synthetic */ String ajn;
-    private static final /* synthetic */ String ajo;
-    private static final /* synthetic */ String ajp;
-    private static final /* synthetic */ String ajq;
+   private static final String aiV = nL.h("mI1pJA0zOqidjYn/UAbCy78mialjjj6rtSq+EchOCh+ANCHzTn6SWOK9l2F91rr9HsX3aqsFL1ytDjA=", -633268642);
+   private static final String aiW = nL.h("j7EY0ZowE3xPc8lKFF29ZYjSxU/xD35RfLAJE398p4c=", 1217072352);
+   private static final String aiX = nL.h("W2BQBpdjenNPSz9J", 636708750);
+   private final File aiY;
+   private final fw aiZ;
+   private volatile fv aja = fv.hv();
 
-    fu(fw fw2) {
-        this.aiZ = fw2;
-        this.aiY = new File(fw2.getDataFolder(), ajb);
-        this.hs();
-    }
+   fu(fw var1) {
+      this.aiZ = var1;
+      this.aiY = new File(var1.getDataFolder(), ajb);
+      this.hs();
+   }
 
-    String az(String string) {
-        String string2;
-        String string3 = string2 = string == null ? "" : string;
-        if (string2.length() > 45) {
-            string2 = string2.substring(0, 45);
-        }
-        String string4 = this.a(this.aja.ajs, Collections.singletonMap(ajc, fu.bb(string2)));
-        return ChatColor.translateAlternateColorCodes((char)'&', (String)this.ba(string4));
-    }
+   String az(String var1) {
+      String var2 = var1 == null ? "" : var1;
+      if (var2.length() > 45) {
+         var2 = var2.substring(0, 45);
+      }
 
-    String p(String string) {
-        return this.a(this.aja.ajt, Collections.singletonMap(ajc, fu.bb(string)));
-    }
+      String var3 = this.a(this.aja.ajs, Collections.singletonMap(ajc, bb(var2)));
+      return ChatColor.translateAlternateColorCodes('&', this.ba(var3));
+   }
 
-    String prefix() {
-        return this.aja.prefix;
-    }
+   String p(String var1) {
+      return this.a(this.aja.ajt, Collections.singletonMap(ajc, bb(var1)));
+   }
 
-    void hs() {
-        try {
-            if (!this.aiY.exists()) {
-                this.ht();
+   String prefix() {
+      return this.aja.prefix;
+   }
+
+   void hs() {
+      try {
+         if (!this.aiY.exists()) {
+            this.ht();
+         }
+
+         YamlConfiguration var1 = YamlConfiguration.loadConfiguration(this.aiY);
+
+         try (InputStream var2 = this.hu()) {
+            if (var2 != null) {
+               YamlConfiguration var3 = YamlConfiguration.loadConfiguration(new InputStreamReader(var2, StandardCharsets.UTF_8));
+               var1.setDefaults(var3);
+               var1.options().copyDefaults(true);
+               var1.save(this.aiY);
             }
-            YamlConfiguration yamlConfiguration = YamlConfiguration.loadConfiguration((File)this.aiY);
-            try (InputStream inputStream = this.hu();){
-                if (inputStream != null) {
-                    YamlConfiguration yamlConfiguration2 = YamlConfiguration.loadConfiguration((Reader)new InputStreamReader(inputStream, StandardCharsets.UTF_8));
-                    yamlConfiguration.setDefaults((Configuration)yamlConfiguration2);
-                    yamlConfiguration.options().copyDefaults(true);
-                    yamlConfiguration.save(this.aiY);
-                }
-            }
-            this.aja = fv.c(yamlConfiguration);
-        }
-        catch (IOException | RuntimeException exception) {
-            this.aiZ.getLogger().warning(ajd + exception.getMessage());
-        }
-    }
+         }
 
-    private void ht() {
-        try (InputStream inputStream = this.hu();){
-            if (inputStream == null) {
-                throw new IOException(aje);
-            }
-            Files.createDirectories(this.aiY.toPath().getParent(), new FileAttribute[0]);
-            Files.copy(inputStream, this.aiY.toPath(), StandardCopyOption.REPLACE_EXISTING);
-        }
-    }
+         this.aja = fv.c(var1);
+      } catch (RuntimeException | IOException var7) {
+         this.aiZ.getLogger().warning(ajd + var7.getMessage());
+      }
+   }
 
-    private InputStream hu() {
-        InputStream inputStream = this.aiZ.getResource(ajf);
-        return inputStream != null ? inputStream : this.aiZ.getResource(ajb);
-    }
+   private void ht() {
+      try (InputStream var1 = this.hu()) {
+         if (var1 == null) {
+            throw new IOException(aje);
+         }
 
-    String ba(String string) {
-        String string2 = string == null ? "" : string;
-        for (Map.Entry<String, String> entry : this.aja.ajv.entrySet()) {
-            string2 = string2.replace(entry.getKey(), entry.getValue());
-        }
-        return string2;
-    }
+         Files.createDirectories(this.aiY.toPath().getParent());
+         Files.copy(var1, this.aiY.toPath(), StandardCopyOption.REPLACE_EXISTING);
+      }
+   }
 
-    void g(CommandSender commandSender, String string) {
-        Messaging.a(commandSender, this.ba(string));
-    }
+   private InputStream hu() {
+      InputStream var1 = this.aiZ.getResource(ajf);
+      return var1 != null ? var1 : this.aiZ.getResource(ajb);
+   }
 
-    void a(CommandSender commandSender, String string) {
-        LinkedHashMap<String, String> linkedHashMap = new LinkedHashMap<String, String>();
-        linkedHashMap.put(ajg, this.aja.prefix);
-        linkedHashMap.put(ajh, string == null ? "" : string);
-        this.g(commandSender, this.a(this.aja.ajr, linkedHashMap));
-    }
+   String ba(String var1) {
+      String var2 = var1 == null ? "" : var1;
 
-    void c(CommandSender commandSender, String string, String string2) {
-        LinkedHashMap<String, String> linkedHashMap = new LinkedHashMap<String, String>();
-        linkedHashMap.put(aji, fu.bb(string));
-        linkedHashMap.put(ajj, fu.bb(string2));
-        this.g(commandSender, this.a(this.aja.aju, linkedHashMap));
-    }
+      for (Entry var4 : this.aja.ajv.entrySet()) {
+         var2 = var2.replace((CharSequence)var4.getKey(), (CharSequence)var4.getValue());
+      }
 
-    void a(CommandSender commandSender, NPC nPC, String string) {
-        LinkedHashMap<String, String> linkedHashMap = new LinkedHashMap<String, String>();
-        linkedHashMap.put(ajg, this.aja.prefix);
-        linkedHashMap.put(ajk, fu.bb(fI.s(nPC)));
-        linkedHashMap.put(ajh, string == null ? "" : string);
-        this.g(commandSender, this.a(this.aja.ajw, linkedHashMap));
-    }
+      return var2;
+   }
 
-    void d(CommandSender commandSender, String string, String string2) {
-        LinkedHashMap<String, String> linkedHashMap = new LinkedHashMap<String, String>();
-        linkedHashMap.put(ajg, this.aja.prefix);
-        linkedHashMap.put(ajl, string == null ? "" : string);
-        linkedHashMap.put(ajm, string2 == null ? "" : string2);
-        this.g(commandSender, this.a(this.aja.ajz, linkedHashMap));
-        this.g(commandSender, this.a(this.aja.ajA, linkedHashMap));
-        this.g(commandSender, this.a(this.aja.ajy, linkedHashMap));
-    }
+   void g(CommandSender var1, String var2) {
+      Messaging.a(var1, this.ba(var2));
+   }
 
-    String a(String string, String string2, Map<String, String> map) {
-        String string3 = this.aja.ajx.get(string);
-        return this.a(string3 == null ? string2 : string3, map == null ? Collections.emptyMap() : map);
-    }
+   void a(CommandSender var1, String var2) {
+      LinkedHashMap var3 = new LinkedHashMap();
+      var3.put(ajg, this.aja.prefix);
+      var3.put(ajh, var2 == null ? "" : var2);
+      this.g(var1, this.a(this.aja.ajr, var3));
+   }
 
-    private String a(String string, Map<String, String> map) {
-        String string2 = string == null ? "" : string;
-        for (Map.Entry<String, String> entry : map.entrySet()) {
-            string2 = string2.replace(ajn + entry.getKey() + ajo, entry.getValue());
-        }
-        return this.ba(string2);
-    }
+   void c(CommandSender var1, String var2, String var3) {
+      LinkedHashMap var4 = new LinkedHashMap();
+      var4.put(aji, bb(var2));
+      var4.put(ajj, bb(var3));
+      this.g(var1, this.a(this.aja.aju, var4));
+   }
 
-    private static String bb(String string) {
-        String string2 = ChatColor.stripColor((String)(string == null ? "" : string));
-        return string2 == null ? "" : string2.replace(ajp, "").replace(ajq, "");
-    }
+   void a(CommandSender var1, NPC var2, String var3) {
+      LinkedHashMap var4 = new LinkedHashMap();
+      var4.put(ajg, this.aja.prefix);
+      var4.put(ajk, bb(fI.s(var2)));
+      var4.put(ajh, var3 == null ? "" : var3);
+      this.g(var1, this.a(this.aja.ajw, var4));
+   }
 
-    static {
-        ajb = nL.h("Q82o9BuMAlpyuYZU", -2089794940);
-        ajc = nL.h("Kz/nDS0=", 1551403142);
-        ajd = nL.h("liPKeJUEGfinqG0Pu3QBHVEkXvlIzGXTpvfwK6A=", 1656122080);
-        aje = nL.h("ujwXTJCZo/FlISELlUoJ6MImljOFNvXug0eEJvCUP6yxRzId", -398512259);
-        ajf = nL.h("qrJiodbFl08e2hluwGPjj8YOeINgdREJcwCFptn0c8Y=", 783028808);
-        ajg = nL.h("Af1JUOOj", -1621253394);
-        ajh = nL.h("hJ8LWTXNqA==", 193745685);
-        aji = nL.h("EymF", -171136057);
-        ajj = nL.h("ItSDppk=", -357124881);
-        ajk = nL.h("BQq2", 1110918446);
-        ajl = nL.h("ughbfNLg", 62540389);
-        ajm = nL.h("NGAYyWABl0prAbk=", 909229534);
-        ajn = nL.h("Ag==", 865400471);
-        ajo = nL.h("kA==", -1059782250);
-        ajp = nL.h("xA==", 1212185405);
-        ajq = nL.h("EQ==", 1086258878);
-    }
+   void d(CommandSender var1, String var2, String var3) {
+      LinkedHashMap var4 = new LinkedHashMap();
+      var4.put(ajg, this.aja.prefix);
+      var4.put(ajl, var2 == null ? "" : var2);
+      var4.put(ajm, var3 == null ? "" : var3);
+      this.g(var1, this.a(this.aja.ajz, var4));
+      this.g(var1, this.a(this.aja.ajA, var4));
+      this.g(var1, this.a(this.aja.ajy, var4));
+   }
+
+   String a(String var1, String var2, Map<String, String> var3) {
+      String var4 = this.aja.ajx.get(var1);
+      return this.a(var4 == null ? var2 : var4, var3 == null ? Collections.emptyMap() : var3);
+   }
+
+   private String a(String var1, Map<String, String> var2) {
+      String var3 = var1 == null ? "" : var1;
+
+      for (Entry var5 : var2.entrySet()) {
+         var3 = var3.replace(ajn + (String)var5.getKey() + ajo, (CharSequence)var5.getValue());
+      }
+
+      return this.ba(var3);
+   }
+
+   private static String bb(String var0) {
+      String var1 = ChatColor.stripColor(var0 == null ? "" : var0);
+      return var1 == null ? "" : var1.replace(ajp, "").replace(ajq, "");
+   }
 }
-

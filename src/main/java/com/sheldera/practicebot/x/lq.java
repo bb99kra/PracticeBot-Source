@@ -1,42 +1,28 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.entity.EntityType
- */
 package com.sheldera.practicebot.x;
 
 import org.bukkit.entity.EntityType;
 
+// $VF: synthetic class
 class lq {
-    static final /* synthetic */ int[] bNP;
+   static {
+      try {
+         bNP[EntityType.BAT.ordinal()] = 1;
+      } catch (NoSuchFieldError var4) {
+      }
 
-    static {
-        bNP = new int[EntityType.values().length];
-        try {
-            lq.bNP[EntityType.BAT.ordinal()] = 1;
-        }
-        catch (NoSuchFieldError noSuchFieldError) {
-            // empty catch block
-        }
-        try {
-            lq.bNP[EntityType.BLAZE.ordinal()] = 2;
-        }
-        catch (NoSuchFieldError noSuchFieldError) {
-            // empty catch block
-        }
-        try {
-            lq.bNP[EntityType.ENDER_DRAGON.ordinal()] = 3;
-        }
-        catch (NoSuchFieldError noSuchFieldError) {
-            // empty catch block
-        }
-        try {
-            lq.bNP[EntityType.WITHER.ordinal()] = 4;
-        }
-        catch (NoSuchFieldError noSuchFieldError) {
-            // empty catch block
-        }
-    }
+      try {
+         bNP[EntityType.BLAZE.ordinal()] = 2;
+      } catch (NoSuchFieldError var3) {
+      }
+
+      try {
+         bNP[EntityType.ENDER_DRAGON.ordinal()] = 3;
+      } catch (NoSuchFieldError var2) {
+      }
+
+      try {
+         bNP[EntityType.WITHER.ordinal()] = 4;
+      } catch (NoSuchFieldError var1) {
+      }
+   }
 }
-

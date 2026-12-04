@@ -1,211 +1,185 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.nexusnpc.api.expr;
 
 import com.sheldera.nexusnpc.api.npc.MetadataStore;
 import com.sheldera.nexusnpc.api.npc.SimpleMetadataStore;
 import com.sheldera.nexusnpc.api.util.DataKey;
-import com.sheldera.practicebot.x.nL;
 import java.util.ArrayList;
 import java.util.List;
 
 public class Memory {
-    private final MetadataStore aBn;
-    private static final /* synthetic */ String aBo;
-    private static final /* synthetic */ String aBp;
+   private final MetadataStore aBn;
 
-    public Memory() {
-        this.aBn = new SimpleMetadataStore();
-    }
+   public Memory() {
+      this.aBn = new SimpleMetadataStore();
+   }
 
-    public Memory(MetadataStore metadataStore) {
-        this.aBn = metadataStore;
-    }
+   public Memory(MetadataStore var1) {
+      this.aBn = var1;
+   }
 
-    public void clear() {
-        for (String string : this.lU()) {
-            this.aBn.n0(string);
-        }
-    }
+   public void clear() {
+      for (String var2 : this.lU()) {
+         this.aBn.n0(var2);
+      }
+   }
 
-    public Object l1(String string) {
-        return this.aBn.l1(string);
-    }
+   public Object l1(String var1) {
+      return this.aBn.l1(var1);
+   }
 
-    public Object b(String string, Object object) {
-        return this.aBn.b(string, object);
-    }
+   public Object b(String var1, Object var2) {
+      return this.aBn.b(var1, var2);
+   }
 
-    public boolean getBoolean(String string) {
-        Object t2 = this.aBn.l1(string);
-        if (t2 instanceof Boolean) {
-            return (Boolean)t2;
-        }
-        return false;
-    }
+   public boolean getBoolean(String var1) {
+      Object var2 = this.aBn.l1(var1);
+      return var2 instanceof Boolean ? (Boolean)var2 : false;
+   }
 
-    public boolean getBoolean(String string, boolean bl2) {
-        Object t2 = this.aBn.l1(string);
-        if (t2 instanceof Boolean) {
-            return (Boolean)t2;
-        }
-        return bl2;
-    }
+   public boolean getBoolean(String var1, boolean var2) {
+      Object var3 = this.aBn.l1(var1);
+      return var3 instanceof Boolean ? (Boolean)var3 : var2;
+   }
 
-    public Iterable<String> lU() {
-        ArrayList<String> arrayList = new ArrayList<String>();
-        return arrayList;
-    }
+   public Iterable<String> lU() {
+      return new ArrayList<>();
+   }
 
-    public List<Object> o1(String string) {
-        Object t2 = this.aBn.l1(string);
-        if (t2 instanceof List) {
-            return (List)t2;
-        }
-        ArrayList<Object> arrayList = new ArrayList<Object>();
-        this.aBn.a(string, arrayList);
-        return arrayList;
-    }
+   public List<Object> o1(String var1) {
+      Object var2 = this.aBn.l1(var1);
+      if (var2 instanceof List) {
+         return (List<Object>)var2;
+      } else {
+         ArrayList var3 = new ArrayList();
+         this.aBn.a(var1, var3);
+         return var3;
+      }
+   }
 
-    public double p0(String string) {
-        Object t2 = this.aBn.l1(string);
-        if (t2 instanceof Number) {
-            return ((Number)t2).doubleValue();
-        }
-        return 0.0;
-    }
+   public double p0(String var1) {
+      Object var2 = this.aBn.l1(var1);
+      return var2 instanceof Number ? ((Number)var2).doubleValue() : 0.0;
+   }
 
-    public double c(String string, double d2) {
-        Object t2 = this.aBn.l1(string);
-        if (t2 instanceof Number) {
-            return ((Number)t2).doubleValue();
-        }
-        return d2;
-    }
+   public double c(String var1, double var2) {
+      Object var4 = this.aBn.l1(var1);
+      return var4 instanceof Number ? ((Number)var4).doubleValue() : var2;
+   }
 
-    public MetadataStore lV() {
-        return this.aBn;
-    }
+   public MetadataStore lV() {
+      return this.aBn;
+   }
 
-    public String getString(String string) {
-        Object t2 = this.aBn.l1(string);
-        return t2 != null ? t2.toString() : null;
-    }
+   public String getString(String var1) {
+      Object var2 = this.aBn.l1(var1);
+      return var2 != null ? var2.toString() : null;
+   }
 
-    public String getString(String string, String string2) {
-        Object t2 = this.aBn.l1(string);
-        return t2 != null ? t2.toString() : string2;
-    }
+   public String getString(String var1, String var2) {
+      Object var3 = this.aBn.l1(var1);
+      return var3 != null ? var3.toString() : var2;
+   }
 
-    public boolean has(String string) {
-        return this.aBn.has(string);
-    }
+   public boolean has(String var1) {
+      return this.aBn.has(var1);
+   }
 
-    private boolean w(Object object) {
-        return object instanceof String || object instanceof Number || object instanceof Boolean || object instanceof Character;
-    }
+   private boolean w(Object var1) {
+      return var1 instanceof String || var1 instanceof Number || var1 instanceof Boolean || var1 instanceof Character;
+   }
 
-    private boolean x(Object object) {
-        if (this.w(object)) {
-            return true;
-        }
-        if (object instanceof List) {
-            List list = (List)object;
-            for (Object e2 : list) {
-                if (e2 == null || this.w(e2)) continue;
-                return false;
+   private boolean x(Object var1) {
+      if (this.w(var1)) {
+         return true;
+      } else if (var1 instanceof List) {
+         for (Object var4 : (List)var1) {
+            if (var4 != null && !this.w(var4)) {
+               return false;
             }
-            return true;
-        }
-        return false;
-    }
+         }
 
-    public void c(String string, Object object) {
-        if (object != null && !this.w(object)) {
-            throw new IllegalArgumentException(aBo);
-        }
-        this.o1(string).add(object);
-    }
+         return true;
+      } else {
+         return false;
+      }
+   }
 
-    public void p1(String string) {
-        this.o1(string).clear();
-    }
+   public void c(String var1, Object var2) {
+      if (var2 != null && !this.w(var2)) {
+         throw new IllegalArgumentException(aBo);
+      } else {
+         this.o1(var1).add(var2);
+      }
+   }
 
-    public boolean d(String string, Object object) {
-        return this.o1(string).contains(object);
-    }
+   public void p1(String var1) {
+      this.o1(var1).clear();
+   }
 
-    public Object d(String string, int n2) {
-        List<Object> list = this.o1(string);
-        if (n2 >= 0 && n2 < list.size()) {
-            return list.get(n2);
-        }
-        return null;
-    }
+   public boolean d(String var1, Object var2) {
+      return this.o1(var1).contains(var2);
+   }
 
-    public boolean e(String string, Object object) {
-        List<Object> list = this.o1(string);
-        return list.remove(object);
-    }
+   public Object d(String var1, int var2) {
+      List var3 = this.o1(var1);
+      return var2 >= 0 && var2 < var3.size() ? var3.get(var2) : null;
+   }
 
-    public Object e(String string, int n2) {
-        List<Object> list = this.o1(string);
-        if (n2 >= 0 && n2 < list.size()) {
-            return list.remove(n2);
-        }
-        return null;
-    }
+   public boolean e(String var1, Object var2) {
+      List var3 = this.o1(var1);
+      return var3.remove(var2);
+   }
 
-    public void a(String string, int n2, Object object) {
-        if (object != null && !this.w(object)) {
-            throw new IllegalArgumentException(aBo);
-        }
-        List<Object> list = this.o1(string);
-        while (list.size() <= n2) {
-            list.add(null);
-        }
-        list.set(n2, object);
-    }
+   public Object e(String var1, int var2) {
+      List var3 = this.o1(var1);
+      return var2 >= 0 && var2 < var3.size() ? var3.remove(var2) : null;
+   }
 
-    public int q0(String string) {
-        return this.o1(string).size();
-    }
+   public void a(String var1, int var2, Object var3) {
+      if (var3 != null && !this.w(var3)) {
+         throw new IllegalArgumentException(aBo);
+      } else {
+         List var4 = this.o1(var1);
 
-    public void a(DataKey dataKey) {
-        this.aBn.a(dataKey);
-    }
+         while (var4.size() <= var2) {
+            var4.add(null);
+         }
 
-    public void n0(String string) {
-        this.aBn.n0(string);
-    }
+         var4.set(var2, var3);
+      }
+   }
 
-    public void b(DataKey dataKey) {
-        this.aBn.b(dataKey);
-    }
+   public int q0(String var1) {
+      return this.o1(var1).size();
+   }
 
-    public void a(String string, Object object) {
-        if (object == null) {
-            this.aBn.n0(string);
-            return;
-        }
-        if (!this.x(object)) {
-            throw new IllegalArgumentException(aBp + object.getClass().getName());
-        }
-        if (object instanceof List) {
-            this.aBn.a(string, object);
-        } else {
-            this.aBn.f(string, object);
-        }
-    }
+   public void a(DataKey var1) {
+      this.aBn.a(var1);
+   }
 
-    public int size() {
-        return this.aBn.size();
-    }
+   public void n0(String var1) {
+      this.aBn.n0(var1);
+   }
 
-    static {
-        aBo = nL.h("VvPAFp/ybZiBohns1/f9wT4rn2kkCWZOvneCjVdAFX0BCw==", -1074047612);
-        aBp = nL.h("xflUxYVUELtvuQbnwsD+IMSHbc9Z+RRxpOdIHWAncWQ1krQKSIIUFuM/RsznX9ZLv/XXcqIGkg5EKTVoFS4VzlPjurc=", 19207355);
-    }
+   public void b(DataKey var1) {
+      this.aBn.b(var1);
+   }
+
+   public void a(String var1, Object var2) {
+      if (var2 == null) {
+         this.aBn.n0(var1);
+      } else if (!this.x(var2)) {
+         throw new IllegalArgumentException(aBp + var2.getClass().getName());
+      } else {
+         if (var2 instanceof List) {
+            this.aBn.a(var1, var2);
+         } else {
+            this.aBn.f(var1, var2);
+         }
+      }
+   }
+
+   public int size() {
+      return this.aBn.size();
+   }
 }
-

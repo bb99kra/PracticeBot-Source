@@ -1,58 +1,50 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
 
 import com.sheldera.nexusnpc.api.npc.NPC;
 import com.sheldera.nexusnpc.api.trait.Trait;
-import com.sheldera.practicebot.x.nL;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
 public final class lt {
-    private static final Set<UUID> bNY;
-    private static volatile boolean enabled;
-    private static final /* synthetic */ String bNZ;
+   private static final Set<UUID> bNY = ConcurrentHashMap.newKeySet();
+   private static volatile boolean enabled;
 
-    private lt() {
-    }
+   private lt() {
+   }
 
-    public static boolean e1(NPC nPC) {
-        if (!enabled || nPC == null) {
-            return false;
-        }
-        UUID uUID = nPC.iE();
-        if (bNY.contains(uUID)) {
+   public static boolean e1(NPC var0) {
+      if (enabled && var0 != null) {
+         UUID var1 = var0.iE();
+         if (bNY.contains(var1)) {
             return true;
-        }
-        try {
-            if (nPC.mU().has(bNZ)) {
-                bNY.add(uUID);
-                return true;
-            }
-            for (Trait trait : nPC.nd()) {
-                if (trait == null || !bNZ.equalsIgnoreCase(trait.getName())) continue;
-                bNY.add(uUID);
-                return true;
-            }
-        }
-        catch (RuntimeException runtimeException) {
-            // empty catch block
-        }
-        return false;
-    }
+         } else {
+            try {
+               if (var0.mU().has(bNZ)) {
+                  bNY.add(var1);
+                  return true;
+               }
 
-    public static void setEnabled(boolean bl2) {
-        enabled = bl2;
-        if (!bl2) {
-            bNY.clear();
-        }
-    }
+               for (Trait var3 : var0.nd()) {
+                  if (var3 != null && bNZ.equalsIgnoreCase(var3.getName())) {
+                     bNY.add(var1);
+                     return true;
+                  }
+               }
+            } catch (RuntimeException var4) {
+            }
 
-    static {
-        bNZ = nL.h("Ej5ittBPQOEd5yI=", 1565010205);
-        bNY = ConcurrentHashMap.newKeySet();
-    }
+            return false;
+         }
+      } else {
+         return false;
+      }
+   }
+
+   public static void setEnabled(boolean var0) {
+      enabled = var0;
+      if (!var0) {
+         bNY.clear();
+      }
+   }
 }
-

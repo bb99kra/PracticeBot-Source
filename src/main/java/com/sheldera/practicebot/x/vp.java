@@ -1,23 +1,21 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.Material
- */
 package com.sheldera.practicebot.x;
 
 import org.bukkit.Material;
 
 final class vp {
-    private vp() {
-    }
+   private vp() {
+   }
 
-    static boolean a(boolean bl2, boolean bl3, boolean bl4, boolean bl5, boolean bl6, boolean bl7) {
-        return bl2 || bl3 || bl4 || bl5 || bl6 || bl7;
-    }
+   static boolean a(boolean var0, boolean var1, boolean var2, boolean var3, boolean var4, boolean var5) {
+      return var0 || var1 || var2 || var3 || var4 || var5;
+   }
 
-    static boolean ah(Material material) {
-        return material == Material.WATER || material == Material.BUBBLE_COLUMN || material == Material.KELP || material == Material.KELP_PLANT || material == Material.SEAGRASS || material == Material.TALL_SEAGRASS;
-    }
+   static boolean ah(Material var0) {
+      return var0 == Material.WATER
+         || var0 == Material.BUBBLE_COLUMN
+         || var0 == Material.KELP
+         || var0 == Material.KELP_PLANT
+         || var0 == Material.SEAGRASS
+         || var0 == Material.TALL_SEAGRASS;
+   }
 }
-

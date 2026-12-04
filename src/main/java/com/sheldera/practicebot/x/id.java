@@ -1,22 +1,8 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.google.common.base.Throwables
- *  javax.annotation.Nullable
- */
 package com.sheldera.practicebot.x;
 
 import com.google.common.base.Throwables;
 import com.sheldera.nexusnpc.api.NexusCoreAPI;
 import com.sheldera.nexusnpc.api.util.Messaging;
-import com.sheldera.practicebot.x.ic;
-import com.sheldera.practicebot.x.ie;
-import com.sheldera.practicebot.x.ig;
-import com.sheldera.practicebot.x.lb;
-import com.sheldera.practicebot.x.lc;
-import com.sheldera.practicebot.x.lp;
-import com.sheldera.practicebot.x.nL;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
@@ -27,178 +13,163 @@ import java.util.Objects;
 import java.util.function.Consumer;
 import javax.annotation.Nullable;
 
-class id
-implements Runnable {
-    private final List<ig> bmJ = new ArrayList<ig>();
-    private final Map<String, ig> bmK = new HashMap<String, ig>(40);
-    private final Object bmL = new Object();
-    private static final /* synthetic */ String bmM;
-    private static final /* synthetic */ String bmN;
-    private static final /* synthetic */ String bmO;
-    private static final /* synthetic */ String bmP;
+class id implements Runnable {
+   private final List<ig> bmJ = new ArrayList<>();
+   private final Map<String, ig> bmK = new HashMap<>(40);
+   private final Object bmL = new Object();
 
-    id() {
-    }
+   void a(String var1, @Nullable Consumer<ig> var2) {
+      Objects.requireNonNull(var1);
+      var1 = var1.toLowerCase(Locale.ROOT);
+      ig var3;
+      synchronized (this.bmL) {
+         var3 = this.bmK.get(var1);
+         if (var3 == null) {
+            var3 = new ig(var1, var2);
+            this.bmJ.add(var3);
+            this.bmK.put(var1, var3);
+            return;
+         }
 
-    /*
-     * WARNING - Removed try catching itself - possible behaviour change.
-     */
-    void a(String string, @Nullable Consumer<ig> consumer) {
-        ig ig2;
-        Objects.requireNonNull(string);
-        string = string.toLowerCase(Locale.ROOT);
-        Object object = this.bmL;
-        synchronized (object) {
-            ig2 = this.bmK.get(string);
-            if (ig2 == null) {
-                ig2 = new ig(string, consumer);
-                this.bmJ.add(ig2);
-                this.bmK.put(string, ig2);
-                return;
-            }
-            if (ig2.qp() == ic.TOO_MANY_REQUESTS) {
-                this.bmJ.add(ig2);
-            }
-        }
-        if (consumer != null) {
-            if (ig2.qp() == ic.PENDING || ig2.qp() == ic.TOO_MANY_REQUESTS) {
-                id.a(ig2, consumer);
+         if (var3.qp() == ic.TOO_MANY_REQUESTS) {
+            this.bmJ.add(var3);
+         }
+      }
+
+      if (var2 != null) {
+         if (var3.qp() != ic.PENDING && var3.qp() != ic.TOO_MANY_REQUESTS) {
+            a(var2, var3);
+         } else {
+            a(var3, var2);
+         }
+      }
+   }
+
+   public void b(String var1, Consumer<ig> var2) {
+      Objects.requireNonNull(var1);
+      var1 = var1.toLowerCase(Locale.ROOT);
+      ig var3;
+      synchronized (this.bmL) {
+         var3 = this.bmK.get(var1);
+         if (var3 != null) {
+            if (var3.qp() == ic.TOO_MANY_REQUESTS) {
+               this.bmJ.add(var3);
             } else {
-                id.a(consumer, ig2);
+               this.bmK.remove(var1);
+               this.bmJ.remove(var3);
+               var3 = null;
             }
-        }
-    }
+         }
 
-    /*
-     * WARNING - Removed try catching itself - possible behaviour change.
-     */
-    public void b(String string, Consumer<ig> consumer) {
-        ig ig2;
-        Objects.requireNonNull(string);
-        string = string.toLowerCase(Locale.ROOT);
-        Object object = this.bmL;
-        synchronized (object) {
-            ig2 = this.bmK.get(string);
-            if (ig2 != null) {
-                if (ig2.qp() == ic.TOO_MANY_REQUESTS) {
-                    this.bmJ.add(ig2);
-                } else {
-                    this.bmK.remove(string);
-                    this.bmJ.remove(ig2);
-                    ig2 = null;
-                }
-            }
-            if (ig2 == null) {
-                ig2 = new ig(string, consumer);
-                this.bmJ.add(ig2);
-                this.bmK.put(string, ig2);
-                return;
-            }
-        }
-        if (consumer != null) {
-            if (ig2.qp() == ic.PENDING || ig2.qp() == ic.TOO_MANY_REQUESTS) {
-                id.a(ig2, consumer);
+         if (var3 == null) {
+            var3 = new ig(var1, var2);
+            this.bmJ.add(var3);
+            this.bmK.put(var1, var3);
+            return;
+         }
+      }
+
+      if (var2 != null) {
+         if (var3.qp() != ic.PENDING && var3.qp() != ic.TOO_MANY_REQUESTS) {
+            a(var2, var3);
+         } else {
+            a(var3, var2);
+         }
+      }
+   }
+
+   private void e(Collection<ig> var1) {
+      Objects.requireNonNull(var1);
+      ArrayList var2 = new ArrayList(var1.size());
+      ArrayList var3 = new ArrayList(0);
+
+      for (ig var5 : var1) {
+         if (lp.bK(var5.qn())) {
+            var3.add(var5.qn());
+         } else {
+            var2.add(var5.qn());
+         }
+      }
+
+      lc.a(var2.toArray(new String[0]), new ie(this, var1));
+
+      for (String var11 : var3) {
+         String var6 = lp.bM(var11);
+         ig var7 = a(var11, var1);
+
+         try {
+            Long var8 = lb.bI(var6);
+            if (var8 == null) {
+               var7.a(null, ic.NOT_FOUND);
             } else {
-                id.a(consumer, ig2);
+               var7.a(lb.c(var11, var8), ic.SUCCESS);
             }
-        }
-    }
+         } catch (Exception var9) {
+            var7.a(null, ic.FAILED);
+         }
+      }
+   }
 
-    private void e(Collection<ig> collection) {
-        Objects.requireNonNull(collection);
-        ArrayList<String> arrayList = new ArrayList<String>(collection.size());
-        ArrayList<String> arrayList2 = new ArrayList<String>(0);
-        for (ig object : collection) {
-            if (lp.bK(object.qn())) {
-                arrayList2.add(object.qn());
-                continue;
-            }
-            arrayList.add(object.qn());
-        }
-        lc.a(arrayList.toArray(new String[0]), new ie(this, collection));
-        for (String string : arrayList2) {
-            String string2 = lp.bM(string);
-            ig ig2 = id.a(string, collection);
-            try {
-                Long l2 = lb.bI(string2);
-                if (l2 == null) {
-                    ig2.a(null, ic.NOT_FOUND);
-                    continue;
-                }
-                ig2.a(lb.c(string, l2), ic.SUCCESS);
-            }
-            catch (Exception exception) {
-                ig2.a(null, ic.FAILED);
-            }
-        }
-    }
+   @Override
+   public void run() {
+      ArrayList var1;
+      synchronized (this.bmL) {
+         if (this.bmJ.isEmpty()) {
+            return;
+         }
 
-    /*
-     * WARNING - Removed try catching itself - possible behaviour change.
-     */
-    @Override
-    public void run() {
-        ArrayList<ig> arrayList;
-        Object object = this.bmL;
-        synchronized (object) {
-            if (this.bmJ.isEmpty()) {
-                return;
-            }
-            arrayList = new ArrayList<ig>(10);
-            for (int i2 = 0; i2 < 30 && !this.bmJ.isEmpty(); ++i2) {
-                arrayList.add(this.bmJ.remove(this.bmJ.size() - 1));
-            }
-        }
-        try {
-            this.e(arrayList);
-        }
-        catch (Exception exception) {
-            Messaging.f(bmM + exception.getMessage());
-            for (ig ig2 : arrayList) {
-                ig2.a(null, ic.FAILED);
-            }
-        }
-    }
+         var1 = new ArrayList(10);
 
-    private static void a(ig ig2, Consumer<ig> consumer) {
-        NexusCoreAPI.in().a(() -> ig2.d(consumer), 1L);
-    }
+         for (int var3 = 0; var3 < 30 && !this.bmJ.isEmpty(); var3++) {
+            var1.add(this.bmJ.remove(this.bmJ.size() - 1));
+         }
+      }
 
-    @Nullable
-    static ig a(String string, Collection<ig> collection) {
-        string = string.toLowerCase(Locale.ROOT);
-        for (ig ig2 : collection) {
-            if (!ig2.qn().equals(string)) continue;
-            return ig2;
-        }
-        return null;
-    }
+      try {
+         this.e(var1);
+      } catch (Exception var5) {
+         Messaging.f(bmM + var5.getMessage());
 
-    static String b(Throwable throwable) {
-        return Throwables.getRootCause((Throwable)throwable).getMessage();
-    }
+         for (ig var4 : var1) {
+            var4.a(null, ic.FAILED);
+         }
+      }
+   }
 
-    static boolean a(Exception exception) {
-        String string = exception.getMessage();
-        String string2 = exception.getCause() != null ? exception.getCause().getMessage() : null;
-        return string != null && string.contains(bmN) || string2 != null && string2.contains(bmN);
-    }
+   private static void a(ig var0, Consumer<ig> var1) {
+      NexusCoreAPI.in().a(() -> var0.d(var1), 1L);
+   }
 
-    static boolean c(Throwable throwable) {
-        String string = throwable.getMessage();
-        String string2 = throwable.getCause() != null ? throwable.getCause().getMessage() : null;
-        return string != null && (string.contains(bmO) || string.contains(bmP)) || string2 != null && (string2.contains(bmO) || string2.contains(bmP));
-    }
+   @Nullable
+   static ig a(String var0, Collection<ig> var1) {
+      var0 = var0.toLowerCase(Locale.ROOT);
 
-    private static void a(Consumer<ig> consumer, ig ig2) {
-        NexusCoreAPI.in().a(() -> consumer.accept(ig2), 1L);
-    }
+      for (ig var3 : var1) {
+         if (var3.qn().equals(var0)) {
+            return var3;
+         }
+      }
 
-    static {
-        bmM = nL.h("bLG0U+NX0zBqtrL6fo4Ha/58JbEP7A==", -373106085);
-        bmN = nL.h("YtDCsr1U29LefXsj", 1164429220);
-        bmO = nL.h("pwnwGIa5wmyBr+oHRw==", -1015762628);
-        bmP = nL.h("2PzSeaKtjXMVkHt9E4UGE1c=", 621796342);
-    }
+      return null;
+   }
+
+   static String b(Throwable var0) {
+      return Throwables.getRootCause(var0).getMessage();
+   }
+
+   static boolean a(Exception var0) {
+      String var1 = var0.getMessage();
+      String var2 = var0.getCause() != null ? var0.getCause().getMessage() : null;
+      return var1 != null && var1.contains(bmN) || var2 != null && var2.contains(bmN);
+   }
+
+   static boolean c(Throwable var0) {
+      String var1 = var0.getMessage();
+      String var2 = var0.getCause() != null ? var0.getCause().getMessage() : null;
+      return var1 != null && (var1.contains(bmO) || var1.contains(bmP)) || var2 != null && (var2.contains(bmO) || var2.contains(bmP));
+   }
+
+   private static void a(Consumer<ig> var0, ig var1) {
+      NexusCoreAPI.in().a(() -> var0.accept(var1), 1L);
+   }
 }
-

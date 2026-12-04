@@ -1,63 +1,60 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
 
 import java.util.Arrays;
 
 public class d<T> {
-    private long[] r;
-    private long[] u;
-    private T value;
+   private long[] r;
+   private long[] u;
+   private T value;
 
-    public d(long[] lArray, long[] lArray2, T t2) {
-        this.r = lArray;
-        this.u = lArray2;
-        this.value = t2;
-    }
+   public d(long[] var1, long[] var2, T var3) {
+      this.r = var1;
+      this.u = var2;
+      this.value = (T)var3;
+   }
 
-    public d(d<T> d2) {
-        this.r = d2.ae();
-        this.u = Arrays.copyOf(d2.af(), d2.af().length);
-        this.value = d2.ag();
-    }
+   public d(d<T> var1) {
+      this.r = var1.ae();
+      this.u = Arrays.copyOf(var1.af(), var1.af().length);
+      this.value = (T)var1.ag();
+   }
 
-    public long[] ae() {
-        return this.r;
-    }
+   public long[] ae() {
+      return this.r;
+   }
 
-    public long[] af() {
-        return this.u;
-    }
+   public long[] af() {
+      return this.u;
+   }
 
-    public T ag() {
-        return this.value;
-    }
+   public T ag() {
+      return this.value;
+   }
 
-    protected void a(long[] lArray, long[] lArray2, T t2) {
-        this.r = lArray;
-        this.u = lArray2;
-        this.value = t2;
-    }
+   protected void a(long[] var1, long[] var2, T var3) {
+      this.r = var1;
+      this.u = var2;
+      this.value = (T)var3;
+   }
 
-    public void c(T t2) {
-        this.value = t2;
-    }
+   public void c(T var1) {
+      this.value = (T)var1;
+   }
 
-    public String toString() {
-        return Arrays.toString(this.r);
-    }
+   @Override
+   public String toString() {
+      return Arrays.toString(this.r);
+   }
 
-    public long[] ah() {
-        return this.ae();
-    }
+   public long[] ah() {
+      return this.ae();
+   }
 
-    public T value() {
-        return this.ag();
-    }
+   public T value() {
+      return this.ag();
+   }
 
-    public void g(long[] lArray) {
-        this.r = lArray;
-    }
+   public void g(long[] var1) {
+      this.r = var1;
+   }
 }
-

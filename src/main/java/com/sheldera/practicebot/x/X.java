@@ -1,39 +1,26 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.sheldera.practicebot.x.U$com.sheldera.practicebot.x.W
- */
 package com.sheldera.practicebot.x;
 
-import com.sheldera.practicebot.x.E;
-import com.sheldera.practicebot.x.U;
-import com.sheldera.practicebot.x.V;
-import com.sheldera.practicebot.x.W;
+class X<T, R> {
+   private final W<T, R>[] ft;
+   private int size;
 
-class X {
-    private final U.W[] ft = E.a(W.class, 64);
-    private int size = 0;
-    final /* synthetic */ U fu;
+   private X(U var1) {
+      this.fu = var1;
+      this.ft = E.a((Class<W<T, R>>)W.class, 64);
+      this.size = 0;
+   }
 
-    private X(U u2) {
-        this.fu = u2;
-    }
+   W<T, R> bW() {
+      W var1 = this.ft[this.size++];
+      if (var1 == null) {
+         var1 = new W(this.fu, null);
+         this.ft[this.size - 1] = var1;
+      }
 
-    U.W bW() {
-        Object object;
-        if ((object = this.ft[this.size++]) == null) {
-            this.ft[this.size - 1] = object = new W(this.fu, null);
-        }
-        return object;
-    }
+      return var1;
+   }
 
-    U.W bX() {
-        return this.ft[--this.size];
-    }
-
-    /* synthetic */ X(U u2, V v2) {
-        this(u2);
-    }
+   W<T, R> bX() {
+      return this.ft[--this.size];
+   }
 }
-

@@ -1,13 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.Location
- *  org.bukkit.block.Block
- */
 package com.sheldera.nexusnpc.api.ai.goals;
 
-import com.sheldera.nexusnpc.api.ai.goals.WanderGoal;
 import com.sheldera.nexusnpc.api.npc.NPC;
 import com.sheldera.practicebot.x.bg;
 import java.util.function.Function;
@@ -16,75 +8,76 @@ import org.bukkit.Location;
 import org.bukkit.block.Block;
 
 public class WanderGoal$Builder {
-    private int delay = 10;
-    private Function<Block, Boolean> filter;
-    private final NPC aqf;
-    private boolean pathfind = true;
-    private Function<NPC, Location> aqd;
-    private Supplier<bg<Boolean>> aqg;
-    private Supplier<Object> aqh;
-    private int xrange = 10;
-    private int yrange = 2;
+   private int delay = 10;
+   private Function<Block, Boolean> filter;
+   private final NPC aqf;
+   private boolean pathfind = true;
+   private Function<NPC, Location> aqd;
+   private Supplier<bg<Boolean>> aqg;
+   private Supplier<Object> aqh;
+   private int xrange = 10;
+   private int yrange = 2;
 
-    WanderGoal$Builder(NPC nPC) {
-        this.aqf = nPC;
-    }
+   WanderGoal$Builder(NPC var1) {
+      this.aqf = var1;
+   }
 
-    public WanderGoal jt() {
-        return new WanderGoal(this.aqf, this.pathfind, this.xrange, this.yrange, this.aqg, this.aqh, this.delay, this.filter, this.aqd);
-    }
+   public WanderGoal jt() {
+      return new WanderGoal(this.aqf, this.pathfind, this.xrange, this.yrange, this.aqg, this.aqh, this.delay, this.filter, this.aqd);
+   }
 
-    public WanderGoal$Builder z0(int n2) {
-        this.delay = n2;
-        return this;
-    }
+   public WanderGoal$Builder z0(int var1) {
+      this.delay = var1;
+      return this;
+   }
 
-    public WanderGoal$Builder e(Function<NPC, Location> function) {
-        this.aqd = function;
-        return this;
-    }
+   public WanderGoal$Builder e(Function<NPC, Location> var1) {
+      this.aqd = var1;
+      return this;
+   }
 
-    public WanderGoal$Builder f(Function<Block, Boolean> function) {
-        this.filter = function;
-        return this;
-    }
+   public WanderGoal$Builder f(Function<Block, Boolean> var1) {
+      this.filter = var1;
+      return this;
+   }
 
-    public WanderGoal$Builder w(boolean bl2) {
-        this.pathfind = bl2;
-        return this;
-    }
+   public WanderGoal$Builder w(boolean var1) {
+      this.pathfind = var1;
+      return this;
+   }
 
-    public WanderGoal$Builder d(Supplier<Iterable<Location>> supplier) {
-        this.aqg = () -> {
-            bg<Boolean> bg2 = bg.n(3);
-            for (Location location : (Iterable)supplier.get()) {
-                long[] lArray = new long[]{location.getBlockX() - this.xrange, location.getBlockY() - this.yrange, location.getBlockZ() - this.xrange};
-                long[] lArray2 = new long[]{location.getBlockX() + this.xrange, location.getBlockY() + this.yrange, location.getBlockZ() + this.xrange};
-                bg2.b(lArray, lArray2, true);
-            }
-            return bg2;
-        };
-        return this;
-    }
+   public WanderGoal$Builder d(Supplier<Iterable<Location>> var1) {
+      this.aqg = () -> {
+         bg var2 = bg.n(3);
 
-    public WanderGoal$Builder e(Supplier<bg<Boolean>> supplier) {
-        this.aqg = supplier;
-        return this;
-    }
+         for (Location var4 : (Iterable)var1.get()) {
+            long[] var5 = new long[]{var4.getBlockX() - this.xrange, var4.getBlockY() - this.yrange, var4.getBlockZ() - this.xrange};
+            long[] var6 = new long[]{var4.getBlockX() + this.xrange, var4.getBlockY() + this.yrange, var4.getBlockZ() + this.xrange};
+            var2.b(var5, var6, true);
+         }
 
-    public WanderGoal$Builder f(Supplier<Object> supplier) {
-        this.aqh = supplier;
-        return this;
-    }
+         return var2;
+      };
+      return this;
+   }
 
-    public WanderGoal$Builder z1(int n2) {
-        this.xrange = n2;
-        return this;
-    }
+   public WanderGoal$Builder e(Supplier<bg<Boolean>> var1) {
+      this.aqg = var1;
+      return this;
+   }
 
-    public WanderGoal$Builder A(int n2) {
-        this.yrange = n2;
-        return this;
-    }
+   public WanderGoal$Builder f(Supplier<Object> var1) {
+      this.aqh = var1;
+      return this;
+   }
+
+   public WanderGoal$Builder z1(int var1) {
+      this.xrange = var1;
+      return this;
+   }
+
+   public WanderGoal$Builder A(int var1) {
+      this.yrange = var1;
+      return this;
+   }
 }
-

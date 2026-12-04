@@ -1,43 +1,37 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
 
-import com.sheldera.practicebot.x.h1;
-import com.sheldera.practicebot.x.k0;
+public class i0 implements h1 {
+   private final int bY;
 
-public class i0
-implements h1 {
-    private final int bY;
+   public i0(int var1) {
+      this.bY = var1;
+   }
 
-    public i0(int n2) {
-        this.bY = n2;
-    }
+   @Override
+   public void a(double[] var1, double[] var2, long[] var3) {
+      int var4 = var1.length;
 
-    @Override
-    public void a(double[] dArray, double[] dArray2, long[] lArray) {
-        int n2 = dArray.length;
-        for (int i2 = 0; i2 < n2; ++i2) {
-            lArray[i2] = k0.e(dArray[i2]);
-            lArray[i2 + n2] = k0.e(dArray2[i2]);
-        }
-    }
+      for (int var5 = 0; var5 < var4; var5++) {
+         var3[var5] = k0.e(var1[var5]);
+         var3[var5 + var4] = k0.e(var2[var5]);
+      }
+   }
 
-    @Override
-    public void a(double[] dArray, int n2, double[] dArray2, int n3, long[] lArray) {
-        for (int i2 = 0; i2 < this.bY; ++i2) {
-            lArray[i2] = k0.e(dArray[n2 + i2]);
-            lArray[i2 + this.bY] = k0.e(dArray2[n3 + i2]);
-        }
-    }
+   @Override
+   public void a(double[] var1, int var2, double[] var3, int var4, long[] var5) {
+      for (int var6 = 0; var6 < this.bY; var6++) {
+         var5[var6] = k0.e(var1[var2 + var6]);
+         var5[var6 + this.bY] = k0.e(var3[var4 + var6]);
+      }
+   }
 
-    @Override
-    public void a(long[] lArray, double[] dArray, double[] dArray2) {
-        int n2 = dArray.length;
-        for (int i2 = 0; i2 < n2; ++i2) {
-            dArray[i2] = k0.g(lArray[i2]);
-            dArray2[i2] = k0.g(lArray[i2 + n2]);
-        }
-    }
+   @Override
+   public void a(long[] var1, double[] var2, double[] var3) {
+      int var4 = var2.length;
+
+      for (int var5 = 0; var5 < var4; var5++) {
+         var2[var5] = k0.g(var1[var5]);
+         var3[var5] = k0.g(var1[var5 + var4]);
+      }
+   }
 }
-

@@ -1,15 +1,11 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.nexusnpc.api.npc;
 
 class SimpleMetadataStore$MetadataObject {
-    final boolean aFn;
-    final Object aFo;
+   final boolean aFn;
+   final Object aFo;
 
-    public SimpleMetadataStore$MetadataObject(Object object, boolean bl2) {
-        this.aFo = object;
-        this.aFn = bl2;
-    }
+   public SimpleMetadataStore$MetadataObject(Object var1, boolean var2) {
+      this.aFo = var1;
+      this.aFn = var2;
+   }
 }
-

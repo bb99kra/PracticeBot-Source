@@ -1,206 +1,195 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.ApiStatus$NonExtendable
- *  org.jetbrains.annotations.Contract
- *  org.jetbrains.annotations.NotNull
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.kyori.adventure.nbt;
 
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
+import java.util.Map.Entry;
 import java.util.function.Function;
 import java.util.stream.Collector;
 import java.util.stream.Stream;
-import nexus.libs.kyori.adventure.nbt.BinaryTag;
-import nexus.libs.kyori.adventure.nbt.BinaryTagType;
-import nexus.libs.kyori.adventure.nbt.BinaryTagTypes;
-import nexus.libs.kyori.adventure.nbt.ByteBinaryTag;
-import nexus.libs.kyori.adventure.nbt.CompoundBinaryTag$Builder;
-import nexus.libs.kyori.adventure.nbt.CompoundBinaryTagImpl;
-import nexus.libs.kyori.adventure.nbt.CompoundTagBuilder;
-import nexus.libs.kyori.adventure.nbt.CompoundTagSetter;
-import nexus.libs.kyori.adventure.nbt.ListBinaryTag;
-import org.jetbrains.annotations.ApiStatus;
+import java.util.stream.Collector.Characteristics;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import org.jetbrains.annotations.ApiStatus.NonExtendable;
 
-@ApiStatus.NonExtendable
-public interface CompoundBinaryTag
-extends Iterable<Map.Entry<String, ? extends BinaryTag>>,
-BinaryTag,
-CompoundTagSetter<CompoundBinaryTag> {
-    @NotNull
-    public static CompoundBinaryTag empty() {
-        return CompoundBinaryTagImpl.EMPTY;
-    }
+@NonExtendable
+public interface CompoundBinaryTag extends Iterable<Entry<String, ? extends BinaryTag>>, BinaryTag, CompoundTagSetter<CompoundBinaryTag> {
+   @NotNull
+   static CompoundBinaryTag empty() {
+      return CompoundBinaryTagImpl.EMPTY;
+   }
 
-    @NotNull
-    public static CompoundBinaryTag from(@NotNull Map<String, ? extends BinaryTag> map) {
-        if (map.isEmpty()) {
-            return CompoundBinaryTag.empty();
-        }
-        return new CompoundBinaryTagImpl(new HashMap<String, BinaryTag>(map));
-    }
+   @NotNull
+   static CompoundBinaryTag from(@NotNull Map<String, ? extends BinaryTag> var0) {
+      return (CompoundBinaryTag)(var0.isEmpty() ? empty() : new CompoundBinaryTagImpl(new HashMap<>(var0)));
+   }
 
-    @NotNull
-    public static Collector<Map.Entry<String, ? extends BinaryTag>, ?, CompoundBinaryTag> toCompoundTag() {
-        return CompoundBinaryTag.toCompoundTag(Map.Entry::getKey, Map.Entry::getValue);
-    }
+   @NotNull
+   static Collector<Entry<String, ? extends BinaryTag>, ?, CompoundBinaryTag> toCompoundTag() {
+      return toCompoundTag(Entry::getKey, Entry::getValue);
+   }
 
-    @NotNull
-    public static <T> Collector<T, ?, CompoundBinaryTag> toCompoundTag(@NotNull Function<T, String> function, @NotNull Function<T, ? extends BinaryTag> function2) {
-        Objects.requireNonNull(function, "keyLens");
-        Objects.requireNonNull(function2, "valueLens");
-        return Collector.of(CompoundBinaryTag::builder, (compoundBinaryTag$Builder, object) -> compoundBinaryTag$Builder.put((String)function.apply(object), (BinaryTag)function2.apply(object)), (compoundBinaryTag$Builder, compoundBinaryTag$Builder2) -> (CompoundBinaryTag$Builder)compoundBinaryTag$Builder.put(compoundBinaryTag$Builder2.build()), CompoundBinaryTag$Builder::build, Collector.Characteristics.UNORDERED);
-    }
+   @NotNull
+   static <T> Collector<T, ?, CompoundBinaryTag> toCompoundTag(@NotNull Function<T, String> var0, @NotNull Function<T, ? extends BinaryTag> var1) {
+      Objects.requireNonNull(var0, "keyLens");
+      Objects.requireNonNull(var1, "valueLens");
+      return Collector.of(
+         CompoundBinaryTag::builder,
+         (var2, var3) -> var2.put((String)var0.apply(var3), (BinaryTag)var1.apply(var3)),
+         (var0x, var1x) -> var0x.put(var1x.build()),
+         CompoundBinaryTag$Builder::build,
+         Characteristics.UNORDERED
+      );
+   }
 
-    @NotNull
-    public static Collector<Map.Entry<String, ? extends BinaryTag>, ?, CompoundBinaryTag> toCompoundTag(@NotNull CompoundBinaryTag compoundBinaryTag) {
-        return CompoundBinaryTag.toCompoundTag(compoundBinaryTag, Map.Entry::getKey, Map.Entry::getValue);
-    }
+   @NotNull
+   static Collector<Entry<String, ? extends BinaryTag>, ?, CompoundBinaryTag> toCompoundTag(@NotNull CompoundBinaryTag var0) {
+      return toCompoundTag(var0, Entry::getKey, Entry::getValue);
+   }
 
-    @NotNull
-    public static <T> Collector<T, ?, CompoundBinaryTag> toCompoundTag(@NotNull CompoundBinaryTag compoundBinaryTag, @NotNull Function<T, String> function, @NotNull Function<T, ? extends BinaryTag> function2) {
-        Objects.requireNonNull(compoundBinaryTag, "initial");
-        Objects.requireNonNull(function, "keyLens");
-        Objects.requireNonNull(function2, "valueLens");
-        return Collector.of(() -> (CompoundBinaryTag$Builder)CompoundBinaryTag.builder().put(compoundBinaryTag), (compoundBinaryTag$Builder, object) -> compoundBinaryTag$Builder.put((String)function.apply(object), (BinaryTag)function2.apply(object)), (compoundBinaryTag$Builder, compoundBinaryTag$Builder2) -> (CompoundBinaryTag$Builder)compoundBinaryTag$Builder.put(compoundBinaryTag$Builder2.build()), CompoundBinaryTag$Builder::build, Collector.Characteristics.UNORDERED);
-    }
+   @NotNull
+   static <T> Collector<T, ?, CompoundBinaryTag> toCompoundTag(
+      @NotNull CompoundBinaryTag var0, @NotNull Function<T, String> var1, @NotNull Function<T, ? extends BinaryTag> var2
+   ) {
+      Objects.requireNonNull(var0, "initial");
+      Objects.requireNonNull(var1, "keyLens");
+      Objects.requireNonNull(var2, "valueLens");
+      return Collector.of(
+         () -> builder().put(var0),
+         (var2x, var3) -> var2x.put((String)var1.apply(var3), (BinaryTag)var2.apply(var3)),
+         (var0x, var1x) -> var0x.put(var1x.build()),
+         CompoundBinaryTag$Builder::build,
+         Characteristics.UNORDERED
+      );
+   }
 
-    @NotNull
-    public static CompoundBinaryTag$Builder builder() {
-        return new CompoundTagBuilder();
-    }
+   @NotNull
+   static CompoundBinaryTag$Builder builder() {
+      return new CompoundTagBuilder();
+   }
 
-    @NotNull
-    public static CompoundBinaryTag$Builder builder(int n2) {
-        return new CompoundTagBuilder(n2);
-    }
+   @NotNull
+   static CompoundBinaryTag$Builder builder(int var0) {
+      return new CompoundTagBuilder(var0);
+   }
 
-    @NotNull
-    default public BinaryTagType<CompoundBinaryTag> type() {
-        return BinaryTagTypes.COMPOUND;
-    }
+   @NotNull
+   @Override
+   default BinaryTagType<CompoundBinaryTag> type() {
+      return BinaryTagTypes.COMPOUND;
+   }
 
-    public boolean contains(@NotNull String var1);
+   boolean contains(@NotNull String var1);
 
-    public boolean contains(@NotNull String var1, @NotNull BinaryTagType<?> var2);
+   boolean contains(@NotNull String var1, @NotNull BinaryTagType<?> var2);
 
-    @NotNull
-    public Set<String> keySet();
+   @NotNull
+   Set<String> keySet();
 
-    @Nullable
-    public BinaryTag get(String var1);
+   @Nullable
+   BinaryTag get(String var1);
 
-    public int size();
+   int size();
 
-    public boolean isEmpty();
+   boolean isEmpty();
 
-    default public boolean getBoolean(@NotNull String string) {
-        return this.getBoolean(string, false);
-    }
+   default boolean getBoolean(@NotNull String var1) {
+      return this.getBoolean(var1, false);
+   }
 
-    default public boolean getBoolean(@NotNull String string, boolean bl2) {
-        BinaryTag binaryTag = this.get(string);
-        if (binaryTag instanceof ByteBinaryTag) {
-            return ((ByteBinaryTag)binaryTag).value() != 0;
-        }
-        return bl2;
-    }
+   default boolean getBoolean(@NotNull String var1, boolean var2) {
+      BinaryTag var3 = this.get(var1);
+      return var3 instanceof ByteBinaryTag ? ((ByteBinaryTag)var3).value() != 0 : var2;
+   }
 
-    default public byte getByte(@NotNull String string) {
-        return this.getByte(string, (byte)0);
-    }
+   default byte getByte(@NotNull String var1) {
+      return this.getByte(var1, (byte)0);
+   }
 
-    public byte getByte(@NotNull String var1, byte var2);
+   byte getByte(@NotNull String var1, byte var2);
 
-    default public short getShort(@NotNull String string) {
-        return this.getShort(string, (short)0);
-    }
+   default short getShort(@NotNull String var1) {
+      return this.getShort(var1, (short)0);
+   }
 
-    public short getShort(@NotNull String var1, short var2);
+   short getShort(@NotNull String var1, short var2);
 
-    default public int getInt(@NotNull String string) {
-        return this.getInt(string, 0);
-    }
+   default int getInt(@NotNull String var1) {
+      return this.getInt(var1, 0);
+   }
 
-    public int getInt(@NotNull String var1, int var2);
+   int getInt(@NotNull String var1, int var2);
 
-    default public long getLong(@NotNull String string) {
-        return this.getLong(string, 0L);
-    }
+   default long getLong(@NotNull String var1) {
+      return this.getLong(var1, 0L);
+   }
 
-    public long getLong(@NotNull String var1, long var2);
+   long getLong(@NotNull String var1, long var2);
 
-    default public float getFloat(@NotNull String string) {
-        return this.getFloat(string, 0.0f);
-    }
+   default float getFloat(@NotNull String var1) {
+      return this.getFloat(var1, 0.0F);
+   }
 
-    public float getFloat(@NotNull String var1, float var2);
+   float getFloat(@NotNull String var1, float var2);
 
-    default public double getDouble(@NotNull String string) {
-        return this.getDouble(string, 0.0);
-    }
+   default double getDouble(@NotNull String var1) {
+      return this.getDouble(var1, 0.0);
+   }
 
-    public double getDouble(@NotNull String var1, double var2);
+   double getDouble(@NotNull String var1, double var2);
 
-    public byte[] getByteArray(@NotNull String var1);
+   byte[] getByteArray(@NotNull String var1);
 
-    @Contract(value="_, !null -> !null")
-    public byte[] getByteArray(@NotNull String var1, byte[] var2);
+   @Contract("_, !null -> !null")
+   byte[] getByteArray(@NotNull String var1, byte[] var2);
 
-    @NotNull
-    default public String getString(@NotNull String string) {
-        return this.getString(string, "");
-    }
+   @NotNull
+   default String getString(@NotNull String var1) {
+      return this.getString(var1, "");
+   }
 
-    @Contract(value="_, !null -> !null")
-    @Nullable
-    public String getString(@NotNull String var1, @Nullable String var2);
+   @Contract("_, !null -> !null")
+   @Nullable
+   String getString(@NotNull String var1, @Nullable String var2);
 
-    @NotNull
-    default public ListBinaryTag getList(@NotNull String string) {
-        return this.getList(string, ListBinaryTag.empty());
-    }
+   @NotNull
+   default ListBinaryTag getList(@NotNull String var1) {
+      return this.getList(var1, ListBinaryTag.empty());
+   }
 
-    @Contract(value="_, !null -> !null")
-    @Nullable
-    public ListBinaryTag getList(@NotNull String var1, @Nullable ListBinaryTag var2);
+   @Contract("_, !null -> !null")
+   @Nullable
+   ListBinaryTag getList(@NotNull String var1, @Nullable ListBinaryTag var2);
 
-    @NotNull
-    default public ListBinaryTag getList(@NotNull String string, @NotNull BinaryTagType<? extends BinaryTag> binaryTagType) {
-        return this.getList(string, binaryTagType, ListBinaryTag.empty());
-    }
+   @NotNull
+   default ListBinaryTag getList(@NotNull String var1, @NotNull BinaryTagType<? extends BinaryTag> var2) {
+      return this.getList(var1, var2, ListBinaryTag.empty());
+   }
 
-    @Contract(value="_, _, !null -> !null")
-    @Nullable
-    public ListBinaryTag getList(@NotNull String var1, @NotNull BinaryTagType<? extends BinaryTag> var2, @Nullable ListBinaryTag var3);
+   @Contract("_, _, !null -> !null")
+   @Nullable
+   ListBinaryTag getList(@NotNull String var1, @NotNull BinaryTagType<? extends BinaryTag> var2, @Nullable ListBinaryTag var3);
 
-    @NotNull
-    default public CompoundBinaryTag getCompound(@NotNull String string) {
-        return this.getCompound(string, CompoundBinaryTag.empty());
-    }
+   @NotNull
+   default CompoundBinaryTag getCompound(@NotNull String var1) {
+      return this.getCompound(var1, empty());
+   }
 
-    @Contract(value="_, !null -> !null")
-    @Nullable
-    public CompoundBinaryTag getCompound(@NotNull String var1, @Nullable CompoundBinaryTag var2);
+   @Contract("_, !null -> !null")
+   @Nullable
+   CompoundBinaryTag getCompound(@NotNull String var1, @Nullable CompoundBinaryTag var2);
 
-    public int[] getIntArray(@NotNull String var1);
+   int[] getIntArray(@NotNull String var1);
 
-    @Contract(value="_, !null -> !null")
-    public int[] getIntArray(@NotNull String var1, int[] var2);
+   @Contract("_, !null -> !null")
+   int[] getIntArray(@NotNull String var1, int[] var2);
 
-    public long[] getLongArray(@NotNull String var1);
+   long[] getLongArray(@NotNull String var1);
 
-    @Contract(value="_, !null -> !null")
-    public long[] getLongArray(@NotNull String var1, long[] var2);
+   @Contract("_, !null -> !null")
+   long[] getLongArray(@NotNull String var1, long[] var2);
 
-    public Stream<Map.Entry<String, ? extends BinaryTag>> stream();
+   Stream<Entry<String, ? extends BinaryTag>> stream();
 }
-

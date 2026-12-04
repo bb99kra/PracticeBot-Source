@@ -1,60 +1,43 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
 
-import com.sheldera.practicebot.x.nN;
-import com.sheldera.practicebot.x.uP;
-
+// $VF: synthetic class
 class of {
-    static final /* synthetic */ int[] cvm;
-    static final /* synthetic */ int[] cvn;
+   static {
+      try {
+         cvn[uP.DESPAWN.ordinal()] = 1;
+      } catch (NoSuchFieldError var7) {
+      }
 
-    static {
-        cvn = new int[uP.values().length];
-        try {
-            of.cvn[uP.DESPAWN.ordinal()] = 1;
-        }
-        catch (NoSuchFieldError noSuchFieldError) {
-            // empty catch block
-        }
-        try {
-            of.cvn[uP.RESPAWN.ordinal()] = 2;
-        }
-        catch (NoSuchFieldError noSuchFieldError) {
-            // empty catch block
-        }
-        try {
-            of.cvn[uP.NONE.ordinal()] = 3;
-        }
-        catch (NoSuchFieldError noSuchFieldError) {
-            // empty catch block
-        }
-        cvm = new int[nN.values().length];
-        try {
-            of.cvm[nN.CPVP.ordinal()] = 1;
-        }
-        catch (NoSuchFieldError noSuchFieldError) {
-            // empty catch block
-        }
-        try {
-            of.cvm[nN.MACE.ordinal()] = 2;
-        }
-        catch (NoSuchFieldError noSuchFieldError) {
-            // empty catch block
-        }
-        try {
-            of.cvm[nN.CART.ordinal()] = 3;
-        }
-        catch (NoSuchFieldError noSuchFieldError) {
-            // empty catch block
-        }
-        try {
-            of.cvm[nN.UHC.ordinal()] = 4;
-        }
-        catch (NoSuchFieldError noSuchFieldError) {
-            // empty catch block
-        }
-    }
+      try {
+         cvn[uP.RESPAWN.ordinal()] = 2;
+      } catch (NoSuchFieldError var6) {
+      }
+
+      try {
+         cvn[uP.NONE.ordinal()] = 3;
+      } catch (NoSuchFieldError var5) {
+      }
+
+      cvm = new int[nN.values().length];
+
+      try {
+         cvm[nN.CPVP.ordinal()] = 1;
+      } catch (NoSuchFieldError var4) {
+      }
+
+      try {
+         cvm[nN.MACE.ordinal()] = 2;
+      } catch (NoSuchFieldError var3) {
+      }
+
+      try {
+         cvm[nN.CART.ordinal()] = 3;
+      } catch (NoSuchFieldError var2) {
+      }
+
+      try {
+         cvm[nN.UHC.ordinal()] = 4;
+      } catch (NoSuchFieldError var1) {
+      }
+   }
 }
-

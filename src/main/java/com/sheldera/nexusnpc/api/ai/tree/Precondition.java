@@ -1,27 +1,19 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.nexusnpc.api.ai.tree;
 
-import com.sheldera.nexusnpc.api.ai.tree.Behavior;
-import com.sheldera.nexusnpc.api.ai.tree.Precondition$RunPrecondition;
-import com.sheldera.nexusnpc.api.ai.tree.Precondition$WrappingPrecondition;
 import java.util.function.Supplier;
 
-public abstract class Precondition
-implements Behavior {
-    protected final Supplier<Boolean> asv;
+public abstract class Precondition implements Behavior {
+   protected final Supplier<Boolean> asv;
 
-    protected Precondition(Supplier<Boolean> supplier) {
-        this.asv = supplier;
-    }
+   protected Precondition(Supplier<Boolean> var1) {
+      this.asv = var1;
+   }
 
-    public static Precondition h(Supplier<Boolean> supplier) {
-        return new Precondition$RunPrecondition(supplier);
-    }
+   public static Precondition h(Supplier<Boolean> var0) {
+      return new Precondition$RunPrecondition(var0);
+   }
 
-    public static Precondition b(Behavior behavior, Supplier<Boolean> supplier) {
-        return new Precondition$WrappingPrecondition(behavior, supplier);
-    }
+   public static Precondition b(Behavior var0, Supplier<Boolean> var1) {
+      return new Precondition$WrappingPrecondition(var0, var1);
+   }
 }
-

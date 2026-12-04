@@ -1,34 +1,20 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.google.common.base.Splitter
- *  org.bukkit.command.CommandSender
- */
 package com.sheldera.nexusnpc.api.command;
 
 import com.google.common.base.Splitter;
-import com.sheldera.nexusnpc.api.command.Arg$FlagValidator;
-import com.sheldera.nexusnpc.api.command.CommandContext;
 import com.sheldera.nexusnpc.api.npc.NPC;
 import java.util.List;
 import java.util.stream.Collectors;
 import org.bukkit.command.CommandSender;
 
-public class Arg$FloatArrayFlagValidator
-implements Arg$FlagValidator<float[]> {
-    public float[] c(CommandContext commandContext, CommandSender commandSender, NPC nPC, String string2) {
-        List list = Splitter.on((char)',').splitToStream((CharSequence)string2).map(string -> Float.valueOf(Float.parseFloat(string))).collect(Collectors.toList());
-        float[] fArray = new float[list.size()];
-        for (int i2 = 0; i2 < list.size(); ++i2) {
-            fArray[i2] = ((Float)list.get(i2)).floatValue();
-        }
-        return fArray;
-    }
+public class Arg$FloatArrayFlagValidator implements Arg$FlagValidator<float[]> {
+   public float[] c(CommandContext var1, CommandSender var2, NPC var3, String var4) {
+      List var5 = Splitter.on(',').splitToStream(var4).map(var0 -> Float.parseFloat(var0)).collect(Collectors.toList());
+      float[] var6 = new float[var5.size()];
 
-    @Override
-    public /* synthetic */ Object a(CommandContext commandContext, CommandSender commandSender, NPC nPC, String string) {
-        return this.c(commandContext, commandSender, nPC, string);
-    }
+      for (int var7 = 0; var7 < var5.size(); var7++) {
+         var6[var7] = (Float)var5.get(var7);
+      }
+
+      return var6;
+   }
 }
-

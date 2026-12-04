@@ -1,18 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.server.level.ChunkMap
- *  net.minecraft.server.level.ChunkMap$TrackedEntity
- *  net.minecraft.server.level.ServerEntity
- *  net.minecraft.server.level.ServerPlayer
- *  net.minecraft.server.network.ServerPlayerConnection
- *  net.minecraft.world.entity.Entity
- *  org.bukkit.Bukkit
- *  org.bukkit.entity.Entity
- *  org.bukkit.entity.Player
- *  org.bukkit.event.Event
- */
 package com.sheldera.nexusnpc.nms.v26_2_R1.util;
 
 import com.sheldera.nexusnpc.api.NexusCoreAPI;
@@ -21,11 +6,8 @@ import com.sheldera.nexusnpc.api.npc.NPC;
 import com.sheldera.nexusnpc.api.npc.NPC$Metadata;
 import com.sheldera.nexusnpc.api.util.SpigotUtil;
 import com.sheldera.nexusnpc.nms.v26_2_R1.entity.EntityHumanNPC;
-import com.sheldera.nexusnpc.nms.v26_2_R1.util.NMSImpl;
-import com.sheldera.nexusnpc.nms.v26_2_R1.util.NexusEntityTracker$1;
 import com.sheldera.practicebot.x.hz;
 import com.sheldera.practicebot.x.lc;
-import com.sheldera.practicebot.x.nL;
 import java.lang.invoke.MethodHandle;
 import java.util.Collection;
 import java.util.Objects;
@@ -37,191 +19,167 @@ import java.util.stream.Collectors;
 import net.minecraft.server.level.ChunkMap;
 import net.minecraft.server.level.ServerEntity;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.level.ChunkMap.TrackedEntity;
 import net.minecraft.server.network.ServerPlayerConnection;
+import net.minecraft.world.entity.Entity;
 import org.bukkit.Bukkit;
-import org.bukkit.entity.Entity;
-import org.bukkit.entity.Player;
-import org.bukkit.event.Event;
 
-public class NexusEntityTracker
-extends ChunkMap.TrackedEntity {
-    private final Set<UUID> caa;
-    final Set<ServerPlayerConnection> cab;
-    final net.minecraft.world.entity.Entity cac;
-    private static volatile Boolean bRH;
-    private static final MethodHandle cad;
-    private static final MethodHandle cae;
-    private static final MethodHandle caf;
-    private static final MethodHandle cag;
-    private static final MethodHandle cah;
-    private static final MethodHandle cai;
-    private static final MethodHandle caj;
-    private static final /* synthetic */ String cak;
+public class NexusEntityTracker extends TrackedEntity {
+   private final Set<UUID> caa;
+   final Set<ServerPlayerConnection> cab;
+   final Entity cac;
+   private static volatile Boolean bRH;
+   private static final MethodHandle cad = NMSImpl.SERVER_ENTITY_TRACK_DELTA;
+   private static final MethodHandle cae = lc.d(TrackedEntity.class, Entity.class);
+   private static final MethodHandle caf = lc.d(TrackedEntity.class, ServerEntity.class);
+   private static final MethodHandle cag = lc.d(TrackedEntity.class, int.class);
+   private static final MethodHandle cah = lc.c(TrackedEntity.class, int.class);
+   private static final MethodHandle cai = lc.c(TrackedEntity.class, Set.class);
+   private static final MethodHandle caj = NMSImpl.SERVER_ENTITY_UPDATE_INTERVAL;
 
-    public NexusEntityTracker(ChunkMap chunkMap, net.minecraft.world.entity.Entity entity, int n2, int n3, boolean bl2) {
-        ChunkMap chunkMap2 = chunkMap;
-        Objects.requireNonNull(chunkMap2);
-        super(chunkMap2, entity, n2, n3, bl2);
-        this.caa = ConcurrentHashMap.newKeySet();
-        this.cab = this.seenBy;
-        this.cac = entity;
-        try {
-            cai.invoke(this, new NexusEntityTracker$1(this));
-        }
-        catch (Throwable throwable) {
-            throwable.printStackTrace();
-        }
-    }
+   public NexusEntityTracker(ChunkMap var1, Entity var2, int var3, int var4, boolean var5) {
+      Objects.requireNonNull(var1);
+      super(var1, var2, var3, var4, var5);
+      this.caa = ConcurrentHashMap.newKeySet();
+      this.cab = this.seenBy;
+      this.cac = var2;
 
-    public NexusEntityTracker(ChunkMap chunkMap, ChunkMap.TrackedEntity trackedEntity) {
-        this(chunkMap, NexusEntityTracker.b(trackedEntity), NexusEntityTracker.c(trackedEntity), NexusEntityTracker.d(trackedEntity), NexusEntityTracker.a(trackedEntity));
-    }
+      try {
+         cai.invoke((NexusEntityTracker)this, (NexusEntityTracker$1)(new NexusEntityTracker$1(this)));
+      } catch (Throwable var7) {
+         var7.printStackTrace();
+      }
+   }
 
-    private void a(NPC nPC, ServerPlayer serverPlayer, Consumer<Boolean> consumer) {
-        NexusCoreAPI.in().a((Entity)serverPlayer.getBukkitEntity(), () -> consumer.accept(this.a(nPC, serverPlayer)));
-    }
+   public NexusEntityTracker(ChunkMap var1, TrackedEntity var2) {
+      this(var1, b(var2), c(var2), d(var2), a(var2));
+   }
 
-    private boolean a(NPC nPC, ServerPlayer serverPlayer) {
-        Object object;
-        if (NPCSeenByPlayerEvent.getHandlerList().getRegisteredListeners().length > 0) {
-            object = new NPCSeenByPlayerEvent(nPC, (Player)serverPlayer.getBukkitEntity());
+   private void a(NPC var1, ServerPlayer var2, Consumer<Boolean> var3) {
+      NexusCoreAPI.in().a(var2.getBukkitEntity(), () -> var3.accept(this.a(var1, var2)));
+   }
+
+   private boolean a(NPC var1, ServerPlayer var2) {
+      if (NPCSeenByPlayerEvent.getHandlerList().getRegisteredListeners().length > 0) {
+         NPCSeenByPlayerEvent var3 = new NPCSeenByPlayerEvent(var1, var2.getBukkitEntity());
+
+         try {
+            Bukkit.getPluginManager().callEvent(var3);
+         } catch (IllegalStateException var6) {
+            bRH = true;
+            throw var6;
+         }
+
+         if (var3.isCancelled()) {
+            return true;
+         }
+      }
+
+      Integer var7 = var1.mU().a(NPC$Metadata.TRACKING_RANGE);
+      if (cah != null && var7 != null && var1.mU().b(cak, -1) != var7) {
+         try {
+            cah.invoke((NexusEntityTracker)this, (Integer)var7);
+            var1.mU().a(cak, var7);
+         } catch (Throwable var5) {
+            var5.printStackTrace();
+         }
+      }
+
+      return false;
+   }
+
+   private void c(ServerPlayer var1) {
+      UUID var2 = var1.getUUID();
+      if (this.caa.add(var2)) {
+         NexusCoreAPI.in().a(var1.getBukkitEntity(), () -> {
             try {
-                Bukkit.getPluginManager().callEvent((Event)object);
-            }
-            catch (IllegalStateException illegalStateException) {
-                bRH = true;
-                throw illegalStateException;
-            }
-            if (((NPCSeenByPlayerEvent)((Object)object)).isCancelled()) {
-                return true;
-            }
-        }
-        object = (Integer)nPC.mU().a(NPC$Metadata.TRACKING_RANGE);
-        if (cah != null && object != null && nPC.mU().b(cak, -1).intValue() != ((Integer)object).intValue()) {
-            try {
-                cah.invoke(this, (Integer)object);
-                nPC.mU().a(cak, object);
-            }
-            catch (Throwable throwable) {
-                throwable.printStackTrace();
-            }
-        }
-        return false;
-    }
+               if (this.cac.isRemoved()) {
+                  return;
+               }
 
-    private void c(ServerPlayer serverPlayer) {
-        UUID uUID = serverPlayer.getUUID();
-        if (!this.caa.add(uUID)) {
-            return;
-        }
-        NexusCoreAPI.in().a((Entity)serverPlayer.getBukkitEntity(), () -> {
-            try {
-                if (this.cac.isRemoved()) {
-                    return;
-                }
-                if (!this.seenBy.contains(serverPlayer.connection) && this.cac instanceof hz && this.a(((hz)this.cac).getNPC(), serverPlayer)) {
-                    return;
-                }
-                super.updatePlayer(serverPlayer);
+               if (this.seenBy.contains(var1.connection) || !(this.cac instanceof hz) || !this.a(((hz)this.cac).getNPC(), var1)) {
+                  super.updatePlayer(var1);
+                  return;
+               }
+            } finally {
+               this.caa.remove(var2);
             }
-            finally {
-                this.caa.remove(uUID);
-            }
-        });
-    }
+         });
+      }
+   }
 
-    public void removePlayer(ServerPlayer serverPlayer) {
-        if (serverPlayer instanceof EntityHumanNPC) {
-            return;
-        }
-        if (!SpigotUtil.oF()) {
-            super.removePlayer(serverPlayer);
-            return;
-        }
-        NexusCoreAPI.in().a((Entity)serverPlayer.getBukkitEntity(), () -> NexusEntityTracker.super.removePlayer(serverPlayer));
-    }
+   public void removePlayer(ServerPlayer var1) {
+      if (!(var1 instanceof EntityHumanNPC)) {
+         if (!SpigotUtil.oF()) {
+            super.removePlayer(var1);
+         } else {
+            NexusCoreAPI.in().a(var1.getBukkitEntity(), () -> a(this, var1));
+         }
+      }
+   }
 
-    public void updatePlayer(ServerPlayer serverPlayer) {
-        if (serverPlayer instanceof EntityHumanNPC) {
-            return;
-        }
-        if (SpigotUtil.oF()) {
-            this.c(serverPlayer);
-            return;
-        }
-        if (!this.cac.isRemoved() && !this.seenBy.contains(serverPlayer.connection) && this.cac instanceof hz) {
-            NPC nPC = ((hz)this.cac).getNPC();
+   public void updatePlayer(ServerPlayer var1) {
+      if (!(var1 instanceof EntityHumanNPC)) {
+         if (SpigotUtil.oF()) {
+            this.c(var1);
+         } else if (!this.cac.isRemoved() && !this.seenBy.contains(var1.connection) && this.cac instanceof hz) {
+            NPC var2 = ((hz)this.cac).getNPC();
             if (bRH == null) {
-                bRH = !Bukkit.isPrimaryThread();
+               bRH = !Bukkit.isPrimaryThread();
             }
-            this.a(nPC, serverPlayer, (Boolean bl2) -> {
-                if (bl2.booleanValue()) {
-                    return;
-                }
-                super.updatePlayer(serverPlayer);
+
+            this.a(var2, var1, var2x -> {
+               if (!var2x) {
+                  super.updatePlayer(var1);
+               }
             });
-            return;
-        }
-        super.updatePlayer(serverPlayer);
-    }
+         } else {
+            super.updatePlayer(var1);
+         }
+      }
+   }
 
-    public static Collection<Entity> getSeenBy(ChunkMap.TrackedEntity trackedEntity) {
-        return trackedEntity.seenBy.stream().map(serverPlayerConnection -> serverPlayerConnection.getPlayer().getBukkitEntity()).collect(Collectors.toSet());
-    }
+   public static Collection<org.bukkit.entity.Entity> getSeenBy(TrackedEntity var0) {
+      return var0.seenBy.stream().map(var0x -> var0x.getPlayer().getBukkitEntity()).collect(Collectors.toSet());
+   }
 
-    static void a(ChunkMap.TrackedEntity trackedEntity, NexusEntityTracker nexusEntityTracker) {
-        nexusEntityTracker.cab.addAll(trackedEntity.seenBy);
-    }
+   static void a(TrackedEntity var0, NexusEntityTracker var1) {
+      var1.cab.addAll(var0.seenBy);
+   }
 
-    private static boolean a(ChunkMap.TrackedEntity trackedEntity) {
-        try {
-            return cad.invoke(caf.invoke(trackedEntity));
-        }
-        catch (Throwable throwable) {
-            throwable.printStackTrace();
-            return false;
-        }
-    }
+   private static boolean a(TrackedEntity var0) {
+      try {
+         return (boolean)cad.invoke((Object)(Object)caf.invoke((TrackedEntity)var0));
+      } catch (Throwable var2) {
+         var2.printStackTrace();
+         return false;
+      }
+   }
 
-    private static net.minecraft.world.entity.Entity b(ChunkMap.TrackedEntity trackedEntity) {
-        try {
-            return cae.invoke(trackedEntity);
-        }
-        catch (Throwable throwable) {
-            throwable.printStackTrace();
-            return null;
-        }
-    }
+   private static Entity b(TrackedEntity var0) {
+      try {
+         return (Entity)cae.invoke((TrackedEntity)var0);
+      } catch (Throwable var2) {
+         var2.printStackTrace();
+         return null;
+      }
+   }
 
-    private static int c(ChunkMap.TrackedEntity trackedEntity) {
-        try {
-            return cag.invoke(trackedEntity);
-        }
-        catch (Throwable throwable) {
-            throwable.printStackTrace();
-            return 0;
-        }
-    }
+   private static int c(TrackedEntity var0) {
+      try {
+         return (Integer)cag.invoke((TrackedEntity)var0);
+      } catch (Throwable var2) {
+         var2.printStackTrace();
+         return 0;
+      }
+   }
 
-    private static int d(ChunkMap.TrackedEntity trackedEntity) {
-        try {
-            return caj.invoke(caf.invoke(trackedEntity));
-        }
-        catch (Throwable throwable) {
-            throwable.printStackTrace();
-            return 0;
-        }
-    }
-
-    static {
-        cak = nL.h("0/L0Lh82vcBd9NDkh/tKkVAt+A==", -76672865);
-        cad = NMSImpl.SERVER_ENTITY_TRACK_DELTA;
-        cae = lc.d(ChunkMap.TrackedEntity.class, net.minecraft.world.entity.Entity.class);
-        caf = lc.d(ChunkMap.TrackedEntity.class, ServerEntity.class);
-        cag = lc.d(ChunkMap.TrackedEntity.class, Integer.TYPE);
-        cah = lc.c(ChunkMap.TrackedEntity.class, Integer.TYPE);
-        cai = lc.c(ChunkMap.TrackedEntity.class, Set.class);
-        caj = NMSImpl.SERVER_ENTITY_UPDATE_INTERVAL;
-    }
+   private static int d(TrackedEntity var0) {
+      try {
+         return (int)caj.invoke((Object)(Object)caf.invoke((TrackedEntity)var0));
+      } catch (Throwable var2) {
+         var2.printStackTrace();
+         return 0;
+      }
+   }
 }
-

@@ -1,14 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.world.IInventory
- *  net.minecraft.world.inventory.ContainerAnvil
- *  org.bukkit.Location
- *  org.bukkit.craftbukkit.v1_21_R7.inventory.CraftInventoryAnvil
- *  org.bukkit.inventory.Inventory
- *  org.bukkit.inventory.ItemStack
- */
 package com.sheldera.practicebot.x;
 
 import com.sheldera.nexusnpc.api.gui.ForwardingInventory;
@@ -19,24 +8,21 @@ import org.bukkit.craftbukkit.v1_21_R7.inventory.CraftInventoryAnvil;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 
-public class me
-extends CraftInventoryAnvil
-implements ForwardingInventory {
-    private final Inventory bRD;
+public class me extends CraftInventoryAnvil implements ForwardingInventory {
+   private final Inventory bRD;
 
-    public me(Location location, IInventory iInventory, IInventory iInventory2, ContainerAnvil containerAnvil, Inventory inventory) {
-        super(location, iInventory, iInventory2);
-        this.bRD = inventory;
-    }
+   public me(Location var1, IInventory var2, IInventory var3, ContainerAnvil var4, Inventory var5) {
+      super(var1, var2, var3);
+      this.bRD = var5;
+   }
 
-    @Override
-    public Inventory getWrapped() {
-        return this.bRD;
-    }
+   @Override
+   public Inventory getWrapped() {
+      return this.bRD;
+   }
 
-    public void setItem(int n2, ItemStack itemStack) {
-        super.setItem(n2, itemStack);
-        this.bRD.setItem(n2, itemStack);
-    }
+   public void setItem(int var1, ItemStack var2) {
+      super.setItem(var1, var2);
+      this.bRD.setItem(var1, var2);
+   }
 }
-

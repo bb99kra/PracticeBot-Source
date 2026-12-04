@@ -1,25 +1,17 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.ApiStatus$Internal
- *  org.jetbrains.annotations.NotNull
- */
 package nexus.libs.kyori.adventure.internal;
 
 import nexus.libs.kyori.examination.Examinable;
 import nexus.libs.kyori.examination.string.StringExaminer;
-import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.ApiStatus.Internal;
 
-@ApiStatus.Internal
+@Internal
 public final class Internals {
-    private Internals() {
-    }
+   private Internals() {
+   }
 
-    @NotNull
-    public static String toString(@NotNull Examinable examinable) {
-        return examinable.examine(StringExaminer.simpleEscaping());
-    }
+   @NotNull
+   public static String toString(@NotNull Examinable var0) {
+      return var0.examine(StringExaminer.simpleEscaping());
+   }
 }
-

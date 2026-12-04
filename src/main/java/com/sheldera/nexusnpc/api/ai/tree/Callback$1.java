@@ -1,33 +1,21 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.nexusnpc.api.ai.tree;
 
-import com.sheldera.nexusnpc.api.ai.tree.BehaviorStatus;
-
+// $VF: synthetic class
 class Callback$1 {
-    static final /* synthetic */ int[] asa;
+   static {
+      try {
+         asa[BehaviorStatus.FAILURE.ordinal()] = 1;
+      } catch (NoSuchFieldError var3) {
+      }
 
-    static {
-        asa = new int[BehaviorStatus.values().length];
-        try {
-            Callback$1.asa[BehaviorStatus.FAILURE.ordinal()] = 1;
-        }
-        catch (NoSuchFieldError noSuchFieldError) {
-            // empty catch block
-        }
-        try {
-            Callback$1.asa[BehaviorStatus.SUCCESS.ordinal()] = 2;
-        }
-        catch (NoSuchFieldError noSuchFieldError) {
-            // empty catch block
-        }
-        try {
-            Callback$1.asa[BehaviorStatus.RESET_AND_REMOVE.ordinal()] = 3;
-        }
-        catch (NoSuchFieldError noSuchFieldError) {
-            // empty catch block
-        }
-    }
+      try {
+         asa[BehaviorStatus.SUCCESS.ordinal()] = 2;
+      } catch (NoSuchFieldError var2) {
+      }
+
+      try {
+         asa[BehaviorStatus.RESET_AND_REMOVE.ordinal()] = 3;
+      } catch (NoSuchFieldError var1) {
+      }
+   }
 }
-

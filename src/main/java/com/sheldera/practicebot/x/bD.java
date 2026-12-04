@@ -1,39 +1,26 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.sheldera.practicebot.x.bA$com.sheldera.practicebot.x.bC
- */
 package com.sheldera.practicebot.x;
 
-import com.sheldera.practicebot.x.E;
-import com.sheldera.practicebot.x.bA;
-import com.sheldera.practicebot.x.bB;
-import com.sheldera.practicebot.x.bC;
+class bD<T, R> {
+   private final bC<T, R>[] hN;
+   private int size;
 
-class bD {
-    private final bA.bC[] hN = E.a(bC.class, 64);
-    private int size = 0;
-    final /* synthetic */ bA hO;
+   private bD(bA var1) {
+      this.hO = var1;
+      this.hN = E.a((Class<bC<T, R>>)bC.class, 64);
+      this.size = 0;
+   }
 
-    private bD(bA bA2) {
-        this.hO = bA2;
-    }
+   bC<T, R> cS() {
+      bC var1 = this.hN[this.size++];
+      if (var1 == null) {
+         var1 = new bC(this.hO, null);
+         this.hN[this.size - 1] = var1;
+      }
 
-    bA.bC cS() {
-        Object object;
-        if ((object = this.hN[this.size++]) == null) {
-            this.hN[this.size - 1] = object = new bC(this.hO, null);
-        }
-        return object;
-    }
+      return var1;
+   }
 
-    bA.bC cT() {
-        return this.hN[--this.size];
-    }
-
-    /* synthetic */ bD(bA bA2, bB bB2) {
-        this(bA2);
-    }
+   bC<T, R> cT() {
+      return this.hN[--this.size];
+   }
 }
-

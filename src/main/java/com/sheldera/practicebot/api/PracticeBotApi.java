@@ -1,6 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.api;
 
 import com.sheldera.practicebot.api.bot.PracticeBotHandle;
@@ -18,54 +15,53 @@ import java.util.Optional;
 import java.util.UUID;
 
 public interface PracticeBotApi {
-    public String getApiVersion();
+   String getApiVersion();
 
-    public Optional<PracticeBotHandle> getBotByNpcUuid(UUID var1);
+   Optional<PracticeBotHandle> getBotByNpcUuid(UUID var1);
 
-    public Optional<PracticeBotHandle> getBotByEntityUuid(UUID var1);
+   Optional<PracticeBotHandle> getBotByEntityUuid(UUID var1);
 
-    public List<PracticeBotHandle> getActiveBots();
+   List<PracticeBotHandle> getActiveBots();
 
-    public Optional<BotTemplateView> getTemplate(String var1);
+   Optional<BotTemplateView> getTemplate(String var1);
 
-    public List<BotTemplateView> getTemplates();
+   List<BotTemplateView> getTemplates();
 
-    public Optional<MaceSettingsSnapshot> getTemplateMaceSettings(String var1);
+   Optional<MaceSettingsSnapshot> getTemplateMaceSettings(String var1);
 
-    default public Optional<CartSettingsSnapshot> getTemplateCartSettings(String string) {
-        return Optional.empty();
-    }
+   default Optional<CartSettingsSnapshot> getTemplateCartSettings(String var1) {
+      return Optional.empty();
+   }
 
-    default public Optional<UhcSettingsSnapshot> getTemplateUhcSettings(String string) {
-        return Optional.empty();
-    }
+   default Optional<UhcSettingsSnapshot> getTemplateUhcSettings(String var1) {
+      return Optional.empty();
+   }
 
-    public PracticeBotHandle spawnBot(BotSpawnRequest var1);
+   PracticeBotHandle spawnBot(BotSpawnRequest var1);
 
-    public boolean despawnBot(UUID var1);
+   boolean despawnBot(UUID var1);
 
-    public PracticeBotHandle applyTemplate(UUID var1, String var2, UUID var3);
+   PracticeBotHandle applyTemplate(UUID var1, String var2, UUID var3);
 
-    public PracticeBotHandle updateCpvpSettings(UUID var1, CpvpSettingsUpdateRequest var2);
+   PracticeBotHandle updateCpvpSettings(UUID var1, CpvpSettingsUpdateRequest var2);
 
-    public MaceSettingsSnapshot getMaceSettings(UUID var1);
+   MaceSettingsSnapshot getMaceSettings(UUID var1);
 
-    public PracticeBotHandle updateMaceSettings(UUID var1, MaceSettingsUpdateRequest var2);
+   PracticeBotHandle updateMaceSettings(UUID var1, MaceSettingsUpdateRequest var2);
 
-    default public CartSettingsSnapshot getCartSettings(UUID uUID) {
-        throw new UnsupportedOperationException("Cart settings are not supported by this API implementation.");
-    }
+   default CartSettingsSnapshot getCartSettings(UUID var1) {
+      throw new UnsupportedOperationException("Cart settings are not supported by this API implementation.");
+   }
 
-    default public PracticeBotHandle updateCartSettings(UUID uUID, CartSettingsUpdateRequest cartSettingsUpdateRequest) {
-        throw new UnsupportedOperationException("Cart settings are not supported by this API implementation.");
-    }
+   default PracticeBotHandle updateCartSettings(UUID var1, CartSettingsUpdateRequest var2) {
+      throw new UnsupportedOperationException("Cart settings are not supported by this API implementation.");
+   }
 
-    default public UhcSettingsSnapshot getUhcSettings(UUID uUID) {
-        throw new UnsupportedOperationException("UHC settings are not supported by this API implementation.");
-    }
+   default UhcSettingsSnapshot getUhcSettings(UUID var1) {
+      throw new UnsupportedOperationException("UHC settings are not supported by this API implementation.");
+   }
 
-    default public PracticeBotHandle updateUhcSettings(UUID uUID, UhcSettingsUpdateRequest uhcSettingsUpdateRequest) {
-        throw new UnsupportedOperationException("UHC settings are not supported by this API implementation.");
-    }
+   default PracticeBotHandle updateUhcSettings(UUID var1, UhcSettingsUpdateRequest var2) {
+      throw new UnsupportedOperationException("UHC settings are not supported by this API implementation.");
+   }
 }
-

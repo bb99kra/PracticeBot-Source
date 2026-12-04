@@ -1,49 +1,35 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.ApiStatus$NonExtendable
- *  org.jetbrains.annotations.NotNull
- */
 package nexus.libs.kyori.adventure.text;
 
 import java.util.Objects;
-import nexus.libs.kyori.adventure.text.ComponentLike;
-import nexus.libs.kyori.adventure.text.TranslationArgumentImpl;
-import nexus.libs.kyori.adventure.text.TranslationArgumentLike;
 import nexus.libs.kyori.examination.Examinable;
-import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.ApiStatus.NonExtendable;
 
-@ApiStatus.NonExtendable
-public interface TranslationArgument
-extends TranslationArgumentLike,
-Examinable {
-    @NotNull
-    public static TranslationArgument bool(boolean bl2) {
-        return new TranslationArgumentImpl(bl2);
-    }
+@NonExtendable
+public interface TranslationArgument extends TranslationArgumentLike, Examinable {
+   @NotNull
+   static TranslationArgument bool(boolean var0) {
+      return new TranslationArgumentImpl(var0);
+   }
 
-    @NotNull
-    public static TranslationArgument numeric(@NotNull Number number) {
-        return new TranslationArgumentImpl(Objects.requireNonNull(number, "value"));
-    }
+   @NotNull
+   static TranslationArgument numeric(@NotNull Number var0) {
+      return new TranslationArgumentImpl(Objects.requireNonNull(var0, "value"));
+   }
 
-    @NotNull
-    public static TranslationArgument component(@NotNull ComponentLike componentLike) {
-        if (componentLike instanceof TranslationArgumentLike) {
-            return ((TranslationArgumentLike)componentLike).asTranslationArgument();
-        }
-        return new TranslationArgumentImpl(Objects.requireNonNull(Objects.requireNonNull(componentLike, "value").asComponent(), "value.asComponent()"));
-    }
+   @NotNull
+   static TranslationArgument component(@NotNull ComponentLike var0) {
+      return (TranslationArgument)(var0 instanceof TranslationArgumentLike
+         ? ((TranslationArgumentLike)var0).asTranslationArgument()
+         : new TranslationArgumentImpl(Objects.requireNonNull(Objects.requireNonNull(var0, "value").asComponent(), "value.asComponent()")));
+   }
 
-    @NotNull
-    public Object value();
+   @NotNull
+   Object value();
 
-    @Override
-    @NotNull
-    default public TranslationArgument asTranslationArgument() {
-        return this;
-    }
+   @NotNull
+   @Override
+   default TranslationArgument asTranslationArgument() {
+      return this;
+   }
 }
-

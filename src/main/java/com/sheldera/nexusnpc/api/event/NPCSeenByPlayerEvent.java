@@ -1,49 +1,40 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.entity.Player
- *  org.bukkit.event.Cancellable
- *  org.bukkit.event.HandlerList
- */
 package com.sheldera.nexusnpc.api.event;
 
-import com.sheldera.nexusnpc.api.event.NPCEvent;
 import com.sheldera.nexusnpc.api.npc.NPC;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Cancellable;
 import org.bukkit.event.HandlerList;
 
-public class NPCSeenByPlayerEvent
-extends NPCEvent
-implements Cancellable {
-    private boolean azS;
-    private final Player azT;
-    private static final HandlerList azU = new HandlerList();
+public class NPCSeenByPlayerEvent extends NPCEvent implements Cancellable {
+   private boolean azS;
+   private final Player azT;
+   private static final HandlerList azU = new HandlerList();
 
-    public NPCSeenByPlayerEvent(NPC nPC, Player player) {
-        super(nPC);
-        this.azT = player;
-    }
+   public NPCSeenByPlayerEvent(NPC var1, Player var2) {
+      super(var1);
+      this.azT = var2;
+   }
 
-    public HandlerList getHandlers() {
-        return azU;
-    }
+   @Override
+   public HandlerList getHandlers() {
+      return azU;
+   }
 
-    public Player le() {
-        return this.azT;
-    }
+   public Player le() {
+      return this.azT;
+   }
 
-    public boolean isCancelled() {
-        return this.azS;
-    }
+   @Override
+   public boolean isCancelled() {
+      return this.azS;
+   }
 
-    public void setCancelled(boolean bl2) {
-        this.azS = bl2;
-    }
+   @Override
+   public void setCancelled(boolean var1) {
+      this.azS = var1;
+   }
 
-    public static HandlerList getHandlerList() {
-        return azU;
-    }
+   public static HandlerList getHandlerList() {
+      return azU;
+   }
 }
-

@@ -1,492 +1,716 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
 
-import com.sheldera.practicebot.x.k1;
-
 public class l1 {
-    static final int co = 5;
-    static final int cp = 32;
-    private static final int cq = 31;
-    private static final long cr = 0xFFFFFFFFL;
-    private static final long cs = -4294967296L;
-    private static final int ct = 4;
-    static int cu = 0;
-    static int cv = 0;
-    static int cw = 0;
-    static int cx = 0;
-    static long cy = 0L;
+   static final int co = 5;
+   static final int cp = 32;
+   private static final int cq = 31;
+   private static final long cr = 4294967295L;
+   private static final long cs = -4294967296L;
+   private static final int ct = 4;
+   static int cu = 0;
+   static int cv = 0;
+   static int cw = 0;
+   static int cx = 0;
+   static long cy = 0L;
 
-    public static long a(int[] nArray, int n2, int n3) {
-        int n4 = n2 >>> 5;
-        long l2 = (long)nArray[n4] & 0xFFFFFFFFL;
-        int n5 = (n2 & 0x1F) + n3;
-        if (n5 <= 32) {
-            l2 >>>= 32 - n5;
-        } else {
-            l2 <<= 32;
-            l2 |= (long)nArray[n4 + 1] & 0xFFFFFFFFL;
-            if ((n5 -= 32) <= 32) {
-                l2 >>>= 32 - n5;
+   public static long a(int[] var0, int var1, int var2) {
+      int var3 = var1 >>> 5;
+      long var4 = var0[var3] & 4294967295L;
+      int var6 = (var1 & 31) + var2;
+      if (var6 <= 32) {
+         var4 >>>= 32 - var6;
+      } else {
+         var6 -= 32;
+         var4 <<= 32;
+         var4 |= var0[var3 + 1] & 4294967295L;
+         if (var6 <= 32) {
+            var4 >>>= 32 - var6;
+         } else {
+            var6 -= 32;
+            int var7 = var0[var3 + 2] >>> 32 - var6;
+            var4 <<= var6;
+            var4 |= var7 & 4294967295L;
+         }
+      }
+
+      return var4 & ~(-1L << var2);
+   }
+
+   public static void a(int[] var0, int var1, int var2, long var3) {
+      int var5 = var1 >>> 5;
+      int var6 = 32 - (var1 & 31);
+
+      for (int var7 = 0; var7 < var2; var5++) {
+         long var8 = (1L << var6) - 1L;
+         int var10 = var6;
+         if (var7 + var6 > var2) {
+            int var11 = var7 + var6 - var2;
+            long var12 = (1L << var11) - 1L;
+            var8 &= ~var12;
+            var10 = var6 - var11;
+         }
+
+         var0[var5] &= (int)(~var8);
+         int var16 = var2 - (var7 + var6);
+         long var17 = var16 > 0 ? var3 >>> var16 : var3 << -var16;
+         long var14 = (1L << var6) - 1L;
+         var17 &= var14;
+         var0[var5] |= (int)var17;
+         var7 += var10;
+         var6 = 32;
+      }
+   }
+
+   public static void b(int[] var0, int var1, int var2) {
+      if (var2 != 0) {
+         cx++;
+         long var3 = System.currentTimeMillis();
+         int var5 = var0.length * 32 - var1 - var2;
+
+         for (int var6 = 0; var6 < var5; var6++) {
+            int var7 = var0.length * 32 - var2 - var6 - 1;
+            int var8 = var0.length * 32 - var6 - 1;
+            a(var0, var8, a(var0, var7));
+         }
+
+         long var9 = System.currentTimeMillis();
+         cy += var9 - var3;
+      }
+   }
+
+   public static void c(int[] var0, int var1, int var2) {
+      if (var2 != 0 && var1 + var2 < var0.length * 32) {
+         int var3 = var1 >>> 5;
+         int var4 = var1 & 31;
+         int var5 = var1 + var2 >>> 5;
+         int var6 = var1 + var2 & 31;
+         int var7 = var2 & 31;
+         int var8 = var2 >>> 5;
+         if (var7 > 0) {
+            for (int var9 = var0.length - 1; var9 > var5; var9--) {
+               var0[var9] = var0[var9 - var8] >>> var7 | var0[var9 - var8 - 1] << -var7;
+            }
+         } else {
+            for (int var12 = var0.length - 1; var12 > var5; var12--) {
+               var0[var12] = var0[var12 - var8];
+            }
+         }
+
+         int var13 = (int)(4294967295L >>> var6);
+         if (var6 < var4) {
+            int var10 = var0[var3 + 1];
+            var0[var5] = var0[var5] & ~var13 | Integer.rotateRight(var0[var3], var7) & var13;
+            int var11 = var13 >>> -var4;
+            var0[var5] = var0[var5] & ~var11 | var10 >>> var7 & var11;
+         } else {
+            var0[var5] = var0[var5] & ~var13 | Integer.rotateRight(var0[var3], var7) & var13;
+         }
+      }
+   }
+
+   public static void d(int[] var0, int var1, int var2) {
+      if (var2 != 0) {
+         cx++;
+         long var3 = System.currentTimeMillis();
+         int var5 = (int)Math.ceil(var2 / 32.0);
+         int var6 = var1 >> 5;
+         int var7 = var0.length - (var6 + var5);
+         int var8 = var0[var0.length - var5];
+         if (var7 != 0) {
+            System.arraycopy(var0, var6, var0, var6 + var5, var7);
+            int var9 = var5 * 32 - var2;
+            f(var0, var1 + var2, var9);
+            int var10 = 32 - var9;
+            b(new int[]{var8}, 0, var0, (var0.length - 1) * 32 + var10, var9);
+         } else {
+            int var12 = var1 & 31;
+            if (var1 + var2 < var0.length * 32) {
+               int var14 = var1 + var2 & 31;
+               int var11 = 32 - var14;
+               b(new int[]{var8}, var12, var0, (var0.length - 1) * 32 + var14, var11);
+            }
+         }
+
+         long var13 = System.currentTimeMillis();
+         cy += var13 - var3;
+      }
+   }
+
+   public static void e(int[] var0, int var1, int var2) {
+      if (var2 != 0) {
+         b(var0, var1 + var2, var0, var1, var0.length * 32 - var1 - var2);
+      }
+   }
+
+   public static void f(int[] var0, int var1, int var2) {
+      if (var2 != 0 && var1 + var2 < var0.length * 32) {
+         int var3 = var1 + var2 >>> 5;
+         int var4 = var1 + var2 & 31;
+         int var5 = var1 >>> 5;
+         int var6 = var1 & 31;
+         int var7 = var2 & 31;
+         int var8 = (int)(4294967295L >>> var6);
+         if (var6 <= var4) {
+            var0[var5] = (var0[var5] & ~var8 | Integer.rotateLeft(var0[var3], var7) & var8) & (int)(4294967295L << var7);
+         } else {
+            var0[var5] = var0[var5] & ~var8 | Integer.rotateLeft(var0[var3], var7) & var8;
+            var0[++var5] = var0[var3] << var7;
+            var0[var5] &= (int)(4294967295L << 32 - var6);
+         }
+
+         if (var7 > 0) {
+            for (int var9 = var3 + 1; var9 < var0.length; var9++) {
+               var0[var5] |= var0[var9] >>> -var7;
+               var0[++var5] = var0[var9] << var7;
+            }
+         } else {
+            for (int var10 = var3 + 1; var10 < var0.length; var10++) {
+               var0[++var5] = var0[var10] << var7;
+            }
+         }
+      }
+   }
+
+   public static void a(int[] var0, int var1, int[] var2, int var3, int var4) {
+      if (var4 != 0) {
+         if (var1 < var3) {
+            a(var0, var1, var2, var3, var4);
+         } else {
+            int var5 = var1 >>> 5;
+            int var6 = var1 + var4 - 1 >>> 5;
+            int var7 = var1 & 31;
+            int var8 = var3 >>> 5;
+            int var9 = var3 & 31;
+            int var10 = var1 - var3 & 31;
+            int var11 = (int)(4294967295L >>> var9);
+            int var12 = var0[var5];
+            if (var9 <= var7) {
+               if (var9 + var4 < 32) {
+                  throw new UnsupportedOperationException();
+               }
+
+               var2[var8] &= ~var11;
+               var2[var8] |= Integer.rotateLeft(var12, var10) & var11;
+               var2[var8] &= (int)(4294967295L << var10);
             } else {
-                int n6 = nArray[n4 + 2] >>> 32 - (n5 -= 32);
-                l2 <<= n5;
-                l2 |= (long)n6 & 0xFFFFFFFFL;
+               var2[var8] &= ~var11;
+               var2[var8] |= Integer.rotateLeft(var12, var10) & var11;
+               var2[++var8] = var12 << var10;
+               var2[var8] &= (int)(4294967295L << 32 - var9);
             }
-        }
-        return l2 &= -1L << n3 ^ 0xFFFFFFFFFFFFFFFFL;
-    }
 
-    public static void a(int[] nArray, int n2, int n3, long l2) {
-        int n4;
-        int n5 = n2 >>> 5;
-        int n6 = 32 - (n2 & 0x1F);
-        for (int i2 = 0; i2 < n3; i2 += n4) {
-            long l3;
-            int n7;
-            long l4 = (1L << n6) - 1L;
-            n4 = n6;
-            if (i2 + n4 > n3) {
-                n7 = i2 + n6 - n3;
-                l3 = (1L << n7) - 1L;
-                l4 &= l3 ^ 0xFFFFFFFFFFFFFFFFL;
-                n4 -= n7;
+            if (var6 > var5) {
+               int var13 = (int)(4294967295L << var10);
+
+               for (int var14 = var5 + 1; var14 < var6; var14++) {
+                  var2[var8] |= Integer.rotateLeft(var0[var14], var10) & ~var13;
+                  var2[++var8] = var0[var14] << var10 & var13;
+               }
+
+               int var21 = var7 + var4 & 31;
+               int var15 = var9 + var4 & 31;
+               int var16 = var0[var6];
+               if (var21 <= var15) {
+                  int var17 = (int)(var15 == 0 ? 4294967295L : ~(4294967295L >>> var15));
+                  int var18 = (int)(4294967295L >>> var15 - var21);
+                  int var19 = var17 & var18;
+                  if (var10 == 0) {
+                     var8++;
+                  }
+
+                  var2[var8] &= ~var19;
+                  var2[var8] |= Integer.rotateLeft(var16, var10) & var19;
+                  var2[var8] &= (int)(4294967295L << var10);
+               } else {
+                  int var22 = (int)(~(4294967295L >>> var15));
+                  int var23 = (int)(4294967295L >>> var15 - var21 + 32);
+                  int var24 = Integer.rotateLeft(var16, var10);
+                  var2[var8] &= ~var23;
+                  var2[var8] |= var24 & var23;
+                  var2[++var8] = var2[var8] & ~var22;
+                  var2[var8] |= var24 & var22;
+               }
             }
-            int n8 = n5;
-            nArray[n8] = nArray[n8] & (int)(l4 ^ 0xFFFFFFFFFFFFFFFFL);
-            n7 = n3 - (i2 + n6);
-            l3 = n7 > 0 ? l2 >>> n7 : l2 << -n7;
-            long l5 = (1L << n6) - 1L;
-            int n9 = n5++;
-            nArray[n9] = nArray[n9] | (int)(l3 &= l5);
-            n6 = 32;
-        }
-    }
+         }
+      }
+   }
 
-    public static void b(int[] nArray, int n2, int n3) {
-        if (n3 == 0) {
-            return;
-        }
-        ++cx;
-        long l2 = System.currentTimeMillis();
-        int n4 = nArray.length * 32 - n2 - n3;
-        for (int i2 = 0; i2 < n4; ++i2) {
-            int n5 = nArray.length * 32 - n3 - i2 - 1;
-            int n6 = nArray.length * 32 - i2 - 1;
-            l1.a(nArray, n6, l1.a(nArray, n5));
-        }
-        long l3 = System.currentTimeMillis();
-        cy += l3 - l2;
-    }
+   public static void b(int[] param0, int param1, int[] param2, int param3, int param4) {
+      // $VF: Couldn't be decompiled
+      // Please report this to the Vineflower issue tracker, at https://github.com/Vineflower/vineflower/issues with a copy of the class file (if you have the rights to distribute it!)
+      // java.lang.IllegalStateException: No common supertype for ternary expression
+      //   at org.jetbrains.java.decompiler.modules.decompiler.exps.FunctionExprent.getExprType(FunctionExprent.java:223)
+      //   at org.jetbrains.java.decompiler.modules.decompiler.exps.FunctionExprent.checkExprTypeBounds(FunctionExprent.java:371)
+      //   at org.jetbrains.java.decompiler.modules.decompiler.vars.VarTypeProcessor.checkTypeExpr(VarTypeProcessor.java:140)
+      //   at org.jetbrains.java.decompiler.modules.decompiler.vars.VarTypeProcessor.checkTypeExprent(VarTypeProcessor.java:121)
+      //   at org.jetbrains.java.decompiler.modules.decompiler.vars.VarTypeProcessor.lambda$processVarTypes$2(VarTypeProcessor.java:114)
+      //   at org.jetbrains.java.decompiler.modules.decompiler.flow.DirectGraph.iterateExprents(DirectGraph.java:107)
+      //   at org.jetbrains.java.decompiler.modules.decompiler.vars.VarTypeProcessor.processVarTypes(VarTypeProcessor.java:114)
+      //   at org.jetbrains.java.decompiler.modules.decompiler.vars.VarTypeProcessor.calculateVarTypes(VarTypeProcessor.java:44)
+      //   at org.jetbrains.java.decompiler.modules.decompiler.vars.VarVersionsProcessor.setVarVersions(VarVersionsProcessor.java:68)
+      //   at org.jetbrains.java.decompiler.modules.decompiler.vars.VarProcessor.setVarVersions(VarProcessor.java:47)
+      //   at org.jetbrains.java.decompiler.main.rels.MethodProcessor.codeToJava(MethodProcessor.java:302)
+      //
+      // Bytecode:
+      // 000: iload 4
+      // 002: ifne 006
+      // 005: return
+      // 006: lconst_0
+      // 007: lstore 5
+      // 009: iload 1
+      // 00a: bipush 5
+      // 00b: iushr
+      // 00c: istore 7
+      // 00e: bipush 32
+      // 010: iload 1
+      // 011: bipush 31
+      // 013: iand
+      // 014: isub
+      // 015: istore 8
+      // 017: iload 3
+      // 018: bipush 5
+      // 019: iushr
+      // 01a: istore 9
+      // 01c: iload 3
+      // 01d: bipush 31
+      // 01f: iand
+      // 020: istore 10
+      // 022: bipush 32
+      // 024: iload 3
+      // 025: bipush 31
+      // 027: iand
+      // 028: isub
+      // 029: istore 11
+      // 02b: bipush 0
+      // 02c: istore 12
+      // 02e: iload 4
+      // 030: istore 13
+      // 032: bipush 0
+      // 033: istore 14
+      // 035: bipush 0
+      // 036: istore 15
+      // 038: iload 8
+      // 03a: bipush 32
+      // 03c: if_icmpeq 078
+      // 03f: lconst_1
+      // 040: iload 8
+      // 042: lshl
+      // 043: lconst_1
+      // 044: lsub
+      // 045: lstore 16
+      // 047: lload 5
+      // 049: aload 0
+      // 04a: iload 7
+      // 04c: iaload
+      // 04d: i2l
+      // 04e: lload 16
+      // 050: land
+      // 051: lor
+      // 052: lstore 5
+      // 054: iload 8
+      // 056: istore 12
+      // 058: iload 8
+      // 05a: istore 14
+      // 05c: iinc 7 1
+      // 05f: iload 14
+      // 061: iload 13
+      // 063: if_icmple 078
+      // 066: lload 5
+      // 068: iload 14
+      // 06a: iload 13
+      // 06c: isub
+      // 06d: lushr
+      // 06e: lstore 5
+      // 070: iload 13
+      // 072: istore 14
+      // 074: iload 13
+      // 076: istore 12
+      // 078: lconst_1
+      // 079: iload 11
+      // 07b: lshl
+      // 07c: lconst_1
+      // 07d: lsub
+      // 07e: lstore 16
+      // 080: lload 16
+      // 082: ldc2_w -1
+      // 085: lxor
+      // 086: lstore 16
+      // 088: iload 11
+      // 08a: iload 4
+      // 08c: if_icmpge 094
+      // 08f: iload 11
+      // 091: goto 096
+      // 094: iload 4
+      // 096: istore 18
+      // 098: bipush 0
+      // 099: istore 19
+      // 09b: bipush 0
+      // 09c: istore 20
+      // 09e: iload 19
+      // 0a0: ifeq 0a8
+      // 0a3: iload 20
+      // 0a5: ifne 1c5
+      // 0a8: iload 14
+      // 0aa: iload 13
+      // 0ac: if_icmpge 0fa
+      // 0af: lload 5
+      // 0b1: bipush 32
+      // 0b3: lshl
+      // 0b4: lstore 5
+      // 0b6: lload 5
+      // 0b8: aload 0
+      // 0b9: iload 7
+      // 0bb: iaload
+      // 0bc: i2l
+      // 0bd: ldc2_w 4294967295
+      // 0c0: land
+      // 0c1: lor
+      // 0c2: lstore 5
+      // 0c4: iinc 14 32
+      // 0c7: iinc 12 32
+      // 0ca: iload 14
+      // 0cc: iload 13
+      // 0ce: if_icmplt 0fd
+      // 0d1: bipush 1
+      // 0d2: istore 19
+      // 0d4: iload 14
+      // 0d6: iload 13
+      // 0d8: if_icmple 0fd
+      // 0db: iload 14
+      // 0dd: iload 13
+      // 0df: isub
+      // 0e0: istore 21
+      // 0e2: lload 5
+      // 0e4: iload 21
+      // 0e6: lushr
+      // 0e7: lstore 5
+      // 0e9: iload 14
+      // 0eb: iload 21
+      // 0ed: isub
+      // 0ee: istore 14
+      // 0f0: iload 12
+      // 0f2: iload 21
+      // 0f4: isub
+      // 0f5: istore 12
+      // 0f7: goto 0fd
+      // 0fa: bipush 1
+      // 0fb: istore 19
+      // 0fd: iload 10
+      // 0ff: iload 12
+      // 101: iadd
+      // 102: bipush 32
+      // 104: if_icmpge 10a
+      // 107: goto 1c5
+      // 10a: lload 5
+      // 10c: lstore 21
+      // 10e: lload 21
+      // 110: iload 12
+      // 112: iload 18
+      // 114: isub
+      // 115: lushr
+      // 116: lstore 21
+      // 118: iload 18
+      // 11a: iload 12
+      // 11c: if_icmple 138
+      // 11f: lload 5
+      // 121: iload 18
+      // 123: iload 12
+      // 125: isub
+      // 126: lshl
+      // 127: lstore 21
+      // 129: ldc2_w -1
+      // 12c: iload 18
+      // 12e: iload 12
+      // 130: isub
+      // 131: lshl
+      // 132: ldc2_w -1
+      // 135: lxor
+      // 136: lstore 16
+      // 138: aload 2
+      // 139: iload 9
+      // 13b: dup2
+      // 13c: iaload
+      // 13d: lload 16
+      // 13f: l2i
+      // 140: iand
+      // 141: iastore
+      // 142: lload 21
+      // 144: ldc2_w 4294967295
+      // 147: land
+      // 148: lstore 21
+      // 14a: bipush 32
+      // 14c: istore 11
+      // 14e: aload 2
+      // 14f: iload 9
+      // 151: dup2
+      // 152: iaload
+      // 153: lload 21
+      // 155: l2i
+      // 156: ior
+      // 157: iastore
+      // 158: lconst_0
+      // 159: lstore 16
+      // 15b: iload 15
+      // 15d: iload 18
+      // 15f: iadd
+      // 160: istore 15
+      // 162: iload 12
+      // 164: iload 18
+      // 166: isub
+      // 167: istore 12
+      // 169: bipush 32
+      // 16b: istore 18
+      // 16d: iload 12
+      // 16f: bipush 32
+      // 171: if_icmple 1af
+      // 174: iinc 9 1
+      // 177: lload 5
+      // 179: lstore 21
+      // 17b: lload 21
+      // 17d: iload 12
+      // 17f: iload 18
+      // 181: isub
+      // 182: lushr
+      // 183: lstore 21
+      // 185: aload 2
+      // 186: iload 9
+      // 188: dup2
+      // 189: iaload
+      // 18a: lload 16
+      // 18c: l2i
+      // 18d: iand
+      // 18e: iastore
+      // 18f: lload 21
+      // 191: ldc2_w 4294967295
+      // 194: land
+      // 195: lstore 21
+      // 197: aload 2
+      // 198: iload 9
+      // 19a: dup2
+      // 19b: iaload
+      // 19c: lload 21
+      // 19e: l2i
+      // 19f: ior
+      // 1a0: iastore
+      // 1a1: iload 15
+      // 1a3: iload 18
+      // 1a5: iadd
+      // 1a6: istore 15
+      // 1a8: iload 12
+      // 1aa: iload 18
+      // 1ac: isub
+      // 1ad: istore 12
+      // 1af: iinc 7 1
+      // 1b2: iinc 9 1
+      // 1b5: iload 13
+      // 1b7: iload 15
+      // 1b9: isub
+      // 1ba: bipush 32
+      // 1bc: if_icmpgt 1c2
+      // 1bf: bipush 1
+      // 1c0: istore 20
+      // 1c2: goto 09e
+      // 1c5: iload 15
+      // 1c7: iload 13
+      // 1c9: if_icmpge 221
+      // 1cc: iload 13
+      // 1ce: iload 15
+      // 1d0: isub
+      // 1d1: istore 21
+      // 1d3: iload 15
+      // 1d5: ifne 1fb
+      // 1d8: ldc2_w 4294967295
+      // 1db: iload 21
+      // 1dd: lushr
+      // 1de: ldc2_w -4294967296
+      // 1e1: lor
+      // 1e2: lstore 16
+      // 1e4: lload 16
+      // 1e6: bipush 32
+      // 1e8: iload 11
+      // 1ea: isub
+      // 1eb: lushr
+      // 1ec: lstore 16
+      // 1ee: lload 5
+      // 1f0: iload 11
+      // 1f2: iload 21
+      // 1f4: isub
+      // 1f5: lshl
+      // 1f6: lstore 5
+      // 1f8: goto 20d
+      // 1fb: ldc2_w 4294967295
+      // 1fe: iload 21
+      // 200: lushr
+      // 201: lstore 16
+      // 203: lload 5
+      // 205: bipush 32
+      // 207: iload 21
+      // 209: isub
+      // 20a: lshl
+      // 20b: lstore 5
+      // 20d: aload 2
+      // 20e: iload 9
+      // 210: dup2
+      // 211: iaload
+      // 212: lload 16
+      // 214: l2i
+      // 215: iand
+      // 216: iastore
+      // 217: aload 2
+      // 218: iload 9
+      // 21a: dup2
+      // 21b: iaload
+      // 21c: lload 5
+      // 21e: l2i
+      // 21f: ior
+      // 220: iastore
+      // 221: return
+   }
 
-    public static void c(int[] nArray, int n2, int n3) {
-        int n4;
-        if (n3 == 0 || n2 + n3 >= nArray.length * 32) {
-            return;
-        }
-        int n5 = n2 >>> 5;
-        int n6 = n2 & 0x1F;
-        int n7 = n2 + n3 >>> 5;
-        int n8 = n2 + n3 & 0x1F;
-        int n9 = n3 & 0x1F;
-        int n10 = n3 >>> 5;
-        if (n9 > 0) {
-            for (n4 = nArray.length - 1; n4 > n7; --n4) {
-                nArray[n4] = nArray[n4 - n10] >>> n9 | nArray[n4 - n10 - 1] << -n9;
+   public static boolean a(int[] var0, int var1) {
+      int var2 = var1 >>> 5;
+      var1 &= 31;
+      return (var0[var2] & 1L << 31 - var1) != 0L;
+   }
+
+   public static void a(int[] var0, int var1, boolean var2) {
+      int var3 = var1 >>> 5;
+      var1 &= 31;
+      if (var2) {
+         var0[var3] |= (int)(1L << 31 - var1);
+      } else {
+         var0[var3] &= (int)(~(1L << 31 - var1));
+      }
+   }
+
+   public static int a(int[] var0, int var1, int var2, long var3, int var5, int var6) {
+      int var7 = var5 + var6;
+      int var8 = 0;
+      int var9 = var2 - 1;
+
+      while (var8 <= var9) {
+         int var10 = var8 + var9 >>> 1;
+         long var11 = a(var0, var10 * var7 + var1, var5);
+         if (var11 < var3) {
+            var8 = var10 + 1;
+         } else {
+            if (var11 <= var3) {
+               return var10;
             }
-        } else {
-            for (n4 = nArray.length - 1; n4 > n7; --n4) {
-                nArray[n4] = nArray[n4 - n10];
-            }
-        }
-        n4 = (int)(0xFFFFFFFFL >>> n8);
-        if (n8 < n6) {
-            int n11 = nArray[n5 + 1];
-            nArray[n7] = nArray[n7] & ~n4 | Integer.rotateRight(nArray[n5], n9) & n4;
-            int n12 = n4 >>> -n6;
-            nArray[n7] = nArray[n7] & ~n12 | n11 >>> n9 & n12;
-        } else {
-            nArray[n7] = nArray[n7] & ~n4 | Integer.rotateRight(nArray[n5], n9) & n4;
-        }
-    }
 
-    public static void d(int[] nArray, int n2, int n3) {
-        int n4;
-        if (n3 == 0) {
-            return;
-        }
-        ++cx;
-        long l2 = System.currentTimeMillis();
-        int n5 = (int)Math.ceil((double)n3 / 32.0);
-        int n6 = n2 >> 5;
-        int n7 = nArray.length - (n6 + n5);
-        int n8 = nArray[nArray.length - n5];
-        if (n7 != 0) {
-            System.arraycopy(nArray, n6, nArray, n6 + n5, n7);
-            n4 = n5 * 32 - n3;
-            l1.f(nArray, n2 + n3, n4);
-            int n9 = 32 - n4;
-            l1.b(new int[]{n8}, 0, nArray, (nArray.length - 1) * 32 + n9, n4);
-        } else {
-            n4 = n2 & 0x1F;
-            if (n2 + n3 < nArray.length * 32) {
-                int n10 = n2 + n3 & 0x1F;
-                int n11 = 32 - n10;
-                l1.b(new int[]{n8}, n4, nArray, (nArray.length - 1) * 32 + n10, n11);
-            }
-        }
-        long l3 = System.currentTimeMillis();
-        cy += l3 - l2;
-    }
+            var9 = var10 - 1;
+         }
+      }
 
-    public static void e(int[] nArray, int n2, int n3) {
-        if (n3 == 0) {
-            return;
-        }
-        l1.b(nArray, n2 + n3, nArray, n2, nArray.length * 32 - n2 - n3);
-    }
+      return -(var8 + 1);
+   }
 
-    public static void f(int[] nArray, int n2, int n3) {
-        if (n3 == 0 || n2 + n3 >= nArray.length * 32) {
-            return;
-        }
-        int n4 = n2 + n3 >>> 5;
-        int n5 = n2 + n3 & 0x1F;
-        int n6 = n2 >>> 5;
-        int n7 = n2 & 0x1F;
-        int n8 = n3 & 0x1F;
-        int n9 = (int)(0xFFFFFFFFL >>> n7);
-        if (n7 <= n5) {
-            nArray[n6] = (nArray[n6] & ~n9 | Integer.rotateLeft(nArray[n4], n8) & n9) & (int)(0xFFFFFFFFL << n8);
-        } else {
-            nArray[n6] = nArray[n6] & ~n9 | Integer.rotateLeft(nArray[n4], n8) & n9;
-            nArray[++n6] = nArray[n4] << n8;
-            int n10 = n6;
-            nArray[n10] = nArray[n10] & (int)(0xFFFFFFFFL << 32 - n7);
-        }
-        if (n8 > 0) {
-            for (int i2 = n4 + 1; i2 < nArray.length; ++i2) {
-                int n11 = n6++;
-                nArray[n11] = nArray[n11] | nArray[i2] >>> -n8;
-                nArray[n6] = nArray[i2] << n8;
-            }
-        } else {
-            for (int i3 = n4 + 1; i3 < nArray.length; ++i3) {
-                nArray[++n6] = nArray[i3] << n8;
-            }
-        }
-    }
+   public static int s(int var0) {
+      int var1 = var0 + 63 >>> 6;
+      return var1 << 1;
+   }
 
-    public static void a(int[] nArray, int n2, int[] nArray2, int n3, int n4) {
-        if (n4 == 0) {
-            return;
-        }
-        if (n2 < n3) {
-            l1.a(nArray, n2, nArray2, n3, n4);
-            return;
-        }
-        int n5 = n2 >>> 5;
-        int n6 = n2 + n4 - 1 >>> 5;
-        int n7 = n2 & 0x1F;
-        int n8 = n3 >>> 5;
-        int n9 = n3 & 0x1F;
-        int n10 = n2 - n3 & 0x1F;
-        int n11 = (int)(0xFFFFFFFFL >>> n9);
-        int n12 = nArray[n5];
-        if (n9 <= n7) {
-            if (n9 + n4 < 32) {
-                throw new UnsupportedOperationException();
-            }
-            int n13 = n8;
-            nArray2[n13] = nArray2[n13] & ~n11;
-            int n14 = n8;
-            nArray2[n14] = nArray2[n14] | Integer.rotateLeft(n12, n10) & n11;
-            int n15 = n8;
-            nArray2[n15] = nArray2[n15] & (int)(0xFFFFFFFFL << n10);
-        } else {
-            int n16 = n8;
-            nArray2[n16] = nArray2[n16] & ~n11;
-            int n17 = n8++;
-            nArray2[n17] = nArray2[n17] | Integer.rotateLeft(n12, n10) & n11;
-            nArray2[n8] = n12 << n10;
-            int n18 = n8;
-            nArray2[n18] = nArray2[n18] & (int)(0xFFFFFFFFL << 32 - n9);
-        }
-        if (n6 > n5) {
-            int n19;
-            int n20 = (int)(0xFFFFFFFFL << n10);
-            for (n19 = n5 + 1; n19 < n6; ++n19) {
-                int n21 = n8++;
-                nArray2[n21] = nArray2[n21] | Integer.rotateLeft(nArray[n19], n10) & ~n20;
-                nArray2[n8] = nArray[n19] << n10 & n20;
-            }
-            n19 = n7 + n4 & 0x1F;
-            int n22 = n9 + n4 & 0x1F;
-            int n23 = nArray[n6];
-            if (n19 <= n22) {
-                int n24 = (int)(n22 == 0 ? 0xFFFFFFFFL : 0xFFFFFFFFL >>> n22 ^ 0xFFFFFFFFFFFFFFFFL);
-                int n25 = (int)(0xFFFFFFFFL >>> n22 - n19);
-                int n26 = n24 & n25;
-                if (n10 == 0) {
-                    // empty if block
-                }
-                int n27 = ++n8;
-                nArray2[n27] = nArray2[n27] & ~n26;
-                int n28 = n8;
-                nArray2[n28] = nArray2[n28] | Integer.rotateLeft(n23, n10) & n26;
-                int n29 = n8;
-                nArray2[n29] = nArray2[n29] & (int)(0xFFFFFFFFL << n10);
-            } else {
-                int n30 = (int)(0xFFFFFFFFL >>> n22 ^ 0xFFFFFFFFFFFFFFFFL);
-                int n31 = (int)(0xFFFFFFFFL >>> n22 - n19 + 32);
-                int n32 = Integer.rotateLeft(n23, n10);
-                int n33 = n8;
-                nArray2[n33] = nArray2[n33] & ~n31;
-                int n34 = n8++;
-                nArray2[n34] = nArray2[n34] | n32 & n31;
-                int n35 = n8;
-                nArray2[n35] = nArray2[n35] & ~n30;
-                int n36 = n8;
-                nArray2[n36] = nArray2[n36] | n32 & n30;
-            }
-        }
-    }
+   public static int[] b(int[] var0, int var1) {
+      int[] var2 = new int[s(var1)];
+      System.arraycopy(var0, 0, var2, 0, var0.length);
+      return var2;
+   }
 
-    public static void b(int[] nArray, int n2, int[] nArray2, int n3, int n4) {
-        int n5;
-        long l2;
-        if (n4 == 0) {
-            return;
-        }
-        long l3 = 0L;
-        int n6 = n2 >>> 5;
-        int n7 = 32 - (n2 & 0x1F);
-        int n8 = n3 >>> 5;
-        int n9 = n3 & 0x1F;
-        int n10 = 32 - (n3 & 0x1F);
-        int n11 = 0;
-        int n12 = n4;
-        int n13 = 0;
-        int n14 = 0;
-        if (n7 != 32) {
-            l2 = (1L << n7) - 1L;
-            l3 |= (long)nArray[n6] & l2;
-            n11 = n7;
-            n13 = n7;
-            ++n6;
-            if (n13 > n12) {
-                l3 >>>= n13 - n12;
-                n13 = n12;
-                n11 = n12;
-            }
-        }
-        l2 = (1L << n10) - 1L;
-        l2 ^= 0xFFFFFFFFFFFFFFFFL;
-        int n15 = n10 < n4 ? n10 : n4;
-        boolean bl2 = false;
-        boolean bl3 = false;
-        while (!bl2 || !bl3) {
-            if (n13 < n12) {
-                l3 <<= 32;
-                l3 |= (long)nArray[n6] & 0xFFFFFFFFL;
-                n11 += 32;
-                if ((n13 += 32) >= n12) {
-                    bl2 = true;
-                    if (n13 > n12) {
-                        n5 = n13 - n12;
-                        l3 >>>= n5;
-                        n13 -= n5;
-                        n11 -= n5;
-                    }
-                }
-            } else {
-                bl2 = true;
-            }
-            if (n9 + n11 < 32) break;
-            long l4 = l3;
-            l4 >>>= n11 - n15;
-            if (n15 > n11) {
-                l4 = l3 << n15 - n11;
-                l2 = -1L << n15 - n11 ^ 0xFFFFFFFFFFFFFFFFL;
-            }
-            int n16 = n8;
-            nArray2[n16] = nArray2[n16] & (int)l2;
-            n10 = 32;
-            int n17 = n8++;
-            nArray2[n17] = nArray2[n17] | (int)(l4 &= 0xFFFFFFFFL);
-            l2 = 0L;
-            n14 += n15;
-            n15 = 32;
-            if ((n11 -= n15) > 32) {
-                l4 = l3;
-                l4 >>>= n11 - n15;
-                int n18 = n8;
-                nArray2[n18] = nArray2[n18] & (int)l2;
-                int n19 = n8;
-                nArray2[n19] = nArray2[n19] | (int)(l4 &= 0xFFFFFFFFL);
-                n14 += n15;
-                n11 -= n15;
-            }
-            ++n6;
-            ++n8;
-            if (n12 - n14 > 32) continue;
-            bl3 = true;
-        }
-        if (n14 < n12) {
-            n5 = n12 - n14;
-            if (n14 == 0) {
-                l2 = 0xFFFFFFFFL >>> n5 | 0xFFFFFFFF00000000L;
-                l2 >>>= 32 - n10;
-                l3 <<= n10 - n5;
-            } else {
-                l2 = 0xFFFFFFFFL >>> n5;
-                l3 <<= 32 - n5;
-            }
-            int n20 = n8;
-            nArray2[n20] = nArray2[n20] & (int)l2;
-            int n21 = n8;
-            nArray2[n21] = nArray2[n21] | (int)l3;
-        }
-    }
+   public static int[] t(int var0) {
+      return new int[s(var0)];
+   }
 
-    public static boolean a(int[] nArray, int n2) {
-        int n3 = n2 >>> 5;
-        return ((long)nArray[n3] & 1L << 31 - (n2 &= 0x1F)) != 0L;
-    }
+   public static int[] c(int[] var0, int var1) {
+      return d(var0, var1) ? var0 : b(var0, var1);
+   }
 
-    public static void a(int[] nArray, int n2, boolean bl2) {
-        int n3 = n2 >>> 5;
-        n2 &= 0x1F;
-        if (bl2) {
-            int n4 = n3;
-            nArray[n4] = nArray[n4] | (int)(1L << 31 - n2);
-        } else {
-            int n5 = n3;
-            nArray[n5] = nArray[n5] & (int)(1L << 31 - n2 ^ 0xFFFFFFFFFFFFFFFFL);
-        }
-    }
+   public static boolean d(int[] var0, int var1) {
+      return var0.length * 32 >= var1;
+   }
 
-    public static int a(int[] nArray, int n2, int n3, long l2, int n4, int n5) {
-        int n6 = n4 + n5;
-        int n7 = 0;
-        int n8 = n3 - 1;
-        while (n7 <= n8) {
-            int n9 = n7 + n8 >>> 1;
-            long l3 = l1.a(nArray, n9 * n6 + n2, n4);
-            if (l3 < l2) {
-                n7 = n9 + 1;
-                continue;
-            }
-            if (l3 > l2) {
-                n8 = n9 - 1;
-                continue;
-            }
-            return n9;
-        }
-        return -(n7 + 1);
-    }
+   public static int[] e(int[] var0, int var1) {
+      int var2 = s(var1);
+      if (var0.length == var2) {
+         return var0;
+      } else {
+         int[] var3 = new int[var2];
+         System.arraycopy(var0, 0, var3, 0, var2);
+         return var3;
+      }
+   }
 
-    public static int s(int n2) {
-        int n3 = n2 + 63 >>> 6;
-        return n3 <<= 1;
-    }
+   public static int a(int[] var0) {
+      return var0.length * 4;
+   }
 
-    public static int[] b(int[] nArray, int n2) {
-        int[] nArray2 = new int[l1.s(n2)];
-        System.arraycopy(nArray, 0, nArray2, 0, nArray.length);
-        return nArray2;
-    }
+   public static int u(int var0) {
+      return var0 * 4;
+   }
 
-    public static int[] t(int n2) {
-        int[] nArray = new int[l1.s(n2)];
-        return nArray;
-    }
+   public static String i(long var0) {
+      return b(var0, 32);
+   }
 
-    public static int[] c(int[] nArray, int n2) {
-        if (l1.d(nArray, n2)) {
-            return nArray;
-        }
-        return l1.b(nArray, n2);
-    }
+   public static String b(long var0, int var2) {
+      StringBuilder var3 = new StringBuilder();
 
-    public static boolean d(int[] nArray, int n2) {
-        return nArray.length * 32 >= n2;
-    }
+      for (int var4 = 0; var4 < var2; var4++) {
+         long var5 = 1L << (int)(var2 - var4 - 1);
+         if ((var0 & var5) != 0L) {
+            var3.append("1");
+         } else {
+            var3.append("0");
+         }
 
-    public static int[] e(int[] nArray, int n2) {
-        int n3 = l1.s(n2);
-        if (nArray.length == n3) {
-            return nArray;
-        }
-        int[] nArray2 = new int[n3];
-        System.arraycopy(nArray, 0, nArray2, 0, n3);
-        return nArray2;
-    }
+         if ((var4 + 1) % 8 == 0 && var4 + 1 < var2) {
+            var3.append('.');
+         }
+      }
 
-    public static int a(int[] nArray) {
-        return nArray.length * 4;
-    }
+      return var3.toString();
+   }
 
-    public static int u(int n2) {
-        return n2 * 4;
-    }
+   public static String l(long[] var0) {
+      return e(var0, 64);
+   }
 
-    public static String i(long l2) {
-        return l1.b(l2, 32);
-    }
+   public static String e(long[] var0, int var1) {
+      StringBuilder var2 = new StringBuilder();
 
-    public static String b(long l2, int n2) {
-        StringBuilder stringBuilder = new StringBuilder();
-        for (int i2 = 0; i2 < n2; ++i2) {
-            long l3 = 1L << (int)((long)(n2 - i2 - 1));
-            if ((l2 & l3) != 0L) {
-                stringBuilder.append("1");
-            } else {
-                stringBuilder.append("0");
-            }
-            if ((i2 + 1) % 8 != 0 || i2 + 1 >= n2) continue;
-            stringBuilder.append('.');
-        }
-        return stringBuilder.toString();
-    }
+      for (long var6 : var0) {
+         var2.append(b(var6, var1));
+         var2.append(", ");
+      }
 
-    public static String l(long[] lArray) {
-        return l1.e(lArray, 64);
-    }
+      return var2.toString();
+   }
 
-    public static String e(long[] lArray, int n2) {
-        StringBuilder stringBuilder = new StringBuilder();
-        for (long l2 : lArray) {
-            stringBuilder.append(l1.b(l2, n2));
-            stringBuilder.append(", ");
-        }
-        return stringBuilder.toString();
-    }
+   public static String f(int[] var0, int var1) {
+      StringBuilder var2 = new StringBuilder();
+      int[] var3 = var0;
+      int var4 = var0.length;
 
-    public static String f(int[] nArray, int n2) {
-        StringBuilder stringBuilder = new StringBuilder();
-        int[] nArray2 = nArray;
-        int n3 = nArray2.length;
-        for (int i2 = 0; i2 < n3; ++i2) {
-            long l2 = nArray2[i2];
-            stringBuilder.append(l1.b(l2, n2));
-            stringBuilder.append(", ");
-        }
-        return stringBuilder.toString();
-    }
+      for (int var5 = 0; var5 < var4; var5++) {
+         long var6 = var3[var5];
+         var2.append(b(var6, var1));
+         var2.append(", ");
+      }
 
-    public static String b(int[] nArray) {
-        StringBuilder stringBuilder = new StringBuilder();
-        for (int n2 : nArray) {
-            stringBuilder.append(l1.b(n2, 32));
-            stringBuilder.append(", ");
-        }
-        return stringBuilder.toString();
-    }
+      return var2.toString();
+   }
 
-    public static String F() {
-        return "Array create: " + k1.cu + "  exp:" + k1.cv + "  trm:" + k1.cw + "  oldRS:" + k1.cx + " / " + k1.cG;
-    }
+   public static String b(int[] var0) {
+      StringBuilder var1 = new StringBuilder();
+
+      for (int var5 : var0) {
+         var1.append(b(var5, 32));
+         var1.append(", ");
+      }
+
+      return var1.toString();
+   }
+
+   public static String F() {
+      return "Array create: " + k1.cu + "  exp:" + k1.cv + "  trm:" + k1.cw + "  oldRS:" + k1.cx + " / " + k1.cG;
+   }
 }
-

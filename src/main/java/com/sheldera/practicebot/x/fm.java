@@ -1,64 +1,46 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
 
-import com.sheldera.practicebot.x.nL;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
 final class fm {
-    private final String aeV;
-    private final long aeW;
-    final Map<String, Object> aeX;
-    final String aeY;
-    final long aeZ;
-    private static final /* synthetic */ String afa;
-    private static final /* synthetic */ String afb;
-    private static final /* synthetic */ String afc;
-    private static final /* synthetic */ String afd;
-    private static final /* synthetic */ String afe;
+   private final String aeV;
+   private final long aeW;
+   final Map<String, Object> aeX;
+   final String aeY;
+   final long aeZ;
 
-    fm(long l2, long l3, String string, String string2, Map<String, Object> map) {
-        this.aeZ = l2;
-        this.aeW = l3;
-        this.aeV = string;
-        this.aeY = string2;
-        this.aeX = map;
-    }
+   fm(long var1, long var3, String var5, String var6, Map<String, Object> var7) {
+      this.aeZ = var1;
+      this.aeW = var3;
+      this.aeV = var5;
+      this.aeY = var6;
+      this.aeX = var7;
+   }
 
-    String hi() {
-        return this.aeV;
-    }
+   String hi() {
+      return this.aeV;
+   }
 
-    long hj() {
-        return this.aeW;
-    }
+   long hj() {
+      return this.aeW;
+   }
 
-    String hk() {
-        return this.aeY;
-    }
+   String hk() {
+      return this.aeY;
+   }
 
-    long hl() {
-        return this.aeZ;
-    }
+   long hl() {
+      return this.aeZ;
+   }
 
-    Map<String, Object> hm() {
-        LinkedHashMap<String, Object> linkedHashMap = new LinkedHashMap<String, Object>();
-        linkedHashMap.put(afa, this.aeZ);
-        linkedHashMap.put(afb, this.aeW);
-        linkedHashMap.put(afc, this.aeV);
-        linkedHashMap.put(afd, this.aeY);
-        linkedHashMap.put(afe, this.aeX);
-        return linkedHashMap;
-    }
-
-    static {
-        afa = nL.h("quAUh5/53Dw=", -2058315403);
-        afb = nL.h("OQM3ZieeSKcjDA==", 175550969);
-        afc = nL.h("VptUTRw=", -639502218);
-        afd = nL.h("DQ+iVrYZ", -1056497874);
-        afe = nL.h("P7+v/w==", -118107759);
-    }
+   Map<String, Object> hm() {
+      LinkedHashMap var1 = new LinkedHashMap();
+      var1.put(afa, this.aeZ);
+      var1.put(afb, this.aeW);
+      var1.put(afc, this.aeV);
+      var1.put(afd, this.aeY);
+      var1.put(afe, this.aeX);
+      return var1;
+   }
 }
-

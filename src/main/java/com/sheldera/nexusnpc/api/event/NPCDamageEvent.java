@@ -1,65 +1,56 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.event.Cancellable
- *  org.bukkit.event.HandlerList
- *  org.bukkit.event.entity.EntityDamageEvent
- *  org.bukkit.event.entity.EntityDamageEvent$DamageCause
- */
 package com.sheldera.nexusnpc.api.event;
 
-import com.sheldera.nexusnpc.api.event.NPCEvent;
 import com.sheldera.nexusnpc.api.npc.NPC;
 import org.bukkit.event.Cancellable;
 import org.bukkit.event.HandlerList;
 import org.bukkit.event.entity.EntityDamageEvent;
+import org.bukkit.event.entity.EntityDamageEvent.DamageCause;
 
-public class NPCDamageEvent
-extends NPCEvent
-implements Cancellable {
-    private final EntityDamageEvent aza;
-    private static final HandlerList azb = new HandlerList();
+public class NPCDamageEvent extends NPCEvent implements Cancellable {
+   private final EntityDamageEvent aza;
+   private static final HandlerList azb = new HandlerList();
 
-    public NPCDamageEvent(NPC nPC, EntityDamageEvent entityDamageEvent) {
-        super(nPC);
-        this.aza = entityDamageEvent;
-    }
+   public NPCDamageEvent(NPC var1, EntityDamageEvent var2) {
+      super(var1);
+      this.aza = var2;
+   }
 
-    public EntityDamageEvent.DamageCause li() {
-        return this.aza.getCause();
-    }
+   public DamageCause li() {
+      return this.aza.getCause();
+   }
 
-    public double lj() {
-        return this.aza.getDamage();
-    }
+   public double lj() {
+      return this.aza.getDamage();
+   }
 
-    public EntityDamageEvent lk() {
-        return this.aza;
-    }
+   public EntityDamageEvent lk() {
+      return this.aza;
+   }
 
-    public HandlerList getHandlers() {
-        return azb;
-    }
+   @Override
+   public HandlerList getHandlers() {
+      return azb;
+   }
 
-    public boolean isCancelled() {
-        return this.aza.isCancelled();
-    }
+   @Override
+   public boolean isCancelled() {
+      return this.aza.isCancelled();
+   }
 
-    public void setCancelled(boolean bl2) {
-        this.aza.setCancelled(bl2);
-    }
+   @Override
+   public void setCancelled(boolean var1) {
+      this.aza.setCancelled(var1);
+   }
 
-    public void n(double d2) {
-        this.aza.setDamage(d2);
-    }
+   public void n(double var1) {
+      this.aza.setDamage(var1);
+   }
 
-    public void I(int n2) {
-        this.aza.setDamage((double)n2);
-    }
+   public void I(int var1) {
+      this.aza.setDamage(var1);
+   }
 
-    public static HandlerList getHandlerList() {
-        return azb;
-    }
+   public static HandlerList getHandlerList() {
+      return azb;
+   }
 }
-

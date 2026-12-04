@@ -1,87 +1,90 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package nexus.libs.kyori.option;
 
 import java.util.Collections;
 import java.util.Map;
 import java.util.Objects;
 import java.util.SortedMap;
-import nexus.libs.kyori.option.Option;
-import nexus.libs.kyori.option.OptionSchema;
-import nexus.libs.kyori.option.OptionState;
-import nexus.libs.kyori.option.OptionState$Builder;
-import nexus.libs.kyori.option.OptionState$Versioned;
 
-final class OptionStateImpl$VersionedImpl
-implements OptionState$Versioned {
-    private final OptionSchema schema;
-    private final SortedMap<Integer, OptionState> sets;
-    private final int targetVersion;
-    private final OptionState filtered;
+final class OptionStateImpl$VersionedImpl implements OptionState$Versioned {
+   private final OptionSchema schema;
+   private final SortedMap<Integer, OptionState> sets;
+   private final int targetVersion;
+   private final OptionState filtered;
 
-    OptionStateImpl$VersionedImpl(OptionSchema optionSchema, SortedMap<Integer, OptionState> sortedMap, int n2, OptionState optionState) {
-        this.schema = optionSchema;
-        this.sets = sortedMap;
-        this.targetVersion = n2;
-        this.filtered = optionState;
-    }
+   OptionStateImpl$VersionedImpl(OptionSchema var1, SortedMap<Integer, OptionState> var2, int var3, OptionState var4) {
+      this.schema = var1;
+      this.sets = var2;
+      this.targetVersion = var3;
+      this.filtered = var4;
+   }
 
-    @Override
-    public OptionSchema schema() {
-        return this.schema;
-    }
+   @Override
+   public OptionSchema schema() {
+      return this.schema;
+   }
 
-    @Override
-    public boolean has(Option<?> option) {
-        return this.filtered.has(option);
-    }
+   @Override
+   public boolean has(Option<?> var1) {
+      return this.filtered.has(var1);
+   }
 
-    @Override
-    public <V> V value(Option<V> option) {
-        return this.filtered.value(option);
-    }
+   @Override
+   public <V> V value(Option<V> var1) {
+      return this.filtered.value(var1);
+   }
 
-    @Override
-    public Map<Integer, OptionState> childStates() {
-        return Collections.unmodifiableSortedMap(this.sets.headMap(this.targetVersion + 1));
-    }
+   @Override
+   public Map<Integer, OptionState> childStates() {
+      return Collections.unmodifiableSortedMap(this.sets.headMap(this.targetVersion + 1));
+   }
 
-    @Override
-    public OptionState$Versioned at(int n2) {
-        return new OptionStateImpl$VersionedImpl(this.schema, this.sets, n2, OptionStateImpl$VersionedImpl.flattened(this.schema, this.sets, n2));
-    }
+   @Override
+   public OptionState$Versioned at(int var1) {
+      return new OptionStateImpl$VersionedImpl(this.schema, this.sets, var1, flattened(this.schema, this.sets, var1));
+   }
 
-    public static OptionState flattened(OptionSchema optionSchema, SortedMap<Integer, OptionState> sortedMap, int n2) {
-        SortedMap<Integer, OptionState> sortedMap2 = sortedMap.headMap(n2 + 1);
-        OptionState$Builder optionState$Builder = optionSchema.stateBuilder();
-        for (OptionState optionState : sortedMap2.values()) {
-            optionState$Builder.values(optionState);
-        }
-        return optionState$Builder.build();
-    }
+   public static OptionState flattened(OptionSchema var0, SortedMap<Integer, OptionState> var1, int var2) {
+      SortedMap var3 = var1.headMap(var2 + 1);
+      OptionState$Builder var4 = var0.stateBuilder();
 
-    public boolean equals(Object object) {
-        if (this == object) {
-            return true;
-        }
-        if (object == null || this.getClass() != object.getClass()) {
-            return false;
-        }
-        OptionStateImpl$VersionedImpl optionStateImpl$VersionedImpl = (OptionStateImpl$VersionedImpl)object;
-        return this.targetVersion == optionStateImpl$VersionedImpl.targetVersion && Objects.equals(this.schema, optionStateImpl$VersionedImpl.schema) && Objects.equals(this.sets, optionStateImpl$VersionedImpl.sets) && Objects.equals(this.filtered, optionStateImpl$VersionedImpl.filtered);
-    }
+      for (OptionState var6 : var3.values()) {
+         var4.values(var6);
+      }
 
-    public int hashCode() {
-        return Objects.hash(this.schema, this.sets, this.targetVersion, this.filtered);
-    }
+      return var4.build();
+   }
 
-    public String toString() {
-        return this.getClass().getSimpleName() + "{schema=" + this.schema + ", sets=" + this.sets + ", targetVersion=" + this.targetVersion + ", filtered=" + this.filtered + '}';
-    }
+   @Override
+   public boolean equals(Object var1) {
+      if (this == var1) {
+         return true;
+      } else if (var1 != null && this.getClass() == var1.getClass()) {
+         OptionStateImpl$VersionedImpl var2 = (OptionStateImpl$VersionedImpl)var1;
+         return this.targetVersion == var2.targetVersion
+            && Objects.equals(this.schema, var2.schema)
+            && Objects.equals(this.sets, var2.sets)
+            && Objects.equals(this.filtered, var2.filtered);
+      } else {
+         return false;
+      }
+   }
 
-    static /* synthetic */ OptionState access$100(OptionStateImpl$VersionedImpl optionStateImpl$VersionedImpl) {
-        return optionStateImpl$VersionedImpl.filtered;
-    }
+   @Override
+   public int hashCode() {
+      return Objects.hash(this.schema, this.sets, this.targetVersion, this.filtered);
+   }
+
+   @Override
+   public String toString() {
+      return this.getClass().getSimpleName()
+         + "{schema="
+         + this.schema
+         + ", sets="
+         + this.sets
+         + ", targetVersion="
+         + this.targetVersion
+         + ", filtered="
+         + this.filtered
+         + '}';
+   }
 }
-

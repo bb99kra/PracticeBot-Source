@@ -1,14 +1,7 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.NotNull
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.kyori.adventure.text.minimessage.tag.standard;
 
 import java.util.Collections;
-import java.util.PrimitiveIterator;
+import java.util.PrimitiveIterator.OfInt;
 import java.util.function.Consumer;
 import java.util.stream.Stream;
 import nexus.libs.kyori.adventure.internal.Internals;
@@ -26,130 +19,137 @@ import nexus.libs.kyori.adventure.text.minimessage.internal.serializer.Emitable;
 import nexus.libs.kyori.adventure.text.minimessage.internal.serializer.TokenEmitter;
 import nexus.libs.kyori.adventure.text.minimessage.tag.Inserting;
 import nexus.libs.kyori.adventure.text.minimessage.tag.Modifying;
-import nexus.libs.kyori.adventure.text.minimessage.tag.standard.AbstractColorChangingTag$TagInfoHolder;
 import nexus.libs.kyori.adventure.text.minimessage.tree.Node;
 import nexus.libs.kyori.examination.Examinable;
 import nexus.libs.kyori.examination.ExaminableProperty;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-abstract class AbstractColorChangingTag
-implements Modifying,
-Examinable {
-    private static final ComponentFlattener LENGTH_CALCULATOR = (ComponentFlattener)ComponentFlattener.builder().mapper(TextComponent.class, TextComponent::content).unknownMapper(component -> "_").build();
-    private boolean visited;
-    private int size = 0;
-    private int disableApplyingColorDepth = -1;
-    private final boolean emitVirtuals;
+abstract class AbstractColorChangingTag implements Modifying, Examinable {
+   private static final ComponentFlattener LENGTH_CALCULATOR = ComponentFlattener.builder()
+      .mapper(TextComponent.class, TextComponent::content)
+      .unknownMapper(var0 -> "_")
+      .build();
+   private boolean visited;
+   private int size = 0;
+   private int disableApplyingColorDepth = -1;
+   private final boolean emitVirtuals;
 
-    AbstractColorChangingTag(Context context) {
-        this.emitVirtuals = context.emitVirtuals();
-    }
+   AbstractColorChangingTag(Context var1) {
+      this.emitVirtuals = var1.emitVirtuals();
+   }
 
-    protected final int size() {
-        return this.size;
-    }
+   protected final int size() {
+      return this.size;
+   }
 
-    @Override
-    public final void visit(@NotNull Node node, int n2) {
-        TagNode tagNode;
-        if (this.visited) {
-            throw new IllegalStateException("Color changing tag instances cannot be re-used, return a new one for each resolve");
-        }
-        if (node instanceof ValueNode) {
-            String string2 = ((ValueNode)node).value();
-            this.size += string2.codePointCount(0, string2.length());
-        } else if (node instanceof TagNode && (tagNode = (TagNode)node).tag() instanceof Inserting) {
-            LENGTH_CALCULATOR.flatten(((Inserting)tagNode.tag()).value(), string -> this.size += string.codePointCount(0, string.length()));
-        }
-    }
-
-    @Override
-    public final void postVisit() {
-        this.visited = true;
-        this.init();
-    }
-
-    @Override
-    public final Component apply(@NotNull Component component, int n2) {
-        if (this.emitVirtuals && n2 == 0) {
-            return Component.virtual(Void.class, new AbstractColorChangingTag$TagInfoHolder(this.preserveData(), component), component.style());
-        }
-        if (this.disableApplyingColorDepth != -1 && n2 > this.disableApplyingColorDepth || component.style().color() != null) {
-            if (this.disableApplyingColorDepth == -1 || n2 < this.disableApplyingColorDepth) {
-                this.disableApplyingColorDepth = n2;
+   @Override
+   public final void visit(@NotNull Node var1, int var2) {
+      if (this.visited) {
+         throw new IllegalStateException("Color changing tag instances cannot be re-used, return a new one for each resolve");
+      } else {
+         if (var1 instanceof ValueNode) {
+            String var3 = ((ValueNode)var1).value();
+            this.size = this.size + var3.codePointCount(0, var3.length());
+         } else if (var1 instanceof TagNode) {
+            TagNode var4 = (TagNode)var1;
+            if (var4.tag() instanceof Inserting) {
+               LENGTH_CALCULATOR.flatten(((Inserting)var4.tag()).value(), var1x -> this.size = this.size + var1x.codePointCount(0, var1x.length()));
             }
-            if (component instanceof TextComponent) {
-                this.skipColorForLengthOf(((TextComponent)component).content());
+         }
+      }
+   }
+
+   @Override
+   public final void postVisit() {
+      this.visited = true;
+      this.init();
+   }
+
+   @Override
+   public final Component apply(@NotNull Component var1, int var2) {
+      if (this.emitVirtuals && var2 == 0) {
+         return Component.virtual(Void.class, new AbstractColorChangingTag$TagInfoHolder(this.preserveData(), var1), var1.style());
+      } else if ((this.disableApplyingColorDepth == -1 || var2 <= this.disableApplyingColorDepth) && var1.style().color() == null) {
+         this.disableApplyingColorDepth = -1;
+         if (var1 instanceof VirtualComponent) {
+            this.skipColorForLengthOf(((VirtualComponent)var1).content());
+            return var1.children(Collections.emptyList());
+         } else if (var1 instanceof TextComponent && ((TextComponent)var1).content().length() > 0) {
+            TextComponent var9 = (TextComponent)var1;
+            String var4 = var9.content();
+            TextComponent$Builder var5 = Component.text();
+            int[] var6 = new int[1];
+            OfInt var7 = var4.codePoints().iterator();
+
+            while (var7.hasNext()) {
+               var6[0] = var7.nextInt();
+               TextComponent var8 = Component.text(new String(var6, 0, 1), var1.style().color(this.color()));
+               this.advanceColor();
+               var5.append(var8);
             }
-            return component.children(Collections.emptyList());
-        }
-        this.disableApplyingColorDepth = -1;
-        if (component instanceof VirtualComponent) {
-            this.skipColorForLengthOf(((VirtualComponent)component).content());
-            return component.children(Collections.emptyList());
-        }
-        if (component instanceof TextComponent && ((TextComponent)component).content().length() > 0) {
-            TextComponent textComponent = (TextComponent)component;
-            String string = textComponent.content();
-            TextComponent$Builder textComponent$Builder = Component.text();
-            int[] nArray = new int[1];
-            PrimitiveIterator.OfInt ofInt = string.codePoints().iterator();
-            while (ofInt.hasNext()) {
-                nArray[0] = ofInt.nextInt();
-                TextComponent textComponent2 = Component.text(new String(nArray, 0, 1), component.style().color(this.color()));
-                this.advanceColor();
-                textComponent$Builder.append((Component)textComponent2);
-            }
-            return textComponent$Builder.build();
-        }
-        if (!(component instanceof TextComponent)) {
-            Component component2 = component.children(Collections.emptyList()).colorIfAbsent(this.color());
+
+            return var5.build();
+         } else if (!(var1 instanceof TextComponent)) {
+            Component var3 = var1.children(Collections.emptyList()).colorIfAbsent(this.color());
             this.advanceColor();
-            return component2;
-        }
-        return Component.empty().mergeStyle(component);
-    }
+            return var3;
+         } else {
+            return Component.empty().mergeStyle(var1);
+         }
+      } else {
+         if (this.disableApplyingColorDepth == -1 || var2 < this.disableApplyingColorDepth) {
+            this.disableApplyingColorDepth = var2;
+         }
 
-    private void skipColorForLengthOf(String string) {
-        int n2 = string.codePointCount(0, string.length());
-        for (int i2 = 0; i2 < n2; ++i2) {
-            this.advanceColor();
-        }
-    }
+         if (var1 instanceof TextComponent) {
+            this.skipColorForLengthOf(((TextComponent)var1).content());
+         }
 
-    protected abstract void init();
+         return var1.children(Collections.emptyList());
+      }
+   }
 
-    protected abstract void advanceColor();
+   private void skipColorForLengthOf(String var1) {
+      int var2 = var1.codePointCount(0, var1.length());
 
-    protected abstract TextColor color();
+      for (int var3 = 0; var3 < var2; var3++) {
+         this.advanceColor();
+      }
+   }
 
-    @NotNull
-    protected abstract Consumer<TokenEmitter> preserveData();
+   protected abstract void init();
 
-    @Override
-    @NotNull
-    public abstract Stream<? extends ExaminableProperty> examinableProperties();
+   protected abstract void advanceColor();
 
-    @NotNull
-    public final String toString() {
-        return Internals.toString(this);
-    }
+   protected abstract TextColor color();
 
-    public abstract boolean equals(@Nullable Object var1);
+   @NotNull
+   protected abstract Consumer<TokenEmitter> preserveData();
 
-    public abstract int hashCode();
+   @NotNull
+   @Override
+   public abstract Stream<? extends ExaminableProperty> examinableProperties();
 
-    @Nullable
-    static Emitable claimComponent(Component component) {
-        if (!(component instanceof VirtualComponent)) {
-            return null;
-        }
-        VirtualComponentRenderer<?> virtualComponentRenderer = ((VirtualComponent)component).renderer();
-        if (!(virtualComponentRenderer instanceof AbstractColorChangingTag$TagInfoHolder)) {
-            return null;
-        }
-        return (AbstractColorChangingTag$TagInfoHolder)virtualComponentRenderer;
-    }
+   @NotNull
+   @Override
+   public final String toString() {
+      return Internals.toString(this);
+   }
+
+   @Override
+   public abstract boolean equals(@Nullable Object var1);
+
+   @Override
+   public abstract int hashCode();
+
+   @Nullable
+   static Emitable claimComponent(Component var0) {
+      if (!(var0 instanceof VirtualComponent)) {
+         return null;
+      } else {
+         VirtualComponentRenderer var1 = ((VirtualComponent)var0).renderer();
+         return !(var1 instanceof AbstractColorChangingTag$TagInfoHolder) ? null : (AbstractColorChangingTag$TagInfoHolder)var1;
+      }
+   }
 }
-

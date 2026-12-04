@@ -1,63 +1,54 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.Material
- *  org.bukkit.block.Block
- *  org.bukkit.block.data.BlockData
- *  org.bukkit.block.data.Waterlogged
- */
 package com.sheldera.practicebot.x;
 
 import java.util.concurrent.atomic.AtomicIntegerArray;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
-import org.bukkit.block.data.BlockData;
 import org.bukkit.block.data.Waterlogged;
 
 public final class qr {
-    private static final int cID = 0;
-    private static final int cIE = 1;
-    private static final int cIF = 2;
-    private static final AtomicIntegerArray cIG = new AtomicIntegerArray(Material.values().length);
+   private static final int cID = 0;
+   private static final int cIE = 1;
+   private static final int cIF = 2;
+   private static final AtomicIntegerArray cIG = new AtomicIntegerArray(Material.values().length);
 
-    private qr() {
-    }
+   private qr() {
+   }
 
-    public static boolean p(Block block) {
-        if (block == null) {
-            return false;
-        }
-        Material material = block.getType();
-        return material == Material.WATER || material == Material.BUBBLE_COLUMN || qr.a(block, material);
-    }
+   public static boolean p(Block var0) {
+      if (var0 == null) {
+         return false;
+      } else {
+         Material var1 = var0.getType();
+         return var1 == Material.WATER || var1 == Material.BUBBLE_COLUMN || a(var0, var1);
+      }
+   }
 
-    public static boolean c(Block block) {
-        if (block == null) {
-            return false;
-        }
-        Material material = block.getType();
-        return material == Material.WATER || material == Material.LAVA || material == Material.BUBBLE_COLUMN || qr.a(block, material);
-    }
+   public static boolean c(Block var0) {
+      if (var0 == null) {
+         return false;
+      } else {
+         Material var1 = var0.getType();
+         return var1 == Material.WATER || var1 == Material.LAVA || var1 == Material.BUBBLE_COLUMN || a(var0, var1);
+      }
+   }
 
-    private static boolean a(Block block, Material material) {
-        int n2 = material.ordinal();
-        int n3 = cIG.get(n2);
-        if (n3 == 1) {
-            return false;
-        }
-        BlockData blockData = block.getBlockData();
-        if (!(blockData instanceof Waterlogged)) {
-            if (n3 == 0) {
-                cIG.compareAndSet(n2, 0, 1);
-            }
-            return false;
-        }
-        Waterlogged waterlogged = (Waterlogged)blockData;
-        if (n3 == 0) {
-            cIG.compareAndSet(n2, 0, 2);
-        }
-        return waterlogged.isWaterlogged();
-    }
+   private static boolean a(Block var0, Material var1) {
+      int var2 = var1.ordinal();
+      int var3 = cIG.get(var2);
+      if (var3 == 1) {
+         return false;
+      } else if (var0.getBlockData() instanceof Waterlogged var5) {
+         if (var3 == 0) {
+            cIG.compareAndSet(var2, 0, 2);
+         }
+
+         return var5.isWaterlogged();
+      } else {
+         if (var3 == 0) {
+            cIG.compareAndSet(var2, 0, 1);
+         }
+
+         return false;
+      }
+   }
 }
-

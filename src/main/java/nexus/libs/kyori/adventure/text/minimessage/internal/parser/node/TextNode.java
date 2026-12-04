@@ -1,32 +1,21 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.NotNull
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.kyori.adventure.text.minimessage.internal.parser.node;
 
 import nexus.libs.kyori.adventure.text.minimessage.internal.parser.Token;
 import nexus.libs.kyori.adventure.text.minimessage.internal.parser.TokenParser;
-import nexus.libs.kyori.adventure.text.minimessage.internal.parser.node.ElementNode;
-import nexus.libs.kyori.adventure.text.minimessage.internal.parser.node.ValueNode;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-public final class TextNode
-extends ValueNode {
-    private static boolean isEscape(int n2) {
-        return n2 == 60 || n2 == 92;
-    }
+public final class TextNode extends ValueNode {
+   private static boolean isEscape(int var0) {
+      return var0 == 60 || var0 == 92;
+   }
 
-    public TextNode(@Nullable ElementNode elementNode, @NotNull Token token, @NotNull String string) {
-        super(elementNode, token, string, TokenParser.unescape(string, token.startIndex(), token.endIndex(), TextNode::isEscape));
-    }
+   public TextNode(@Nullable ElementNode var1, @NotNull Token var2, @NotNull String var3) {
+      super(var1, var2, var3, TokenParser.unescape(var3, var2.startIndex(), var2.endIndex(), TextNode::isEscape));
+   }
 
-    @Override
-    String valueName() {
-        return "TextNode";
-    }
+   @Override
+   String valueName() {
+      return "TextNode";
+   }
 }
-

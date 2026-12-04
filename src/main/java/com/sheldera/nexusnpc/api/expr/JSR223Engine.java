@@ -1,18 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.nexusnpc.api.expr;
 
-import com.sheldera.nexusnpc.api.expr.CompiledExpression;
-import com.sheldera.nexusnpc.api.expr.ExpressionEngine;
-import com.sheldera.nexusnpc.api.expr.ExpressionEngine$ExpressionCompileException;
-import com.sheldera.nexusnpc.api.expr.ExpressionScope;
-import com.sheldera.nexusnpc.api.expr.JSR223Engine$JSR223CompiledExpression;
-import com.sheldera.nexusnpc.api.expr.JSR223Engine$JSR223InterpretedExpression;
-import com.sheldera.nexusnpc.api.expr.JSR223Engine$LazyMap;
-import com.sheldera.nexusnpc.api.expr.JSR223Engine$LazyValue;
-import com.sheldera.nexusnpc.api.expr.JSR223Engine$PapiFunction;
-import com.sheldera.practicebot.x.nL;
 import java.util.Locale;
 import java.util.Map;
 import java.util.function.Supplier;
@@ -24,125 +11,110 @@ import javax.script.ScriptEngineManager;
 import javax.script.ScriptException;
 import javax.script.SimpleBindings;
 
-public class JSR223Engine
-implements ExpressionEngine {
-    private final boolean aAS;
-    private final ScriptEngine aAT;
-    private final String aAU;
-    private static final /* synthetic */ String aAV;
-    private static final /* synthetic */ String aAW;
-    private static final /* synthetic */ String aAX;
-    private static final /* synthetic */ String aAY;
-    private static final /* synthetic */ String aAZ;
-    private static final /* synthetic */ String aBa;
-    private static final /* synthetic */ String aBb;
-    private static final /* synthetic */ String aBc;
-    private static final /* synthetic */ String aBd;
-    private static final /* synthetic */ String aBe;
+public class JSR223Engine implements ExpressionEngine {
+   private final boolean aAS;
+   private final ScriptEngine aAT;
+   private final String aAU;
 
-    public JSR223Engine(ScriptEngine scriptEngine) {
-        this.aAT = scriptEngine;
-        this.aAU = scriptEngine.getFactory().getEngineName().toLowerCase(Locale.ROOT);
-        this.aAS = scriptEngine instanceof Compilable;
-    }
+   public JSR223Engine(ScriptEngine var1) {
+      this.aAT = var1;
+      this.aAU = var1.getFactory().getEngineName().toLowerCase(Locale.ROOT);
+      this.aAS = var1 instanceof Compilable;
+   }
 
-    @Override
-    public CompiledExpression i1(String string) {
-        if (this.aAS) {
-            try {
-                CompiledScript compiledScript = ((Compilable)((Object)this.aAT)).compile(string);
-                return new JSR223Engine$JSR223CompiledExpression(compiledScript);
+   @Override
+   public CompiledExpression i1(String var1) {
+      if (this.aAS) {
+         try {
+            CompiledScript var2 = ((Compilable)this.aAT).compile(var1);
+            return new JSR223Engine$JSR223CompiledExpression(var2);
+         } catch (ScriptException var3) {
+            throw new ExpressionEngine$ExpressionCompileException(aAV + var1, var3);
+         }
+      } else {
+         return new JSR223Engine$JSR223InterpretedExpression(this.aAT, var1);
+      }
+   }
+
+   @Override
+   public String jx() {
+      return this.aAU;
+   }
+
+   static Bindings e(ExpressionScope var0) {
+      SimpleBindings var1 = new SimpleBindings();
+      if (var0.getNPC() != null) {
+         var1.put(aAW, var0.getNPC());
+      }
+
+      if (var0.getMemory() != null) {
+         var1.put(aAX, var0.getMemory());
+      }
+
+      if (var0.le() != null) {
+         var1.put(aAY, new JSR223Engine$PapiFunction(var0.le()));
+      }
+
+      for (String var3 : var0.lR()) {
+         if (var3.contains(aAZ)) {
+            String[] var10 = var3.split(aBa);
+            Object var5 = var1;
+
+            for (int var6 = 0; var6 < var10.length - 1; var6++) {
+               Object var7 = var5.get(var10[var6]);
+               Object var8;
+               if (var7 instanceof Map) {
+                  var8 = (Map)var7;
+               } else {
+                  var8 = new JSR223Engine$LazyMap();
+                  var5.put(var10[var6], var8);
+               }
+
+               var5 = var8;
             }
-            catch (ScriptException scriptException) {
-                throw new ExpressionEngine$ExpressionCompileException(aAV + string, scriptException);
+
+            if (var0.m1(var3)) {
+               Object var11 = var0.l1(var3);
+               if (var11 != null) {
+                  var5.put(var10[var10.length - 1], var11);
+               }
+            } else {
+               Supplier var12 = var0.m0(var3);
+               if (var12 != null) {
+                  var5.put(var10[var10.length - 1], new JSR223Engine$LazyValue(var12));
+               }
             }
-        }
-        return new JSR223Engine$JSR223InterpretedExpression(this.aAT, string);
-    }
-
-    @Override
-    public String jx() {
-        return this.aAU;
-    }
-
-    static Bindings e(ExpressionScope expressionScope) {
-        SimpleBindings simpleBindings = new SimpleBindings();
-        if (expressionScope.getNPC() != null) {
-            simpleBindings.put(aAW, (Object)expressionScope.getNPC());
-        }
-        if (expressionScope.getMemory() != null) {
-            simpleBindings.put(aAX, (Object)expressionScope.getMemory());
-        }
-        if (expressionScope.le() != null) {
-            simpleBindings.put(aAY, (Object)new JSR223Engine$PapiFunction(expressionScope.le()));
-        }
-        for (String string : expressionScope.lR()) {
-            Object object;
-            if (string.contains(aAZ)) {
-                Supplier<?> supplier;
-                object = string.split(aBa);
-                Map<String, Object> map = simpleBindings;
-                for (int i2 = 0; i2 < ((String[])object).length - 1; ++i2) {
-                    Map map2;
-                    Object v2 = map.get(object[i2]);
-                    if (v2 instanceof Map) {
-                        map2 = (Map)v2;
-                    } else {
-                        map2 = new JSR223Engine$LazyMap();
-                        map.put(object[i2], map2);
-                    }
-                    map = map2;
-                }
-                if (expressionScope.m1(string)) {
-                    supplier = expressionScope.l1(string);
-                    if (supplier == null) continue;
-                    map.put(object[((String[])object).length - 1], supplier);
-                    continue;
-                }
-                supplier = expressionScope.m0(string);
-                if (supplier == null) continue;
-                map.put(object[((String[])object).length - 1], new JSR223Engine$LazyValue(supplier));
-                continue;
+         } else if (var0.m1(var3)) {
+            Object var4 = var0.l1(var3);
+            if (var4 != null) {
+               var1.put(var3, var4);
             }
-            if (expressionScope.m1(string)) {
-                object = expressionScope.l1(string);
-                if (object == null) continue;
-                simpleBindings.put(string, object);
-                continue;
+         } else {
+            Supplier var9 = var0.m0(var3);
+            if (var9 != null) {
+               var1.put(var3, new JSR223Engine$LazyValue(var9));
             }
-            object = expressionScope.m0(string);
-            if (object == null) continue;
-            simpleBindings.put(string, (Object)new JSR223Engine$LazyValue((Supplier<?>)object));
-        }
-        return simpleBindings;
-    }
+         }
+      }
 
-    public static JSR223Engine lT() {
-        ScriptEngineManager scriptEngineManager = new ScriptEngineManager();
-        ScriptEngine scriptEngine = scriptEngineManager.getEngineByName(aBb);
-        if (scriptEngine == null) {
-            scriptEngine = scriptEngineManager.getEngineByName(aBc);
-        }
-        if (scriptEngine == null) {
-            scriptEngine = scriptEngineManager.getEngineByName(aBd);
-        }
-        if (scriptEngine == null) {
-            throw new IllegalStateException(aBe);
-        }
-        return new JSR223Engine(scriptEngine);
-    }
+      return var1;
+   }
 
-    static {
-        aAV = nL.h("wuQCqb6HpXRCEq08lhDsER7GzcY1YIRLkpA=", -1102317901);
-        aAW = nL.h("ckgY", -1767992756);
-        aAX = nL.h("JmITBXLd", 46090133);
-        aAY = nL.h("V9Tzog==", -589434189);
-        aAZ = nL.h("OQ==", -2025727733);
-        aBa = nL.h("bu0=", -898810293);
-        aBb = nL.h("5f4Pc7qJ/vM=", 793215564);
-        aBc = nL.h("KcZDC7AZGw==", -474129144);
-        aBd = nL.h("xQA=", 819639370);
-        aBe = nL.h("m6pQ6fsML8CByO0Dk9e2lkI2mEmDdYxaZJPa18DE", -1845939954);
-    }
+   public static JSR223Engine lT() {
+      ScriptEngineManager var0 = new ScriptEngineManager();
+      ScriptEngine var1 = var0.getEngineByName(aBb);
+      if (var1 == null) {
+         var1 = var0.getEngineByName(aBc);
+      }
+
+      if (var1 == null) {
+         var1 = var0.getEngineByName(aBd);
+      }
+
+      if (var1 == null) {
+         throw new IllegalStateException(aBe);
+      } else {
+         return new JSR223Engine(var1);
+      }
+   }
 }
-

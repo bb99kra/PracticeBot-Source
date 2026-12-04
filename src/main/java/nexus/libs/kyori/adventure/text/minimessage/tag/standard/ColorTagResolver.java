@@ -1,10 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.NotNull
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.kyori.adventure.text.minimessage.tag.standard;
 
 import java.util.HashMap;
@@ -21,69 +14,77 @@ import nexus.libs.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-final class ColorTagResolver
-implements SerializableResolver$Single,
-TagResolver {
-    private static final String COLOR_3 = "c";
-    private static final String COLOR_2 = "colour";
-    private static final String COLOR = "color";
-    static final TagResolver INSTANCE = new ColorTagResolver();
-    private static final StyleClaim<TextColor> STYLE = StyleClaim.claim("color", Style::color, (textColor, tokenEmitter) -> {
-        if (textColor instanceof NamedTextColor) {
-            tokenEmitter.tag(NamedTextColor.NAMES.key((NamedTextColor)textColor));
-        } else {
-            tokenEmitter.tag(textColor.asHexString());
-        }
-    });
-    private static final Map<String, TextColor> COLOR_ALIASES = new HashMap<String, TextColor>();
+final class ColorTagResolver implements SerializableResolver$Single, TagResolver {
+   private static final String COLOR_3 = "c";
+   private static final String COLOR_2 = "colour";
+   private static final String COLOR = "color";
+   static final TagResolver INSTANCE = new ColorTagResolver();
+   private static final StyleClaim<TextColor> STYLE = StyleClaim.claim("color", Style::color, (var0, var1) -> {
+      if (var0 instanceof NamedTextColor) {
+         var1.tag(NamedTextColor.NAMES.key((NamedTextColor)var0));
+      } else {
+         var1.tag(var0.asHexString());
+      }
+   });
+   private static final Map<String, TextColor> COLOR_ALIASES = new HashMap<>();
 
-    private static boolean isColorOrAbbreviation(String string) {
-        return string.equals(COLOR) || string.equals(COLOR_2) || string.equals(COLOR_3);
-    }
+   private static boolean isColorOrAbbreviation(String var0) {
+      return var0.equals("color") || var0.equals("colour") || var0.equals("c");
+   }
 
-    ColorTagResolver() {
-    }
+   @Nullable
+   @Override
+   public Tag resolve(@NotNull String var1, @NotNull ArgumentQueue var2, @NotNull Context var3) {
+      if (!this.has(var1)) {
+         return null;
+      } else {
+         String var4;
+         if (isColorOrAbbreviation(var1)) {
+            var4 = var2.popOr("Expected to find a color parameter: <name>|#RRGGBB").lowerValue();
+         } else {
+            var4 = var1;
+         }
 
-    @Override
-    @Nullable
-    public Tag resolve(@NotNull String string, @NotNull ArgumentQueue argumentQueue, @NotNull Context context) {
-        if (!this.has(string)) {
-            return null;
-        }
-        String string2 = ColorTagResolver.isColorOrAbbreviation(string) ? argumentQueue.popOr("Expected to find a color parameter: <name>|#RRGGBB").lowerValue() : string;
-        TextColor textColor = ColorTagResolver.resolveColor(string2, context);
-        return Tag.styling(textColor);
-    }
+         TextColor var5 = resolveColor(var4, var3);
+         return Tag.styling(var5);
+      }
+   }
 
-    @Nullable
-    static TextColor resolveColorOrNull(String string) {
-        TextColor textColor = COLOR_ALIASES.containsKey(string) ? COLOR_ALIASES.get(string) : (string.charAt(0) == '#' ? TextColor.fromHexString(string) : (TextColor)NamedTextColor.NAMES.value(string));
-        return textColor;
-    }
+   @Nullable
+   static TextColor resolveColorOrNull(String var0) {
+      TextColor var1;
+      if (COLOR_ALIASES.containsKey(var0)) {
+         var1 = COLOR_ALIASES.get(var0);
+      } else if (var0.charAt(0) == '#') {
+         var1 = TextColor.fromHexString(var0);
+      } else {
+         var1 = NamedTextColor.NAMES.value(var0);
+      }
 
-    @NotNull
-    static TextColor resolveColor(@NotNull String string, @NotNull Context context) {
-        TextColor textColor = ColorTagResolver.resolveColorOrNull(string);
-        if (textColor == null) {
-            throw context.newException(String.format("Unable to parse a color from '%s'. Please use named colours or hex (#RRGGBB) colors.", string));
-        }
-        return textColor;
-    }
+      return var1;
+   }
 
-    @Override
-    public boolean has(@NotNull String string) {
-        return ColorTagResolver.isColorOrAbbreviation(string) || NamedTextColor.NAMES.value(string) != null || COLOR_ALIASES.containsKey(string) || TextColor.fromHexString(string) != null;
-    }
+   @NotNull
+   static TextColor resolveColor(@NotNull String var0, @NotNull Context var1) {
+      return resolveColorOrNull(var0);
+   }
 
-    @Override
-    @Nullable
-    public StyleClaim<?> claimStyle() {
-        return STYLE;
-    }
+   @Override
+   public boolean has(@NotNull String var1) {
+      return isColorOrAbbreviation(var1)
+         || NamedTextColor.NAMES.value(var1) != null
+         || COLOR_ALIASES.containsKey(var1)
+         || TextColor.fromHexString(var1) != null;
+   }
 
-    static {
-        COLOR_ALIASES.put("dark_grey", NamedTextColor.DARK_GRAY);
-        COLOR_ALIASES.put("grey", NamedTextColor.GRAY);
-    }
+   @Nullable
+   @Override
+   public StyleClaim<?> claimStyle() {
+      return STYLE;
+   }
+
+   static {
+      COLOR_ALIASES.put("dark_grey", NamedTextColor.DARK_GRAY);
+      COLOR_ALIASES.put("grey", NamedTextColor.GRAY);
+   }
 }
-

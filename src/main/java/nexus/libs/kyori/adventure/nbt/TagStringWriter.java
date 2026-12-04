@@ -1,310 +1,307 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package nexus.libs.kyori.adventure.nbt;
 
 import java.io.IOException;
 import java.io.Writer;
-import java.util.Map;
-import nexus.libs.kyori.adventure.nbt.BinaryTag;
-import nexus.libs.kyori.adventure.nbt.BinaryTagType;
-import nexus.libs.kyori.adventure.nbt.BinaryTagTypes;
-import nexus.libs.kyori.adventure.nbt.ByteArrayBinaryTag;
-import nexus.libs.kyori.adventure.nbt.ByteArrayBinaryTagImpl;
-import nexus.libs.kyori.adventure.nbt.ByteBinaryTag;
-import nexus.libs.kyori.adventure.nbt.CompoundBinaryTag;
-import nexus.libs.kyori.adventure.nbt.DoubleBinaryTag;
-import nexus.libs.kyori.adventure.nbt.FloatBinaryTag;
-import nexus.libs.kyori.adventure.nbt.IntArrayBinaryTag;
-import nexus.libs.kyori.adventure.nbt.IntArrayBinaryTagImpl;
-import nexus.libs.kyori.adventure.nbt.IntBinaryTag;
-import nexus.libs.kyori.adventure.nbt.ListBinaryTag;
-import nexus.libs.kyori.adventure.nbt.LongArrayBinaryTag;
-import nexus.libs.kyori.adventure.nbt.LongArrayBinaryTagImpl;
-import nexus.libs.kyori.adventure.nbt.LongBinaryTag;
-import nexus.libs.kyori.adventure.nbt.ShortBinaryTag;
-import nexus.libs.kyori.adventure.nbt.StringBinaryTag;
-import nexus.libs.kyori.adventure.nbt.Tokens;
+import java.util.Map.Entry;
 
-final class TagStringWriter
-implements AutoCloseable {
-    private final Appendable out;
-    private final String indent;
-    private int level;
-    private boolean needsSeparator;
-    private boolean legacy;
-    private boolean heterogeneousLists;
+final class TagStringWriter implements AutoCloseable {
+   private final Appendable out;
+   private final String indent;
+   private int level;
+   private boolean needsSeparator;
+   private boolean legacy;
+   private boolean heterogeneousLists;
 
-    TagStringWriter(Appendable appendable, String string) {
-        this.out = appendable;
-        this.indent = string;
-    }
+   TagStringWriter(Appendable var1, String var2) {
+      this.out = var1;
+      this.indent = var2;
+   }
 
-    public TagStringWriter legacy(boolean bl2) {
-        this.legacy = bl2;
-        return this;
-    }
+   public TagStringWriter legacy(boolean var1) {
+      this.legacy = var1;
+      return this;
+   }
 
-    public TagStringWriter heterogeneousLists(boolean bl2) {
-        this.heterogeneousLists = bl2;
-        return this;
-    }
+   public TagStringWriter heterogeneousLists(boolean var1) {
+      this.heterogeneousLists = var1;
+      return this;
+   }
 
-    public TagStringWriter writeTag(BinaryTag binaryTag) {
-        BinaryTagType<? extends BinaryTag> binaryTagType = binaryTag.type();
-        if (binaryTagType == BinaryTagTypes.COMPOUND) {
-            return this.writeCompound((CompoundBinaryTag)binaryTag);
-        }
-        if (binaryTagType == BinaryTagTypes.LIST) {
-            return this.writeList((ListBinaryTag)binaryTag);
-        }
-        if (binaryTagType == BinaryTagTypes.BYTE_ARRAY) {
-            return this.writeByteArray((ByteArrayBinaryTag)binaryTag);
-        }
-        if (binaryTagType == BinaryTagTypes.INT_ARRAY) {
-            return this.writeIntArray((IntArrayBinaryTag)binaryTag);
-        }
-        if (binaryTagType == BinaryTagTypes.LONG_ARRAY) {
-            return this.writeLongArray((LongArrayBinaryTag)binaryTag);
-        }
-        if (binaryTagType == BinaryTagTypes.STRING) {
-            return this.value(((StringBinaryTag)binaryTag).value(), '\u0000');
-        }
-        if (binaryTagType == BinaryTagTypes.BYTE) {
-            return this.value(Byte.toString(((ByteBinaryTag)binaryTag).value()), 'b');
-        }
-        if (binaryTagType == BinaryTagTypes.SHORT) {
-            return this.value(Short.toString(((ShortBinaryTag)binaryTag).value()), 's');
-        }
-        if (binaryTagType == BinaryTagTypes.INT) {
-            return this.value(Integer.toString(((IntBinaryTag)binaryTag).value()), 'i');
-        }
-        if (binaryTagType == BinaryTagTypes.LONG) {
-            return this.value(Long.toString(((LongBinaryTag)binaryTag).value()), Character.toUpperCase('l'));
-        }
-        if (binaryTagType == BinaryTagTypes.FLOAT) {
-            return this.value(Float.toString(((FloatBinaryTag)binaryTag).value()), 'f');
-        }
-        if (binaryTagType == BinaryTagTypes.DOUBLE) {
-            return this.value(Double.toString(((DoubleBinaryTag)binaryTag).value()), 'd');
-        }
-        throw new IOException("Unknown tag type: " + binaryTagType);
-    }
+   public TagStringWriter writeTag(BinaryTag var1) {
+      BinaryTagType var2 = var1.type();
+      if (var2 == BinaryTagTypes.COMPOUND) {
+         return this.writeCompound((CompoundBinaryTag)var1);
+      } else if (var2 == BinaryTagTypes.LIST) {
+         return this.writeList((ListBinaryTag)var1);
+      } else if (var2 == BinaryTagTypes.BYTE_ARRAY) {
+         return this.writeByteArray((ByteArrayBinaryTag)var1);
+      } else if (var2 == BinaryTagTypes.INT_ARRAY) {
+         return this.writeIntArray((IntArrayBinaryTag)var1);
+      } else if (var2 == BinaryTagTypes.LONG_ARRAY) {
+         return this.writeLongArray((LongArrayBinaryTag)var1);
+      } else if (var2 == BinaryTagTypes.STRING) {
+         return this.value(((StringBinaryTag)var1).value(), '\u0000');
+      } else if (var2 == BinaryTagTypes.BYTE) {
+         return this.value(Byte.toString(((ByteBinaryTag)var1).value()), 'b');
+      } else if (var2 == BinaryTagTypes.SHORT) {
+         return this.value(Short.toString(((ShortBinaryTag)var1).value()), 's');
+      } else if (var2 == BinaryTagTypes.INT) {
+         return this.value(Integer.toString(((IntBinaryTag)var1).value()), 'i');
+      } else if (var2 == BinaryTagTypes.LONG) {
+         return this.value(Long.toString(((LongBinaryTag)var1).value()), Character.toUpperCase('l'));
+      } else if (var2 == BinaryTagTypes.FLOAT) {
+         return this.value(Float.toString(((FloatBinaryTag)var1).value()), 'f');
+      } else if (var2 == BinaryTagTypes.DOUBLE) {
+         return this.value(Double.toString(((DoubleBinaryTag)var1).value()), 'd');
+      } else {
+         throw new IOException("Unknown tag type: " + var2);
+      }
+   }
 
-    private TagStringWriter writeCompound(CompoundBinaryTag compoundBinaryTag) {
-        this.beginCompound();
-        for (Map.Entry entry : compoundBinaryTag) {
-            this.key((String)entry.getKey());
-            this.writeTag((BinaryTag)entry.getValue());
-        }
-        this.endCompound();
-        return this;
-    }
+   private TagStringWriter writeCompound(CompoundBinaryTag var1) {
+      this.beginCompound();
 
-    private TagStringWriter writeList(ListBinaryTag listBinaryTag) {
-        ListBinaryTag listBinaryTag2 = this.heterogeneousLists ? listBinaryTag.unwrapHeterogeneity() : listBinaryTag.wrapHeterogeneity();
-        this.beginList();
-        int n2 = 0;
-        boolean bl2 = this.prettyPrinting() && this.breakListElement(listBinaryTag2.elementType());
-        for (BinaryTag binaryTag : listBinaryTag2) {
-            this.printAndResetSeparator(!bl2);
-            if (bl2) {
-                this.newlineIndent();
-            }
-            if (this.legacy) {
-                this.out.append(String.valueOf(n2++));
-                this.appendSeparator(':');
-            }
-            this.writeTag(binaryTag);
-        }
-        this.endList(bl2);
-        return this;
-    }
+      for (Entry var3 : var1) {
+         this.key((String)var3.getKey());
+         this.writeTag((BinaryTag)var3.getValue());
+      }
 
-    private TagStringWriter writeByteArray(ByteArrayBinaryTag byteArrayBinaryTag) {
-        if (this.legacy) {
-            throw new IOException("Legacy Mojangson only supports integer arrays!");
-        }
-        this.beginArray('b');
-        char c2 = Character.toUpperCase('b');
-        byte[] byArray = ByteArrayBinaryTagImpl.value(byteArrayBinaryTag);
-        int n2 = byArray.length;
-        for (int i2 = 0; i2 < n2; ++i2) {
-            this.printAndResetSeparator(true);
-            this.value(Byte.toString(byArray[i2]), c2);
-        }
-        this.endArray();
-        return this;
-    }
+      this.endCompound();
+      return this;
+   }
 
-    private TagStringWriter writeIntArray(IntArrayBinaryTag intArrayBinaryTag) {
-        if (this.legacy) {
-            this.beginList();
-        } else {
-            this.beginArray('i');
-        }
-        int[] nArray = IntArrayBinaryTagImpl.value(intArrayBinaryTag);
-        int n2 = nArray.length;
-        for (int i2 = 0; i2 < n2; ++i2) {
-            this.printAndResetSeparator(true);
-            this.value(Integer.toString(nArray[i2]), 'i');
-        }
-        this.endArray();
-        return this;
-    }
+   private TagStringWriter writeList(ListBinaryTag var1) {
+      ListBinaryTag var2 = this.heterogeneousLists ? var1.unwrapHeterogeneity() : var1.wrapHeterogeneity();
+      this.beginList();
+      int var3 = 0;
+      boolean var4 = this.prettyPrinting() && this.breakListElement(var2.elementType());
 
-    private TagStringWriter writeLongArray(LongArrayBinaryTag longArrayBinaryTag) {
-        if (this.legacy) {
-            throw new IOException("Legacy Mojangson only supports integer arrays!");
-        }
-        this.beginArray('l');
-        long[] lArray = LongArrayBinaryTagImpl.value(longArrayBinaryTag);
-        int n2 = lArray.length;
-        for (int i2 = 0; i2 < n2; ++i2) {
-            this.printAndResetSeparator(true);
-            this.value(Long.toString(lArray[i2]), 'l');
-        }
-        this.endArray();
-        return this;
-    }
-
-    public TagStringWriter beginCompound() {
-        this.printAndResetSeparator(false);
-        ++this.level;
-        this.out.append('{');
-        return this;
-    }
-
-    public TagStringWriter endCompound() {
-        --this.level;
-        this.newlineIndent();
-        this.out.append('}');
-        this.needsSeparator = true;
-        return this;
-    }
-
-    public TagStringWriter key(String string) {
-        this.printAndResetSeparator(false);
-        this.newlineIndent();
-        this.writeMaybeQuoted(string, false);
-        this.appendSeparator(':');
-        return this;
-    }
-
-    public TagStringWriter value(String string, char c2) {
-        if (c2 == '\u0000') {
-            this.writeMaybeQuoted(string, true);
-        } else {
-            this.out.append(string);
-            if (c2 != 'i') {
-                this.out.append(c2);
-            }
-        }
-        this.needsSeparator = true;
-        return this;
-    }
-
-    public TagStringWriter beginList() {
-        this.printAndResetSeparator(false);
-        ++this.level;
-        this.out.append('[');
-        return this;
-    }
-
-    public TagStringWriter endList(boolean bl2) {
-        --this.level;
-        if (bl2) {
+      for (BinaryTag var6 : var2) {
+         this.printAndResetSeparator(!var4);
+         if (var4) {
             this.newlineIndent();
-        }
-        this.out.append(']');
-        this.needsSeparator = true;
-        return this;
-    }
+         }
 
-    private TagStringWriter beginArray(char c2) {
-        this.beginList().out.append(Character.toUpperCase(c2)).append(';');
-        if (this.prettyPrinting()) {
+         if (this.legacy) {
+            this.out.append(String.valueOf(var3++));
+            this.appendSeparator(':');
+         }
+
+         this.writeTag(var6);
+      }
+
+      this.endList(var4);
+      return this;
+   }
+
+   private TagStringWriter writeByteArray(ByteArrayBinaryTag var1) {
+      if (this.legacy) {
+         throw new IOException("Legacy Mojangson only supports integer arrays!");
+      } else {
+         this.beginArray('b');
+         char var2 = Character.toUpperCase('b');
+         byte[] var3 = ByteArrayBinaryTagImpl.value(var1);
+         int var4 = 0;
+
+         for (int var5 = var3.length; var4 < var5; var4++) {
+            this.printAndResetSeparator(true);
+            this.value(Byte.toString(var3[var4]), var2);
+         }
+
+         this.endArray();
+         return this;
+      }
+   }
+
+   private TagStringWriter writeIntArray(IntArrayBinaryTag var1) {
+      if (this.legacy) {
+         this.beginList();
+      } else {
+         this.beginArray('i');
+      }
+
+      int[] var2 = IntArrayBinaryTagImpl.value(var1);
+      int var3 = 0;
+
+      for (int var4 = var2.length; var3 < var4; var3++) {
+         this.printAndResetSeparator(true);
+         this.value(Integer.toString(var2[var3]), 'i');
+      }
+
+      this.endArray();
+      return this;
+   }
+
+   private TagStringWriter writeLongArray(LongArrayBinaryTag var1) {
+      if (this.legacy) {
+         throw new IOException("Legacy Mojangson only supports integer arrays!");
+      } else {
+         this.beginArray('l');
+         long[] var2 = LongArrayBinaryTagImpl.value(var1);
+         int var3 = 0;
+
+         for (int var4 = var2.length; var3 < var4; var3++) {
+            this.printAndResetSeparator(true);
+            this.value(Long.toString(var2[var3]), 'l');
+         }
+
+         this.endArray();
+         return this;
+      }
+   }
+
+   public TagStringWriter beginCompound() {
+      this.printAndResetSeparator(false);
+      this.level++;
+      this.out.append('{');
+      return this;
+   }
+
+   public TagStringWriter endCompound() {
+      this.level--;
+      this.newlineIndent();
+      this.out.append('}');
+      this.needsSeparator = true;
+      return this;
+   }
+
+   public TagStringWriter key(String var1) {
+      this.printAndResetSeparator(false);
+      this.newlineIndent();
+      this.writeMaybeQuoted(var1, false);
+      this.appendSeparator(':');
+      return this;
+   }
+
+   public TagStringWriter value(String var1, char var2) {
+      if (var2 == 0) {
+         this.writeMaybeQuoted(var1, true);
+      } else {
+         this.out.append(var1);
+         if (var2 != 'i') {
+            this.out.append(var2);
+         }
+      }
+
+      this.needsSeparator = true;
+      return this;
+   }
+
+   public TagStringWriter beginList() {
+      this.printAndResetSeparator(false);
+      this.level++;
+      this.out.append('[');
+      return this;
+   }
+
+   public TagStringWriter endList(boolean var1) {
+      this.level--;
+      if (var1) {
+         this.newlineIndent();
+      }
+
+      this.out.append(']');
+      this.needsSeparator = true;
+      return this;
+   }
+
+   private TagStringWriter beginArray(char var1) {
+      this.beginList().out.append(Character.toUpperCase(var1)).append(';');
+      if (this.prettyPrinting()) {
+         this.out.append(' ');
+      }
+
+      return this;
+   }
+
+   private TagStringWriter endArray() {
+      return this.endList(false);
+   }
+
+   private void writeMaybeQuoted(String var1, boolean var2) {
+      if (!var2) {
+         for (int var3 = 0; var3 < var1.length(); var3++) {
+            if (!Tokens.id(var1.charAt(var3))) {
+               var2 = true;
+               break;
+            }
+         }
+      }
+
+      if (var2) {
+         this.out.append('"');
+         this.out.append(escape(var1, '"'));
+         this.out.append('"');
+      } else {
+         this.out.append(var1);
+      }
+   }
+
+   private static String escape(String var0, char var1) {
+      StringBuilder var2 = new StringBuilder(var0.length());
+
+      for (int var3 = 0; var3 < var0.length(); var3++) {
+         char var4 = var0.charAt(var3);
+         if (var4 == var1 || var4 == '\\') {
+            var2.append('\\');
+         }
+
+         var2.append(var4);
+      }
+
+      return var2.toString();
+   }
+
+   private void printAndResetSeparator(boolean var1) {
+      if (this.needsSeparator) {
+         this.out.append(',');
+         if (var1 && this.prettyPrinting()) {
             this.out.append(' ');
-        }
-        return this;
-    }
+         }
 
-    private TagStringWriter endArray() {
-        return this.endList(false);
-    }
+         this.needsSeparator = false;
+      }
+   }
 
-    private void writeMaybeQuoted(String string, boolean bl2) {
-        if (!bl2) {
-            for (int i2 = 0; i2 < string.length(); ++i2) {
-                if (Tokens.id(string.charAt(i2))) continue;
-                bl2 = true;
-                break;
-            }
-        }
-        if (bl2) {
-            this.out.append('\"');
-            this.out.append(TagStringWriter.escape(string, '\"'));
-            this.out.append('\"');
-        } else {
-            this.out.append(string);
-        }
-    }
+   private boolean breakListElement(BinaryTagType<?> var1) {
+      return var1 == BinaryTagTypes.COMPOUND
+         || var1 == BinaryTagTypes.LIST
+         || var1 == BinaryTagTypes.BYTE_ARRAY
+         || var1 == BinaryTagTypes.INT_ARRAY
+         || var1 == BinaryTagTypes.LONG_ARRAY;
+   }
 
-    private static String escape(String string, char c2) {
-        StringBuilder stringBuilder = new StringBuilder(string.length());
-        for (int i2 = 0; i2 < string.length(); ++i2) {
-            char c3 = string.charAt(i2);
-            if (c3 == c2 || c3 == '\\') {
-                stringBuilder.append('\\');
-            }
-            stringBuilder.append(c3);
-        }
-        return stringBuilder.toString();
-    }
+   private boolean prettyPrinting() {
+      return this.indent.length() > 0;
+   }
 
-    private void printAndResetSeparator(boolean bl2) {
-        if (this.needsSeparator) {
-            this.out.append(',');
-            if (bl2 && this.prettyPrinting()) {
-                this.out.append(' ');
-            }
-            this.needsSeparator = false;
-        }
-    }
+   private void newlineIndent() {
+      if (this.prettyPrinting()) {
+         this.out.append(Tokens.NEWLINE);
 
-    private boolean breakListElement(BinaryTagType<?> binaryTagType) {
-        return binaryTagType == BinaryTagTypes.COMPOUND || binaryTagType == BinaryTagTypes.LIST || binaryTagType == BinaryTagTypes.BYTE_ARRAY || binaryTagType == BinaryTagTypes.INT_ARRAY || binaryTagType == BinaryTagTypes.LONG_ARRAY;
-    }
+         for (int var1 = 0; var1 < this.level; var1++) {
+            this.out.append(this.indent);
+         }
+      }
+   }
 
-    private boolean prettyPrinting() {
-        return this.indent.length() > 0;
-    }
+   private Appendable appendSeparator(char var1) {
+      this.out.append(var1);
+      if (this.prettyPrinting()) {
+         this.out.append(' ');
+      }
 
-    private void newlineIndent() {
-        if (this.prettyPrinting()) {
-            this.out.append(Tokens.NEWLINE);
-            for (int i2 = 0; i2 < this.level; ++i2) {
-                this.out.append(this.indent);
-            }
-        }
-    }
+      return this.out;
+   }
 
-    private Appendable appendSeparator(char c2) {
-        this.out.append(c2);
-        if (this.prettyPrinting()) {
-            this.out.append(' ');
-        }
-        return this.out;
-    }
-
-    @Override
-    public void close() {
-        if (this.level != 0) {
-            throw new IllegalStateException("Document finished with unbalanced start and end objects");
-        }
-        if (this.out instanceof Writer) {
+   @Override
+   public void close() {
+      if (this.level != 0) {
+         throw new IllegalStateException("Document finished with unbalanced start and end objects");
+      } else {
+         if (this.out instanceof Writer) {
             ((Writer)this.out).flush();
-        }
-    }
+         }
+      }
+   }
 }
-

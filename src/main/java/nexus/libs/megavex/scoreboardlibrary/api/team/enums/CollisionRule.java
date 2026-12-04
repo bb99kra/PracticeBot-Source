@@ -1,28 +1,21 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.ApiStatus$Internal
- */
 package nexus.libs.megavex.scoreboardlibrary.api.team.enums;
 
-import org.jetbrains.annotations.ApiStatus;
+import org.jetbrains.annotations.ApiStatus.Internal;
 
 public enum CollisionRule {
-    ALWAYS("always"),
-    NEVER("never"),
-    PUSH_OTHER_TEAMS("pushOtherTeams"),
-    PUSH_OWN_TEAM("pushOwnTeam");
+   ALWAYS("always"),
+   NEVER("never"),
+   PUSH_OTHER_TEAMS("pushOtherTeams"),
+   PUSH_OWN_TEAM("pushOwnTeam");
 
-    private final String key;
+   private final String key;
 
-    private CollisionRule(String string2) {
-        this.key = string2;
-    }
+   private CollisionRule(String var3) {
+      this.key = var3;
+   }
 
-    @ApiStatus.Internal
-    public String key() {
-        return this.key;
-    }
+   @Internal
+   public String key() {
+      return this.key;
+   }
 }
-

@@ -1,97 +1,83 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.ApiStatus$Internal
- *  org.jetbrains.annotations.NotNull
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.kyori.adventure.text.minimessage.internal.parser;
 
 import java.util.Arrays;
 import nexus.libs.kyori.adventure.text.minimessage.ParsingException;
-import nexus.libs.kyori.adventure.text.minimessage.internal.parser.Token;
-import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import org.jetbrains.annotations.ApiStatus.Internal;
 
-@ApiStatus.Internal
-public class ParsingExceptionImpl
-extends ParsingException {
-    private static final long serialVersionUID = 2507190809441787202L;
-    private final String originalText;
-    private Token[] tokens;
+@Internal
+public class ParsingExceptionImpl extends ParsingException {
+   private static final long serialVersionUID = 2507190809441787202L;
+   private final String originalText;
+   private Token[] tokens;
 
-    public ParsingExceptionImpl(String string, @Nullable String string2, Token ... tokenArray) {
-        super(string, null, true, false);
-        this.tokens = tokenArray;
-        this.originalText = string2;
-    }
+   public ParsingExceptionImpl(String var1, @Nullable String var2, @NotNull Token... var3) {
+      super(var1, null, true, false);
+      this.tokens = var3;
+      this.originalText = var2;
+   }
 
-    public ParsingExceptionImpl(String string, @Nullable String string2, @Nullable Throwable throwable, boolean bl2, Token ... tokenArray) {
-        super(string, throwable, true, bl2);
-        this.tokens = tokenArray;
-        this.originalText = string2;
-    }
+   public ParsingExceptionImpl(String var1, @Nullable String var2, @Nullable Throwable var3, boolean var4, @NotNull Token... var5) {
+      super(var1, var3, true, var4);
+      this.tokens = var5;
+      this.originalText = var2;
+   }
 
-    @Override
-    public String getMessage() {
-        String string = this.tokens().length != 0 ? "\n\t" + this.arrow() : "";
-        String string2 = this.originalText() != null ? "\n\t" + this.originalText() + string : "";
-        return super.getMessage() + string2;
-    }
+   @Override
+   public String getMessage() {
+      String var1 = this.tokens().length != 0 ? "\n\t" + this.arrow() : "";
+      String var2 = this.originalText() != null ? "\n\t" + this.originalText() + var1 : "";
+      return super.getMessage() + var2;
+   }
 
-    @Override
-    @Nullable
-    public String detailMessage() {
-        return super.getMessage();
-    }
+   @Nullable
+   @Override
+   public String detailMessage() {
+      return super.getMessage();
+   }
 
-    @Override
-    @Nullable
-    public String originalText() {
-        return this.originalText;
-    }
+   @Nullable
+   @Override
+   public String originalText() {
+      return this.originalText;
+   }
 
-    @NotNull
-    public Token[] tokens() {
-        return this.tokens;
-    }
+   @NotNull
+   public Token[] tokens() {
+      return this.tokens;
+   }
 
-    public void tokens(@NotNull Token[] tokenArray) {
-        this.tokens = tokenArray;
-    }
+   public void tokens(@NotNull Token[] var1) {
+      this.tokens = var1;
+   }
 
-    private String arrow() {
-        Token[] tokenArray = this.tokens();
-        char[] cArray = new char[tokenArray[tokenArray.length - 1].endIndex()];
-        int n2 = 0;
-        for (Token token : tokenArray) {
-            Arrays.fill(cArray, n2, token.startIndex(), ' ');
-            cArray[token.startIndex()] = 94;
-            if (Math.abs(token.startIndex() - token.endIndex()) > 1) {
-                Arrays.fill(cArray, token.startIndex() + 1, token.endIndex() - 1, '~');
-            }
-            cArray[token.endIndex() - 1] = 94;
-            n2 = token.endIndex();
-        }
-        return new String(cArray);
-    }
+   private String arrow() {
+      Token[] var1 = this.tokens();
+      char[] var2 = new char[var1[var1.length - 1].endIndex()];
+      int var3 = 0;
 
-    @Override
-    public int startIndex() {
-        if (this.tokens.length == 0) {
-            return -1;
-        }
-        return this.tokens[0].startIndex();
-    }
+      for (Token var7 : var1) {
+         Arrays.fill(var2, var3, var7.startIndex(), ' ');
+         var2[var7.startIndex()] = '^';
+         if (Math.abs(var7.startIndex() - var7.endIndex()) > 1) {
+            Arrays.fill(var2, var7.startIndex() + 1, var7.endIndex() - 1, '~');
+         }
 
-    @Override
-    public int endIndex() {
-        if (this.tokens.length == 0) {
-            return -1;
-        }
-        return this.tokens[this.tokens.length - 1].endIndex();
-    }
+         var2[var7.endIndex() - 1] = '^';
+         var3 = var7.endIndex();
+      }
+
+      return new String(var2);
+   }
+
+   @Override
+   public int startIndex() {
+      return this.tokens.length == 0 ? -1 : this.tokens[0].startIndex();
+   }
+
+   @Override
+   public int endIndex() {
+      return this.tokens.length == 0 ? -1 : this.tokens[this.tokens.length - 1].endIndex();
+   }
 }
-

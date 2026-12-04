@@ -1,70 +1,72 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.google.common.io.BaseEncoding
- *  org.bukkit.entity.Player
- *  org.bukkit.inventory.ItemStack
- */
 package com.sheldera.practicebot.x;
 
 import com.google.common.io.BaseEncoding;
 import com.sheldera.nexusnpc.api.npc.NPC;
-import com.sheldera.practicebot.x.im;
-import com.sheldera.practicebot.x.lp;
 import java.util.List;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
 public class io {
-    public String bnr;
-    public int bns;
-    public double cost = -1.0;
-    public int delay;
-    public int experienceCost = -1;
-    public int bnt;
-    public int bnu;
-    public im bnv;
-    public int aEs;
-    public List<ItemStack> bnw;
-    String key;
-    public int aPp;
-    boolean bnx;
-    public boolean op;
-    List<String> bny;
-    public boolean bnz;
+   public String bnr;
+   public int bns;
+   public double cost = -1.0;
+   public int delay;
+   public int experienceCost = -1;
+   public int bnt;
+   public int bnu;
+   public im bnv;
+   public int aEs;
+   public List<ItemStack> bnw;
+   String key;
+   public int aPp;
+   boolean bnx;
+   public boolean op;
+   List<String> bny;
+   public boolean bnz;
 
-    public io(int n2, String string, im im2, boolean bl2, boolean bl3, int n3, List<String> list, int n4, int n5, int n6, int n7, double d2, int n8, List<ItemStack> list2, boolean bl4) {
-        this.aEs = n2;
-        this.bnr = string;
-        this.bnv = im2;
-        this.bnz = bl2;
-        this.op = bl3;
-        this.bns = n3;
-        this.bny = list;
-        this.bnu = n5;
-        this.aPp = n4;
-        this.delay = n6;
-        this.bnt = n7;
-        this.cost = d2;
-        this.experienceCost = n8;
-        this.bnw = list2;
-        this.bnx = bl4;
-    }
+   public io(
+      int var1,
+      String var2,
+      im var3,
+      boolean var4,
+      boolean var5,
+      int var6,
+      List<String> var7,
+      int var8,
+      int var9,
+      int var10,
+      int var11,
+      double var12,
+      int var14,
+      List<ItemStack> var15,
+      boolean var16
+   ) {
+      this.aEs = var1;
+      this.bnr = var2;
+      this.bnv = var3;
+      this.bnz = var4;
+      this.op = var5;
+      this.bns = var6;
+      this.bny = var7;
+      this.bnu = var9;
+      this.aPp = var8;
+      this.delay = var10;
+      this.bnt = var11;
+      this.cost = var12;
+      this.experienceCost = var14;
+      this.bnw = var15;
+      this.bnx = var16;
+   }
 
-    public String qq() {
-        if (this.key != null) {
-            return this.key;
-        }
-        this.key = BaseEncoding.base64().encode(this.bnr.getBytes());
-        return this.key;
-    }
+   public String qq() {
+      return this.key != null ? this.key : (this.key = BaseEncoding.base64().encode(this.bnr.getBytes()));
+   }
 
-    public void b(NPC nPC, Player player) {
-        if (this.bnx && nPC.jw() instanceof Player) {
-            player = (Player)nPC.jw();
-        }
-        lp.a(nPC, player, this.bnr, this.op, this.bnz);
-    }
+   public void b(NPC var1, Player var2) {
+      if (this.bnx && var1.jw() instanceof Player) {
+         var2 = (Player)var1.jw();
+      }
+
+      lp.a(var1, var2, this.bnr, this.op, this.bnz);
+   }
 }
-

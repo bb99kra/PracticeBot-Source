@@ -1,58 +1,50 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.nexusnpc.api.ai;
 
-import com.sheldera.nexusnpc.api.ai.BehaviorController;
 import com.sheldera.nexusnpc.api.ai.tree.Behavior;
 import com.sheldera.nexusnpc.api.ai.tree.Selector;
 
-public class SimpleBehaviorController
-implements BehaviorController {
-    private boolean apk;
-    private boolean apl;
-    private final Selector apm = Selector.a(new Behavior[0]).jM();
+public class SimpleBehaviorController implements BehaviorController {
+   private boolean apk;
+   private boolean apl;
+   private final Selector apm = Selector.a().jM();
 
-    @Override
-    public void a(Behavior behavior) {
-        this.apm.a(behavior);
-    }
+   @Override
+   public void a(Behavior var1) {
+      this.apm.a(var1);
+   }
 
-    @Override
-    public void clear() {
-        this.apm.reset();
-        this.apm.jG().clear();
-        this.apk = false;
-    }
+   @Override
+   public void clear() {
+      this.apm.reset();
+      this.apm.jG().clear();
+      this.apk = false;
+   }
 
-    @Override
-    public boolean iH() {
-        return this.apl;
-    }
+   @Override
+   public boolean iH() {
+      return this.apl;
+   }
 
-    @Override
-    public void b(Behavior behavior) {
-        this.apm.b(behavior);
-    }
+   @Override
+   public void b(Behavior var1) {
+      this.apm.b(var1);
+   }
 
-    @Override
-    public void run() {
-        if (this.apl || !this.apk && !this.apm.shouldExecute()) {
-            return;
-        }
-        this.apk = true;
-        switch (this.apm.run()) {
-            case FAILURE: 
-            case SUCCESS: {
-                this.apm.reset();
-                this.apk = false;
-            }
-        }
-    }
+   @Override
+   public void run() {
+      if (!this.apl && (this.apk || this.apm.shouldExecute())) {
+         this.apk = true;
+         switch (this.apm.run()) {
+            case FAILURE:
+            case SUCCESS:
+               this.apm.reset();
+               this.apk = false;
+         }
+      }
+   }
 
-    @Override
-    public void q(boolean bl2) {
-        this.apl = bl2;
-    }
+   @Override
+   public void q(boolean var1) {
+      this.apl = var1;
+   }
 }
-

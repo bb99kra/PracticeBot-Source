@@ -1,17 +1,14 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
 
 public class ga {
-    private final String aQv;
+   private final String aQv;
 
-    ga(String string) {
-        this.aQv = string;
-    }
+   ga(String var1) {
+      this.aQv = var1;
+   }
 
-    public String toString() {
-        return this.aQv;
-    }
+   @Override
+   public String toString() {
+      return this.aQv;
+   }
 }
-

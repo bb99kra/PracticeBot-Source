@@ -1,16 +1,7 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.Material
- *  org.bukkit.entity.HumanEntity
- *  org.bukkit.inventory.ItemStack
- */
 package com.sheldera.practicebot.x;
 
 import com.sheldera.nexusnpc.api.gui.InventoryMenuPage;
 import com.sheldera.nexusnpc.api.persistence.Persist;
-import com.sheldera.practicebot.x.jk;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -21,69 +12,68 @@ import org.bukkit.entity.HumanEntity;
 import org.bukkit.inventory.ItemStack;
 
 public class jj {
-    @Persist
-    private double balance;
-    @Persist
-    List<ItemStack> inventory = new ArrayList<ItemStack>();
-    @Persist
-    private int inventorySizeLimit = -1;
-    @Persist
-    private boolean unlimited = true;
+   @Persist
+   private double balance;
+   @Persist
+   List<ItemStack> inventory = new ArrayList<>();
+   @Persist
+   private int inventorySizeLimit = -1;
+   @Persist
+   private boolean unlimited = true;
 
-    public boolean aH(int n2) {
-        return this.inventorySizeLimit == -1 || this.inventory.size() + n2 < this.inventorySizeLimit;
-    }
+   public boolean aH(int var1) {
+      return this.inventorySizeLimit == -1 || this.inventory.size() + var1 < this.inventorySizeLimit;
+   }
 
-    public InventoryMenuPage e(HumanEntity humanEntity) {
-        return new jk(this);
-    }
+   public InventoryMenuPage e(HumanEntity var1) {
+      return new jk(this);
+   }
 
-    public double rc() {
-        return this.balance;
-    }
+   public double rc() {
+      return this.balance;
+   }
 
-    public ItemStack[] rd() {
-        return this.inventory.toArray(new ItemStack[0]);
-    }
+   public ItemStack[] rd() {
+      return this.inventory.toArray(new ItemStack[0]);
+   }
 
-    public int re() {
-        return this.inventorySizeLimit;
-    }
+   public int re() {
+      return this.inventorySizeLimit;
+   }
 
-    public boolean rf() {
-        return this.unlimited;
-    }
+   public boolean rf() {
+      return this.unlimited;
+   }
 
-    public void s(double d2) {
-        if (this.rf()) {
-            return;
-        }
-        this.balance = d2;
-    }
+   public void s(double var1) {
+      if (!this.rf()) {
+         this.balance = var1;
+      }
+   }
 
-    public void l(List<ItemStack> list) {
-        this.inventory = list;
-    }
+   public void l(List<ItemStack> var1) {
+      this.inventory = var1;
+   }
 
-    public void aI(int n2) {
-        this.inventorySizeLimit = n2;
-    }
+   public void aI(int var1) {
+      this.inventorySizeLimit = var1;
+   }
 
-    public void aq(boolean bl2) {
-        this.unlimited = bl2;
-    }
+   public void aq(boolean var1) {
+      this.unlimited = var1;
+   }
 
-    public void e(Consumer<ItemStack[]> consumer) {
-        this.a(consumer, 0);
-    }
+   public void e(Consumer<ItemStack[]> var1) {
+      this.a(var1, 0);
+   }
 
-    public void a(Consumer<ItemStack[]> consumer, int n2) {
-        if (this.rf()) {
-            return;
-        }
-        ItemStack[] itemStackArray = this.inventory.toArray(new ItemStack[0]);
-        consumer.accept(itemStackArray);
-        this.inventory = Arrays.stream(itemStackArray).filter(itemStack -> itemStack != null && itemStack.getAmount() > 0 && itemStack.getType() != Material.AIR).collect(Collectors.toList());
-    }
+   public void a(Consumer<ItemStack[]> var1, int var2) {
+      if (!this.rf()) {
+         ItemStack[] var3 = this.inventory.toArray(new ItemStack[0]);
+         var1.accept(var3);
+         this.inventory = Arrays.stream(var3)
+            .filter(var0 -> var0 != null && var0.getAmount() > 0 && var0.getType() != Material.AIR)
+            .collect(Collectors.toList());
+      }
+   }
 }
-

@@ -1,16 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.google.common.collect.Iterables
- *  com.google.common.collect.Sets
- *  org.bukkit.Bukkit
- *  org.bukkit.ChatColor
- *  org.bukkit.entity.Entity
- *  org.bukkit.entity.LivingEntity
- *  org.bukkit.entity.Player
- *  org.bukkit.scoreboard.Team
- */
 package com.sheldera.nexusnpc.core.trait;
 
 import com.google.common.collect.Iterables;
@@ -42,271 +29,252 @@ import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.scoreboard.Team;
 
-@TraitName(value="scoreboardtrait")
-public class ScoreboardTrait
-extends Trait {
-    private static final String ENTITY_TAG = nL.h("gP/8kpOaldoSJuxaMVH+", -1725871670);
-    private static final String LEGACY_ENTITY_TAG = nL.h("zH0B0o/3bUIS", 747201507);
-    private boolean changed;
-    @Persist
-    private ChatColor color;
-    private String lastName;
-    private final LocationLookup$PerPlayerMetadata<Boolean> metadata;
-    private ChatColor previousGlowingColor;
-    private final jp scoreboard;
-    @Persist
-    private Set<String> tags = Sets.newHashSet((Object[])new String[]{$e$1});
-    private static boolean SUPPORT_COLLIDABLE_SETOPTION;
-    private static boolean SUPPORT_GLOWING_COLOR;
-    private static boolean SUPPORT_TAGS;
-    private static boolean SUPPORT_TEAM_SETOPTION;
-    private static final /* synthetic */ String $e$0;
-    private static final /* synthetic */ String $e$1;
-    private static final /* synthetic */ String $e$2;
-    private static final /* synthetic */ String $e$3;
-    private static final /* synthetic */ String $e$4;
-    private static final /* synthetic */ String $e$5;
-    private static final /* synthetic */ String $e$6;
-    private static final /* synthetic */ String $e$7;
-    private static final /* synthetic */ String $e$8;
+@TraitName("scoreboardtrait")
+public class ScoreboardTrait extends Trait {
+   private static final String ENTITY_TAG = nL.h("gP/8kpOaldoSJuxaMVH+", -1725871670);
+   private static final String LEGACY_ENTITY_TAG = nL.h("zH0B0o/3bUIS", 747201507);
+   private boolean changed;
+   @Persist
+   private ChatColor color;
+   private String lastName;
+   private final LocationLookup$PerPlayerMetadata<Boolean> metadata;
+   private ChatColor previousGlowingColor;
+   private final jp scoreboard;
+   @Persist
+   private Set<String> tags;
+   private static boolean SUPPORT_COLLIDABLE_SETOPTION = true;
+   private static boolean SUPPORT_GLOWING_COLOR = false;
+   private static boolean SUPPORT_TAGS = false;
+   private static boolean SUPPORT_TEAM_SETOPTION = true;
 
-    public ScoreboardTrait() {
-        this(((gh)NexusCoreAPI.im()).pc().rl());
-    }
+   public ScoreboardTrait() {
+      this(((gh)NexusCoreAPI.im()).pc().rl());
+   }
 
-    public ScoreboardTrait(jp jp2) {
-        super($e$0);
-        this.metadata = NexusCoreAPI.ii().a($e$2, (locationLookup$PerPlayerMetadata, playerJoinEvent) -> {
-            for (NPC nPC : Iterables.concat(NexusCoreAPI.ik())) {
-                jq jq2;
-                ScoreboardTrait scoreboardTrait = nPC.n(ScoreboardTrait.class);
-                if (scoreboardTrait == null || (jq2 = scoreboardTrait.getTeam()) == null || locationLookup$PerPlayerMetadata.b(playerJoinEvent.getPlayer().getUniqueId(), jq2.jx())) continue;
-                jq2.a(playerJoinEvent.getPlayer(), jt.ADD_OR_MODIFY);
-                locationLookup$PerPlayerMetadata.a(playerJoinEvent.getPlayer().getUniqueId(), jq2.jx(), true);
+   public ScoreboardTrait(jp var1) {
+      super($e$0);
+      this.tags = Sets.newHashSet(new String[]{$e$1});
+      this.metadata = NexusCoreAPI.ii().a($e$2, (var0, var1x) -> {
+         for (NPC var3 : Iterables.concat(NexusCoreAPI.ik())) {
+            ScoreboardTrait var4 = var3.n(ScoreboardTrait.class);
+            if (var4 != null) {
+               jq var5 = var4.getTeam();
+               if (var5 != null && !var0.b(var1x.getPlayer().getUniqueId(), var5.jx())) {
+                  var5.a(var1x.getPlayer(), jt.ADD_OR_MODIFY);
+                  var0.a(var1x.getPlayer().getUniqueId(), var5.jx(), true);
+               }
             }
-        });
-        this.scoreboard = Objects.requireNonNull(jp2, $e$2);
-    }
+         }
+      });
+      this.scoreboard = Objects.requireNonNull(var1, $e$2);
+   }
 
-    private void clearClientTeams(jq jq2) {
-        for (Player player : Bukkit.getOnlinePlayers()) {
-            if (!this.metadata.c(player.getUniqueId(), jq2.jx())) continue;
-            jq2.a(player, jt.REMOVE);
-        }
-    }
+   private void clearClientTeams(jq var1) {
+      for (Player var3 : Bukkit.getOnlinePlayers()) {
+         if (this.metadata.c(var3.getUniqueId(), var1.jx())) {
+            var1.a(var3, jt.REMOVE);
+         }
+      }
+   }
 
-    public void createTeam(String string) {
-        String string2 = lp.s(this.npc.iE());
-        this.npc.mU().b(NPC$Metadata.SCOREBOARD_FAKE_TEAM_NAME, string2);
-        jq jq2 = this.scoreboard.aV(string2);
-        if (jq2 == null) {
-            jq2 = this.scoreboard.aX(string2);
-        }
-        if (!jq2.aZ(string)) {
-            this.clearClientTeams(jq2);
-        }
-        jq2.aY(string);
-    }
+   public void createTeam(String var1) {
+      String var2 = lp.s(this.npc.iE());
+      this.npc.mU().b(NPC$Metadata.SCOREBOARD_FAKE_TEAM_NAME, var2);
+      jq var3 = this.scoreboard.aV(var2);
+      if (var3 == null) {
+         var3 = this.scoreboard.aX(var2);
+      }
 
-    public ChatColor getColor() {
-        return this.color;
-    }
+      if (!var3.aZ(var1)) {
+         this.clearClientTeams(var3);
+      }
 
-    public Set<String> getTags() {
-        this.normalizeEntityTag();
-        return this.tags;
-    }
+      var3.aY(var1);
+   }
 
-    private jq getTeam() {
-        String string = this.npc.mU().a(NPC$Metadata.SCOREBOARD_FAKE_TEAM_NAME, "");
-        if (string.isEmpty()) {
-            return null;
-        }
-        return this.scoreboard.aV(string);
-    }
+   public ChatColor getColor() {
+      return this.color;
+   }
 
-    @Override
-    public void load(DataKey dataKey) {
-        if (this.color != null && this.color.isFormat()) {
-            this.color = null;
-        }
-        this.normalizeEntityTag();
-    }
+   public Set<String> getTags() {
+      this.normalizeEntityTag();
+      return this.tags;
+   }
 
-    private void normalizeEntityTag() {
-        if (this.tags == null) {
-            this.tags = Sets.newHashSet((Object[])new String[]{$e$1});
-            return;
-        }
-        if (this.tags.remove($e$3)) {
+   private jq getTeam() {
+      String var1 = this.npc.mU().a(NPC$Metadata.SCOREBOARD_FAKE_TEAM_NAME, "");
+      return var1.isEmpty() ? null : this.scoreboard.aV(var1);
+   }
+
+   @Override
+   public void load(DataKey var1) {
+      if (this.color != null && this.color.isFormat()) {
+         this.color = null;
+      }
+
+      this.normalizeEntityTag();
+   }
+
+   private void normalizeEntityTag() {
+      if (this.tags == null) {
+         this.tags = Sets.newHashSet(new String[]{$e$1});
+      } else {
+         if (this.tags.remove($e$3)) {
             this.tags.add($e$1);
-        }
-    }
+         }
+      }
+   }
 
-    @Override
-    public void onDespawn(DespawnReason despawnReason) {
-        this.previousGlowingColor = null;
-        String string = this.lastName;
-        String string2 = this.npc.mU().a(NPC$Metadata.SCOREBOARD_FAKE_TEAM_NAME, "");
-        if (string2.isEmpty()) {
-            return;
-        }
-        jq jq2 = this.scoreboard.aV(string2);
-        this.npc.mU().c(NPC$Metadata.SCOREBOARD_FAKE_TEAM_NAME);
-        if (jq2 == null || string == null || !jq2.aZ(string)) {
-            try {
-                if (jq2 != null && jq2.getSize() == 0) {
-                    this.clearClientTeams(jq2);
-                    this.scoreboard.aW(string2);
-                }
-            }
-            catch (IllegalStateException illegalStateException) {
-                // empty catch block
-            }
-            return;
-        }
-        Runnable runnable = () -> {
-            if (this.npc.nv()) {
-                return;
-            }
-            try {
-                jq2.getSize();
-            }
-            catch (IllegalStateException illegalStateException) {
-                return;
-            }
-            if (jq2.getSize() <= 1) {
-                this.clearClientTeams(jq2);
-                this.scoreboard.aW(string2);
+   @Override
+   public void onDespawn(DespawnReason var1) {
+      this.previousGlowingColor = null;
+      String var2 = this.lastName;
+      String var3 = this.npc.mU().a(NPC$Metadata.SCOREBOARD_FAKE_TEAM_NAME, "");
+      if (!var3.isEmpty()) {
+         jq var4 = this.scoreboard.aV(var3);
+         this.npc.mU().c(NPC$Metadata.SCOREBOARD_FAKE_TEAM_NAME);
+         if (var4 != null && var2 != null && var4.aZ(var2)) {
+            Runnable var5 = () -> {
+               if (!this.npc.nv()) {
+                  try {
+                     var4.getSize();
+                  } catch (IllegalStateException var5x) {
+                     return;
+                  }
+
+                  if (var4.getSize() <= 1) {
+                     this.clearClientTeams(var4);
+                     this.scoreboard.aW(var3);
+                  } else {
+                     var4.bA(var2);
+                  }
+               }
+            };
+            if (var1 != DespawnReason.REMOVAL && var1 != DespawnReason.RELOAD) {
+               NexusCoreAPI.in().a(this.npc.jw(), var5, var1 == DespawnReason.DEATH && this.npc.jw() instanceof LivingEntity ? 20L : 2L);
             } else {
-                jq2.bA(string);
+               var5.run();
             }
-        };
-        if (despawnReason == DespawnReason.REMOVAL || despawnReason == DespawnReason.RELOAD) {
-            runnable.run();
-        } else {
-            NexusCoreAPI.in().a(this.npc.jw(), runnable, despawnReason == DespawnReason.DEATH && this.npc.jw() instanceof LivingEntity ? 20L : 2L);
-        }
-    }
-
-    @Override
-    public void onRemove() {
-        this.onDespawn(DespawnReason.REMOVAL);
-    }
-
-    @Override
-    public void onSpawn() {
-        this.changed = true;
-        this.normalizeEntityTag();
-        if (SUPPORT_TAGS) {
-            this.npc.jw().getScoreboardTags().clear();
-            this.npc.jw().getScoreboardTags().addAll(this.tags);
-        }
-    }
-
-    public void setColor(ChatColor chatColor) {
-        if (chatColor.isFormat()) {
-            throw new IllegalArgumentException();
-        }
-        if (this.color == chatColor) {
-            return;
-        }
-        this.color = chatColor;
-        this.previousGlowingColor = null;
-        this.changed = true;
-    }
-
-    public void setTags(Set<String> set) {
-        this.tags = set;
-    }
-
-    public void update() {
-        Object object;
-        this.normalizeEntityTag();
-        if (SUPPORT_TAGS && !this.npc.jw().getScoreboardTags().equals(this.tags)) {
-            this.tags = Sets.newHashSet((Iterable)this.npc.jw().getScoreboardTags());
-        }
-        String string = ((Object)this.npc.mU().a(NPC$Metadata.NAMEPLATE_VISIBLE, true)).toString();
-        boolean bl2 = !this.npc.ne() && (string.equals($e$4) || string.equals($e$5));
-        jq jq2 = this.getTeam();
-        if (jq2 == null) {
-            return;
-        }
-        if (!gw.USE_SCOREBOARD_TEAMS.asBoolean()) {
-            for (Player player : Bukkit.getOnlinePlayers()) {
-                this.metadata.c(player.getUniqueId(), jq2.jx());
-                jq2.a(player, jt.REMOVE);
+         } else {
+            try {
+               if (var4 != null && var4.getSize() == 0) {
+                  this.clearClientTeams(var4);
+                  this.scoreboard.aW(var3);
+               }
+            } catch (IllegalStateException var6) {
             }
-            this.scoreboard.aW(jq2.jx());
+         }
+      }
+   }
+
+   @Override
+   public void onRemove() {
+      this.onDespawn(DespawnReason.REMOVAL);
+   }
+
+   @Override
+   public void onSpawn() {
+      this.changed = true;
+      this.normalizeEntityTag();
+      if (SUPPORT_TAGS) {
+         this.npc.jw().getScoreboardTags().clear();
+         this.npc.jw().getScoreboardTags().addAll(this.tags);
+      }
+   }
+
+   public void setColor(ChatColor var1) {
+      if (var1.isFormat()) {
+         throw new IllegalArgumentException();
+      } else if (this.color != var1) {
+         this.color = var1;
+         this.previousGlowingColor = null;
+         this.changed = true;
+      }
+   }
+
+   public void setTags(Set<String> var1) {
+      this.tags = var1;
+   }
+
+   public void update() {
+      this.normalizeEntityTag();
+      if (SUPPORT_TAGS && !this.npc.jw().getScoreboardTags().equals(this.tags)) {
+         this.tags = Sets.newHashSet(this.npc.jw().getScoreboardTags());
+      }
+
+      String var1 = this.npc.mU().a(NPC$Metadata.NAMEPLATE_VISIBLE, true).toString();
+      boolean var2 = !this.npc.ne() && (var1.equals($e$4) || var1.equals($e$5));
+      jq var3 = this.getTeam();
+      if (var3 != null) {
+         if (!gw.USE_SCOREBOARD_TEAMS.asBoolean()) {
+            for (Player var9 : Bukkit.getOnlinePlayers()) {
+               this.metadata.c(var9.getUniqueId(), var3.jx());
+               var3.a(var9, jt.REMOVE);
+            }
+
+            this.scoreboard.aW(var3.jx());
             this.npc.mU().c(NPC$Metadata.SCOREBOARD_FAKE_TEAM_NAME);
-            return;
-        }
-        if (this.npc.nv()) {
-            String string2 = this.lastName = this.npc.jw() instanceof Player && this.npc.jw().getName() != null ? this.npc.jw().getName() : this.npc.iE().toString();
-        }
-        if (SUPPORT_TEAM_SETOPTION) {
-            Object object2 = object = bl2 ? js.ALWAYS_SHOW : js.NEVER_SHOW;
-            if (object != jq2.rj()) {
-                this.changed = true;
+         } else {
+            if (this.npc.nv()) {
+               this.lastName = this.npc.jw() instanceof Player && this.npc.jw().getName() != null ? this.npc.jw().getName() : this.npc.iE().toString();
             }
-            jq2.a((js)object);
-        }
-        if (SUPPORT_COLLIDABLE_SETOPTION) {
-            Object object3 = object = this.npc.mU().a(NPC$Metadata.COLLIDABLE, !this.npc.nt()) != false ? jr.ALWAYS : jr.NEVER;
-            if (object != jq2.rh()) {
-                this.changed = true;
-            }
-            jq2.a((jr)object);
-        }
-        if (this.color != null && SUPPORT_GLOWING_COLOR && (jq2.getColor() == null || this.previousGlowingColor == null || this.color != this.previousGlowingColor)) {
-            jq2.setColor(this.color);
-            this.previousGlowingColor = this.color;
-            this.changed = true;
-        }
-        if (!this.changed) {
-            return;
-        }
-        for (Player player : Bukkit.getOnlinePlayers()) {
-            if (player.hasMetadata($e$6)) continue;
-            if (this.metadata.b(player.getUniqueId(), jq2.jx())) {
-                jq2.a(player, jt.UPDATE);
-                continue;
-            }
-            jq2.a(player, jt.ADD_OR_MODIFY);
-            this.metadata.a(player.getUniqueId(), jq2.jx(), true);
-        }
-        jq2.refresh();
-        this.changed = false;
-    }
 
-    static {
-        $e$0 = nL.h("01+Xyrc41i2qDvh1SBfR", -251497123);
-        $e$1 = nL.h("gAQJNAx5f1/k6gKuX7RS", 1084400310);
-        $e$2 = nL.h("5W554YQ5qqMLtg==", -794458702);
-        $e$3 = nL.h("l+Z9XrJ21N8+", 512693822);
-        $e$4 = nL.h("Tt7ujA==", 977693452);
-        $e$5 = nL.h("sdqSD1s=", 2119744159);
-        $e$6 = nL.h("Q5C3", -883939581);
-        $e$7 = nL.h("EqUPWS5+0rbzkLqNDU/uH+I=", -1921475095);
-        $e$8 = nL.h("XdQiOx6PjPs=", 460484810);
-        SUPPORT_COLLIDABLE_SETOPTION = true;
-        SUPPORT_GLOWING_COLOR = false;
-        SUPPORT_TAGS = false;
-        SUPPORT_TEAM_SETOPTION = true;
-        try {
-            Entity.class.getDeclaredMethod($e$7, new Class[0]);
-            SUPPORT_TAGS = true;
-        }
-        catch (NoSuchMethodException | SecurityException exception) {
-            // empty catch block
-        }
-        try {
-            Team.class.getDeclaredMethod($e$8, new Class[0]);
-            SUPPORT_GLOWING_COLOR = true;
-        }
-        catch (NoSuchMethodException | SecurityException exception) {
-            // empty catch block
-        }
-    }
+            if (SUPPORT_TEAM_SETOPTION) {
+               js var4 = var2 ? js.ALWAYS_SHOW : js.NEVER_SHOW;
+               if (var4 != var3.rj()) {
+                  this.changed = true;
+               }
+
+               var3.a(var4);
+            }
+
+            if (SUPPORT_COLLIDABLE_SETOPTION) {
+               jr var6 = this.npc.mU().a(NPC$Metadata.COLLIDABLE, !this.npc.nt()) ? jr.ALWAYS : jr.NEVER;
+               if (var6 != var3.rh()) {
+                  this.changed = true;
+               }
+
+               var3.a(var6);
+            }
+
+            if (this.color != null
+               && SUPPORT_GLOWING_COLOR
+               && (var3.getColor() == null || this.previousGlowingColor == null || this.color != this.previousGlowingColor)) {
+               var3.setColor(this.color);
+               this.previousGlowingColor = this.color;
+               this.changed = true;
+            }
+
+            if (this.changed) {
+               for (Player var5 : Bukkit.getOnlinePlayers()) {
+                  if (!var5.hasMetadata($e$6)) {
+                     if (this.metadata.b(var5.getUniqueId(), var3.jx())) {
+                        var3.a(var5, jt.UPDATE);
+                     } else {
+                        var3.a(var5, jt.ADD_OR_MODIFY);
+                        this.metadata.a(var5.getUniqueId(), var3.jx(), true);
+                     }
+                  }
+               }
+
+               var3.refresh();
+               this.changed = false;
+            }
+         }
+      }
+   }
+
+   static {
+      try {
+         Entity.class.getDeclaredMethod($e$7);
+         SUPPORT_TAGS = true;
+      } catch (SecurityException | NoSuchMethodException var2) {
+      }
+
+      try {
+         Team.class.getDeclaredMethod($e$8);
+         SUPPORT_GLOWING_COLOR = true;
+      } catch (SecurityException | NoSuchMethodException var1) {
+      }
+   }
 }
-

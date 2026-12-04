@@ -1,11 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
 
-import com.sheldera.practicebot.x.wg;
-import com.sheldera.practicebot.x.wh;
-import com.sheldera.practicebot.x.wq;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.LinkedList;
@@ -13,116 +7,125 @@ import java.util.Objects;
 import java.util.UUID;
 
 public class wf {
-    private final Collection<String> dJV;
-    private final Collection<String> dJW;
-    private final String dJX;
-    private final String dJY;
-    private final String dJZ;
-    private final String dKa;
-    private final String dKb;
-    private final byte[] dKc;
-    private final Collection<wq> dKd;
-    private final String dKe;
-    private final String dKf;
-    private final boolean dKg;
+   private final Collection<String> dJV;
+   private final Collection<String> dJW;
+   private final String dJX;
+   private final String dJY;
+   private final String dJZ;
+   private final String dKa;
+   private final String dKb;
+   private final byte[] dKc;
+   private final Collection<wq> dKd;
+   private final String dKe;
+   private final String dKf;
+   private final boolean dKg;
 
-    private wf(Collection<String> collection, String string, String string2, String string3, String string4, String string5, byte[] byArray, Collection<wq> collection2, boolean bl2) {
-        this(collection, null, string, string2, string3, string4, string5, byArray, collection2, bl2);
-    }
+   private wf(Collection<String> var1, String var2, String var3, String var4, String var5, String var6, byte[] var7, Collection<wq> var8, boolean var9) {
+      this(var1, null, var2, var3, var4, var5, var6, var7, var8, var9);
+   }
 
-    private wf(Collection<String> collection, Collection<String> collection2, String string, String string2, String string3, String string4, String string5, byte[] byArray, Collection<wq> collection3, boolean bl2) {
-        this.dJV = collection != null ? Collections.unmodifiableList(new LinkedList<String>(collection)) : Collections.emptyList();
-        this.dJX = string != null ? string : UUID.randomUUID().toString();
-        this.dJY = Objects.requireNonNull(string2, "groupId").replace("{}", ".");
-        this.dJZ = Objects.requireNonNull(string3, "artifactId");
-        this.dKa = Objects.requireNonNull(string4, "version");
-        this.dKb = string5;
-        this.dKc = byArray;
-        this.dKd = collection3 != null ? Collections.unmodifiableList(new LinkedList<wq>(collection3)) : Collections.emptyList();
-        String string6 = this.dJY.replace('.', '/') + '/' + string3 + '/' + string4 + '/' + string3 + '-' + string4;
-        if (this.RC()) {
-            string6 = string6 + '-' + string5;
-        }
-        this.dKe = string6 + ".jar";
-        this.dJW = collection2 != null ? Collections.unmodifiableList(new LinkedList<String>(collection2)) : Collections.emptyList();
-        this.dKf = this.RG() ? string6 + "-relocated.jar" : null;
-        this.dKg = bl2;
-    }
+   private wf(
+      Collection<String> var1,
+      Collection<String> var2,
+      String var3,
+      String var4,
+      String var5,
+      String var6,
+      String var7,
+      byte[] var8,
+      Collection<wq> var9,
+      boolean var10
+   ) {
+      this.dJV = var1 != null ? Collections.unmodifiableList(new LinkedList<>(var1)) : Collections.emptyList();
+      this.dJX = var3 != null ? var3 : UUID.randomUUID().toString();
+      this.dJY = Objects.requireNonNull(var4, "groupId").replace("{}", ".");
+      this.dJZ = Objects.requireNonNull(var5, "artifactId");
+      this.dKa = Objects.requireNonNull(var6, "version");
+      this.dKb = var7;
+      this.dKc = var8;
+      this.dKd = var9 != null ? Collections.unmodifiableList(new LinkedList<>(var9)) : Collections.emptyList();
+      String var11 = this.dJY.replace('.', '/') + '/' + var5 + '/' + var6 + '/' + var5 + '-' + var6;
+      if (this.RC()) {
+         var11 = var11 + '-' + var7;
+      }
 
-    public Collection<String> Rw() {
-        return this.dJV;
-    }
+      this.dKe = var11 + ".jar";
+      this.dJW = var2 != null ? Collections.unmodifiableList(new LinkedList<>(var2)) : Collections.emptyList();
+      this.dKf = this.RG() ? var11 + "-relocated.jar" : null;
+      this.dKg = var10;
+   }
 
-    public Collection<String> Rx() {
-        return this.dJW;
-    }
+   public Collection<String> Rw() {
+      return this.dJV;
+   }
 
-    public String Ry() {
-        return this.dJX;
-    }
+   public Collection<String> Rx() {
+      return this.dJW;
+   }
 
-    public String Rz() {
-        return this.dJY;
-    }
+   public String Ry() {
+      return this.dJX;
+   }
 
-    public String RA() {
-        return this.dJZ;
-    }
+   public String Rz() {
+      return this.dJY;
+   }
 
-    public String getVersion() {
-        return this.dKa;
-    }
+   public String RA() {
+      return this.dJZ;
+   }
 
-    public String RB() {
-        return this.dKb;
-    }
+   public String getVersion() {
+      return this.dKa;
+   }
 
-    public boolean RC() {
-        return this.dKb != null;
-    }
+   public String RB() {
+      return this.dKb;
+   }
 
-    public byte[] RD() {
-        return this.dKc;
-    }
+   public boolean RC() {
+      return this.dKb != null;
+   }
 
-    public boolean RE() {
-        return this.dKc != null;
-    }
+   public byte[] RD() {
+      return this.dKc;
+   }
 
-    public Collection<wq> RF() {
-        return this.dKd;
-    }
+   public boolean RE() {
+      return this.dKc != null;
+   }
 
-    public boolean RG() {
-        return !this.dKd.isEmpty();
-    }
+   public Collection<wq> RF() {
+      return this.dKd;
+   }
 
-    public String ol() {
-        return this.dKe;
-    }
+   public boolean RG() {
+      return !this.dKd.isEmpty();
+   }
 
-    public String RH() {
-        return this.dKf;
-    }
+   public String ol() {
+      return this.dKe;
+   }
 
-    public boolean RI() {
-        return this.dKg;
-    }
+   public String RH() {
+      return this.dKf;
+   }
 
-    public String toString() {
-        String string = this.dJY + ':' + this.dJZ + ':' + this.dKa;
-        if (this.RC()) {
-            string = string + ':' + this.dKb;
-        }
-        return string;
-    }
+   public boolean RI() {
+      return this.dKg;
+   }
 
-    public static wh RJ() {
-        return new wh();
-    }
+   @Override
+   public String toString() {
+      String var1 = this.dJY + ':' + this.dJZ + ':' + this.dKa;
+      if (this.RC()) {
+         var1 = var1 + ':' + this.dKb;
+      }
 
-    /* synthetic */ wf(Collection collection, Collection collection2, String string, String string2, String string3, String string4, String string5, byte[] byArray, Collection collection3, boolean bl2, wg wg2) {
-        this(collection, collection2, string, string2, string3, string4, string5, byArray, collection3, bl2);
-    }
+      return var1;
+   }
+
+   public static wh RJ() {
+      return new wh();
+   }
 }
-

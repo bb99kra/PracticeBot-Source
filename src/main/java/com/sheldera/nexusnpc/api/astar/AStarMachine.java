@@ -1,99 +1,93 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.nexusnpc.api.astar;
 
-import com.sheldera.nexusnpc.api.astar.AStarGoal;
-import com.sheldera.nexusnpc.api.astar.AStarMachine$AStarState;
-import com.sheldera.nexusnpc.api.astar.AStarNode;
-import com.sheldera.nexusnpc.api.astar.AStarStorage;
-import com.sheldera.nexusnpc.api.astar.PackedAStarStorage;
-import com.sheldera.nexusnpc.api.astar.Plan;
-import com.sheldera.nexusnpc.api.astar.SimpleAStarStorage;
 import com.sheldera.nexusnpc.api.astar.pathfinder.VectorNode;
 import java.util.Objects;
 import java.util.function.Supplier;
 
 public class AStarMachine<N extends AStarNode, P extends Plan> {
-    private Supplier<AStarStorage> atb;
+   private Supplier<AStarStorage> atb;
 
-    private AStarMachine(Supplier<AStarStorage> supplier) {
-        this.atb = supplier;
-    }
+   private AStarMachine(Supplier<AStarStorage> var1) {
+      this.atb = var1;
+   }
 
-    private void a(AStarGoal<N> aStarGoal, N n2, N n3) {
-        float f2 = ((AStarNode)n2).atf + aStarGoal.a(n2, n3);
-        float f3 = aStarGoal.b(n3);
-        ((AStarNode)n3).atf = f2;
-        ((AStarNode)n3).atg = f3;
-    }
+   private void a(AStarGoal<N> var1, N var2, N var3) {
+      float var4 = var2.atf + var1.a(var2, var3);
+      float var5 = var1.b(var3);
+      var3.atf = var4;
+      var3.atg = var5;
+   }
 
-    private AStarStorage a(AStarGoal<N> aStarGoal, N n2) {
-        AStarStorage aStarStorage = this.atb.get();
-        aStarStorage.f((AStarNode)n2);
-        ((AStarNode)n2).atf = aStarGoal.a(n2);
-        ((AStarNode)n2).atg = 0.0f;
-        return aStarStorage;
-    }
+   private AStarStorage a(AStarGoal<N> var1, N var2) {
+      AStarStorage var3 = this.atb.get();
+      var3.f(var2);
+      var2.atf = var1.a(var2);
+      var2.atg = 0.0F;
+      return var3;
+   }
 
-    public AStarMachine$AStarState<N> b(AStarGoal<N> aStarGoal, N n2) {
-        return new AStarMachine$AStarState<N>(aStarGoal, n2, this.a(aStarGoal, n2));
-    }
+   public AStarMachine$AStarState<N> b(AStarGoal<N> var1, N var2) {
+      return new AStarMachine$AStarState<>(var1, (N)var2, this.a(var1, (N)var2));
+   }
 
-    public P a(AStarMachine$AStarState<N> aStarMachine$AStarState) {
-        return this.a(aStarMachine$AStarState, -1);
-    }
+   public P a(AStarMachine$AStarState<N> var1) {
+      return this.a(var1, -1);
+   }
 
-    public P a(AStarMachine$AStarState<N> aStarMachine$AStarState, int n2) {
-        return this.a(aStarMachine$AStarState.ate, aStarMachine$AStarState.atc, aStarMachine$AStarState.atd, n2);
-    }
+   public P a(AStarMachine$AStarState<N> var1, int var2) {
+      return this.a(var1.ate, var1.atc, (N)var1.atd, var2);
+   }
 
-    private P a(AStarStorage aStarStorage, AStarGoal<N> aStarGoal, N n2, int n3) {
-        Objects.requireNonNull(aStarGoal);
-        Objects.requireNonNull(n2);
-        Objects.requireNonNull(aStarStorage);
-        int n4 = 0;
-        do {
-            AStarNode aStarNode;
-            if ((aStarNode = aStarStorage.jX()) == null) {
-                return null;
+   private P a(AStarStorage var1, AStarGoal<N> var2, N var3, int var4) {
+      Objects.requireNonNull(var2);
+      Objects.requireNonNull(var3);
+      int var6 = 0;
+
+      do {
+         AStarNode var5 = var1.jX();
+         if (var5 == null) {
+            return null;
+         }
+
+         if (var2.c(var5)) {
+            return (P)var5.jS();
+         }
+
+         var1.e(var5);
+
+         for (AStarNode var8 : var5.jT()) {
+            this.a(var2, (N)var5, (N)var8);
+            if (var1.g(var8)) {
+               var1.f(var8);
+               var8.ath = var5;
             }
-            if (aStarGoal.c(aStarNode)) {
-                return (P)aStarNode.jS();
-            }
-            aStarStorage.e(aStarNode);
-            for (AStarNode aStarNode2 : aStarNode.jT()) {
-                this.a(aStarGoal, aStarNode, aStarNode2);
-                if (!aStarStorage.g(aStarNode2)) continue;
-                aStarStorage.f(aStarNode2);
-                aStarNode2.ath = aStarNode;
-            }
-        } while (n3 < 0 || n4++ < n3);
-        return null;
-    }
+         }
+      } while (var4 < 0 || var6++ < var4);
 
-    public P c(AStarGoal<N> aStarGoal, N n2) {
-        return this.a(aStarGoal, n2, -1);
-    }
+      return null;
+   }
 
-    public P a(AStarGoal<N> aStarGoal, N n2, int n3) {
-        return this.a(this.a(aStarGoal, n2), aStarGoal, n2, n3);
-    }
+   public P c(AStarGoal<N> var1, N var2) {
+      return this.a(var1, (N)var2, -1);
+   }
 
-    public void i(Supplier<AStarStorage> supplier) {
-        this.atb = supplier;
-    }
+   public P a(AStarGoal<N> var1, N var2, int var3) {
+      return this.a(this.a(var1, (N)var2), var1, (N)var2, var3);
+   }
 
-    public static <N extends AStarNode, P extends Plan> AStarMachine<N, P> jP() {
-        return AStarMachine.j(SimpleAStarStorage.atu);
-    }
+   public void i(Supplier<AStarStorage> var1) {
+      this.atb = var1;
+   }
 
-    public static <N extends AStarNode, P extends Plan> AStarMachine<N, P> j(Supplier<AStarStorage> supplier) {
-        return new AStarMachine<N, P>(supplier);
-    }
+   public static <N extends AStarNode, P extends Plan> AStarMachine<N, P> jP() {
+      return j(SimpleAStarStorage.atu);
+   }
 
-    public static <N extends VectorNode, P extends Plan> AStarMachine<N, P> jQ() {
-        return AStarMachine.j(PackedAStarStorage.atm);
-    }
+   public static <N extends AStarNode, P extends Plan> AStarMachine<N, P> j(Supplier<AStarStorage> var0) {
+      return new AStarMachine<>(var0);
+   }
+
+   public static <N extends VectorNode, P extends Plan> AStarMachine<N, P> jQ() {
+      return j(PackedAStarStorage.atm);
+   }
 }
-

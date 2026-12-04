@@ -1,120 +1,89 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.destroystokyo.paper.event.entity.EntityKnockbackByEntityEvent
- *  org.bukkit.entity.Entity
- *  org.bukkit.entity.Player
- *  org.bukkit.event.EventHandler
- *  org.bukkit.event.EventPriority
- *  org.bukkit.event.Listener
- */
 package com.sheldera.practicebot.x;
 
 import com.destroystokyo.paper.event.entity.EntityKnockbackByEntityEvent;
 import com.sheldera.practicebot.PracticeBotPlugin;
-import com.sheldera.practicebot.x.nM;
-import com.sheldera.practicebot.x.ub;
-import com.sheldera.practicebot.x.ud;
-import com.sheldera.practicebot.x.uk;
-import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 
-public class nZ
-implements Listener {
-    private final PracticeBotPlugin cqo;
+public class nZ implements Listener {
+   private final PracticeBotPlugin cqo;
 
-    public nZ(PracticeBotPlugin practiceBotPlugin) {
-        this.cqo = practiceBotPlugin;
-    }
+   public nZ(PracticeBotPlugin var1) {
+      this.cqo = var1;
+   }
 
-    @EventHandler(priority=EventPriority.MONITOR)
-    public void onEntityKnockback(EntityKnockbackByEntityEvent entityKnockbackByEntityEvent) {
-        if (!this.cqo.Bf()) {
-            return;
-        }
-        if (!this.cqo.Br()) {
-            return;
-        }
-        if (!uk.Oa().f((Entity)entityKnockbackByEntityEvent.getEntity())) {
-            return;
-        }
-        ud ud2 = uk.Oa().at((Entity)entityKnockbackByEntityEvent.getEntity());
-        if (ud2 == null || !ud2.o(nM.class)) {
-            return;
-        }
-        nM nM2 = ud2.ah(nM.class);
-        if (nM2 == null) {
-            return;
-        }
-        if (nM2.tL()) {
-            entityKnockbackByEntityEvent.setCancelled(true);
-            return;
-        }
-        if (nM2.uc()) {
-            nM2.wX();
-            nM2.cew = false;
-            nM2.cev = 0L;
-            ud2.NX().cancelNavigation();
-            entityKnockbackByEntityEvent.setCancelled(true);
-            return;
-        }
-        if (!nZ.d(nM2)) {
-            return;
-        }
-        long l2 = System.currentTimeMillis();
-        if (nM2.tO() && !nM2.ut() && !nM2.uu() && nM2.ceg) {
-            nM2.z0(true);
-        }
-        nM2.l(l2, nM2.us() ? 150L : 500L);
-        ud2.NX().cancelNavigation();
-        Entity entity = ud2.jw();
-        if (entity instanceof Player) {
-            Player player = (Player)entity;
-            this.a(ud2, player, nM2);
-        }
-    }
+   @EventHandler(
+      priority = EventPriority.MONITOR
+   )
+   public void onEntityKnockback(EntityKnockbackByEntityEvent var1) {
+      if (this.cqo.Bf()) {
+         if (this.cqo.Br()) {
+            if (uk.Oa().f(var1.getEntity())) {
+               ud var2 = uk.Oa().at(var1.getEntity());
+               if (var2 != null && var2.o(nM.class)) {
+                  nM var3 = var2.ah(nM.class);
+                  if (var3 != null) {
+                     if (var3.tL()) {
+                        var1.setCancelled(true);
+                     } else if (var3.uc()) {
+                        var3.wX();
+                        var3.cew = false;
+                        var3.cev = 0L;
+                        var2.NX().cancelNavigation();
+                        var1.setCancelled(true);
+                     } else if (d(var3)) {
+                        long var4 = System.currentTimeMillis();
+                        if (var3.tO() && !var3.ut() && !var3.uu() && var3.ceg) {
+                           var3.z0(true);
+                        }
 
-    static boolean d(nM nM2) {
-        return nM2 != null && (!nM2.uu() || nM2.vy());
-    }
-
-    private void a(ud ud2, Player player, nM nM2) {
-        if (nM2.wP()) {
-            this.b(ud2);
-            this.cqo.Bv().r(player, nM2.tK());
-            return;
-        }
-        if (nM2.us()) {
-            Player player2 = nM2.tK();
-            ud2.NX().cancelNavigation();
-            ud2.NZ();
-            if (player2 != null && this.cqo.Bx() != null) {
-                this.cqo.Bx().a(player, nM2, player2);
+                        var3.l(var4, var3.us() ? 150L : 500L);
+                        var2.NX().cancelNavigation();
+                        if (var2.jw() instanceof Player var6) {
+                           this.a(var2, var6, var3);
+                        }
+                     }
+                  }
+               }
             }
-            return;
-        }
-        if (nM2.uu()) {
-            ud2.NX().cancelNavigation();
-            return;
-        }
-        if (nM2.tO()) {
-            this.cqo.BF().Db().a(ud2, player, nM2.tK());
-        }
-    }
+         }
+      }
+   }
 
-    private void b(ud ud2) {
-        if (ud2 == null) {
-            return;
-        }
-        ub ub2 = ud2.ah(ub.class);
-        if (ub2 != null && ub2.getFollowing() != null) {
-            ub2.follow(null);
-        }
-        ud2.NZ();
-    }
+   static boolean d(nM var0) {
+      return var0 != null && (!var0.uu() || var0.vy());
+   }
+
+   private void a(ud var1, Player var2, nM var3) {
+      if (var3.wP()) {
+         this.b(var1);
+         this.cqo.Bv().r(var2, var3.tK());
+      } else if (var3.us()) {
+         Player var4 = var3.tK();
+         var1.NX().cancelNavigation();
+         var1.NZ();
+         if (var4 != null && this.cqo.Bx() != null) {
+            this.cqo.Bx().a(var2, var3, var4);
+         }
+      } else if (var3.uu()) {
+         var1.NX().cancelNavigation();
+      } else {
+         if (var3.tO()) {
+            this.cqo.BF().Db().a(var1, var2, var3.tK());
+         }
+      }
+   }
+
+   private void b(ud var1) {
+      if (var1 != null) {
+         ub var2 = var1.ah(ub.class);
+         if (var2 != null && var2.getFollowing() != null) {
+            var2.follow(null);
+         }
+
+         var1.NZ();
+      }
+   }
 }
-

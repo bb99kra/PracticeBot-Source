@@ -1,132 +1,120 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.Material
- *  org.bukkit.event.Event$Result
- *  org.bukkit.event.inventory.InventoryClickEvent
- *  org.bukkit.inventory.ItemFlag
- *  org.bukkit.inventory.ItemStack
- *  org.bukkit.inventory.meta.ItemMeta
- */
 package com.sheldera.nexusnpc.api.gui;
 
 import com.sheldera.nexusnpc.api.util.Messaging;
-import com.sheldera.practicebot.x.nL;
 import java.util.Arrays;
 import org.bukkit.Material;
-import org.bukkit.event.Event;
+import org.bukkit.event.Event.Result;
+import org.bukkit.event.inventory.InventoryAction;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 
-public class NexusInventoryClickEvent
-extends InventoryClickEvent {
-    private final InventoryClickEvent aCJ;
-    private final ItemStack aCK;
-    private static final /* synthetic */ String aCL;
+public class NexusInventoryClickEvent extends InventoryClickEvent {
+   private final InventoryClickEvent aCJ;
+   private final ItemStack aCK;
 
-    public NexusInventoryClickEvent(InventoryClickEvent inventoryClickEvent, int n2) {
-        super(inventoryClickEvent.getView(), inventoryClickEvent.getSlotType(), inventoryClickEvent.getSlot(), inventoryClickEvent.getClick(), inventoryClickEvent.getAction(), inventoryClickEvent.getHotbarButton());
-        this.aCJ = inventoryClickEvent;
-        this.aCK = this.a(inventoryClickEvent, n2);
-    }
+   public NexusInventoryClickEvent(InventoryClickEvent var1, int var2) {
+      super(var1.getView(), var1.getSlotType(), var1.getSlot(), var1.getClick(), var1.getAction(), var1.getHotbarButton());
+      this.aCJ = var1;
+      this.aCK = this.a(var1, var2);
+   }
 
-    public ItemStack getCurrentItem() {
-        return this.aCJ.getCurrentItem() == null || this.aCJ.getCurrentItem().getType() == Material.AIR ? null : this.aCJ.getCurrentItem();
-    }
+   @Override
+   public ItemStack getCurrentItem() {
+      return this.aCJ.getCurrentItem() != null && this.aCJ.getCurrentItem().getType() != Material.AIR ? this.aCJ.getCurrentItem() : null;
+   }
 
-    public ItemStack mE() {
-        return this.aCJ.getCurrentItem() == null ? new ItemStack(Material.AIR, 0) : this.aCJ.getCurrentItem();
-    }
+   public ItemStack mE() {
+      return this.aCJ.getCurrentItem() == null ? new ItemStack(Material.AIR, 0) : this.aCJ.getCurrentItem();
+   }
 
-    public ItemStack getCursor() {
-        return this.aCJ.getCursor() == null || this.aCJ.getCursor().getType() == Material.AIR ? null : this.aCJ.getCursor();
-    }
+   @Override
+   public ItemStack getCursor() {
+      return this.aCJ.getCursor() != null && this.aCJ.getCursor().getType() != Material.AIR ? this.aCJ.getCursor() : null;
+   }
 
-    public ItemStack mF() {
-        return this.aCJ.getCursor() == null ? new ItemStack(Material.AIR, 0) : this.aCJ.getCursor();
-    }
+   public ItemStack mF() {
+      return this.aCJ.getCursor() == null ? new ItemStack(Material.AIR, 0) : this.aCJ.getCursor();
+   }
 
-    public Event.Result getResult() {
-        return this.aCJ.getResult();
-    }
+   @Override
+   public Result getResult() {
+      return this.aCJ.getResult();
+   }
 
-    private ItemStack a(InventoryClickEvent inventoryClickEvent, int n2) {
-        ItemStack itemStack = inventoryClickEvent.getCurrentItem() == null || inventoryClickEvent.getCurrentItem().getType() == Material.AIR ? inventoryClickEvent.getCursor().clone() : inventoryClickEvent.getCurrentItem().clone();
-        int n3 = inventoryClickEvent.getCurrentItem() == null || inventoryClickEvent.getCurrentItem().getType() == Material.AIR ? 0 : inventoryClickEvent.getCurrentItem().getAmount();
-        switch (inventoryClickEvent.getAction()) {
-            case PICKUP_ONE: {
-                itemStack.setAmount(n3 - 1);
-                break;
-            }
-            case PICKUP_SOME: {
-                itemStack.setAmount(n3 - n2);
-                break;
-            }
-            case PICKUP_HALF: {
-                itemStack.setAmount((int)Math.floor((double)n3 / 2.0));
-                break;
-            }
-            case PICKUP_ALL: {
-                itemStack = null;
-                break;
-            }
-            case PLACE_ALL: 
-            case PLACE_SOME: {
-                itemStack.setAmount(Math.min(n3 + inventoryClickEvent.getCursor().getAmount(), itemStack.getType().getMaxStackSize()));
-                break;
-            }
-            case PLACE_ONE: {
-                itemStack.setAmount(Math.min(n3 + 1, itemStack.getType().getMaxStackSize()));
-                break;
-            }
-            default: {
-                inventoryClickEvent.setCancelled(true);
-                return null;
-            }
-        }
-        return itemStack;
-    }
+   // $VF: Unable to simplify switch on enum
+   // Please report this to the Vineflower issue tracker, at https://github.com/Vineflower/vineflower/issues with a copy of the class file (if you have the rights to distribute it!)
+   private ItemStack a(InventoryClickEvent var1, int var2) {
+      ItemStack var3 = var1.getCurrentItem() != null && var1.getCurrentItem().getType() != Material.AIR
+         ? var1.getCurrentItem().clone()
+         : var1.getCursor().clone();
+      int var4 = var1.getCurrentItem() != null && var1.getCurrentItem().getType() != Material.AIR ? var1.getCurrentItem().getAmount() : 0;
+      switch (NexusInventoryClickEvent$1.aCM[var1.getAction().ordinal()]) {
+         case 1:
+            var3.setAmount(var4 - 1);
+            break;
+         case 2:
+            var3.setAmount(var4 - var2);
+            break;
+         case 3:
+            var3.setAmount((int)Math.floor(var4 / 2.0));
+            break;
+         case 4:
+            var3 = null;
+            break;
+         case 5:
+         case 6:
+            var3.setAmount(Math.min(var4 + var1.getCursor().getAmount(), var3.getType().getMaxStackSize()));
+            break;
+         case 7:
+            var3.setAmount(Math.min(var4 + 1, var3.getType().getMaxStackSize()));
+            break;
+         default:
+            var1.setCancelled(true);
+            return null;
+      }
 
-    public ItemStack mG() {
-        return this.aCK;
-    }
+      return var3;
+   }
 
-    public ItemStack mH() {
-        return this.aCK == null ? new ItemStack(Material.AIR, 0) : this.aCK;
-    }
+   public ItemStack mG() {
+      return this.aCK;
+   }
 
-    public boolean isCancelled() {
-        return this.aCJ.isCancelled();
-    }
+   public ItemStack mH() {
+      return this.aCK == null ? new ItemStack(Material.AIR, 0) : this.aCK;
+   }
 
-    public void setCancelled(boolean bl2) {
-        this.aCJ.setCancelled(bl2);
-    }
+   @Override
+   public boolean isCancelled() {
+      return this.aCJ.isCancelled();
+   }
 
-    public void setCurrentItem(ItemStack itemStack) {
-        this.aCJ.setCurrentItem(itemStack);
-    }
+   @Override
+   public void setCancelled(boolean var1) {
+      this.aCJ.setCancelled(var1);
+   }
 
-    public void r1(String string) {
-        ItemMeta itemMeta = this.getCurrentItem().getItemMeta();
-        itemMeta.addItemFlags(new ItemFlag[]{ItemFlag.HIDE_ATTRIBUTES});
-        itemMeta.setLore(Arrays.asList(Messaging.H(string).split(aCL)));
-        this.aCJ.getCurrentItem().setItemMeta(itemMeta);
-    }
+   @Override
+   public void setCurrentItem(ItemStack var1) {
+      this.aCJ.setCurrentItem(var1);
+   }
 
-    public void setCursor(ItemStack itemStack) {
-        this.aCJ.setCursor(itemStack);
-    }
+   public void r1(String var1) {
+      ItemMeta var2 = this.getCurrentItem().getItemMeta();
+      var2.addItemFlags(ItemFlag.HIDE_ATTRIBUTES);
+      var2.setLore(Arrays.asList(Messaging.H(var1).split(aCL)));
+      this.aCJ.getCurrentItem().setItemMeta(var2);
+   }
 
-    public void setResult(Event.Result result) {
-        this.aCJ.setResult(result);
-    }
+   @Override
+   public void setCursor(ItemStack var1) {
+      this.aCJ.setCursor(var1);
+   }
 
-    static {
-        aCL = nL.h("DA==", -153660823);
-    }
+   @Override
+   public void setResult(Result var1) {
+      this.aCJ.setResult(var1);
+   }
 }
-

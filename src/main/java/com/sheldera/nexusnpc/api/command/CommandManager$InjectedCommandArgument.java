@@ -1,27 +1,8 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.google.common.collect.Lists
- *  org.bukkit.Bukkit
- *  org.bukkit.Keyed
- *  org.bukkit.NamespacedKey
- *  org.bukkit.command.CommandSender
- */
 package com.sheldera.nexusnpc.api.command;
 
 import com.google.common.collect.Lists;
 import com.sheldera.nexusnpc.api.NexusCoreAPI;
-import com.sheldera.nexusnpc.api.command.Arg;
-import com.sheldera.nexusnpc.api.command.Arg$CompletionsProvider;
-import com.sheldera.nexusnpc.api.command.Arg$CompletionsProvider$Identity;
-import com.sheldera.nexusnpc.api.command.Arg$FlagValidator;
-import com.sheldera.nexusnpc.api.command.Arg$FlagValidator$Identity;
-import com.sheldera.nexusnpc.api.command.CommandContext;
-import com.sheldera.nexusnpc.api.command.Flag;
-import com.sheldera.nexusnpc.api.command.Injector;
 import com.sheldera.nexusnpc.api.util.SpigotUtil;
-import com.sheldera.practicebot.x.nL;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
@@ -34,98 +15,90 @@ import org.bukkit.NamespacedKey;
 import org.bukkit.command.CommandSender;
 
 class CommandManager$InjectedCommandArgument {
-    private final String[] axI;
-    private Arg$CompletionsProvider axJ;
-    private final String axK;
-    private int index = -1;
-    private final String[] axL;
-    final Class<?> axM;
-    private String tY;
-    Arg$FlagValidator<?> axN;
-    private static final /* synthetic */ String axO;
-    private static final /* synthetic */ String axP;
+   private final String[] axI;
+   private Arg$CompletionsProvider axJ;
+   private final String axK;
+   private int index = -1;
+   private final String[] axL;
+   final Class<?> axM;
+   private String tY;
+   Arg$FlagValidator<?> axN;
 
-    public CommandManager$InjectedCommandArgument(Injector injector, Class<?> clazz, Arg arg) {
-        this.axM = clazz;
-        this.axL = new String[0];
-        this.index = arg.value();
-        this.axI = arg.ki();
-        String string = this.axK = arg.kk().isEmpty() ? null : arg.kk();
-        if (arg.kl() != Arg$FlagValidator$Identity.class) {
-            this.axN = (Arg$FlagValidator)injector.a(arg.kl());
-        }
-        if (arg.kj() != Arg$CompletionsProvider$Identity.class) {
-            this.axJ = (Arg$CompletionsProvider)injector.a(arg.kj());
-        }
-    }
+   public CommandManager$InjectedCommandArgument(Injector var1, Class<?> var2, Arg var3) {
+      this.axM = var2;
+      this.axL = new String[0];
+      this.index = var3.value();
+      this.axI = var3.ki();
+      this.axK = var3.kk().isEmpty() ? null : var3.kk();
+      if (var3.kl() != Arg$FlagValidator$Identity.class) {
+         this.axN = (Arg$FlagValidator<?>)var1.a(var3.kl());
+      }
 
-    public CommandManager$InjectedCommandArgument(Injector injector, Class<?> clazz, Flag flag) {
-        this.axM = clazz;
-        this.axL = flag.kL();
-        for (int i2 = 0; i2 < this.axL.length; ++i2) {
-            this.axL[i2] = this.axL[i2].toLowerCase(Locale.ROOT);
-        }
-        this.tY = flag.fO().isEmpty() ? null : flag.fO();
-        this.axI = flag.ki();
-        String string = this.axK = flag.kk().isEmpty() ? null : flag.kk();
-        if (flag.kl() != Arg$FlagValidator$Identity.class) {
-            this.axN = (Arg$FlagValidator)injector.a(flag.kl());
-        }
-        if (flag.kj() != Arg$CompletionsProvider$Identity.class) {
-            this.axJ = (Arg$CompletionsProvider)injector.a(flag.kj());
-        }
-    }
+      if (var3.kj() != Arg$CompletionsProvider$Identity.class) {
+         this.axJ = (Arg$CompletionsProvider)var1.a(var3.kj());
+      }
+   }
 
-    public Object a(CommandContext commandContext) {
-        if (this.axL.length > 0) {
-            String string = this.axL[0];
-            String string2 = commandContext.k(string, this.axK);
-            if (string2 == null && this.axL.length > 1 && !this.axL[1].isEmpty()) {
-                string2 = commandContext.k(this.axL[1], this.axK);
-            }
-            return string2;
-        }
-        return commandContext.getString(this.index, this.axK);
-    }
+   public CommandManager$InjectedCommandArgument(Injector var1, Class<?> var2, Flag var3) {
+      this.axM = var2;
+      this.axL = var3.kL();
 
-    Collection<String> a(CommandContext commandContext, CommandSender commandSender) {
-        if (this.tY != null && !commandSender.hasPermission(this.tY)) {
-            return Collections.emptyList();
-        }
-        if (this.axJ != null) {
-            return this.axJ.a(commandContext, commandSender, NexusCoreAPI.if().l(commandSender));
-        }
-        if (this.axI.length > 0) {
-            return Arrays.asList(this.axI);
-        }
-        if (SpigotUtil.z(this.axM)) {
-            return Bukkit.getRegistry(this.axM).stream().map(Keyed::getKey).map(NamespacedKey::getKey).collect(Collectors.toList());
-        }
-        if (Enum.class.isAssignableFrom(this.axM)) {
-            Enum[] enumArray = (Enum[])this.axM.getEnumConstants();
-            return Lists.transform(Arrays.asList(enumArray), Enum::name);
-        }
-        if (this.axM == Boolean.TYPE || this.axM == Boolean.class) {
-            return Arrays.asList(axO, axP);
-        }
-        return Collections.emptyList();
-    }
+      for (int var4 = 0; var4 < this.axL.length; var4++) {
+         this.axL[var4] = this.axL[var4].toLowerCase(Locale.ROOT);
+      }
 
-    public Optional<String> kK() {
-        return this.axL.length == 0 ? Optional.empty() : Optional.of(this.axL[0]);
-    }
+      this.tY = var3.fO().isEmpty() ? null : var3.fO();
+      this.axI = var3.ki();
+      this.axK = var3.kk().isEmpty() ? null : var3.kk();
+      if (var3.kl() != Arg$FlagValidator$Identity.class) {
+         this.axN = (Arg$FlagValidator<?>)var1.a(var3.kl());
+      }
 
-    public boolean H(int n2) {
-        return this.index == n2;
-    }
+      if (var3.kj() != Arg$CompletionsProvider$Identity.class) {
+         this.axJ = (Arg$CompletionsProvider)var1.a(var3.kj());
+      }
+   }
 
-    public boolean c0(String string) {
-        return this.axL.length > 0 && (this.axL[0].equalsIgnoreCase(string) || this.axL.length > 1 && this.axL[1].equalsIgnoreCase(string));
-    }
+   public Object a(CommandContext var1) {
+      if (this.axL.length > 0) {
+         String var2 = this.axL[0];
+         String var3 = var1.k(var2, this.axK);
+         if (var3 == null && this.axL.length > 1 && !this.axL[1].isEmpty()) {
+            var3 = var1.k(this.axL[1], this.axK);
+         }
 
-    static {
-        axO = nL.h("toZGTQ==", 898185622);
-        axP = nL.h("/4DKaAM=", 393359997);
-    }
+         return var3;
+      } else {
+         return var1.getString(this.index, this.axK);
+      }
+   }
+
+   Collection<String> a(CommandContext var1, CommandSender var2) {
+      if (this.tY != null && !var2.hasPermission(this.tY)) {
+         return Collections.emptyList();
+      } else if (this.axJ != null) {
+         return this.axJ.a(var1, var2, NexusCoreAPI.npcSelector().l(var2));
+      } else if (this.axI.length > 0) {
+         return Arrays.asList(this.axI);
+      } else if (SpigotUtil.z(this.axM)) {
+         return Bukkit.getRegistry(this.axM).stream().map(Keyed::getKey).map(NamespacedKey::getKey).collect(Collectors.toList());
+      } else if (Enum.class.isAssignableFrom(this.axM)) {
+         Enum[] var3 = (Enum[])this.axM.getEnumConstants();
+         return Lists.transform(Arrays.asList(var3), Enum::name);
+      } else {
+         return this.axM != boolean.class && this.axM != Boolean.class ? Collections.emptyList() : Arrays.asList(axO, axP);
+      }
+   }
+
+   public Optional<String> kK() {
+      return this.axL.length == 0 ? Optional.empty() : Optional.of(this.axL[0]);
+   }
+
+   public boolean H(int var1) {
+      return this.index == var1;
+   }
+
+   public boolean c0(String var1) {
+      return this.axL.length > 0 && (this.axL[0].equalsIgnoreCase(var1) || this.axL.length > 1 && this.axL[1].equalsIgnoreCase(var1));
+   }
 }
-

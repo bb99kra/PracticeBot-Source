@@ -1,82 +1,67 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.NotNull
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.kyori.adventure.nbt;
 
 import java.util.ArrayList;
 import java.util.List;
-import nexus.libs.kyori.adventure.nbt.BinaryTag;
-import nexus.libs.kyori.adventure.nbt.BinaryTagType;
-import nexus.libs.kyori.adventure.nbt.BinaryTagTypes;
-import nexus.libs.kyori.adventure.nbt.ListBinaryTag;
-import nexus.libs.kyori.adventure.nbt.ListBinaryTag$Builder;
-import nexus.libs.kyori.adventure.nbt.ListBinaryTagImpl;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-final class ListTagBuilder<T extends BinaryTag>
-implements ListBinaryTag$Builder<T> {
-    private static final int DEFAULT_CAPACITY = -1;
-    @Nullable
-    private List<BinaryTag> tags;
-    private final boolean permitsHeterogeneity;
-    private BinaryTagType<? extends BinaryTag> elementType;
-    private final int initialCapacity;
+final class ListTagBuilder<T extends BinaryTag> implements ListBinaryTag$Builder<T> {
+   private static final int DEFAULT_CAPACITY = -1;
+   @Nullable
+   private List<BinaryTag> tags;
+   private final boolean permitsHeterogeneity;
+   private BinaryTagType<? extends BinaryTag> elementType;
+   private final int initialCapacity;
 
-    ListTagBuilder(boolean bl2) {
-        this(bl2, BinaryTagTypes.END);
-    }
+   ListTagBuilder(boolean var1) {
+      this(var1, BinaryTagTypes.END);
+   }
 
-    ListTagBuilder(boolean bl2, int n2) {
-        this(bl2, BinaryTagTypes.END, n2);
-    }
+   ListTagBuilder(boolean var1, int var2) {
+      this(var1, BinaryTagTypes.END, var2);
+   }
 
-    ListTagBuilder(boolean bl2, BinaryTagType<? extends BinaryTag> binaryTagType) {
-        this(bl2, binaryTagType, -1);
-    }
+   ListTagBuilder(boolean var1, BinaryTagType<? extends BinaryTag> var2) {
+      this(var1, var2, -1);
+   }
 
-    ListTagBuilder(boolean bl2, BinaryTagType<? extends BinaryTag> binaryTagType, int n2) {
-        this.permitsHeterogeneity = bl2;
-        this.elementType = binaryTagType;
-        this.initialCapacity = n2;
-    }
+   ListTagBuilder(boolean var1, BinaryTagType<? extends BinaryTag> var2, int var3) {
+      this.permitsHeterogeneity = var1;
+      this.elementType = var2;
+      this.initialCapacity = var3;
+   }
 
-    @Override
-    public ListBinaryTag$Builder<T> add(BinaryTag binaryTag) {
-        this.elementType = ListBinaryTagImpl.validateTagType(binaryTag, this.elementType, this.permitsHeterogeneity);
-        if (this.tags == null) {
-            if (this.initialCapacity != -1) {
-                if (this.initialCapacity < 0) {
-                    throw new IllegalArgumentException("initialCapacity cannot be less than 0, was " + this.initialCapacity);
-                }
-                this.tags = new ArrayList<BinaryTag>(this.initialCapacity);
-            } else {
-                this.tags = new ArrayList<BinaryTag>();
+   public ListBinaryTag$Builder<T> add(BinaryTag var1) {
+      this.elementType = (BinaryTagType<? extends BinaryTag>)ListBinaryTagImpl.validateTagType(var1, this.elementType, this.permitsHeterogeneity);
+      if (this.tags == null) {
+         if (this.initialCapacity != -1) {
+            if (this.initialCapacity < 0) {
+               throw new IllegalArgumentException("initialCapacity cannot be less than 0, was " + this.initialCapacity);
             }
-        }
-        this.tags.add(binaryTag);
-        return this;
-    }
 
-    @Override
-    public ListBinaryTag$Builder<T> add(Iterable<? extends T> iterable) {
-        for (BinaryTag binaryTag : iterable) {
-            this.add(binaryTag);
-        }
-        return this;
-    }
+            this.tags = new ArrayList<>(this.initialCapacity);
+         } else {
+            this.tags = new ArrayList<>();
+         }
+      }
 
-    @Override
-    @NotNull
-    public ListBinaryTag build() {
-        if (this.tags == null) {
-            return ListBinaryTag.empty();
-        }
-        return new ListBinaryTagImpl(this.elementType, this.permitsHeterogeneity, new ArrayList<BinaryTag>(this.tags));
-    }
+      this.tags.add(var1);
+      return this;
+   }
+
+   public ListBinaryTag$Builder<T> add(Iterable<? extends T> var1) {
+      for (BinaryTag var3 : var1) {
+         this.add(var3);
+      }
+
+      return this;
+   }
+
+   @NotNull
+   @Override
+   public ListBinaryTag build() {
+      return (ListBinaryTag)(this.tags == null
+         ? ListBinaryTag.empty()
+         : new ListBinaryTagImpl(this.elementType, this.permitsHeterogeneity, new ArrayList<>(this.tags)));
+   }
 }
-

@@ -1,53 +1,44 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.NotNull
- */
 package nexus.libs.kyori.adventure.text.event;
 
 import java.util.Objects;
 import java.util.stream.Stream;
 import nexus.libs.kyori.adventure.dialog.DialogLike;
-import nexus.libs.kyori.adventure.text.event.ClickEvent$Payload$Dialog;
-import nexus.libs.kyori.adventure.text.event.PayloadImpl;
 import nexus.libs.kyori.examination.ExaminableProperty;
 import org.jetbrains.annotations.NotNull;
 
-final class PayloadImpl$DialogImpl
-extends PayloadImpl
-implements ClickEvent$Payload$Dialog {
-    private final DialogLike dialogLike;
+final class PayloadImpl$DialogImpl extends PayloadImpl implements ClickEvent$Payload$Dialog {
+   private final DialogLike dialogLike;
 
-    PayloadImpl$DialogImpl(@NotNull DialogLike dialogLike) {
-        this.dialogLike = dialogLike;
-    }
+   PayloadImpl$DialogImpl(@NotNull DialogLike var1) {
+      this.dialogLike = var1;
+   }
 
-    @Override
-    @NotNull
-    public DialogLike dialog() {
-        return this.dialogLike;
-    }
+   @NotNull
+   @Override
+   public DialogLike dialog() {
+      return this.dialogLike;
+   }
 
-    @Override
-    @NotNull
-    public Stream<? extends ExaminableProperty> examinableProperties() {
-        return Stream.of(ExaminableProperty.of("dialog", this.dialogLike));
-    }
+   @NotNull
+   @Override
+   public Stream<? extends ExaminableProperty> examinableProperties() {
+      return Stream.of(ExaminableProperty.of("dialog", this.dialogLike));
+   }
 
-    public boolean equals(Object object) {
-        if (this == object) {
-            return true;
-        }
-        if (object == null || this.getClass() != object.getClass()) {
-            return false;
-        }
-        PayloadImpl$DialogImpl payloadImpl$DialogImpl = (PayloadImpl$DialogImpl)object;
-        return Objects.equals(this.dialogLike, payloadImpl$DialogImpl.dialogLike);
-    }
+   @Override
+   public boolean equals(Object var1) {
+      if (this == var1) {
+         return true;
+      } else if (var1 != null && this.getClass() == var1.getClass()) {
+         PayloadImpl$DialogImpl var2 = (PayloadImpl$DialogImpl)var1;
+         return Objects.equals(this.dialogLike, var2.dialogLike);
+      } else {
+         return false;
+      }
+   }
 
-    public int hashCode() {
-        return this.dialogLike.hashCode();
-    }
+   @Override
+   public int hashCode() {
+      return this.dialogLike.hashCode();
+   }
 }
-

@@ -1,15 +1,11 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
 
 public class dU {
-    long[] mg;
-    int mh = Integer.MAX_VALUE;
+   long[] mg;
+   int mh = Integer.MAX_VALUE;
 
-    dU z(long[] lArray) {
-        this.mg = lArray;
-        return this;
-    }
+   dU z(long[] var1) {
+      this.mg = var1;
+      return this;
+   }
 }
-

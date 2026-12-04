@@ -1,12 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.google.common.base.Preconditions
- *  org.bukkit.entity.Player
- *  org.jetbrains.annotations.NotNull
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.megavex.scoreboardlibrary.api.noop;
 
 import com.google.common.base.Preconditions;
@@ -23,116 +14,114 @@ import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-class NoopSidebar
-implements Sidebar {
-    private final Set<Player> players = new HashSet<Player>();
-    private final int maxLines;
-    private final String objectiveName;
-    private final Locale locale;
-    private final Component[] lines;
-    private Component title = Component.empty();
-    private boolean closed;
+class NoopSidebar implements Sidebar {
+   private final Set<Player> players = new HashSet<>();
+   private final int maxLines;
+   private final String objectiveName;
+   private final Locale locale;
+   private final Component[] lines;
+   private Component title = Component.empty();
+   private boolean closed;
 
-    NoopSidebar(int n2, String string, @Nullable Locale locale) {
-        this.maxLines = n2;
-        this.locale = locale;
-        this.objectiveName = string;
-        this.lines = new Component[n2];
-    }
+   NoopSidebar(int var1, String var2, @Nullable Locale var3) {
+      this.maxLines = var1;
+      this.locale = var3;
+      this.objectiveName = var2;
+      this.lines = new Component[var1];
+   }
 
-    @Override
-    public void close() {
-        this.closed = true;
-    }
+   @Override
+   public void close() {
+      this.closed = true;
+   }
 
-    @Override
-    public boolean closed() {
-        return this.closed;
-    }
+   @Override
+   public boolean closed() {
+      return this.closed;
+   }
 
-    @Override
-    @NotNull
-    public Collection<Player> players() {
-        return this.closed ? Collections.emptySet() : Collections.unmodifiableSet(this.players);
-    }
+   @NotNull
+   @Override
+   public Collection<Player> players() {
+      return this.closed ? Collections.emptySet() : Collections.unmodifiableSet(this.players);
+   }
 
-    @Override
-    public boolean addPlayer(@NotNull Player player) {
-        Preconditions.checkNotNull((Object)player);
-        this.checkClosed();
-        return this.players.add(player);
-    }
+   @Override
+   public boolean addPlayer(@NotNull Player var1) {
+      Preconditions.checkNotNull(var1);
+      this.checkClosed();
+      return this.players.add(var1);
+   }
 
-    @Override
-    public boolean removePlayer(@NotNull Player player) {
-        Preconditions.checkNotNull((Object)player);
-        this.checkClosed();
-        return this.players.remove(player);
-    }
+   @Override
+   public boolean removePlayer(@NotNull Player var1) {
+      Preconditions.checkNotNull(var1);
+      this.checkClosed();
+      return this.players.remove(var1);
+   }
 
-    @Override
-    public int maxLines() {
-        return this.maxLines;
-    }
+   @Override
+   public int maxLines() {
+      return this.maxLines;
+   }
 
-    @Override
-    @NotNull
-    public String objectiveName() {
-        return this.objectiveName;
-    }
+   @NotNull
+   @Override
+   public String objectiveName() {
+      return this.objectiveName;
+   }
 
-    @Override
-    @Nullable
-    public Locale locale() {
-        return this.locale;
-    }
+   @Nullable
+   @Override
+   public Locale locale() {
+      return this.locale;
+   }
 
-    @Override
-    public void line(int n2, @Nullable ComponentLike componentLike, @Nullable ScoreFormat scoreFormat) {
-        this.checkLineBounds(n2);
-        this.checkClosed();
-        this.lines[n2] = componentLike == null ? null : componentLike.asComponent();
-    }
+   @Override
+   public void line(int var1, @Nullable ComponentLike var2, @Nullable ScoreFormat var3) {
+      this.checkLineBounds(var1);
+      this.checkClosed();
+      this.lines[var1] = var2 == null ? null : var2.asComponent();
+   }
 
-    @Override
-    public void refreshLine(int n2) {
-    }
+   @Override
+   public void refreshLine(int var1) {
+   }
 
-    @Override
-    @Nullable
-    public Component line(int n2) {
-        this.checkLineBounds(n2);
-        this.checkClosed();
-        return this.lines[n2];
-    }
+   @Nullable
+   @Override
+   public Component line(int var1) {
+      this.checkLineBounds(var1);
+      this.checkClosed();
+      return this.lines[var1];
+   }
 
-    @Override
-    @NotNull
-    public Component title() {
-        return this.title;
-    }
+   @NotNull
+   @Override
+   public Component title() {
+      return this.title;
+   }
 
-    @Override
-    public void title(@NotNull ComponentLike componentLike) {
-        Preconditions.checkNotNull((Object)componentLike);
-        this.checkClosed();
-        this.title = componentLike.asComponent();
-    }
+   @Override
+   public void title(@NotNull ComponentLike var1) {
+      Preconditions.checkNotNull(var1);
+      this.checkClosed();
+      this.title = var1.asComponent();
+   }
 
-    @Override
-    public void refreshTitle() {
-    }
+   @Override
+   public void refreshTitle() {
+   }
 
-    private void checkClosed() {
-        if (this.closed) {
-            throw new IllegalStateException("NoopSidebar is closed");
-        }
-    }
+   private void checkClosed() {
+      if (this.closed) {
+         throw new IllegalStateException("NoopSidebar is closed");
+      }
+   }
 
-    private void checkLineBounds(int n2) {
-        if (n2 >= this.maxLines || n2 < 0) {
-            throw new IndexOutOfBoundsException("invalid line " + n2);
-        }
-    }
+   private void checkLineBounds(int var1) {
+      if (var1 >= this.maxLines || var1 < 0) {
+         throw new IndexOutOfBoundsException("invalid line " + var1);
+      }
+   }
 }
-

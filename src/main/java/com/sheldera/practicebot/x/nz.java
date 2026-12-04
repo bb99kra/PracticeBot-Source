@@ -1,29 +1,8 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.world.entity.Entity
- *  net.minecraft.world.entity.EntityDimensions
- *  net.minecraft.world.entity.Mob
- *  net.minecraft.world.entity.ai.navigation.PathNavigation
- *  net.minecraft.world.entity.animal.equine.AbstractHorse
- *  net.minecraft.world.level.pathfinder.Node
- *  net.minecraft.world.level.pathfinder.Path
- *  net.minecraft.world.level.pathfinder.PathType
- *  org.bukkit.Material
- *  org.bukkit.block.Block
- *  org.bukkit.entity.Entity
- *  org.bukkit.util.Vector
- */
 package com.sheldera.practicebot.x;
 
 import com.sheldera.nexusnpc.api.ai.NavigatorParameters;
 import com.sheldera.nexusnpc.api.ai.event.CancelReason;
 import com.sheldera.nexusnpc.nms.v26_2_R1.util.NMSImpl;
-import com.sheldera.practicebot.x.ht;
-import com.sheldera.practicebot.x.lp;
-import com.sheldera.practicebot.x.nD;
-import com.sheldera.practicebot.x.nr;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Function;
@@ -39,95 +18,93 @@ import org.bukkit.block.Block;
 import org.bukkit.entity.Entity;
 import org.bukkit.util.Vector;
 
-public class nz
-implements ht {
-    float bRh;
-    CancelReason aps;
-    final /* synthetic */ PathNavigation bZF;
-    final /* synthetic */ NavigatorParameters bZG;
-    final /* synthetic */ Entity bZH;
-    final /* synthetic */ float bZI;
-    final /* synthetic */ net.minecraft.world.entity.Entity bZJ;
-    final /* synthetic */ Function bZK;
+public class nz implements ht {
+   float bRh;
+   CancelReason aps;
 
-    /*
-     * Ignored method signature, as it can't be verified against descriptor
-     */
-    public nz(NMSImpl nMSImpl, PathNavigation pathNavigation, NavigatorParameters navigatorParameters, Entity entity, float f2, net.minecraft.world.entity.Entity entity2, Function function) {
-        this.bZF = pathNavigation;
-        this.bZG = navigatorParameters;
-        this.bZH = entity;
-        this.bZI = f2;
-        this.bZJ = entity2;
-        this.bZK = function;
-    }
+   public nz(NMSImpl var1, PathNavigation var2, NavigatorParameters var3, Entity var4, float var5, net.minecraft.world.entity.Entity var6, Function var7) {
+      this.bZF = var2;
+      this.bZG = var3;
+      this.bZH = var4;
+      this.bZI = var5;
+      this.bZJ = var6;
+      this.bZK = var7;
+   }
 
-    private List<Block> a(Entity entity, Path path) {
-        ArrayList<Block> arrayList = new ArrayList<Block>();
-        for (int i2 = 0; i2 < path.getNodeCount(); ++i2) {
-            Node node = path.getNode(i2);
-            arrayList.add(entity.getWorld().getBlockAt(node.x, node.y, node.z));
-        }
-        return arrayList;
-    }
+   private List<Block> a(Entity var1, Path var2) {
+      ArrayList var3 = new ArrayList();
 
-    @Override
-    public CancelReason getCancelReason() {
-        return this.aps;
-    }
+      for (int var4 = 0; var4 < var2.getNodeCount(); var4++) {
+         Node var5 = var2.getNode(var4);
+         var3.add(var1.getWorld().getBlockAt(var5.x, var5.y, var5.z));
+      }
 
-    @Override
-    public Iterable<Vector> getPath() {
-        return new nD(this.bZF);
-    }
+      return var3;
+   }
 
-    @Override
-    public void stop() {
-        Path path = NMSImpl.a(this.bZF);
-        if (this.bZG.iU() && path != null) {
-            List<Block> list = this.a(this.bZH, path);
-            lp.a(list, null);
-        }
-        if (this.bZI >= 0.0f) {
-            if (this.bZJ instanceof nr) {
-                ((nr)this.bZJ).setPathfindingMalus(PathType.WATER, this.bZI);
-            } else {
-                ((Mob)this.bZJ).setPathfindingMalus(PathType.WATER, this.bZI);
-            }
-        }
-        this.bZF.stop();
-    }
+   @Override
+   public CancelReason getCancelReason() {
+      return this.aps;
+   }
 
-    @Override
-    public boolean update() {
-        if (this.bZG.jh() != this.bRh) {
-            net.minecraft.world.entity.Entity entity = NMSImpl.getHandle(this.bZH);
-            EntityDimensions entityDimensions = null;
-            try {
-                entityDimensions = NMSImpl.bYj.invoke(entity);
-                if (entity instanceof AbstractHorse) {
-                    NMSImpl.bYk.invoke(entity, EntityDimensions.fixed((float)Math.min(0.99f, entityDimensions.width()), (float)entityDimensions.height()));
-                }
+   @Override
+   public Iterable<Vector> getPath() {
+      return new nD(this.bZF);
+   }
+
+   @Override
+   public void stop() {
+      Path var1 = NMSImpl.a(this.bZF);
+      if (this.bZG.iU() && var1 != null) {
+         List var2 = this.a(this.bZH, var1);
+         lp.a(var2, null);
+      }
+
+      if (this.bZI >= 0.0F) {
+         if (this.bZJ instanceof nr) {
+            ((nr)this.bZJ).setPathfindingMalus(PathType.WATER, this.bZI);
+         } else {
+            ((Mob)this.bZJ).setPathfindingMalus(PathType.WATER, this.bZI);
+         }
+      }
+
+      this.bZF.stop();
+   }
+
+   @Override
+   public boolean update() {
+      if (this.bZG.jh() != this.bRh) {
+         net.minecraft.world.entity.Entity var1 = NMSImpl.getHandle(this.bZH);
+         EntityDimensions var2 = null;
+
+         try {
+            var2 = (EntityDimensions)NMSImpl.bYj.invoke((net.minecraft.world.entity.Entity)var1);
+            if (var1 instanceof AbstractHorse) {
+               NMSImpl.bYk
+                  .invoke((net.minecraft.world.entity.Entity)var1, (EntityDimensions)EntityDimensions.fixed(Math.min(0.99F, var2.width()), var2.height()));
             }
-            catch (Throwable throwable) {
-                throwable.printStackTrace();
-            }
-            if (!((Boolean)this.bZK.apply(this.bZF)).booleanValue()) {
-                this.aps = CancelReason.STUCK;
-            }
-            try {
-                NMSImpl.bYk.invoke(entity, entityDimensions);
-            }
-            catch (Throwable throwable) {
-                throwable.printStackTrace();
-            }
-            if (this.bZG.iU() && NMSImpl.a(this.bZF) != null) {
-                lp.a(this.a(this.bZH, NMSImpl.a(this.bZF)), Material.DANDELION);
-            }
-            this.bRh = this.bZG.jh();
-        }
-        this.bZF.setSpeedModifier((double)this.bZG.jh());
-        return this.bZF.isDone();
-    }
+         } catch (Throwable var5) {
+            var5.printStackTrace();
+         }
+
+         if (!(Boolean)this.bZK.apply(this.bZF)) {
+            this.aps = CancelReason.STUCK;
+         }
+
+         try {
+            NMSImpl.bYk.invoke((net.minecraft.world.entity.Entity)var1, (EntityDimensions)var2);
+         } catch (Throwable var4) {
+            var4.printStackTrace();
+         }
+
+         if (this.bZG.iU() && NMSImpl.a(this.bZF) != null) {
+            lp.a(this.a(this.bZH, NMSImpl.a(this.bZF)), Material.DANDELION);
+         }
+
+         this.bRh = this.bZG.jh();
+      }
+
+      this.bZF.setSpeedModifier(this.bZG.jh());
+      return this.bZF.isDone();
+   }
 }
-

@@ -1,114 +1,96 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
 
 import com.sheldera.nexusnpc.api.persistence.Persister;
 import com.sheldera.nexusnpc.api.util.DataKey;
 import com.sheldera.nexusnpc.api.util.ItemStorage;
-import com.sheldera.practicebot.x.im;
-import com.sheldera.practicebot.x.io;
-import com.sheldera.practicebot.x.nL;
 import java.util.ArrayList;
 
-public class iq
-implements Persister<io> {
-    private static final /* synthetic */ String bnA;
-    private static final /* synthetic */ String bnB;
-    private static final /* synthetic */ String bnC;
-    private static final /* synthetic */ String bnD;
-    private static final /* synthetic */ String bnE;
-    private static final /* synthetic */ String bnF;
-    private static final /* synthetic */ String bnG;
-    private static final /* synthetic */ String bnH;
-    private static final /* synthetic */ String bnI;
-    private static final /* synthetic */ String bnJ;
-    private static final /* synthetic */ String bnK;
-    private static final /* synthetic */ String bnL;
-    private static final /* synthetic */ String bnM;
-    private static final /* synthetic */ String bnN;
-    private static final /* synthetic */ String bnO;
-    private static final /* synthetic */ String bnP;
+public class iq implements Persister<io> {
+   public io v(DataKey var1) {
+      ArrayList var2 = new ArrayList();
 
-    public io v(DataKey dataKey) {
-        ArrayList<String> arrayList = new ArrayList<String>();
-        for (DataKey object : dataKey.z1(bnA).ok()) {
-            arrayList.add(object.getString(""));
-        }
-        ArrayList arrayList2 = new ArrayList();
-        for (DataKey dataKey2 : dataKey.z1(bnB).ok()) {
-            arrayList2.add(ItemStorage.u(dataKey2));
-        }
-        return new io(Integer.parseInt(dataKey.name()), dataKey.getString(bnC), im.valueOf(dataKey.getString(bnD)), dataKey.getBoolean(bnE, false), dataKey.getBoolean(bnF, false), dataKey.getInt(bnG, 0), arrayList, dataKey.getInt(bnH, 0), dataKey.getInt(bnI, 0), dataKey.getInt(bnJ, 0), dataKey.getInt(bnK, 0), dataKey.getDouble(bnL, -1.0), dataKey.getInt(bnM, -1), arrayList2, dataKey.getBoolean(bnN, false));
-    }
+      for (DataKey var4 : var1.z1(bnA).ok()) {
+         var2.add(var4.getString(""));
+      }
 
-    @Override
-    public void a(io io2, DataKey dataKey) {
-        int n2;
-        dataKey.setString(bnC, io2.bnr);
-        dataKey.setString(bnD, io2.bnv.name());
-        if (io2.bnz) {
-            dataKey.setBoolean(bnE, io2.bnz);
-        }
-        if (io2.bnx) {
-            dataKey.setBoolean(bnN, io2.bnx);
-        }
-        if (io2.op) {
-            dataKey.setBoolean(bnF, io2.op);
-        }
-        if (io2.bns > 0) {
-            dataKey.setInt(bnG, io2.bns);
-        }
-        if (io2.bnt > 0) {
-            dataKey.setInt(bnK, io2.bnt);
-        }
-        if (io2.aPp > 0) {
-            dataKey.setInt(bnH, io2.aPp);
-        }
-        if (io2.bnu > 0) {
-            dataKey.setInt(bnI, io2.bnu);
-        }
-        if (io2.delay > 0) {
-            dataKey.setInt(bnJ, io2.delay);
-        }
-        if (io2.cost != -1.0) {
-            dataKey.setDouble(bnL, io2.cost);
-        }
-        if (io2.experienceCost != -1) {
-            dataKey.setInt(bnM, io2.experienceCost);
-        }
-        dataKey.B(bnA);
-        for (n2 = 0; n2 < io2.bny.size(); ++n2) {
-            dataKey.setString(bnO + n2, io2.bny.get(n2));
-        }
-        dataKey.B(bnB);
-        for (n2 = 0; n2 < io2.bnw.size(); ++n2) {
-            ItemStorage.a(dataKey.z1(bnP + n2), io2.bnw.get(n2));
-        }
-    }
+      ArrayList var6 = new ArrayList();
 
-    @Override
-    public /* synthetic */ Object f(DataKey dataKey) {
-        return this.v(dataKey);
-    }
+      for (DataKey var5 : var1.z1(bnB).ok()) {
+         var6.add(ItemStorage.u(var5));
+      }
 
-    static {
-        bnA = nL.h("52bPM0VT6mpyOxU=", -1281100142);
-        bnB = nL.h("Z7+lA1pkGz0=", -1458796998);
-        bnC = nL.h("lgpxp1GsKg==", 520065794);
-        bnD = nL.h("KLUS7g==", -222915074);
-        bnE = nL.h("xTxkWGjZ", -1983146463);
-        bnF = nL.h("znw=", -2081983716);
-        bnG = nL.h("1p0P8EMsTHs=", 492502151);
-        bnH = nL.h("lw==", -465534807);
-        bnI = nL.h("OnY=", 2112580524);
-        bnJ = nL.h("P40IOrE=", 925490615);
-        bnK = nL.h("+N5HN2uNT6nQuITKE9k=", -1528853712);
-        bnL = nL.h("wTGeCw==", -1984244306);
-        bnM = nL.h("eSB5hmT0q8ZfPrKl7Rg=", -402187992);
-        bnN = nL.h("px7L", 1542390089);
-        bnO = nL.h("FKBH3SWJw+k0Wgg7", -1103642555);
-        bnP = nL.h("z24bPT65pL8O", 365416732);
-    }
+      return new io(
+         Integer.parseInt(var1.name()),
+         var1.getString(bnC),
+         im.valueOf(var1.getString(bnD)),
+         var1.getBoolean(bnE, false),
+         var1.getBoolean(bnF, false),
+         var1.getInt(bnG, 0),
+         var2,
+         var1.getInt(bnH, 0),
+         var1.getInt(bnI, 0),
+         var1.getInt(bnJ, 0),
+         var1.getInt(bnK, 0),
+         var1.getDouble(bnL, -1.0),
+         var1.getInt(bnM, -1),
+         var6,
+         var1.getBoolean(bnN, false)
+      );
+   }
+
+   public void a(io var1, DataKey var2) {
+      var2.setString(bnC, var1.bnr);
+      var2.setString(bnD, var1.bnv.name());
+      if (var1.bnz) {
+         var2.setBoolean(bnE, var1.bnz);
+      }
+
+      if (var1.bnx) {
+         var2.setBoolean(bnN, var1.bnx);
+      }
+
+      if (var1.op) {
+         var2.setBoolean(bnF, var1.op);
+      }
+
+      if (var1.bns > 0) {
+         var2.setInt(bnG, var1.bns);
+      }
+
+      if (var1.bnt > 0) {
+         var2.setInt(bnK, var1.bnt);
+      }
+
+      if (var1.aPp > 0) {
+         var2.setInt(bnH, var1.aPp);
+      }
+
+      if (var1.bnu > 0) {
+         var2.setInt(bnI, var1.bnu);
+      }
+
+      if (var1.delay > 0) {
+         var2.setInt(bnJ, var1.delay);
+      }
+
+      if (var1.cost != -1.0) {
+         var2.setDouble(bnL, var1.cost);
+      }
+
+      if (var1.experienceCost != -1) {
+         var2.setInt(bnM, var1.experienceCost);
+      }
+
+      var2.B(bnA);
+
+      for (int var3 = 0; var3 < var1.bny.size(); var3++) {
+         var2.setString(bnO + var3, var1.bny.get(var3));
+      }
+
+      var2.B(bnB);
+
+      for (int var4 = 0; var4 < var1.bnw.size(); var4++) {
+         ItemStorage.a(var2.z1(bnP + var4), var1.bnw.get(var4));
+      }
+   }
 }
-

@@ -1,29 +1,19 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.nexusnpc.api.hpastar;
 
-class HPACluster$IntraFrontierNode
-implements Comparable<HPACluster$IntraFrontierNode> {
-    final float aDl;
-    final int aDm;
-    final int aDn;
-    final int aDo;
+class HPACluster$IntraFrontierNode implements Comparable<HPACluster$IntraFrontierNode> {
+   final float aDl;
+   final int aDm;
+   final int aDn;
+   final int aDo;
 
-    HPACluster$IntraFrontierNode(int n2, int n3, int n4, float f2) {
-        this.aDm = n2;
-        this.aDn = n3;
-        this.aDo = n4;
-        this.aDl = f2;
-    }
+   HPACluster$IntraFrontierNode(int var1, int var2, int var3, float var4) {
+      this.aDm = var1;
+      this.aDn = var2;
+      this.aDo = var3;
+      this.aDl = var4;
+   }
 
-    public int a(HPACluster$IntraFrontierNode hPACluster$IntraFrontierNode) {
-        return Float.compare(this.aDl, hPACluster$IntraFrontierNode.aDl);
-    }
-
-    @Override
-    public /* synthetic */ int compareTo(Object object) {
-        return this.a((HPACluster$IntraFrontierNode)object);
-    }
+   public int a(HPACluster$IntraFrontierNode var1) {
+      return Float.compare(this.aDl, var1.aDl);
+   }
 }
-

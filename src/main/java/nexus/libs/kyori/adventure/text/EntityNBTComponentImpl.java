@@ -1,126 +1,106 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.NotNull
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.kyori.adventure.text;
 
 import java.util.List;
 import java.util.Objects;
 import nexus.libs.kyori.adventure.internal.Internals;
-import nexus.libs.kyori.adventure.text.Component;
-import nexus.libs.kyori.adventure.text.ComponentLike;
-import nexus.libs.kyori.adventure.text.EntityNBTComponent;
-import nexus.libs.kyori.adventure.text.EntityNBTComponent$Builder;
-import nexus.libs.kyori.adventure.text.EntityNBTComponentImpl$BuilderImpl;
-import nexus.libs.kyori.adventure.text.NBTComponentImpl;
 import nexus.libs.kyori.adventure.text.format.Style;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-final class EntityNBTComponentImpl
-extends NBTComponentImpl<EntityNBTComponent, EntityNBTComponent$Builder>
-implements EntityNBTComponent {
-    private final String selector;
+final class EntityNBTComponentImpl extends NBTComponentImpl<EntityNBTComponent, EntityNBTComponent$Builder> implements EntityNBTComponent {
+   private final String selector;
 
-    static EntityNBTComponent create(@NotNull List<? extends ComponentLike> list, @NotNull Style style, String string, boolean bl2, @Nullable ComponentLike componentLike, String string2) {
-        return new EntityNBTComponentImpl(ComponentLike.asComponents(list, IS_NOT_EMPTY), Objects.requireNonNull(style, "style"), Objects.requireNonNull(string, "nbtPath"), bl2, ComponentLike.unbox(componentLike), Objects.requireNonNull(string2, "selector"));
-    }
+   static EntityNBTComponent create(
+      @NotNull List<? extends ComponentLike> var0, @NotNull Style var1, String var2, boolean var3, @Nullable ComponentLike var4, String var5
+   ) {
+      return new EntityNBTComponentImpl(
+         ComponentLike.asComponents(var0, IS_NOT_EMPTY),
+         Objects.requireNonNull(var1, "style"),
+         Objects.requireNonNull(var2, "nbtPath"),
+         var3,
+         ComponentLike.unbox(var4),
+         Objects.requireNonNull(var5, "selector")
+      );
+   }
 
-    EntityNBTComponentImpl(@NotNull List<Component> list, @NotNull Style style, String string, boolean bl2, @Nullable Component component, String string2) {
-        super(list, style, string, bl2, component);
-        this.selector = string2;
-    }
+   EntityNBTComponentImpl(@NotNull List<Component> var1, @NotNull Style var2, String var3, boolean var4, @Nullable Component var5, String var6) {
+      super(var1, var2, var3, var4, var5);
+      this.selector = var6;
+   }
 
-    @Override
-    @NotNull
-    public EntityNBTComponent nbtPath(@NotNull String string) {
-        if (Objects.equals(this.nbtPath, string)) {
-            return this;
-        }
-        return EntityNBTComponentImpl.create(this.children, this.style, string, this.interpret, this.separator, this.selector);
-    }
+   @NotNull
+   public EntityNBTComponent nbtPath(@NotNull String var1) {
+      return (EntityNBTComponent)(Objects.equals(this.nbtPath, var1)
+         ? this
+         : create(this.children, this.style, var1, this.interpret, this.separator, this.selector));
+   }
 
-    @Override
-    @NotNull
-    public EntityNBTComponent interpret(boolean bl2) {
-        if (this.interpret == bl2) {
-            return this;
-        }
-        return EntityNBTComponentImpl.create(this.children, this.style, this.nbtPath, bl2, this.separator, this.selector);
-    }
+   @NotNull
+   public EntityNBTComponent interpret(boolean var1) {
+      return (EntityNBTComponent)(this.interpret == var1 ? this : create(this.children, this.style, this.nbtPath, var1, this.separator, this.selector));
+   }
 
-    @Override
-    @Nullable
-    public Component separator() {
-        return this.separator;
-    }
+   @Nullable
+   @Override
+   public Component separator() {
+      return this.separator;
+   }
 
-    @Override
-    @NotNull
-    public EntityNBTComponent separator(@Nullable ComponentLike componentLike) {
-        return EntityNBTComponentImpl.create(this.children, this.style, this.nbtPath, this.interpret, componentLike, this.selector);
-    }
+   @NotNull
+   public EntityNBTComponent separator(@Nullable ComponentLike var1) {
+      return create(this.children, this.style, this.nbtPath, this.interpret, var1, this.selector);
+   }
 
-    @Override
-    @NotNull
-    public String selector() {
-        return this.selector;
-    }
+   @NotNull
+   @Override
+   public String selector() {
+      return this.selector;
+   }
 
-    @Override
-    @NotNull
-    public EntityNBTComponent selector(@NotNull String string) {
-        if (Objects.equals(this.selector, string)) {
-            return this;
-        }
-        return EntityNBTComponentImpl.create(this.children, this.style, this.nbtPath, this.interpret, this.separator, string);
-    }
+   @NotNull
+   @Override
+   public EntityNBTComponent selector(@NotNull String var1) {
+      return (EntityNBTComponent)(Objects.equals(this.selector, var1)
+         ? this
+         : create(this.children, this.style, this.nbtPath, this.interpret, this.separator, var1));
+   }
 
-    @Override
-    @NotNull
-    public EntityNBTComponent children(@NotNull List<? extends ComponentLike> list) {
-        return EntityNBTComponentImpl.create(list, this.style, this.nbtPath, this.interpret, this.separator, this.selector);
-    }
+   @NotNull
+   public EntityNBTComponent children(@NotNull List<? extends ComponentLike> var1) {
+      return create(var1, this.style, this.nbtPath, this.interpret, this.separator, this.selector);
+   }
 
-    @Override
-    @NotNull
-    public EntityNBTComponent style(@NotNull Style style) {
-        return EntityNBTComponentImpl.create(this.children, style, this.nbtPath, this.interpret, this.separator, this.selector);
-    }
+   @NotNull
+   public EntityNBTComponent style(@NotNull Style var1) {
+      return create(this.children, var1, this.nbtPath, this.interpret, this.separator, this.selector);
+   }
 
-    @Override
-    public boolean equals(@Nullable Object object) {
-        if (this == object) {
-            return true;
-        }
-        if (!(object instanceof EntityNBTComponent)) {
-            return false;
-        }
-        if (!super.equals(object)) {
-            return false;
-        }
-        EntityNBTComponentImpl entityNBTComponentImpl = (EntityNBTComponentImpl)object;
-        return Objects.equals(this.selector, entityNBTComponentImpl.selector());
-    }
+   @Override
+   public boolean equals(@Nullable Object var1) {
+      if (this == var1) {
+         return true;
+      } else if (!(var1 instanceof EntityNBTComponent)) {
+         return false;
+      } else if (!super.equals(var1)) {
+         return false;
+      } else {
+         EntityNBTComponentImpl var2 = (EntityNBTComponentImpl)var1;
+         return Objects.equals(this.selector, var2.selector());
+      }
+   }
 
-    @Override
-    public int hashCode() {
-        int n2 = super.hashCode();
-        n2 = 31 * n2 + this.selector.hashCode();
-        return n2;
-    }
+   @Override
+   public int hashCode() {
+      int var1 = super.hashCode();
+      return 31 * var1 + this.selector.hashCode();
+   }
 
-    @Override
-    public String toString() {
-        return Internals.toString(this);
-    }
+   @Override
+   public String toString() {
+      return Internals.toString(this);
+   }
 
-    @Override
-    public EntityNBTComponent$Builder toBuilder() {
-        return new EntityNBTComponentImpl$BuilderImpl(this);
-    }
+   public EntityNBTComponent$Builder toBuilder() {
+      return new EntityNBTComponentImpl$BuilderImpl(this);
+   }
 }
-

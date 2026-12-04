@@ -1,28 +1,12 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.event.HandlerList
- *  org.bukkit.event.Listener
- *  org.bukkit.event.entity.EntityEvent
- *  org.bukkit.plugin.Plugin
- *  org.bukkit.plugin.RegisteredListener
- */
 package com.sheldera.nexusnpc.api.trait;
 
 import com.sheldera.nexusnpc.api.NexusCoreAPI;
 import com.sheldera.nexusnpc.api.event.NPCEvent;
 import com.sheldera.nexusnpc.api.npc.NPC;
-import com.sheldera.nexusnpc.api.trait.Trait;
-import com.sheldera.nexusnpc.api.trait.TraitEventHandler;
-import com.sheldera.nexusnpc.api.trait.TraitEventHandler$NPCEventExtractor;
-import com.sheldera.nexusnpc.api.trait.TraitInfo$1;
-import com.sheldera.nexusnpc.api.trait.TraitName;
-import com.sheldera.nexusnpc.api.trait.TraitTemplateParser;
 import com.sheldera.nexusnpc.api.util.Messaging;
-import com.sheldera.practicebot.x.nL;
 import java.lang.invoke.MethodHandle;
 import java.lang.invoke.MethodHandles;
+import java.lang.invoke.MethodHandles.Lookup;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
@@ -30,175 +14,164 @@ import java.lang.reflect.Modifier;
 import java.util.Locale;
 import java.util.Objects;
 import java.util.function.Supplier;
+import org.bukkit.event.Event;
 import org.bukkit.event.HandlerList;
-import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityEvent;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.plugin.RegisteredListener;
 
 public final class TraitInfo {
-    private boolean aHT;
-    private String name;
-    private TraitTemplateParser aHU;
-    private Supplier<? extends Trait> aBk;
-    private boolean aHV;
-    private final Class<? extends Trait> aHW;
-    private static final /* synthetic */ String aHX;
-    private static final /* synthetic */ String aHY;
+   private boolean aHT;
+   private String name;
+   private TraitTemplateParser aHU;
+   private Supplier<? extends Trait> aBk;
+   private boolean aHV;
+   private final Class<? extends Trait> aHW;
 
-    private TraitInfo(Class<? extends Trait> clazz) {
-        this.aHW = clazz;
-        this.aHU = TraitTemplateParser.y(clazz);
-        TraitName traitName = clazz.getAnnotation(TraitName.class);
-        if (traitName != null) {
-            this.name = traitName.value().toLowerCase(Locale.ROOT);
-        }
-        try {
-            Constructor<? extends Trait> constructor = clazz.getDeclaredConstructor(new Class[0]);
-            constructor.setAccessible(true);
-            this.aBk = () -> {
-                try {
-                    return (Trait)constructor.newInstance(new Object[0]);
-                }
-                catch (Exception exception) {
-                    exception.printStackTrace();
-                    return null;
-                }
-            };
-        }
-        catch (NoSuchMethodException | SecurityException exception) {
-            // empty catch block
-        }
-    }
+   private TraitInfo(Class<? extends Trait> var1) {
+      this.aHW = var1;
+      this.aHU = TraitTemplateParser.y(var1);
+      TraitName var2 = var1.getAnnotation(TraitName.class);
+      if (var2 != null) {
+         this.name = var2.value().toLowerCase(Locale.ROOT);
+      }
 
-    public TraitInfo nQ() {
-        this.aHT = true;
-        return this;
-    }
-
-    public void nR() {
-        if (this.aBk == null) {
+      try {
+         Constructor var3 = var1.getDeclaredConstructor();
+         var3.setAccessible(true);
+         this.aBk = () -> {
             try {
-                this.aHW.getConstructor(new Class[0]);
+               return (Trait)var3.newInstance();
+            } catch (Exception var2x) {
+               var2x.printStackTrace();
+               return null;
             }
-            catch (NoSuchMethodException noSuchMethodException) {
-                throw new IllegalArgumentException(aHX);
-            }
-        }
-    }
+         };
+      } catch (SecurityException | NoSuchMethodException var4) {
+      }
+   }
 
-    public TraitTemplateParser nS() {
-        return this.aHU;
-    }
+   public TraitInfo nQ() {
+      this.aHT = true;
+      return this;
+   }
 
-    public Class<? extends Trait> lG() {
-        return this.aHW;
-    }
+   public void nR() {
+      if (this.aBk == null) {
+         try {
+            this.aHW.getConstructor();
+         } catch (NoSuchMethodException var2) {
+            throw new IllegalArgumentException(aHX);
+         }
+      }
+   }
 
-    public String nT() {
-        return this.name;
-    }
+   public TraitTemplateParser nS() {
+      return this.aHU;
+   }
 
-    public boolean nU() {
-        return this.aHT;
-    }
+   public Class<? extends Trait> lG() {
+      return this.aHW;
+   }
 
-    public TraitInfo nV() {
-        this.aHV = true;
-        return this;
-    }
+   public String nT() {
+      return this.name;
+   }
 
-    public void a(Plugin plugin) {
-        MethodHandles.Lookup lookup = MethodHandles.lookup();
-        for (Method method : this.aHW.getDeclaredMethods()) {
-            TraitEventHandler$NPCEventExtractor traitEventHandler$NPCEventExtractor;
-            TraitEventHandler traitEventHandler = method.getAnnotation(TraitEventHandler.class);
-            if (traitEventHandler == null) continue;
+   public boolean nU() {
+      return this.aHT;
+   }
+
+   public TraitInfo nV() {
+      this.aHV = true;
+      return this;
+   }
+
+   public void a(Plugin var1) {
+      Lookup var2 = MethodHandles.lookup();
+
+      for (Method var6 : this.aHW.getDeclaredMethods()) {
+         TraitEventHandler var7 = var6.getAnnotation(TraitEventHandler.class);
+         if (var7 != null) {
+            TraitEventHandler$NPCEventExtractor var8;
             try {
-                traitEventHandler$NPCEventExtractor = traitEventHandler.nN() != TraitEventHandler$NPCEventExtractor.class ? traitEventHandler.nN().getDeclaredConstructor(new Class[0]).newInstance(new Object[0]) : event -> {
-                    if (event instanceof NPCEvent) {
-                        return ((NPCEvent)((Object)((Object)event))).getNPC();
-                    }
-                    if (event instanceof EntityEvent) {
-                        return NexusCoreAPI.il().e(((EntityEvent)event).getEntity());
-                    }
-                    return null;
-                };
+               var8 = var7.nN() != TraitEventHandler$NPCEventExtractor.class ? var7.nN().getDeclaredConstructor().newInstance() : var0 -> {
+                  if (var0 instanceof NPCEvent) {
+                     return ((NPCEvent)var0).getNPC();
+                  } else {
+                     return var0 instanceof EntityEvent ? NexusCoreAPI.il().e(((EntityEvent)var0).getEntity()) : null;
+                  }
+               };
+            } catch (Exception var15) {
+               var15.printStackTrace();
+               return;
             }
-            catch (Exception exception) {
-                exception.printStackTrace();
-                return;
-            }
-            Class<?> clazz = method.getParameterTypes()[0];
+
+            Class var9 = var6.getParameterTypes()[0];
+
             try {
-                HandlerList handlerList = null;
-                for (Field field : clazz.getDeclaredFields()) {
-                    if (field.getType() != HandlerList.class || !Modifier.isStatic(field.getModifiers())) continue;
-                    field.setAccessible(true);
-                    handlerList = (HandlerList)field.get(null);
-                }
-                if (handlerList == null) {
-                    Messaging.f(aHY + clazz);
-                    continue;
-                }
-                method.setAccessible(true);
-                MethodHandle methodHandle = lookup.unreflect(method);
-                handlerList.register(new RegisteredListener((Listener)new TraitInfo$1(this), (listener, event) -> {
-                    NPC nPC = (NPC)traitEventHandler$NPCEventExtractor.apply(event);
-                    if (nPC == null) {
-                        return;
-                    }
-                    Trait trait = nPC.n(this.aHW);
-                    if (trait == null) {
-                        return;
-                    }
-                    try {
-                        methodHandle.invoke(trait, event);
-                    }
-                    catch (Throwable throwable) {
-                        throwable.printStackTrace();
-                    }
-                }, traitEventHandler.nO().priority(), plugin, traitEventHandler.nO().ignoreCancelled()));
+               HandlerList var10 = null;
+
+               for (Field var14 : var9.getDeclaredFields()) {
+                  if (var14.getType() == HandlerList.class && Modifier.isStatic(var14.getModifiers())) {
+                     var14.setAccessible(true);
+                     var10 = (HandlerList)var14.get(null);
+                  }
+               }
+
+               if (var10 == null) {
+                  Messaging.f(aHY + var9);
+               } else {
+                  var6.setAccessible(true);
+                  MethodHandle var17 = var2.unreflect(var6);
+                  var10.register(new RegisteredListener(new TraitInfo$1(this), (var3, var4) -> {
+                     NPC var5 = var8.apply(var4);
+                     if (var5 != null) {
+                        Trait var6x = var5.n(this.aHW);
+                        if (var6x != null) {
+                           try {
+                              var17.invoke((Trait)var6x, (Event)var4);
+                           } catch (Throwable var8x) {
+                              var8x.printStackTrace();
+                           }
+                        }
+                     }
+                  }, var7.nO().priority(), var1, var7.nO().ignoreCancelled()));
+               }
+            } catch (Exception var16) {
+               var16.printStackTrace();
             }
-            catch (Exception exception) {
-                exception.printStackTrace();
-            }
-        }
-    }
+         }
+      }
+   }
 
-    public boolean nW() {
-        return this.aHV;
-    }
+   public boolean nW() {
+      return this.aHV;
+   }
 
-    public <T extends Trait> T nX() {
-        return (T)this.aBk.get();
-    }
+   public <T extends Trait> T nX() {
+      return (T)this.aBk.get();
+   }
 
-    public TraitInfo x0(String string) {
-        Objects.requireNonNull(string);
-        this.name = string.toLowerCase(Locale.ROOT);
-        return this;
-    }
+   public TraitInfo x0(String var1) {
+      Objects.requireNonNull(var1);
+      this.name = var1.toLowerCase(Locale.ROOT);
+      return this;
+   }
 
-    public TraitInfo l(Supplier<? extends Trait> supplier) {
-        this.aBk = supplier;
-        return this;
-    }
+   public TraitInfo l(Supplier<? extends Trait> var1) {
+      this.aBk = var1;
+      return this;
+   }
 
-    public TraitInfo a(TraitTemplateParser traitTemplateParser) {
-        Objects.requireNonNull(traitTemplateParser);
-        this.aHU = traitTemplateParser;
-        return this;
-    }
+   public TraitInfo a(TraitTemplateParser var1) {
+      Objects.requireNonNull(var1);
+      this.aHU = var1;
+      return this;
+   }
 
-    public static TraitInfo x(Class<? extends Trait> clazz) {
-        Objects.requireNonNull(clazz);
-        return new TraitInfo(clazz);
-    }
-
-    static {
-        aHX = nL.h("R02FbFlLgmXkRi9RWtG5hHHtbMiNwIyFpuf4tgDlkEWm8050rjimr4vGa8qqj1Mg", 827343364);
-        aHY = nL.h("KR6vCuv9cPpuDYQWwlMOVS7YvYSyGWcN6sQCE322qUg=", -1649694874);
-    }
+   public static TraitInfo x(Class<? extends Trait> var0) {
+      Objects.requireNonNull(var0);
+      return new TraitInfo(var0);
+   }
 }
-

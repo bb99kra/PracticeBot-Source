@@ -1,38 +1,27 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.ApiStatus$NonExtendable
- */
 package nexus.libs.kyori.option;
 
-import nexus.libs.kyori.option.Option;
-import nexus.libs.kyori.option.OptionSchema;
-import nexus.libs.kyori.option.OptionState$Builder;
-import nexus.libs.kyori.option.OptionState$VersionedBuilder;
-import org.jetbrains.annotations.ApiStatus;
+import org.jetbrains.annotations.ApiStatus.NonExtendable;
 
-@ApiStatus.NonExtendable
+@NonExtendable
 public interface OptionState {
-    @Deprecated
-    public static OptionState emptyOptionState() {
-        return OptionSchema.globalSchema().emptyState();
-    }
+   @Deprecated
+   static OptionState emptyOptionState() {
+      return OptionSchema.globalSchema().emptyState();
+   }
 
-    @Deprecated
-    public static OptionState$Builder optionState() {
-        return OptionSchema.globalSchema().stateBuilder();
-    }
+   @Deprecated
+   static OptionState$Builder optionState() {
+      return OptionSchema.globalSchema().stateBuilder();
+   }
 
-    @Deprecated
-    public static OptionState$VersionedBuilder versionedOptionState() {
-        return OptionSchema.globalSchema().versionedStateBuilder();
-    }
+   @Deprecated
+   static OptionState$VersionedBuilder versionedOptionState() {
+      return OptionSchema.globalSchema().versionedStateBuilder();
+   }
 
-    public OptionSchema schema();
+   OptionSchema schema();
 
-    public boolean has(Option<?> var1);
+   boolean has(Option<?> var1);
 
-    public <V> V value(Option<V> var1);
+   <V> V value(Option<V> var1);
 }
-

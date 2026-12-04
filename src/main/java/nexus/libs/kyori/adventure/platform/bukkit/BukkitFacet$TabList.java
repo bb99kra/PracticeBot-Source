@@ -1,41 +1,28 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.entity.Player
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.kyori.adventure.platform.bukkit;
 
-import nexus.libs.kyori.adventure.platform.bukkit.BukkitFacet$Message;
-import nexus.libs.kyori.adventure.platform.bukkit.MinecraftReflection;
 import nexus.libs.kyori.adventure.platform.facet.Facet$TabList;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.Nullable;
 
-final class BukkitFacet$TabList
-extends BukkitFacet$Message<Player>
-implements Facet$TabList<Player, String> {
-    private static final boolean SUPPORTED = MinecraftReflection.hasMethod(Player.class, "setPlayerListHeader", String.class);
+final class BukkitFacet$TabList extends BukkitFacet$Message<Player> implements Facet$TabList<Player, String> {
+   private static final boolean SUPPORTED = MinecraftReflection.hasMethod(Player.class, "setPlayerListHeader", String.class);
 
-    BukkitFacet$TabList() {
-        super(Player.class);
-    }
+   BukkitFacet$TabList() {
+      super(Player.class);
+   }
 
-    @Override
-    public boolean isSupported() {
-        return SUPPORTED && super.isSupported();
-    }
+   @Override
+   public boolean isSupported() {
+      return SUPPORTED && super.isSupported();
+   }
 
-    @Override
-    public void send(Player player, @Nullable String string, @Nullable String string2) {
-        if (string != null && string2 != null) {
-            player.setPlayerListHeaderFooter(string, string2);
-        } else if (string != null) {
-            player.setPlayerListHeader(string);
-        } else if (string2 != null) {
-            player.setPlayerListFooter(string2);
-        }
-    }
+   public void send(Player var1, @Nullable String var2, @Nullable String var3) {
+      if (var2 != null && var3 != null) {
+         var1.setPlayerListHeaderFooter(var2, var3);
+      } else if (var2 != null) {
+         var1.setPlayerListHeader(var2);
+      } else if (var3 != null) {
+         var1.setPlayerListFooter(var3);
+      }
+   }
 }
-

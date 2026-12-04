@@ -1,14 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.ChatColor
- *  org.bukkit.Location
- *  org.bukkit.entity.Entity
- *  org.bukkit.entity.EntityType
- *  org.bukkit.inventory.ItemStack
- *  org.bukkit.util.Vector
- */
 package com.sheldera.practicebot.x;
 
 import com.sheldera.nexusnpc.api.npc.NPC;
@@ -29,16 +18,6 @@ import com.sheldera.nexusnpc.core.trait.PacketNPC;
 import com.sheldera.nexusnpc.core.trait.SkinLayers;
 import com.sheldera.nexusnpc.core.trait.TargetableTrait;
 import com.sheldera.nexusnpc.core.trait.waypoint.Waypoints;
-import com.sheldera.practicebot.x.eD;
-import com.sheldera.practicebot.x.eG;
-import com.sheldera.practicebot.x.eY;
-import com.sheldera.practicebot.x.fH;
-import com.sheldera.practicebot.x.fI;
-import com.sheldera.practicebot.x.jo;
-import com.sheldera.practicebot.x.kl;
-import com.sheldera.practicebot.x.ks;
-import com.sheldera.practicebot.x.kv;
-import com.sheldera.practicebot.x.nL;
 import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.List;
@@ -51,278 +30,241 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.Vector;
 
 final class fh {
-    final String abO;
-    final String abP;
-    final int abQ;
-    final boolean abR;
-    final long abS;
-    final boolean abT;
-    final long abU;
-    final List<String> abV;
-    final String abW;
-    final EnumMap<Equipment$EquipmentSlot, ItemStack> abX;
-    final boolean abY;
-    final String abZ;
-    final boolean aca;
-    final boolean acb;
-    final String acc;
-    final boolean acd;
-    final String ace;
-    final String acf;
-    final String acg;
-    final String ach;
-    final boolean aci;
-    final boolean gravity;
-    final String acj;
-    final double ack;
-    final List<String> acl;
-    final int acm;
-    final boolean acn;
-    final String aco;
-    final String acp;
-    final String acq;
-    final String acr;
-    final boolean acs;
-    final String act;
-    final String acu;
-    final String acv;
-    final String acw;
-    final boolean acx;
-    final boolean acy;
-    final boolean acz;
-    final boolean acA;
-    final int acB;
-    final double acC;
-    final boolean acD;
-    final boolean acE;
-    final boolean acF;
-    final String acG;
-    final boolean acH;
-    final boolean acI;
-    final String acJ;
-    final int acK;
-    final int acL;
-    final boolean spawned;
-    final String acM;
-    final boolean acN;
-    final boolean acO;
-    final boolean acP;
-    final boolean acQ;
-    final boolean acR;
-    final boolean acS;
-    final String acT;
-    final boolean acU;
-    final boolean acV;
-    final boolean acW;
-    final EntityType acX;
-    final String acY;
-    final String acZ;
-    final int ada;
-    final String adb;
-    final boolean adc;
-    final boolean add;
-    final boolean ade;
-    final int adf;
-    final int adg;
-    final int adh;
-    final boolean adi;
-    final String adj;
-    final EnumMap<Equipment$EquipmentSlot, String> adk;
-    final String adl;
-    private static final /* synthetic */ String adm;
-    private static final /* synthetic */ String adn;
-    private static final /* synthetic */ String ado;
-    private static final /* synthetic */ String adp;
-    private static final /* synthetic */ String adq;
-    private static final /* synthetic */ String adr;
-    private static final /* synthetic */ String ads;
-    private static final /* synthetic */ String adt;
-    private static final /* synthetic */ String adu;
-    private static final /* synthetic */ String adv;
-    private static final /* synthetic */ String adw;
-    private static final /* synthetic */ String adx;
-    private static final /* synthetic */ String ady;
-    private static final /* synthetic */ String adz;
-    private static final /* synthetic */ String adA;
-    private static final /* synthetic */ String adB;
-    private static final /* synthetic */ String adC;
-    private static final /* synthetic */ String adD;
+   final String abO;
+   final String abP;
+   final int abQ;
+   final boolean abR;
+   final long abS;
+   final boolean abT;
+   final long abU;
+   final List<String> abV;
+   final String abW;
+   final EnumMap<Equipment$EquipmentSlot, ItemStack> abX;
+   final boolean abY;
+   final String abZ;
+   final boolean aca;
+   final boolean acb;
+   final String acc;
+   final boolean acd;
+   final String ace;
+   final String acf;
+   final String acg;
+   final String ach;
+   final boolean aci;
+   final boolean gravity;
+   final String acj;
+   final double ack;
+   final List<String> acl;
+   final int acm;
+   final boolean acn;
+   final String aco;
+   final String acp;
+   final String acq;
+   final String acr;
+   final boolean acs;
+   final String act;
+   final String acu;
+   final String acv;
+   final String acw;
+   final boolean acx;
+   final boolean acy;
+   final boolean acz;
+   final boolean acA;
+   final int acB;
+   final double acC;
+   final boolean acD;
+   final boolean acE;
+   final boolean acF;
+   final String acG;
+   final boolean acH;
+   final boolean acI;
+   final String acJ;
+   final int acK;
+   final int acL;
+   final boolean spawned;
+   final String acM;
+   final boolean acN;
+   final boolean acO;
+   final boolean acP;
+   final boolean acQ;
+   final boolean acR;
+   final boolean acS;
+   final String acT;
+   final boolean acU;
+   final boolean acV;
+   final boolean acW;
+   final EntityType acX;
+   final String acY;
+   final String acZ;
+   final int ada;
+   final String adb;
+   final boolean adc;
+   final boolean add;
+   final boolean ade;
+   final int adf;
+   final int adg;
+   final int adh;
+   final boolean adi;
+   final String adj;
+   final EnumMap<Equipment$EquipmentSlot, String> adk;
+   final String adl;
 
-    private fh(NPC nPC, eD eD2, eY eY2, fH fH2) {
-        Object object;
-        this.acM = fI.s(nPC);
-        String string = ChatColor.stripColor((String)nPC.jx());
-        this.abW = string == null || string.trim().isEmpty() ? this.acM : string;
-        MobType mobType = nPC.n(MobType.class);
-        this.acX = mobType == null ? EntityType.PLAYER : mobType.getType();
-        this.spawned = nPC.nv();
-        Entity entity = this.spawned ? nPC.jw() : null;
-        this.aci = entity != null && entity.isGlowing();
-        this.abR = nPC.mU().a(NPC$Metadata.COLLIDABLE, !nPC.nt());
-        this.acV = this.acX == EntityType.PLAYER && !nPC.nw() && !nPC.nx();
-        this.acY = nPC.mU().b(adm, adn);
-        Integer n2 = (Integer)nPC.mU().a(NPC$Metadata.TRACKING_RANGE);
-        this.acZ = n2 == null ? ado : String.valueOf(n2);
-        Integer n3 = (Integer)nPC.mU().a(NPC$Metadata.ACTIVATION_RANGE);
-        this.abO = n3 == null ? ado : String.valueOf(n3);
-        LookClose lookClose = nPC.n(LookClose.class);
-        this.acD = lookClose != null && lookClose.isEnabled();
-        this.acC = lookClose == null ? 5.0 : lookClose.getRange();
-        FollowTrait followTrait = nPC.n(FollowTrait.class);
-        this.aca = followTrait != null && followTrait.isEnabled();
-        this.acc = followTrait == null || followTrait.getFollowingUUID() == null ? adp : followTrait.getFollowingUUID().toString();
-        this.abZ = followTrait == null || followTrait.getFollowingMargin() <= 0.0 ? ado : followTrait.getFollowingMargin() + adq;
-        this.acb = followTrait != null && followTrait.isProtecting();
-        ForcefieldTrait forcefieldTrait = nPC.n(ForcefieldTrait.class);
-        this.acd = forcefieldTrait != null;
-        this.ach = forcefieldTrait == null ? adr : fh.b(forcefieldTrait.getConfiguredWidth(), adr);
-        this.ace = forcefieldTrait == null ? ads : fh.b(forcefieldTrait.getConfiguredHeight(), ads);
-        this.acf = forcefieldTrait == null ? adt : fh.b(forcefieldTrait.getConfiguredStrength(), adt);
-        this.acg = forcefieldTrait == null ? adu : fh.b(forcefieldTrait.getConfiguredVerticalStrength(), adu);
-        BoundingBoxTrait boundingBoxTrait = nPC.n(BoundingBoxTrait.class);
-        this.acs = boundingBoxTrait != null && boundingBoxTrait.isEnabled();
-        this.acv = boundingBoxTrait == null ? ado : fh.b(boundingBoxTrait.getConfiguredScale(), ado);
-        this.acw = boundingBoxTrait == null ? ado : fh.b(boundingBoxTrait.getConfiguredWidth(), ado);
-        this.act = boundingBoxTrait == null ? ado : fh.b(boundingBoxTrait.getConfiguredHeight(), ado);
-        Vector vector = boundingBoxTrait == null ? new Vector() : boundingBoxTrait.getConfiguredOffset();
-        this.acu = fh.g(vector.getX()) + adv + fh.g(vector.getY()) + adv + fh.g(vector.getZ());
-        EntityPoseTrait entityPoseTrait = nPC.n(EntityPoseTrait.class);
-        this.acJ = entityPoseTrait == null || entityPoseTrait.getPoseName() == null ? ado : entityPoseTrait.getPoseName();
-        this.abS = eD2.b(nPC);
-        this.abQ = eD2.b(nPC, eG.ANY_CLICK).size();
-        this.acB = eD2.b(nPC, eG.LEFT_CLICK).size();
-        this.acL = eD2.b(nPC, eG.RIGHT_CLICK).size();
-        this.abV = new ArrayList<String>(eY2.f(nPC));
-        this.abU = eY2.b(nPC);
-        HologramTrait hologramTrait = nPC.n(HologramTrait.class);
-        this.acl = hologramTrait == null ? new ArrayList<String>() : new ArrayList<String>(hologramTrait.getLines());
-        this.ack = hologramTrait == null ? 0.3 : hologramTrait.getLineHeight();
-        this.acm = hologramTrait == null ? -1 : hologramTrait.getViewRange();
-        HomeTrait homeTrait = nPC.n(HomeTrait.class);
-        Location location = homeTrait == null ? null : homeTrait.getHomeLocation();
-        this.acn = location != null && location.getWorld() != null;
-        this.acq = this.acn ? location.getWorld().getName() + adv + location.getBlockX() + adv + location.getBlockY() + adv + location.getBlockZ() : adw;
-        this.acr = homeTrait == null ? adx : homeTrait.getReturnStrategy().name().toLowerCase(Locale.ROOT);
-        this.acp = homeTrait == null || homeTrait.getDistanceBlocks() < 0.0 ? ady : homeTrait.getDistanceBlocks() + adq;
-        this.aco = homeTrait == null || homeTrait.getDelayTicks() < 0 ? adz : homeTrait.getDelayTicks() + adA;
-        this.acK = nPC.mU().a(NPC$Metadata.RESPAWN_DELAY, -1);
-        this.acF = nPC.jn().isNavigating();
-        this.acE = nPC.ny();
-        Gravity gravity = nPC.n(Gravity.class);
-        this.gravity = gravity == null || gravity.hasGravity();
-        this.abY = nPC.ns();
-        this.acx = nPC.nt();
-        TargetableTrait targetableTrait = nPC.n(TargetableTrait.class);
-        this.acW = targetableTrait == null || targetableTrait.isTargetable();
-        this.abT = nPC.mU().a(NPC$Metadata.DAMAGE_OTHERS, true);
-        this.acI = nPC.mU().a(NPC$Metadata.PICKUP_ITEMS, !nPC.nt());
-        this.acU = nPC.mU().a(NPC$Metadata.SWIM, true);
-        this.acz = nPC.mU().a(NPC$Metadata.KNOCKBACK, true);
-        this.acA = nPC.mU().a(NPC$Metadata.LEASH_PROTECTED, nPC.nt()) == false;
-        this.acy = nPC.mU().a(NPC$Metadata.KEEP_CHUNK_LOADED, false);
-        this.acH = nPC.o(PacketNPC.class);
-        this.acN = nPC.mU().a(NPC$Metadata.SILENT, false);
-        this.abP = fh.ap((String)nPC.mU().a(NPC$Metadata.AMBIENT_SOUND));
-        this.acT = fh.ap((String)nPC.mU().a(NPC$Metadata.HURT_SOUND));
-        this.acj = fh.ap((String)nPC.mU().a(NPC$Metadata.DEATH_SOUND));
-        Owner owner = nPC.n(Owner.class);
-        this.acG = owner == null || owner.getOwnerId() == null ? adB : owner.getOwnerId().toString();
-        SkinLayers skinLayers = nPC.n(SkinLayers.class);
-        this.acO = skinLayers == null || skinLayers.isVisible(jo.CAPE);
-        this.acP = skinLayers == null || skinLayers.isVisible(jo.HAT);
-        this.acQ = skinLayers == null || skinLayers.isVisible(jo.JACKET);
-        this.acS = skinLayers == null || skinLayers.isVisible(jo.LEFT_SLEEVE) && skinLayers.isVisible(jo.RIGHT_SLEEVE);
-        this.acR = skinLayers == null || skinLayers.isVisible(jo.LEFT_PANTS) && skinLayers.isVisible(jo.RIGHT_PANTS);
-        Waypoints waypoints = nPC.n(Waypoints.class);
-        this.adj = waypoints == null ? adC : waypoints.getCurrentProviderName();
-        int n4 = 0;
-        boolean bl2 = false;
-        ks ks2 = null;
-        if (waypoints != null && waypoints.getCurrentProvider() instanceof kl) {
-            object = (kl)waypoints.getCurrentProvider();
-            for (kv kv2 : ((kl)object).rO()) {
-                ++n4;
-            }
-            bl2 = ((kl)object).iH();
-        } else if (waypoints != null && waypoints.getCurrentProvider() instanceof ks) {
-            ks2 = (ks)waypoints.getCurrentProvider();
-            bl2 = ks2.iH();
-        }
-        this.adh = n4;
-        this.adi = bl2;
-        this.adc = ks2 != null;
-        this.ade = ks2 != null && ks2.iH();
-        this.add = ks2 == null || ks2.sp();
-        this.adf = ks2 == null ? 25 : ks2.sn();
-        this.adg = ks2 == null ? 3 : ks2.so();
-        this.adb = ks2 == null || ks2.sk() < 0 ? ado : ks2.sk() + adA;
-        this.ada = ks2 == null ? 0 : ks2.sl().size();
-        this.abX = new EnumMap(Equipment$EquipmentSlot.class);
-        this.adk = new EnumMap(Equipment$EquipmentSlot.class);
-        object = nPC.n(Equipment.class);
-        if (object != null) {
-            Equipment$EquipmentSlot[] equipment$EquipmentSlotArray = Equipment$EquipmentSlot.values();
-            int n5 = equipment$EquipmentSlotArray.length;
-            for (int i2 = 0; i2 < n5; ++i2) {
-                Equipment$EquipmentSlot equipment$EquipmentSlot;
-                ItemStack itemStack = ((Equipment)object).get(equipment$EquipmentSlot = equipment$EquipmentSlotArray[i2]);
-                this.abX.put(equipment$EquipmentSlot, itemStack == null ? null : itemStack.clone());
-                this.adk.put(equipment$EquipmentSlot, fH2.b(nPC, equipment$EquipmentSlot));
-            }
-        } else {
-            for (Equipment$EquipmentSlot equipment$EquipmentSlot : Equipment$EquipmentSlot.values()) {
-                this.adk.put(equipment$EquipmentSlot, fH2.b(nPC, equipment$EquipmentSlot));
-            }
-        }
-        this.adl = fH2.o(nPC);
-    }
+   private fh(NPC var1, eD var2, eY var3, fH var4) {
+      this.acM = fI.s(var1);
+      String var5 = ChatColor.stripColor(var1.jx());
+      this.abW = var5 != null && !var5.trim().isEmpty() ? var5 : this.acM;
+      MobType var6 = var1.n(MobType.class);
+      this.acX = var6 == null ? EntityType.PLAYER : var6.getType();
+      this.spawned = var1.nv();
+      Entity var7 = this.spawned ? var1.jw() : null;
+      this.aci = var7 != null && var7.isGlowing();
+      this.abR = var1.mU().a(NPC$Metadata.COLLIDABLE, !var1.nt());
+      this.acV = this.acX == EntityType.PLAYER && !var1.nw() && !var1.nx();
+      this.acY = var1.mU().b(adm, adn);
+      Integer var8 = var1.mU().a(NPC$Metadata.TRACKING_RANGE);
+      this.acZ = var8 == null ? ado : String.valueOf(var8);
+      Integer var9 = var1.mU().a(NPC$Metadata.ACTIVATION_RANGE);
+      this.abO = var9 == null ? ado : String.valueOf(var9);
+      LookClose var10 = var1.n(LookClose.class);
+      this.acD = var10 != null && var10.isEnabled();
+      this.acC = var10 == null ? 5.0 : var10.getRange();
+      FollowTrait var11 = var1.n(FollowTrait.class);
+      this.aca = var11 != null && var11.isEnabled();
+      this.acc = var11 != null && var11.getFollowingUUID() != null ? var11.getFollowingUUID().toString() : adp;
+      this.abZ = var11 != null && !(var11.getFollowingMargin() <= 0.0) ? var11.getFollowingMargin() + adq : ado;
+      this.acb = var11 != null && var11.isProtecting();
+      ForcefieldTrait var12 = var1.n(ForcefieldTrait.class);
+      this.acd = var12 != null;
+      this.ach = var12 == null ? adr : b(var12.getConfiguredWidth(), adr);
+      this.ace = var12 == null ? ads : b(var12.getConfiguredHeight(), ads);
+      this.acf = var12 == null ? adt : b(var12.getConfiguredStrength(), adt);
+      this.acg = var12 == null ? adu : b(var12.getConfiguredVerticalStrength(), adu);
+      BoundingBoxTrait var13 = var1.n(BoundingBoxTrait.class);
+      this.acs = var13 != null && var13.isEnabled();
+      this.acv = var13 == null ? ado : b(var13.getConfiguredScale(), ado);
+      this.acw = var13 == null ? ado : b(var13.getConfiguredWidth(), ado);
+      this.act = var13 == null ? ado : b(var13.getConfiguredHeight(), ado);
+      Vector var14 = var13 == null ? new Vector() : var13.getConfiguredOffset();
+      this.acu = g(var14.getX()) + adv + g(var14.getY()) + adv + g(var14.getZ());
+      EntityPoseTrait var15 = var1.n(EntityPoseTrait.class);
+      this.acJ = var15 != null && var15.getPoseName() != null ? var15.getPoseName() : ado;
+      this.abS = var2.b(var1);
+      this.abQ = var2.b(var1, eG.ANY_CLICK).size();
+      this.acB = var2.b(var1, eG.LEFT_CLICK).size();
+      this.acL = var2.b(var1, eG.RIGHT_CLICK).size();
+      this.abV = new ArrayList<>(var3.f(var1));
+      this.abU = var3.b(var1);
+      HologramTrait var16 = var1.n(HologramTrait.class);
+      this.acl = var16 == null ? new ArrayList<>() : new ArrayList<>(var16.getLines());
+      this.ack = var16 == null ? 0.3 : var16.getLineHeight();
+      this.acm = var16 == null ? -1 : var16.getViewRange();
+      HomeTrait var17 = var1.n(HomeTrait.class);
+      Location var18 = var17 == null ? null : var17.getHomeLocation();
+      this.acn = var18 != null && var18.getWorld() != null;
+      this.acq = this.acn ? var18.getWorld().getName() + adv + var18.getBlockX() + adv + var18.getBlockY() + adv + var18.getBlockZ() : adw;
+      this.acr = var17 == null ? adx : var17.getReturnStrategy().name().toLowerCase(Locale.ROOT);
+      this.acp = var17 != null && !(var17.getDistanceBlocks() < 0.0) ? var17.getDistanceBlocks() + adq : ady;
+      this.aco = var17 != null && var17.getDelayTicks() >= 0 ? var17.getDelayTicks() + adA : adz;
+      this.acK = var1.mU().a(NPC$Metadata.RESPAWN_DELAY, -1);
+      this.acF = var1.jn().isNavigating();
+      this.acE = var1.ny();
+      Gravity var19 = var1.n(Gravity.class);
+      this.gravity = var19 == null || var19.hasGravity();
+      this.abY = var1.ns();
+      this.acx = var1.nt();
+      TargetableTrait var20 = var1.n(TargetableTrait.class);
+      this.acW = var20 == null || var20.isTargetable();
+      this.abT = var1.mU().a(NPC$Metadata.DAMAGE_OTHERS, true);
+      this.acI = var1.mU().a(NPC$Metadata.PICKUP_ITEMS, !var1.nt());
+      this.acU = var1.mU().a(NPC$Metadata.SWIM, true);
+      this.acz = var1.mU().a(NPC$Metadata.KNOCKBACK, true);
+      this.acA = !var1.mU().a(NPC$Metadata.LEASH_PROTECTED, var1.nt());
+      this.acy = var1.mU().a(NPC$Metadata.KEEP_CHUNK_LOADED, false);
+      this.acH = var1.o(PacketNPC.class);
+      this.acN = var1.mU().a(NPC$Metadata.SILENT, false);
+      this.abP = ap(var1.mU().a(NPC$Metadata.AMBIENT_SOUND));
+      this.acT = ap(var1.mU().a(NPC$Metadata.HURT_SOUND));
+      this.acj = ap(var1.mU().a(NPC$Metadata.DEATH_SOUND));
+      Owner var21 = var1.n(Owner.class);
+      this.acG = var21 != null && var21.getOwnerId() != null ? var21.getOwnerId().toString() : adB;
+      SkinLayers var22 = var1.n(SkinLayers.class);
+      this.acO = var22 == null || var22.isVisible(jo.CAPE);
+      this.acP = var22 == null || var22.isVisible(jo.HAT);
+      this.acQ = var22 == null || var22.isVisible(jo.JACKET);
+      this.acS = var22 == null || var22.isVisible(jo.LEFT_SLEEVE) && var22.isVisible(jo.RIGHT_SLEEVE);
+      this.acR = var22 == null || var22.isVisible(jo.LEFT_PANTS) && var22.isVisible(jo.RIGHT_PANTS);
+      Waypoints var23 = var1.n(Waypoints.class);
+      this.adj = var23 == null ? adC : var23.getCurrentProviderName();
+      int var24 = 0;
+      boolean var25 = false;
+      ks var26 = null;
+      if (var23 != null && var23.getCurrentProvider() instanceof kl) {
+         kl var27 = (kl)var23.getCurrentProvider();
 
-    static fh a(NPC nPC, eD eD2, eY eY2, fH fH2) {
-        return new fh(nPC, eD2, eY2, fH2);
-    }
+         for (kv var29 : var27.rO()) {
+            var24++;
+         }
 
-    private static String ap(String string) {
-        return string == null ? ado : (string.isEmpty() ? adp : string);
-    }
+         var25 = var27.iH();
+      } else if (var23 != null && var23.getCurrentProvider() instanceof ks) {
+         var26 = (ks)var23.getCurrentProvider();
+         var25 = var26.iH();
+      }
 
-    private static String b(Double d2, String string) {
-        return d2 == null ? string : fh.g(d2);
-    }
+      this.adh = var24;
+      this.adi = var25;
+      this.adc = var26 != null;
+      this.ade = var26 != null && var26.iH();
+      this.add = var26 == null || var26.sp();
+      this.adf = var26 == null ? 25 : var26.sn();
+      this.adg = var26 == null ? 3 : var26.so();
+      this.adb = var26 != null && var26.sk() >= 0 ? var26.sk() + adA : ado;
+      this.ada = var26 == null ? 0 : var26.sl().size();
+      this.abX = new EnumMap<>(Equipment$EquipmentSlot.class);
+      this.adk = new EnumMap<>(Equipment$EquipmentSlot.class);
+      Equipment var33 = var1.n(Equipment.class);
+      if (var33 != null) {
+         for (Equipment$EquipmentSlot var31 : Equipment$EquipmentSlot.values()) {
+            ItemStack var32 = var33.get(var31);
+            this.abX.put(var31, var32 == null ? null : var32.clone());
+            this.adk.put(var31, var4.b(var1, var31));
+         }
+      } else {
+         for (Equipment$EquipmentSlot var39 : Equipment$EquipmentSlot.values()) {
+            this.adk.put(var39, var4.b(var1, var39));
+         }
+      }
 
-    private static String b(float f2, String string) {
-        return f2 < 0.0f ? string : fh.g(f2);
-    }
+      this.adl = var4.o(var1);
+   }
 
-    private static String g(double d2) {
-        if (d2 == Math.rint(d2)) {
-            return String.valueOf((long)d2);
-        }
-        String string = String.format(Locale.ROOT, adD, d2);
-        while (string.endsWith(adu)) {
-            string = string.substring(0, string.length() - 1);
-        }
-        return string;
-    }
+   static fh a(NPC var0, eD var1, eY var2, fH var3) {
+      return new fh(var0, var1, var2, var3);
+   }
 
-    static {
-        adm = nL.h("EbNUBZZPjgcAYqGwHEgXWD3fUQ==", -1640841815);
-        adn = nL.h("9/1W", -109918774);
-        ado = nL.h("50qTO8meoQ==", 1870581352);
-        adp = nL.h("Hp4ReQ==", -1148119712);
-        adq = nL.h("FTwf1amvNQ==", -1972070182);
-        adr = nL.h("IcCpO/GFkwy8yV0O", -196629782);
-        ads = nL.h("fHnOuHdXZNsbmKF6/A==", -630683698);
-        adt = nL.h("IKrt", 1262530674);
-        adu = nL.h("dw==", -1308964930);
-        adv = nL.h("pg==", -686089273);
-        adw = nL.h("zY5yIncBEgd2A4M0vDk=", 1496505782);
-        adx = nL.h("SUto5Z4VpOk=", -668116134);
-        ady = nL.h("WdrN3iye4Ba/hSm2JS5PwQ==", -1269013456);
-        adz = nL.h("mn9wei6xt7yv", -912890996);
-        adA = nL.h("9xfY97Pc", -727861049);
-        adB = nL.h("gY/WkQTC", 675717044);
-        adC = nL.h("itMmo9ey", -50180517);
-        adD = nL.h("DrI6xA==", 962491111);
-    }
+   private static String ap(String var0) {
+      return var0 == null ? ado : (var0.isEmpty() ? adp : var0);
+   }
+
+   private static String b(Double var0, String var1) {
+      return var0 == null ? var1 : g(var0);
+   }
+
+   private static String b(float var0, String var1) {
+      return var0 < 0.0F ? var1 : g(var0);
+   }
+
+   private static String g(double var0) {
+      if (var0 == Math.rint(var0)) {
+         return String.valueOf((long)var0);
+      } else {
+         String var2 = String.format(Locale.ROOT, adD, var0);
+
+         while (var2.endsWith(adu)) {
+            var2 = var2.substring(0, var2.length() - 1);
+         }
+
+         return var2;
+      }
+   }
 }
-

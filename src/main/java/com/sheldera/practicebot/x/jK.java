@@ -1,13 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.google.common.base.Joiner
- *  org.bukkit.ChatColor
- *  org.bukkit.Material
- *  org.bukkit.entity.HumanEntity
- *  org.bukkit.inventory.ItemStack
- */
 package com.sheldera.practicebot.x;
 
 import com.google.common.base.Joiner;
@@ -16,10 +6,6 @@ import com.sheldera.nexusnpc.api.gui.InventoryMenuPage;
 import com.sheldera.nexusnpc.api.gui.InventoryMenuSlot;
 import com.sheldera.nexusnpc.api.gui.Menu;
 import com.sheldera.nexusnpc.api.gui.MenuContext;
-import com.sheldera.nexusnpc.api.gui.NexusInventoryClickEvent;
-import com.sheldera.practicebot.x.jJ;
-import com.sheldera.practicebot.x.jO;
-import com.sheldera.practicebot.x.nL;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.function.Consumer;
@@ -28,69 +14,65 @@ import org.bukkit.Material;
 import org.bukkit.entity.HumanEntity;
 import org.bukkit.inventory.ItemStack;
 
-@Menu(mm="Item editor", mk={4, 9})
-public class jK
-extends InventoryMenuPage {
-    private jJ bth;
-    private Consumer<jO> aBD;
-    private MenuContext aBH;
-    private static final /* synthetic */ String bti;
-    private static final /* synthetic */ String btj;
-    private static final /* synthetic */ String btk;
-    private static final /* synthetic */ String btl;
-    private static final /* synthetic */ String btm;
-    private static final /* synthetic */ String btn;
+@Menu(
+   mm = "Item editor",
+   mk = {4, 9}
+)
+public class jK extends InventoryMenuPage {
+   private jJ bth;
+   private Consumer<jO> aBD;
+   private MenuContext aBH;
 
-    public jK() {
-    }
+   public jK() {
+   }
 
-    public jK(jJ jJ2, Consumer<jO> consumer) {
-        this.bth = jJ2;
-        this.aBD = consumer;
-    }
+   public jK(jJ var1, Consumer<jO> var2) {
+      this.bth = var1;
+      this.aBD = var2;
+   }
 
-    @Override
-    public void a(MenuContext menuContext) {
-        this.aBH = menuContext;
-        for (int i2 = 0; i2 < 27; ++i2) {
-            InventoryMenuSlot inventoryMenuSlot = menuContext.K(i2);
-            inventoryMenuSlot.clear();
-            if (i2 < this.bth.items.size()) {
-                inventoryMenuSlot.c(this.bth.items.get(i2).clone());
-            }
-            inventoryMenuSlot.b((NexusInventoryClickEvent nexusInventoryClickEvent) -> {
-                nexusInventoryClickEvent.setCurrentItem(nexusInventoryClickEvent.mF());
-                nexusInventoryClickEvent.setCancelled(true);
-            });
-        }
-        menuContext.K(28).a(new ItemStack(Material.ANVIL), bti, this.bth.requireUndamaged ? ChatColor.GREEN + btj : ChatColor.RED + btk);
-        menuContext.K(28).a(InputMenus.a(bl2 -> {
-            this.bth.requireUndamaged = bl2;
-        }, this.bth.requireUndamaged));
-        menuContext.K(29).a(new ItemStack(Material.BOOK), btl, Joiner.on((String)btm).join(this.bth.metaFilter));
-        menuContext.K(29).a((NexusInventoryClickEvent nexusInventoryClickEvent) -> menuContext.mq().a(InputMenus.a(() -> Joiner.on((char)',').join(this.bth.metaFilter), string -> {
-            this.bth.metaFilter = string == null ? null : Arrays.asList(string.split(btn));
-        })));
-    }
+   @Override
+   public void a(MenuContext var1) {
+      this.aBH = var1;
 
-    @Override
-    public void a(HumanEntity humanEntity) {
-        ArrayList<ItemStack> arrayList = new ArrayList<ItemStack>();
-        for (int i2 = 0; i2 < 27; ++i2) {
-            if (this.aBH.K(i2).getCurrentItem() == null) continue;
-            arrayList.add(this.aBH.K(i2).getCurrentItem().clone());
-        }
-        this.bth.m(arrayList);
-        this.aBD.accept(arrayList.isEmpty() ? null : this.bth);
-    }
+      for (int var2 = 0; var2 < 27; var2++) {
+         InventoryMenuSlot var3 = var1.K(var2);
+         var3.clear();
+         if (var2 < this.bth.items.size()) {
+            var3.c(this.bth.items.get(var2).clone());
+         }
 
-    static {
-        bti = nL.h("aebLpjQxMUNNpGKnApVZ9HxAow==", 2086645805);
-        btj = nL.h("tfY=", 668897283);
-        btk = nL.h("HCRC", 1753256161);
-        btl = nL.h("7kwTdhmpOoPRL8+AzET+aF4stXKWhL1NdrJp", 64613030);
-        btm = nL.h("cw==", 1211324501);
-        btn = nL.h("NQ==", -901564051);
-    }
+         var3.b(var0 -> {
+            var0.setCurrentItem(var0.mF());
+            var0.setCancelled(true);
+         });
+      }
+
+      var1.K(28).a(new ItemStack(Material.ANVIL), bti, this.bth.requireUndamaged ? ChatColor.GREEN + btj : ChatColor.RED + btk);
+      var1.K(28).a(InputMenus.a(var1x -> this.bth.requireUndamaged = var1x, this.bth.requireUndamaged));
+      var1.K(29).a(new ItemStack(Material.BOOK), btl, Joiner.on(btm).join(this.bth.metaFilter));
+      var1.K(29)
+         .a(
+            var2x -> var1.mq()
+               .a(
+                  InputMenus.a(
+                     () -> Joiner.on(',').join(this.bth.metaFilter), var1xx -> this.bth.metaFilter = var1xx == null ? null : Arrays.asList(var1xx.split(btn))
+                  )
+               )
+         );
+   }
+
+   @Override
+   public void a(HumanEntity var1) {
+      ArrayList var2 = new ArrayList();
+
+      for (int var3 = 0; var3 < 27; var3++) {
+         if (this.aBH.K(var3).getCurrentItem() != null) {
+            var2.add(this.aBH.K(var3).getCurrentItem().clone());
+         }
+      }
+
+      this.bth.m(var2);
+      this.aBD.accept(var2.isEmpty() ? null : this.bth);
+   }
 }
-

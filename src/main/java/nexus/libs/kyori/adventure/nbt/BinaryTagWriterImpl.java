@@ -1,9 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.NotNull
- */
 package nexus.libs.kyori.adventure.nbt;
 
 import java.io.BufferedOutputStream;
@@ -11,88 +5,162 @@ import java.io.DataOutput;
 import java.io.DataOutputStream;
 import java.io.OutputStream;
 import java.nio.file.Files;
-import java.nio.file.OpenOption;
 import java.nio.file.Path;
-import java.util.Map;
-import nexus.libs.kyori.adventure.nbt.BinaryTagIO$Compression;
-import nexus.libs.kyori.adventure.nbt.BinaryTagIO$Writer;
-import nexus.libs.kyori.adventure.nbt.BinaryTagTypes;
-import nexus.libs.kyori.adventure.nbt.CompoundBinaryTag;
-import nexus.libs.kyori.adventure.nbt.IOStreamUtil;
+import java.util.Map.Entry;
 import org.jetbrains.annotations.NotNull;
 
-final class BinaryTagWriterImpl
-implements BinaryTagIO$Writer {
-    static final BinaryTagIO$Writer INSTANCE = new BinaryTagWriterImpl();
+final class BinaryTagWriterImpl implements BinaryTagIO$Writer {
+   static final BinaryTagIO$Writer INSTANCE = new BinaryTagWriterImpl();
 
-    BinaryTagWriterImpl() {
-    }
+   @Override
+   public void write(@NotNull CompoundBinaryTag var1, @NotNull Path var2, BinaryTagIO$Compression var3) {
+      OutputStream var4 = Files.newOutputStream(var2);
 
-    @Override
-    public void write(@NotNull CompoundBinaryTag compoundBinaryTag, @NotNull Path path, BinaryTagIO$Compression binaryTagIO$Compression) {
-        try (OutputStream outputStream = Files.newOutputStream(path, new OpenOption[0]);){
-            this.write(compoundBinaryTag, outputStream, binaryTagIO$Compression);
-        }
-    }
+      try {
+         this.write(var1, var4, var3);
+      } catch (Throwable var8) {
+         if (var4 != null) {
+            try {
+               var4.close();
+            } catch (Throwable var7) {
+               var8.addSuppressed(var7);
+            }
+         }
 
-    @Override
-    public void write(@NotNull CompoundBinaryTag compoundBinaryTag, @NotNull OutputStream outputStream, BinaryTagIO$Compression binaryTagIO$Compression) {
-        try (DataOutputStream dataOutputStream = new DataOutputStream(new BufferedOutputStream(binaryTagIO$Compression.compress(IOStreamUtil.closeShield(outputStream))));){
-            this.write(compoundBinaryTag, dataOutputStream);
-        }
-    }
+         throw var8;
+      }
 
-    @Override
-    public void write(@NotNull CompoundBinaryTag compoundBinaryTag, @NotNull DataOutput dataOutput) {
-        this.write(compoundBinaryTag, dataOutput, true);
-    }
+      if (var4 != null) {
+         var4.close();
+      }
+   }
 
-    private void write(@NotNull CompoundBinaryTag compoundBinaryTag, @NotNull DataOutput dataOutput, boolean bl2) {
-        dataOutput.writeByte(BinaryTagTypes.COMPOUND.id());
-        if (bl2) {
-            dataOutput.writeUTF("");
-        }
-        BinaryTagTypes.COMPOUND.write(compoundBinaryTag, dataOutput);
-    }
+   @Override
+   public void write(@NotNull CompoundBinaryTag var1, @NotNull OutputStream var2, BinaryTagIO$Compression var3) {
+      DataOutputStream var4 = new DataOutputStream(new BufferedOutputStream(var3.compress(IOStreamUtil.closeShield(var2))));
 
-    @Override
-    public void writeNameless(@NotNull CompoundBinaryTag compoundBinaryTag, @NotNull Path path, BinaryTagIO$Compression binaryTagIO$Compression) {
-        try (OutputStream outputStream = Files.newOutputStream(path, new OpenOption[0]);){
-            this.writeNameless(compoundBinaryTag, outputStream, binaryTagIO$Compression);
-        }
-    }
+      try {
+         this.write(var1, var4);
+      } catch (Throwable var8) {
+         try {
+            var4.close();
+         } catch (Throwable var7) {
+            var8.addSuppressed(var7);
+         }
 
-    @Override
-    public void writeNameless(@NotNull CompoundBinaryTag compoundBinaryTag, @NotNull OutputStream outputStream, BinaryTagIO$Compression binaryTagIO$Compression) {
-        try (DataOutputStream dataOutputStream = new DataOutputStream(new BufferedOutputStream(binaryTagIO$Compression.compress(IOStreamUtil.closeShield(outputStream))));){
-            this.writeNameless(compoundBinaryTag, dataOutputStream);
-        }
-    }
+         throw var8;
+      }
 
-    @Override
-    public void writeNameless(@NotNull CompoundBinaryTag compoundBinaryTag, @NotNull DataOutput dataOutput) {
-        this.write(compoundBinaryTag, dataOutput, false);
-    }
+      var4.close();
+   }
 
-    @Override
-    public void writeNamed(Map.Entry<String, CompoundBinaryTag> entry, @NotNull Path path, BinaryTagIO$Compression binaryTagIO$Compression) {
-        try (OutputStream outputStream = Files.newOutputStream(path, new OpenOption[0]);){
-            this.writeNamed(entry, outputStream, binaryTagIO$Compression);
-        }
-    }
+   @Override
+   public void write(@NotNull CompoundBinaryTag var1, @NotNull DataOutput var2) {
+      this.write(var1, var2, true);
+   }
 
-    @Override
-    public void writeNamed(Map.Entry<String, CompoundBinaryTag> entry, @NotNull OutputStream outputStream, BinaryTagIO$Compression binaryTagIO$Compression) {
-        try (DataOutputStream dataOutputStream = new DataOutputStream(new BufferedOutputStream(binaryTagIO$Compression.compress(IOStreamUtil.closeShield(outputStream))));){
-            this.writeNamed(entry, dataOutputStream);
-        }
-    }
+   private void write(@NotNull CompoundBinaryTag var1, @NotNull DataOutput var2, boolean var3) {
+      var2.writeByte(BinaryTagTypes.COMPOUND.id());
+      if (var3) {
+         var2.writeUTF("");
+      }
 
-    @Override
-    public void writeNamed(Map.Entry<String, CompoundBinaryTag> entry, @NotNull DataOutput dataOutput) {
-        dataOutput.writeByte(BinaryTagTypes.COMPOUND.id());
-        dataOutput.writeUTF(entry.getKey());
-        BinaryTagTypes.COMPOUND.write(entry.getValue(), dataOutput);
-    }
+      BinaryTagTypes.COMPOUND.write(var1, var2);
+   }
+
+   @Override
+   public void writeNameless(@NotNull CompoundBinaryTag var1, @NotNull Path var2, BinaryTagIO$Compression var3) {
+      OutputStream var4 = Files.newOutputStream(var2);
+
+      try {
+         this.writeNameless(var1, var4, var3);
+      } catch (Throwable var8) {
+         if (var4 != null) {
+            try {
+               var4.close();
+            } catch (Throwable var7) {
+               var8.addSuppressed(var7);
+            }
+         }
+
+         throw var8;
+      }
+
+      if (var4 != null) {
+         var4.close();
+      }
+   }
+
+   @Override
+   public void writeNameless(@NotNull CompoundBinaryTag var1, @NotNull OutputStream var2, BinaryTagIO$Compression var3) {
+      DataOutputStream var4 = new DataOutputStream(new BufferedOutputStream(var3.compress(IOStreamUtil.closeShield(var2))));
+
+      try {
+         this.writeNameless(var1, var4);
+      } catch (Throwable var8) {
+         try {
+            var4.close();
+         } catch (Throwable var7) {
+            var8.addSuppressed(var7);
+         }
+
+         throw var8;
+      }
+
+      var4.close();
+   }
+
+   @Override
+   public void writeNameless(@NotNull CompoundBinaryTag var1, @NotNull DataOutput var2) {
+      this.write(var1, var2, false);
+   }
+
+   @Override
+   public void writeNamed(Entry<String, CompoundBinaryTag> var1, @NotNull Path var2, BinaryTagIO$Compression var3) {
+      OutputStream var4 = Files.newOutputStream(var2);
+
+      try {
+         this.writeNamed(var1, var4, var3);
+      } catch (Throwable var8) {
+         if (var4 != null) {
+            try {
+               var4.close();
+            } catch (Throwable var7) {
+               var8.addSuppressed(var7);
+            }
+         }
+
+         throw var8;
+      }
+
+      if (var4 != null) {
+         var4.close();
+      }
+   }
+
+   @Override
+   public void writeNamed(Entry<String, CompoundBinaryTag> var1, @NotNull OutputStream var2, BinaryTagIO$Compression var3) {
+      DataOutputStream var4 = new DataOutputStream(new BufferedOutputStream(var3.compress(IOStreamUtil.closeShield(var2))));
+
+      try {
+         this.writeNamed(var1, var4);
+      } catch (Throwable var8) {
+         try {
+            var4.close();
+         } catch (Throwable var7) {
+            var8.addSuppressed(var7);
+         }
+
+         throw var8;
+      }
+
+      var4.close();
+   }
+
+   @Override
+   public void writeNamed(Entry<String, CompoundBinaryTag> var1, @NotNull DataOutput var2) {
+      var2.writeByte(BinaryTagTypes.COMPOUND.id());
+      var2.writeUTF((String)var1.getKey());
+      BinaryTagTypes.COMPOUND.write((CompoundBinaryTag)var1.getValue(), var2);
+   }
 }
-

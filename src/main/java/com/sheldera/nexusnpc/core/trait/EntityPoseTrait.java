@@ -1,32 +1,12 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.Location
- *  org.bukkit.entity.Camel
- *  org.bukkit.entity.Cat
- *  org.bukkit.entity.Entity
- *  org.bukkit.entity.Fox
- *  org.bukkit.entity.LivingEntity
- *  org.bukkit.entity.Panda
- *  org.bukkit.entity.Player
- *  org.bukkit.entity.Sittable
- *  org.bukkit.event.EventHandler
- *  org.bukkit.event.EventPriority
- *  org.bukkit.util.Vector
- */
 package com.sheldera.nexusnpc.core.trait;
 
 import com.sheldera.nexusnpc.api.event.NPCTeleportEvent;
 import com.sheldera.nexusnpc.api.persistence.Persist;
 import com.sheldera.nexusnpc.api.trait.Trait;
 import com.sheldera.nexusnpc.api.trait.TraitName;
-import com.sheldera.nexusnpc.core.trait.Gravity;
-import com.sheldera.nexusnpc.core.trait.SitTrait;
 import com.sheldera.practicebot.x.iD;
 import com.sheldera.practicebot.x.kb;
 import com.sheldera.practicebot.x.lc;
-import com.sheldera.practicebot.x.nL;
 import java.util.HashSet;
 import java.util.Locale;
 import java.util.Set;
@@ -44,424 +24,400 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.util.Vector;
 
-@TraitName(value="entitypose")
-public class EntityPoseTrait
-extends Trait {
-    private Entity delayedPoseEntity;
-    private int delayedPoseTicks;
-    private Entity lastAppliedEntity;
-    private String lastAppliedPose;
-    private Location movementAnchor;
-    private Entity movementLockEntity;
-    private Boolean movementLockHadAi;
-    private Boolean movementLockHadGravity;
-    private Boolean movementLockNavigatorPaused;
-    private Cat poseSoundCat;
-    private Boolean poseSoundCatWasSilent;
-    @Persist
-    private String namedPose;
-    @Persist
-    private iD pose;
-    private final Set<UUID> syncedViewers = new HashSet<UUID>();
-    private static final /* synthetic */ String $e$0;
-    private static final /* synthetic */ String $e$1;
-    private static final /* synthetic */ String $e$2;
-    private static final /* synthetic */ String $e$3;
-    private static final /* synthetic */ String $e$4;
-    private static final /* synthetic */ String $e$5;
-    private static final /* synthetic */ String $e$6;
-    private static final /* synthetic */ String $e$7;
-    private static final /* synthetic */ String $e$8;
-    private static final /* synthetic */ String $e$9;
-    private static final /* synthetic */ String $e$a;
-    private static final /* synthetic */ String $e$b;
+@TraitName("entitypose")
+public class EntityPoseTrait extends Trait {
+   private Entity delayedPoseEntity;
+   private int delayedPoseTicks;
+   private Entity lastAppliedEntity;
+   private String lastAppliedPose;
+   private Location movementAnchor;
+   private Entity movementLockEntity;
+   private Boolean movementLockHadAi;
+   private Boolean movementLockHadGravity;
+   private Boolean movementLockNavigatorPaused;
+   private Cat poseSoundCat;
+   private Boolean poseSoundCatWasSilent;
+   @Persist
+   private String namedPose;
+   @Persist
+   private iD pose;
+   private final Set<UUID> syncedViewers = new HashSet<>();
 
-    public EntityPoseTrait() {
-        super($e$0);
-    }
+   public EntityPoseTrait() {
+      super($e$0);
+   }
 
-    public iD getPose() {
-        return this.pose;
-    }
+   public iD getPose() {
+      return this.pose;
+   }
 
-    public String getPoseName() {
-        if (this.namedPose != null && !this.namedPose.isEmpty()) {
-            return this.namedPose;
-        }
-        return this.pose == null ? null : this.pose.name().toLowerCase(Locale.ROOT);
-    }
+   public String getPoseName() {
+      if (this.namedPose != null && !this.namedPose.isEmpty()) {
+         return this.namedPose;
+      } else {
+         return this.pose == null ? null : this.pose.name().toLowerCase(Locale.ROOT);
+      }
+   }
 
-    @Override
-    public void onDespawn() {
-        this.restorePoseSounds();
-        this.releaseMovementLock();
-        this.clearDelayedPose();
-        this.lastAppliedEntity = null;
-        this.lastAppliedPose = null;
-        this.syncedViewers.clear();
-    }
+   @Override
+   public void onDespawn() {
+      this.restorePoseSounds();
+      this.releaseMovementLock();
+      this.clearDelayedPose();
+      this.lastAppliedEntity = null;
+      this.lastAppliedPose = null;
+      this.syncedViewers.clear();
+   }
 
-    @Override
-    public void onRemove() {
-        if (this.npc.nv()) {
-            this.resetPose(this.npc.jw());
-        }
-        this.onDespawn();
-    }
+   @Override
+   public void onRemove() {
+      if (this.npc.nv()) {
+         this.resetPose(this.npc.jw());
+      }
 
-    @Override
-    public void onSpawn() {
-        this.clearDelayedPose();
-        this.lastAppliedEntity = null;
-        this.lastAppliedPose = null;
-        this.syncedViewers.clear();
-        this.apply();
-    }
+      this.onDespawn();
+   }
 
-    @Override
-    public void run() {
-        if (this.delayedPoseTicks > 0) {
-            if (!this.npc.nv() || this.npc.jw() != this.delayedPoseEntity) {
-                this.clearDelayedPose();
-            } else {
-                if (--this.delayedPoseTicks > 0) {
-                    return;
-                }
-                this.delayedPoseEntity = null;
+   @Override
+   public void onSpawn() {
+      this.clearDelayedPose();
+      this.lastAppliedEntity = null;
+      this.lastAppliedPose = null;
+      this.syncedViewers.clear();
+      this.apply();
+   }
+
+   @Override
+   public void run() {
+      if (this.delayedPoseTicks > 0) {
+         if (this.npc.nv() && this.npc.jw() == this.delayedPoseEntity) {
+            if (--this.delayedPoseTicks > 0) {
+               return;
             }
-        }
-        this.apply();
-    }
 
-    public void setPose(iD iD2) {
-        this.setPoseName(iD2 == null ? null : iD2.name());
-    }
+            this.delayedPoseEntity = null;
+         } else {
+            this.clearDelayedPose();
+         }
+      }
 
-    public void setPoseName(String string) {
-        boolean bl2;
-        String string2 = this.normalize(string);
-        if (this.equals(string2, this.getPoseName())) {
-            if (this.delayedPoseTicks <= 0) {
-                this.apply();
-            }
-            return;
-        }
-        Entity entity = this.npc.nv() ? this.npc.jw() : null;
-        boolean bl3 = bl2 = entity instanceof Player && ($e$1.equals(this.getPoseName()) || this.delayedPoseTicks > 0 && this.delayedPoseEntity == entity);
-        if (this.npc.nv()) {
-            this.resetPose(entity);
-        }
-        this.namedPose = string2;
-        this.pose = this.toVanillaPose(string2);
-        this.lastAppliedEntity = null;
-        this.lastAppliedPose = null;
-        this.syncedViewers.clear();
-        if (bl2 && string2 != null && this.npc.nv() && this.npc.jw() == entity) {
-            this.delayedPoseEntity = entity;
+      this.apply();
+   }
+
+   public void setPose(iD var1) {
+      this.setPoseName(var1 == null ? null : var1.name());
+   }
+
+   public void setPoseName(String var1) {
+      String var2 = this.normalize(var1);
+      if (this.equals(var2, this.getPoseName())) {
+         if (this.delayedPoseTicks <= 0) {
+            this.apply();
+         }
+      } else {
+         Entity var3 = this.npc.nv() ? this.npc.jw() : null;
+         boolean var4 = var3 instanceof Player && ($e$1.equals(this.getPoseName()) || this.delayedPoseTicks > 0 && this.delayedPoseEntity == var3);
+         if (this.npc.nv()) {
+            this.resetPose(var3);
+         }
+
+         this.namedPose = var2;
+         this.pose = this.toVanillaPose(var2);
+         this.lastAppliedEntity = null;
+         this.lastAppliedPose = null;
+         this.syncedViewers.clear();
+         if (var4 && var2 != null && this.npc.nv() && this.npc.jw() == var3) {
+            this.delayedPoseEntity = var3;
             this.delayedPoseTicks = 2;
-            this.lockMovement(entity, $e$2);
-            return;
-        }
-        this.clearDelayedPose();
-        this.apply();
-    }
+            this.lockMovement(var3, $e$2);
+         } else {
+            this.clearDelayedPose();
+            this.apply();
+         }
+      }
+   }
 
-    private void clearDelayedPose() {
-        this.delayedPoseEntity = null;
-        this.delayedPoseTicks = 0;
-    }
+   private void clearDelayedPose() {
+      this.delayedPoseEntity = null;
+      this.delayedPoseTicks = 0;
+   }
 
-    @EventHandler(priority=EventPriority.MONITOR, ignoreCancelled=true)
-    public void onTeleport(NPCTeleportEvent nPCTeleportEvent) {
-        SitTrait sitTrait;
-        if (nPCTeleportEvent.getNPC() != this.npc || !this.isMovementLocked() || nPCTeleportEvent.lu() == null) {
-            return;
-        }
-        this.movementAnchor = nPCTeleportEvent.lu().clone();
-        if ($e$3.equals(this.getPoseName()) && (sitTrait = this.npc.n(SitTrait.class)) != null && sitTrait.isSitting()) {
-            sitTrait.setSitting(nPCTeleportEvent.lu());
-        }
-    }
+   @EventHandler(
+      priority = EventPriority.MONITOR,
+      ignoreCancelled = true
+   )
+   public void onTeleport(NPCTeleportEvent var1) {
+      if (var1.getNPC() == this.npc && this.isMovementLocked() && var1.lu() != null) {
+         this.movementAnchor = var1.lu().clone();
+         if ($e$3.equals(this.getPoseName())) {
+            SitTrait var2 = this.npc.n(SitTrait.class);
+            if (var2 != null && var2.isSitting()) {
+               var2.setSitting(var1.lu());
+            }
+         }
+      }
+   }
 
-    public boolean isMovementLocked() {
-        return this.getPoseName() != null;
-    }
+   public boolean isMovementLocked() {
+      return this.getPoseName() != null;
+   }
 
-    private void apply() {
-        if (!this.npc.nv()) {
-            return;
-        }
-        Entity entity = this.npc.jw();
-        String string = this.getPoseName();
-        if (entity != this.lastAppliedEntity || !this.equals(string, this.lastAppliedPose)) {
+   private void apply() {
+      if (this.npc.nv()) {
+         Entity var1 = this.npc.jw();
+         String var2 = this.getPoseName();
+         if (var1 != this.lastAppliedEntity || !this.equals(var2, this.lastAppliedPose)) {
             if (this.lastAppliedEntity != null && this.lastAppliedEntity.isValid()) {
-                this.resetPose(this.lastAppliedEntity);
+               this.resetPose(this.lastAppliedEntity);
             }
-            this.lastAppliedEntity = entity;
-            this.lastAppliedPose = string;
+
+            this.lastAppliedEntity = var1;
+            this.lastAppliedPose = var2;
             this.syncedViewers.clear();
-        }
-        if (string == null) {
-            return;
-        }
-        this.applyPose(entity, string);
-        this.lockMovement(entity, string);
-        this.syncPlayerPose(entity, string);
-    }
+         }
 
-    private void applyPose(Entity entity, String string) {
-        if (entity instanceof Player) {
-            this.applyPlayerPose((Player)entity, string);
-            return;
-        }
-        if (entity instanceof Cat) {
-            Cat cat = (Cat)entity;
-            boolean bl2 = $e$4.equals(string);
-            if (bl2) {
-                this.silencePoseSounds(cat);
-            } else {
-                this.restorePoseSounds();
-            }
-            cat.setSitting($e$3.equals(string));
-            lc.setLyingDown((Entity)cat, bl2);
-            return;
-        }
-        if (entity instanceof Fox) {
-            Fox fox = (Fox)entity;
-            fox.setSitting($e$3.equals(string));
-            fox.setSleeping($e$4.equals(string));
-            fox.setCrouching($e$5.equals(string));
-            return;
-        }
-        if (entity instanceof Panda) {
-            Panda panda = (Panda)entity;
-            lc.setPandaSitting((Entity)panda, $e$3.equals(string));
-            panda.setRolling($e$6.equals(string));
-            panda.setOnBack($e$7.equals(string));
-            panda.setSneezing($e$8.equals(string));
-            return;
-        }
-        if (entity instanceof Camel && ($e$3.equals(string) || $e$2.equals(string))) {
-            lc.setCamelPose(entity, $e$3.equals(string) ? kb.SITTING : kb.STANDING);
-            return;
-        }
-        if (entity instanceof Sittable && $e$3.equals(string)) {
-            ((Sittable)entity).setSitting(true);
-            return;
-        }
-        iD iD2 = this.toVanillaPose(string);
-        if (iD2 != null) {
-            lc.setPose(entity, iD2);
-        }
-    }
+         if (var2 != null) {
+            this.applyPose(var1, var2);
+            this.lockMovement(var1, var2);
+            this.syncPlayerPose(var1, var2);
+         }
+      }
+   }
 
-    private void applyPlayerPose(Player player, String string) {
-        iD iD2;
-        SitTrait sitTrait = this.npc.n(SitTrait.class);
-        if ($e$3.equals(string)) {
-            sitTrait = this.npc.l(SitTrait.class);
-            if (!sitTrait.isSitting()) {
-                sitTrait.setSitting(player.getLocation());
-            }
-        } else if (sitTrait != null && sitTrait.isSitting()) {
-            sitTrait.setSitting(null);
-        }
-        if ((iD2 = this.toVanillaPose(string)) != null) {
-            lc.setPose((Entity)player, iD2);
-        }
-    }
-
-    private boolean equals(String string, String string2) {
-        return string == null ? string2 == null : string.equals(string2);
-    }
-
-    private String normalize(String string) {
-        if (string == null) {
-            return null;
-        }
-        String string2 = string.trim().toLowerCase(Locale.ROOT).replace('-', '_');
-        if (string2.isEmpty() || $e$9.equals(string2)) {
-            return null;
-        }
-        if ($e$a.equals(string2)) {
-            return $e$b;
-        }
-        return string2;
-    }
-
-    private void lockMovement(Entity entity, String string) {
-        double d2;
-        double d3;
-        LivingEntity livingEntity;
-        if (this.movementLockEntity != entity) {
-            this.releaseMovementLock();
-            this.movementLockEntity = entity;
-            this.movementAnchor = entity.getLocation().clone();
-            this.movementLockHadGravity = entity.hasGravity();
-            this.movementLockNavigatorPaused = this.npc.jn().iH();
-            if (entity instanceof LivingEntity) {
-                livingEntity = (LivingEntity)entity;
-                this.movementLockHadAi = livingEntity.hasAI();
-            }
-        }
-        this.npc.jn().q(true);
-        lc.setNoGravity(entity, true);
-        entity.setVelocity(new Vector());
-        if (entity instanceof LivingEntity) {
-            ((LivingEntity)entity).setAI(false);
-        }
-        if ($e$3.equals(string) || this.movementAnchor == null || this.movementAnchor.getWorld() != entity.getWorld()) {
-            return;
-        }
-        livingEntity = entity.getLocation();
-        double d4 = livingEntity.getX() - this.movementAnchor.getX();
-        if (d4 * d4 + (d3 = livingEntity.getY() - this.movementAnchor.getY()) * d3 + (d2 = livingEntity.getZ() - this.movementAnchor.getZ()) * d2 <= 1.0E-8) {
-            return;
-        }
-        Location location = this.movementAnchor.clone();
-        location.setYaw(livingEntity.getYaw());
-        location.setPitch(livingEntity.getPitch());
-        lc.setLocationDirectly(entity, location);
-    }
-
-    private void releaseMovementLock() {
-        Entity entity = this.movementLockEntity;
-        if (this.movementLockNavigatorPaused != null) {
-            this.npc.jn().q(this.movementLockNavigatorPaused);
-        }
-        if (entity != null && entity.isValid()) {
-            boolean bl2 = this.movementLockHadGravity == null || this.movementLockHadGravity != false;
-            Gravity gravity = this.npc.n(Gravity.class);
-            if (gravity != null) {
-                bl2 = gravity.hasGravity();
-            }
-            lc.setNoGravity(entity, !bl2);
-            if (entity instanceof LivingEntity && this.movementLockHadAi != null) {
-                ((LivingEntity)entity).setAI(this.movementLockHadAi.booleanValue());
-            }
-            entity.setVelocity(new Vector());
-            if (this.movementAnchor != null && this.movementAnchor.getWorld() == entity.getWorld()) {
-                Location location = entity.getLocation();
-                Location location2 = this.movementAnchor.clone();
-                location2.setYaw(location.getYaw());
-                location2.setPitch(location.getPitch());
-                lc.setLocationDirectly(entity, location2);
-            }
-        }
-        this.movementAnchor = null;
-        this.movementLockEntity = null;
-        this.movementLockHadAi = null;
-        this.movementLockHadGravity = null;
-        this.movementLockNavigatorPaused = null;
-    }
-
-    private void resetPose(Entity entity) {
-        Object object;
-        boolean bl2;
-        if (entity == null) {
-            return;
-        }
-        boolean bl3 = bl2 = entity instanceof Player && $e$1.equals(this.getPoseName());
-        if (entity instanceof Player && (object = this.npc.n(SitTrait.class)) != null && ((SitTrait)object).isSitting()) {
-            ((SitTrait)object).setSitting(null);
-        }
-        if (entity instanceof Cat) {
+   private void applyPose(Entity var1, String var2) {
+      if (var1 instanceof Player) {
+         this.applyPlayerPose((Player)var1, var2);
+      } else if (var1 instanceof Cat var7) {
+         boolean var4 = $e$4.equals(var2);
+         if (var4) {
+            this.silencePoseSounds(var7);
+         } else {
             this.restorePoseSounds();
-            ((Cat)entity).setSitting(false);
-            lc.setLyingDown(entity, false);
-        } else if (entity instanceof Fox) {
-            object = (Fox)entity;
-            object.setSitting(false);
-            object.setSleeping(false);
-            object.setCrouching(false);
-        } else if (entity instanceof Panda) {
-            object = (Panda)entity;
-            lc.setPandaSitting((Entity)object, false);
-            object.setRolling(false);
-            object.setOnBack(false);
-            object.setSneezing(false);
-        } else if (entity instanceof Camel) {
-            lc.setCamelPose(entity, kb.STANDING);
-        } else if (entity instanceof Sittable) {
-            ((Sittable)entity).setSitting(false);
-        }
-        this.releaseMovementLock();
-        lc.setPose(entity, iD.STANDING);
-        if (entity instanceof Player) {
-            for (Player player : new HashSet<Player>(lc.r(entity))) {
-                lc.sendEntityPose(entity, iD.STANDING, player);
-                if (!bl2) continue;
-                lc.refreshEntityForPlayer(entity, player);
+         }
+
+         var7.setSitting($e$3.equals(var2));
+         lc.setLyingDown(var7, var4);
+      } else if (var1 instanceof Fox var6) {
+         var6.setSitting($e$3.equals(var2));
+         var6.setSleeping($e$4.equals(var2));
+         var6.setCrouching($e$5.equals(var2));
+      } else if (var1 instanceof Panda var5) {
+         lc.setPandaSitting(var5, $e$3.equals(var2));
+         var5.setRolling($e$6.equals(var2));
+         var5.setOnBack($e$7.equals(var2));
+         var5.setSneezing($e$8.equals(var2));
+      } else if (!(var1 instanceof Camel) || !$e$3.equals(var2) && !$e$2.equals(var2)) {
+         if (var1 instanceof Sittable && $e$3.equals(var2)) {
+            ((Sittable)var1).setSitting(true);
+         } else {
+            iD var3 = this.toVanillaPose(var2);
+            if (var3 != null) {
+               lc.setPose(var1, var3);
             }
-        }
-        this.syncedViewers.clear();
-    }
+         }
+      } else {
+         lc.setCamelPose(var1, $e$3.equals(var2) ? kb.SITTING : kb.STANDING);
+      }
+   }
 
-    private void restorePoseSounds() {
-        Cat cat = this.poseSoundCat;
-        Boolean bl2 = this.poseSoundCatWasSilent;
-        this.poseSoundCat = null;
-        this.poseSoundCatWasSilent = null;
-        if (cat != null && cat.isValid() && bl2 != null) {
-            cat.setSilent(bl2.booleanValue());
-        }
-    }
+   private void applyPlayerPose(Player var1, String var2) {
+      SitTrait var3 = this.npc.n(SitTrait.class);
+      if ($e$3.equals(var2)) {
+         var3 = this.npc.l(SitTrait.class);
+         if (!var3.isSitting()) {
+            var3.setSitting(var1.getLocation());
+         }
+      } else if (var3 != null && var3.isSitting()) {
+         var3.setSitting(null);
+      }
 
-    private void silencePoseSounds(Cat cat) {
-        if (this.poseSoundCat != cat) {
+      iD var4 = this.toVanillaPose(var2);
+      if (var4 != null) {
+         lc.setPose(var1, var4);
+      }
+   }
+
+   private boolean equals(String var1, String var2) {
+      return var1 == null ? var2 == null : var1.equals(var2);
+   }
+
+   private String normalize(String var1) {
+      if (var1 == null) {
+         return null;
+      } else {
+         String var2 = var1.trim().toLowerCase(Locale.ROOT).replace('-', '_');
+         if (var2.isEmpty() || $e$9.equals(var2)) {
+            return null;
+         } else {
+            return $e$a.equals(var2) ? $e$b : var2;
+         }
+      }
+   }
+
+   private void lockMovement(Entity var1, String var2) {
+      if (this.movementLockEntity != var1) {
+         this.releaseMovementLock();
+         this.movementLockEntity = var1;
+         this.movementAnchor = var1.getLocation().clone();
+         this.movementLockHadGravity = var1.hasGravity();
+         this.movementLockNavigatorPaused = this.npc.jn().iH();
+         if (var1 instanceof LivingEntity var3) {
+            this.movementLockHadAi = var3.hasAI();
+         }
+      }
+
+      this.npc.jn().q(true);
+      lc.setNoGravity(var1, true);
+      var1.setVelocity(new Vector());
+      if (var1 instanceof LivingEntity) {
+         ((LivingEntity)var1).setAI(false);
+      }
+
+      if (!$e$3.equals(var2) && this.movementAnchor != null && this.movementAnchor.getWorld() == var1.getWorld()) {
+         Location var11 = var1.getLocation();
+         double var4 = var11.getX() - this.movementAnchor.getX();
+         double var6 = var11.getY() - this.movementAnchor.getY();
+         double var8 = var11.getZ() - this.movementAnchor.getZ();
+         if (!(var4 * var4 + var6 * var6 + var8 * var8 <= 1.0E-8)) {
+            Location var10 = this.movementAnchor.clone();
+            var10.setYaw(var11.getYaw());
+            var10.setPitch(var11.getPitch());
+            lc.setLocationDirectly(var1, var10);
+         }
+      }
+   }
+
+   private void releaseMovementLock() {
+      Entity var1 = this.movementLockEntity;
+      if (this.movementLockNavigatorPaused != null) {
+         this.npc.jn().q(this.movementLockNavigatorPaused);
+      }
+
+      if (var1 != null && var1.isValid()) {
+         boolean var2 = this.movementLockHadGravity == null || this.movementLockHadGravity;
+         Gravity var3 = this.npc.n(Gravity.class);
+         if (var3 != null) {
+            var2 = var3.hasGravity();
+         }
+
+         lc.setNoGravity(var1, !var2);
+         if (var1 instanceof LivingEntity && this.movementLockHadAi != null) {
+            ((LivingEntity)var1).setAI(this.movementLockHadAi);
+         }
+
+         var1.setVelocity(new Vector());
+         if (this.movementAnchor != null && this.movementAnchor.getWorld() == var1.getWorld()) {
+            Location var4 = var1.getLocation();
+            Location var5 = this.movementAnchor.clone();
+            var5.setYaw(var4.getYaw());
+            var5.setPitch(var4.getPitch());
+            lc.setLocationDirectly(var1, var5);
+         }
+      }
+
+      this.movementAnchor = null;
+      this.movementLockEntity = null;
+      this.movementLockHadAi = null;
+      this.movementLockHadGravity = null;
+      this.movementLockNavigatorPaused = null;
+   }
+
+   private void resetPose(Entity var1) {
+      if (var1 != null) {
+         boolean var2 = var1 instanceof Player && $e$1.equals(this.getPoseName());
+         if (var1 instanceof Player) {
+            SitTrait var3 = this.npc.n(SitTrait.class);
+            if (var3 != null && var3.isSitting()) {
+               var3.setSitting(null);
+            }
+         }
+
+         if (var1 instanceof Cat) {
             this.restorePoseSounds();
-            this.poseSoundCat = cat;
-            this.poseSoundCatWasSilent = cat.isSilent();
-        }
-        if (!cat.isSilent()) {
-            cat.setSilent(true);
-        }
-    }
+            ((Cat)var1).setSitting(false);
+            lc.setLyingDown(var1, false);
+         } else if (var1 instanceof Fox var5) {
+            var5.setSitting(false);
+            var5.setSleeping(false);
+            var5.setCrouching(false);
+         } else if (var1 instanceof Panda var6) {
+            lc.setPandaSitting(var6, false);
+            var6.setRolling(false);
+            var6.setOnBack(false);
+            var6.setSneezing(false);
+         } else if (var1 instanceof Camel) {
+            lc.setCamelPose(var1, kb.STANDING);
+         } else if (var1 instanceof Sittable) {
+            ((Sittable)var1).setSitting(false);
+         }
 
-    private void syncPlayerPose(Entity entity, String string) {
-        if (!(entity instanceof Player)) {
-            this.syncedViewers.clear();
-            return;
-        }
-        iD iD2 = this.toVanillaPose(string);
-        if (iD2 == null) {
-            return;
-        }
-        HashSet<UUID> hashSet = new HashSet<UUID>();
-        for (Player player : lc.r(entity)) {
-            UUID uUID = player.getUniqueId();
-            hashSet.add(uUID);
-            if (!this.syncedViewers.add(uUID)) continue;
-            lc.sendEntityPose(entity, iD2, player);
-        }
-        this.syncedViewers.retainAll(hashSet);
-    }
+         this.releaseMovementLock();
+         lc.setPose(var1, iD.STANDING);
+         if (var1 instanceof Player) {
+            for (Player var4 : new HashSet<>(lc.r(var1))) {
+               lc.sendEntityPose(var1, iD.STANDING, var4);
+               if (var2) {
+                  lc.refreshEntityForPlayer(var1, var4);
+               }
+            }
+         }
 
-    private iD toVanillaPose(String string) {
-        if (string == null || $e$6.equals(string) || $e$7.equals(string) || $e$8.equals(string)) {
+         this.syncedViewers.clear();
+      }
+   }
+
+   private void restorePoseSounds() {
+      Cat var1 = this.poseSoundCat;
+      Boolean var2 = this.poseSoundCatWasSilent;
+      this.poseSoundCat = null;
+      this.poseSoundCatWasSilent = null;
+      if (var1 != null && var1.isValid() && var2 != null) {
+         var1.setSilent(var2);
+      }
+   }
+
+   private void silencePoseSounds(Cat var1) {
+      if (this.poseSoundCat != var1) {
+         this.restorePoseSounds();
+         this.poseSoundCat = var1;
+         this.poseSoundCatWasSilent = var1.isSilent();
+      }
+
+      if (!var1.isSilent()) {
+         var1.setSilent(true);
+      }
+   }
+
+   private void syncPlayerPose(Entity var1, String var2) {
+      if (!(var1 instanceof Player)) {
+         this.syncedViewers.clear();
+      } else {
+         iD var3 = this.toVanillaPose(var2);
+         if (var3 != null) {
+            HashSet var4 = new HashSet();
+
+            for (Player var6 : lc.r(var1)) {
+               UUID var7 = var6.getUniqueId();
+               var4.add(var7);
+               if (this.syncedViewers.add(var7)) {
+                  lc.sendEntityPose(var1, var3, var6);
+               }
+            }
+
+            this.syncedViewers.retainAll(var4);
+         }
+      }
+   }
+
+   private iD toVanillaPose(String var1) {
+      if (var1 != null && !$e$6.equals(var1) && !$e$7.equals(var1) && !$e$8.equals(var1)) {
+         try {
+            return iD.valueOf(var1.toUpperCase(Locale.ROOT));
+         } catch (IllegalArgumentException var3) {
             return null;
-        }
-        try {
-            return iD.valueOf(string.toUpperCase(Locale.ROOT));
-        }
-        catch (IllegalArgumentException illegalArgumentException) {
-            return null;
-        }
-    }
-
-    static {
-        $e$0 = nL.h("OgxepWMzzdU14A==", 786527276);
-        $e$1 = nL.h("szgiAqI=", -1266121452);
-        $e$2 = nL.h("RqvSxfgPGew=", 2122414616);
-        $e$3 = nL.h("V/k4Hm0G5Q==", 969844332);
-        $e$4 = nL.h("fDNO81Vf6mU=", 1744173801);
-        $e$5 = nL.h("ZbwZa+v5knVz", 65618183);
-        $e$6 = nL.h("FUhmE2kAew==", 2122168596);
-        $e$7 = nL.h("Xj/nkCOwhw==", 1373852063);
-        $e$8 = nL.h("Ij32b99H4Do=", 2114204046);
-        $e$9 = nL.h("MNFJ+MFxDg==", 797634348);
-        $e$a = nL.h("zm4RQ7oQ", -1578509625);
-        $e$b = nL.h("MDtY6iXodnQCFOk=", 1145607249);
-    }
+         }
+      } else {
+         return null;
+      }
+   }
 }
-

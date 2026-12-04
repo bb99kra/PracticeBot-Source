@@ -1,23 +1,19 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
 
 public interface v1<T> {
-    public void n(T var1);
+   void n(T var1);
 
-    public void T();
+   void T();
 
-    public void Z();
+   void Z();
 
-    public T V();
+   T V();
 
-    public T aA();
+   T aA();
 
-    public int size();
+   int size();
 
-    public boolean isEmpty();
+   boolean isEmpty();
 
-    public void clear();
+   void clear();
 }
-

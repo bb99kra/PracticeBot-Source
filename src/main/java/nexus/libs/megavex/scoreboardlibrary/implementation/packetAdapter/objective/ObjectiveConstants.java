@@ -1,10 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.ChatColor
- *  org.jetbrains.annotations.NotNull
- */
 package nexus.libs.megavex.scoreboardlibrary.implementation.packetAdapter.objective;
 
 import nexus.libs.kyori.adventure.text.format.NamedTextColor;
@@ -19,44 +12,43 @@ import org.bukkit.ChatColor;
 import org.jetbrains.annotations.NotNull;
 
 public final class ObjectiveConstants {
-    public static final int MODE_CREATE = 0;
-    public static final int MODE_REMOVE = 1;
-    public static final int MODE_UPDATE = 2;
-    public static final int LEGACY_VALUE_CHAR_LIMIT = 32;
+   public static final int MODE_CREATE = 0;
+   public static final int MODE_REMOVE = 1;
+   public static final int MODE_UPDATE = 2;
+   public static final int LEGACY_VALUE_CHAR_LIMIT = 32;
 
-    private ObjectiveConstants() {
-    }
+   private ObjectiveConstants() {
+   }
 
-    public static int mode(@NotNull PropertiesPacketType propertiesPacketType) {
-        switch (propertiesPacketType) {
-            case CREATE: {
-                return 0;
-            }
-            case UPDATE: {
-                return 2;
-            }
-        }
-        throw new IllegalStateException();
-    }
-
-    public static int displaySlotIndex(@NotNull ObjectiveDisplaySlot objectiveDisplaySlot) {
-        return ObjectiveConstants.displaySlotIndex(objectiveDisplaySlot, true);
-    }
-
-    public static int displaySlotIndex(@NotNull ObjectiveDisplaySlot objectiveDisplaySlot, boolean bl2) {
-        if (objectiveDisplaySlot instanceof ObjectiveDisplaySlot$PlayerList) {
+   public static int mode(@NotNull PropertiesPacketType var0) {
+      switch (var0) {
+         case CREATE:
             return 0;
-        }
-        if (objectiveDisplaySlot instanceof ObjectiveDisplaySlot$Sidebar || !bl2 && objectiveDisplaySlot instanceof ObjectiveDisplaySlot$TeamSidebar) {
-            return 1;
-        }
-        if (objectiveDisplaySlot instanceof ObjectiveDisplaySlot$BelowName) {
+         case UPDATE:
             return 2;
-        }
-        NamedTextColor namedTextColor = ((ObjectiveDisplaySlot$TeamSidebar)objectiveDisplaySlot).teamColor();
-        char c2 = LegacyFormatUtil.getChar(namedTextColor);
-        ChatColor chatColor = ChatColor.getByChar((char)c2);
-        return 3 + chatColor.ordinal();
-    }
-}
+         default:
+            throw new IllegalStateException();
+      }
+   }
 
+   public static int displaySlotIndex(@NotNull ObjectiveDisplaySlot var0) {
+      return displaySlotIndex(var0, true);
+   }
+
+   public static int displaySlotIndex(@NotNull ObjectiveDisplaySlot var0, boolean var1) {
+      if (var0 instanceof ObjectiveDisplaySlot$PlayerList) {
+         return 0;
+      } else if (!(var0 instanceof ObjectiveDisplaySlot$Sidebar) && (var1 || !(var0 instanceof ObjectiveDisplaySlot$TeamSidebar))) {
+         if (var0 instanceof ObjectiveDisplaySlot$BelowName) {
+            return 2;
+         } else {
+            NamedTextColor var2 = ((ObjectiveDisplaySlot$TeamSidebar)var0).teamColor();
+            char var3 = LegacyFormatUtil.getChar(var2);
+            ChatColor var4 = ChatColor.getByChar(var3);
+            return 3 + var4.ordinal();
+         }
+      } else {
+         return 1;
+      }
+   }
+}

@@ -1,13 +1,9 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
 
 public interface c {
-    public int size();
+   int size();
 
-    public int w();
+   int w();
 
-    public Object aa();
+   Object aa();
 }
-

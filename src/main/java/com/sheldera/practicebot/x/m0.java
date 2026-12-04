@@ -1,161 +1,159 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
 
-import com.sheldera.practicebot.x.N;
-import com.sheldera.practicebot.x.aq;
-import com.sheldera.practicebot.x.k0;
-import com.sheldera.practicebot.x.k1;
-import com.sheldera.practicebot.x.m1;
+public class m0 extends N {
+   public static final long[] cz = new long[0];
+   static final int cA = 6;
+   static final int cB = 64;
+   private static final int cC = 63;
+   private static final long cD = -1L;
+   private static final long cE = Long.MIN_VALUE;
+   private static final int cF = 8;
+   static int cu = 0;
+   static int cv = 0;
+   static int cw = 0;
+   static int cx = 0;
+   static int cG = 0;
+   public static final m1 cH = new m1(aq.k0, aq.k1);
 
-public class m0
-extends N {
-    public static final long[] cz = new long[0];
-    static final int cA = 6;
-    static final int cB = 64;
-    private static final int cC = 63;
-    private static final long cD = -1L;
-    private static final long cE = Long.MIN_VALUE;
-    private static final int cF = 8;
-    static int cu = 0;
-    static int cv = 0;
-    static int cw = 0;
-    static int cx = 0;
-    static int cG = 0;
-    public static final m1 cH = new m1(aq.k0, aq.k1);
+   public static int s(int var0) {
+      int var1 = var0 + aq.i1 >>> 6;
+      int var2 = aq.i0;
+      return var1 / var2 * var2;
+   }
 
-    public static int s(int n2) {
-        int n3 = n2 + aq.i1 >>> 6;
-        int n4 = aq.i0;
-        n3 = n3 / n4 * n4;
-        return n3;
-    }
+   public static long[] f(long[] var0, int var1) {
+      long[] var2 = cH.w(s(var1));
+      if (var1 > 0) {
+         System.arraycopy(var0, 0, var2, 0, var0.length);
+      }
 
-    public static long[] f(long[] lArray, int n2) {
-        long[] lArray2 = cH.w(m0.s(n2));
-        if (n2 > 0) {
-            System.arraycopy(lArray, 0, lArray2, 0, lArray.length);
-        }
-        cH.o(lArray);
-        ++cv;
-        return lArray2;
-    }
+      cH.o(var0);
+      cv++;
+      return var2;
+   }
 
-    public static long[] v(int n2) {
-        long[] lArray = cH.w(m0.s(n2));
-        ++cu;
-        return lArray;
-    }
+   public static long[] v(int var0) {
+      long[] var1 = cH.w(s(var0));
+      cu++;
+      return var1;
+   }
 
-    public static long[] o(long[] lArray, long[] lArray2) {
-        cH.o(lArray);
-        return lArray2;
-    }
+   public static long[] o(long[] var0, long[] var1) {
+      cH.o(var0);
+      return var1;
+   }
 
-    public static long[] m(long[] lArray) {
-        long[] lArray2 = cH.w(lArray.length);
-        System.arraycopy(lArray, 0, lArray2, 0, lArray.length);
-        ++cu;
-        return lArray2;
-    }
+   public static long[] m(long[] var0) {
+      long[] var1 = cH.w(var0.length);
+      System.arraycopy(var0, 0, var1, 0, var0.length);
+      cu++;
+      return var1;
+   }
 
-    public static long[] g(long[] lArray, int n2) {
-        if (m0.h(lArray, n2)) {
-            return lArray;
-        }
-        return m0.f(lArray, n2);
-    }
+   public static long[] g(long[] var0, int var1) {
+      return h(var0, var1) ? var0 : f(var0, var1);
+   }
 
-    public static boolean h(long[] lArray, int n2) {
-        return lArray.length * 64 >= n2;
-    }
+   public static boolean h(long[] var0, int var1) {
+      return var0.length * 64 >= var1;
+   }
 
-    public static long[] i(long[] lArray, int n2) {
-        int n3 = m0.s(n2);
-        if (lArray.length == n3) {
-            return lArray;
-        }
-        if (n3 == 0) {
-            return cz;
-        }
-        long[] lArray2 = cH.w(n3);
-        System.arraycopy(lArray, 0, lArray2, 0, n3);
-        cH.o(lArray);
-        ++cw;
-        return lArray2;
-    }
+   public static long[] i(long[] var0, int var1) {
+      int var2 = s(var1);
+      if (var0.length == var2) {
+         return var0;
+      } else if (var2 == 0) {
+         return cz;
+      } else {
+         long[] var3 = cH.w(var2);
+         System.arraycopy(var0, 0, var3, 0, var2);
+         cH.o(var0);
+         cw++;
+         return var3;
+      }
+   }
 
-    public static int n(long[] lArray) {
-        return lArray.length * 8;
-    }
+   public static int n(long[] var0) {
+      return var0.length * 8;
+   }
 
-    public static int u(int n2) {
-        return n2 * 8;
-    }
+   public static int u(int var0) {
+      return var0 * 8;
+   }
 
-    public static String i(long l2) {
-        return m0.b(l2, 64);
-    }
+   public static String i(long var0) {
+      return b(var0, 64);
+   }
 
-    public static String b(long l2, int n2) {
-        StringBuilder stringBuilder = new StringBuilder();
-        for (int i2 = 0; i2 < n2; ++i2) {
-            long l3 = 1L << (int)((long)(n2 - i2 - 1));
-            if ((l2 & l3) != 0L) {
-                stringBuilder.append("1");
-            } else {
-                stringBuilder.append("0");
-            }
-            if ((i2 + 1) % 8 == 0 && i2 + 1 < n2) {
-                stringBuilder.append('.');
-            }
-            l3 >>>= 1;
-        }
-        return stringBuilder.toString();
-    }
+   public static String b(long var0, int var2) {
+      StringBuilder var3 = new StringBuilder();
 
-    public static String e(long[] lArray, int n2) {
-        StringBuilder stringBuilder = new StringBuilder();
-        for (long l2 : lArray) {
-            stringBuilder.append(m0.b(l2, n2));
-            stringBuilder.append(", ");
-        }
-        return stringBuilder.toString();
-    }
+      for (int var4 = 0; var4 < var2; var4++) {
+         long var5 = 1L << (int)(var2 - var4 - 1);
+         if ((var0 & var5) != 0L) {
+            var3.append("1");
+         } else {
+            var3.append("0");
+         }
 
-    public static String f(int[] nArray, int n2) {
-        StringBuilder stringBuilder = new StringBuilder();
-        int[] nArray2 = nArray;
-        int n3 = nArray2.length;
-        for (int i2 = 0; i2 < n3; ++i2) {
-            long l2 = nArray2[i2];
-            stringBuilder.append(m0.b(l2, n2));
-            stringBuilder.append(", ");
-        }
-        return stringBuilder.toString();
-    }
+         if ((var4 + 1) % 8 == 0 && var4 + 1 < var2) {
+            var3.append('.');
+         }
 
-    public static String l(long[] lArray) {
-        StringBuilder stringBuilder = new StringBuilder();
-        for (long l2 : lArray) {
-            stringBuilder.append(m0.b(l2, 64));
-            stringBuilder.append(", ");
-        }
-        return stringBuilder.toString();
-    }
+         var5 >>>= 1;
+      }
 
-    public static String h(double[] dArray) {
-        StringBuilder stringBuilder = new StringBuilder();
-        for (double d2 : dArray) {
-            stringBuilder.append(m0.b(k0.e(d2), 64));
-            stringBuilder.append(", ");
-        }
-        return stringBuilder.toString();
-    }
+      return var3.toString();
+   }
 
-    public static String F() {
-        return "Array create: " + k1.cu + "  exp:" + k1.cv + "  trm:" + k1.cw + "  oldRS:" + k1.cx + " / " + k1.cG;
-    }
+   public static String e(long[] var0, int var1) {
+      StringBuilder var2 = new StringBuilder();
+
+      for (long var6 : var0) {
+         var2.append(b(var6, var1));
+         var2.append(", ");
+      }
+
+      return var2.toString();
+   }
+
+   public static String f(int[] var0, int var1) {
+      StringBuilder var2 = new StringBuilder();
+      int[] var3 = var0;
+      int var4 = var0.length;
+
+      for (int var5 = 0; var5 < var4; var5++) {
+         long var6 = var3[var5];
+         var2.append(b(var6, var1));
+         var2.append(", ");
+      }
+
+      return var2.toString();
+   }
+
+   public static String l(long[] var0) {
+      StringBuilder var1 = new StringBuilder();
+
+      for (long var5 : var0) {
+         var1.append(b(var5, 64));
+         var1.append(", ");
+      }
+
+      return var1.toString();
+   }
+
+   public static String h(double[] var0) {
+      StringBuilder var1 = new StringBuilder();
+
+      for (double var5 : var0) {
+         var1.append(b(k0.e(var5), 64));
+         var1.append(", ");
+      }
+
+      return var1.toString();
+   }
+
+   public static String F() {
+      return "Array create: " + k1.cu + "  exp:" + k1.cv + "  trm:" + k1.cw + "  oldRS:" + k1.cx + " / " + k1.cG;
+   }
 }
-

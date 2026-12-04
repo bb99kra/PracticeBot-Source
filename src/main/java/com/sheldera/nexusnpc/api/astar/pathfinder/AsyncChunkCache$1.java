@@ -1,50 +1,34 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.Material
- *  org.bukkit.World
- *  org.bukkit.block.data.BlockData
- */
 package com.sheldera.nexusnpc.api.astar.pathfinder;
 
-import com.sheldera.nexusnpc.api.astar.pathfinder.AsyncChunkCache;
-import com.sheldera.nexusnpc.api.astar.pathfinder.AsyncChunkCache$SnapshotProvider;
-import com.sheldera.nexusnpc.api.astar.pathfinder.BlockSource;
 import com.sheldera.nexusnpc.api.util.BoundingBox;
 import com.sheldera.nexusnpc.api.util.SpigotUtil;
 import org.bukkit.Material;
 import org.bukkit.World;
 import org.bukkit.block.data.BlockData;
 
-class AsyncChunkCache$1
-extends BlockSource {
-    final /* synthetic */ AsyncChunkCache$SnapshotProvider atO;
-    final /* synthetic */ World atP;
+class AsyncChunkCache$1 extends BlockSource {
+   AsyncChunkCache$1(AsyncChunkCache var1, AsyncChunkCache$SnapshotProvider var2, World var3) {
+      this.atO = var2;
+      this.atP = var3;
+   }
 
-    AsyncChunkCache$1(AsyncChunkCache asyncChunkCache, AsyncChunkCache$SnapshotProvider snapshotProvider, World world) {
-        this.atO = snapshotProvider;
-        this.atP = world;
-    }
+   @Override
+   public BlockData o(int var1, int var2, int var3) {
+      return this.atO.t(var1 >> 4, var3 >> 4).getBlockData(var1 & 15, var2, var3 & 15);
+   }
 
-    @Override
-    public BlockData o(int n2, int n3, int n4) {
-        return this.atO.t(n2 >> 4, n4 >> 4).getBlockData(n2 & 0xF, n3, n4 & 0xF);
-    }
+   @Override
+   public BoundingBox p(int var1, int var2, int var3) {
+      return null;
+   }
 
-    @Override
-    public BoundingBox p(int n2, int n3, int n4) {
-        return null;
-    }
+   @Override
+   public Material q(int var1, int var2, int var3) {
+      return this.atO.t(var1 >> 4, var3 >> 4).getBlockType(var1 & 15, var2, var3 & 15);
+   }
 
-    @Override
-    public Material q(int n2, int n3, int n4) {
-        return this.atO.t(n2 >> 4, n4 >> 4).getBlockType(n2 & 0xF, n3, n4 & 0xF);
-    }
-
-    @Override
-    public boolean B(int n2) {
-        return SpigotUtil.a(n2, this.atP);
-    }
+   @Override
+   public boolean B(int var1) {
+      return SpigotUtil.a(var1, this.atP);
+   }
 }
-

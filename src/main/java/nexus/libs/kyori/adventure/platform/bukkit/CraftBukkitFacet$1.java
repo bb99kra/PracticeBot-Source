@@ -1,8 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package nexus.libs.kyori.adventure.platform.bukkit;
 
+// $VF: synthetic class
 class CraftBukkitFacet$1 {
 }
-

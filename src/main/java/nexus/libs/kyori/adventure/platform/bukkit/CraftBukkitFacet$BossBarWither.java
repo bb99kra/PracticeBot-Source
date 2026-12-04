@@ -1,58 +1,40 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.Location
- *  org.bukkit.entity.Player
- *  org.bukkit.entity.Wither
- *  org.jetbrains.annotations.NotNull
- */
 package nexus.libs.kyori.adventure.platform.bukkit;
 
 import java.util.Collection;
 import nexus.libs.kyori.adventure.bossbar.BossBar;
-import nexus.libs.kyori.adventure.platform.bukkit.CraftBukkitFacet$1;
-import nexus.libs.kyori.adventure.platform.bukkit.CraftBukkitFacet$FakeEntity;
 import nexus.libs.kyori.adventure.platform.facet.Facet$BossBarEntity;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.Wither;
 import org.jetbrains.annotations.NotNull;
 
-final class CraftBukkitFacet$BossBarWither
-extends CraftBukkitFacet$FakeEntity<Wither>
-implements Facet$BossBarEntity<Player, Location> {
-    private volatile boolean initialized = false;
+final class CraftBukkitFacet$BossBarWither extends CraftBukkitFacet$FakeEntity<Wither> implements Facet$BossBarEntity<Player, Location> {
+   private volatile boolean initialized = false;
 
-    private CraftBukkitFacet$BossBarWither(@NotNull Collection<Player> collection) {
-        super(Wither.class, collection.iterator().next().getWorld().getSpawnLocation());
-        this.invisible(true);
-        this.metadata(20, 890);
-    }
+   private CraftBukkitFacet$BossBarWither(@NotNull Collection<Player> var1) {
+      super(Wither.class, ((Player)var1.iterator().next()).getWorld().getSpawnLocation());
+      this.invisible(true);
+      this.metadata(20, 890);
+   }
 
-    @Override
-    public void bossBarInitialized(BossBar bossBar) {
-        Facet$BossBarEntity.super.bossBarInitialized(bossBar);
-        this.initialized = true;
-    }
+   @Override
+   public void bossBarInitialized(BossBar var1) {
+      Facet$BossBarEntity.super.bossBarInitialized(var1);
+      this.initialized = true;
+   }
 
-    @Override
-    @NotNull
-    public Location createPosition(@NotNull Player player) {
-        Location location = super.createPosition(player);
-        location.setPitch(location.getPitch() - 30.0f);
-        location.setYaw(location.getYaw() + 0.0f);
-        location.add(location.getDirection().multiply(40));
-        return location;
-    }
+   @NotNull
+   @Override
+   public Location createPosition(@NotNull Player var1) {
+      Location var2 = super.createPosition(var1);
+      var2.setPitch(var2.getPitch() - 30.0F);
+      var2.setYaw(var2.getYaw() + 0.0F);
+      var2.add(var2.getDirection().multiply(40));
+      return var2;
+   }
 
-    @Override
-    public boolean isEmpty() {
-        return !this.initialized || this.viewers.isEmpty();
-    }
-
-    /* synthetic */ CraftBukkitFacet$BossBarWither(Collection collection, CraftBukkitFacet$1 craftBukkitFacet$1) {
-        this(collection);
-    }
+   @Override
+   public boolean isEmpty() {
+      return !this.initialized || this.viewers.isEmpty();
+   }
 }
-

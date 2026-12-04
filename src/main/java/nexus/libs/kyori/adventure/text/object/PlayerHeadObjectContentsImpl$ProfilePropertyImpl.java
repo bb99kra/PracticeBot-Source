@@ -1,66 +1,59 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.NotNull
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.kyori.adventure.text.object;
 
 import java.util.Objects;
 import nexus.libs.kyori.adventure.internal.Internals;
-import nexus.libs.kyori.adventure.text.object.PlayerHeadObjectContents$ProfileProperty;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-final class PlayerHeadObjectContentsImpl$ProfilePropertyImpl
-implements PlayerHeadObjectContents$ProfileProperty {
-    private final String name;
-    private final String value;
-    @Nullable
-    private final String signature;
+final class PlayerHeadObjectContentsImpl$ProfilePropertyImpl implements PlayerHeadObjectContents$ProfileProperty {
+   private final String name;
+   private final String value;
+   @Nullable
+   private final String signature;
 
-    PlayerHeadObjectContentsImpl$ProfilePropertyImpl(@NotNull String string, @NotNull String string2, @Nullable String string3) {
-        this.name = string;
-        this.value = string2;
-        this.signature = string3;
-    }
+   PlayerHeadObjectContentsImpl$ProfilePropertyImpl(@NotNull String var1, @NotNull String var2, @Nullable String var3) {
+      this.name = var1;
+      this.value = var2;
+      this.signature = var3;
+   }
 
-    @Override
-    @NotNull
-    public String name() {
-        return this.name;
-    }
+   @NotNull
+   @Override
+   public String name() {
+      return this.name;
+   }
 
-    @Override
-    @NotNull
-    public String value() {
-        return this.value;
-    }
+   @NotNull
+   @Override
+   public String value() {
+      return this.value;
+   }
 
-    @Override
-    @Nullable
-    public String signature() {
-        return this.signature;
-    }
+   @Nullable
+   @Override
+   public String signature() {
+      return this.signature;
+   }
 
-    public boolean equals(@Nullable Object object) {
-        if (this == object) {
-            return true;
-        }
-        if (!(object instanceof PlayerHeadObjectContentsImpl$ProfilePropertyImpl)) {
-            return false;
-        }
-        PlayerHeadObjectContentsImpl$ProfilePropertyImpl playerHeadObjectContentsImpl$ProfilePropertyImpl = (PlayerHeadObjectContentsImpl$ProfilePropertyImpl)object;
-        return Objects.equals(this.name, playerHeadObjectContentsImpl$ProfilePropertyImpl.name) && Objects.equals(this.value, playerHeadObjectContentsImpl$ProfilePropertyImpl.value) && Objects.equals(this.signature, playerHeadObjectContentsImpl$ProfilePropertyImpl.signature);
-    }
+   @Override
+   public boolean equals(@Nullable Object var1) {
+      if (this == var1) {
+         return true;
+      } else if (!(var1 instanceof PlayerHeadObjectContentsImpl$ProfilePropertyImpl)) {
+         return false;
+      } else {
+         PlayerHeadObjectContentsImpl$ProfilePropertyImpl var2 = (PlayerHeadObjectContentsImpl$ProfilePropertyImpl)var1;
+         return Objects.equals(this.name, var2.name) && Objects.equals(this.value, var2.value) && Objects.equals(this.signature, var2.signature);
+      }
+   }
 
-    public int hashCode() {
-        return Objects.hash(this.name, this.value, this.signature);
-    }
+   @Override
+   public int hashCode() {
+      return Objects.hash(this.name, this.value, this.signature);
+   }
 
-    public String toString() {
-        return Internals.toString(this);
-    }
+   @Override
+   public String toString() {
+      return Internals.toString(this);
+   }
 }
-

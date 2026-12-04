@@ -1,12 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.google.common.base.Preconditions
- *  org.bukkit.entity.Player
- *  org.jetbrains.annotations.NotNull
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.megavex.scoreboardlibrary.api.noop;
 
 import com.google.common.base.Preconditions;
@@ -19,8 +10,6 @@ import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.BiFunction;
 import java.util.function.Function;
-import nexus.libs.megavex.scoreboardlibrary.api.noop.NoopScoreboardTeam;
-import nexus.libs.megavex.scoreboardlibrary.api.noop.NoopTeamDisplay;
 import nexus.libs.megavex.scoreboardlibrary.api.team.ScoreboardTeam;
 import nexus.libs.megavex.scoreboardlibrary.api.team.TeamDisplay;
 import nexus.libs.megavex.scoreboardlibrary.api.team.TeamManager;
@@ -28,130 +17,131 @@ import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-class NoopTeamManager
-implements TeamManager {
-    private final Set<Player> players = new HashSet<Player>();
-    private final Map<String, NoopScoreboardTeam> teams = new HashMap<String, NoopScoreboardTeam>();
-    private boolean closed;
+class NoopTeamManager implements TeamManager {
+   private final Set<Player> players = new HashSet<>();
+   private final Map<String, NoopScoreboardTeam> teams = new HashMap<>();
+   private boolean closed;
 
-    NoopTeamManager() {
-    }
+   @Override
+   public void close() {
+      this.closed = true;
+   }
 
-    @Override
-    public void close() {
-        this.closed = true;
-    }
+   @Override
+   public boolean closed() {
+      return this.closed;
+   }
 
-    @Override
-    public boolean closed() {
-        return this.closed;
-    }
+   @NotNull
+   @Override
+   public Collection<Player> players() {
+      return this.closed ? Collections.emptySet() : Collections.unmodifiableSet(this.players);
+   }
 
-    @Override
-    @NotNull
-    public Collection<Player> players() {
-        return this.closed ? Collections.emptySet() : Collections.unmodifiableSet(this.players);
-    }
+   @Override
+   public boolean removePlayer(@NotNull Player var1) {
+      Preconditions.checkNotNull(var1);
+      this.checkClosed();
+      if (!this.players.remove(var1)) {
+         return false;
+      } else {
+         for (NoopScoreboardTeam var3 : this.teams.values()) {
+            var3.displayMap().remove(var1);
+         }
 
-    @Override
-    public boolean removePlayer(@NotNull Player player) {
-        Preconditions.checkNotNull((Object)player);
-        this.checkClosed();
-        if (!this.players.remove(player)) {
-            return false;
-        }
-        for (NoopScoreboardTeam noopScoreboardTeam : this.teams.values()) {
-            noopScoreboardTeam.displayMap().remove(player);
-        }
-        return true;
-    }
+         return true;
+      }
+   }
 
-    @Override
-    public CompletableFuture<Void> removePlayerFuture(@NotNull Player player) {
-        this.removePlayer(player);
-        return CompletableFuture.completedFuture(null);
-    }
+   @Override
+   public CompletableFuture<Void> removePlayerFuture(@NotNull Player var1) {
+      this.removePlayer(var1);
+      return CompletableFuture.completedFuture(null);
+   }
 
-    @Override
-    @NotNull
-    public Collection<ScoreboardTeam> teams() {
-        return this.closed ? Collections.emptySet() : Collections.unmodifiableCollection(this.teams.values());
-    }
+   @NotNull
+   @Override
+   public Collection<ScoreboardTeam> teams() {
+      return (Collection<ScoreboardTeam>)(this.closed ? Collections.emptySet() : Collections.unmodifiableCollection(this.teams.values()));
+   }
 
-    @Override
-    @Nullable
-    public ScoreboardTeam team(@NotNull String string) {
-        return this.teams.get(string.toLowerCase());
-    }
+   @Nullable
+   @Override
+   public ScoreboardTeam team(@NotNull String var1) {
+      return this.teams.get(var1.toLowerCase());
+   }
 
-    @Override
-    public boolean teamExists(@NotNull String string) {
-        return this.teams.containsKey(string.toLowerCase());
-    }
+   @Override
+   public boolean teamExists(@NotNull String var1) {
+      return this.teams.containsKey(var1.toLowerCase());
+   }
 
-    @Override
-    @NotNull
-    public ScoreboardTeam createIfAbsent(@NotNull String string, @Nullable BiFunction<Player, ScoreboardTeam, TeamDisplay> biFunction) {
-        Preconditions.checkNotNull((Object)string);
-        this.checkClosed();
-        string = string.toLowerCase();
-        NoopScoreboardTeam noopScoreboardTeam = this.teams.get(string);
-        if (noopScoreboardTeam != null) {
-            return noopScoreboardTeam;
-        }
-        noopScoreboardTeam = new NoopScoreboardTeam(this, string);
-        for (Player player : this.players) {
-            NoopTeamDisplay noopTeamDisplay = biFunction == null ? noopScoreboardTeam.defaultDisplay() : biFunction.apply(player, noopScoreboardTeam);
-            this.validateTeamDisplay(noopScoreboardTeam, noopTeamDisplay);
-            noopScoreboardTeam.displayMap().put(player, noopTeamDisplay);
-        }
-        this.teams.put(string, noopScoreboardTeam);
-        return noopScoreboardTeam;
-    }
+   @NotNull
+   @Override
+   public ScoreboardTeam createIfAbsent(@NotNull String var1, @Nullable BiFunction<Player, ScoreboardTeam, TeamDisplay> var2) {
+      Preconditions.checkNotNull(var1);
+      this.checkClosed();
+      var1 = var1.toLowerCase();
+      NoopScoreboardTeam var3 = this.teams.get(var1);
+      if (var3 != null) {
+         return var3;
+      } else {
+         var3 = new NoopScoreboardTeam(this, var1);
 
-    @Override
-    public boolean removeTeam(@NotNull String string) {
-        Preconditions.checkNotNull((Object)string);
-        this.checkClosed();
-        return this.teams.remove(string.toLowerCase()) != null;
-    }
+         for (Player var5 : this.players) {
+            Object var6 = var2 == null ? var3.defaultDisplay() : (TeamDisplay)var2.apply(var5, var3);
+            this.validateTeamDisplay(var3, (TeamDisplay)var6);
+            var3.displayMap().put(var5, (TeamDisplay)var6);
+         }
 
-    @Override
-    public void removeTeam(@NotNull ScoreboardTeam scoreboardTeam) {
-        Preconditions.checkNotNull((Object)scoreboardTeam);
-        Preconditions.checkArgument((scoreboardTeam.teamManager() == this ? 1 : 0) != 0);
-        this.checkClosed();
-        this.teams.remove(scoreboardTeam.name(), (NoopScoreboardTeam)scoreboardTeam);
-    }
+         this.teams.put(var1, var3);
+         return var3;
+      }
+   }
 
-    @Override
-    public boolean addPlayer(@NotNull Player player, @Nullable Function<ScoreboardTeam, TeamDisplay> function) {
-        Preconditions.checkNotNull((Object)player);
-        this.checkClosed();
-        if (!this.players.add(player)) {
-            return false;
-        }
-        for (NoopScoreboardTeam noopScoreboardTeam : this.teams.values()) {
-            NoopTeamDisplay noopTeamDisplay = function == null ? noopScoreboardTeam.defaultDisplay() : function.apply(noopScoreboardTeam);
-            this.validateTeamDisplay(noopScoreboardTeam, noopTeamDisplay);
-            noopScoreboardTeam.displayMap().put(player, noopTeamDisplay);
-        }
-        return true;
-    }
+   @Override
+   public boolean removeTeam(@NotNull String var1) {
+      Preconditions.checkNotNull(var1);
+      this.checkClosed();
+      return this.teams.remove(var1.toLowerCase()) != null;
+   }
 
-    private void validateTeamDisplay(@NotNull ScoreboardTeam scoreboardTeam, @Nullable TeamDisplay teamDisplay) {
-        if (teamDisplay == null || teamDisplay.team() != scoreboardTeam) {
-            throw new IllegalArgumentException("invalid TeamDisplay");
-        }
-        if (!(teamDisplay instanceof NoopTeamDisplay)) {
-            throw new IllegalArgumentException("must be TeamDisplayImpl");
-        }
-    }
+   @Override
+   public void removeTeam(@NotNull ScoreboardTeam var1) {
+      Preconditions.checkNotNull(var1);
+      Preconditions.checkArgument(var1.teamManager() == this);
+      this.checkClosed();
+      this.teams.remove(var1.name(), (NoopScoreboardTeam)var1);
+   }
 
-    private void checkClosed() {
-        if (this.closed) {
-            throw new IllegalStateException("NoopTeamManager is closed");
-        }
-    }
+   @Override
+   public boolean addPlayer(@NotNull Player var1, @Nullable Function<ScoreboardTeam, TeamDisplay> var2) {
+      Preconditions.checkNotNull(var1);
+      this.checkClosed();
+      if (!this.players.add(var1)) {
+         return false;
+      } else {
+         for (NoopScoreboardTeam var4 : this.teams.values()) {
+            Object var5 = var2 == null ? var4.defaultDisplay() : (TeamDisplay)var2.apply(var4);
+            this.validateTeamDisplay(var4, (TeamDisplay)var5);
+            var4.displayMap().put(var1, (TeamDisplay)var5);
+         }
+
+         return true;
+      }
+   }
+
+   private void validateTeamDisplay(@NotNull ScoreboardTeam var1, @Nullable TeamDisplay var2) {
+      if (var2 == null || var2.team() != var1) {
+         throw new IllegalArgumentException("invalid TeamDisplay");
+      } else if (!(var2 instanceof NoopTeamDisplay)) {
+         throw new IllegalArgumentException("must be TeamDisplayImpl");
+      }
+   }
+
+   private void checkClosed() {
+      if (this.closed) {
+         throw new IllegalStateException("NoopTeamManager is closed");
+      }
+   }
 }
-

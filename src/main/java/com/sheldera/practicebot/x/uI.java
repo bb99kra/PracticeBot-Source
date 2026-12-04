@@ -1,39 +1,35 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
 
 public final class uI {
-    private final String dqT;
-    private final String dqU;
+   private final String dqT;
+   private final String dqU;
 
-    public uI(String string, String string2) {
-        this.dqT = uI.normalize(string);
-        this.dqU = uI.normalize(string2);
-    }
+   public uI(String var1, String var2) {
+      this.dqT = normalize(var1);
+      this.dqU = normalize(var2);
+   }
 
-    public uI(uI uI2) {
-        this(uI2.dqT, uI2.dqU);
-    }
+   public uI(uI var1) {
+      this(var1.dqT, var1.dqU);
+   }
 
-    public static uI OU() {
-        return new uI("", "");
-    }
+   public static uI OU() {
+      return new uI("", "");
+   }
 
-    public String me() {
-        return this.dqT;
-    }
+   public String me() {
+      return this.dqT;
+   }
 
-    public String OV() {
-        return this.dqU;
-    }
+   public String OV() {
+      return this.dqU;
+   }
 
-    public boolean OW() {
-        return !this.dqT.isBlank() && !this.dqU.isBlank();
-    }
+   public boolean OW() {
+      return !this.dqT.isBlank() && !this.dqU.isBlank();
+   }
 
-    private static String normalize(String string) {
-        return string == null ? "" : string.trim().toLowerCase();
-    }
+   private static String normalize(String var0) {
+      return var0 == null ? "" : var0.trim().toLowerCase();
+   }
 }
-

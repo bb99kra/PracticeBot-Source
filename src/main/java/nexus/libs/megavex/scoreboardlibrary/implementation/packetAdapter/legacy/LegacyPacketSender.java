@@ -1,58 +1,49 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.entity.Player
- */
 package nexus.libs.megavex.scoreboardlibrary.implementation.packetAdapter.legacy;
 
 import java.lang.invoke.MethodHandle;
 import java.lang.invoke.MethodHandles;
+import java.lang.invoke.MethodHandles.Lookup;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import nexus.libs.megavex.scoreboardlibrary.implementation.packetAdapter.PacketSender;
-import nexus.libs.megavex.scoreboardlibrary.implementation.packetAdapter.legacy.LegacyMinecraftClasses;
 import nexus.libs.megavex.scoreboardlibrary.implementation.packetAdapter.util.reflect.MinecraftClasses;
 import nexus.libs.megavex.scoreboardlibrary.implementation.packetAdapter.util.reflect.ReflectUtil;
 import org.bukkit.entity.Player;
 
-public final class LegacyPacketSender
-implements PacketSender<Object> {
-    public static final LegacyPacketSender INSTANCE = new LegacyPacketSender();
-    private static final MethodHandle GET_HANDLE_METHOD;
-    private static final MethodHandle PLAYER_CONNECTION_FIELD;
-    private static final MethodHandle SEND_PACKET_METHOD;
+public final class LegacyPacketSender implements PacketSender<Object> {
+   public static final LegacyPacketSender INSTANCE = new LegacyPacketSender();
+   private static final MethodHandle GET_HANDLE_METHOD;
+   private static final MethodHandle PLAYER_CONNECTION_FIELD;
+   private static final MethodHandle SEND_PACKET_METHOD;
 
-    private LegacyPacketSender() {
-    }
+   private LegacyPacketSender() {
+   }
 
-    @Override
-    public void sendPacket(Player player, Object object) {
-        try {
-            Object object2 = GET_HANDLE_METHOD.invoke(player);
-            Object object3 = PLAYER_CONNECTION_FIELD.invoke(object2);
-            SEND_PACKET_METHOD.invoke(object3, object);
-        }
-        catch (Throwable throwable) {
-            throw new RuntimeException(throwable);
-        }
-    }
+   @Override
+   public void sendPacket(Player var1, Object var2) {
+      try {
+         Object var3 = (Object)GET_HANDLE_METHOD.invoke((Player)var1);
+         Object var4 = (Object)PLAYER_CONNECTION_FIELD.invoke((Object)var3);
+         SEND_PACKET_METHOD.invoke((Object)var4, (Object)var2);
+      } catch (Throwable var5) {
+         throw new RuntimeException(var5);
+      }
+   }
 
-    static {
-        Class<?> clazz = ReflectUtil.getClassOrThrow(LegacyMinecraftClasses.server("Packet"));
-        Class<?> clazz2 = ReflectUtil.getClassOrThrow(MinecraftClasses.craftBukkit("entity.CraftPlayer"));
-        MethodHandles.Lookup lookup = MethodHandles.lookup();
-        try {
-            Method method = clazz2.getMethod("getHandle", new Class[0]);
-            GET_HANDLE_METHOD = lookup.unreflect(method);
-            Field field = method.getReturnType().getField("playerConnection");
-            PLAYER_CONNECTION_FIELD = lookup.unreflectGetter(field);
-            Method method2 = field.getType().getMethod("sendPacket", clazz);
-            SEND_PACKET_METHOD = lookup.unreflect(method2);
-        }
-        catch (IllegalAccessException | NoSuchFieldException | NoSuchMethodException reflectiveOperationException) {
-            throw new ExceptionInInitializerError(reflectiveOperationException);
-        }
-    }
+   static {
+      Class var0 = ReflectUtil.getClassOrThrow(LegacyMinecraftClasses.server("Packet"));
+      Class var1 = ReflectUtil.getClassOrThrow(MinecraftClasses.craftBukkit("entity.CraftPlayer"));
+      Lookup var2 = MethodHandles.lookup();
+
+      try {
+         Method var3 = var1.getMethod("getHandle");
+         GET_HANDLE_METHOD = var2.unreflect(var3);
+         Field var4 = var3.getReturnType().getField("playerConnection");
+         PLAYER_CONNECTION_FIELD = var2.unreflectGetter(var4);
+         Method var5 = var4.getType().getMethod("sendPacket", var0);
+         SEND_PACKET_METHOD = var2.unreflect(var5);
+      } catch (IllegalAccessException | NoSuchFieldException | NoSuchMethodException var6) {
+         throw new ExceptionInInitializerError(var6);
+      }
+   }
 }
-

@@ -1,45 +1,39 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.NotNull
- */
 package nexus.libs.megavex.scoreboardlibrary.api.objective;
 
 import nexus.libs.kyori.adventure.text.format.Style;
-import nexus.libs.megavex.scoreboardlibrary.api.objective.ScoreFormat;
 import org.jetbrains.annotations.NotNull;
 
-public class ScoreFormat$Styled
-implements ScoreFormat {
-    private final Style style;
+public class ScoreFormat$Styled implements ScoreFormat {
+   private final Style style;
 
-    public ScoreFormat$Styled(@NotNull Style style) {
-        this.style = style;
-    }
+   public ScoreFormat$Styled(@NotNull Style var1) {
+      this.style = var1;
+   }
 
-    @NotNull
-    public Style style() {
-        return this.style;
-    }
+   @NotNull
+   public Style style() {
+      return this.style;
+   }
 
-    public boolean equals(Object object) {
-        if (this == object) {
-            return true;
-        }
-        if (object == null || this.getClass() != object.getClass()) {
-            return false;
-        }
-        ScoreFormat$Styled scoreFormat$Styled = (ScoreFormat$Styled)object;
-        return this.style.equals(scoreFormat$Styled.style);
-    }
+   @Override
+   public boolean equals(Object var1) {
+      if (this == var1) {
+         return true;
+      } else if (var1 != null && this.getClass() == var1.getClass()) {
+         ScoreFormat$Styled var2 = (ScoreFormat$Styled)var1;
+         return this.style.equals(var2.style);
+      } else {
+         return false;
+      }
+   }
 
-    public int hashCode() {
-        return this.style.hashCode();
-    }
+   @Override
+   public int hashCode() {
+      return this.style.hashCode();
+   }
 
-    public String toString() {
-        return "Styled{style=" + this.style + "}";
-    }
+   @Override
+   public String toString() {
+      return "Styled{style=" + this.style + "}";
+   }
 }
-

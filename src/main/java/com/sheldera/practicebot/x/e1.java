@@ -1,75 +1,90 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
 
-import com.sheldera.practicebot.x.e0;
 import java.util.Arrays;
 
 public class e1 {
-    public static e0 a(double[][] dArray) {
-        int n2 = dArray.length;
-        int n3 = dArray[0].length;
-        double[] dArray2 = new double[n3];
-        double[] dArray3 = new double[n3];
-        Arrays.fill(dArray2, Double.MAX_VALUE);
-        Arrays.fill(dArray3, -1.7976931348623157E308);
-        for (int i2 = 0; i2 < n2; ++i2) {
-            double[] dArray4 = dArray[i2];
-            for (int i3 = 0; i3 < n3; ++i3) {
-                dArray2[i3] = dArray4[i3] < dArray2[i3] ? dArray4[i3] : dArray2[i3];
-                dArray3[i3] = dArray4[i3] > dArray3[i3] ? dArray4[i3] : dArray3[i3];
-            }
-        }
-        double[] dArray5 = new double[n3];
-        for (int i4 = 0; i4 < n3; ++i4) {
-            dArray5[i4] = e1.a(dArray2[i4], dArray3[i4]);
-        }
-        return new e0(dArray5);
-    }
+   public static e0 a(double[][] var0) {
+      int var1 = var0.length;
+      int var2 = var0[0].length;
+      double[] var3 = new double[var2];
+      double[] var4 = new double[var2];
+      Arrays.fill(var3, Double.MAX_VALUE);
+      Arrays.fill(var4, -Double.MAX_VALUE);
 
-    public static e0 a(double[] dArray, int n2) {
-        int n3;
-        int n4 = dArray.length / n2;
-        double[] dArray2 = new double[n2];
-        double[] dArray3 = new double[n2];
-        Arrays.fill(dArray2, Double.MAX_VALUE);
-        Arrays.fill(dArray3, -1.7976931348623157E308);
-        for (int i2 = 0; i2 < n4; ++i2) {
-            n3 = i2 * n2;
-            for (int i3 = 0; i3 < n2; ++i3) {
-                dArray2[i3] = dArray[i3 + n3] < dArray2[i3] ? dArray[i3 + n3] : dArray2[i3];
-                dArray3[i3] = dArray[i3 + n3] > dArray3[i3] ? dArray[i3 + n3] : dArray3[i3];
-            }
-        }
-        double[] dArray4 = new double[n2];
-        for (n3 = 0; n3 < n2; ++n3) {
-            dArray4[n3] = e1.a(dArray2[n3], dArray3[n3]);
-        }
-        return new e0(dArray4);
-    }
+      for (int var5 = 0; var5 < var1; var5++) {
+         double[] var6 = var0[var5];
 
-    private static double a(double d2, double d3) {
-        double d4 = 1.0001;
-        double d5 = (d3 *= d3 > 0.0 ? d4 : 1.0 / d4) - (d2 *= d2 > 0.0 ? 1.0 / d4 : d4);
-        if (d2 > 0.0 && d5 < d2) {
-            d5 = d2;
-        } else if (d3 < 0.0 && d3 < -d5) {
-            d5 = -d3;
-        }
-        if (d5 == 0.0) {
-            return 0.0;
-        }
-        double d6 = Math.abs(d5 - 1.0) < 1.0E-4 ? Math.log1p(d5 - 1.0) / Math.log(2.0) : Math.log(d5) / Math.log(2.0);
-        d6 = Math.ceil(d6);
-        double d7 = Math.pow(2.0, d6);
-        if (d3 <= 0.0) {
-            return -d7 - d3;
-        }
-        if (d7 < d2) {
-            // empty if block
-        }
-        return d7 - d2;
-    }
+         for (int var7 = 0; var7 < var2; var7++) {
+            var3[var7] = var6[var7] < var3[var7] ? var6[var7] : var3[var7];
+            var4[var7] = var6[var7] > var4[var7] ? var6[var7] : var4[var7];
+         }
+      }
+
+      double[] var8 = new double[var2];
+
+      for (int var9 = 0; var9 < var2; var9++) {
+         var8[var9] = a(var3[var9], var4[var9]);
+      }
+
+      return new e0(var8);
+   }
+
+   public static e0 a(double[] var0, int var1) {
+      int var2 = var0.length / var1;
+      double[] var3 = new double[var1];
+      double[] var4 = new double[var1];
+      Arrays.fill(var3, Double.MAX_VALUE);
+      Arrays.fill(var4, -Double.MAX_VALUE);
+
+      for (int var5 = 0; var5 < var2; var5++) {
+         int var6 = var5 * var1;
+
+         for (int var7 = 0; var7 < var1; var7++) {
+            var3[var7] = var0[var7 + var6] < var3[var7] ? var0[var7 + var6] : var3[var7];
+            var4[var7] = var0[var7 + var6] > var4[var7] ? var0[var7 + var6] : var4[var7];
+         }
+      }
+
+      double[] var8 = new double[var1];
+
+      for (int var9 = 0; var9 < var1; var9++) {
+         var8[var9] = a(var3[var9], var4[var9]);
+      }
+
+      return new e0(var8);
+   }
+
+   private static double a(double var0, double var2) {
+      double var4 = 1.0001;
+      var0 *= var0 > 0.0 ? 1.0 / var4 : var4;
+      var2 *= var2 > 0.0 ? var4 : 1.0 / var4;
+      double var6 = var2 - var0;
+      if (var0 > 0.0 && var6 < var0) {
+         var6 = var0;
+      } else if (var2 < 0.0 && var2 < -var6) {
+         var6 = -var2;
+      }
+
+      if (var6 == 0.0) {
+         return 0.0;
+      } else {
+         double var8;
+         if (Math.abs(var6 - 1.0) < 1.0E-4) {
+            var8 = Math.log1p(var6 - 1.0) / Math.log(2.0);
+         } else {
+            var8 = Math.log(var6) / Math.log(2.0);
+         }
+
+         var8 = Math.ceil(var8);
+         double var10 = Math.pow(2.0, var8);
+         if (var2 <= 0.0) {
+            return -var10 - var2;
+         } else {
+            if (var10 < var0) {
+            }
+
+            return var10 - var0;
+         }
+      }
+   }
 }
-

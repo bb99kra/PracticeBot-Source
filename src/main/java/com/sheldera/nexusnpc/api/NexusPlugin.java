@@ -1,13 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.plugin.Plugin
- */
 package com.sheldera.nexusnpc.api;
 
-import com.sheldera.nexusnpc.api.LocationLookup;
-import com.sheldera.nexusnpc.api.NMSHelper;
 import com.sheldera.nexusnpc.api.ai.tree.BehaviorRegistry;
 import com.sheldera.nexusnpc.api.astar.pathfinder.AsyncChunkCache;
 import com.sheldera.nexusnpc.api.command.CommandManager;
@@ -19,47 +11,42 @@ import com.sheldera.nexusnpc.api.npc.templates.TemplateRegistry;
 import com.sheldera.nexusnpc.api.trait.TraitFactory;
 import org.bukkit.plugin.Plugin;
 
-/*
- * Illegal identifiers - consider using --renameillegalidents true
- */
-public interface NexusPlugin
-extends Plugin {
-    public NPCRegistry a(NPCDataStore var1);
+public interface NexusPlugin extends Plugin {
+   NPCRegistry a(NPCDataStore var1);
 
-    public NPCRegistry a(String var1, NPCDataStore var2);
+   NPCRegistry a(String var1, NPCDataStore var2);
 
-    public AsyncChunkCache ia();
+   AsyncChunkCache ia();
 
-    public BehaviorRegistry ib();
+   BehaviorRegistry ib();
 
-    public CommandManager ic();
+   CommandManager ic();
 
-    public NPCSelector if();
+   NPCSelector npcSelector();
 
-    public ExpressionRegistry ig();
+   ExpressionRegistry ig();
 
-    public LocationLookup ii();
+   LocationLookup ii();
 
-    public NPCRegistry bo(String var1);
+   NPCRegistry bo(String var1);
 
-    public NMSHelper ij();
+   NMSHelper ij();
 
-    public Iterable<NPCRegistry> ik();
+   Iterable<NPCRegistry> ik();
 
-    public NPCRegistry il();
+   NPCRegistry il();
 
-    public ClassLoader iF();
+   ClassLoader iF();
 
-    public TemplateRegistry io();
+   TemplateRegistry io();
 
-    public NPCRegistry ip();
+   NPCRegistry ip();
 
-    public TraitFactory iq();
+   TraitFactory iq();
 
-    public void iG();
+   void iG();
 
-    public void bp(String var1);
+   void bp(String var1);
 
-    public void b(NPCDataStore var1);
+   void b(NPCDataStore var1);
 }
-

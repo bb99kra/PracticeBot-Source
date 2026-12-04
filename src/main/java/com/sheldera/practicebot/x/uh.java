@@ -1,20 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.Location
- *  org.bukkit.entity.Entity
- *  org.bukkit.entity.EntityType
- *  org.bukkit.entity.Player
- */
 package com.sheldera.practicebot.x;
 
 import com.sheldera.practicebot.PracticeBotPlugin;
-import com.sheldera.practicebot.x.nM;
-import com.sheldera.practicebot.x.ud;
-import com.sheldera.practicebot.x.uf;
-import com.sheldera.practicebot.x.un;
-import com.sheldera.practicebot.x.up;
 import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
@@ -25,80 +11,79 @@ import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Player;
 
 public interface uh {
-    public String id();
+   String id();
 
-    public String pluginName();
+   String pluginName();
 
-    public boolean isReady();
+   boolean isReady();
 
-    public void initialize(PracticeBotPlugin var1);
+   void initialize(PracticeBotPlugin var1);
 
-    public List<ud> allNpcs();
+   List<ud> allNpcs();
 
-    public ud createNpc(EntityType var1, String var2);
+   ud createNpc(EntityType var1, String var2);
 
-    public ud createNpc(EntityType var1, UUID var2, int var3, String var4);
+   ud createNpc(EntityType var1, UUID var2, int var3, String var4);
 
-    public ud getById(int var1);
+   ud getById(int var1);
 
-    public ud getByUniqueId(UUID var1);
+   ud getByUniqueId(UUID var1);
 
-    public ud getByEntity(Entity var1);
+   ud getByEntity(Entity var1);
 
-    public boolean isNpc(Entity var1);
+   boolean isNpc(Entity var1);
 
-    public void deregister(ud var1);
+   void deregister(ud var1);
 
-    public ud wrap(Object var1);
+   ud wrap(Object var1);
 
-    public Entity getEntity(ud var1);
+   Entity getEntity(ud var1);
 
-    public int getId(ud var1);
+   int getId(ud var1);
 
-    public String getName(ud var1);
+   String getName(ud var1);
 
-    public void setName(ud var1, String var2);
+   void setName(ud var1, String var2);
 
-    public UUID getUniqueId(ud var1);
+   UUID getUniqueId(ud var1);
 
-    public Location getStoredLocation(ud var1);
+   Location getStoredLocation(ud var1);
 
-    public boolean isSpawned(ud var1);
+   boolean isSpawned(ud var1);
 
-    public boolean spawn(ud var1, Location var2, up var3, Consumer<Entity> var4);
+   boolean spawn(ud var1, Location var2, up var3, Consumer<Entity> var4);
 
-    public void despawn(ud var1);
+   void despawn(ud var1);
 
-    public void setProtected(ud var1, boolean var2);
+   void setProtected(ud var1, boolean var2);
 
-    default public void useExternalNameplate(ud ud2) {
-    }
+   default void useExternalNameplate(ud var1) {
+   }
 
-    default public void resetProviderRotation(ud ud2) {
-    }
+   default void resetProviderRotation(ud var1) {
+   }
 
-    default public void applyPlayerRotation(Player player, float f2, float f3) {
-        player.setRotation(f2, f3);
-    }
+   default void applyPlayerRotation(Player var1, float var2, float var3) {
+      var1.setRotation(var2, var3);
+   }
 
-    public uf navigator(ud var1);
+   uf navigator(ud var1);
 
-    public boolean hasTrait(ud var1, Class<?> var2);
+   boolean hasTrait(ud var1, Class<?> var2);
 
-    public <T> T getTrait(ud var1, Class<T> var2, boolean var3);
+   <T> T getTrait(ud var1, Class<T> var2, boolean var3);
 
-    public Object dataGet(ud var1, Object var2);
+   Object dataGet(ud var1, Object var2);
 
-    public boolean dataHas(ud var1, Object var2);
+   boolean dataHas(ud var1, Object var2);
 
-    public void dataSet(ud var1, Object var2, Object var3, boolean var4);
+   void dataSet(ud var1, Object var2, Object var3, boolean var4);
 
-    public void dataRemove(ud var1, Object var2);
+   void dataRemove(ud var1, Object var2);
 
-    public CompletableFuture<un> fetchSkin(String var1);
+   CompletableFuture<un> fetchSkin(String var1);
 
-    default public nM bc(ud ud2) {
-        return this.getTrait(ud2, nM.class, false);
-    }
+   default nM bc(ud var1) {
+      return this.getTrait(var1, nM.class, false);
+   }
 }
-

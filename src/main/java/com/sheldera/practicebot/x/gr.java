@@ -1,85 +1,76 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.github.retrooper.packetevents.event.PacketListener
- *  com.github.retrooper.packetevents.event.PacketSendEvent
- *  com.github.retrooper.packetevents.protocol.packettype.PacketType$Play$Server
- *  com.github.retrooper.packetevents.protocol.player.UserProfile
- *  com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerPlayerInfo
- *  com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerPlayerInfo$Action
- *  com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerPlayerInfo$PlayerData
- *  com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerPlayerInfoUpdate
- *  com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerPlayerInfoUpdate$Action
- *  com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerPlayerInfoUpdate$PlayerInfo
- *  org.bukkit.entity.Player
- */
 package com.sheldera.practicebot.x;
 
 import com.github.retrooper.packetevents.event.PacketListener;
 import com.github.retrooper.packetevents.event.PacketSendEvent;
-import com.github.retrooper.packetevents.protocol.packettype.PacketType;
+import com.github.retrooper.packetevents.protocol.packettype.PacketType.Play.Server;
 import com.github.retrooper.packetevents.protocol.player.UserProfile;
 import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerPlayerInfo;
 import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerPlayerInfoUpdate;
+import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerPlayerInfo.Action;
+import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerPlayerInfo.PlayerData;
+import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerPlayerInfoUpdate.PlayerInfo;
 import com.sheldera.nexusnpc.core.trait.MirrorTrait;
-import com.sheldera.practicebot.x.gn;
-import com.sheldera.practicebot.x.lp;
 import org.bukkit.entity.Player;
 
-class gr
-implements PacketListener {
-    final /* synthetic */ gn aTU;
+class gr implements PacketListener {
+   gr(gn var1) {
+      this.aTU = var1;
+   }
 
-    gr(gn gn2) {
-        this.aTU = gn2;
-    }
+   public void a(PacketSendEvent var1) {
+      if (var1.getPacketType() == Server.PLAYER_INFO) {
+         WrapperPlayServerPlayerInfo var2 = new WrapperPlayServerPlayerInfo(var1);
+         if (var2.getAction() != Action.ADD_PLAYER) {
+            return;
+         }
 
-    public void a(PacketSendEvent packetSendEvent) {
-        if (packetSendEvent.getPacketType() == PacketType.Play.Server.PLAYER_INFO) {
-            WrapperPlayServerPlayerInfo wrapperPlayServerPlayerInfo = new WrapperPlayServerPlayerInfo(packetSendEvent);
-            if (wrapperPlayServerPlayerInfo.getAction() != WrapperPlayServerPlayerInfo.Action.ADD_PLAYER) {
-                return;
+         boolean var3 = false;
+         UserProfile var4 = var1.getUser().getProfile();
+         String var5 = lp.c(((Player)var1.getPlayer()).getDisplayName(), var4.getUUID());
+
+         for (PlayerData var7 : var2.getPlayerDataList()) {
+            MirrorTrait var8 = this.aTU.aTC.get(var7.getUserProfile().getUUID());
+            if (var8 != null && var8.isMirroring((Player)var1.getPlayer())) {
+               if (var8.mirrorName()) {
+                  var7.getUserProfile().setName(var5);
+                  var7.getUserProfile().setUUID(var4.getUUID());
+               }
+
+               var7.getUserProfile().setTextureProperties(var4.getTextureProperties());
+               var3 = true;
             }
-            boolean bl2 = false;
-            UserProfile userProfile = packetSendEvent.getUser().getProfile();
-            String string = lp.c(((Player)packetSendEvent.getPlayer()).getDisplayName(), userProfile.getUUID());
-            for (WrapperPlayServerPlayerInfo.PlayerData playerData : wrapperPlayServerPlayerInfo.getPlayerDataList()) {
-                MirrorTrait mirrorTrait = this.aTU.aTC.get(playerData.getUserProfile().getUUID());
-                if (mirrorTrait == null || !mirrorTrait.isMirroring((Player)packetSendEvent.getPlayer())) continue;
-                if (mirrorTrait.mirrorName()) {
-                    playerData.getUserProfile().setName(string);
-                    playerData.getUserProfile().setUUID(userProfile.getUUID());
-                }
-                playerData.getUserProfile().setTextureProperties(userProfile.getTextureProperties());
-                bl2 = true;
+         }
+
+         if (var3) {
+            var2.write();
+         }
+      } else if (var1.getPacketType() == Server.PLAYER_INFO_UPDATE) {
+         WrapperPlayServerPlayerInfoUpdate var9 = new WrapperPlayServerPlayerInfoUpdate(var1);
+         if (!var9.getActions().contains(com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerPlayerInfoUpdate.Action.ADD_PLAYER)) {
+            return;
+         }
+
+         boolean var10 = false;
+         UserProfile var11 = var1.getUser().getProfile();
+         String var12 = lp.c(((Player)var1.getPlayer()).getDisplayName(), var11.getUUID());
+
+         for (PlayerInfo var14 : var9.getEntries()) {
+            MirrorTrait var15 = this.aTU.aTC.get(var14.getGameProfile().getUUID());
+            if (var15 != null && var15.isMirroring((Player)var1.getPlayer())) {
+               if (var15.mirrorName()) {
+                  var14.getGameProfile().setName(var12);
+                  var14.getGameProfile().setUUID(var11.getUUID());
+               }
+
+               var14.setListed(var15.getNPC().nx());
+               var14.getGameProfile().setTextureProperties(var11.getTextureProperties());
+               var10 = true;
             }
-            if (bl2) {
-                wrapperPlayServerPlayerInfo.write();
-            }
-        } else if (packetSendEvent.getPacketType() == PacketType.Play.Server.PLAYER_INFO_UPDATE) {
-            WrapperPlayServerPlayerInfoUpdate wrapperPlayServerPlayerInfoUpdate = new WrapperPlayServerPlayerInfoUpdate(packetSendEvent);
-            if (!wrapperPlayServerPlayerInfoUpdate.getActions().contains(WrapperPlayServerPlayerInfoUpdate.Action.ADD_PLAYER)) {
-                return;
-            }
-            boolean bl3 = false;
-            UserProfile userProfile = packetSendEvent.getUser().getProfile();
-            String string = lp.c(((Player)packetSendEvent.getPlayer()).getDisplayName(), userProfile.getUUID());
-            for (WrapperPlayServerPlayerInfoUpdate.PlayerInfo playerInfo : wrapperPlayServerPlayerInfoUpdate.getEntries()) {
-                MirrorTrait mirrorTrait = this.aTU.aTC.get(playerInfo.getGameProfile().getUUID());
-                if (mirrorTrait == null || !mirrorTrait.isMirroring((Player)packetSendEvent.getPlayer())) continue;
-                if (mirrorTrait.mirrorName()) {
-                    playerInfo.getGameProfile().setName(string);
-                    playerInfo.getGameProfile().setUUID(userProfile.getUUID());
-                }
-                playerInfo.setListed(mirrorTrait.getNPC().nx());
-                playerInfo.getGameProfile().setTextureProperties(userProfile.getTextureProperties());
-                bl3 = true;
-            }
-            if (bl3) {
-                wrapperPlayServerPlayerInfoUpdate.write();
-            }
-        }
-    }
+         }
+
+         if (var10) {
+            var9.write();
+         }
+      }
+   }
 }
-

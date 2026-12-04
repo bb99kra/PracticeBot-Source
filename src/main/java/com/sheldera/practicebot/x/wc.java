@@ -1,9 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.ChatColor
- */
 package com.sheldera.practicebot.x;
 
 import java.awt.Color;
@@ -12,130 +6,143 @@ import java.util.regex.Pattern;
 import org.bukkit.ChatColor;
 
 public final class wc {
-    private static final Pattern dJQ = Pattern.compile("&#([A-Fa-f0-9]{6})");
-    private static final Pattern dJR = Pattern.compile("&x&([A-Fa-f0-9])&([A-Fa-f0-9])&([A-Fa-f0-9])&([A-Fa-f0-9])&([A-Fa-f0-9])&([A-Fa-f0-9])");
-    private static final Pattern dJS = Pattern.compile("rgb:(\\d{1,3}),(\\d{1,3}),(\\d{1,3})");
-    private static final Pattern dJT = Pattern.compile("<gradient:#([A-Fa-f0-9]{6}):#([A-Fa-f0-9]{6})>(.*?)</gradient>");
+   private static final Pattern dJQ = Pattern.compile("&#([A-Fa-f0-9]{6})");
+   private static final Pattern dJR = Pattern.compile("&x&([A-Fa-f0-9])&([A-Fa-f0-9])&([A-Fa-f0-9])&([A-Fa-f0-9])&([A-Fa-f0-9])&([A-Fa-f0-9])");
+   private static final Pattern dJS = Pattern.compile("rgb:(\\d{1,3}),(\\d{1,3}),(\\d{1,3})");
+   private static final Pattern dJT = Pattern.compile("<gradient:#([A-Fa-f0-9]{6}):#([A-Fa-f0-9]{6})>(.*?)</gradient>");
 
-    private wc() {
-    }
+   private wc() {
+   }
 
-    public static String cO(String string) {
-        if (string == null || string.isEmpty()) {
-            return "";
-        }
-        string = wc.fz(string);
-        string = wc.fw(string);
-        string = wc.fx(string);
-        string = wc.fy(string);
-        string = wc.fA(string);
-        return string;
-    }
+   public static String cO(String var0) {
+      if (var0 != null && !var0.isEmpty()) {
+         var0 = fz(var0);
+         var0 = fw(var0);
+         var0 = fx(var0);
+         var0 = fy(var0);
+         return fA(var0);
+      } else {
+         return "";
+      }
+   }
 
-    public static String K(String string) {
-        if (string == null) {
-            return "";
-        }
-        return ChatColor.stripColor((String)wc.cO(string));
-    }
+   public static String K(String var0) {
+      return var0 == null ? "" : ChatColor.stripColor(cO(var0));
+   }
 
-    public static String eg(String string) {
-        if (string == null) {
-            return "";
-        }
-        Pattern pattern = Pattern.compile("\u00a7x\u00a7([A-Fa-f0-9])\u00a7([A-Fa-f0-9])\u00a7([A-Fa-f0-9])\u00a7([A-Fa-f0-9])\u00a7([A-Fa-f0-9])\u00a7([A-Fa-f0-9])");
-        Matcher matcher = pattern.matcher(string);
-        StringBuilder stringBuilder = new StringBuilder();
-        while (matcher.find()) {
-            String string2 = matcher.group(1) + matcher.group(2) + matcher.group(3) + matcher.group(4) + matcher.group(5) + matcher.group(6);
-            matcher.appendReplacement(stringBuilder, "&#" + string2);
-        }
-        matcher.appendTail(stringBuilder);
-        string = stringBuilder.toString();
-        string = string.replace('\u00a7', '&');
-        return string;
-    }
+   public static String eg(String var0) {
+      if (var0 == null) {
+         return "";
+      } else {
+         Pattern var1 = Pattern.compile("§x§([A-Fa-f0-9])§([A-Fa-f0-9])§([A-Fa-f0-9])§([A-Fa-f0-9])§([A-Fa-f0-9])§([A-Fa-f0-9])");
+         Matcher var2 = var1.matcher(var0);
+         StringBuilder var3 = new StringBuilder();
 
-    private static String fw(String string) {
-        Matcher matcher = dJQ.matcher(string);
-        StringBuilder stringBuilder = new StringBuilder();
-        while (matcher.find()) {
-            String string2 = matcher.group(1);
-            matcher.appendReplacement(stringBuilder, wc.fB(string2));
-        }
-        matcher.appendTail(stringBuilder);
-        return stringBuilder.toString();
-    }
+         while (var2.find()) {
+            String var4 = var2.group(1) + var2.group(2) + var2.group(3) + var2.group(4) + var2.group(5) + var2.group(6);
+            var2.appendReplacement(var3, "&#" + var4);
+         }
 
-    private static String fx(String string) {
-        Matcher matcher = dJR.matcher(string);
-        StringBuilder stringBuilder = new StringBuilder();
-        while (matcher.find()) {
-            String string2 = matcher.group(1) + matcher.group(2) + matcher.group(3) + matcher.group(4) + matcher.group(5) + matcher.group(6);
-            matcher.appendReplacement(stringBuilder, wc.fB(string2));
-        }
-        matcher.appendTail(stringBuilder);
-        return stringBuilder.toString();
-    }
+         var2.appendTail(var3);
+         var0 = var3.toString();
+         return var0.replace('§', '&');
+      }
+   }
 
-    private static String fy(String string) {
-        Matcher matcher = dJS.matcher(string);
-        StringBuilder stringBuilder = new StringBuilder();
-        while (matcher.find()) {
-            int n2 = wc.dL(Integer.parseInt(matcher.group(1)));
-            int n3 = wc.dL(Integer.parseInt(matcher.group(2)));
-            int n4 = wc.dL(Integer.parseInt(matcher.group(3)));
-            String string2 = String.format("%02X%02X%02X", n2, n3, n4);
-            matcher.appendReplacement(stringBuilder, wc.fB(string2));
-        }
-        matcher.appendTail(stringBuilder);
-        return stringBuilder.toString();
-    }
+   private static String fw(String var0) {
+      Matcher var1 = dJQ.matcher(var0);
+      StringBuilder var2 = new StringBuilder();
 
-    private static String fz(String string) {
-        Matcher matcher = dJT.matcher(string);
-        StringBuilder stringBuilder = new StringBuilder();
-        while (matcher.find()) {
-            Color color = Color.decode("#" + matcher.group(1));
-            Color color2 = Color.decode("#" + matcher.group(2));
-            String string2 = matcher.group(3);
-            StringBuilder stringBuilder2 = new StringBuilder();
-            int n2 = string2.length();
-            for (int i2 = 0; i2 < n2; ++i2) {
-                char c2;
-                char c3 = string2.charAt(i2);
-                if (c3 == '&' && i2 + 1 < n2 && "0123456789AaBbCcDdEeFfKkLlMmNnOoRr".indexOf(c2 = string2.charAt(i2 + 1)) != -1) {
-                    stringBuilder2.append(c3).append(c2);
-                    ++i2;
-                    continue;
-                }
-                float f2 = n2 > 1 ? (float)i2 / (float)(n2 - 1) : 0.0f;
-                int n3 = (int)((float)color.getRed() + f2 * (float)(color2.getRed() - color.getRed()));
-                int n4 = (int)((float)color.getGreen() + f2 * (float)(color2.getGreen() - color.getGreen()));
-                int n5 = (int)((float)color.getBlue() + f2 * (float)(color2.getBlue() - color.getBlue()));
-                String string3 = String.format("%02X%02X%02X", wc.dL(n3), wc.dL(n4), wc.dL(n5));
-                stringBuilder2.append(wc.fB(string3)).append(c3);
+      while (var1.find()) {
+         String var3 = var1.group(1);
+         var1.appendReplacement(var2, fB(var3));
+      }
+
+      var1.appendTail(var2);
+      return var2.toString();
+   }
+
+   private static String fx(String var0) {
+      Matcher var1 = dJR.matcher(var0);
+      StringBuilder var2 = new StringBuilder();
+
+      while (var1.find()) {
+         String var3 = var1.group(1) + var1.group(2) + var1.group(3) + var1.group(4) + var1.group(5) + var1.group(6);
+         var1.appendReplacement(var2, fB(var3));
+      }
+
+      var1.appendTail(var2);
+      return var2.toString();
+   }
+
+   private static String fy(String var0) {
+      Matcher var1 = dJS.matcher(var0);
+      StringBuilder var2 = new StringBuilder();
+
+      while (var1.find()) {
+         int var3 = dL(Integer.parseInt(var1.group(1)));
+         int var4 = dL(Integer.parseInt(var1.group(2)));
+         int var5 = dL(Integer.parseInt(var1.group(3)));
+         String var6 = String.format("%02X%02X%02X", var3, var4, var5);
+         var1.appendReplacement(var2, fB(var6));
+      }
+
+      var1.appendTail(var2);
+      return var2.toString();
+   }
+
+   private static String fz(String var0) {
+      Matcher var1 = dJT.matcher(var0);
+      StringBuilder var2 = new StringBuilder();
+
+      while (var1.find()) {
+         Color var3 = Color.decode("#" + var1.group(1));
+         Color var4 = Color.decode("#" + var1.group(2));
+         String var5 = var1.group(3);
+         StringBuilder var6 = new StringBuilder();
+         int var7 = var5.length();
+
+         for (int var8 = 0; var8 < var7; var8++) {
+            char var9 = var5.charAt(var8);
+            if (var9 == '&' && var8 + 1 < var7) {
+               char var10 = var5.charAt(var8 + 1);
+               if ("0123456789AaBbCcDdEeFfKkLlMmNnOoRr".indexOf(var10) != -1) {
+                  var6.append(var9).append(var10);
+                  var8++;
+                  continue;
+               }
             }
-            matcher.appendReplacement(stringBuilder, Matcher.quoteReplacement(stringBuilder2.toString()));
-        }
-        matcher.appendTail(stringBuilder);
-        return stringBuilder.toString();
-    }
 
-    private static String fA(String string) {
-        return ChatColor.translateAlternateColorCodes((char)'&', (String)string);
-    }
+            float var15 = var7 > 1 ? (float)var8 / (var7 - 1) : 0.0F;
+            int var11 = (int)(var3.getRed() + var15 * (var4.getRed() - var3.getRed()));
+            int var12 = (int)(var3.getGreen() + var15 * (var4.getGreen() - var3.getGreen()));
+            int var13 = (int)(var3.getBlue() + var15 * (var4.getBlue() - var3.getBlue()));
+            String var14 = String.format("%02X%02X%02X", dL(var11), dL(var12), dL(var13));
+            var6.append(fB(var14)).append(var9);
+         }
 
-    private static String fB(String string) {
-        StringBuilder stringBuilder = new StringBuilder("\u00a7x");
-        for (char c2 : string.toCharArray()) {
-            stringBuilder.append('\u00a7').append(Character.toLowerCase(c2));
-        }
-        return stringBuilder.toString();
-    }
+         var1.appendReplacement(var2, Matcher.quoteReplacement(var6.toString()));
+      }
 
-    private static int dL(int n2) {
-        return Math.max(0, Math.min(255, n2));
-    }
+      var1.appendTail(var2);
+      return var2.toString();
+   }
+
+   private static String fA(String var0) {
+      return ChatColor.translateAlternateColorCodes('&', var0);
+   }
+
+   private static String fB(String var0) {
+      StringBuilder var1 = new StringBuilder("§x");
+
+      for (char var5 : var0.toCharArray()) {
+         var1.append('§').append(Character.toLowerCase(var5));
+      }
+
+      return var1.toString();
+   }
+
+   private static int dL(int var0) {
+      return Math.max(0, Math.min(255, var0));
+   }
 }
-

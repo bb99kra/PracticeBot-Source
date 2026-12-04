@@ -1,9 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.NotNull
- */
 package nexus.libs.kyori.adventure.inventory;
 
 import java.util.ArrayList;
@@ -11,60 +5,52 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
-import nexus.libs.kyori.adventure.inventory.Book;
-import nexus.libs.kyori.adventure.inventory.Book$Builder;
-import nexus.libs.kyori.adventure.inventory.BookImpl;
 import nexus.libs.kyori.adventure.text.Component;
 import org.jetbrains.annotations.NotNull;
 
-final class BookImpl$BuilderImpl
-implements Book$Builder {
-    private Component title = Component.empty();
-    private Component author = Component.empty();
-    private final List<Component> pages = new ArrayList<Component>();
+final class BookImpl$BuilderImpl implements Book$Builder {
+   private Component title = Component.empty();
+   private Component author = Component.empty();
+   private final List<Component> pages = new ArrayList<>();
 
-    BookImpl$BuilderImpl() {
-    }
+   @NotNull
+   @Override
+   public Book$Builder title(@NotNull Component var1) {
+      this.title = Objects.requireNonNull(var1, "title");
+      return this;
+   }
 
-    @Override
-    @NotNull
-    public Book$Builder title(@NotNull Component component) {
-        this.title = Objects.requireNonNull(component, "title");
-        return this;
-    }
+   @NotNull
+   @Override
+   public Book$Builder author(@NotNull Component var1) {
+      this.author = Objects.requireNonNull(var1, "author");
+      return this;
+   }
 
-    @Override
-    @NotNull
-    public Book$Builder author(@NotNull Component component) {
-        this.author = Objects.requireNonNull(component, "author");
-        return this;
-    }
+   @NotNull
+   @Override
+   public Book$Builder addPage(@NotNull Component var1) {
+      this.pages.add(Objects.requireNonNull(var1, "page"));
+      return this;
+   }
 
-    @Override
-    @NotNull
-    public Book$Builder addPage(@NotNull Component component) {
-        this.pages.add(Objects.requireNonNull(component, "page"));
-        return this;
-    }
+   @NotNull
+   @Override
+   public Book$Builder pages(@NotNull Collection<Component> var1) {
+      this.pages.addAll(Objects.requireNonNull(var1, "pages"));
+      return this;
+   }
 
-    @Override
-    @NotNull
-    public Book$Builder pages(@NotNull Collection<Component> collection) {
-        this.pages.addAll(Objects.requireNonNull(collection, "pages"));
-        return this;
-    }
+   @NotNull
+   @Override
+   public Book$Builder pages(@NotNull Component... var1) {
+      Collections.addAll(this.pages, var1);
+      return this;
+   }
 
-    @Override
-    @NotNull
-    public Book$Builder pages(Component ... componentArray) {
-        Collections.addAll(this.pages, componentArray);
-        return this;
-    }
-
-    @Override
-    @NotNull
-    public Book build() {
-        return new BookImpl(this.title, this.author, new ArrayList<Component>(this.pages));
-    }
+   @NotNull
+   @Override
+   public Book build() {
+      return new BookImpl(this.title, this.author, new ArrayList<>(this.pages));
+   }
 }
-

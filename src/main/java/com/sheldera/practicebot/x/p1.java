@@ -1,30 +1,27 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
 
 class p1 {
-    final int dg;
-    final long dh;
-    final long di;
-    final long dj;
-    final long dk;
-    long dl;
+   final int dg;
+   final long dh;
+   final long di;
+   final long dj;
+   final long dk;
+   long dl;
 
-    public p1(int n2, long l2, long l3, long l4, long l5) {
-        this.dg = n2;
-        this.dh = l2;
-        this.di = l3;
-        this.dj = l4;
-        this.dk = l5;
-    }
+   public p1(int var1, long var2, long var4, long var6, long var8) {
+      this.dg = var1;
+      this.dh = var2;
+      this.di = var4;
+      this.dj = var6;
+      this.dk = var8;
+   }
 
-    public void j(long l2) {
-        this.dl += l2;
-    }
+   public void j(long var1) {
+      this.dl += var1;
+   }
 
-    public String toString() {
-        return "threads=" + this.dg + "  id=" + this.di + "  dur=" + this.dh + "  diff=" + this.dl;
-    }
+   @Override
+   public String toString() {
+      return "threads=" + this.dg + "  id=" + this.di + "  dur=" + this.dh + "  diff=" + this.dl;
+   }
 }
-

@@ -1,30 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.github.retrooper.packetevents.event.PacketListener
- *  com.github.retrooper.packetevents.event.PacketSendEvent
- *  com.github.retrooper.packetevents.protocol.entity.data.EntityData
- *  com.github.retrooper.packetevents.protocol.entity.data.EntityDataTypes
- *  com.github.retrooper.packetevents.protocol.entity.type.EntityTypes
- *  com.github.retrooper.packetevents.protocol.packettype.PacketType$Play$Server
- *  com.github.retrooper.packetevents.protocol.player.ClientVersion
- *  com.github.retrooper.packetevents.protocol.player.GameMode
- *  com.github.retrooper.packetevents.protocol.player.TextureProperty
- *  com.github.retrooper.packetevents.protocol.player.UserProfile
- *  com.github.retrooper.packetevents.protocol.world.Location
- *  com.github.retrooper.packetevents.wrapper.PacketWrapper
- *  com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerDestroyEntities
- *  com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerEntityMetadata
- *  com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerPlayerInfo
- *  com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerPlayerInfo$Action
- *  com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerPlayerInfo$PlayerData
- *  com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerSpawnEntity
- *  com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerSpawnPlayer
- *  com.google.common.collect.Lists
- *  org.bukkit.entity.Entity
- *  org.bukkit.entity.Player
- */
 package com.sheldera.practicebot.x;
 
 import com.github.retrooper.packetevents.event.PacketListener;
@@ -32,28 +5,23 @@ import com.github.retrooper.packetevents.event.PacketSendEvent;
 import com.github.retrooper.packetevents.protocol.entity.data.EntityData;
 import com.github.retrooper.packetevents.protocol.entity.data.EntityDataTypes;
 import com.github.retrooper.packetevents.protocol.entity.type.EntityTypes;
-import com.github.retrooper.packetevents.protocol.packettype.PacketType;
+import com.github.retrooper.packetevents.protocol.packettype.PacketType.Play.Server;
 import com.github.retrooper.packetevents.protocol.player.ClientVersion;
 import com.github.retrooper.packetevents.protocol.player.GameMode;
 import com.github.retrooper.packetevents.protocol.player.TextureProperty;
 import com.github.retrooper.packetevents.protocol.player.UserProfile;
 import com.github.retrooper.packetevents.protocol.world.Location;
-import com.github.retrooper.packetevents.wrapper.PacketWrapper;
 import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerDestroyEntities;
 import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerEntityMetadata;
 import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerPlayerInfo;
 import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerSpawnEntity;
 import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerSpawnPlayer;
+import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerPlayerInfo.Action;
+import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerPlayerInfo.PlayerData;
 import com.google.common.collect.Lists;
 import com.sheldera.nexusnpc.api.NexusCoreAPI;
 import com.sheldera.nexusnpc.api.npc.NPC;
 import com.sheldera.nexusnpc.core.trait.DisguiseTrait;
-import com.sheldera.practicebot.x.gn;
-import com.sheldera.practicebot.x.gw;
-import com.sheldera.practicebot.x.kU;
-import com.sheldera.practicebot.x.lc;
-import com.sheldera.practicebot.x.ln;
-import com.sheldera.practicebot.x.nL;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -61,130 +29,141 @@ import java.util.Optional;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 
-class gp
-implements PacketListener {
-    final /* synthetic */ gn aTO;
-    private static final /* synthetic */ String aTP;
-    private static final /* synthetic */ String aTQ;
-    private static final /* synthetic */ String aTR;
+class gp implements PacketListener {
+   gp(gn var1) {
+      this.aTO = var1;
 
-    gp(gn gn2) {
-        this.aTO = gn2;
-        try {
-            Class<?> clazz = Class.forName(aTP.replace(aTQ, aTR));
-            this.aTO.aTD = WrapperPlayServerPlayerInfo.PlayerData.class.getConstructor(clazz, UserProfile.class, GameMode.class, Integer.TYPE);
-        }
-        catch (Throwable throwable) {
-            throwable.printStackTrace();
-        }
-    }
+      try {
+         Class var2 = Class.forName(aTP.replace(aTQ, aTR));
+         this.aTO.aTD = PlayerData.class.getConstructor(var2, UserProfile.class, GameMode.class, int.class);
+      } catch (Throwable var3) {
+         var3.printStackTrace();
+      }
+   }
 
-    private List<EntityData<?>> a(ClientVersion clientVersion, Entity entity) {
-        List<kU> list = lc.getMetadata(entity);
-        ArrayList arrayList = Lists.newArrayListWithExpectedSize((int)list.size());
-        for (kU kU2 : list) {
-            arrayList.add(new EntityData(kU2.aEs, EntityDataTypes.getById((ClientVersion)clientVersion, (int)kU2.bzp), kU2.value));
-        }
-        return arrayList;
-    }
+   private List<EntityData<?>> a(ClientVersion var1, Entity var2) {
+      List var3 = lc.getMetadata(var2);
+      ArrayList var4 = Lists.newArrayListWithExpectedSize(var3.size());
 
-    private WrapperPlayServerPlayerInfo.PlayerData j(Player player, NPC nPC) {
-        String string = nPC.mX();
-        UserProfile userProfile = new UserProfile(player.getUniqueId(), string);
-        ln ln2 = ln.aw(lc.getProfile(player));
-        if (ln2 != null) {
-            userProfile.setTextureProperties((List)Lists.newArrayList((Object[])new TextureProperty[]{new TextureProperty(ln2.bMz, ln2.bMB, ln2.bMA)}));
-        }
-        WrapperPlayServerPlayerInfo.PlayerData playerData = null;
-        try {
-            playerData = this.aTO.aTD.newInstance(this.aTO.aE(nPC.mX()), userProfile, GameMode.valueOf((String)player.getGameMode().name()), 10);
-        }
-        catch (Throwable throwable) {
-            throwable.printStackTrace();
-        }
-        return playerData;
-    }
+      for (kU var6 : var3) {
+         var4.add(new EntityData(var6.aEs, EntityDataTypes.getById(var1, var6.bzp), var6.value));
+      }
 
-    private void b(PacketSendEvent packetSendEvent) {
-        WrapperPlayServerDestroyEntities wrapperPlayServerDestroyEntities = new WrapperPlayServerDestroyEntities(packetSendEvent);
-        for (int n2 : wrapperPlayServerDestroyEntities.getEntityIds()) {
-            DisguiseTrait disguiseTrait = this.aTO.aTz.get(n2);
-            if (disguiseTrait == null || disguiseTrait.getCosmeticEntity() == null || !(disguiseTrait.getCosmeticEntity() instanceof Player)) continue;
-            WrapperPlayServerPlayerInfo wrapperPlayServerPlayerInfo = new WrapperPlayServerPlayerInfo(WrapperPlayServerPlayerInfo.Action.REMOVE_PLAYER, new WrapperPlayServerPlayerInfo.PlayerData[]{this.j((Player)disguiseTrait.getCosmeticEntity(), disguiseTrait.getNPC())});
-            packetSendEvent.getUser().sendPacket((PacketWrapper)wrapperPlayServerPlayerInfo);
-        }
-    }
+      return var4;
+   }
 
-    private void c(PacketSendEvent packetSendEvent) {
-        WrapperPlayServerEntityMetadata wrapperPlayServerEntityMetadata = new WrapperPlayServerEntityMetadata(packetSendEvent);
-        DisguiseTrait disguiseTrait = this.aTO.aTz.get(wrapperPlayServerEntityMetadata.getEntityId());
-        if (disguiseTrait == null || disguiseTrait.getCosmeticEntity() == null) {
-            return;
-        }
-        wrapperPlayServerEntityMetadata.setEntityMetadata(this.a(packetSendEvent.getUser().getClientVersion(), disguiseTrait.getCosmeticEntity()));
-        wrapperPlayServerEntityMetadata.write();
-    }
+   private PlayerData j(Player var1, NPC var2) {
+      String var3 = var2.mX();
+      UserProfile var4 = new UserProfile(var1.getUniqueId(), var3);
+      ln var5 = ln.aw(lc.getProfile(var1));
+      if (var5 != null) {
+         var4.setTextureProperties(Lists.newArrayList(new TextureProperty[]{new TextureProperty(var5.bMz, var5.bMB, var5.bMA)}));
+      }
 
-    private void d(PacketSendEvent packetSendEvent) {
-        WrapperPlayServerSpawnEntity wrapperPlayServerSpawnEntity = new WrapperPlayServerSpawnEntity(packetSendEvent);
-        DisguiseTrait disguiseTrait = this.aTO.aTz.get(wrapperPlayServerSpawnEntity.getEntityId());
-        if (disguiseTrait == null || disguiseTrait.getCosmeticEntity() == null) {
-            return;
-        }
-        if (disguiseTrait.getCosmeticEntity() instanceof Player) {
-            packetSendEvent.setCancelled(true);
-            Player player = (Player)disguiseTrait.getCosmeticEntity();
-            WrapperPlayServerPlayerInfo.PlayerData playerData = this.j(player, disguiseTrait.getNPC());
-            packetSendEvent.getUser().sendPacket((PacketWrapper)new WrapperPlayServerPlayerInfo(WrapperPlayServerPlayerInfo.Action.ADD_PLAYER, new WrapperPlayServerPlayerInfo.PlayerData[]{playerData}));
-            packetSendEvent.getUser().sendPacket((PacketWrapper)new WrapperPlayServerSpawnPlayer(wrapperPlayServerSpawnEntity.getEntityId(), player.getUniqueId(), new Location(wrapperPlayServerSpawnEntity.getPosition(), wrapperPlayServerSpawnEntity.getHeadYaw(), wrapperPlayServerSpawnEntity.getPitch()), clientVersion -> this.a(clientVersion, (Entity)player)));
-            WrapperPlayServerPlayerInfo wrapperPlayServerPlayerInfo = new WrapperPlayServerPlayerInfo(WrapperPlayServerPlayerInfo.Action.REMOVE_PLAYER, new WrapperPlayServerPlayerInfo.PlayerData[]{playerData});
-            NexusCoreAPI.in().a((Entity)packetSendEvent.getPlayer(), () -> packetSendEvent.getUser().sendPacket((PacketWrapper)wrapperPlayServerPlayerInfo), (long)gw.TABLIST_REMOVE_PACKET_DELAY.asTicks());
-        } else {
-            wrapperPlayServerSpawnEntity.setEntityType(EntityTypes.getByName((String)disguiseTrait.getCosmeticEntity().getType().getKey().toString()));
-            wrapperPlayServerSpawnEntity.write();
-        }
-    }
+      PlayerData var6 = null;
 
-    private void e(PacketSendEvent packetSendEvent) {
-        WrapperPlayServerSpawnPlayer wrapperPlayServerSpawnPlayer = new WrapperPlayServerSpawnPlayer(packetSendEvent);
-        DisguiseTrait disguiseTrait = this.aTO.aTz.get(wrapperPlayServerSpawnPlayer.getEntityId());
-        if (disguiseTrait == null || disguiseTrait.getCosmeticEntity() instanceof Player) {
-            return;
-        }
-        packetSendEvent.setCancelled(true);
-        WrapperPlayServerSpawnEntity wrapperPlayServerSpawnEntity = new WrapperPlayServerSpawnEntity(wrapperPlayServerSpawnPlayer.getEntityId(), Optional.of(wrapperPlayServerSpawnPlayer.getUUID()), EntityTypes.getByName((String)disguiseTrait.getCosmeticEntity().getType().getKey().toString()), wrapperPlayServerSpawnPlayer.getPosition(), wrapperPlayServerSpawnPlayer.getPitch(), wrapperPlayServerSpawnPlayer.getYaw(), wrapperPlayServerSpawnPlayer.getYaw(), 0, Optional.empty());
-        packetSendEvent.getUser().sendPacket((PacketWrapper)wrapperPlayServerSpawnEntity);
-    }
+      try {
+         var6 = this.aTO.aTD.newInstance(this.aTO.aE(var2.mX()), var4, GameMode.valueOf(var1.getGameMode().name()), 10);
+      } catch (Throwable var8) {
+         var8.printStackTrace();
+      }
 
-    public void a(PacketSendEvent packetSendEvent) {
-        if (packetSendEvent.getPacketType() == PacketType.Play.Server.SPAWN_ENTITY) {
-            this.d(packetSendEvent);
-        } else if (packetSendEvent.getPacketType() == PacketType.Play.Server.SPAWN_PLAYER) {
-            this.e(packetSendEvent);
-        } else if (packetSendEvent.getPacketType() == PacketType.Play.Server.DESTROY_ENTITIES) {
-            this.b(packetSendEvent);
-        } else if (packetSendEvent.getPacketType() == PacketType.Play.Server.PLAYER_INFO) {
-            WrapperPlayServerPlayerInfo wrapperPlayServerPlayerInfo = new WrapperPlayServerPlayerInfo(packetSendEvent);
-            Iterator iterator = wrapperPlayServerPlayerInfo.getPlayerDataList().iterator();
-            while (iterator.hasNext()) {
-                WrapperPlayServerPlayerInfo.PlayerData playerData = (WrapperPlayServerPlayerInfo.PlayerData)iterator.next();
-                DisguiseTrait disguiseTrait = this.aTO.aTA.get(playerData.getUserProfile().getUUID());
-                if (disguiseTrait == null || disguiseTrait.getCosmeticEntity() == null) {
-                    return;
-                }
-                if (disguiseTrait.getCosmeticEntity() instanceof Player) continue;
-                iterator.remove();
+      return var6;
+   }
+
+   private void b(PacketSendEvent var1) {
+      WrapperPlayServerDestroyEntities var2 = new WrapperPlayServerDestroyEntities(var1);
+
+      for (int var6 : var2.getEntityIds()) {
+         DisguiseTrait var7 = this.aTO.aTz.get(var6);
+         if (var7 != null && var7.getCosmeticEntity() != null && var7.getCosmeticEntity() instanceof Player) {
+            WrapperPlayServerPlayerInfo var8 = new WrapperPlayServerPlayerInfo(
+               Action.REMOVE_PLAYER, new PlayerData[]{this.j((Player)var7.getCosmeticEntity(), var7.getNPC())}
+            );
+            var1.getUser().sendPacket(var8);
+         }
+      }
+   }
+
+   private void c(PacketSendEvent var1) {
+      WrapperPlayServerEntityMetadata var2 = new WrapperPlayServerEntityMetadata(var1);
+      DisguiseTrait var3 = this.aTO.aTz.get(var2.getEntityId());
+      if (var3 != null && var3.getCosmeticEntity() != null) {
+         var2.setEntityMetadata(this.a(var1.getUser().getClientVersion(), var3.getCosmeticEntity()));
+         var2.write();
+      }
+   }
+
+   private void d(PacketSendEvent var1) {
+      WrapperPlayServerSpawnEntity var2 = new WrapperPlayServerSpawnEntity(var1);
+      DisguiseTrait var3 = this.aTO.aTz.get(var2.getEntityId());
+      if (var3 != null && var3.getCosmeticEntity() != null) {
+         if (var3.getCosmeticEntity() instanceof Player) {
+            var1.setCancelled(true);
+            Player var4 = (Player)var3.getCosmeticEntity();
+            PlayerData var5 = this.j(var4, var3.getNPC());
+            var1.getUser().sendPacket(new WrapperPlayServerPlayerInfo(Action.ADD_PLAYER, new PlayerData[]{var5}));
+            var1.getUser()
+               .sendPacket(
+                  new WrapperPlayServerSpawnPlayer(
+                     var2.getEntityId(), var4.getUniqueId(), new Location(var2.getPosition(), var2.getHeadYaw(), var2.getPitch()), var2x -> this.a(var2x, var4)
+                  )
+               );
+            WrapperPlayServerPlayerInfo var6 = new WrapperPlayServerPlayerInfo(Action.REMOVE_PLAYER, new PlayerData[]{var5});
+            NexusCoreAPI.in().a((Entity)var1.getPlayer(), () -> var1.getUser().sendPacket(var6), (long)gw.TABLIST_REMOVE_PACKET_DELAY.asTicks());
+         } else {
+            var2.setEntityType(EntityTypes.getByName(var3.getCosmeticEntity().getType().getKey().toString()));
+            var2.write();
+         }
+      }
+   }
+
+   private void e(PacketSendEvent var1) {
+      WrapperPlayServerSpawnPlayer var2 = new WrapperPlayServerSpawnPlayer(var1);
+      DisguiseTrait var3 = this.aTO.aTz.get(var2.getEntityId());
+      if (var3 != null && !(var3.getCosmeticEntity() instanceof Player)) {
+         var1.setCancelled(true);
+         WrapperPlayServerSpawnEntity var4 = new WrapperPlayServerSpawnEntity(
+            var2.getEntityId(),
+            Optional.of(var2.getUUID()),
+            EntityTypes.getByName(var3.getCosmeticEntity().getType().getKey().toString()),
+            var2.getPosition(),
+            var2.getPitch(),
+            var2.getYaw(),
+            var2.getYaw(),
+            0,
+            Optional.empty()
+         );
+         var1.getUser().sendPacket(var4);
+      }
+   }
+
+   public void a(PacketSendEvent var1) {
+      if (var1.getPacketType() == Server.SPAWN_ENTITY) {
+         this.d(var1);
+      } else if (var1.getPacketType() == Server.SPAWN_PLAYER) {
+         this.e(var1);
+      } else if (var1.getPacketType() == Server.DESTROY_ENTITIES) {
+         this.b(var1);
+      } else if (var1.getPacketType() == Server.PLAYER_INFO) {
+         WrapperPlayServerPlayerInfo var2 = new WrapperPlayServerPlayerInfo(var1);
+         Iterator var3 = var2.getPlayerDataList().iterator();
+
+         while (var3.hasNext()) {
+            PlayerData var4 = (PlayerData)var3.next();
+            DisguiseTrait var5 = this.aTO.aTA.get(var4.getUserProfile().getUUID());
+            if (var5 == null || var5.getCosmeticEntity() == null) {
+               return;
             }
-            wrapperPlayServerPlayerInfo.write();
-        } else if (packetSendEvent.getPacketType() == PacketType.Play.Server.ENTITY_METADATA) {
-            this.c(packetSendEvent);
-        }
-    }
 
-    static {
-        aTP = nL.h("Cp1TMimi8XWtdAXk1m5FCub0yYZQLogKEQTkxoGiAkA+n1Vk", 769208752);
-        aTQ = nL.h("m/U=", -230696774);
-        aTR = nL.h("yw==", -847472429);
-    }
+            if (!(var5.getCosmeticEntity() instanceof Player)) {
+               var3.remove();
+            }
+         }
+
+         var2.write();
+      } else if (var1.getPacketType() == Server.ENTITY_METADATA) {
+         this.c(var1);
+      }
+   }
 }
-

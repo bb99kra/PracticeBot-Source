@@ -1,11 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.Contract
- *  org.jetbrains.annotations.NotNull
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.kyori.adventure.text.format;
 
 import java.util.Map;
@@ -14,140 +6,109 @@ import nexus.libs.kyori.adventure.builder.AbstractBuilder;
 import nexus.libs.kyori.adventure.key.Key;
 import nexus.libs.kyori.adventure.text.event.ClickEvent;
 import nexus.libs.kyori.adventure.text.event.HoverEventSource;
-import nexus.libs.kyori.adventure.text.format.MutableStyleSetter;
-import nexus.libs.kyori.adventure.text.format.Style;
-import nexus.libs.kyori.adventure.text.format.Style$Merge;
-import nexus.libs.kyori.adventure.text.format.Style$Merge$Strategy;
-import nexus.libs.kyori.adventure.text.format.StyleBuilderApplicable;
-import nexus.libs.kyori.adventure.text.format.TextColor;
-import nexus.libs.kyori.adventure.text.format.TextDecoration;
-import nexus.libs.kyori.adventure.text.format.TextDecoration$State;
 import nexus.libs.kyori.adventure.util.Buildable$Builder;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-public interface Style$Builder
-extends AbstractBuilder<Style>,
-MutableStyleSetter<Style$Builder>,
-Buildable$Builder<Style> {
-    @Override
-    @Contract(value="_ -> this")
-    @NotNull
-    public Style$Builder font(@Nullable Key var1);
+public interface Style$Builder extends AbstractBuilder<Style>, MutableStyleSetter<Style$Builder>, Buildable$Builder<Style> {
+   @Contract("_ -> this")
+   @NotNull
+   Style$Builder font(@Nullable Key var1);
 
-    @Override
-    @Contract(value="_ -> this")
-    @NotNull
-    public Style$Builder color(@Nullable TextColor var1);
+   @Contract("_ -> this")
+   @NotNull
+   Style$Builder color(@Nullable TextColor var1);
 
-    @Override
-    @Contract(value="_ -> this")
-    @NotNull
-    public Style$Builder colorIfAbsent(@Nullable TextColor var1);
+   @Contract("_ -> this")
+   @NotNull
+   Style$Builder colorIfAbsent(@Nullable TextColor var1);
 
-    @Override
-    @Contract(value="_ -> this")
-    @NotNull
-    default public Style$Builder decorate(@NotNull TextDecoration textDecoration) {
-        return (Style$Builder)MutableStyleSetter.super.decorate(textDecoration);
-    }
+   @Contract("_ -> this")
+   @NotNull
+   default Style$Builder decorate(@NotNull TextDecoration var1) {
+      return (Style$Builder)MutableStyleSetter.super.decorate(var1);
+   }
 
-    @Override
-    @Contract(value="_ -> this")
-    @NotNull
-    default public Style$Builder decorate(TextDecoration ... textDecorationArray) {
-        return (Style$Builder)MutableStyleSetter.super.decorate(textDecorationArray);
-    }
+   @Contract("_ -> this")
+   @NotNull
+   default Style$Builder decorate(@NotNull TextDecoration... var1) {
+      return (Style$Builder)MutableStyleSetter.super.decorate(var1);
+   }
 
-    @Override
-    @Contract(value="_, _ -> this")
-    @NotNull
-    default public Style$Builder decoration(@NotNull TextDecoration textDecoration, boolean bl2) {
-        return (Style$Builder)MutableStyleSetter.super.decoration(textDecoration, bl2);
-    }
+   @Contract("_, _ -> this")
+   @NotNull
+   default Style$Builder decoration(@NotNull TextDecoration var1, boolean var2) {
+      return (Style$Builder)MutableStyleSetter.super.decoration(var1, var2);
+   }
 
-    @Override
-    @Contract(value="_ -> this")
-    @NotNull
-    default public Style$Builder decorations(@NotNull Map<TextDecoration, TextDecoration$State> map) {
-        return (Style$Builder)MutableStyleSetter.super.decorations((Map)map);
-    }
+   @Contract("_ -> this")
+   @NotNull
+   default Style$Builder decorations(@NotNull Map<TextDecoration, TextDecoration$State> var1) {
+      return (Style$Builder)MutableStyleSetter.super.decorations(var1);
+   }
 
-    @Override
-    @Contract(value="_, _ -> this")
-    @NotNull
-    public Style$Builder decoration(@NotNull TextDecoration var1, TextDecoration$State var2);
+   @Contract("_, _ -> this")
+   @NotNull
+   Style$Builder decoration(@NotNull TextDecoration var1, TextDecoration$State var2);
 
-    @Override
-    @Contract(value="_, _ -> this")
-    @NotNull
-    public Style$Builder decorationIfAbsent(@NotNull TextDecoration var1, TextDecoration$State var2);
+   @Contract("_, _ -> this")
+   @NotNull
+   Style$Builder decorationIfAbsent(@NotNull TextDecoration var1, TextDecoration$State var2);
 
-    @Override
-    @Contract(value="_ -> this")
-    @NotNull
-    public Style$Builder clickEvent(@Nullable ClickEvent var1);
+   @Contract("_ -> this")
+   @NotNull
+   Style$Builder clickEvent(@Nullable ClickEvent var1);
 
-    @Override
-    @Contract(value="_ -> this")
-    @NotNull
-    public Style$Builder hoverEvent(@Nullable HoverEventSource<?> var1);
+   @Contract("_ -> this")
+   @NotNull
+   Style$Builder hoverEvent(@Nullable HoverEventSource<?> var1);
 
-    @Override
-    @Contract(value="_ -> this")
-    @NotNull
-    public Style$Builder insertion(@Nullable String var1);
+   @Contract("_ -> this")
+   @NotNull
+   Style$Builder insertion(@Nullable String var1);
 
-    @Contract(value="_ -> this")
-    @NotNull
-    default public Style$Builder merge(@NotNull Style style) {
-        return this.merge(style, Style$Merge.all());
-    }
+   @Contract("_ -> this")
+   @NotNull
+   default Style$Builder merge(@NotNull Style var1) {
+      return this.merge(var1, Style$Merge.all());
+   }
 
-    @Contract(value="_, _ -> this")
-    @NotNull
-    default public Style$Builder merge(@NotNull Style style, Style$Merge$Strategy style$Merge$Strategy) {
-        return this.merge(style, style$Merge$Strategy, Style$Merge.all());
-    }
+   @Contract("_, _ -> this")
+   @NotNull
+   default Style$Builder merge(@NotNull Style var1, Style$Merge$Strategy var2) {
+      return this.merge(var1, var2, Style$Merge.all());
+   }
 
-    @Contract(value="_, _ -> this")
-    @NotNull
-    default public Style$Builder merge(@NotNull Style style, Style$Merge ... style$MergeArray) {
-        if (style$MergeArray.length == 0) {
-            return this;
-        }
-        return this.merge(style, Style$Merge.merges(style$MergeArray));
-    }
+   @Contract("_, _ -> this")
+   @NotNull
+   default Style$Builder merge(@NotNull Style var1, @NotNull Style$Merge... var2) {
+      return var2.length == 0 ? this : this.merge(var1, Style$Merge.merges(var2));
+   }
 
-    @Contract(value="_, _, _ -> this")
-    @NotNull
-    default public Style$Builder merge(@NotNull Style style, Style$Merge$Strategy style$Merge$Strategy, Style$Merge ... style$MergeArray) {
-        if (style$MergeArray.length == 0) {
-            return this;
-        }
-        return this.merge(style, style$Merge$Strategy, Style$Merge.merges(style$MergeArray));
-    }
+   @Contract("_, _, _ -> this")
+   @NotNull
+   default Style$Builder merge(@NotNull Style var1, Style$Merge$Strategy var2, @NotNull Style$Merge... var3) {
+      return var3.length == 0 ? this : this.merge(var1, var2, Style$Merge.merges(var3));
+   }
 
-    @Contract(value="_, _ -> this")
-    @NotNull
-    default public Style$Builder merge(@NotNull Style style, @NotNull Set<Style$Merge> set) {
-        return this.merge(style, Style$Merge$Strategy.ALWAYS, set);
-    }
+   @Contract("_, _ -> this")
+   @NotNull
+   default Style$Builder merge(@NotNull Style var1, @NotNull Set<Style$Merge> var2) {
+      return this.merge(var1, Style$Merge$Strategy.ALWAYS, var2);
+   }
 
-    @Contract(value="_, _, _ -> this")
-    @NotNull
-    public Style$Builder merge(@NotNull Style var1, Style$Merge$Strategy var2, @NotNull Set<Style$Merge> var3);
+   @Contract("_, _, _ -> this")
+   @NotNull
+   Style$Builder merge(@NotNull Style var1, Style$Merge$Strategy var2, @NotNull Set<Style$Merge> var3);
 
-    @Contract(value="_ -> this")
-    @NotNull
-    default public Style$Builder apply(@NotNull StyleBuilderApplicable styleBuilderApplicable) {
-        styleBuilderApplicable.styleApply(this);
-        return this;
-    }
+   @Contract("_ -> this")
+   @NotNull
+   default Style$Builder apply(@NotNull StyleBuilderApplicable var1) {
+      var1.styleApply(this);
+      return this;
+   }
 
-    @Override
-    @NotNull
-    public Style build();
+   @NotNull
+   Style build();
 }
-

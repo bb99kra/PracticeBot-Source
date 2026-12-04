@@ -1,24 +1,7 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.google.common.collect.Lists
- *  org.bukkit.ChatColor
- *  org.bukkit.Material
- *  org.bukkit.event.inventory.InventoryAction
- *  org.bukkit.inventory.Inventory
- *  org.bukkit.inventory.ItemFlag
- *  org.bukkit.inventory.ItemStack
- *  org.bukkit.inventory.meta.ItemMeta
- */
 package com.sheldera.nexusnpc.api.gui;
 
 import com.google.common.collect.Lists;
-import com.sheldera.nexusnpc.api.gui.MenuContext;
-import com.sheldera.nexusnpc.api.gui.MenuSlot;
-import com.sheldera.nexusnpc.api.gui.NexusInventoryClickEvent;
 import com.sheldera.nexusnpc.api.util.Messaging;
-import com.sheldera.practicebot.x.nL;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
@@ -37,138 +20,140 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 
 public class InventoryMenuSlot {
-    private Set<InventoryAction> aCv;
-    private final List<Consumer<NexusInventoryClickEvent>> aCw = new ArrayList<Consumer<NexusInventoryClickEvent>>();
-    private final int aCx;
-    private final Inventory aCy;
-    private static Pattern aCz;
-    private static final /* synthetic */ String aCA;
-    private static final /* synthetic */ String aCB;
-    private static final /* synthetic */ String aCC;
+   private Set<InventoryAction> aCv;
+   private final List<Consumer<NexusInventoryClickEvent>> aCw = new ArrayList<>();
+   private final int aCx;
+   private final Inventory aCy;
+   private static Pattern aCz = Pattern.compile(InventoryMenuSlot.aCC);
 
-    InventoryMenuSlot(MenuContext menuContext, int n2) {
-        this.aCy = menuContext.getInventory();
-        this.aCx = n2;
-    }
+   InventoryMenuSlot(MenuContext var1, int var2) {
+      this.aCy = var1.getInventory();
+      this.aCx = var2;
+   }
 
-    public void a(Consumer<NexusInventoryClickEvent> consumer) {
-        this.aCw.add(consumer);
-    }
+   public void a(Consumer<NexusInventoryClickEvent> var1) {
+      this.aCw.add(var1);
+   }
 
-    public void clear() {
-        this.aCw.clear();
-        this.aCv = null;
-        this.c((ItemStack)null);
-    }
+   public void clear() {
+      this.aCw.clear();
+      this.aCv = null;
+      this.c(null);
+   }
 
-    public boolean equals(Object object) {
-        if (this == object) {
-            return true;
-        }
-        if (object == null || this.getClass() != object.getClass()) {
-            return false;
-        }
-        InventoryMenuSlot inventoryMenuSlot = (InventoryMenuSlot)object;
-        return this.aCx == inventoryMenuSlot.aCx && Objects.equals(this.aCy, inventoryMenuSlot.aCy);
-    }
+   @Override
+   public boolean equals(Object var1) {
+      if (this == var1) {
+         return true;
+      } else if (var1 != null && this.getClass() == var1.getClass()) {
+         InventoryMenuSlot var2 = (InventoryMenuSlot)var1;
+         return this.aCx == var2.aCx && Objects.equals(this.aCy, var2.aCy);
+      } else {
+         return false;
+      }
+   }
 
-    public List<Consumer<NexusInventoryClickEvent>> mh() {
-        return this.aCw;
-    }
+   public List<Consumer<NexusInventoryClickEvent>> mh() {
+      return this.aCw;
+   }
 
-    public ItemStack getCurrentItem() {
-        return this.aCy.getItem(this.aCx);
-    }
+   public ItemStack getCurrentItem() {
+      return this.aCy.getItem(this.aCx);
+   }
 
-    public Collection<InventoryAction> mi() {
-        return this.aCv;
-    }
+   public Collection<InventoryAction> mi() {
+      return this.aCv;
+   }
 
-    public int hashCode() {
-        int n2 = 31 + this.aCx;
-        return 31 * n2 + (this.aCy == null ? 0 : this.aCy.hashCode());
-    }
+   @Override
+   public int hashCode() {
+      int var1 = 31 + this.aCx;
+      return 31 * var1 + (this.aCy == null ? 0 : this.aCy.hashCode());
+   }
 
-    void a(MenuSlot menuSlot) {
-        ItemMeta itemMeta;
-        ItemStack itemStack = null;
-        if (menuSlot.mw().length > 1) {
-            String string;
-            itemMeta = null;
-            String[] stringArray = menuSlot.mw();
-            int n2 = stringArray.length;
-            for (int i2 = 0; i2 < n2 && (itemMeta = Material.getMaterial((String)(string = stringArray[i2]))) == null; ++i2) {
+   void a(MenuSlot var1) {
+      ItemStack var2 = null;
+      if (var1.mw().length > 1) {
+         Material var3 = null;
+
+         for (String var7 : var1.mw()) {
+            var3 = Material.getMaterial(var7);
+            if (var3 != null) {
+               break;
             }
-            itemStack = new ItemStack((Material)itemMeta, menuSlot.mv());
-        } else if (menuSlot.my() != null) {
-            itemStack = new ItemStack(menuSlot.my(), menuSlot.mv());
-        }
-        if (itemStack != null && (itemMeta = itemStack.getItemMeta()) != null) {
-            itemMeta.addItemFlags(new ItemFlag[]{ItemFlag.HIDE_ATTRIBUTES});
-            if (!menuSlot.mx().equals(aCA)) {
-                itemMeta.setLore(Arrays.asList(Messaging.H(Messaging.ab(menuSlot.mx())).split(aCB)));
+         }
+
+         var2 = new ItemStack(var3, var1.mv());
+      } else if (var1.my() != null) {
+         var2 = new ItemStack(var1.my(), var1.mv());
+      }
+
+      if (var2 != null) {
+         ItemMeta var8 = var2.getItemMeta();
+         if (var8 != null) {
+            var8.addItemFlags(ItemFlag.HIDE_ATTRIBUTES);
+            if (!var1.mx().equals(aCA)) {
+               var8.setLore(Arrays.asList(Messaging.H(Messaging.ab(var1.mx())).split(aCB)));
             }
-            if (!menuSlot.mm().equals(aCA)) {
-                itemMeta.setDisplayName(Messaging.H(Messaging.ab(menuSlot.mm())));
+
+            if (!var1.mm().equals(aCA)) {
+               var8.setDisplayName(Messaging.H(Messaging.ab(var1.mm())));
             }
-            itemStack.setItemMeta(itemMeta);
-        }
-        this.aCy.setItem(this.aCx, itemStack);
-    }
 
-    void c(NexusInventoryClickEvent nexusInventoryClickEvent) {
-        if (this.aCv == null && this.aCw.isEmpty() || this.aCv != null && !this.aCv.contains(nexusInventoryClickEvent.getAction())) {
-            nexusInventoryClickEvent.setCancelled(true);
-        }
-        for (Consumer consumer : Lists.newArrayList(this.aCw)) {
-            consumer.accept(nexusInventoryClickEvent);
-        }
-    }
+            var2.setItemMeta(var8);
+         }
+      }
 
-    public void b(Consumer<NexusInventoryClickEvent> consumer) {
-        this.aCw.clear();
-        this.aCw.add(consumer);
-    }
+      this.aCy.setItem(this.aCx, var2);
+   }
 
-    public void setDescription(String string) {
-        ItemStack itemStack = this.aCy.getItem(this.aCx);
-        ItemMeta itemMeta = itemStack.getItemMeta();
-        List<String> list = Messaging.I(string);
-        itemMeta.setDisplayName(ChatColor.RESET + list.get(0));
-        itemMeta.setLore(list.subList(1, list.size()));
-        itemMeta.addItemFlags(new ItemFlag[]{ItemFlag.HIDE_ATTRIBUTES});
-        itemStack.setItemMeta(itemMeta);
-        this.aCy.setItem(this.aCx, itemStack);
-    }
+   void c(NexusInventoryClickEvent var1) {
+      if (this.aCv == null && this.aCw.isEmpty() || this.aCv != null && !this.aCv.contains(var1.getAction())) {
+         var1.setCancelled(true);
+      }
 
-    public void d(Collection<InventoryAction> collection) {
-        this.aCv = collection == null || collection.isEmpty() ? EnumSet.allOf(InventoryAction.class) : EnumSet.copyOf(collection);
-    }
+      for (Consumer var3 : Lists.newArrayList(this.aCw)) {
+         var3.accept(var1);
+      }
+   }
 
-    public void c(ItemStack itemStack) {
-        this.aCy.setItem(this.aCx, itemStack);
-    }
+   public void b(Consumer<NexusInventoryClickEvent> var1) {
+      this.aCw.clear();
+      this.aCw.add(var1);
+   }
 
-    public void a(ItemStack itemStack, String string) {
-        this.a(itemStack, string, null);
-    }
+   public void setDescription(String var1) {
+      ItemStack var2 = this.aCy.getItem(this.aCx);
+      ItemMeta var3 = var2.getItemMeta();
+      List var4 = Messaging.I(var1);
+      var3.setDisplayName(ChatColor.RESET + (String)var4.get(0));
+      var3.setLore(var4.subList(1, var4.size()));
+      var3.addItemFlags(ItemFlag.HIDE_ATTRIBUTES);
+      var2.setItemMeta(var3);
+      this.aCy.setItem(this.aCx, var2);
+   }
 
-    public void a(ItemStack itemStack, String string, String string2) {
-        ItemMeta itemMeta = itemStack.getItemMeta();
-        itemMeta.setDisplayName(ChatColor.RESET + Messaging.H(string));
-        if (string2 != null) {
-            itemMeta.setLore(Arrays.asList(aCz.split(Messaging.H(string2))));
-        }
-        itemMeta.addItemFlags(new ItemFlag[]{ItemFlag.HIDE_ATTRIBUTES});
-        itemStack.setItemMeta(itemMeta);
-        this.aCy.setItem(this.aCx, itemStack);
-    }
+   public void d(Collection<InventoryAction> var1) {
+      this.aCv = var1 != null && !var1.isEmpty() ? EnumSet.copyOf(var1) : EnumSet.allOf(InventoryAction.class);
+   }
 
-    static {
-        aCA = nL.h("wcQFk28=", 1772559956);
-        aCB = nL.h("MT1/95rDCWKi", -1103727228);
-        aCC = nL.h("7LZ6tqElXSBQ", 1633339915);
-        aCz = Pattern.compile(aCC);
-    }
+   public void c(ItemStack var1) {
+      this.aCy.setItem(this.aCx, var1);
+   }
+
+   public void a(ItemStack var1, String var2) {
+      this.a(var1, var2, null);
+   }
+
+   public void a(ItemStack var1, String var2, String var3) {
+      ItemMeta var4 = var1.getItemMeta();
+      var4.setDisplayName(ChatColor.RESET + Messaging.H(var2));
+      if (var3 != null) {
+         var4.setLore(Arrays.asList(aCz.split(Messaging.H(var3))));
+      }
+
+      var4.addItemFlags(ItemFlag.HIDE_ATTRIBUTES);
+      var1.setItemMeta(var4);
+      this.aCy.setItem(this.aCx, var1);
+   }
 }
-

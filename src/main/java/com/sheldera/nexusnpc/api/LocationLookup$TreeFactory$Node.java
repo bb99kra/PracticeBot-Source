@@ -1,15 +1,11 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.nexusnpc.api;
 
 public class LocationLookup$TreeFactory$Node<T> {
-    public double[] aoe;
-    public T aof;
+   public double[] aoe;
+   public T aof;
 
-    public LocationLookup$TreeFactory$Node(double[] dArray, T t2) {
-        this.aoe = dArray;
-        this.aof = t2;
-    }
+   public LocationLookup$TreeFactory$Node(double[] var1, T var2) {
+      this.aoe = var1;
+      this.aof = (T)var2;
+   }
 }
-

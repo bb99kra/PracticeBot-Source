@@ -1,137 +1,115 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.NotNull
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.kyori.adventure.text;
 
 import java.util.List;
 import java.util.Objects;
 import nexus.libs.kyori.adventure.internal.Internals;
-import nexus.libs.kyori.adventure.text.AbstractComponent;
-import nexus.libs.kyori.adventure.text.Component;
-import nexus.libs.kyori.adventure.text.ComponentLike;
-import nexus.libs.kyori.adventure.text.ScoreComponent;
-import nexus.libs.kyori.adventure.text.ScoreComponent$Builder;
-import nexus.libs.kyori.adventure.text.ScoreComponentImpl$BuilderImpl;
 import nexus.libs.kyori.adventure.text.format.Style;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-final class ScoreComponentImpl
-extends AbstractComponent
-implements ScoreComponent {
-    private final String name;
-    private final String objective;
-    @Deprecated
-    @Nullable
-    private final String value;
+final class ScoreComponentImpl extends AbstractComponent implements ScoreComponent {
+   private final String name;
+   private final String objective;
+   @Deprecated
+   @Nullable
+   private final String value;
 
-    static ScoreComponent create(@NotNull List<? extends ComponentLike> list, @NotNull Style style, @NotNull String string, @NotNull String string2, @Nullable String string3) {
-        return new ScoreComponentImpl(ComponentLike.asComponents(list, IS_NOT_EMPTY), Objects.requireNonNull(style, "style"), Objects.requireNonNull(string, "name"), Objects.requireNonNull(string2, "objective"), string3);
-    }
+   static ScoreComponent create(
+      @NotNull List<? extends ComponentLike> var0, @NotNull Style var1, @NotNull String var2, @NotNull String var3, @Nullable String var4
+   ) {
+      return new ScoreComponentImpl(
+         ComponentLike.asComponents(var0, IS_NOT_EMPTY),
+         Objects.requireNonNull(var1, "style"),
+         Objects.requireNonNull(var2, "name"),
+         Objects.requireNonNull(var3, "objective"),
+         var4
+      );
+   }
 
-    ScoreComponentImpl(@NotNull List<Component> list, @NotNull Style style, @NotNull String string, @NotNull String string2, @Nullable String string3) {
-        super(list, style);
-        this.name = string;
-        this.objective = string2;
-        this.value = string3;
-    }
+   ScoreComponentImpl(@NotNull List<Component> var1, @NotNull Style var2, @NotNull String var3, @NotNull String var4, @Nullable String var5) {
+      super(var1, var2);
+      this.name = var3;
+      this.objective = var4;
+      this.value = var5;
+   }
 
-    @Override
-    @NotNull
-    public String name() {
-        return this.name;
-    }
+   @NotNull
+   @Override
+   public String name() {
+      return this.name;
+   }
 
-    @Override
-    @NotNull
-    public ScoreComponent name(@NotNull String string) {
-        if (Objects.equals(this.name, string)) {
-            return this;
-        }
-        return ScoreComponentImpl.create(this.children, this.style, string, this.objective, this.value);
-    }
+   @NotNull
+   @Override
+   public ScoreComponent name(@NotNull String var1) {
+      return (ScoreComponent)(Objects.equals(this.name, var1) ? this : create(this.children, this.style, var1, this.objective, this.value));
+   }
 
-    @Override
-    @NotNull
-    public String objective() {
-        return this.objective;
-    }
+   @NotNull
+   @Override
+   public String objective() {
+      return this.objective;
+   }
 
-    @Override
-    @NotNull
-    public ScoreComponent objective(@NotNull String string) {
-        if (Objects.equals(this.objective, string)) {
-            return this;
-        }
-        return ScoreComponentImpl.create(this.children, this.style, this.name, string, this.value);
-    }
+   @NotNull
+   @Override
+   public ScoreComponent objective(@NotNull String var1) {
+      return (ScoreComponent)(Objects.equals(this.objective, var1) ? this : create(this.children, this.style, this.name, var1, this.value));
+   }
 
-    @Override
-    @Deprecated
-    @Nullable
-    public String value() {
-        return this.value;
-    }
+   @Deprecated
+   @Nullable
+   @Override
+   public String value() {
+      return this.value;
+   }
 
-    @Override
-    @Deprecated
-    @NotNull
-    public ScoreComponent value(@Nullable String string) {
-        if (Objects.equals(this.value, string)) {
-            return this;
-        }
-        return ScoreComponentImpl.create(this.children, this.style, this.name, this.objective, string);
-    }
+   @Deprecated
+   @NotNull
+   @Override
+   public ScoreComponent value(@Nullable String var1) {
+      return (ScoreComponent)(Objects.equals(this.value, var1) ? this : create(this.children, this.style, this.name, this.objective, var1));
+   }
 
-    @Override
-    @NotNull
-    public ScoreComponent children(@NotNull List<? extends ComponentLike> list) {
-        return ScoreComponentImpl.create(list, this.style, this.name, this.objective, this.value);
-    }
+   @NotNull
+   public ScoreComponent children(@NotNull List<? extends ComponentLike> var1) {
+      return create(var1, this.style, this.name, this.objective, this.value);
+   }
 
-    @Override
-    @NotNull
-    public ScoreComponent style(@NotNull Style style) {
-        return ScoreComponentImpl.create(this.children, style, this.name, this.objective, this.value);
-    }
+   @NotNull
+   public ScoreComponent style(@NotNull Style var1) {
+      return create(this.children, var1, this.name, this.objective, this.value);
+   }
 
-    @Override
-    public boolean equals(@Nullable Object object) {
-        if (this == object) {
-            return true;
-        }
-        if (!(object instanceof ScoreComponent)) {
-            return false;
-        }
-        if (!super.equals(object)) {
-            return false;
-        }
-        ScoreComponent scoreComponent = (ScoreComponent)object;
-        return Objects.equals(this.name, scoreComponent.name()) && Objects.equals(this.objective, scoreComponent.objective()) && Objects.equals(this.value, scoreComponent.value());
-    }
+   @Override
+   public boolean equals(@Nullable Object var1) {
+      if (this == var1) {
+         return true;
+      } else if (!(var1 instanceof ScoreComponent)) {
+         return false;
+      } else if (!super.equals(var1)) {
+         return false;
+      } else {
+         ScoreComponent var2 = (ScoreComponent)var1;
+         return Objects.equals(this.name, var2.name()) && Objects.equals(this.objective, var2.objective()) && Objects.equals(this.value, var2.value());
+      }
+   }
 
-    @Override
-    public int hashCode() {
-        int n2 = super.hashCode();
-        n2 = 31 * n2 + this.name.hashCode();
-        n2 = 31 * n2 + this.objective.hashCode();
-        n2 = 31 * n2 + Objects.hashCode(this.value);
-        return n2;
-    }
+   @Override
+   public int hashCode() {
+      int var1 = super.hashCode();
+      var1 = 31 * var1 + this.name.hashCode();
+      var1 = 31 * var1 + this.objective.hashCode();
+      return 31 * var1 + Objects.hashCode(this.value);
+   }
 
-    @Override
-    public String toString() {
-        return Internals.toString(this);
-    }
+   @Override
+   public String toString() {
+      return Internals.toString(this);
+   }
 
-    @Override
-    @NotNull
-    public ScoreComponent$Builder toBuilder() {
-        return new ScoreComponentImpl$BuilderImpl(this);
-    }
+   @NotNull
+   public ScoreComponent$Builder toBuilder() {
+      return new ScoreComponentImpl$BuilderImpl(this);
+   }
 }
-

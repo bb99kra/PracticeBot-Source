@@ -1,58 +1,16 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.google.common.collect.ImmutableSet
- *  net.minecraft.core.BlockPos
- *  net.minecraft.core.BlockPos$MutableBlockPos
- *  net.minecraft.core.Direction
- *  net.minecraft.core.Position
- *  net.minecraft.core.SectionPos
- *  net.minecraft.core.Vec3i
- *  net.minecraft.tags.BlockTags
- *  net.minecraft.util.Mth
- *  net.minecraft.util.profiling.Profiler
- *  net.minecraft.util.profiling.ProfilerFiller
- *  net.minecraft.world.entity.Entity
- *  net.minecraft.world.entity.EntityTypes
- *  net.minecraft.world.entity.LivingEntity
- *  net.minecraft.world.entity.Mob
- *  net.minecraft.world.entity.ai.attributes.AttributeInstance
- *  net.minecraft.world.entity.ai.attributes.Attributes
- *  net.minecraft.world.entity.ai.navigation.PathNavigation
- *  net.minecraft.world.entity.monster.cubemob.Slime
- *  net.minecraft.world.level.BlockGetter
- *  net.minecraft.world.level.Level
- *  net.minecraft.world.level.PathNavigationRegion
- *  net.minecraft.world.level.block.Blocks
- *  net.minecraft.world.level.block.state.BlockState
- *  net.minecraft.world.level.chunk.LevelChunk
- *  net.minecraft.world.level.pathfinder.Node
- *  net.minecraft.world.level.pathfinder.NodeEvaluator
- *  net.minecraft.world.level.pathfinder.Path
- *  net.minecraft.world.level.pathfinder.PathFinder
- *  net.minecraft.world.level.pathfinder.PathType
- *  net.minecraft.world.level.pathfinder.WalkNodeEvaluator
- *  net.minecraft.world.phys.Vec3
- */
 package com.sheldera.practicebot.x;
 
 import com.google.common.collect.ImmutableSet;
-import com.sheldera.practicebot.x.gw;
-import com.sheldera.practicebot.x.nL;
-import com.sheldera.practicebot.x.nl;
-import com.sheldera.practicebot.x.no;
-import com.sheldera.practicebot.x.nr;
+import java.util.Collection;
 import java.util.HashSet;
-import java.util.Iterator;
 import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.Position;
 import net.minecraft.core.SectionPos;
 import net.minecraft.core.Vec3i;
+import net.minecraft.core.BlockPos.MutableBlockPos;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.Mth;
 import net.minecraft.util.profiling.Profiler;
@@ -60,12 +18,10 @@ import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.monster.cubemob.Slime;
-import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.PathNavigationRegion;
 import net.minecraft.world.level.block.Blocks;
@@ -79,512 +35,528 @@ import net.minecraft.world.level.pathfinder.PathType;
 import net.minecraft.world.level.pathfinder.WalkNodeEvaluator;
 import net.minecraft.world.phys.Vec3;
 
-public class nk
-extends PathNavigation {
-    private boolean bOJ;
-    private boolean bSC;
-    private final AttributeInstance bWL;
-    protected boolean hasDelayedRecomputation;
-    private boolean bOL;
-    protected int lastStuckCheck;
-    protected Vec3 lastStuckCheckPos = Vec3.ZERO;
-    protected long lastTimeoutCheck;
-    protected float maxDistanceToWaypoint = 0.5f;
-    private float bOM = 1.0f;
-    private final LivingEntity bWM;
-    private final nr mvmt;
-    protected nl nodeEvaluator;
-    protected Path path;
-    private final no bWN;
-    private int bOO;
-    private float bSF = 16.0f;
-    protected double speedModifier;
-    private BlockPos bSG;
-    protected int tick;
-    protected long timeLastRecompute;
-    protected Vec3i timeoutCachedNode = Vec3i.ZERO;
-    protected double timeoutLimit;
-    protected long timeoutTimer;
-    private static final /* synthetic */ String bWO;
+public class nk extends PathNavigation {
+   private boolean bOJ;
+   private boolean bSC;
+   private final AttributeInstance bWL;
+   protected boolean hasDelayedRecomputation;
+   private boolean bOL;
+   protected int lastStuckCheck;
+   protected Vec3 lastStuckCheckPos = Vec3.ZERO;
+   protected long lastTimeoutCheck;
+   protected float maxDistanceToWaypoint = 0.5F;
+   private float bOM = 1.0F;
+   private final LivingEntity bWM;
+   private final nr mvmt;
+   protected nl nodeEvaluator;
+   protected Path path;
+   private final no bWN;
+   private int bOO;
+   private float bSF = 16.0F;
+   protected double speedModifier;
+   private BlockPos bSG;
+   protected int tick;
+   protected long timeLastRecompute;
+   protected Vec3i timeoutCachedNode = Vec3i.ZERO;
+   protected double timeoutLimit;
+   protected long timeoutTimer;
 
-    public nk(LivingEntity livingEntity, Level level) {
-        super((Mob)new Slime(EntityTypes.SLIME, level), level);
-        this.bWM = livingEntity;
-        this.mvmt = nr.from((Entity)livingEntity);
-        this.bWL = livingEntity.getAttribute(Attributes.FOLLOW_RANGE);
-        this.nodeEvaluator = new nl();
-        this.nodeEvaluator.setCanPassDoors(true);
-        this.bWN = new no(this.nodeEvaluator, gw.MINECRAFT_PATHFINDER_MAXIMUM_VISITED_NODES.asInt());
-    }
+   public nk(LivingEntity var1, Level var2) {
+      super(new Slime(EntityTypes.SLIME, var2), var2);
+      this.bWM = var1;
+      this.mvmt = nr.from(var1);
+      this.bWL = var1.getAttribute(Attributes.FOLLOW_RANGE);
+      this.nodeEvaluator = new nl();
+      this.nodeEvaluator.setCanPassDoors(true);
+      this.bWN = new no(this.nodeEvaluator, gw.MINECRAFT_PATHFINDER_MAXIMUM_VISITED_NODES.asInt());
+   }
 
-    public boolean canCutCorner(PathType pathType) {
-        return pathType != PathType.FIRE_IN_NEIGHBOR && pathType != PathType.DAMAGING_IN_NEIGHBOR && pathType != PathType.WALKABLE_DOOR;
-    }
+   public boolean canCutCorner(PathType var1) {
+      return var1 != PathType.FIRE_IN_NEIGHBOR && var1 != PathType.DAMAGING_IN_NEIGHBOR && var1 != PathType.WALKABLE_DOOR;
+   }
 
-    public boolean canFloat() {
-        return this.nodeEvaluator.canFloat();
-    }
+   public boolean canFloat() {
+      return this.nodeEvaluator.canFloat();
+   }
 
-    protected boolean canMoveDirectly(Vec3 vec3, Vec3 vec32) {
-        return false;
-    }
+   protected boolean canMoveDirectly(Vec3 var1, Vec3 var2) {
+      return false;
+   }
 
-    public boolean canNavigateGround() {
-        return true;
-    }
+   public boolean canNavigateGround() {
+      return true;
+   }
 
-    public boolean canOpenDoors() {
-        return this.nodeEvaluator.canPassDoors();
-    }
+   public boolean canOpenDoors() {
+      return this.nodeEvaluator.canPassDoors();
+   }
 
-    public boolean canPassDoors() {
-        return this.nodeEvaluator.canPassDoors();
-    }
+   public boolean canPassDoors() {
+      return this.nodeEvaluator.canPassDoors();
+   }
 
-    protected boolean canUpdatePath() {
-        return this.bWM.onGround() || this.bWM.isInLiquid() || this.bWM.isPassenger();
-    }
+   protected boolean canUpdatePath() {
+      return this.bWM.onGround() || this.bWM.isInLiquid() || this.bWM.isPassenger();
+   }
 
-    public Path createPath(BlockPos blockPos, int n2) {
-        LevelChunk levelChunk = this.level.getChunkSource().getChunkNow(SectionPos.blockToSectionCoord((int)blockPos.getX()), SectionPos.blockToSectionCoord((int)blockPos.getZ()));
-        if (levelChunk == null) {
-            return null;
-        }
-        if (!this.bSC) {
-            blockPos = this.b(levelChunk, blockPos, n2);
-        }
-        return this.supercreatePath(blockPos, n2);
-    }
+   public Path createPath(BlockPos var1, int var2) {
+      LevelChunk var3 = this.level.getChunkSource().getChunkNow(SectionPos.blockToSectionCoord(var1.getX()), SectionPos.blockToSectionCoord(var1.getZ()));
+      if (var3 == null) {
+         return null;
+      } else {
+         if (!this.bSC) {
+            var1 = this.b(var3, var1, var2);
+         }
 
-    public Path createPath(BlockPos blockPos, int n2, int n3) {
-        return this.createPath((Set<BlockPos>)ImmutableSet.of((Object)blockPos), 8, false, n2, n3);
-    }
+         return this.supercreatePath(var1, var2);
+      }
+   }
 
-    public Path createPath(Entity entity, int n2) {
-        return this.createPath(entity.blockPosition(), n2);
-    }
+   public Path createPath(BlockPos var1, int var2, int var3) {
+      return this.createPath(ImmutableSet.of(var1), 8, false, var2, var3);
+   }
 
-    protected Path createPath(Set<BlockPos> set, Entity entity, int n2, boolean bl2, int n3, float f2) {
-        if (set.isEmpty()) {
-            return null;
-        }
-        if (this.bWM.getY() < (double)this.level.getMinY()) {
-            return null;
-        }
-        if (!this.canUpdatePath()) {
-            return null;
-        }
-        if (this.path != null && !this.path.isDone() && set.contains(this.bSG)) {
-            return this.path;
-        }
-        boolean bl3 = false;
-        Iterator<BlockPos> iterator = set.iterator();
-        while (true) {
-            BlockPos blockPos;
-            if (!iterator.hasNext()) {
-                ProfilerFiller profilerFiller = Profiler.get();
-                profilerFiller.push(bWO);
-                blockPos = bl2 ? this.bWM.blockPosition().above() : this.bWM.blockPosition();
-                int n4 = (int)(f2 + (float)n2);
-                PathNavigationRegion pathNavigationRegion = new PathNavigationRegion(this.level, blockPos.offset(-n4, -n4, -n4), blockPos.offset(n4, n4, n4));
-                Path path = this.bWN.findPath(pathNavigationRegion, this.bWM, set, f2, n3, this.bOM);
-                profilerFiller.pop();
-                if (path != null && path.getTarget() != null) {
-                    this.bSG = path.getTarget();
-                    this.bOO = n3;
-                    this.tg();
-                }
-                return path;
+   public Path createPath(Entity var1, int var2) {
+      return this.createPath(var1.blockPosition(), var2);
+   }
+
+   protected Path createPath(Set<BlockPos> var1, Entity var2, int var3, boolean var4, int var5, float var6) {
+      if (var1.isEmpty()) {
+         return null;
+      } else if (this.bWM.getY() < this.level.getMinY()) {
+         return null;
+      } else if (!this.canUpdatePath()) {
+         return null;
+      } else if (this.path != null && !this.path.isDone() && var1.contains(this.bSG)) {
+         return this.path;
+      } else {
+         boolean var7 = false;
+
+         for (BlockPos var9 : var1) {
+            if (!this.bWM.level().getWorldBorder().isWithinBounds(var9)) {
+               if (!var7) {
+                  var7 = true;
+                  var1 = new HashSet((Collection)var1);
+               }
+
+               var1.remove(var9);
+               if (var1.isEmpty()) {
+                  return null;
+               }
             }
-            blockPos = iterator.next();
-            if (this.bWM.level().getWorldBorder().isWithinBounds(blockPos)) continue;
-            if (!bl3) {
-                bl3 = true;
-                set = new HashSet<BlockPos>(set);
-            }
-            set.remove(blockPos);
-            if (set.isEmpty()) break;
-        }
-        return null;
-    }
+         }
 
-    public Path createPath(Set<BlockPos> set, int n2) {
-        return this.createPath(set, 8, false, n2);
-    }
-
-    protected Path createPath(Set<BlockPos> set, int n2, boolean bl2, int n3) {
-        return this.createPath(set, n2, bl2, n3, (float)this.bWL.getValue());
-    }
-
-    protected Path createPath(Set<BlockPos> set, int n2, boolean bl2, int n3, float f2) {
-        int n4;
-        if (set.isEmpty() || this.bWM.getY() < (double)this.level.getMinY() || !this.canUpdatePath()) {
-            return null;
-        }
-        if (this.path != null && !this.path.isDone() && set.contains(this.bSG)) {
-            return this.path;
-        }
-        BlockPos blockPos = bl2 ? this.bWM.blockPosition().above() : this.bWM.blockPosition();
-        PathNavigationRegion pathNavigationRegion = new PathNavigationRegion(this.level, blockPos.offset(-(n4 = (int)(f2 + (float)n2)), -n4, -n4), blockPos.offset(n4, n4, n4));
-        Path path = this.bWN.findPath(pathNavigationRegion, this.bWM, set, f2, n3, this.bOM);
-        if (path != null && path.getTarget() != null) {
-            this.bSG = path.getTarget();
-            this.bOO = n3;
+         ProfilerFiller var10 = Profiler.get();
+         var10.push(bWO);
+         BlockPos var14 = var4 ? this.bWM.blockPosition().above() : this.bWM.blockPosition();
+         int var11 = (int)(var6 + var3);
+         PathNavigationRegion var12 = new PathNavigationRegion(this.level, var14.offset(-var11, -var11, -var11), var14.offset(var11, var11, var11));
+         Path var13 = this.bWN.findPath(var12, this.bWM, (Set<BlockPos>)var1, var6, var5, this.bOM);
+         var10.pop();
+         if (var13 != null && var13.getTarget() != null) {
+            this.bSG = var13.getTarget();
+            this.bOO = var5;
             this.tg();
-        }
-        return path;
-    }
+         }
 
-    public Path createPath(Stream<BlockPos> stream, int n2) {
-        return this.createPath(stream.collect(Collectors.toSet()), 8, false, n2);
-    }
+         return var13;
+      }
+   }
 
-    protected PathFinder createPathFinder(int n2) {
-        return new PathFinder((NodeEvaluator)this.nodeEvaluator, n2);
-    }
+   public Path createPath(Set<BlockPos> var1, int var2) {
+      return this.createPath(var1, 8, false, var2);
+   }
 
-    protected void doStuckDetection(Vec3 vec3) {
-        if (this.tick - this.lastStuckCheck > 100) {
-            float f2 = this.bWM.getSpeed() >= 1.0f ? this.bWM.getSpeed() : this.bWM.getSpeed() * this.bWM.getSpeed();
-            float f3 = f2 * 100.0f * 0.25f;
-            if (vec3.distanceToSqr(this.lastStuckCheckPos) < (double)(f3 * f3)) {
-                this.bOL = true;
-                this.stop();
+   protected Path createPath(Set<BlockPos> var1, int var2, boolean var3, int var4) {
+      return this.createPath(var1, var2, var3, var4, (float)this.bWL.getValue());
+   }
+
+   protected Path createPath(Set<BlockPos> var1, int var2, boolean var3, int var4, float var5) {
+      if (var1.isEmpty() || this.bWM.getY() < this.level.getMinY() || !this.canUpdatePath()) {
+         return null;
+      } else if (this.path != null && !this.path.isDone() && var1.contains(this.bSG)) {
+         return this.path;
+      } else {
+         BlockPos var6 = var3 ? this.bWM.blockPosition().above() : this.bWM.blockPosition();
+         int var7 = (int)(var5 + var2);
+         PathNavigationRegion var8 = new PathNavigationRegion(this.level, var6.offset(-var7, -var7, -var7), var6.offset(var7, var7, var7));
+         Path var9 = this.bWN.findPath(var8, this.bWM, var1, var5, var4, this.bOM);
+         if (var9 != null && var9.getTarget() != null) {
+            this.bSG = var9.getTarget();
+            this.bOO = var4;
+            this.tg();
+         }
+
+         return var9;
+      }
+   }
+
+   public Path createPath(Stream<BlockPos> var1, int var2) {
+      return this.createPath(var1.collect(Collectors.toSet()), 8, false, var2);
+   }
+
+   protected PathFinder createPathFinder(int var1) {
+      return new PathFinder(this.nodeEvaluator, var1);
+   }
+
+   protected void doStuckDetection(Vec3 var1) {
+      if (this.tick - this.lastStuckCheck > 100) {
+         float var2 = this.bWM.getSpeed() >= 1.0F ? this.bWM.getSpeed() : this.bWM.getSpeed() * this.bWM.getSpeed();
+         float var3 = var2 * 100.0F * 0.25F;
+         if (var1.distanceToSqr(this.lastStuckCheckPos) < var3 * var3) {
+            this.bOL = true;
+            this.stop();
+         } else {
+            this.bOL = false;
+         }
+
+         this.lastStuckCheck = this.tick;
+         this.lastStuckCheckPos = var1;
+      }
+
+      if (this.path != null && !this.path.isDone()) {
+         BlockPos var7 = this.path.getNextNodePos();
+         long var8 = this.level.getGameTime();
+         if (var7.equals(this.timeoutCachedNode)) {
+            this.timeoutTimer = this.timeoutTimer + (var8 - this.lastTimeoutCheck);
+         } else {
+            this.timeoutCachedNode = var7;
+            double var5 = var1.distanceTo(Vec3.atBottomCenterOf(this.timeoutCachedNode));
+            this.timeoutLimit = this.bWM.getSpeed() > 0.0F ? var5 / this.bWM.getSpeed() * 20.0 : 0.0;
+         }
+
+         if (this.timeoutLimit > 0.0 && this.timeoutTimer > this.timeoutLimit * 3.0) {
+            this.th();
+         }
+
+         this.lastTimeoutCheck = var8;
+      }
+   }
+
+   final BlockPos b(LevelChunk var1, BlockPos var2, int var3) {
+      if (var1.getBlockState((BlockPos)var2).isAir()) {
+         MutableBlockPos var4 = var2.mutable().move(Direction.DOWN);
+
+         while (var4.getY() >= this.level.getMinY() && var1.getBlockState(var4).isAir()) {
+            var4.move(Direction.DOWN);
+         }
+
+         if (var4.getY() >= this.level.getMinY()) {
+            return var4.above();
+         }
+
+         var4.setY(var2.getY() + 1);
+
+         while (var4.getY() <= this.level.getMaxY() && var1.getBlockState(var4).isAir()) {
+            var4.move(Direction.UP);
+         }
+
+         var2 = var4;
+      }
+
+      if (!var1.getBlockState((BlockPos)var2).isSolid()) {
+         return (BlockPos)var2;
+      } else {
+         MutableBlockPos var5 = var2.mutable().move(Direction.UP);
+
+         while (var5.getY() <= this.level.getMaxY() && var1.getBlockState(var5).isSolid()) {
+            var5.move(Direction.UP);
+         }
+
+         return var5.immutable();
+      }
+   }
+
+   protected void followThePath() {
+      Vec3 var1 = this.getTempMobPos();
+      this.maxDistanceToWaypoint = this.bWM.getBbWidth() > 0.75F ? this.bWM.getBbWidth() / 2.0F : 0.75F - this.bWM.getBbWidth() / 2.0F;
+      BlockPos var2 = this.path.getNextNodePos();
+      double var3 = Math.abs(this.bWM.getX() - (var2.getX() + 0.5));
+      double var5 = Math.abs(this.bWM.getY() - var2.getY());
+      double var7 = Math.abs(this.bWM.getZ() - (var2.getZ() + 0.5));
+      boolean var9 = var3 < this.maxDistanceToWaypoint && var7 < this.maxDistanceToWaypoint && var5 < 1.0;
+      if (var9 || this.canCutCorner(this.path.getNextNode().type) && this.b(var1)) {
+         this.path.advance();
+      }
+
+      this.doStuckDetection(var1);
+   }
+
+   protected double getGroundY(Vec3 var1) {
+      BlockPos var2 = BlockPos.containing(var1);
+      return this.level.getBlockState(var2.below()).isAir() ? var1.y : WalkNodeEvaluator.getFloorLevel(this.level, var2);
+   }
+
+   public float getMaxDistanceToWaypoint() {
+      return this.maxDistanceToWaypoint;
+   }
+
+   private float tn() {
+      return Math.max((float)this.bWM.getAttributeValue(Attributes.FOLLOW_RANGE), this.bSF);
+   }
+
+   public NodeEvaluator getNodeEvaluator() {
+      return this.nodeEvaluator;
+   }
+
+   public Path getPath() {
+      return this.path;
+   }
+
+   public Path getPathEntity() {
+      return this.path;
+   }
+
+   private int tf() {
+      if (this.bWM.isInWater() && this.canFloat()) {
+         int var1 = this.bWM.getBlockY();
+         BlockState var2 = this.level.getBlockState(BlockPos.containing(this.bWM.getX(), var1, this.bWM.getZ()));
+         int var3 = 0;
+
+         while (var2.is(Blocks.WATER)) {
+            var2 = this.level.getBlockState(BlockPos.containing(this.bWM.getX(), ++var1, this.bWM.getZ()));
+            if (++var3 > 16) {
+               return this.bWM.getBlockY();
+            }
+         }
+
+         return var1;
+      } else {
+         return Mth.floor(this.bWM.getY() + 0.5);
+      }
+   }
+
+   public BlockPos getTargetPos() {
+      return this.bSG;
+   }
+
+   protected Vec3 getTempMobPos() {
+      return new Vec3(this.bWM.getX(), this.tf(), this.bWM.getZ());
+   }
+
+   protected boolean hasValidPathType(PathType var1) {
+      if (var1 == PathType.WATER) {
+         return false;
+      } else {
+         return var1 == PathType.LAVA ? false : var1 != PathType.OPEN;
+      }
+   }
+
+   public boolean isDone() {
+      return this.path == null || this.path.isDone();
+   }
+
+   public boolean isInProgress() {
+      return !this.isDone();
+   }
+
+   public boolean isStableDestination(BlockPos var1) {
+      BlockPos var2 = var1.below();
+      return this.level.getBlockState(var2).isSolidRender();
+   }
+
+   public boolean isStuck() {
+      return this.bOL;
+   }
+
+   public boolean moveTo(double var1, double var3, double var5, double var7) {
+      return this.moveTo(this.createPath(BlockPos.containing(var1, var3, var5), 1), var7);
+   }
+
+   public boolean moveTo(Entity var1, double var2) {
+      Path var4 = this.createPath(var1, 1);
+      return var4 != null && this.moveTo(var4, var2);
+   }
+
+   public boolean moveTo(Path var1, double var2) {
+      if (var1 == null) {
+         this.path = null;
+         return false;
+      } else {
+         if (!var1.sameAs(this.path)) {
+            this.path = var1;
+         }
+
+         if (this.isDone()) {
+            return false;
+         } else {
+            this.trimPath();
+            if (this.path.getNodeCount() <= 0) {
+               return false;
             } else {
-                this.bOL = false;
+               this.speedModifier = var2;
+               Vec3 var4 = this.getTempMobPos();
+               this.lastStuckCheck = this.tick;
+               this.lastStuckCheckPos = var4;
+               return true;
             }
-            this.lastStuckCheck = this.tick;
-            this.lastStuckCheckPos = vec3;
-        }
-        if (this.path != null && !this.path.isDone()) {
-            BlockPos blockPos = this.path.getNextNodePos();
-            long l2 = this.level.getGameTime();
-            if (blockPos.equals((Object)this.timeoutCachedNode)) {
-                this.timeoutTimer += l2 - this.lastTimeoutCheck;
-            } else {
-                this.timeoutCachedNode = blockPos;
-                double d2 = vec3.distanceTo(Vec3.atBottomCenterOf((Vec3i)this.timeoutCachedNode));
-                double d3 = this.timeoutLimit = this.bWM.getSpeed() > 0.0f ? d2 / (double)this.bWM.getSpeed() * 20.0 : 0.0;
-            }
-            if (this.timeoutLimit > 0.0 && (double)this.timeoutTimer > this.timeoutLimit * 3.0) {
-                this.th();
-            }
-            this.lastTimeoutCheck = l2;
-        }
-    }
+         }
+      }
+   }
 
-    final BlockPos b(LevelChunk levelChunk, BlockPos blockPos, int n2) {
-        BlockPos.MutableBlockPos mutableBlockPos;
-        if (levelChunk.getBlockState(blockPos).isAir()) {
-            mutableBlockPos = blockPos.mutable().move(Direction.DOWN);
-            while (mutableBlockPos.getY() >= this.level.getMinY() && levelChunk.getBlockState((BlockPos)mutableBlockPos).isAir()) {
-                mutableBlockPos.move(Direction.DOWN);
-            }
-            if (mutableBlockPos.getY() >= this.level.getMinY()) {
-                return mutableBlockPos.above();
-            }
-            mutableBlockPos.setY(blockPos.getY() + 1);
-            while (mutableBlockPos.getY() <= this.level.getMaxY() && levelChunk.getBlockState((BlockPos)mutableBlockPos).isAir()) {
-                mutableBlockPos.move(Direction.UP);
-            }
-            blockPos = mutableBlockPos;
-        }
-        if (!levelChunk.getBlockState(blockPos).isSolid()) {
-            return blockPos;
-        }
-        mutableBlockPos = blockPos.mutable().move(Direction.UP);
-        while (mutableBlockPos.getY() <= this.level.getMaxY() && levelChunk.getBlockState((BlockPos)mutableBlockPos).isSolid()) {
-            mutableBlockPos.move(Direction.UP);
-        }
-        return mutableBlockPos.immutable();
-    }
+   public void recomputePath() {
+      if (this.level.getGameTime() - this.timeLastRecompute <= 20L || !this.canUpdatePath()) {
+         this.hasDelayedRecomputation = true;
+      } else if (this.bSG != null) {
+         this.path = null;
+         this.path = this.createPath(this.bSG, this.bOO);
+         this.timeLastRecompute = this.level.getGameTime();
+         this.hasDelayedRecomputation = false;
+      }
+   }
 
-    protected void followThePath() {
-        boolean bl2;
-        Vec3 vec3 = this.getTempMobPos();
-        this.maxDistanceToWaypoint = this.bWM.getBbWidth() > 0.75f ? this.bWM.getBbWidth() / 2.0f : 0.75f - this.bWM.getBbWidth() / 2.0f;
-        BlockPos blockPos = this.path.getNextNodePos();
-        double d2 = Math.abs(this.bWM.getX() - ((double)blockPos.getX() + 0.5));
-        double d3 = Math.abs(this.bWM.getY() - (double)blockPos.getY());
-        double d4 = Math.abs(this.bWM.getZ() - ((double)blockPos.getZ() + 0.5));
-        boolean bl3 = bl2 = d2 < (double)this.maxDistanceToWaypoint && d4 < (double)this.maxDistanceToWaypoint && d3 < 1.0;
-        if (bl2 || this.canCutCorner(this.path.getNextNode().type) && this.b(vec3)) {
-            this.path.advance();
-        }
-        this.doStuckDetection(vec3);
-    }
+   public void resetMaxVisitedNodesMultiplier() {
+      this.bOM = 1.0F;
+   }
 
-    protected double getGroundY(Vec3 vec3) {
-        BlockPos blockPos = BlockPos.containing((Position)vec3);
-        return this.level.getBlockState(blockPos.below()).isAir() ? vec3.y : WalkNodeEvaluator.getFloorLevel((BlockGetter)this.level, (BlockPos)blockPos);
-    }
+   private void tg() {
+      this.timeoutCachedNode = Vec3i.ZERO;
+      this.timeoutTimer = 0L;
+      this.timeoutLimit = 0.0;
+      this.bOL = false;
+   }
 
-    public float getMaxDistanceToWaypoint() {
-        return this.maxDistanceToWaypoint;
-    }
+   public void setAvoidSun(boolean var1) {
+      this.bOJ = var1;
+   }
 
-    private float tn() {
-        return Math.max((float)this.bWM.getAttributeValue(Attributes.FOLLOW_RANGE), this.bSF);
-    }
+   public void setCanFloat(boolean var1) {
+      this.nodeEvaluator.setCanFloat(var1);
+   }
 
-    public NodeEvaluator getNodeEvaluator() {
-        return this.nodeEvaluator;
-    }
+   public void setCanOpenDoors(boolean var1) {
+      this.nodeEvaluator.setCanOpenDoors(var1);
+   }
 
-    public Path getPath() {
-        return this.path;
-    }
+   public void setCanPassDoors(boolean var1) {
+      this.nodeEvaluator.setCanPassDoors(var1);
+   }
 
-    public Path getPathEntity() {
-        return this.path;
-    }
+   public void setMaxVisitedNodesMultiplier(float var1) {
+      this.bOM = var1;
+   }
 
-    private int tf() {
-        if (this.bWM.isInWater() && this.canFloat()) {
-            int n2 = this.bWM.getBlockY();
-            BlockState blockState = this.level.getBlockState(BlockPos.containing((double)this.bWM.getX(), (double)n2, (double)this.bWM.getZ()));
-            int n3 = 0;
-            do {
-                if (!blockState.is((Object)Blocks.WATER)) {
-                    return n2;
-                }
-                blockState = this.level.getBlockState(BlockPos.containing((double)this.bWM.getX(), (double)(++n2), (double)this.bWM.getZ()));
-            } while (++n3 <= 16);
-            return this.bWM.getBlockY();
-        }
-        return Mth.floor((double)(this.bWM.getY() + 0.5));
-    }
+   public void setRequiredPathLength(float var1) {
+      this.bSF = var1;
+      this.updatePathfinderMaxVisitedNodes();
+   }
 
-    public BlockPos getTargetPos() {
-        return this.bSG;
-    }
+   public void setSpeedModifier(double var1) {
+      this.speedModifier = var1;
+   }
 
-    protected Vec3 getTempMobPos() {
-        return new Vec3(this.bWM.getX(), (double)this.tf(), this.bWM.getZ());
-    }
+   public boolean shouldRecomputePath(BlockPos var1) {
+      if (this.hasDelayedRecomputation) {
+         return false;
+      } else if (this.path != null && !this.path.isDone() && this.path.getNodeCount() != 0) {
+         Node var2 = this.path.getEndNode();
+         Vec3 var3 = new Vec3((var2.x + this.bWM.getX()) / 2.0, (var2.y + this.bWM.getY()) / 2.0, (var2.z + this.bWM.getZ()) / 2.0);
+         return var1.closerToCenterThan(var3, this.path.getNodeCount() - this.path.getNextNodeIndex());
+      } else {
+         return false;
+      }
+   }
 
-    protected boolean hasValidPathType(PathType pathType) {
-        if (pathType == PathType.WATER) {
+   private boolean b(Vec3 var1) {
+      if (this.path.getNextNodeIndex() + 1 >= this.path.getNodeCount()) {
+         return false;
+      } else {
+         Vec3 var2 = Vec3.atBottomCenterOf(this.path.getNextNodePos());
+         if (!var1.closerThan(var2, 2.0)) {
             return false;
-        }
-        if (pathType == PathType.LAVA) {
-            return false;
-        }
-        return pathType != PathType.OPEN;
-    }
-
-    public boolean isDone() {
-        return this.path == null || this.path.isDone();
-    }
-
-    public boolean isInProgress() {
-        return !this.isDone();
-    }
-
-    public boolean isStableDestination(BlockPos blockPos) {
-        BlockPos blockPos2 = blockPos.below();
-        return this.level.getBlockState(blockPos2).isSolidRender();
-    }
-
-    public boolean isStuck() {
-        return this.bOL;
-    }
-
-    public boolean moveTo(double d2, double d3, double d4, double d5) {
-        return this.moveTo(this.createPath(BlockPos.containing((double)d2, (double)d3, (double)d4), 1), d5);
-    }
-
-    public boolean moveTo(Entity entity, double d2) {
-        Path path = this.createPath(entity, 1);
-        return path != null && this.moveTo(path, d2);
-    }
-
-    public boolean moveTo(Path path, double d2) {
-        if (path == null) {
-            this.path = null;
-            return false;
-        }
-        if (!path.sameAs(this.path)) {
-            this.path = path;
-        }
-        if (this.isDone()) {
-            return false;
-        }
-        this.trimPath();
-        if (this.path.getNodeCount() <= 0) {
-            return false;
-        }
-        this.speedModifier = d2;
-        Vec3 vec3 = this.getTempMobPos();
-        this.lastStuckCheck = this.tick;
-        this.lastStuckCheckPos = vec3;
-        return true;
-    }
-
-    public void recomputePath() {
-        if (this.level.getGameTime() - this.timeLastRecompute > 20L && this.canUpdatePath()) {
-            if (this.bSG != null) {
-                this.path = null;
-                this.path = this.createPath(this.bSG, this.bOO);
-                this.timeLastRecompute = this.level.getGameTime();
-                this.hasDelayedRecomputation = false;
-            }
-        } else {
-            this.hasDelayedRecomputation = true;
-        }
-    }
-
-    public void resetMaxVisitedNodesMultiplier() {
-        this.bOM = 1.0f;
-    }
-
-    private void tg() {
-        this.timeoutCachedNode = Vec3i.ZERO;
-        this.timeoutTimer = 0L;
-        this.timeoutLimit = 0.0;
-        this.bOL = false;
-    }
-
-    public void setAvoidSun(boolean bl2) {
-        this.bOJ = bl2;
-    }
-
-    public void setCanFloat(boolean bl2) {
-        this.nodeEvaluator.setCanFloat(bl2);
-    }
-
-    public void setCanOpenDoors(boolean bl2) {
-        this.nodeEvaluator.setCanOpenDoors(bl2);
-    }
-
-    public void setCanPassDoors(boolean bl2) {
-        this.nodeEvaluator.setCanPassDoors(bl2);
-    }
-
-    public void setMaxVisitedNodesMultiplier(float f2) {
-        this.bOM = f2;
-    }
-
-    public void setRequiredPathLength(float f2) {
-        this.bSF = f2;
-        this.updatePathfinderMaxVisitedNodes();
-    }
-
-    public void setSpeedModifier(double d2) {
-        this.speedModifier = d2;
-    }
-
-    public boolean shouldRecomputePath(BlockPos blockPos) {
-        if (this.hasDelayedRecomputation) {
-            return false;
-        }
-        if (this.path != null && !this.path.isDone() && this.path.getNodeCount() != 0) {
-            Node node = this.path.getEndNode();
-            Vec3 vec3 = new Vec3(((double)node.x + this.bWM.getX()) / 2.0, ((double)node.y + this.bWM.getY()) / 2.0, ((double)node.z + this.bWM.getZ()) / 2.0);
-            return blockPos.closerToCenterThan((Position)vec3, (double)(this.path.getNodeCount() - this.path.getNextNodeIndex()));
-        }
-        return false;
-    }
-
-    private boolean b(Vec3 vec3) {
-        boolean bl2;
-        if (this.path.getNextNodeIndex() + 1 >= this.path.getNodeCount()) {
-            return false;
-        }
-        Vec3 vec32 = Vec3.atBottomCenterOf((Vec3i)this.path.getNextNodePos());
-        if (!vec3.closerThan((Position)vec32, 2.0)) {
-            return false;
-        }
-        if (this.canMoveDirectly(vec3, this.path.getNextEntityPos((Entity)this.bWM))) {
+         } else if (this.canMoveDirectly(var1, this.path.getNextEntityPos(this.bWM))) {
             return true;
-        }
-        Vec3 vec33 = Vec3.atBottomCenterOf((Vec3i)this.path.getNodePos(this.path.getNextNodeIndex() + 1));
-        Vec3 vec34 = vec32.subtract(vec3);
-        Vec3 vec35 = vec33.subtract(vec3);
-        double d2 = vec34.lengthSqr();
-        double d3 = vec35.lengthSqr();
-        boolean bl3 = d3 < d2;
-        boolean bl4 = bl2 = d2 < 0.5;
-        if (!bl3 && !bl2) {
-            return false;
-        }
-        Vec3 vec36 = vec34.normalize();
-        Vec3 vec37 = vec35.normalize();
-        return vec37.dot(vec36) < 0.0;
-    }
-
-    public void stop() {
-        this.path = null;
-    }
-
-    public Path supercreatePath(BlockPos blockPos, int n2) {
-        return this.createPath((Set<BlockPos>)ImmutableSet.of((Object)blockPos), 8, false, n2);
-    }
-
-    protected void supertrimPath() {
-        if (this.path != null) {
-            for (int i2 = 0; i2 < this.path.getNodeCount(); ++i2) {
-                Node node = this.path.getNode(i2);
-                Node node2 = i2 + 1 < this.path.getNodeCount() ? this.path.getNode(i2 + 1) : null;
-                BlockState blockState = this.level.getBlockState(new BlockPos(node.x, node.y, node.z));
-                if (!blockState.is(BlockTags.CAULDRONS)) continue;
-                this.path.replaceNode(i2, node.cloneAndMove(node.x, node.y + 1, node.z));
-                if (node2 == null || node.y < node2.y) continue;
-                this.path.replaceNode(i2 + 1, node.cloneAndMove(node2.x, node.y + 1, node2.z));
+         } else {
+            Vec3 var3 = Vec3.atBottomCenterOf(this.path.getNodePos(this.path.getNextNodeIndex() + 1));
+            Vec3 var4 = var2.subtract(var1);
+            Vec3 var5 = var3.subtract(var1);
+            double var6 = var4.lengthSqr();
+            double var8 = var5.lengthSqr();
+            boolean var10 = var8 < var6;
+            boolean var11 = var6 < 0.5;
+            if (!var10 && !var11) {
+               return false;
+            } else {
+               Vec3 var12 = var4.normalize();
+               Vec3 var13 = var5.normalize();
+               return var13.dot(var12) < 0.0;
             }
-        }
-    }
+         }
+      }
+   }
 
-    public void tick() {
-        ++this.tick;
-        if (this.hasDelayedRecomputation) {
-            this.recomputePath();
-        }
-        if (!this.isDone()) {
-            Vec3 vec3;
-            if (this.canUpdatePath()) {
-                this.followThePath();
-            } else if (this.path != null && !this.path.isDone()) {
-                vec3 = this.getTempMobPos();
-                Vec3 vec32 = this.path.getNextEntityPos((Entity)this.bWM);
-                if (vec3.y > vec32.y && !this.bWM.onGround() && Mth.floor((double)vec3.x) == Mth.floor((double)vec32.x) && Mth.floor((double)vec3.z) == Mth.floor((double)vec32.z)) {
-                    this.path.advance();
-                }
+   public void stop() {
+      this.path = null;
+   }
+
+   public Path supercreatePath(BlockPos var1, int var2) {
+      return this.createPath(ImmutableSet.of(var1), 8, false, var2);
+   }
+
+   protected void supertrimPath() {
+      if (this.path != null) {
+         for (int var1 = 0; var1 < this.path.getNodeCount(); var1++) {
+            Node var2 = this.path.getNode(var1);
+            Node var3 = var1 + 1 < this.path.getNodeCount() ? this.path.getNode(var1 + 1) : null;
+            BlockState var4 = this.level.getBlockState(new BlockPos(var2.x, var2.y, var2.z));
+            if (var4.is(BlockTags.CAULDRONS)) {
+               this.path.replaceNode(var1, var2.cloneAndMove(var2.x, var2.y + 1, var2.z));
+               if (var3 != null && var2.y >= var3.y) {
+                  this.path.replaceNode(var1 + 1, var2.cloneAndMove(var3.x, var2.y + 1, var3.z));
+               }
             }
-            if (!this.isDone()) {
-                vec3 = this.path.getNextEntityPos((Entity)this.bWM);
-                this.mvmt.getMoveControl().setWantedPosition(vec3.x, this.getGroundY(vec3), vec3.z, this.speedModifier);
+         }
+      }
+   }
+
+   public void tick() {
+      this.tick++;
+      if (this.hasDelayedRecomputation) {
+         this.recomputePath();
+      }
+
+      if (!this.isDone()) {
+         if (this.canUpdatePath()) {
+            this.followThePath();
+         } else if (this.path != null && !this.path.isDone()) {
+            Vec3 var1 = this.getTempMobPos();
+            Vec3 var2 = this.path.getNextEntityPos(this.bWM);
+            if (var1.y > var2.y && !this.bWM.onGround() && Mth.floor(var1.x) == Mth.floor(var2.x) && Mth.floor(var1.z) == Mth.floor(var2.z)) {
+               this.path.advance();
             }
-        }
-    }
+         }
 
-    private void th() {
-        this.tg();
-        this.stop();
-    }
+         if (!this.isDone()) {
+            Vec3 var3 = this.path.getNextEntityPos(this.bWM);
+            this.mvmt.getMoveControl().setWantedPosition(var3.x, this.getGroundY(var3), var3.z, this.speedModifier);
+         }
+      }
+   }
 
-    protected void trimPath() {
-        this.supertrimPath();
-        if (this.bOJ) {
-            if (this.level.canSeeSky(BlockPos.containing((double)this.bWM.getX(), (double)(this.bWM.getY() + 0.5), (double)this.bWM.getZ()))) {
-                return;
+   private void th() {
+      this.tg();
+      this.stop();
+   }
+
+   protected void trimPath() {
+      this.supertrimPath();
+      if (this.bOJ) {
+         if (this.level.canSeeSky(BlockPos.containing(this.bWM.getX(), this.bWM.getY() + 0.5, this.bWM.getZ()))) {
+            return;
+         }
+
+         for (int var1 = 0; var1 < this.path.getNodeCount(); var1++) {
+            Node var2 = this.path.getNode(var1);
+            if (this.level.canSeeSky(new BlockPos(var2.x, var2.y, var2.z))) {
+               this.path.truncateNodes(var1);
+               return;
             }
-            for (int i2 = 0; i2 < this.path.getNodeCount(); ++i2) {
-                Node node = this.path.getNode(i2);
-                if (!this.level.canSeeSky(new BlockPos(node.x, node.y, node.z))) continue;
-                this.path.truncateNodes(i2);
-                return;
-            }
-        }
-    }
+         }
+      }
+   }
 
-    public void updatePathfinderMaxVisitedNodes() {
-        int n2 = Mth.floor((float)(this.tn() * 16.0f));
-        this.bWN.setMaxVisitedNodes(n2);
-    }
-
-    static {
-        bWO = nL.h("3pykfSCbTjo=", 1071451292);
-    }
+   public void updatePathfinderMaxVisitedNodes() {
+      int var1 = Mth.floor(this.tn() * 16.0F);
+      this.bWN.setMaxVisitedNodes(var1);
+   }
 }
-

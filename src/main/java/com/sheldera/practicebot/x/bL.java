@@ -1,51 +1,35 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
 
-import com.sheldera.practicebot.x.E;
-import com.sheldera.practicebot.x.aY;
-import com.sheldera.practicebot.x.bE;
-import com.sheldera.practicebot.x.bK;
+class bL<T> {
+   private final bE<T>[] ir;
+   private int size;
 
-class bL {
-    private final bE<T>[] ir = E.a(bE.class, 64);
-    private int size = 0;
-    final /* synthetic */ bK is;
+   bL(bK var1) {
+      this.is = var1;
+      this.size = 0;
+      this.ir = (bE<T>[])E.a(bE.class, 64);
+   }
 
-    bL(bK bK2) {
-        this.is = bK2;
-    }
+   public boolean isEmpty() {
+      return this.size == 0;
+   }
 
-    public boolean isEmpty() {
-        return this.size == 0;
-    }
+   public bE<T> c(aY var1) {
+      bE var2 = this.ir[this.size++];
+      if (var2 == null) {
+         var2 = new bE(bK.a(this.is), bK.b(this.is));
+         this.ir[this.size - 1] = var2;
+      }
 
-    public bE<T> c(aY aY2) {
-        bE bE2;
-        if ((bE2 = this.ir[this.size++]) == null) {
-            bE2 = new bE(bK.a(this.is), bK.b(this.is));
-            this.ir[this.size - 1] = bE2;
-        }
-        bE2.a(bK.c(this.is), bK.d(this.is), aY2, bK.e(this.is));
-        return bE2;
-    }
+      var2.a(bK.c(this.is), bK.d(this.is), var1, bK.e(this.is));
+      return var2;
+   }
 
-    public bE<T> da() {
-        return this.ir[this.size - 1];
-    }
+   public bE<T> da() {
+      return this.ir[this.size - 1];
+   }
 
-    public bE<T> db() {
-        return this.ir[--this.size];
-    }
-
-    static /* synthetic */ int a(bL bL2, int n2) {
-        bL2.size = n2;
-        return bL2.size;
-    }
-
-    static /* synthetic */ int a(bL bL2) {
-        return bL2.size;
-    }
+   public bE<T> db() {
+      return this.ir[--this.size];
+   }
 }
-

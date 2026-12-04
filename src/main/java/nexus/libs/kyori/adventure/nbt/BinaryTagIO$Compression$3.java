@@ -1,37 +1,26 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.NotNull
- */
 package nexus.libs.kyori.adventure.nbt;
 
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.util.zip.DeflaterOutputStream;
 import java.util.zip.InflaterInputStream;
-import nexus.libs.kyori.adventure.nbt.BinaryTagIO$Compression;
 import org.jetbrains.annotations.NotNull;
 
-class BinaryTagIO$Compression$3
-extends BinaryTagIO$Compression {
-    BinaryTagIO$Compression$3() {
-    }
+class BinaryTagIO$Compression$3 extends BinaryTagIO$Compression {
+   @NotNull
+   @Override
+   InputStream decompress(@NotNull InputStream var1) {
+      return new InflaterInputStream(var1);
+   }
 
-    @Override
-    @NotNull
-    InputStream decompress(@NotNull InputStream inputStream) {
-        return new InflaterInputStream(inputStream);
-    }
+   @NotNull
+   @Override
+   OutputStream compress(@NotNull OutputStream var1) {
+      return new DeflaterOutputStream(var1);
+   }
 
-    @Override
-    @NotNull
-    OutputStream compress(@NotNull OutputStream outputStream) {
-        return new DeflaterOutputStream(outputStream);
-    }
-
-    public String toString() {
-        return "Compression.ZLIB";
-    }
+   @Override
+   public String toString() {
+      return "Compression.ZLIB";
+   }
 }
-

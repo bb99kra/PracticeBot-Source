@@ -1,46 +1,34 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
 
-import com.sheldera.practicebot.x.fX;
-import com.sheldera.practicebot.x.fZ;
-import com.sheldera.practicebot.x.ga;
-import com.sheldera.practicebot.x.nL;
 import java.util.Map;
+import java.util.Map.Entry;
 import java.util.concurrent.Callable;
 
-public class fV
-extends fX {
-    private final Callable<Map<String, int[]>> aPT;
-    private static final /* synthetic */ String aPU;
+public class fV extends fX {
+   private final Callable<Map<String, int[]>> aPT;
 
-    public fV(String string, Callable<Map<String, int[]>> callable) {
-        super(string);
-        this.aPT = callable;
-    }
+   public fV(String var1, Callable<Map<String, int[]>> var2) {
+      super(var1);
+      this.aPT = var2;
+   }
 
-    @Override
-    protected ga oU() {
-        fZ fZ2 = new fZ();
-        Map<String, int[]> map = this.aPT.call();
-        if (map == null || map.isEmpty()) {
-            return null;
-        }
-        boolean bl2 = true;
-        for (Map.Entry<String, int[]> entry : map.entrySet()) {
-            if (entry.getValue().length == 0) continue;
-            bl2 = false;
-            fZ2.a(entry.getKey(), entry.getValue());
-        }
-        if (bl2) {
-            return null;
-        }
-        return new fZ().a(aPU, fZ2.oV()).oV();
-    }
+   @Override
+   protected ga oU() {
+      fZ var1 = new fZ();
+      Map var2 = this.aPT.call();
+      if (var2 != null && !var2.isEmpty()) {
+         boolean var3 = true;
 
-    static {
-        aPU = nL.h("JouEqLIS", 913840928);
-    }
+         for (Entry var5 : var2.entrySet()) {
+            if (((int[])var5.getValue()).length != 0) {
+               var3 = false;
+               var1.a((String)var5.getKey(), (int[])var5.getValue());
+            }
+         }
+
+         return var3 ? null : new fZ().a(aPU, var1.oV()).oV();
+      } else {
+         return null;
+      }
+   }
 }
-

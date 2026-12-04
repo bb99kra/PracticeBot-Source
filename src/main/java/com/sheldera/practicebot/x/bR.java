@@ -1,520 +1,529 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
 
-import com.sheldera.practicebot.x.D;
-import com.sheldera.practicebot.x.K;
-import com.sheldera.practicebot.x.O;
-import com.sheldera.practicebot.x.P;
-import com.sheldera.practicebot.x.Q;
-import com.sheldera.practicebot.x.aX;
-import com.sheldera.practicebot.x.aY;
-import com.sheldera.practicebot.x.ab;
-import com.sheldera.practicebot.x.ac;
-import com.sheldera.practicebot.x.ad;
-import com.sheldera.practicebot.x.af;
-import com.sheldera.practicebot.x.ag;
-import com.sheldera.practicebot.x.ah;
-import com.sheldera.practicebot.x.aq;
-import com.sheldera.practicebot.x.bA;
-import com.sheldera.practicebot.x.bF;
-import com.sheldera.practicebot.x.bH;
-import com.sheldera.practicebot.x.bK;
-import com.sheldera.practicebot.x.bN;
-import com.sheldera.practicebot.x.k;
-import com.sheldera.practicebot.x.n;
-import com.sheldera.practicebot.x.t;
-import com.sheldera.practicebot.x.y;
-import com.sheldera.practicebot.x.z;
-import com.sheldera.practicebot.x.z1;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.function.BiFunction;
 import java.util.function.Function;
 
-public class bR<T>
-implements ac<T> {
-    public static final boolean iz = true;
-    static final boolean iA = true;
-    public static final int iB = 50;
-    static final int iC = 64;
-    private static final int iD = Integer.MAX_VALUE;
-    private final int iE;
-    private int iF = 0;
-    private aY iG = null;
-    private final Q<aY> iH;
-    private final P<Object> iI;
-    private final O iJ;
+public class bR<T> implements ac<T> {
+   public static final boolean iz = true;
+   static final boolean iA = true;
+   public static final int iB = 50;
+   static final int iC = 64;
+   private static final int iD = Integer.MAX_VALUE;
+   private final int iE;
+   private int iF = 0;
+   private aY iG = null;
+   private final Q<aY> iH;
+   private final P<Object> iI;
+   private final O iJ;
 
-    aY dd() {
-        return this.iG;
-    }
+   aY dd() {
+      return this.iG;
+   }
 
-    public bR(int n2) {
-        this.iE = n2;
-        this.iH = Q.c(aY::cM);
-        this.iI = P.aX();
-        this.iJ = O.aW();
-        aq.e1();
-    }
+   public bR(int var1) {
+      this.iE = var1;
+      this.iH = Q.c(aY::cM);
+      this.iI = P.aX();
+      this.iJ = O.aW();
+      aq.e1();
+   }
 
-    public bR(ah ah2) {
-        this(ah2.bq());
-        if (ah2.bt() != 0) {
-            throw new UnsupportedOperationException("type= " + ah2.bt());
-        }
-    }
+   public bR(ah var1) {
+      this(var1.bq());
+      if (var1.bt() != 0) {
+         throw new UnsupportedOperationException("type= " + var1.bt());
+      }
+   }
 
-    void cw() {
-        ++this.iF;
-    }
+   void cw() {
+      this.iF++;
+   }
 
-    void cx() {
-        --this.iF;
-    }
+   void cx() {
+      this.iF--;
+   }
 
-    @Override
-    public int size() {
-        return this.iF;
-    }
+   @Override
+   public int size() {
+      return this.iF;
+   }
 
-    @Override
-    public D bk() {
-        if (this.dd() == null) {
-            return new D(64);
-        }
-        return this.a(0, this.dd(), new D(64));
-    }
+   @Override
+   public D bk() {
+      return this.dd() == null ? new D(64) : this.a(0, this.dd(), new D(64));
+   }
 
-    private D a(int n2, aY aY2, D d2) {
-        int n3;
-        ++d2.dF;
-        if (aY2.bE()) {
-            ++d2.dG;
-        }
-        int n4 = aY2.bL();
-        d2.dN[n4] = d2.dN[n4] + 1;
-        int n5 = n2;
-        d2.dO[n5] = d2.dO[n5] + 1;
-        int n6 = aY2.bG();
-        int n7 = 32 - Integer.numberOfLeadingZeros(n6);
-        d2.dP[n7] = d2.dP[n7] + 1;
-        d2.dL += (n2 += aY2.bL());
-        for (Object object : aY2.bO()) {
-            if (object instanceof aY) {
-                this.a(n2 + 1, (aY)object, d2);
-                continue;
+   private D a(int var1, aY var2, D var3) {
+      var3.dF++;
+      if (var2.bE()) {
+         var3.dG++;
+      }
+
+      var3.dN[var2.bL()]++;
+      var3.dO[var1]++;
+      int var4 = var2.bG();
+      var3.dP[32 - Integer.numberOfLeadingZeros(var4)]++;
+      var1 += var2.bL();
+      var3.dL += var1;
+
+      for (Object var8 : var2.bO()) {
+         if (var8 instanceof aY) {
+            this.a(var1 + 1, (aY)var8, var3);
+         } else if (var8 != null) {
+            var3.dM[var1]++;
+         }
+      }
+
+      byte var10 = 4;
+      var3.dK = var3.dK + aq.i(31);
+      int var11 = var2.bG();
+      var3.dK = var3.dK + (16 + aq.i(aX.n(var2.cQ())));
+      var3.dK = var3.dK + (var2.bO() != null ? 16 + aq.i(var2.bO().length * 4) : 0L);
+      if (var11 == 1 && var2 != this.dd() && this.iF > 1) {
+         System.err.println("WARNING: found lonely node...");
+      }
+
+      if (var11 == 0 && var2 != this.dd()) {
+         System.err.println("WARNING: found ZOMBIE node...");
+      }
+
+      if (this.iE <= 31 && var2.bG() > 1L << this.iE) {
+         System.err.println("WARNING: Over-populated node found: ec=" + var2.bG());
+      }
+
+      int var12 = var2.e(var2.bG(), this.iE);
+      var12 = aX.s(var12);
+      if (var12 < var2.cQ().length) {
+         System.err.println("Array too large: " + var2.cQ().length + " - " + var12 + " = " + (var2.cQ().length - var12) + " # baS1=" + var12);
+      }
+
+      var3.dJ += var11;
+      return var3;
+   }
+
+   @Override
+   public T a(long[] var1, T var2) {
+      Object var3 = var2 == null ? aq.h0 : var2;
+      if (this.dd() == null) {
+         this.h(var1, var3);
+         return null;
+      } else {
+         Object var4 = this.dd();
+
+         while (var4 instanceof aY) {
+            aY var5 = (aY)var4;
+            var4 = var5.a(var1, var3, this);
+         }
+
+         return (T)var4;
+      }
+   }
+
+   private void h(long[] var1, Object var2) {
+      this.iG = aY.b(this.iE, 0, 63, this);
+      long var3 = aq.a(var1, this.iG.bM());
+      this.iG.a(var3, -1, var1, var2, this);
+      this.cw();
+   }
+
+   @Override
+   public boolean c(long... var1) {
+      Object var2 = this.dd();
+
+      while (var2 instanceof aY) {
+         aY var3 = (aY)var2;
+         var2 = var3.a(var1, true, null, null, null, this);
+      }
+
+      return var2 != null;
+   }
+
+   @Override
+   public T d(long... var1) {
+      Object var2 = this.dd();
+
+      while (var2 instanceof aY) {
+         aY var3 = (aY)var2;
+         var2 = var3.a(var1, true, null, null, null, this);
+      }
+
+      return (T)(var2 == aq.h0 ? null : var2);
+   }
+
+   @Override
+   public T e(long... var1) {
+      Object var2 = this.dd();
+      aY var3 = null;
+
+      while (var2 instanceof aY) {
+         aY var4 = (aY)var2;
+         var2 = var4.a(var1, false, var3, null, null, this);
+         var3 = var4;
+      }
+
+      return (T)var2;
+   }
+
+   @Override
+   public T d(long[] var1, long[] var2) {
+      aY[] var3 = new aY[64];
+      int var4 = 0;
+      Object var5 = this.dd();
+      aY var6 = null;
+      int[] var7 = new int[]{Integer.MAX_VALUE};
+
+      while (var5 instanceof aY) {
+         aY var8 = (aY)var5;
+         var3[var4++] = var8;
+         var5 = var8.a(var1, false, var6, var2, var7, this);
+         var6 = var8;
+      }
+
+      Object var11 = var5 == aq.h0 ? null : var5;
+      if (var7[0] != Integer.MAX_VALUE) {
+         if (var3[var4 - 1].bG() == 0 && var4 > 1) {
+            var4--;
+         }
+
+         while (var4 > 0) {
+            if (var3[--var4].bM() + 1 >= var7[0]) {
+               var5 = var3[var4];
+
+               while (var5 instanceof aY) {
+                  aY var9 = (aY)var5;
+                  var5 = var9.a(var2, var11, this);
+               }
+
+               var7[0] = Integer.MAX_VALUE;
+               break;
             }
-            if (object == null) continue;
-            int n8 = n2;
-            d2.dM[n8] = d2.dM[n8] + 1;
-        }
-        int n9 = 4;
-        d2.dK += (long)aq.i(31);
-        int n10 = aY2.bG();
-        d2.dK += (long)(16 + aq.i(aX.n(aY2.cQ())));
-        d2.dK = d2.dK + (aY2.bO() != null ? (long)(16 + aq.i(aY2.bO().length * 4)) : 0L);
-        if (n10 == 1 && aY2 != this.dd() && this.iF > 1) {
-            System.err.println("WARNING: found lonely node...");
-        }
-        if (n10 == 0 && aY2 != this.dd()) {
-            System.err.println("WARNING: found ZOMBIE node...");
-        }
-        if (this.iE <= 31 && (long)aY2.bG() > 1L << this.iE) {
-            System.err.println("WARNING: Over-populated node found: ec=" + aY2.bG());
-        }
-        int n11 = n3 = aY2.e(aY2.bG(), this.iE);
-        if ((n3 = aX.s(n3)) < aY2.cQ().length) {
-            System.err.println("Array too large: " + aY2.cQ().length + " - " + n3 + " = " + (aY2.cQ().length - n3) + " # baS1=" + n11);
-        }
-        d2.dJ += n10;
-        return d2;
-    }
+         }
+      }
 
-    @Override
-    public T a(long[] lArray, T t2) {
-        Object object;
-        Object object2 = object = t2 == null ? aq.h0 : t2;
-        if (this.dd() == null) {
-            this.h(lArray, object);
-            return null;
-        }
-        Object object3 = this.dd();
-        while (object3 instanceof aY) {
-            aY aY2 = object3;
-            object3 = aY2.a(lArray, object, this);
-        }
-        return (T)object3;
-    }
+      return (T)var11;
+   }
 
-    private void h(long[] lArray, Object object) {
-        this.iG = aY.b(this.iE, 0, 63, this);
-        long l2 = aq.a(lArray, this.iG.bM());
-        this.iG.a(l2, -1, lArray, object, this);
-        this.cw();
-    }
+   @Override
+   public T c(long[] var1, T var2) {
+      Object var3 = this.d(var1);
+      return (T)(var3 == null ? var2 : var3);
+   }
 
-    @Override
-    public boolean c(long ... lArray) {
-        Object object = this.dd();
-        while (object instanceof aY) {
-            aY aY2 = object;
-            object = aY2.a(lArray, true, null, null, null, this);
-        }
-        return object != null;
-    }
+   @Override
+   public T d(long[] var1, T var2) {
+      if (this.dd() == null) {
+         this.h(var1, aq.j(var2));
+         return null;
+      } else {
+         Object var3 = this.d(var1);
+         if (var3 == null) {
+            this.a(var1, (T)var2);
+         }
 
-    @Override
-    public T d(long ... lArray) {
-        Object object = this.dd();
-        while (object instanceof aY) {
-            aY aY2 = object;
-            object = aY2.a(lArray, true, null, null, null, this);
-        }
-        return (T)(object == aq.h0 ? null : object);
-    }
+         return (T)var3;
+      }
+   }
 
-    @Override
-    public T e(long ... lArray) {
-        Object object = this.dd();
-        aY aY2 = null;
-        while (object instanceof aY) {
-            aY aY3 = object;
-            object = aY3.a(lArray, false, aY2, null, null, this);
-            aY2 = aY3;
-        }
-        return (T)object;
-    }
+   @Override
+   public boolean e(long[] var1, T var2) {
+      boolean[] var3 = new boolean[1];
+      this.a(var1, (var2x, var3x) -> (T)((var3[0] = Objects.equals(var3x, var2)) ? null : var3x));
+      return var3[0];
+   }
 
-    @Override
-    public T d(long[] lArray, long[] lArray2) {
-        aY aY2;
-        aY[] aYArray = new aY[64];
-        int n2 = 0;
-        Object object = this.dd();
-        aY aY3 = null;
-        int[] nArray = new int[]{Integer.MAX_VALUE};
-        while (object instanceof aY) {
-            aY2 = object;
-            aYArray[n2++] = aY2;
-            object = aY2.a(lArray, false, aY3, lArray2, nArray, this);
-            aY3 = aY2;
-        }
-        aY aY4 = aY2 = object == aq.h0 ? null : object;
-        if (nArray[0] != Integer.MAX_VALUE) {
-            if (aYArray[n2 - 1].bG() == 0 && n2 > 1) {
-                --n2;
-            }
-            while (n2 > 0) {
-                if (aYArray[--n2].bM() + 1 < nArray[0]) continue;
-                object = aYArray[n2];
-                while (object instanceof aY) {
-                    aY aY5 = (aY)object;
-                    object = aY5.a(lArray2, aY2, this);
-                }
-                nArray[0] = Integer.MAX_VALUE;
-                break;
-            }
-        }
-        return (T)aY2;
-    }
+   @Override
+   public boolean a(long[] var1, T var2, T var3) {
+      if (this.dd() == null) {
+         return false;
+      } else {
+         Object var4 = this.dd();
 
-    @Override
-    public T c(long[] lArray, T t2) {
-        T t3 = this.d(lArray);
-        return t3 == null ? t2 : t3;
-    }
+         while (var4 instanceof aY) {
+            aY var5 = (aY)var4;
+            var4 = var5.a(var1, true, null, null, null, this);
+         }
 
-    @Override
-    public T d(long[] lArray, T t2) {
-        if (this.dd() == null) {
-            this.h(lArray, aq.j(t2));
-            return null;
-        }
-        T t3 = this.d(lArray);
-        if (t3 == null) {
-            this.a(lArray, t2);
-        }
-        return t3;
-    }
-
-    @Override
-    public boolean e(long[] lArray2, T t2) {
-        boolean[] blArray = new boolean[1];
-        this.a(lArray2, (long[] lArray, ? super T object2) -> {
-            blArray[0] = Objects.equals(object2, t2);
-            return blArray[0] ? null : object2;
-        });
-        return blArray[0];
-    }
-
-    @Override
-    public boolean a(long[] lArray, T t2, T t3) {
-        if (this.dd() == null) {
-            return false;
-        }
-        Object object = this.dd();
-        while (object instanceof aY) {
-            aY aY2 = object;
-            object = aY2.a(lArray, true, null, null, null, this);
-        }
-        if (object != null && Objects.equals(object, t2)) {
-            this.a(lArray, t3);
+         if (var4 != null && Objects.equals(var4, var2)) {
+            this.a(var1, (T)var3);
             return true;
-        }
-        return false;
-    }
+         } else {
+            return false;
+         }
+      }
+   }
 
-    @Override
-    public T f(long[] lArray, T t2) {
-        if (this.dd() == null) {
+   @Override
+   public T f(long[] var1, T var2) {
+      if (this.dd() == null) {
+         return null;
+      } else {
+         Object var3 = this.dd();
+
+         while (var3 instanceof aY) {
+            aY var4 = (aY)var3;
+            var3 = var4.a(var1, true, null, null, null, this);
+         }
+
+         if (var3 != null) {
+            this.a(var1, (T)var2);
+            return aq.k(var3);
+         } else {
             return null;
-        }
-        Object object = this.dd();
-        while (object instanceof aY) {
-            aY aY2 = object;
-            object = aY2.a(lArray, true, null, null, null, this);
-        }
-        if (object != null) {
-            this.a(lArray, t2);
-            return aq.k(object);
-        }
-        return null;
-    }
+         }
+      }
+   }
 
-    @Override
-    public T a(long[] lArray, Function<long[], ? extends T> function) {
-        if (this.dd() == null) {
-            T t2 = function.apply(lArray);
-            if (t2 != null) {
-                this.h(lArray, aq.j(t2));
+   @Override
+   public T a(long[] var1, Function<long[], ? extends T> var2) {
+      if (this.dd() == null) {
+         Object var5 = var2.apply(var1);
+         if (var5 != null) {
+            this.h(var1, aq.j(var5));
+         }
+
+         return (T)var5;
+      } else {
+         Object var3 = this.d(var1);
+         if (var3 == null) {
+            Object var4 = var2.apply(var1);
+            if (var4 != null) {
+               this.a(var1, (T)var4);
             }
-            return t2;
-        }
-        T t3 = this.d(lArray);
-        if (t3 == null) {
-            T t4 = function.apply(lArray);
-            if (t4 != null) {
-                this.a(lArray, t4);
+
+            return (T)var4;
+         } else {
+            return (T)var3;
+         }
+      }
+   }
+
+   @Override
+   public T a(long[] var1, BiFunction<long[], ? super T, ? extends T> var2) {
+      if (this.dd() == null) {
+         return null;
+      } else {
+         Object var3 = this.dd();
+         aY var4 = null;
+
+         while (var3 instanceof aY) {
+            aY var5 = (aY)var3;
+            var3 = var5.a(var1, false, var4, this, var2);
+            var4 = var5;
+         }
+
+         return (T)var3;
+      }
+   }
+
+   @Override
+   public T b(long[] var1, BiFunction<long[], ? super T, ? extends T> var2) {
+      if (this.dd() == null) {
+         Object var6 = var2.apply(var1, null);
+         if (var6 != null) {
+            this.h(var1, aq.j(var6));
+         }
+
+         return (T)var6;
+      } else {
+         Object var3 = this.dd();
+         aY var4 = null;
+
+         while (var3 instanceof aY) {
+            aY var5 = (aY)var3;
+            var3 = var5.a(var1, true, var4, this, var2);
+            var4 = var5;
+         }
+
+         return (T)var3;
+      }
+   }
+
+   @Override
+   public String toString() {
+      return this.getClass().getSimpleName() + " AHC/LHC=" + 2.0 + " AHC-on=" + true + " HCI-on=" + true + " NtLimit=NT_DISABLED DEBUG=" + false;
+   }
+
+   @Override
+   public String bl() {
+      K var1 = new K();
+      if (this.dd() != null) {
+         this.a(var1, this.dd(), new long[this.iE]);
+      }
+
+      return var1.toString();
+   }
+
+   private void a(K var1, aY var2, long[] var3) {
+      for (int var4 = 0; var4 < 1L << this.iE; var4++) {
+         Object var5 = var2.b(var4, var3);
+         if (var5 != null) {
+            if (var5 instanceof aY) {
+               this.a(var1, (aY)var5, var3);
+            } else {
+               var1.b(aX.e(var3, 64));
+               var1.c("  v=" + var5);
             }
-            return t4;
-        }
-        return t3;
-    }
+         }
+      }
+   }
 
-    @Override
-    public T a(long[] lArray, BiFunction<long[], ? super T, ? extends T> biFunction) {
-        if (this.dd() == null) {
-            return null;
-        }
-        Object object = this.dd();
-        aY aY2 = null;
-        while (object instanceof aY) {
-            aY aY3 = object;
-            object = aY3.a(lArray, false, aY2, this, biFunction);
-            aY2 = aY3;
-        }
-        return (T)object;
-    }
+   @Override
+   public String u() {
+      K var1 = new K();
+      if (this.dd() != null) {
+         this.a(var1, 0, this.dd(), new long[this.iE], true);
+      }
 
-    @Override
-    public T b(long[] lArray, BiFunction<long[], ? super T, ? extends T> biFunction) {
-        if (this.dd() == null) {
-            T t2 = biFunction.apply(lArray, null);
-            if (t2 != null) {
-                this.h(lArray, aq.j(t2));
+      return var1.toString();
+   }
+
+   private void a(K var1, int var2, aY var3, long[] var4, boolean var5) {
+      String var6 = "*";
+
+      for (int var7 = 0; var7 < var2; var7++) {
+         var6 = var6 + "-";
+      }
+
+      var1.b(var6 + "il=" + var3.bL() + " pl=" + var3.bM() + " ec=" + var3.bG() + " inf=[");
+      if (var3.bL() > 0) {
+         long var11 = -1L << var3.bL();
+         var11 = ~var11;
+         var11 <<= var3.bM() + 1;
+
+         for (int var9 = 0; var9 < this.iE; var9++) {
+            var1.b(aX.i(var4[var9] & var11) + ",");
+         }
+      }
+
+      var2 += var3.bL();
+      var1.c("]  " + var3);
+
+      for (int var14 = 0; var14 < 1L << this.iE; var14++) {
+         Object var8 = var3.b(var14, var4);
+         if (var8 != null) {
+            if (var8 instanceof aY) {
+               var1.c(var6 + "# " + var14 + "  +");
+               this.a(var1, var2 + 1, (aY)var8, var4, var5);
+            } else {
+               var1.b(var6 + aX.e(var4, 64));
+               var1.b("  hcPos=" + var14);
+               if (var5) {
+                  var1.b("  v=" + var8);
+               }
+
+               var1.c("");
             }
-            return t2;
-        }
-        Object object = this.dd();
-        aY aY2 = null;
-        while (object instanceof aY) {
-            aY aY3 = object;
-            object = aY3.a(lArray, true, aY2, this, biFunction);
-            aY2 = aY3;
-        }
-        return (T)object;
-    }
+         }
+      }
+   }
 
-    public String toString() {
-        return this.getClass().getSimpleName() + " AHC/LHC=" + 2.0 + " AHC-on=" + true + " HCI-on=" + true + " NtLimit=NT_DISABLED DEBUG=" + false;
-    }
+   @Override
+   public ad<T> bm() {
+      return new bF<>(this, null).cV();
+   }
 
-    @Override
-    public String bl() {
-        K k2 = new K();
-        if (this.dd() != null) {
-            this.a(k2, this.dd(), new long[this.iE]);
-        }
-        return k2.toString();
-    }
+   @Override
+   public ag<T> c(long[] var1, long[] var2) {
+      if (var1.length == this.iE && var2.length == this.iE) {
+         bK var3 = new bK<>(this, null);
+         var3.f(var1, var2);
+         return var3;
+      } else {
+         throw new IllegalArgumentException("Invalid number of arguments: " + var1.length + " / " + var2.length + "  DIM=" + this.iE);
+      }
+   }
 
-    private void a(K k2, aY aY2, long[] lArray) {
-        int n2 = 0;
-        while ((long)n2 < 1L << this.iE) {
-            Object object = aY2.b(n2, lArray);
-            if (object != null) {
-                if (object instanceof aY) {
-                    this.a(k2, (aY)object, lArray);
-                } else {
-                    k2.b(aX.e(lArray, 64));
-                    k2.c("  v=" + object);
-                }
-            }
-            ++n2;
-        }
-    }
+   @Override
+   public ag<T> a(long[] var1, long[] var2, y var3) {
+      if (var1.length == this.iE && var2.length == this.iE) {
+         bK var4 = new bK<>(this, var3);
+         var4.f(var1, var2);
+         return var4;
+      } else {
+         throw new IllegalArgumentException("Invalid number of arguments: " + var1.length + " / " + var2.length + "  DIM=" + this.iE);
+      }
+   }
 
-    @Override
-    public String u() {
-        K k2 = new K();
-        if (this.dd() != null) {
-            this.a(k2, 0, this.dd(), new long[this.iE], true);
-        }
-        return k2.toString();
-    }
+   @Override
+   public List<t<T>> e(long[] var1, long[] var2) {
+      return this.a(var1, var2, Integer.MAX_VALUE, null, z1.aE());
+   }
 
-    private void a(K k2, int n2, aY aY2, long[] lArray, boolean bl2) {
-        int n3;
-        String string = "*";
-        for (n3 = 0; n3 < n2; ++n3) {
-            string = string + "-";
-        }
-        k2.b(string + "il=" + aY2.bL() + " pl=" + aY2.bM() + " ec=" + aY2.bG() + " inf=[");
-        if (aY2.bL() > 0) {
-            long l2 = -1L << aY2.bL();
-            l2 ^= 0xFFFFFFFFFFFFFFFFL;
-            l2 <<= aY2.bM() + 1;
-            for (int i2 = 0; i2 < this.iE; ++i2) {
-                k2.b(aX.i(lArray[i2] & l2) + ",");
-            }
-        }
-        n2 += aY2.bL();
-        k2.c("]  " + aY2);
-        n3 = 0;
-        while ((long)n3 < 1L << this.iE) {
-            Object object = aY2.b(n3, lArray);
-            if (object != null) {
-                if (object instanceof aY) {
-                    k2.c(string + "# " + n3 + "  +");
-                    this.a(k2, n2 + 1, (aY)object, lArray, bl2);
-                } else {
-                    k2.b(string + aX.e(lArray, 64));
-                    k2.b("  hcPos=" + n3);
-                    if (bl2) {
-                        k2.b("  v=" + object);
-                    }
-                    k2.c("");
-                }
-            }
-            ++n3;
-        }
-    }
+   @Override
+   public <R> List<R> a(long[] var1, long[] var2, int var3, y var4, z1<T, R> var5) {
+      if (var1.length != this.iE || var2.length != this.iE) {
+         throw new IllegalArgumentException("Invalid number of arguments: " + var1.length + " / " + var2.length + "  DIM=" + this.iE);
+      } else if (this.dd() == null) {
+         return new ArrayList<>();
+      } else {
+         bN var6 = new bN(null, var5, () -> new t<>(new long[this.iE], null));
+         bA var7 = new bA<>(this.iE, var6);
+         return var7.a(this.dd(), var1, var2, var3);
+      }
+   }
 
-    @Override
-    public ad<T> bm() {
-        return new bF(this, null).cV();
-    }
+   @Override
+   public int bn() {
+      return this.iE;
+   }
 
-    @Override
-    public ag<T> c(long[] lArray, long[] lArray2) {
-        if (lArray.length != this.iE || lArray2.length != this.iE) {
-            throw new IllegalArgumentException("Invalid number of arguments: " + lArray.length + " / " + lArray2.length + "  DIM=" + this.iE);
-        }
-        bK bK2 = new bK(this, null);
-        bK2.f(lArray, lArray2);
-        return bK2;
-    }
+   @Override
+   public int bo() {
+      return 64;
+   }
 
-    @Override
-    public ag<T> a(long[] lArray, long[] lArray2, y y2) {
-        if (lArray.length != this.iE || lArray2.length != this.iE) {
-            throw new IllegalArgumentException("Invalid number of arguments: " + lArray.length + " / " + lArray2.length + "  DIM=" + this.iE);
-        }
-        bK bK2 = new bK(this, y2);
-        bK2.f(lArray, lArray2);
-        return bK2;
-    }
+   @Override
+   public af<T> b(int var1, long... var2) {
+      return new bH<>(this, var1, var2, n.ae);
+   }
 
-    @Override
-    public List<t<T>> e(long[] lArray, long[] lArray2) {
-        return this.a(lArray, lArray2, Integer.MAX_VALUE, null, z1.aE());
-    }
+   @Override
+   public af<T> a(int var1, k var2, y var3, long... var4) {
+      return new bH<>(this, var1, var4, var2);
+   }
 
-    @Override
-    public <R> List<R> a(long[] lArray, long[] lArray2, int n2, y y2, z1<T, R> z12) {
-        if (lArray.length != this.iE || lArray2.length != this.iE) {
-            throw new IllegalArgumentException("Invalid number of arguments: " + lArray.length + " / " + lArray2.length + "  DIM=" + this.iE);
-        }
-        if (this.dd() == null) {
-            return new ArrayList();
-        }
-        bN<T, R> bN2 = new bN<T, R>(null, z12, () -> new t<Object>(new long[this.iE], null));
-        bA<T, R> bA2 = new bA<T, R>(this.iE, bN2);
-        return bA2.a(this.dd(), lArray, lArray2, n2);
-    }
+   @Override
+   public ab<T> b(double var1, long... var3) {
+      return this.a(var1, null, var3);
+   }
 
-    @Override
-    public int bn() {
-        return this.iE;
-    }
+   @Override
+   public ab<T> a(double var1, k var3, long... var4) {
+      z var5 = new z();
+      if (var3 == null) {
+         var3 = n.ae;
+      }
 
-    @Override
-    public int bo() {
-        return 64;
-    }
+      var5.a(var4, (k)var3, var1);
+      bK var6 = new bK<>(this, var5);
+      ab var7 = new ab<>(var6, this, (k)var3, var5);
+      var7.a(var1, var4);
+      return var7;
+   }
 
-    @Override
-    public af<T> b(int n2, long ... lArray) {
-        return new bH(this, n2, lArray, n.ae);
-    }
+   @Override
+   public void clear() {
+      this.iG = null;
+      this.iF = 0;
+   }
 
-    @Override
-    public af<T> a(int n2, k k2, y y2, long ... lArray) {
-        return new bH(this, n2, lArray, k2);
-    }
+   static long a(long var0, long var2, long var4) {
+      long var6 = var0 | ~var4;
+      return ++var6 & var4 | var2;
+   }
 
-    @Override
-    public ab<T> b(double d2, long ... lArray) {
-        return this.a(d2, null, lArray);
-    }
+   Q<aY> de() {
+      return this.iH;
+   }
 
-    @Override
-    public ab<T> a(double d2, k k2, long ... lArray) {
-        z z2 = new z();
-        if (k2 == null) {
-            k2 = n.ae;
-        }
-        z2.a(lArray, k2, d2);
-        bK bK2 = new bK(this, z2);
-        ab ab2 = new ab(bK2, this, k2, z2);
-        ab2.a(d2, lArray);
-        return ab2;
-    }
+   P<Object> df() {
+      return this.iI;
+   }
 
-    @Override
-    public void clear() {
-        this.iG = null;
-        this.iF = 0;
-    }
-
-    static long a(long l2, long l3, long l4) {
-        long l5 = l2 | l4 ^ 0xFFFFFFFFFFFFFFFFL;
-        return ++l5 & l4 | l3;
-    }
-
-    Q<aY> de() {
-        return this.iH;
-    }
-
-    P<Object> df() {
-        return this.iI;
-    }
-
-    O dg() {
-        return this.iJ;
-    }
+   O dg() {
+      return this.iJ;
+   }
 }
-

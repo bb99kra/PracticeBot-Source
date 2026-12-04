@@ -1,99 +1,89 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
 
-import com.sheldera.practicebot.x.aq;
 import java.util.Arrays;
 
 public class M {
-    private static final long[][] eg = new long[0][];
-    private final int eh;
-    private final int ei;
-    private long[][][][] ej;
-    private int[] cL;
+   private static final long[][] eg = new long[0][];
+   private final int eh;
+   private final int ei;
+   private long[][][][] ej;
+   private int[] cL;
 
-    public static M aV() {
-        if (aq.j1) {
-            return new M(aq.k0, aq.k1);
-        }
-        return new M(0, 0);
-    }
+   public static M aV() {
+      return aq.j1 ? new M(aq.k0, aq.k1) : new M(0, 0);
+   }
 
-    private M(int n2, int n3) {
-        this.eh = n2;
-        this.ei = n3;
-        this.ej = new long[n2 + 1][n3][][];
-        this.cL = new int[n2 + 1];
-    }
+   private M(int var1, int var2) {
+      this.eh = var1;
+      this.ei = var2;
+      this.ej = new long[var1 + 1][var2][][];
+      this.cL = new int[var1 + 1];
+   }
 
-    private long[][] aq(int n2) {
-        if (n2 == 0) {
-            return eg;
-        }
-        if (n2 > this.eh) {
-            return new long[n2][];
-        }
-        int n3 = this.cL[n2];
-        if (n3 > 0) {
-            int n4 = n2;
-            this.cL[n4] = this.cL[n4] - 1;
-            long[][] lArray = this.ej[n2][n3 - 1];
-            this.ej[n2][n3 - 1] = null;
-            return lArray;
-        }
-        return new long[n2][];
-    }
+   private long[][] aq(int var1) {
+      if (var1 == 0) {
+         return eg;
+      } else if (var1 > this.eh) {
+         return new long[var1][];
+      } else {
+         int var2 = this.cL[var1];
+         if (var2 > 0) {
+            this.cL[var1]--;
+            long[][] var3 = this.ej[var1][var2 - 1];
+            this.ej[var1][var2 - 1] = (long[][])null;
+            return var3;
+         } else {
+            return new long[var1][];
+         }
+      }
+   }
 
-    private void a(long[][] lArray) {
-        int n2 = lArray.length;
-        if (n2 == 0 || n2 > this.eh) {
-            return;
-        }
-        int n3 = this.cL[n2];
-        if (n3 < this.ei) {
-            Arrays.fill((Object[])lArray, null);
-            this.ej[n2][n3] = lArray;
-            int n4 = n2;
-            this.cL[n4] = this.cL[n4] + 1;
-        }
-    }
+   private void a(long[][] var1) {
+      int var2 = var1.length;
+      if (var2 != 0 && var2 <= this.eh) {
+         int var3 = this.cL[var2];
+         if (var3 < this.ei) {
+            Arrays.fill(var1, null);
+            this.ej[var2][var3] = var1;
+            this.cL[var2]++;
+         }
+      }
+   }
 
-    public int s(int n2) {
-        int n3 = n2 + aq.j0;
-        int n4 = aq.i0 * 2;
-        n3 = n3 / n4 * n4;
-        return n3;
-    }
+   public int s(int var1) {
+      int var2 = var1 + aq.j0;
+      int var3 = aq.i0 * 2;
+      return var2 / var3 * var3;
+   }
 
-    public long[][] a(long[][] lArray, int n2) {
-        long[][] lArray2 = this.ar(n2);
-        System.arraycopy(lArray, 0, lArray2, 0, lArray.length);
-        this.a(lArray);
-        return lArray2;
-    }
+   public long[][] a(long[][] var1, int var2) {
+      long[][] var3 = this.ar(var2);
+      System.arraycopy(var1, 0, var3, 0, var1.length);
+      this.a(var1);
+      return var3;
+   }
 
-    public long[][] ar(int n2) {
-        return this.aq(this.s(n2));
-    }
+   public long[][] ar(int var1) {
+      return this.aq(this.s(var1));
+   }
 
-    public long[][] a(long[][] lArray, long[][] lArray2) {
-        if (lArray != null) {
-            this.a(lArray);
-        }
-        return lArray2;
-    }
+   public long[][] a(long[][] var1, long[][] var2) {
+      if (var1 != null) {
+         this.a(var1);
+      }
 
-    public void b(long[][] lArray) {
-        if (lArray != null) {
-            this.a(lArray);
-        }
-    }
+      return var2;
+   }
 
-    public long[][] c(long[][] lArray) {
-        long[][] lArray2 = this.ar(lArray.length);
-        System.arraycopy(lArray, 0, lArray2, 0, lArray.length);
-        return lArray2;
-    }
+   public void b(long[][] var1) {
+      if (var1 != null) {
+         this.a(var1);
+      }
+   }
+
+   public long[][] c(long[][] var1) {
+      long[][] var2 = this.ar(var1.length);
+      System.arraycopy(var1, 0, var2, 0, var1.length);
+      return var2;
+   }
 }
-

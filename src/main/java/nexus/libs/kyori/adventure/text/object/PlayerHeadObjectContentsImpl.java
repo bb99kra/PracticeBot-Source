@@ -1,10 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.NotNull
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.kyori.adventure.text.object;
 
 import java.util.ArrayList;
@@ -14,104 +7,92 @@ import java.util.Objects;
 import java.util.UUID;
 import nexus.libs.kyori.adventure.internal.Internals;
 import nexus.libs.kyori.adventure.key.Key;
-import nexus.libs.kyori.adventure.text.object.PlayerHeadObjectContents;
-import nexus.libs.kyori.adventure.text.object.PlayerHeadObjectContents$Builder;
-import nexus.libs.kyori.adventure.text.object.PlayerHeadObjectContents$ProfileProperty;
-import nexus.libs.kyori.adventure.text.object.PlayerHeadObjectContentsImpl$BuilderImpl;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-final class PlayerHeadObjectContentsImpl
-implements PlayerHeadObjectContents {
-    @Nullable
-    private final String name;
-    @Nullable
-    private final UUID id;
-    private final List<PlayerHeadObjectContents$ProfileProperty> properties;
-    private final boolean hat;
-    @Nullable
-    private final Key texture;
+final class PlayerHeadObjectContentsImpl implements PlayerHeadObjectContents {
+   @Nullable
+   private final String name;
+   @Nullable
+   private final UUID id;
+   private final List<PlayerHeadObjectContents$ProfileProperty> properties;
+   private final boolean hat;
+   @Nullable
+   private final Key texture;
 
-    PlayerHeadObjectContentsImpl(@Nullable String string, @Nullable UUID uUID, @NotNull List<PlayerHeadObjectContents$ProfileProperty> list, boolean bl2, @Nullable Key key) {
-        this.name = string;
-        this.id = uUID;
-        this.properties = list.isEmpty() ? Collections.emptyList() : Collections.unmodifiableList(new ArrayList(Objects.requireNonNull(list, "properties")));
-        this.hat = bl2;
-        this.texture = key;
-    }
+   PlayerHeadObjectContentsImpl(
+      @Nullable String var1, @Nullable UUID var2, @NotNull List<PlayerHeadObjectContents$ProfileProperty> var3, boolean var4, @Nullable Key var5
+   ) {
+      this.name = var1;
+      this.id = var2;
+      if (var3.isEmpty()) {
+         this.properties = Collections.emptyList();
+      } else {
+         this.properties = Collections.unmodifiableList(new ArrayList<>(Objects.requireNonNull(var3, "properties")));
+      }
 
-    @Override
-    @Nullable
-    public String name() {
-        return this.name;
-    }
+      this.hat = var4;
+      this.texture = var5;
+   }
 
-    @Override
-    @Nullable
-    public UUID id() {
-        return this.id;
-    }
+   @Nullable
+   @Override
+   public String name() {
+      return this.name;
+   }
 
-    @Override
-    @NotNull
-    public List<PlayerHeadObjectContents$ProfileProperty> profileProperties() {
-        return this.properties;
-    }
+   @Nullable
+   @Override
+   public UUID id() {
+      return this.id;
+   }
 
-    @Override
-    public boolean hat() {
-        return this.hat;
-    }
+   @NotNull
+   @Override
+   public List<PlayerHeadObjectContents$ProfileProperty> profileProperties() {
+      return this.properties;
+   }
 
-    @Override
-    @Nullable
-    public Key texture() {
-        return this.texture;
-    }
+   @Override
+   public boolean hat() {
+      return this.hat;
+   }
 
-    @Override
-    @NotNull
-    public PlayerHeadObjectContents$Builder toBuilder() {
-        return new PlayerHeadObjectContentsImpl$BuilderImpl(this);
-    }
+   @Nullable
+   @Override
+   public Key texture() {
+      return this.texture;
+   }
 
-    public boolean equals(@Nullable Object object) {
-        if (this == object) {
-            return true;
-        }
-        if (!(object instanceof PlayerHeadObjectContents)) {
-            return false;
-        }
-        PlayerHeadObjectContentsImpl playerHeadObjectContentsImpl = (PlayerHeadObjectContentsImpl)object;
-        return Objects.equals(this.name, playerHeadObjectContentsImpl.name) && Objects.equals(this.id, playerHeadObjectContentsImpl.id) && Objects.equals(this.properties, playerHeadObjectContentsImpl.properties) && this.hat == playerHeadObjectContentsImpl.hat && Objects.equals(this.texture, playerHeadObjectContentsImpl.texture);
-    }
+   @NotNull
+   @Override
+   public PlayerHeadObjectContents$Builder toBuilder() {
+      return new PlayerHeadObjectContentsImpl$BuilderImpl(this);
+   }
 
-    public int hashCode() {
-        return Objects.hash(this.name, this.id, this.properties, this.hat, this.texture);
-    }
+   @Override
+   public boolean equals(@Nullable Object var1) {
+      if (this == var1) {
+         return true;
+      } else if (!(var1 instanceof PlayerHeadObjectContents)) {
+         return false;
+      } else {
+         PlayerHeadObjectContentsImpl var2 = (PlayerHeadObjectContentsImpl)var1;
+         return Objects.equals(this.name, var2.name)
+            && Objects.equals(this.id, var2.id)
+            && Objects.equals(this.properties, var2.properties)
+            && this.hat == var2.hat
+            && Objects.equals(this.texture, var2.texture);
+      }
+   }
 
-    public String toString() {
-        return Internals.toString(this);
-    }
+   @Override
+   public int hashCode() {
+      return Objects.hash(this.name, this.id, this.properties, this.hat, this.texture);
+   }
 
-    static /* synthetic */ String access$000(PlayerHeadObjectContentsImpl playerHeadObjectContentsImpl) {
-        return playerHeadObjectContentsImpl.name;
-    }
-
-    static /* synthetic */ UUID access$100(PlayerHeadObjectContentsImpl playerHeadObjectContentsImpl) {
-        return playerHeadObjectContentsImpl.id;
-    }
-
-    static /* synthetic */ List access$200(PlayerHeadObjectContentsImpl playerHeadObjectContentsImpl) {
-        return playerHeadObjectContentsImpl.properties;
-    }
-
-    static /* synthetic */ boolean access$300(PlayerHeadObjectContentsImpl playerHeadObjectContentsImpl) {
-        return playerHeadObjectContentsImpl.hat;
-    }
-
-    static /* synthetic */ Key access$400(PlayerHeadObjectContentsImpl playerHeadObjectContentsImpl) {
-        return playerHeadObjectContentsImpl.texture;
-    }
+   @Override
+   public String toString() {
+      return Internals.toString(this);
+   }
 }
-

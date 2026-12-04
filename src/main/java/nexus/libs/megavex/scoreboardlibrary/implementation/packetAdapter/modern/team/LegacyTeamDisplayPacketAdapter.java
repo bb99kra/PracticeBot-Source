@@ -1,20 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.viaversion.viaversion.api.ViaAPI
- *  com.viaversion.viaversion.api.connection.UserConnection
- *  com.viaversion.viaversion.api.protocol.Protocol
- *  com.viaversion.viaversion.api.protocol.packet.PacketType
- *  com.viaversion.viaversion.api.protocol.packet.State
- *  com.viaversion.viaversion.api.protocol.packet.provider.PacketTypeMap
- *  com.viaversion.viaversion.api.protocol.version.ProtocolVersion
- *  com.viaversion.viaversion.api.type.Types
- *  io.netty.buffer.ByteBuf
- *  io.netty.buffer.Unpooled
- *  org.bukkit.entity.Player
- *  org.jetbrains.annotations.NotNull
- */
 package nexus.libs.megavex.scoreboardlibrary.implementation.packetAdapter.modern.team;
 
 import com.viaversion.viaversion.api.ViaAPI;
@@ -38,118 +21,140 @@ import nexus.libs.megavex.scoreboardlibrary.implementation.packetAdapter.team.Te
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 
-public final class LegacyTeamDisplayPacketAdapter
-implements TeamDisplayPacketAdapter {
-    private final PacketAdapterProviderImpl provider;
-    private final String teamName;
-    private final ImmutableTeamProperties<String> properties;
+public final class LegacyTeamDisplayPacketAdapter implements TeamDisplayPacketAdapter {
+   private final PacketAdapterProviderImpl provider;
+   private final String teamName;
+   private final ImmutableTeamProperties<String> properties;
 
-    public LegacyTeamDisplayPacketAdapter(PacketAdapterProviderImpl packetAdapterProviderImpl, String string, ImmutableTeamProperties<String> immutableTeamProperties) {
-        this.provider = packetAdapterProviderImpl;
-        this.teamName = string;
-        this.properties = immutableTeamProperties;
-    }
+   public LegacyTeamDisplayPacketAdapter(PacketAdapterProviderImpl var1, String var2, ImmutableTeamProperties<String> var3) {
+      this.provider = var1;
+      this.teamName = var2;
+      this.properties = var3;
+   }
 
-    @Override
-    public void removeTeam(@NotNull Iterable<Player> iterable) {
-        ViaAPI<Player> viaAPI = this.provider.via();
-        assert (viaAPI != null);
-        for (Player player : iterable) {
-            UserConnection userConnection = viaAPI.getConnection(player.getUniqueId());
-            if (userConnection == null) continue;
-            ByteBuf byteBuf = Unpooled.buffer((int)128);
-            Types.VAR_INT.writePrimitive(byteBuf, this.teamsPacketId(player, userConnection).intValue());
-            Types.STRING.write(byteBuf, (Object)this.teamName);
-            Types.BYTE.writePrimitive(byteBuf, (byte)1);
-            viaAPI.sendRawPacket(player.getUniqueId(), byteBuf);
-        }
-    }
+   @Override
+   public void removeTeam(@NotNull Iterable<Player> var1) {
+      ViaAPI var2 = this.provider.via();
 
-    @Override
-    public void sendEntries(@NotNull EntriesPacketType entriesPacketType, @NotNull Collection<Player> collection, @NotNull Collection<String> collection2) {
-        ViaAPI<Player> viaAPI = this.provider.via();
-        assert (viaAPI != null);
-        for (Player player : collection) {
-            UserConnection userConnection = viaAPI.getConnection(player.getUniqueId());
-            if (userConnection == null) continue;
-            ByteBuf byteBuf = Unpooled.buffer((int)128);
-            Types.VAR_INT.writePrimitive(byteBuf, this.teamsPacketId(player, userConnection).intValue());
-            Types.STRING.write(byteBuf, (Object)this.teamName);
-            Types.BYTE.writePrimitive(byteBuf, (byte)TeamConstants.mode(entriesPacketType));
-            if (userConnection.getProtocolInfo().protocolVersion().olderThanOrEqualTo(ProtocolVersion.v1_7_6)) {
-                Types.SHORT.writePrimitive(byteBuf, (short)this.properties.syncedEntries().size());
+      assert var2 != null;
+
+      for (Player var4 : var1) {
+         UserConnection var5 = var2.getConnection(var4.getUniqueId());
+         if (var5 != null) {
+            ByteBuf var6 = Unpooled.buffer(128);
+            Types.VAR_INT.writePrimitive(var6, this.teamsPacketId(var4, var5));
+            Types.STRING.write(var6, this.teamName);
+            Types.BYTE.writePrimitive(var6, (byte)1);
+            var2.sendRawPacket(var4.getUniqueId(), var6);
+         }
+      }
+   }
+
+   @Override
+   public void sendEntries(@NotNull EntriesPacketType var1, @NotNull Collection<Player> var2, @NotNull Collection<String> var3) {
+      ViaAPI var4 = this.provider.via();
+
+      assert var4 != null;
+
+      for (Player var6 : var2) {
+         UserConnection var7 = var4.getConnection(var6.getUniqueId());
+         if (var7 != null) {
+            ByteBuf var8 = Unpooled.buffer(128);
+            Types.VAR_INT.writePrimitive(var8, this.teamsPacketId(var6, var7));
+            Types.STRING.write(var8, this.teamName);
+            Types.BYTE.writePrimitive(var8, (byte)TeamConstants.mode(var1));
+            if (var7.getProtocolInfo().protocolVersion().olderThanOrEqualTo(ProtocolVersion.v1_7_6)) {
+               Types.SHORT.writePrimitive(var8, (short)this.properties.syncedEntries().size());
             } else {
-                Types.VAR_INT.writePrimitive(byteBuf, this.properties.syncedEntries().size());
+               Types.VAR_INT.writePrimitive(var8, this.properties.syncedEntries().size());
             }
-            for (String string : collection2) {
-                Types.STRING.write(byteBuf, (Object)string);
-            }
-            viaAPI.sendRawPacket(player.getUniqueId(), byteBuf);
-        }
-    }
 
-    @Override
-    public void sendProperties(@NotNull PropertiesPacketType propertiesPacketType, @NotNull Collection<Player> collection) {
-        ViaAPI<Player> viaAPI = this.provider.via();
-        assert (viaAPI != null);
-        for (Player player : collection) {
-            UserConnection userConnection = viaAPI.getConnection(player.getUniqueId());
-            if (userConnection == null) continue;
-            ByteBuf byteBuf = Unpooled.buffer((int)128);
-            Types.VAR_INT.writePrimitive(byteBuf, this.teamsPacketId(player, userConnection).intValue());
-            Types.STRING.write(byteBuf, (Object)this.teamName);
-            Types.BYTE.writePrimitive(byteBuf, (byte)TeamConstants.mode(propertiesPacketType));
-            String string = LegacyFormatUtil.limitLegacyText(this.properties.displayName(), 32);
-            String string2 = LegacyFormatUtil.limitLegacyText(this.properties.prefix(), 16);
-            String string3 = LegacyFormatUtil.limitLegacyText(this.properties.suffix(), 16);
-            Types.STRING.write(byteBuf, (Object)string);
-            Types.STRING.write(byteBuf, (Object)string2);
-            Types.STRING.write(byteBuf, (Object)string3);
-            Types.BYTE.writePrimitive(byteBuf, (byte)this.properties.packOptions());
-            boolean bl2 = userConnection.getProtocolInfo().protocolVersion().olderThanOrEqualTo(ProtocolVersion.v1_7_6);
-            if (!bl2) {
-                Types.STRING.write(byteBuf, (Object)this.properties.nameTagVisibility().key());
+            for (String var10 : var3) {
+               Types.STRING.write(var8, var10);
             }
-            if (userConnection.getProtocolInfo().protocolVersion().newerThanOrEqualTo(ProtocolVersion.v1_9)) {
-                Types.STRING.write(byteBuf, (Object)this.properties.collisionRule().key());
-            }
-            if (!bl2) {
-                Types.BYTE.writePrimitive(byteBuf, (byte)LegacyFormatUtil.getIndex(this.properties.playerColor()));
-            }
-            if (propertiesPacketType == PropertiesPacketType.CREATE) {
-                if (bl2) {
-                    Types.SHORT.writePrimitive(byteBuf, (short)this.properties.syncedEntries().size());
-                } else {
-                    Types.VAR_INT.writePrimitive(byteBuf, this.properties.syncedEntries().size());
-                }
-                for (String string4 : this.properties.syncedEntries()) {
-                    Types.STRING.write(byteBuf, (Object)string4);
-                }
-            }
-            viaAPI.sendRawPacket(player.getUniqueId(), byteBuf);
-        }
-    }
 
-    @NotNull
-    private Integer teamsPacketId(Player player, UserConnection userConnection) {
-        ViaAPI<Player> viaAPI = this.provider.via();
-        assert (viaAPI != null);
-        Integer n2 = this.provider.viaTeamPacketIds().get(player);
-        if (n2 != null) {
-            return n2;
-        }
-        for (Protocol protocol : userConnection.getProtocolInfo().getPipeline().pipes()) {
-            PacketType packetType;
-            PacketTypeMap packetTypeMap = (PacketTypeMap)protocol.getPacketTypesProvider().mappedClientboundPacketTypes().get(State.PLAY);
-            if (packetTypeMap == null || (packetType = packetTypeMap.typeByName("SET_PLAYER_TEAM")) == null) continue;
-            n2 = packetType.getId();
-            break;
-        }
-        if (n2 == null) {
-            throw new IllegalStateException("team packet id for " + userConnection.getProtocolInfo().protocolVersion() + " not found");
-        }
-        this.provider.viaTeamPacketIds().put(player, n2);
-        return n2;
-    }
+            var4.sendRawPacket(var6.getUniqueId(), var8);
+         }
+      }
+   }
+
+   @Override
+   public void sendProperties(@NotNull PropertiesPacketType var1, @NotNull Collection<Player> var2) {
+      ViaAPI var3 = this.provider.via();
+
+      assert var3 != null;
+
+      for (Player var5 : var2) {
+         UserConnection var6 = var3.getConnection(var5.getUniqueId());
+         if (var6 != null) {
+            ByteBuf var7 = Unpooled.buffer(128);
+            Types.VAR_INT.writePrimitive(var7, this.teamsPacketId(var5, var6));
+            Types.STRING.write(var7, this.teamName);
+            Types.BYTE.writePrimitive(var7, (byte)TeamConstants.mode(var1));
+            String var8 = LegacyFormatUtil.limitLegacyText(this.properties.displayName(), 32);
+            String var9 = LegacyFormatUtil.limitLegacyText(this.properties.prefix(), 16);
+            String var10 = LegacyFormatUtil.limitLegacyText(this.properties.suffix(), 16);
+            Types.STRING.write(var7, var8);
+            Types.STRING.write(var7, var9);
+            Types.STRING.write(var7, var10);
+            Types.BYTE.writePrimitive(var7, (byte)this.properties.packOptions());
+            boolean var11 = var6.getProtocolInfo().protocolVersion().olderThanOrEqualTo(ProtocolVersion.v1_7_6);
+            if (!var11) {
+               Types.STRING.write(var7, this.properties.nameTagVisibility().key());
+            }
+
+            if (var6.getProtocolInfo().protocolVersion().newerThanOrEqualTo(ProtocolVersion.v1_9)) {
+               Types.STRING.write(var7, this.properties.collisionRule().key());
+            }
+
+            if (!var11) {
+               Types.BYTE.writePrimitive(var7, (byte)LegacyFormatUtil.getIndex(this.properties.playerColor()));
+            }
+
+            if (var1 == PropertiesPacketType.CREATE) {
+               if (var11) {
+                  Types.SHORT.writePrimitive(var7, (short)this.properties.syncedEntries().size());
+               } else {
+                  Types.VAR_INT.writePrimitive(var7, this.properties.syncedEntries().size());
+               }
+
+               for (String var13 : this.properties.syncedEntries()) {
+                  Types.STRING.write(var7, var13);
+               }
+            }
+
+            var3.sendRawPacket(var5.getUniqueId(), var7);
+         }
+      }
+   }
+
+   @NotNull
+   private Integer teamsPacketId(Player var1, UserConnection var2) {
+      ViaAPI var3 = this.provider.via();
+
+      assert var3 != null;
+
+      Integer var4 = this.provider.viaTeamPacketIds().get(var1);
+      if (var4 != null) {
+         return var4;
+      } else {
+         for (Protocol var6 : var2.getProtocolInfo().getPipeline().pipes()) {
+            PacketTypeMap var7 = (PacketTypeMap)var6.getPacketTypesProvider().mappedClientboundPacketTypes().get(State.PLAY);
+            if (var7 != null) {
+               PacketType var8 = var7.typeByName("SET_PLAYER_TEAM");
+               if (var8 != null) {
+                  var4 = var8.getId();
+                  break;
+               }
+            }
+         }
+
+         if (var4 == null) {
+            throw new IllegalStateException("team packet id for " + var2.getProtocolInfo().protocolVersion() + " not found");
+         } else {
+            this.provider.viaTeamPacketIds().put(var1, var4);
+            return var4;
+         }
+      }
+   }
 }
-

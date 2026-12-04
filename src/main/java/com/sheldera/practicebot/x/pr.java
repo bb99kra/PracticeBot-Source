@@ -1,49 +1,41 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
 
-import com.sheldera.practicebot.x.ps;
-import com.sheldera.practicebot.x.pt;
-
 public final class pr {
-    private pr() {
-    }
+   private pr() {
+   }
 
-    public static ps a(pt pt2, long l2) {
-        if (pt2 == null) {
-            throw new IllegalArgumentException("state cannot be null");
-        }
-        if (l2 < 0L) {
-            throw new IllegalArgumentException("now cannot be negative");
-        }
-        if (l2 >= pt2.Fp()) {
-            return ps.RESOLVE;
-        }
-        return pt2.Fl() && pt2.Fm() > 0 && pt2.Fn() == pt2.Fm() ? ps.RESOLVE : ps.WAIT;
-    }
+   public static ps a(pt var0, long var1) {
+      if (var0 == null) {
+         throw new IllegalArgumentException("state cannot be null");
+      } else if (var1 < 0L) {
+         throw new IllegalArgumentException("now cannot be negative");
+      } else if (var1 >= var0.Fp()) {
+         return ps.RESOLVE;
+      } else {
+         return var0.Fl() && var0.Fm() > 0 && var0.Fn() == var0.Fm() ? ps.RESOLVE : ps.WAIT;
+      }
+   }
 
-    public static boolean aa(double d2) {
-        return Double.isFinite(d2) && d2 > 1.0E-6;
-    }
+   public static boolean aa(double var0) {
+      return Double.isFinite(var0) && var0 > 1.0E-6;
+   }
 
-    public static double a(double d2, double d3, double d4, double d5, double d6, double d7) {
-        if (!pr.i(d2, d3, d4, d5, d6, d7)) {
-            return 0.0;
-        }
-        double d8 = Math.hypot(d6, d7);
-        if (d8 < 1.0E-6) {
-            return 0.0;
-        }
-        return (d4 - d2) * (d6 / d8) + (d5 - d3) * (d7 / d8);
-    }
+   public static double a(double var0, double var2, double var4, double var6, double var8, double var10) {
+      if (!i(var0, var2, var4, var6, var8, var10)) {
+         return 0.0;
+      } else {
+         double var12 = Math.hypot(var8, var10);
+         return var12 < 1.0E-6 ? 0.0 : (var4 - var0) * (var8 / var12) + (var6 - var2) * (var10 / var12);
+      }
+   }
 
-    private static boolean i(double ... dArray) {
-        for (double d2 : dArray) {
-            if (Double.isFinite(d2)) continue;
+   private static boolean i(double... var0) {
+      for (double var4 : var0) {
+         if (!Double.isFinite(var4)) {
             return false;
-        }
-        return true;
-    }
-}
+         }
+      }
 
+      return true;
+   }
+}

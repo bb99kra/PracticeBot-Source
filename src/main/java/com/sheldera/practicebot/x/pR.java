@@ -1,60 +1,8 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.destroystokyo.paper.event.entity.EntityRemoveFromWorldEvent
- *  org.bukkit.Bukkit
- *  org.bukkit.FluidCollisionMode
- *  org.bukkit.Keyed
- *  org.bukkit.Location
- *  org.bukkit.Material
- *  org.bukkit.Tag
- *  org.bukkit.World
- *  org.bukkit.block.Block
- *  org.bukkit.block.BlockFace
- *  org.bukkit.block.BlockState
- *  org.bukkit.block.data.BlockData
- *  org.bukkit.entity.Entity
- *  org.bukkit.entity.LivingEntity
- *  org.bukkit.entity.Player
- *  org.bukkit.entity.minecart.ExplosiveMinecart
- *  org.bukkit.event.Cancellable
- *  org.bukkit.event.Event
- *  org.bukkit.event.Event$Result
- *  org.bukkit.event.EventHandler
- *  org.bukkit.event.EventPriority
- *  org.bukkit.event.Listener
- *  org.bukkit.event.block.Action
- *  org.bukkit.event.block.BlockBreakEvent
- *  org.bukkit.event.block.BlockFadeEvent
- *  org.bukkit.event.block.BlockIgniteEvent
- *  org.bukkit.event.block.BlockIgniteEvent$IgniteCause
- *  org.bukkit.event.block.BlockPlaceEvent
- *  org.bukkit.event.entity.EntityExplodeEvent
- *  org.bukkit.event.entity.EntityPlaceEvent
- *  org.bukkit.event.player.PlayerInteractEvent
- *  org.bukkit.event.vehicle.VehicleDestroyEvent
- *  org.bukkit.inventory.EquipmentSlot
- *  org.bukkit.inventory.ItemStack
- *  org.bukkit.plugin.Plugin
- *  org.bukkit.util.BoundingBox
- *  org.bukkit.util.RayTraceResult
- *  org.bukkit.util.Vector
- */
 package com.sheldera.practicebot.x;
 
 import com.destroystokyo.paper.event.entity.EntityRemoveFromWorldEvent;
 import com.sheldera.practicebot.PracticeBotPlugin;
-import com.sheldera.practicebot.x.pQ;
-import com.sheldera.practicebot.x.pS;
-import com.sheldera.practicebot.x.pT;
-import com.sheldera.practicebot.x.pU;
-import com.sheldera.practicebot.x.pV;
-import com.sheldera.practicebot.x.pW;
-import com.sheldera.practicebot.x.pX;
-import com.sheldera.practicebot.x.pY;
 import java.util.ArrayList;
-import java.util.Iterator;
 import java.util.Map;
 import java.util.Objects;
 import java.util.UUID;
@@ -62,7 +10,6 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicLong;
 import org.bukkit.Bukkit;
 import org.bukkit.FluidCollisionMode;
-import org.bukkit.Keyed;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Tag;
@@ -80,761 +27,882 @@ import org.bukkit.event.Event;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
+import org.bukkit.event.Event.Result;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.block.BlockFadeEvent;
 import org.bukkit.event.block.BlockIgniteEvent;
 import org.bukkit.event.block.BlockPlaceEvent;
+import org.bukkit.event.block.BlockIgniteEvent.IgniteCause;
 import org.bukkit.event.entity.EntityExplodeEvent;
 import org.bukkit.event.entity.EntityPlaceEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.vehicle.VehicleDestroyEvent;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.plugin.Plugin;
 import org.bukkit.util.BoundingBox;
 import org.bukkit.util.RayTraceResult;
 import org.bukkit.util.Vector;
 
-final class pR
-implements Listener {
-    private static final double cFz = 4.5;
-    private static final double cFA = 20.25;
-    private static final double cFB = 0.08;
-    private static final BlockFace[] cFC = new BlockFace[]{BlockFace.DOWN, BlockFace.NORTH, BlockFace.SOUTH, BlockFace.WEST, BlockFace.EAST, BlockFace.UP};
-    private static final double[][] cFD = new double[][]{{0.0, 0.0}, {-0.28, 0.0}, {0.28, 0.0}, {0.0, -0.28}, {0.0, 0.28}, {-0.24, -0.24}, {-0.24, 0.24}, {0.24, -0.24}, {0.24, 0.24}};
-    private static final double[][] cFE = new double[][]{{0.5, 0.1, 0.5}, {0.25, 0.1, 0.5}, {0.75, 0.1, 0.5}, {0.5, 0.1, 0.25}, {0.5, 0.1, 0.75}, {0.5, 0.25, 0.5}};
-    private final PracticeBotPlugin cFF;
-    private final Map<pU, pX> cFG = new ConcurrentHashMap<pU, pX>();
-    private final Map<UUID, pY> cFH = new ConcurrentHashMap<UUID, pY>();
-    private final Map<pV, AtomicLong> cFI = new ConcurrentHashMap<pV, AtomicLong>();
-    private final AtomicLong cFJ = new AtomicLong();
-    private final ThreadLocal<Integer> cFK = ThreadLocal.withInitial(() -> 0);
+final class pR implements Listener {
+   private static final double cFz = 4.5;
+   private static final double cFA = 20.25;
+   private static final double cFB = 0.08;
+   private static final BlockFace[] cFC = new BlockFace[]{BlockFace.DOWN, BlockFace.NORTH, BlockFace.SOUTH, BlockFace.WEST, BlockFace.EAST, BlockFace.UP};
+   private static final double[][] cFD = new double[][]{
+      {0.0, 0.0}, {-0.28, 0.0}, {0.28, 0.0}, {0.0, -0.28}, {0.0, 0.28}, {-0.24, -0.24}, {-0.24, 0.24}, {0.24, -0.24}, {0.24, 0.24}
+   };
+   private static final double[][] cFE = new double[][]{
+      {0.5, 0.1, 0.5}, {0.25, 0.1, 0.5}, {0.75, 0.1, 0.5}, {0.5, 0.1, 0.25}, {0.5, 0.1, 0.75}, {0.5, 0.25, 0.5}
+   };
+   private final PracticeBotPlugin cFF;
+   private final Map<pU, pX> cFG = new ConcurrentHashMap<>();
+   private final Map<UUID, pY> cFH = new ConcurrentHashMap<>();
+   private final Map<pV, AtomicLong> cFI = new ConcurrentHashMap<>();
+   private final AtomicLong cFJ = new AtomicLong();
+   private final ThreadLocal<Integer> cFK = ThreadLocal.withInitial(() -> 0);
 
-    pR(PracticeBotPlugin practiceBotPlugin) {
-        this.cFF = Objects.requireNonNull(practiceBotPlugin, "plugin");
-        this.Gc();
-        Bukkit.getPluginManager().registerEvents((Listener)this, (Plugin)practiceBotPlugin);
-    }
+   pR(PracticeBotPlugin var1) {
+      this.cFF = Objects.requireNonNull(var1, "plugin");
+      this.Gc();
+      Bukkit.getPluginManager().registerEvents(this, var1);
+   }
 
-    pT a(int n2, Player player, Block block, Material material) {
-        this.Gc();
-        if (material == null || !material.isBlock() || material.isAir()) {
-            return null;
-        }
-        return this.a(pS.SUPPORT_BLOCK, n2, player, block, material, material);
-    }
+   pT a(int var1, Player var2, Block var3, Material var4) {
+      this.Gc();
+      return var4 != null && var4.isBlock() && !var4.isAir() ? this.a(pS.SUPPORT_BLOCK, var1, var2, var3, var4, var4) : null;
+   }
 
-    pT b(int n2, Player player, Block block, Material material) {
-        return this.a(n2, player, block, material);
-    }
+   pT b(int var1, Player var2, Block var3, Material var4) {
+      return this.a(var1, var2, var3, var4);
+   }
 
-    pT a(int n2, Player player, Block block) {
-        this.Gc();
-        return this.a(pS.RAIL, n2, player, block, Material.RAIL, Material.RAIL);
-    }
+   pT a(int var1, Player var2, Block var3) {
+      this.Gc();
+      return this.a(pS.RAIL, var1, var2, var3, Material.RAIL, Material.RAIL);
+   }
 
-    pT b(int n2, Player player, Block block) {
-        this.Gc();
-        return this.a(pS.FIRE, n2, player, block, Material.FIRE, Material.FLINT_AND_STEEL);
-    }
+   pT b(int var1, Player var2, Block var3) {
+      this.Gc();
+      return this.a(pS.FIRE, var1, var2, var3, Material.FIRE, Material.FLINT_AND_STEEL);
+   }
 
-    pT c(int n2, Player player, Block block) {
-        this.Gc();
-        if (!(this.d(n2, player, block) && Tag.RAILS.isTagged((Keyed)block.getType()) && this.h(player, Material.TNT_MINECART))) {
-            return null;
-        }
-        pW pW2 = this.f(player, block);
-        if (pW2 == null) {
-            return null;
-        }
-        return new pT(pS.TNT_MINECART, n2, player.getUniqueId(), block, pW2.Gm(), pW2.Gn(), pW2.Gs(), Material.TNT_MINECART, block.getBlockData().clone(), null, pW2.Gm().getBlockData().clone());
-    }
+   pT c(int var1, Player var2, Block var3) {
+      this.Gc();
+      if (this.d(var1, var2, var3) && Tag.RAILS.isTagged(var3.getType()) && this.h(var2, Material.TNT_MINECART)) {
+         pW var4 = this.f(var2, var3);
+         return var4 == null
+            ? null
+            : new pT(
+               pS.TNT_MINECART,
+               var1,
+               var2.getUniqueId(),
+               var3,
+               var4.Gm(),
+               var4.Gn(),
+               var4.Gs(),
+               Material.TNT_MINECART,
+               var3.getBlockData().clone(),
+               null,
+               var4.Gm().getBlockData().clone()
+            );
+      } else {
+         return null;
+      }
+   }
 
-    boolean a(Player player, pT pT2) {
-        this.Gc();
-        if (!(player != null && pT2 != null && pT2.Gl() != null && player.isValid() && !player.isDead() && player.getUniqueId().equals(pT2.Gk()) && player.getWorld().equals((Object)pT2.Gl().getWorld()) && this.h(player, pT2.Go()))) {
-            return false;
-        }
-        RayTraceResult rayTraceResult = this.bu(player);
-        return rayTraceResult != null && pT2.Gm().equals((Object)rayTraceResult.getHitBlock()) && pT2.Gn() == rayTraceResult.getHitBlockFace();
-    }
+   boolean a(Player var1, pT var2) {
+      this.Gc();
+      if (var1 != null
+         && var2 != null
+         && var2.Gl() != null
+         && var1.isValid()
+         && !var1.isDead()
+         && var1.getUniqueId().equals(var2.Gk())
+         && var1.getWorld().equals(var2.Gl().getWorld())
+         && this.h(var1, var2.Go())) {
+         RayTraceResult var3 = this.bu(var1);
+         return var3 != null && var2.Gm().equals(var3.getHitBlock()) && var2.Gn() == var3.getHitBlockFace();
+      } else {
+         return false;
+      }
+   }
 
-    boolean a(int n2, Player player, pT pT2, boolean bl2, long l2) {
-        this.Gc();
-        if (pT2 == null || pT2.Gi() != pS.SUPPORT_BLOCK) {
-            return false;
-        }
-        return this.a(n2, player, pT2, bl2, l2, pT2.Gg().getMaterial());
-    }
+   boolean a(int var1, Player var2, pT var3, boolean var4, long var5) {
+      this.Gc();
+      return var3 != null && var3.Gi() == pS.SUPPORT_BLOCK ? this.a(var1, var2, var3, var4, var5, var3.Gg().getMaterial()) : false;
+   }
 
-    boolean b(int n2, Player player, pT pT2, boolean bl2, long l2) {
-        this.Gc();
-        if (pT2 == null || pT2.Gi() != pS.RAIL) {
-            return false;
-        }
-        return this.a(n2, player, pT2, bl2, l2, Material.RAIL);
-    }
+   boolean b(int var1, Player var2, pT var3, boolean var4, long var5) {
+      this.Gc();
+      return var3 != null && var3.Gi() == pS.RAIL ? this.a(var1, var2, var3, var4, var5, Material.RAIL) : false;
+   }
 
-    boolean c(int n2, Player player, pT pT2, boolean bl2, long l2) {
-        this.Gc();
-        pT pT3 = this.a(n2, player, pT2);
-        if (pT3 == null || pT3.Gi() != pS.FIRE || !this.a(pT2, pT3) || !this.a(player, pT3)) {
-            return false;
-        }
-        ItemStack itemStack = player.getInventory().getItemInMainHand().clone();
-        PlayerInteractEvent playerInteractEvent = new PlayerInteractEvent(player, Action.RIGHT_CLICK_BLOCK, itemStack, pT3.Gm(), pT3.Gn(), EquipmentSlot.HAND);
-        this.b((Event)playerInteractEvent);
-        if (playerInteractEvent.isCancelled() || playerInteractEvent.useInteractedBlock() == Event.Result.DENY || playerInteractEvent.useItemInHand() == Event.Result.DENY || !pR.a(pT3.Gl().getBlockData(), pT3.Gf()) || !this.h(player, Material.FLINT_AND_STEEL)) {
-            return false;
-        }
-        BlockIgniteEvent blockIgniteEvent = new BlockIgniteEvent(pT3.Gl(), BlockIgniteEvent.IgniteCause.FLINT_AND_STEEL, (Entity)player);
-        this.b((Event)blockIgniteEvent);
-        if (blockIgniteEvent.isCancelled() || !pR.a(pT3.Gl().getBlockData(), pT3.Gf()) || !this.h(player, Material.FLINT_AND_STEEL)) {
-            return false;
-        }
-        BlockData blockData = pT3.Gl().getBlockData().clone();
-        pT3.Gl().setBlockData(pT3.Gg().clone(), true);
-        if (pT3.Gl().getType() != Material.FIRE) {
-            if (pR.a(pT3.Gl().getBlockData(), pT3.Gg())) {
-                pT3.Gl().setBlockData(blockData, false);
-            }
-            return false;
-        }
-        if (pQ.b(true, bl2)) {
-            this.i(player, Material.FLINT_AND_STEEL);
-        }
-        player.swingMainHand();
-        this.a(n2, pT3.Gl(), blockData, pT3.Gl().getBlockData().clone(), l2);
-        return true;
-    }
+   boolean c(int var1, Player var2, pT var3, boolean var4, long var5) {
+      this.Gc();
+      pT var7 = this.a(var1, var2, var3);
+      if (var7 != null && var7.Gi() == pS.FIRE && this.a(var3, var7) && this.a(var2, var7)) {
+         ItemStack var8 = var2.getInventory().getItemInMainHand().clone();
+         PlayerInteractEvent var9 = new PlayerInteractEvent(var2, Action.RIGHT_CLICK_BLOCK, var8, var7.Gm(), var7.Gn(), EquipmentSlot.HAND);
+         this.b(var9);
+         if (!var9.isCancelled()
+            && var9.useInteractedBlock() != Result.DENY
+            && var9.useItemInHand() != Result.DENY
+            && a(var7.Gl().getBlockData(), var7.Gf())
+            && this.h(var2, Material.FLINT_AND_STEEL)) {
+            BlockIgniteEvent var10 = new BlockIgniteEvent(var7.Gl(), IgniteCause.FLINT_AND_STEEL, var2);
+            this.b(var10);
+            if (!var10.isCancelled() && a(var7.Gl().getBlockData(), var7.Gf()) && this.h(var2, Material.FLINT_AND_STEEL)) {
+               BlockData var11 = var7.Gl().getBlockData().clone();
+               var7.Gl().setBlockData(var7.Gg().clone(), true);
+               if (var7.Gl().getType() != Material.FIRE) {
+                  if (a(var7.Gl().getBlockData(), var7.Gg())) {
+                     var7.Gl().setBlockData(var11, false);
+                  }
 
-    ExplosiveMinecart d(int n2, Player player, pT pT2, boolean bl2, long l2) {
-        ExplosiveMinecart explosiveMinecart;
-        this.Gc();
-        pT pT3 = this.a(n2, player, pT2);
-        if (pT3 == null || pT3.Gi() != pS.TNT_MINECART || !this.a(pT2, pT3) || !this.a(player, pT3)) {
-            return null;
-        }
-        ItemStack itemStack = player.getInventory().getItemInMainHand().clone();
-        PlayerInteractEvent playerInteractEvent = new PlayerInteractEvent(player, Action.RIGHT_CLICK_BLOCK, itemStack, pT3.Gm(), pT3.Gn(), EquipmentSlot.HAND);
-        this.b((Event)playerInteractEvent);
-        if (playerInteractEvent.isCancelled() || playerInteractEvent.useInteractedBlock() == Event.Result.DENY || playerInteractEvent.useItemInHand() == Event.Result.DENY || !Tag.RAILS.isTagged((Keyed)pT3.Gl().getType()) || !pR.a(pT3.Gl().getBlockData(), pT3.Gf()) || !this.h(player, Material.TNT_MINECART)) {
-            return null;
-        }
-        Location location = pT3.Gl().getLocation().add(0.5, 0.1, 0.5);
-        try {
-            explosiveMinecart = (ExplosiveMinecart)pT3.Gl().getWorld().spawn(location, ExplosiveMinecart.class);
-        }
-        catch (IllegalArgumentException | IllegalStateException runtimeException) {
-            return null;
-        }
-        if (explosiveMinecart == null || !explosiveMinecart.isValid() || explosiveMinecart.isDead()) {
-            if (explosiveMinecart != null && !explosiveMinecart.isDead()) {
-                explosiveMinecart.remove();
-            }
-            return null;
-        }
-        EntityPlaceEvent entityPlaceEvent = new EntityPlaceEvent((Entity)explosiveMinecart, player, pT3.Gm(), pT3.Gn(), EquipmentSlot.HAND);
-        this.b((Event)entityPlaceEvent);
-        if (entityPlaceEvent.isCancelled() || !explosiveMinecart.isValid() || explosiveMinecart.isDead() || !Tag.RAILS.isTagged((Keyed)pT3.Gl().getType()) || !pR.a(pT3.Gl().getBlockData(), pT3.Gf()) || !this.h(player, Material.TNT_MINECART)) {
-            if (explosiveMinecart.isValid() && !explosiveMinecart.isDead()) {
-                explosiveMinecart.remove();
-            }
-            return null;
-        }
-        if (pQ.b(true, bl2) && !this.b(player, Material.TNT_MINECART)) {
-            explosiveMinecart.remove();
-            return null;
-        }
-        player.swingMainHand();
-        this.a(n2, explosiveMinecart, l2);
-        return explosiveMinecart;
-    }
+                  return false;
+               } else {
+                  if (pQ.b(true, var4)) {
+                     this.i(var2, Material.FLINT_AND_STEEL);
+                  }
 
-    boolean a(int n2, Block block) {
-        this.Gc();
-        if (block == null) {
-            return false;
-        }
-        pX pX2 = this.cFG.get(pU.o(block));
-        return pX2 != null && pX2.cGg == n2;
-    }
-
-    boolean b(int n2, UUID uUID) {
-        this.Gc();
-        pY pY2 = uUID == null ? null : this.cFH.get(uUID);
-        return pY2 != null && pY2.cGm == n2;
-    }
-
-    Location d(Player player, Block block) {
-        this.Gc();
-        if (player == null || block == null || !player.isValid() || player.isDead() || !player.getWorld().equals((Object)block.getWorld()) || pR.b(player.getEyeLocation(), block) > 20.25) {
-            return null;
-        }
-        if (player.getEyeLocation().getBlock().equals((Object)block)) {
-            return pR.n(block);
-        }
-        pW pW2 = this.f(player, block);
-        return pW2 == null ? null : pW2.Gs().clone();
-    }
-
-    boolean c(int n2, Player player, Block block, Material material) {
-        boolean bl2;
-        ItemStack itemStack;
-        this.Gc();
-        ItemStack itemStack2 = itemStack = player == null ? null : player.getInventory().getItemInMainHand();
-        if (!this.d(n2, player, block) || material == null || block.getType() != material || pR.w(itemStack) || !itemStack.getType().name().endsWith("_SWORD")) {
-            return false;
-        }
-        RayTraceResult rayTraceResult = this.bu(player);
-        boolean bl3 = player.getEyeLocation().getBlock().equals((Object)block);
-        if (!(bl3 || rayTraceResult != null && block.equals((Object)rayTraceResult.getHitBlock()))) {
-            return false;
-        }
-        BlockData blockData = block.getBlockData().clone();
-        BlockBreakEvent blockBreakEvent = new BlockBreakEvent(block, player);
-        this.b((Event)blockBreakEvent);
-        if (blockBreakEvent.isCancelled() || !pR.a(block.getBlockData(), blockData)) {
-            return false;
-        }
-        ItemStack itemStack3 = player.getInventory().getItemInMainHand().clone();
-        if (blockBreakEvent.isDropItems()) {
-            bl2 = block.breakNaturally(itemStack3, true);
-        } else {
-            block.setType(Material.AIR, true);
-            boolean bl4 = bl2 = block.getType() != material;
-        }
-        if (!bl2 && block.getType() == material) {
-            return false;
-        }
-        this.m(block);
-        this.af(block.getLocation());
-        ItemStack itemStack4 = player.getInventory().getItemInMainHand();
-        if (!pR.w(itemStack4) && itemStack4.getType().name().endsWith("_SWORD")) {
-            ItemStack itemStack5 = itemStack4.damage(1, (LivingEntity)player);
-            player.getInventory().setItemInMainHand(pR.w(itemStack5) ? null : itemStack5);
-        }
-        return true;
-    }
-
-    void a(Block block, float f2, Entity entity) {
-        this.Gc();
-        if (block == null || entity == null || !block.getWorld().equals((Object)entity.getWorld())) {
-            return;
-        }
-        float f3 = Math.max(0.0f, Math.min(1.0f, f2));
-        Location location = block.getLocation();
-        for (Player player : block.getWorld().getPlayers()) {
-            if (!(player.getLocation().distanceSquared(location) <= 9216.0)) continue;
-            player.sendBlockDamage(location, f3, entity);
-        }
-    }
-
-    void ag(UUID uUID) {
-        pY pY2;
-        this.Gc();
-        pY pY3 = pY2 = uUID == null ? null : this.cFH.remove(uUID);
-        if (pY2 != null && pY2.cGl != null) {
-            pY2.cGl.cancel();
-        }
-    }
-
-    void cw(int n2) {
-        this.Gc();
-        ArrayList<pX> arrayList = new ArrayList<pX>();
-        for (pX iterator2 : this.cFG.values()) {
-            if (iterator2.cGg != n2) continue;
-            arrayList.add(iterator2);
-        }
-        for (pX pX2 : arrayList) {
-            this.a(pX2, true);
-        }
-        ArrayList arrayList2 = new ArrayList();
-        for (pY pY2 : this.cFH.values()) {
-            if (pY2.cGm != n2) continue;
-            arrayList2.add(pY2);
-        }
-        Iterator iterator = arrayList2.iterator();
-        while (iterator.hasNext()) {
-            pY pY2;
-            pY2 = (pY)iterator.next();
-            this.a(pY2, true);
-        }
-    }
-
-    void Dh() {
-        this.Gc();
-        for (pX object : new ArrayList<pX>(this.cFG.values())) {
-            this.a(object, true);
-        }
-        for (pY pY2 : new ArrayList<pY>(this.cFH.values())) {
-            this.a(pY2, true);
-        }
-    }
-
-    long i(Location location, Location location2) {
-        long l2 = -3750763034362895579L;
-        l2 = this.a(l2, location);
-        return this.a(l2, location2);
-    }
-
-    private long a(long l2, Location location) {
-        if (location == null || location.getWorld() == null) {
-            return l2;
-        }
-        UUID uUID = location.getWorld().getUID();
-        int n2 = location.getBlockX() >> 4;
-        int n3 = location.getBlockZ() >> 4;
-        for (int i2 = -1; i2 <= 1; ++i2) {
-            for (int i3 = -1; i3 <= 1; ++i3) {
-                AtomicLong atomicLong = this.cFI.get(new pV(uUID, n2 + i2, n3 + i3));
-                long l3 = atomicLong == null ? 0L : atomicLong.get();
-                l2 = (l2 ^ l3) * 1099511628211L;
-            }
-        }
-        return l2;
-    }
-
-    private void af(Location location) {
-        if (location == null || location.getWorld() == null) {
-            return;
-        }
-        pV pV3 = new pV(location.getWorld().getUID(), location.getBlockX() >> 4, location.getBlockZ() >> 4);
-        this.cFI.computeIfAbsent(pV3, pV2 -> new AtomicLong()).incrementAndGet();
-    }
-
-    private pT a(pS pS2, int n2, Player player, Block block, Material material, Material material2) {
-        BlockData blockData;
-        if (!this.d(n2, player, block) || material == null || !material.isBlock() || material.isAir() || material2 == null || !this.h(player, material2) || this.cFG.containsKey(pU.o(block)) || !block.isReplaceable() || block.isLiquid() || material.isSolid() && this.l(block)) {
-            return null;
-        }
-        try {
-            blockData = material.createBlockData();
-        }
-        catch (IllegalArgumentException illegalArgumentException) {
-            return null;
-        }
-        if (!block.canPlace(blockData)) {
-            return null;
-        }
-        pW pW2 = this.e(player, block);
-        if (pW2 == null) {
-            return null;
-        }
-        return new pT(pS2, n2, player.getUniqueId(), block, pW2.Gm(), pW2.Gn(), pW2.Gs(), material2, block.getBlockData().clone(), blockData, pW2.Gm().getBlockData().clone());
-    }
-
-    private boolean a(int n2, Player player, pT pT2, boolean bl2, long l2, Material material) {
-        pT pT3 = this.a(n2, player, pT2);
-        if (pT3 == null || !this.a(pT2, pT3) || !this.a(player, pT3)) {
-            return false;
-        }
-        Block block = pT3.Gl();
-        BlockData blockData = block.getBlockData().clone();
-        BlockState blockState = block.getState();
-        ItemStack itemStack = player.getInventory().getItemInMainHand().clone();
-        block.setBlockData(pT3.Gg().clone(), false);
-        BlockPlaceEvent blockPlaceEvent = new BlockPlaceEvent(block, blockState, pT3.Gm(), itemStack, player, true, EquipmentSlot.HAND);
-        this.b((Event)blockPlaceEvent);
-        if (blockPlaceEvent.isCancelled() || !blockPlaceEvent.canBuild()) {
-            block.setBlockData(blockData, false);
-            return false;
-        }
-        if (!pR.a(block.getBlockData(), pT3.Gg())) {
-            return false;
-        }
-        if (!this.h(player, pT3.Go())) {
-            block.setBlockData(blockData, false);
-            return false;
-        }
-        block.setBlockData(pT3.Gg().clone(), true);
-        if (block.getType() != material) {
-            if (pR.a(block.getBlockData(), pT3.Gg())) {
-                block.setBlockData(blockData, false);
-            }
-            return false;
-        }
-        if (pQ.b(true, bl2) && !this.b(player, pT3.Go())) {
-            if (pR.a(block.getBlockData(), pT3.Gg())) {
-                block.setBlockData(blockData, false);
-            }
-            return false;
-        }
-        player.swingMainHand();
-        this.a(n2, block, blockData, block.getBlockData().clone(), l2);
-        return true;
-    }
-
-    private pT a(int n2, Player player, pT pT2) {
-        if (pT2 == null || pT2.Gj() != n2 || player == null || !player.getUniqueId().equals(pT2.Gk())) {
-            return null;
-        }
-        return switch (pT2.Gi().ordinal()) {
-            default -> throw new MatchException(null, null);
-            case 0 -> this.a(n2, player, pT2.Gl(), pT2.Gg().getMaterial());
-            case 1 -> this.a(n2, player, pT2.Gl());
-            case 2 -> this.b(n2, player, pT2.Gl());
-            case 3 -> this.c(n2, player, pT2.Gl());
-        };
-    }
-
-    private boolean a(pT pT2, pT pT3) {
-        return pT2 != null && pT3 != null && pT2.Gi() == pT3.Gi() && pT2.Gj() == pT3.Gj() && pT2.Gk().equals(pT3.Gk()) && pT2.Gl().equals((Object)pT3.Gl()) && pT2.Gm().equals((Object)pT3.Gm()) && pT2.Gn() == pT3.Gn() && pT2.Go() == pT3.Go() && pR.a(pT2.Gf(), pT3.Gf()) && pR.a(pT2.Gh(), pT3.Gh());
-    }
-
-    private boolean d(int n2, Player player, Block block) {
-        if (n2 < 0 || player == null || block == null || !this.cFF.isEnabled() || !player.isValid() || player.isDead() || !player.getWorld().equals((Object)block.getWorld())) {
-            return false;
-        }
-        World world = block.getWorld();
-        if (block.getY() < world.getMinHeight() || block.getY() >= world.getMaxHeight()) {
-            return false;
-        }
-        return world.getWorldBorder().isInside(pR.n(block)) && pR.b(player.getEyeLocation(), block) <= 20.25;
-    }
-
-    private boolean l(Block block) {
-        if (!Bukkit.isOwnedByCurrentRegion((Location)block.getLocation(), (int)1)) {
-            return true;
-        }
-        double d2 = 0.001;
-        BoundingBox boundingBox = new BoundingBox((double)block.getX() + d2, (double)block.getY() + d2, (double)block.getZ() + d2, (double)block.getX() + 1.0 - d2, (double)block.getY() + 1.0 - d2, (double)block.getZ() + 1.0 - d2);
-        return !block.getWorld().getNearbyEntities(boundingBox, entity -> entity instanceof LivingEntity && Bukkit.isOwnedByCurrentRegion((Entity)entity) && entity.isValid() && !entity.isDead()).isEmpty();
-    }
-
-    private pW e(Player player, Block block) {
-        Location location = player.getEyeLocation();
-        pW pW2 = null;
-        double d2 = Double.MAX_VALUE;
-        block0: for (BlockFace blockFace : cFC) {
-            Vector vector;
-            Vector vector2;
-            Block block2 = block.getRelative(blockFace);
-            if (block2.isReplaceable() || block2.isLiquid()) continue;
-            BlockFace blockFace2 = blockFace.getOppositeFace();
-            Location location2 = pR.n(block).add((double)blockFace.getModX() * 0.51, (double)blockFace.getModY() * 0.51, (double)blockFace.getModZ() * 0.51);
-            if (blockFace.getModX() != 0) {
-                vector2 = new Vector(0.0, 1.0, 0.0);
-                vector = new Vector(0.0, 0.0, 1.0);
-            } else if (blockFace.getModY() != 0) {
-                vector2 = new Vector(1.0, 0.0, 0.0);
-                vector = new Vector(0.0, 0.0, 1.0);
+                  var2.swingMainHand();
+                  this.a(var1, var7.Gl(), var11, var7.Gl().getBlockData().clone(), var5);
+                  return true;
+               }
             } else {
-                vector2 = new Vector(1.0, 0.0, 0.0);
-                vector = new Vector(0.0, 1.0, 0.0);
+               return false;
             }
-            for (double[] dArray : cFD) {
-                Location location3 = location2.clone().add(vector2.clone().multiply(dArray[0])).add(vector.clone().multiply(dArray[1]));
-                double d3 = location.distanceSquared(location3);
-                if (d3 > 20.25 || d3 >= d2 || !this.a(location, location3, block2, blockFace2)) continue;
-                pW2 = new pW(block2, blockFace2, location3.clone());
-                d2 = d3;
-                continue block0;
+         } else {
+            return false;
+         }
+      } else {
+         return false;
+      }
+   }
+
+   ExplosiveMinecart d(int var1, Player var2, pT var3, boolean var4, long var5) {
+      this.Gc();
+      pT var7 = this.a(var1, var2, var3);
+      if (var7 != null && var7.Gi() == pS.TNT_MINECART && this.a(var3, var7) && this.a(var2, var7)) {
+         ItemStack var8 = var2.getInventory().getItemInMainHand().clone();
+         PlayerInteractEvent var9 = new PlayerInteractEvent(var2, Action.RIGHT_CLICK_BLOCK, var8, var7.Gm(), var7.Gn(), EquipmentSlot.HAND);
+         this.b(var9);
+         if (!var9.isCancelled()
+            && var9.useInteractedBlock() != Result.DENY
+            && var9.useItemInHand() != Result.DENY
+            && Tag.RAILS.isTagged(var7.Gl().getType())
+            && a(var7.Gl().getBlockData(), var7.Gf())
+            && this.h(var2, Material.TNT_MINECART)) {
+            Location var10 = var7.Gl().getLocation().add(0.5, 0.1, 0.5);
+
+            ExplosiveMinecart var11;
+            try {
+               var11 = var7.Gl().getWorld().spawn(var10, ExplosiveMinecart.class);
+            } catch (IllegalStateException | IllegalArgumentException var13) {
+               return null;
             }
-        }
-        return pW2;
-    }
 
-    private pW f(Player player, Block block) {
-        Location location = player.getEyeLocation();
-        for (double[] dArray : cFE) {
-            RayTraceResult rayTraceResult;
-            Location location2 = block.getLocation().add(dArray[0], dArray[1], dArray[2]);
-            Vector vector = location2.toVector().subtract(location.toVector());
-            double d2 = vector.length();
-            if (d2 < 1.0E-6 || d2 > 4.58 || (rayTraceResult = location.getWorld().rayTraceBlocks(location, vector.normalize(), d2 + 0.08, FluidCollisionMode.NEVER, false)) == null || !block.equals((Object)rayTraceResult.getHitBlock()) || rayTraceResult.getHitBlockFace() == null) continue;
-            Location location3 = rayTraceResult.getHitPosition() == null ? location2 : rayTraceResult.getHitPosition().toLocation(block.getWorld());
-            return new pW(block, rayTraceResult.getHitBlockFace(), location3);
-        }
-        return null;
-    }
+            if (var11 != null && var11.isValid() && !var11.isDead()) {
+               EntityPlaceEvent var12 = new EntityPlaceEvent(var11, var2, var7.Gm(), var7.Gn(), EquipmentSlot.HAND);
+               this.b(var12);
+               if (!var12.isCancelled()
+                  && var11.isValid()
+                  && !var11.isDead()
+                  && Tag.RAILS.isTagged(var7.Gl().getType())
+                  && a(var7.Gl().getBlockData(), var7.Gf())
+                  && this.h(var2, Material.TNT_MINECART)) {
+                  if (pQ.b(true, var4) && !this.b(var2, Material.TNT_MINECART)) {
+                     var11.remove();
+                     return null;
+                  } else {
+                     var2.swingMainHand();
+                     this.a(var1, var11, var5);
+                     return var11;
+                  }
+               } else {
+                  if (var11.isValid() && !var11.isDead()) {
+                     var11.remove();
+                  }
 
-    private RayTraceResult bu(Player player) {
-        Location location = player.getEyeLocation();
-        Vector vector = location.getDirection();
-        if (vector.lengthSquared() < 1.0E-6) {
+                  return null;
+               }
+            } else {
+               if (var11 != null && !var11.isDead()) {
+                  var11.remove();
+               }
+
+               return null;
+            }
+         } else {
             return null;
-        }
-        return location.getWorld().rayTraceBlocks(location, vector.normalize(), 4.58, FluidCollisionMode.NEVER, false);
-    }
+         }
+      } else {
+         return null;
+      }
+   }
 
-    private boolean a(Location location, Location location2, Block block, BlockFace blockFace) {
-        Vector vector = location2.toVector().subtract(location.toVector());
-        double d2 = vector.length();
-        if (d2 < 1.0E-6 || d2 > 4.58) {
+   boolean a(int var1, Block var2) {
+      this.Gc();
+      if (var2 == null) {
+         return false;
+      } else {
+         pX var3 = this.cFG.get(pU.o(var2));
+         return var3 != null && var3.cGg == var1;
+      }
+   }
+
+   boolean b(int var1, UUID var2) {
+      this.Gc();
+      pY var3 = var2 == null ? null : this.cFH.get(var2);
+      return var3 != null && var3.cGm == var1;
+   }
+
+   Location d(Player var1, Block var2) {
+      this.Gc();
+      if (var1 == null
+         || var2 == null
+         || !var1.isValid()
+         || var1.isDead()
+         || !var1.getWorld().equals(var2.getWorld())
+         || b(var1.getEyeLocation(), var2) > 20.25) {
+         return null;
+      } else if (var1.getEyeLocation().getBlock().equals(var2)) {
+         return n(var2);
+      } else {
+         pW var3 = this.f(var1, var2);
+         return var3 == null ? null : var3.Gs().clone();
+      }
+   }
+
+   boolean c(int var1, Player var2, Block var3, Material var4) {
+      this.Gc();
+      ItemStack var5 = var2 == null ? null : var2.getInventory().getItemInMainHand();
+      if (this.d(var1, var2, var3) && var4 != null && var3.getType() == var4 && !w(var5) && var5.getType().name().endsWith("_SWORD")) {
+         RayTraceResult var6 = this.bu(var2);
+         boolean var7 = var2.getEyeLocation().getBlock().equals(var3);
+         if (var7 || var6 != null && var3.equals(var6.getHitBlock())) {
+            BlockData var8 = var3.getBlockData().clone();
+            BlockBreakEvent var9 = new BlockBreakEvent(var3, var2);
+            this.b(var9);
+            if (!var9.isCancelled() && a(var3.getBlockData(), var8)) {
+               ItemStack var10 = var2.getInventory().getItemInMainHand().clone();
+               boolean var11;
+               if (var9.isDropItems()) {
+                  var11 = var3.breakNaturally(var10, true);
+               } else {
+                  var3.setType(Material.AIR, true);
+                  var11 = var3.getType() != var4;
+               }
+
+               if (!var11 && var3.getType() == var4) {
+                  return false;
+               } else {
+                  this.m(var3);
+                  this.af(var3.getLocation());
+                  ItemStack var12 = var2.getInventory().getItemInMainHand();
+                  if (!w(var12) && var12.getType().name().endsWith("_SWORD")) {
+                     ItemStack var13 = var12.damage(1, var2);
+                     var2.getInventory().setItemInMainHand(w(var13) ? null : var13);
+                  }
+
+                  return true;
+               }
+            } else {
+               return false;
+            }
+         } else {
             return false;
-        }
-        RayTraceResult rayTraceResult = location.getWorld().rayTraceBlocks(location, vector.normalize(), d2 + 0.08, FluidCollisionMode.NEVER, false);
-        return rayTraceResult != null && block.equals((Object)rayTraceResult.getHitBlock()) && blockFace == rayTraceResult.getHitBlockFace();
-    }
+         }
+      } else {
+         return false;
+      }
+   }
 
-    private boolean h(Player player, Material material) {
-        ItemStack itemStack = player.getInventory().getItemInMainHand();
-        return !pR.w(itemStack) && itemStack.getType() == material;
-    }
+   void a(Block var1, float var2, Entity var3) {
+      this.Gc();
+      if (var1 != null && var3 != null && var1.getWorld().equals(var3.getWorld())) {
+         float var4 = Math.max(0.0F, Math.min(1.0F, var2));
+         Location var5 = var1.getLocation();
 
-    private boolean b(Player player, Material material) {
-        ItemStack itemStack = player.getInventory().getItemInMainHand();
-        if (pR.w(itemStack) || itemStack.getType() != material) {
+         for (Player var7 : var1.getWorld().getPlayers()) {
+            if (var7.getLocation().distanceSquared(var5) <= 9216.0) {
+               var7.sendBlockDamage(var5, var4, var3);
+            }
+         }
+      }
+   }
+
+   void ag(UUID var1) {
+      this.Gc();
+      pY var2 = var1 == null ? null : this.cFH.remove(var1);
+      if (var2 != null && var2.cGl != null) {
+         var2.cGl.cancel();
+      }
+   }
+
+   void cw(int var1) {
+      this.Gc();
+      ArrayList var2 = new ArrayList();
+
+      for (pX var4 : this.cFG.values()) {
+         if (var4.cGg == var1) {
+            var2.add(var4);
+         }
+      }
+
+      for (pX var8 : var2) {
+         this.a(var8, true);
+      }
+
+      ArrayList var7 = new ArrayList();
+
+      for (pY var5 : this.cFH.values()) {
+         if (var5.cGm == var1) {
+            var7.add(var5);
+         }
+      }
+
+      for (pY var11 : var7) {
+         this.a(var11, true);
+      }
+   }
+
+   void Dh() {
+      this.Gc();
+
+      for (pX var2 : new ArrayList<>(this.cFG.values())) {
+         this.a(var2, true);
+      }
+
+      for (pY var4 : new ArrayList<>(this.cFH.values())) {
+         this.a(var4, true);
+      }
+   }
+
+   long i(Location var1, Location var2) {
+      long var3 = -3750763034362895579L;
+      var3 = this.a(var3, var1);
+      return this.a(var3, var2);
+   }
+
+   private long a(long var1, Location var3) {
+      if (var3 != null && var3.getWorld() != null) {
+         UUID var4 = var3.getWorld().getUID();
+         int var5 = var3.getBlockX() >> 4;
+         int var6 = var3.getBlockZ() >> 4;
+
+         for (int var7 = -1; var7 <= 1; var7++) {
+            for (int var8 = -1; var8 <= 1; var8++) {
+               AtomicLong var9 = this.cFI.get(new pV(var4, var5 + var7, var6 + var8));
+               long var10 = var9 == null ? 0L : var9.get();
+               var1 = (var1 ^ var10) * 1099511628211L;
+            }
+         }
+
+         return var1;
+      } else {
+         return var1;
+      }
+   }
+
+   private void af(Location var1) {
+      if (var1 != null && var1.getWorld() != null) {
+         pV var2 = new pV(var1.getWorld().getUID(), var1.getBlockX() >> 4, var1.getBlockZ() >> 4);
+         this.cFI.computeIfAbsent(var2, var0 -> new AtomicLong()).incrementAndGet();
+      }
+   }
+
+   private pT a(pS var1, int var2, Player var3, Block var4, Material var5, Material var6) {
+      if (this.d(var2, var3, var4)
+         && var5 != null
+         && var5.isBlock()
+         && !var5.isAir()
+         && var6 != null
+         && this.h(var3, var6)
+         && !this.cFG.containsKey(pU.o(var4))
+         && var4.isReplaceable()
+         && !var4.isLiquid()
+         && (!var5.isSolid() || !this.l(var4))) {
+         BlockData var7;
+         try {
+            var7 = var5.createBlockData();
+         } catch (IllegalArgumentException var9) {
+            return null;
+         }
+
+         if (!var4.canPlace(var7)) {
+            return null;
+         } else {
+            pW var8 = this.e(var3, var4);
+            return var8 == null
+               ? null
+               : new pT(
+                  var1,
+                  var2,
+                  var3.getUniqueId(),
+                  var4,
+                  var8.Gm(),
+                  var8.Gn(),
+                  var8.Gs(),
+                  var6,
+                  var4.getBlockData().clone(),
+                  var7,
+                  var8.Gm().getBlockData().clone()
+               );
+         }
+      } else {
+         return null;
+      }
+   }
+
+   private boolean a(int var1, Player var2, pT var3, boolean var4, long var5, Material var7) {
+      pT var8 = this.a(var1, var2, var3);
+      if (var8 != null && this.a(var3, var8) && this.a(var2, var8)) {
+         Block var9 = var8.Gl();
+         BlockData var10 = var9.getBlockData().clone();
+         BlockState var11 = var9.getState();
+         ItemStack var12 = var2.getInventory().getItemInMainHand().clone();
+         var9.setBlockData(var8.Gg().clone(), false);
+         BlockPlaceEvent var13 = new BlockPlaceEvent(var9, var11, var8.Gm(), var12, var2, true, EquipmentSlot.HAND);
+         this.b(var13);
+         if (!var13.isCancelled() && var13.canBuild()) {
+            if (!a(var9.getBlockData(), var8.Gg())) {
+               return false;
+            } else if (!this.h(var2, var8.Go())) {
+               var9.setBlockData(var10, false);
+               return false;
+            } else {
+               var9.setBlockData(var8.Gg().clone(), true);
+               if (var9.getType() != var7) {
+                  if (a(var9.getBlockData(), var8.Gg())) {
+                     var9.setBlockData(var10, false);
+                  }
+
+                  return false;
+               } else if (pQ.b(true, var4) && !this.b(var2, var8.Go())) {
+                  if (a(var9.getBlockData(), var8.Gg())) {
+                     var9.setBlockData(var10, false);
+                  }
+
+                  return false;
+               } else {
+                  var2.swingMainHand();
+                  this.a(var1, var9, var10, var9.getBlockData().clone(), var5);
+                  return true;
+               }
+            }
+         } else {
+            var9.setBlockData(var10, false);
             return false;
-        }
-        if (itemStack.getAmount() == 1) {
-            player.getInventory().setItemInMainHand(new ItemStack(Material.AIR));
-        } else {
-            itemStack.setAmount(itemStack.getAmount() - 1);
-        }
-        return true;
-    }
+         }
+      } else {
+         return false;
+      }
+   }
 
-    private void i(Player player, Material material) {
-        ItemStack itemStack = player.getInventory().getItemInMainHand();
-        if (pR.w(itemStack) || itemStack.getType() != material) {
-            return;
-        }
-        ItemStack itemStack2 = itemStack.damage(1, (LivingEntity)player);
-        player.getInventory().setItemInMainHand(pR.w(itemStack2) ? new ItemStack(Material.AIR) : itemStack2);
-    }
+   private pT a(int var1, Player var2, pT var3) {
+      if (var3 != null && var3.Gj() == var1 && var2 != null && var2.getUniqueId().equals(var3.Gk())) {
+         return switch (var3.Gi()) {
+            case SUPPORT_BLOCK -> this.a(var1, var2, var3.Gl(), var3.Gg().getMaterial());
+            case RAIL -> this.a(var1, var2, var3.Gl());
+            case FIRE -> this.b(var1, var2, var3.Gl());
+            case TNT_MINECART -> this.c(var1, var2, var3.Gl());
+         };
+      } else {
+         return null;
+      }
+   }
 
-    private void a(int n2, Block block, BlockData blockData, BlockData blockData2, long l2) {
-        pU pU2 = pU.o(block);
-        this.m(block);
-        long l3 = this.Gb();
-        pX pX2 = new pX(n2, l3, pU2, blockData.clone(), blockData2.clone());
-        this.cFG.put(pU2, pX2);
-        this.af(block.getLocation());
-        pX2.cGl = this.cFF.BD().b(block.getLocation(), () -> this.a(pU2, l3), pQ.bh(l2));
-    }
+   private boolean a(pT var1, pT var2) {
+      return var1 != null
+         && var2 != null
+         && var1.Gi() == var2.Gi()
+         && var1.Gj() == var2.Gj()
+         && var1.Gk().equals(var2.Gk())
+         && var1.Gl().equals(var2.Gl())
+         && var1.Gm().equals(var2.Gm())
+         && var1.Gn() == var2.Gn()
+         && var1.Go() == var2.Go()
+         && a(var1.Gf(), var2.Gf())
+         && a(var1.Gh(), var2.Gh());
+   }
 
-    private void a(pU pU2, long l2) {
-        this.Gc();
-        pX pX2 = this.cFG.get(pU2);
-        if (pX2 == null || pX2.cGh != l2) {
-            return;
-        }
-        this.a(pX2, true);
-    }
+   private boolean d(int var1, Player var2, Block var3) {
+      if (var1 >= 0 && var2 != null && var3 != null && this.cFF.isEnabled() && var2.isValid() && !var2.isDead() && var2.getWorld().equals(var3.getWorld())) {
+         World var4 = var3.getWorld();
+         return var3.getY() >= var4.getMinHeight() && var3.getY() < var4.getMaxHeight()
+            ? var4.getWorldBorder().isInside(n(var3)) && b(var2.getEyeLocation(), var3) <= 20.25
+            : false;
+      } else {
+         return false;
+      }
+   }
 
-    private void a(pX pX2, boolean bl2) {
-        World world;
-        boolean bl3;
-        pX pX3 = this.cFG.get(pX2.cGi);
-        boolean bl4 = bl3 = pX3 == pX2 && pX3.cGh == pX2.cGh;
-        if (!bl3) {
-            return;
-        }
-        World world2 = world = bl2 ? Bukkit.getWorld((UUID)pX2.cGi.Da()) : null;
-        if (bl2 && world != null && !Bukkit.isOwnedByCurrentRegion((World)world, (int)(pX2.cGi.Gp() >> 4), (int)(pX2.cGi.Gr() >> 4))) {
+   private boolean l(Block var1) {
+      if (!Bukkit.isOwnedByCurrentRegion(var1.getLocation(), 1)) {
+         return true;
+      } else {
+         double var2 = 0.001;
+         BoundingBox var4 = new BoundingBox(
+            var1.getX() + var2, var1.getY() + var2, var1.getZ() + var2, var1.getX() + 1.0 - var2, var1.getY() + 1.0 - var2, var1.getZ() + 1.0 - var2
+         );
+         return !var1.getWorld()
+            .getNearbyEntities(var4, var0 -> var0 instanceof LivingEntity && Bukkit.isOwnedByCurrentRegion(var0) && var0.isValid() && !var0.isDead())
+            .isEmpty();
+      }
+   }
+
+   private pW e(Player var1, Block var2) {
+      Location var3 = var1.getEyeLocation();
+      pW var4 = null;
+      double var5 = Double.MAX_VALUE;
+
+      for (BlockFace var10 : cFC) {
+         Block var11 = var2.getRelative(var10);
+         if (!var11.isReplaceable() && !var11.isLiquid()) {
+            BlockFace var12 = var10.getOppositeFace();
+            Location var13 = n(var2).add(var10.getModX() * 0.51, var10.getModY() * 0.51, var10.getModZ() * 0.51);
+            Vector var14;
+            Vector var15;
+            if (var10.getModX() != 0) {
+               var14 = new Vector(0.0, 1.0, 0.0);
+               var15 = new Vector(0.0, 0.0, 1.0);
+            } else if (var10.getModY() != 0) {
+               var14 = new Vector(1.0, 0.0, 0.0);
+               var15 = new Vector(0.0, 0.0, 1.0);
+            } else {
+               var14 = new Vector(1.0, 0.0, 0.0);
+               var15 = new Vector(0.0, 1.0, 0.0);
+            }
+
+            for (double[] var19 : cFD) {
+               Location var20 = var13.clone().add(var14.clone().multiply(var19[0])).add(var15.clone().multiply(var19[1]));
+               double var21 = var3.distanceSquared(var20);
+               if (!(var21 > 20.25) && !(var21 >= var5) && this.a(var3, var20, var11, var12)) {
+                  var4 = new pW(var11, var12, var20.clone());
+                  var5 = var21;
+                  break;
+               }
+            }
+         }
+      }
+
+      return var4;
+   }
+
+   private pW f(Player var1, Block var2) {
+      Location var3 = var1.getEyeLocation();
+
+      for (double[] var7 : cFE) {
+         Location var8 = var2.getLocation().add(var7[0], var7[1], var7[2]);
+         Vector var9 = var8.toVector().subtract(var3.toVector());
+         double var10 = var9.length();
+         if (!(var10 < 1.0E-6) && !(var10 > 4.58)) {
+            RayTraceResult var12 = var3.getWorld().rayTraceBlocks(var3, var9.normalize(), var10 + 0.08, FluidCollisionMode.NEVER, false);
+            if (var12 != null && var2.equals(var12.getHitBlock()) && var12.getHitBlockFace() != null) {
+               Location var13 = var12.getHitPosition() == null ? var8 : var12.getHitPosition().toLocation(var2.getWorld());
+               return new pW(var2, var12.getHitBlockFace(), var13);
+            }
+         }
+      }
+
+      return null;
+   }
+
+   private RayTraceResult bu(Player var1) {
+      Location var2 = var1.getEyeLocation();
+      Vector var3 = var2.getDirection();
+      return var3.lengthSquared() < 1.0E-6 ? null : var2.getWorld().rayTraceBlocks(var2, var3.normalize(), 4.58, FluidCollisionMode.NEVER, false);
+   }
+
+   private boolean a(Location var1, Location var2, Block var3, BlockFace var4) {
+      Vector var5 = var2.toVector().subtract(var1.toVector());
+      double var6 = var5.length();
+      if (!(var6 < 1.0E-6) && !(var6 > 4.58)) {
+         RayTraceResult var8 = var1.getWorld().rayTraceBlocks(var1, var5.normalize(), var6 + 0.08, FluidCollisionMode.NEVER, false);
+         return var8 != null && var3.equals(var8.getHitBlock()) && var4 == var8.getHitBlockFace();
+      } else {
+         return false;
+      }
+   }
+
+   private boolean h(Player var1, Material var2) {
+      ItemStack var3 = var1.getInventory().getItemInMainHand();
+      return !w(var3) && var3.getType() == var2;
+   }
+
+   private boolean b(Player var1, Material var2) {
+      ItemStack var3 = var1.getInventory().getItemInMainHand();
+      if (!w(var3) && var3.getType() == var2) {
+         if (var3.getAmount() == 1) {
+            var1.getInventory().setItemInMainHand(new ItemStack(Material.AIR));
+         } else {
+            var3.setAmount(var3.getAmount() - 1);
+         }
+
+         return true;
+      } else {
+         return false;
+      }
+   }
+
+   private void i(Player var1, Material var2) {
+      ItemStack var3 = var1.getInventory().getItemInMainHand();
+      if (!w(var3) && var3.getType() == var2) {
+         ItemStack var4 = var3.damage(1, var1);
+         var1.getInventory().setItemInMainHand(w(var4) ? new ItemStack(Material.AIR) : var4);
+      }
+   }
+
+   private void a(int var1, Block var2, BlockData var3, BlockData var4, long var5) {
+      pU var7 = pU.o(var2);
+      this.m(var2);
+      long var8 = this.Gb();
+      pX var10 = new pX(var1, var8, var7, var3.clone(), var4.clone());
+      this.cFG.put(var7, var10);
+      this.af(var2.getLocation());
+      var10.cGl = this.cFF.BD().b(var2.getLocation(), () -> this.a(var7, var8), pQ.bh(var5));
+   }
+
+   private void a(pU var1, long var2) {
+      this.Gc();
+      pX var4 = this.cFG.get(var1);
+      if (var4 != null && var4.cGh == var2) {
+         this.a(var4, true);
+      }
+   }
+
+   private void a(pX var1, boolean var2) {
+      pX var3 = this.cFG.get(var1.cGi);
+      boolean var4 = var3 == var1 && var3.cGh == var1.cGh;
+      if (var4) {
+         World var5 = var2 ? Bukkit.getWorld(var1.cGi.Da()) : null;
+         if (var2 && var5 != null && !Bukkit.isOwnedByCurrentRegion(var5, var1.cGi.Gp() >> 4, var1.cGi.Gr() >> 4)) {
             if (this.cFF.isEnabled()) {
-                Location location = new Location(world, (double)pX2.cGi.Gp(), (double)pX2.cGi.Gq(), (double)pX2.cGi.Gr());
-                this.cFF.BD().c(location, () -> this.a(pX2, true));
-                return;
+               Location var8 = new Location(var5, var1.cGi.Gp(), var1.cGi.Gq(), var1.cGi.Gr());
+               this.cFF.BD().c(var8, () -> this.a(var1, true));
+               return;
             }
-            bl2 = false;
-        }
-        this.cFG.remove(pX2.cGi);
-        if (pX2.cGl != null) {
-            pX2.cGl.cancel();
-        }
-        if (!bl2) {
-            return;
-        }
-        if (world == null) {
-            return;
-        }
-        Block block = world.getBlockAt(pX2.cGi.Gp(), pX2.cGi.Gq(), pX2.cGi.Gr());
-        boolean bl5 = pR.a(block.getBlockData(), pX2.cGk);
-        if (pQ.c(bl3, bl5)) {
-            block.setBlockData(pX2.cGj.clone(), true);
-            this.af(block.getLocation());
-        }
-    }
 
-    private void m(Block block) {
-        if (block == null) {
-            return;
-        }
-        pX pX2 = this.cFG.remove(pU.o(block));
-        if (pX2 != null && pX2.cGl != null) {
-            pX2.cGl.cancel();
-        }
-    }
+            var2 = false;
+         }
 
-    private void a(int n2, ExplosiveMinecart explosiveMinecart, long l2) {
-        this.ag(explosiveMinecart.getUniqueId());
-        long l3 = this.Gb();
-        pY pY2 = new pY(n2, l3, explosiveMinecart.getUniqueId());
-        this.cFH.put(pY2.cGo, pY2);
-        this.af(explosiveMinecart.getLocation());
-        pY2.cGl = this.cFF.BD().a((Entity)explosiveMinecart, () -> this.d(pY2.cGo, l3), () -> this.cFH.remove(pY2.cGo, pY2), pQ.bh(l2));
-    }
+         this.cFG.remove(var1.cGi);
+         if (var1.cGl != null) {
+            var1.cGl.cancel();
+         }
 
-    private void d(UUID uUID, long l2) {
-        this.Gc();
-        pY pY2 = this.cFH.get(uUID);
-        if (pY2 == null || pY2.cGn != l2) {
-            return;
-        }
-        this.a(pY2, true);
-    }
-
-    private void a(pY pY2, boolean bl2) {
-        boolean bl3;
-        pY pY3 = this.cFH.get(pY2.cGo);
-        boolean bl4 = bl3 = pY3 == pY2 && pY3.cGn == pY2.cGn;
-        if (!bl3) {
-            return;
-        }
-        this.cFH.remove(pY2.cGo);
-        if (pY2.cGl != null) {
-            pY2.cGl.cancel();
-        }
-        if (!bl2) {
-            return;
-        }
-        Entity entity = Bukkit.getEntity((UUID)pY2.cGo);
-        if (!(entity instanceof ExplosiveMinecart)) {
-            return;
-        }
-        ExplosiveMinecart explosiveMinecart = (ExplosiveMinecart)entity;
-        if (!Bukkit.isOwnedByCurrentRegion((Entity)explosiveMinecart)) {
-            this.cFF.BD().c((Entity)explosiveMinecart, () -> this.a(explosiveMinecart, bl3));
-            return;
-        }
-        this.a(explosiveMinecart, bl3);
-    }
-
-    private void a(ExplosiveMinecart explosiveMinecart, boolean bl2) {
-        boolean bl3 = this.a(explosiveMinecart);
-        if (pQ.b(bl2, explosiveMinecart.isValid(), explosiveMinecart.isDead(), bl3)) {
-            this.af(explosiveMinecart.getLocation());
-            explosiveMinecart.remove();
-        }
-    }
-
-    private boolean a(ExplosiveMinecart explosiveMinecart) {
-        return explosiveMinecart != null && explosiveMinecart.isIgnited();
-    }
-
-    private long Gb() {
-        return this.cFJ.updateAndGet(l2 -> l2 == Long.MAX_VALUE ? 1L : l2 + 1L);
-    }
-
-    private void b(Event event) {
-        this.cFK.set(this.cFK.get() + 1);
-        try {
-            Bukkit.getPluginManager().callEvent(event);
-            this.c(event);
-        }
-        finally {
-            int n2 = this.cFK.get() - 1;
-            if (n2 == 0) {
-                this.cFK.remove();
-            } else {
-                this.cFK.set(n2);
+         if (var2) {
+            if (var5 != null) {
+               Block var6 = var5.getBlockAt(var1.cGi.Gp(), var1.cGi.Gq(), var1.cGi.Gr());
+               boolean var7 = a(var6.getBlockData(), var1.cGk);
+               if (pQ.c(var4, var7)) {
+                  var6.setBlockData(var1.cGj.clone(), true);
+                  this.af(var6.getLocation());
+               }
             }
-        }
-    }
+         }
+      }
+   }
 
-    private void c(Event event) {
-        Cancellable cancellable;
-        if (event instanceof Cancellable) {
-            cancellable = (Cancellable)event;
-            cancellable.setCancelled(false);
-        }
-        if (event instanceof BlockPlaceEvent) {
-            cancellable = (BlockPlaceEvent)event;
-            cancellable.setBuild(true);
-        }
-        if (event instanceof PlayerInteractEvent) {
-            cancellable = (PlayerInteractEvent)event;
-            cancellable.setUseInteractedBlock(Event.Result.ALLOW);
-            cancellable.setUseItemInHand(Event.Result.ALLOW);
-        }
-    }
+   private void m(Block var1) {
+      if (var1 != null) {
+         pX var2 = this.cFG.remove(pU.o(var1));
+         if (var2 != null && var2.cGl != null) {
+            var2.cGl.cancel();
+         }
+      }
+   }
 
-    @EventHandler(priority=EventPriority.MONITOR, ignoreCancelled=true)
-    public void onExternalBlockPlace(BlockPlaceEvent blockPlaceEvent) {
-        if (this.cFK.get() == 0) {
-            this.m(blockPlaceEvent.getBlockPlaced());
-            this.af(blockPlaceEvent.getBlockPlaced().getLocation());
-        }
-    }
+   private void a(int var1, ExplosiveMinecart var2, long var3) {
+      this.ag(var2.getUniqueId());
+      long var5 = this.Gb();
+      pY var7 = new pY(var1, var5, var2.getUniqueId());
+      this.cFH.put(var7.cGo, var7);
+      this.af(var2.getLocation());
+      var7.cGl = this.cFF.BD().a(var2, () -> this.d(var7.cGo, var5), () -> this.cFH.remove(var7.cGo, var7), pQ.bh(var3));
+   }
 
-    @EventHandler(priority=EventPriority.MONITOR, ignoreCancelled=true)
-    public void onExternalBlockBreak(BlockBreakEvent blockBreakEvent) {
-        if (this.cFK.get() == 0) {
-            this.m(blockBreakEvent.getBlock());
-            this.af(blockBreakEvent.getBlock().getLocation());
-        }
-    }
+   private void d(UUID var1, long var2) {
+      this.Gc();
+      pY var4 = this.cFH.get(var1);
+      if (var4 != null && var4.cGn == var2) {
+         this.a(var4, true);
+      }
+   }
 
-    @EventHandler(priority=EventPriority.MONITOR, ignoreCancelled=true)
-    public void onExternalBlockIgnite(BlockIgniteEvent blockIgniteEvent) {
-        if (this.cFK.get() == 0) {
-            this.m(blockIgniteEvent.getBlock());
-            this.af(blockIgniteEvent.getBlock().getLocation());
-        }
-    }
+   private void a(pY var1, boolean var2) {
+      pY var3 = this.cFH.get(var1.cGo);
+      boolean var4 = var3 == var1 && var3.cGn == var1.cGn;
+      if (var4) {
+         this.cFH.remove(var1.cGo);
+         if (var1.cGl != null) {
+            var1.cGl.cancel();
+         }
 
-    @EventHandler(priority=EventPriority.MONITOR, ignoreCancelled=true)
-    public void onExternalBlockFade(BlockFadeEvent blockFadeEvent) {
-        if (this.cFK.get() == 0) {
-            this.m(blockFadeEvent.getBlock());
-            this.af(blockFadeEvent.getBlock().getLocation());
-        }
-    }
+         if (var2) {
+            if (Bukkit.getEntity(var1.cGo) instanceof ExplosiveMinecart var6) {
+               if (!Bukkit.isOwnedByCurrentRegion(var6)) {
+                  this.cFF.BD().c(var6, () -> this.a(var6, var4));
+               } else {
+                  this.a(var6, var4);
+               }
+            }
+         }
+      }
+   }
 
-    @EventHandler(priority=EventPriority.MONITOR, ignoreCancelled=true)
-    public void onVehicleDestroy(VehicleDestroyEvent vehicleDestroyEvent) {
-        this.af(vehicleDestroyEvent.getVehicle().getLocation());
-        this.ag(vehicleDestroyEvent.getVehicle().getUniqueId());
-    }
+   private void a(ExplosiveMinecart var1, boolean var2) {
+      boolean var3 = this.a(var1);
+      if (pQ.b(var2, var1.isValid(), var1.isDead(), var3)) {
+         this.af(var1.getLocation());
+         var1.remove();
+      }
+   }
 
-    @EventHandler(priority=EventPriority.MONITOR, ignoreCancelled=true)
-    public void onEntityExplode(EntityExplodeEvent entityExplodeEvent) {
-        this.af(entityExplodeEvent.getLocation());
-        if (entityExplodeEvent.getEntity() instanceof ExplosiveMinecart && this.cFH.containsKey(entityExplodeEvent.getEntity().getUniqueId()) && this.cFF.Bs().zt()) {
-            entityExplodeEvent.setYield(0.0f);
-        }
-        this.ag(entityExplodeEvent.getEntity().getUniqueId());
-    }
+   private boolean a(ExplosiveMinecart var1) {
+      return var1 != null && var1.isIgnited();
+   }
 
-    @EventHandler(priority=EventPriority.MONITOR)
-    public void onEntityRemoved(EntityRemoveFromWorldEvent entityRemoveFromWorldEvent) {
-        if (entityRemoveFromWorldEvent.getEntity() instanceof ExplosiveMinecart) {
-            this.af(entityRemoveFromWorldEvent.getEntity().getLocation());
-        }
-        this.ag(entityRemoveFromWorldEvent.getEntity().getUniqueId());
-    }
+   private long Gb() {
+      return this.cFJ.updateAndGet(var0 -> var0 == Long.MAX_VALUE ? 1L : var0 + 1L);
+   }
 
-    private void Gc() {
-    }
+   private void b(Event var1) {
+      this.cFK.set(this.cFK.get() + 1);
 
-    private static boolean a(BlockData blockData, BlockData blockData2) {
-        return blockData != null && blockData2 != null && blockData.getAsString().equals(blockData2.getAsString());
-    }
+      try {
+         Bukkit.getPluginManager().callEvent(var1);
+         this.c(var1);
+      } finally {
+         int var4 = this.cFK.get() - 1;
+         if (var4 == 0) {
+            this.cFK.remove();
+         } else {
+            this.cFK.set(var4);
+         }
+      }
+   }
 
-    private static boolean w(ItemStack itemStack) {
-        return itemStack == null || itemStack.getType().isAir() || itemStack.getAmount() <= 0;
-    }
+   private void c(Event var1) {
+      if (var1 instanceof Cancellable var2) {
+         var2.setCancelled(false);
+      }
 
-    private static Location n(Block block) {
-        return block.getLocation().add(0.5, 0.5, 0.5);
-    }
+      if (var1 instanceof BlockPlaceEvent var3) {
+         var3.setBuild(true);
+      }
 
-    private static double b(Location location, Block block) {
-        double d2 = pR.d(location.getX(), block.getX(), (double)block.getX() + 1.0);
-        double d3 = pR.d(location.getY(), block.getY(), (double)block.getY() + 1.0);
-        double d4 = pR.d(location.getZ(), block.getZ(), (double)block.getZ() + 1.0);
-        double d5 = location.getX() - d2;
-        double d6 = location.getY() - d3;
-        double d7 = location.getZ() - d4;
-        return d5 * d5 + d6 * d6 + d7 * d7;
-    }
+      if (var1 instanceof PlayerInteractEvent var4) {
+         var4.setUseInteractedBlock(Result.ALLOW);
+         var4.setUseItemInHand(Result.ALLOW);
+      }
+   }
 
-    private static double d(double d2, double d3, double d4) {
-        return Math.max(d3, Math.min(d4, d2));
-    }
+   @EventHandler(
+      priority = EventPriority.MONITOR,
+      ignoreCancelled = true
+   )
+   public void onExternalBlockPlace(BlockPlaceEvent var1) {
+      if (this.cFK.get() == 0) {
+         this.m(var1.getBlockPlaced());
+         this.af(var1.getBlockPlaced().getLocation());
+      }
+   }
+
+   @EventHandler(
+      priority = EventPriority.MONITOR,
+      ignoreCancelled = true
+   )
+   public void onExternalBlockBreak(BlockBreakEvent var1) {
+      if (this.cFK.get() == 0) {
+         this.m(var1.getBlock());
+         this.af(var1.getBlock().getLocation());
+      }
+   }
+
+   @EventHandler(
+      priority = EventPriority.MONITOR,
+      ignoreCancelled = true
+   )
+   public void onExternalBlockIgnite(BlockIgniteEvent var1) {
+      if (this.cFK.get() == 0) {
+         this.m(var1.getBlock());
+         this.af(var1.getBlock().getLocation());
+      }
+   }
+
+   @EventHandler(
+      priority = EventPriority.MONITOR,
+      ignoreCancelled = true
+   )
+   public void onExternalBlockFade(BlockFadeEvent var1) {
+      if (this.cFK.get() == 0) {
+         this.m(var1.getBlock());
+         this.af(var1.getBlock().getLocation());
+      }
+   }
+
+   @EventHandler(
+      priority = EventPriority.MONITOR,
+      ignoreCancelled = true
+   )
+   public void onVehicleDestroy(VehicleDestroyEvent var1) {
+      this.af(var1.getVehicle().getLocation());
+      this.ag(var1.getVehicle().getUniqueId());
+   }
+
+   @EventHandler(
+      priority = EventPriority.MONITOR,
+      ignoreCancelled = true
+   )
+   public void onEntityExplode(EntityExplodeEvent var1) {
+      this.af(var1.getLocation());
+      if (var1.getEntity() instanceof ExplosiveMinecart && this.cFH.containsKey(var1.getEntity().getUniqueId()) && this.cFF.Bs().zt()) {
+         var1.setYield(0.0F);
+      }
+
+      this.ag(var1.getEntity().getUniqueId());
+   }
+
+   @EventHandler(
+      priority = EventPriority.MONITOR
+   )
+   public void onEntityRemoved(EntityRemoveFromWorldEvent var1) {
+      if (var1.getEntity() instanceof ExplosiveMinecart) {
+         this.af(var1.getEntity().getLocation());
+      }
+
+      this.ag(var1.getEntity().getUniqueId());
+   }
+
+   private void Gc() {
+   }
+
+   private static boolean a(BlockData var0, BlockData var1) {
+      return var0 != null && var1 != null && var0.getAsString().equals(var1.getAsString());
+   }
+
+   private static boolean w(ItemStack var0) {
+      return var0 == null || var0.getType().isAir() || var0.getAmount() <= 0;
+   }
+
+   private static Location n(Block var0) {
+      return var0.getLocation().add(0.5, 0.5, 0.5);
+   }
+
+   private static double b(Location var0, Block var1) {
+      double var2 = d(var0.getX(), var1.getX(), var1.getX() + 1.0);
+      double var4 = d(var0.getY(), var1.getY(), var1.getY() + 1.0);
+      double var6 = d(var0.getZ(), var1.getZ(), var1.getZ() + 1.0);
+      double var8 = var0.getX() - var2;
+      double var10 = var0.getY() - var4;
+      double var12 = var0.getZ() - var6;
+      return var8 * var8 + var10 * var10 + var12 * var12;
+   }
+
+   private static double d(double var0, double var2, double var4) {
+      return Math.max(var2, Math.min(var4, var0));
+   }
 }
-

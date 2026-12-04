@@ -1,16 +1,10 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.NotNull
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.kyori.examination.string;
 
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
+import java.util.Map.Entry;
 import java.util.function.IntFunction;
 import java.util.stream.Collectors;
 import java.util.stream.DoubleStream;
@@ -18,202 +12,179 @@ import java.util.stream.IntStream;
 import java.util.stream.LongStream;
 import java.util.stream.Stream;
 import nexus.libs.kyori.examination.AbstractExaminer;
-import nexus.libs.kyori.examination.string.MultiLineStringExaminer$Instances;
-import nexus.libs.kyori.examination.string.StringExaminer;
-import nexus.libs.kyori.examination.string.Strings;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-public class MultiLineStringExaminer
-extends AbstractExaminer<Stream<String>> {
-    private static final String INDENT_2 = "  ";
-    private final StringExaminer examiner;
+public class MultiLineStringExaminer extends AbstractExaminer<Stream<String>> {
+   private static final String INDENT_2 = "  ";
+   private final StringExaminer examiner;
 
-    @NotNull
-    public static MultiLineStringExaminer simpleEscaping() {
-        return MultiLineStringExaminer$Instances.SIMPLE_ESCAPING;
-    }
+   @NotNull
+   public static MultiLineStringExaminer simpleEscaping() {
+      return MultiLineStringExaminer$Instances.SIMPLE_ESCAPING;
+   }
 
-    public MultiLineStringExaminer(@NotNull StringExaminer stringExaminer) {
-        this.examiner = stringExaminer;
-    }
+   public MultiLineStringExaminer(@NotNull StringExaminer var1) {
+      this.examiner = var1;
+   }
 
-    @Override
-    @NotNull
-    protected <E> Stream<String> array(E[] EArray, @NotNull Stream<Stream<String>> stream) {
-        return this.arrayLike(stream);
-    }
+   @NotNull
+   protected <E> Stream<String> array(E[] var1, @NotNull Stream<Stream<String>> var2) {
+      return this.arrayLike(var2);
+   }
 
-    @Override
-    @NotNull
-    protected <E> Stream<String> collection(@NotNull Collection<E> collection, @NotNull Stream<Stream<String>> stream) {
-        return this.arrayLike(stream);
-    }
+   @NotNull
+   protected <E> Stream<String> collection(@NotNull Collection<E> var1, @NotNull Stream<Stream<String>> var2) {
+      return this.arrayLike(var2);
+   }
 
-    @Override
-    @NotNull
-    protected Stream<String> examinable(@NotNull String string, @NotNull Stream<Map.Entry<String, Stream<String>>> stream) {
-        Stream<String> stream2 = MultiLineStringExaminer.flatten(",", stream.map(entry -> MultiLineStringExaminer.association((Stream<String>)this.examine((String)entry.getKey()), " = ", (Stream)entry.getValue())));
-        Stream<String> stream3 = MultiLineStringExaminer.indent(stream2);
-        return MultiLineStringExaminer.enclose(stream3, string + "{", "}");
-    }
+   @NotNull
+   protected Stream<String> examinable(@NotNull String var1, @NotNull Stream<Entry<String, Stream<String>>> var2) {
+      Stream var3 = flatten(",", var2.map(var1x -> association(this.examine((String)var1x.getKey()), " = ", (Stream<String>)var1x.getValue())));
+      Stream var4 = indent(var3);
+      return enclose(var4, var1 + "{", "}");
+   }
 
-    @Override
-    @NotNull
-    protected <K, V> Stream<String> map(@NotNull Map<K, V> map, @NotNull Stream<Map.Entry<Stream<String>, Stream<String>>> stream) {
-        Stream<String> stream2 = MultiLineStringExaminer.flatten(",", stream.map(entry -> MultiLineStringExaminer.association((Stream)entry.getKey(), " = ", (Stream)entry.getValue())));
-        Stream<String> stream3 = MultiLineStringExaminer.indent(stream2);
-        return MultiLineStringExaminer.enclose(stream3, "{", "}");
-    }
+   @NotNull
+   protected <K, V> Stream<String> map(@NotNull Map<K, V> var1, @NotNull Stream<Entry<Stream<String>, Stream<String>>> var2) {
+      Stream var3 = flatten(",", var2.map(var0 -> association((Stream<String>)var0.getKey(), " = ", (Stream<String>)var0.getValue())));
+      Stream var4 = indent(var3);
+      return enclose(var4, "{", "}");
+   }
 
-    @Override
-    @NotNull
-    protected Stream<String> nil() {
-        return Stream.of(this.examiner.nil());
-    }
+   @NotNull
+   protected Stream<String> nil() {
+      return Stream.of(this.examiner.nil());
+   }
 
-    @Override
-    @NotNull
-    protected Stream<String> scalar(@NotNull Object object) {
-        return Stream.of(this.examiner.scalar(object));
-    }
+   @NotNull
+   protected Stream<String> scalar(@NotNull Object var1) {
+      return Stream.of(this.examiner.scalar(var1));
+   }
 
-    @Override
-    @NotNull
-    public Stream<String> examine(boolean bl2) {
-        return Stream.of(this.examiner.examine(bl2));
-    }
+   @NotNull
+   public Stream<String> examine(boolean var1) {
+      return Stream.of(this.examiner.examine(var1));
+   }
 
-    @Override
-    @NotNull
-    public Stream<String> examine(byte by2) {
-        return Stream.of(this.examiner.examine(by2));
-    }
+   @NotNull
+   public Stream<String> examine(byte var1) {
+      return Stream.of(this.examiner.examine(var1));
+   }
 
-    @Override
-    @NotNull
-    public Stream<String> examine(char c2) {
-        return Stream.of(this.examiner.examine(c2));
-    }
+   @NotNull
+   public Stream<String> examine(char var1) {
+      return Stream.of(this.examiner.examine(var1));
+   }
 
-    @Override
-    @NotNull
-    public Stream<String> examine(double d2) {
-        return Stream.of(this.examiner.examine(d2));
-    }
+   @NotNull
+   public Stream<String> examine(double var1) {
+      return Stream.of(this.examiner.examine(var1));
+   }
 
-    @Override
-    @NotNull
-    public Stream<String> examine(float f2) {
-        return Stream.of(this.examiner.examine(f2));
-    }
+   @NotNull
+   public Stream<String> examine(float var1) {
+      return Stream.of(this.examiner.examine(var1));
+   }
 
-    @Override
-    @NotNull
-    public Stream<String> examine(int n2) {
-        return Stream.of(this.examiner.examine(n2));
-    }
+   @NotNull
+   public Stream<String> examine(int var1) {
+      return Stream.of(this.examiner.examine(var1));
+   }
 
-    @Override
-    @NotNull
-    public Stream<String> examine(long l2) {
-        return Stream.of(this.examiner.examine(l2));
-    }
+   @NotNull
+   public Stream<String> examine(long var1) {
+      return Stream.of(this.examiner.examine(var1));
+   }
 
-    @Override
-    @NotNull
-    public Stream<String> examine(short s2) {
-        return Stream.of(this.examiner.examine(s2));
-    }
+   @NotNull
+   public Stream<String> examine(short var1) {
+      return Stream.of(this.examiner.examine(var1));
+   }
 
-    @Override
-    @NotNull
-    protected Stream<String> array(int n2, IntFunction<Stream<String>> intFunction) {
-        return this.arrayLike(n2 == 0 ? Stream.empty() : IntStream.range(0, n2).mapToObj(intFunction));
-    }
+   @NotNull
+   protected Stream<String> array(int var1, IntFunction<Stream<String>> var2) {
+      return this.arrayLike(var1 == 0 ? Stream.empty() : IntStream.range(0, var1).mapToObj(var2));
+   }
 
-    @Override
-    @NotNull
-    protected <T> Stream<String> stream(@NotNull Stream<T> stream) {
-        return this.arrayLike(stream.map(this::examine));
-    }
+   @NotNull
+   protected <T> Stream<String> stream(@NotNull Stream<T> var1) {
+      return this.arrayLike(var1.map(this::examine));
+   }
 
-    @Override
-    @NotNull
-    protected Stream<String> stream(@NotNull DoubleStream doubleStream) {
-        return this.arrayLike(doubleStream.mapToObj(d2 -> this.examine(d2)));
-    }
+   @NotNull
+   protected Stream<String> stream(@NotNull DoubleStream var1) {
+      return this.arrayLike(var1.mapToObj(this::examine));
+   }
 
-    @Override
-    @NotNull
-    protected Stream<String> stream(@NotNull IntStream intStream) {
-        return this.arrayLike(intStream.mapToObj(n2 -> this.examine(n2)));
-    }
+   @NotNull
+   protected Stream<String> stream(@NotNull IntStream var1) {
+      return this.arrayLike(var1.mapToObj(this::examine));
+   }
 
-    @Override
-    @NotNull
-    protected Stream<String> stream(@NotNull LongStream longStream) {
-        return this.arrayLike(longStream.mapToObj(l2 -> this.examine(l2)));
-    }
+   @NotNull
+   protected Stream<String> stream(@NotNull LongStream var1) {
+      return this.arrayLike(var1.mapToObj(this::examine));
+   }
 
-    @Override
-    @NotNull
-    public Stream<String> examine(@Nullable String string) {
-        return Stream.of(this.examiner.examine(string));
-    }
+   @NotNull
+   public Stream<String> examine(@Nullable String var1) {
+      return Stream.of(this.examiner.examine(var1));
+   }
 
-    private Stream<String> arrayLike(Stream<Stream<String>> stream) {
-        Stream<String> stream2 = MultiLineStringExaminer.flatten(",", stream);
-        Stream<String> stream3 = MultiLineStringExaminer.indent(stream2);
-        return MultiLineStringExaminer.enclose(stream3, "[", "]");
-    }
+   private Stream<String> arrayLike(Stream<Stream<String>> var1) {
+      Stream var2 = flatten(",", var1);
+      Stream var3 = indent(var2);
+      return enclose(var3, "[", "]");
+   }
 
-    private static Stream<String> enclose(Stream<String> stream, String string, String string2) {
-        return MultiLineStringExaminer.enclose(stream.collect(Collectors.toList()), string, string2);
-    }
+   private static Stream<String> enclose(Stream<String> var0, String var1, String var2) {
+      return enclose(var0.collect(Collectors.toList()), var1, var2);
+   }
 
-    private static Stream<String> enclose(List<String> list, String string, String string2) {
-        if (list.isEmpty()) {
-            return Stream.of(string + string2);
-        }
-        return Stream.of(Stream.of(string), MultiLineStringExaminer.indent(list.stream()), Stream.of(string2)).reduce(Stream.empty(), Stream::concat);
-    }
+   private static Stream<String> enclose(List<String> var0, String var1, String var2) {
+      return var0.isEmpty()
+         ? Stream.of(var1 + var2)
+         : Stream.of(Stream.of(var1), indent(var0.stream()), Stream.of(var2)).reduce(Stream.empty(), Stream::concat);
+   }
 
-    private static Stream<String> flatten(String string, Stream<Stream<String>> stream2) {
-        ArrayList arrayList = new ArrayList();
-        stream2.forEachOrdered(stream -> {
-            if (!arrayList.isEmpty()) {
-                int n2 = arrayList.size() - 1;
-                arrayList.set(n2, (String)arrayList.get(n2) + string);
-            }
-            stream.forEachOrdered(arrayList::add);
-        });
-        return arrayList.stream();
-    }
+   private static Stream<String> flatten(String var0, Stream<Stream<String>> var1) {
+      ArrayList var2 = new ArrayList();
+      var1.forEachOrdered(var2x -> {
+         if (!var2.isEmpty()) {
+            int var3 = var2.size() - 1;
+            var2.set(var3, (String)var2.get(var3) + var0);
+         }
 
-    private static Stream<String> association(Stream<String> stream, String string, Stream<String> stream2) {
-        return MultiLineStringExaminer.association(stream.collect(Collectors.toList()), string, stream2.collect(Collectors.toList()));
-    }
+         var2x.forEachOrdered(var2::add);
+      });
+      return var2.stream();
+   }
 
-    private static Stream<String> association(List<String> list, String string, List<String> list2) {
-        int n2 = list.size();
-        int n3 = list2.size();
-        int n4 = Math.max(n2, n3);
-        int n5 = Strings.maxLength(list.stream());
-        String string2 = n2 < 2 ? "" : Strings.repeat(" ", n5);
-        String string3 = n2 < 2 ? "" : Strings.repeat(" ", string.length());
-        ArrayList<String> arrayList = new ArrayList<String>(n4);
-        for (int i2 = 0; i2 < n4; ++i2) {
-            String string4 = i2 < n2 ? Strings.padEnd(list.get(i2), n5, ' ') : string2;
-            String string5 = i2 == 0 ? string : string3;
-            String string6 = i2 < n3 ? list2.get(i2) : "";
-            arrayList.add(string4 + string5 + string6);
-        }
-        return arrayList.stream();
-    }
+   private static Stream<String> association(Stream<String> var0, String var1, Stream<String> var2) {
+      return association(var0.collect(Collectors.toList()), var1, var2.collect(Collectors.toList()));
+   }
 
-    private static Stream<String> indent(Stream<String> stream) {
-        return stream.map(string -> INDENT_2 + string);
-    }
+   private static Stream<String> association(List<String> var0, String var1, List<String> var2) {
+      int var3 = var0.size();
+      int var4 = var2.size();
+      int var5 = Math.max(var3, var4);
+      int var6 = Strings.maxLength(var0.stream());
+      String var7 = var3 < 2 ? "" : Strings.repeat(" ", var6);
+      String var8 = var3 < 2 ? "" : Strings.repeat(" ", var1.length());
+      ArrayList var9 = new ArrayList(var5);
+
+      for (int var10 = 0; var10 < var5; var10++) {
+         String var11 = var10 < var3 ? Strings.padEnd((String)var0.get(var10), var6, ' ') : var7;
+         String var12 = var10 == 0 ? var1 : var8;
+         String var13 = var10 < var4 ? (String)var2.get(var10) : "";
+         var9.add(var11 + var12 + var13);
+      }
+
+      return var9.stream();
+   }
+
+   private static Stream<String> indent(Stream<String> var0) {
+      return var0.map(var0x -> "  " + var0x);
+   }
 }
-

@@ -1,32 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.Bukkit
- *  org.bukkit.Location
- *  org.bukkit.Material
- *  org.bukkit.World
- *  org.bukkit.World$Environment
- *  org.bukkit.block.Block
- *  org.bukkit.block.BlockFace
- *  org.bukkit.entity.Player
- */
 package com.sheldera.practicebot.x;
 
 import com.sheldera.practicebot.PracticeBotPlugin;
-import com.sheldera.practicebot.x.qQ;
-import com.sheldera.practicebot.x.qZ;
-import com.sheldera.practicebot.x.ra;
-import com.sheldera.practicebot.x.rc;
-import com.sheldera.practicebot.x.re;
-import com.sheldera.practicebot.x.rf;
-import com.sheldera.practicebot.x.rg;
-import com.sheldera.practicebot.x.rh;
-import com.sheldera.practicebot.x.ri;
-import com.sheldera.practicebot.x.rl;
-import com.sheldera.practicebot.x.sR;
-import com.sheldera.practicebot.x.sb;
-import com.sheldera.practicebot.x.ud;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
@@ -35,484 +9,518 @@ import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.World;
+import org.bukkit.World.Environment;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
 import org.bukkit.entity.Player;
 
 public final class rd {
-    static final double cMX = 4.5;
-    static final double cMY = 4.5;
-    static final double cMZ = 4.15;
-    static final double cNa = 3.15;
-    static final double cNb = 0.95;
-    static final long cNc = 110L;
-    static final long cNd = 900L;
-    static final double cNe = 5.0;
-    static final double cNf = 1.25;
-    static final double cNg = 0.48;
-    static final long cNh = 980L;
-    private final rl cNi;
-    private final PracticeBotPlugin cNj;
-    private final Random cNk;
-    private final rc cNl;
-    private final qZ cNm;
-    private final ra cNn;
-    private final ThreadLocal<re> cNo = ThreadLocal.withInitial(re::new);
-    private final AtomicLong cNp = new AtomicLong();
-    private final ThreadLocal<rh> cNq = ThreadLocal.withInitial(rh::new);
+   static final double cMX = 4.5;
+   static final double cMY = 4.5;
+   static final double cMZ = 4.15;
+   static final double cNa = 3.15;
+   static final double cNb = 0.95;
+   static final long cNc = 110L;
+   static final long cNd = 900L;
+   static final double cNe = 5.0;
+   static final double cNf = 1.25;
+   static final double cNg = 0.48;
+   static final long cNh = 980L;
+   private final rl cNi;
+   private final PracticeBotPlugin cNj;
+   private final Random cNk;
+   private final rc cNl;
+   private final qZ cNm;
+   private final ra cNn;
+   private final ThreadLocal<re> cNo = ThreadLocal.withInitial(re::new);
+   private final AtomicLong cNp = new AtomicLong();
+   private final ThreadLocal<rh> cNq = ThreadLocal.withInitial(rh::new);
 
-    public rd(rl rl2) {
-        this.cNi = rl2;
-        this.cNj = rl2.Ia();
-        this.cNk = rl2.Ib();
-        this.cNl = new rc(this);
-        this.cNm = new qZ(this);
-        this.cNn = new ra(this);
-    }
+   public rd(rl var1) {
+      this.cNi = var1;
+      this.cNj = var1.Ia();
+      this.cNk = var1.Ib();
+      this.cNl = new rc(this);
+      this.cNm = new qZ(this);
+      this.cNn = new ra(this);
+   }
 
-    rl HZ() {
-        return this.cNi;
-    }
+   rl HZ() {
+      return this.cNi;
+   }
 
-    PracticeBotPlugin Ia() {
-        return this.cNj;
-    }
+   PracticeBotPlugin Ia() {
+      return this.cNj;
+   }
 
-    Random Ib() {
-        return this.cNk;
-    }
+   Random Ib() {
+      return this.cNk;
+   }
 
-    public boolean a(ud ud2, Player player, Player player2, qQ qQ2, sR sR2, long l2) {
-        return this.cNl.a(ud2, player, player2, qQ2, sR2, l2);
-    }
+   public boolean a(ud var1, Player var2, Player var3, qQ var4, sR var5, long var6) {
+      return this.cNl.a(var1, var2, var3, var4, var5, var6);
+   }
 
-    public boolean b(ud ud2, Player player, Player player2, qQ qQ2, sR sR2, long l2) {
-        return this.cNl.b(ud2, player, player2, qQ2, sR2, l2);
-    }
+   public boolean b(ud var1, Player var2, Player var3, qQ var4, sR var5, long var6) {
+      return this.cNl.b(var1, var2, var3, var4, var5, var6);
+   }
 
-    public sb b(Player player, Player player2, qQ qQ2, sR sR2, long l2) {
-        boolean bl2;
-        if (player == null || player2 == null || sR2 == null) {
-            return this.cNl.b(player, player2, qQ2, sR2, l2);
-        }
-        boolean bl3 = sR2.dcf >= 3 || l2 <= sR2.dci;
-        boolean bl4 = this.cNi.IG();
-        boolean bl5 = this.cNl.h(player, player2, sR2, l2) && this.cNi.h(player.getLocation(), player2.getLocation()) <= 3.4;
-        boolean bl6 = bl4 && bl5 && this.cNi.a(qQ2, sR2, player2, l2, 160L) && this.cNi.k(player, Material.RESPAWN_ANCHOR) && this.cNi.k(player, Material.GLOWSTONE);
-        boolean bl7 = bl2 = bl3 || sR2.dbS || sR2.dbT || l2 < sR2.dbM || player2.getHealth() <= 8.0 || bl6 || !bl4 && bl5;
-        if (this.b(player, player2, sR2, l2, bl3)) {
-            return sR2.dck;
-        }
-        if (bl6 && !this.cNi.d(player, "anchor-close-plan", false)) {
-            if (this.a(player, player2, sR2, l2, bl3, 900L)) {
-                return sR2.dck;
+   public sb b(Player var1, Player var2, qQ var3, sR var4, long var5) {
+      if (var1 != null && var2 != null && var4 != null) {
+         boolean var7 = var4.dcf >= 3 || var5 <= var4.dci;
+         boolean var8 = this.cNi.IG();
+         boolean var9 = this.cNl.h(var1, var2, var4, var5) && this.cNi.h(var1.getLocation(), var2.getLocation()) <= 3.4;
+         boolean var10 = var8
+            && var9
+            && this.cNi.a(var3, var4, var2, var5, 160L)
+            && this.cNi.k(var1, Material.RESPAWN_ANCHOR)
+            && this.cNi.k(var1, Material.GLOWSTONE);
+         boolean var11 = var7 || var4.dbS || var4.dbT || var5 < var4.dbM || var2.getHealth() <= 8.0 || var10 || !var8 && var9;
+         if (this.b(var1, var2, var4, var5, var7)) {
+            return var4.dck;
+         } else if (var10 && !this.cNi.d(var1, "anchor-close-plan", false)) {
+            return this.a(var1, var2, var4, var5, var7, 900L) ? var4.dck : null;
+         } else if (var11 || this.cNi.b(var1, "anchor-plan", false)) {
+            sb var12 = this.cNl.b(var1, var2, var3, var4, var5);
+            this.a(var1, var2, var4, var5, var7, var12);
+            return var12;
+         } else {
+            return this.a(var1, var2, var4, var5, var7, this.cNi.R(false)) ? var4.dck : null;
+         }
+      } else {
+         return this.cNl.b(var1, var2, var3, var4, var5);
+      }
+   }
+
+   public boolean a(ud var1, Player var2, Player var3, qQ var4, sR var5, sb var6, long var7) {
+      return this.cNn.a(var1, var2, var3, var4, var5, var6, var7);
+   }
+
+   public boolean h(Player var1, Player var2, sR var3, long var4) {
+      return this.cNl.h(var1, var2, var3, var4);
+   }
+
+   public boolean a(double var1, double var3, double var5, boolean var7, boolean var8, boolean var9, boolean var10) {
+      return this.cNm.a(var1, var3, var5, var7, var8, var9, var10);
+   }
+
+   public long c(qQ var1) {
+      return this.cNn.c(var1);
+   }
+
+   public long d(qQ var1) {
+      return this.cNn.d(var1);
+   }
+
+   public long e(qQ var1) {
+      return this.cNn.e(var1);
+   }
+
+   public long af(long var1, long var3) {
+      return this.cNn.af(var1, var3);
+   }
+
+   public boolean a(sb var1, double var2, Player var4, Player var5, qQ var6, sR var7, long var8) {
+      return this.cNm.a(var1, var2, var4, var5, var6, var7, var8);
+   }
+
+   public boolean a(sb var1, sR var2, long var3) {
+      return this.cNm.a(var1, var2, var3);
+   }
+
+   public double a(Player var1, Player var2, qQ var3, sR var4, long var5) {
+      if (var1 == null || var2 == null || var4 == null) {
+         return this.cNm.a(var1, var2, var3, var4, var5);
+      } else if (this.i(var1, var2, var4, var5)) {
+         return var4.dcT;
+      } else {
+         double var7 = this.cNm.a(var1, var2, var3, var4, var5);
+         this.a(var1, var2, var4, var5, var7);
+         return var7;
+      }
+   }
+
+   public double a(Player var1, Player var2, qQ var3, Block var4) {
+      return this.cNm.a(var1, var2, var3, var4);
+   }
+
+   public double a(Player var1, Player var2, qQ var3) {
+      return this.cNm.a(var1, var2, var3);
+   }
+
+   public boolean a(Player var1, Player var2, qQ var3, sR var4, long var5, Block var7, double var8) {
+      return this.cNm.a(var1, var2, var3, var4, var5, var7, var8);
+   }
+
+   public int a(Block var1, int var2) {
+      return this.cNm.a(var1, var2);
+   }
+
+   public boolean o(Material var1) {
+      return this.cNm.o(var1);
+   }
+
+   public boolean i(World var1) {
+      return var1 != null && var1.getEnvironment() != Environment.NETHER;
+   }
+
+   public boolean b(Player var1, Player var2, Block var3) {
+      return this.cNn.b(var1, var2, var3);
+   }
+
+   boolean a(Player var1, Player var2, Block var3, boolean var4) {
+      return this.cNn.a(var1, var2, var3, var4);
+   }
+
+   public boolean c(Player var1, Player var2, Block var3) {
+      return this.cNn.c(var1, var2, var3);
+   }
+
+   public boolean d(Player var1, Player var2, Block var3) {
+      return this.cNn.d(var1, var2, var3);
+   }
+
+   public boolean a(Player var1, Block var2, double var3) {
+      return this.cNn.a(var1, var2, var3);
+   }
+
+   public boolean h(Player var1, Block var2) {
+      return this.cNn.h(var1, var2);
+   }
+
+   public boolean a(Player var1, sb var2) {
+      return this.cNn.a(var1, var2);
+   }
+
+   public boolean a(Player var1, Block var2, Block var3) {
+      return this.cNn.a(var1, var2, var3);
+   }
+
+   public boolean b(Player var1, Block var2, double var3) {
+      return this.cNn.b(var1, var2, var3);
+   }
+
+   public boolean a(Location var1, Block var2, double var3) {
+      return this.cNn.a(var1, var2, var3);
+   }
+
+   public boolean b(Location var1, Location var2, Block var3) {
+      return this.cNn.b(var1, var2, var3);
+   }
+
+   public int a(Block var1, int var2, int var3) {
+      if (var1 != null && var1.getWorld() != null) {
+         re var4 = this.Ie();
+         rf var5 = new rf(var1.getWorld().getUID(), var1.getX(), var1.getY(), var1.getZ(), Math.max(0, var2), Math.max(0, var3));
+         Integer var6 = var4.cNs.get(var5);
+         if (var6 != null) {
+            return var6;
+         } else {
+            int var7 = this.cNn.a(var1, var2, var3);
+            var4.cNs.put(var5, var7);
+            return var7;
+         }
+      } else {
+         return 0;
+      }
+   }
+
+   public void Ic() {
+      this.cNp.incrementAndGet();
+   }
+
+   public long Id() {
+      return this.cNp.get();
+   }
+
+   List<Block> s1(Player var1) {
+      rg var2 = this.t0(var1);
+      return var2 == null ? List.of() : var2.cNA;
+   }
+
+   int a(Player var1, Block var2, int var3, int var4) {
+      if (var1 != null && var2 != null && var2.getWorld() != null && var1.getWorld() != null && var1.getWorld().equals(var2.getWorld())) {
+         rg var5 = this.t0(var1);
+         if (var5 == null) {
+            return this.a(var2, var3, var4);
+         } else {
+            this.a(var1.getWorld(), var5);
+            int var6 = Math.max(0, var3);
+            int var7 = Math.max(0, var4);
+            int var8 = 0;
+
+            for (Block var10 : var5.cNB) {
+               if (Math.abs(var10.getX() - var2.getX()) <= var6 && Math.abs(var10.getY() - var2.getY()) <= var7 && Math.abs(var10.getZ() - var2.getZ()) <= var6
+                  )
+                {
+                  var8++;
+               }
             }
-            return null;
-        }
-        if (!bl2 && !this.cNi.b(player, "anchor-plan", false)) {
-            if (this.a(player, player2, sR2, l2, bl3, this.cNi.R(false))) {
-                return sR2.dck;
+
+            return var8;
+         }
+      } else {
+         return 0;
+      }
+   }
+
+   private rg t0(Player var1) {
+      if (var1 != null && var1.getWorld() != null) {
+         int var2 = Bukkit.getCurrentTick();
+         long var3 = this.cNp.get();
+         Location var5 = var1.getLocation();
+         ri var6 = new ri(var1.getWorld().getUID(), var5.getBlockX(), (int)Math.floor(var5.getY()), var5.getBlockZ());
+         rh var7 = this.cNq.get();
+         if (var7.tick != var2 || var7.cNr != var3) {
+            var7.tick = var2;
+            var7.cNr = var3;
+            var7.cNC.clear();
+         }
+
+         rg var8 = var7.cNC.get(var6);
+         if (var8 != null) {
+            return var8;
+         } else {
+            ArrayList var9 = new ArrayList();
+            World var10 = var1.getWorld();
+
+            for (int var11 = -4; var11 <= 4; var11++) {
+               for (int var12 = -4; var12 <= 4; var12++) {
+                  for (int var13 = -2; var13 <= 4; var13++) {
+                     Block var14 = this.cNi.c(var10, var6.Gp() + var11, var6.Gq() + var13, var6.Gr() + var12);
+                     if (var14.getType() == Material.RESPAWN_ANCHOR) {
+                        var9.add(var14);
+                     }
+                  }
+               }
             }
-            return null;
-        }
-        sb sb2 = this.cNl.b(player, player2, qQ2, sR2, l2);
-        this.a(player, player2, sR2, l2, bl3, sb2);
-        return sb2;
-    }
 
-    public boolean a(ud ud2, Player player, Player player2, qQ qQ2, sR sR2, sb sb2, long l2) {
-        return this.cNn.a(ud2, player, player2, qQ2, sR2, sb2, l2);
-    }
+            rg var15 = new rg(var6, List.copyOf(var9));
+            var7.cNC.put(var6, var15);
+            return var15;
+         }
+      } else {
+         return null;
+      }
+   }
 
-    public boolean h(Player player, Player player2, sR sR2, long l2) {
-        return this.cNl.h(player, player2, sR2, l2);
-    }
+   private void a(World var1, rg var2) {
+      if (var2.cNB == null) {
+         ArrayList var3 = new ArrayList<>(var2.cNA);
+         ri var4 = var2.cNz;
 
-    public boolean a(double d2, double d3, double d4, boolean bl2, boolean bl3, boolean bl4, boolean bl5) {
-        return this.cNm.a(d2, d3, d4, bl2, bl3, bl4, bl5);
-    }
-
-    public long c(qQ qQ2) {
-        return this.cNn.c(qQ2);
-    }
-
-    public long d(qQ qQ2) {
-        return this.cNn.d(qQ2);
-    }
-
-    public long e(qQ qQ2) {
-        return this.cNn.e(qQ2);
-    }
-
-    public long af(long l2, long l3) {
-        return this.cNn.af(l2, l3);
-    }
-
-    public boolean a(sb sb2, double d2, Player player, Player player2, qQ qQ2, sR sR2, long l2) {
-        return this.cNm.a(sb2, d2, player, player2, qQ2, sR2, l2);
-    }
-
-    public boolean a(sb sb2, sR sR2, long l2) {
-        return this.cNm.a(sb2, sR2, l2);
-    }
-
-    public double a(Player player, Player player2, qQ qQ2, sR sR2, long l2) {
-        if (player == null || player2 == null || sR2 == null) {
-            return this.cNm.a(player, player2, qQ2, sR2, l2);
-        }
-        if (this.i(player, player2, sR2, l2)) {
-            return sR2.dcT;
-        }
-        double d2 = this.cNm.a(player, player2, qQ2, sR2, l2);
-        this.a(player, player2, sR2, l2, d2);
-        return d2;
-    }
-
-    public double a(Player player, Player player2, qQ qQ2, Block block) {
-        return this.cNm.a(player, player2, qQ2, block);
-    }
-
-    public double a(Player player, Player player2, qQ qQ2) {
-        return this.cNm.a(player, player2, qQ2);
-    }
-
-    public boolean a(Player player, Player player2, qQ qQ2, sR sR2, long l2, Block block, double d2) {
-        return this.cNm.a(player, player2, qQ2, sR2, l2, block, d2);
-    }
-
-    public int a(Block block, int n2) {
-        return this.cNm.a(block, n2);
-    }
-
-    public boolean o(Material material) {
-        return this.cNm.o(material);
-    }
-
-    public boolean i(World world) {
-        return world != null && world.getEnvironment() != World.Environment.NETHER;
-    }
-
-    public boolean b(Player player, Player player2, Block block) {
-        return this.cNn.b(player, player2, block);
-    }
-
-    boolean a(Player player, Player player2, Block block, boolean bl2) {
-        return this.cNn.a(player, player2, block, bl2);
-    }
-
-    public boolean c(Player player, Player player2, Block block) {
-        return this.cNn.c(player, player2, block);
-    }
-
-    public boolean d(Player player, Player player2, Block block) {
-        return this.cNn.d(player, player2, block);
-    }
-
-    public boolean a(Player player, Block block, double d2) {
-        return this.cNn.a(player, block, d2);
-    }
-
-    public boolean h(Player player, Block block) {
-        return this.cNn.h(player, block);
-    }
-
-    public boolean a(Player player, sb sb2) {
-        return this.cNn.a(player, sb2);
-    }
-
-    public boolean a(Player player, Block block, Block block2) {
-        return this.cNn.a(player, block, block2);
-    }
-
-    public boolean b(Player player, Block block, double d2) {
-        return this.cNn.b(player, block, d2);
-    }
-
-    public boolean a(Location location, Block block, double d2) {
-        return this.cNn.a(location, block, d2);
-    }
-
-    public boolean b(Location location, Location location2, Block block) {
-        return this.cNn.b(location, location2, block);
-    }
-
-    public int a(Block block, int n2, int n3) {
-        if (block == null || block.getWorld() == null) {
-            return 0;
-        }
-        re re2 = this.Ie();
-        rf rf2 = new rf(block.getWorld().getUID(), block.getX(), block.getY(), block.getZ(), Math.max(0, n2), Math.max(0, n3));
-        Integer n4 = re2.cNs.get(rf2);
-        if (n4 != null) {
-            return n4;
-        }
-        int n5 = this.cNn.a(block, n2, n3);
-        re2.cNs.put(rf2, n5);
-        return n5;
-    }
-
-    public void Ic() {
-        this.cNp.incrementAndGet();
-    }
-
-    public long Id() {
-        return this.cNp.get();
-    }
-
-    List<Block> s1(Player player) {
-        rg rg2 = this.t0(player);
-        return rg2 == null ? List.of() : rg2.cNA;
-    }
-
-    int a(Player player, Block block, int n2, int n3) {
-        if (player == null || block == null || block.getWorld() == null || player.getWorld() == null || !player.getWorld().equals((Object)block.getWorld())) {
-            return 0;
-        }
-        rg rg2 = this.t0(player);
-        if (rg2 == null) {
-            return this.a(block, n2, n3);
-        }
-        this.a(player.getWorld(), rg2);
-        int n4 = Math.max(0, n2);
-        int n5 = Math.max(0, n3);
-        int n6 = 0;
-        for (Block block2 : rg2.cNB) {
-            if (Math.abs(block2.getX() - block.getX()) > n4 || Math.abs(block2.getY() - block.getY()) > n5 || Math.abs(block2.getZ() - block.getZ()) > n4) continue;
-            ++n6;
-        }
-        return n6;
-    }
-
-    private rg t0(Player player) {
-        rg rg2;
-        if (player == null || player.getWorld() == null) {
-            return null;
-        }
-        int n2 = Bukkit.getCurrentTick();
-        long l2 = this.cNp.get();
-        Location location = player.getLocation();
-        ri ri2 = new ri(player.getWorld().getUID(), location.getBlockX(), (int)Math.floor(location.getY()), location.getBlockZ());
-        rh rh2 = this.cNq.get();
-        if (rh2.tick != n2 || rh2.cNr != l2) {
-            rh2.tick = n2;
-            rh2.cNr = l2;
-            rh2.cNC.clear();
-        }
-        if ((rg2 = rh2.cNC.get(ri2)) != null) {
-            return rg2;
-        }
-        ArrayList<Block> arrayList = new ArrayList<Block>();
-        World world = player.getWorld();
-        for (int i2 = -4; i2 <= 4; ++i2) {
-            for (int i3 = -4; i3 <= 4; ++i3) {
-                for (int i4 = -2; i4 <= 4; ++i4) {
-                    Block block = this.cNi.c(world, ri2.Gp() + i2, ri2.Gq() + i4, ri2.Gr() + i3);
-                    if (block.getType() != Material.RESPAWN_ANCHOR) continue;
-                    arrayList.add(block);
-                }
+         for (int var5 = -6; var5 <= 6; var5++) {
+            for (int var6 = -6; var6 <= 6; var6++) {
+               for (int var7 = -3; var7 <= 5; var7++) {
+                  if (var5 < -4 || var5 > 4 || var6 < -4 || var6 > 4 || var7 < -2 || var7 > 4) {
+                     int var8 = var4.Gq() + var7;
+                     if (var8 >= var1.getMinHeight() && var8 < var1.getMaxHeight()) {
+                        Block var9 = this.cNi.c(var1, var4.Gp() + var5, var8, var4.Gr() + var6);
+                        if (var9.getType() == Material.RESPAWN_ANCHOR) {
+                           var3.add(var9);
+                        }
+                     }
+                  }
+               }
             }
-        }
-        rg rg3 = new rg(ri2, List.copyOf(arrayList));
-        rh2.cNC.put(ri2, rg3);
-        return rg3;
-    }
+         }
 
-    private void a(World world, rg rg2) {
-        if (rg2.cNB != null) {
-            return;
-        }
-        ArrayList<Block> arrayList = new ArrayList<Block>(rg2.cNA);
-        ri ri2 = rg2.cNz;
-        for (int i2 = -6; i2 <= 6; ++i2) {
-            for (int i3 = -6; i3 <= 6; ++i3) {
-                for (int i4 = -3; i4 <= 5; ++i4) {
-                    Block block;
-                    int n2;
-                    if (i2 >= -4 && i2 <= 4 && i3 >= -4 && i3 <= 4 && i4 >= -2 && i4 <= 4 || (n2 = ri2.Gq() + i4) < world.getMinHeight() || n2 >= world.getMaxHeight() || (block = this.cNi.c(world, ri2.Gp() + i2, n2, ri2.Gr() + i3)).getType() != Material.RESPAWN_ANCHOR) continue;
-                    arrayList.add(block);
-                }
-            }
-        }
-        rg2.cNB = List.copyOf(arrayList);
-    }
+         var2.cNB = List.copyOf(var3);
+      }
+   }
 
-    public Block e(Player player, Player player2, Block block) {
-        return this.cNn.e(player, player2, block);
-    }
+   public Block e(Player var1, Player var2, Block var3) {
+      return this.cNn.e(var1, var2, var3);
+   }
 
-    public boolean b(Player player, Block block, Block block2) {
-        return this.cNn.b(player, block, block2);
-    }
+   public boolean b(Player var1, Block var2, Block var3) {
+      return this.cNn.b(var1, var2, var3);
+   }
 
-    public BlockFace m(Location location, Location location2) {
-        return this.cNn.m(location, location2);
-    }
+   public BlockFace m(Location var1, Location var2) {
+      return this.cNn.m(var1, var2);
+   }
 
-    public boolean u(Block block) {
-        return this.cNn.u(block);
-    }
+   public boolean u(Block var1) {
+      return this.cNn.u(var1);
+   }
 
-    public boolean w(Block block) {
-        return this.cNn.w(block);
-    }
+   public boolean w(Block var1) {
+      return this.cNn.w(var1);
+   }
 
-    public boolean a(Block block, Player player) {
-        return this.cNn.a(block, player);
-    }
+   public boolean a(Block var1, Player var2) {
+      return this.cNn.a(var1, var2);
+   }
 
-    public boolean b(Player player, Player player2, sb sb2) {
-        return this.cNn.b(player, player2, sb2);
-    }
+   public boolean b(Player var1, Player var2, sb var3) {
+      return this.cNn.b(var1, var2, var3);
+   }
 
-    public boolean a(Player player, Player player2, sb sb2, boolean bl2) {
-        return this.cNn.a(player, player2, sb2, bl2);
-    }
+   public boolean a(Player var1, Player var2, sb var3, boolean var4) {
+      return this.cNn.a(var1, var2, var3, var4);
+   }
 
-    public boolean w(Player player, Player player2) {
-        return this.cNn.w(player, player2);
-    }
+   public boolean w(Player var1, Player var2) {
+      return this.cNn.w(var1, var2);
+   }
 
-    public boolean a(Player player, Player player2, sb sb2, qQ qQ2) {
-        return this.cNn.a(player, player2, sb2, qQ2);
-    }
+   public boolean a(Player var1, Player var2, sb var3, qQ var4) {
+      return this.cNn.a(var1, var2, var3, var4);
+   }
 
-    public boolean c(Player player, sb sb2) {
-        return this.cNn.c(player, sb2);
-    }
+   public boolean c(Player var1, sb var2) {
+      return this.cNn.c(var1, var2);
+   }
 
-    public boolean a(double d2, double d3, double d4, boolean bl2) {
-        return this.cNm.a(d2, d3, d4, bl2);
-    }
+   public boolean a(double var1, double var3, double var5, boolean var7) {
+      return this.cNm.a(var1, var3, var5, var7);
+   }
 
-    public double b(Location location, Player player) {
-        return this.cNm.b(location, player);
-    }
+   public double b(Location var1, Player var2) {
+      return this.cNm.b(var1, var2);
+   }
 
-    public double b(Player player, Player player2, qQ qQ2) {
-        return this.cNm.b(player, player2, qQ2);
-    }
+   public double b(Player var1, Player var2, qQ var3) {
+      return this.cNm.b(var1, var2, var3);
+   }
 
-    public boolean q1(Player player) {
-        return this.cNm.q1(player);
-    }
+   public boolean q1(Player var1) {
+      return this.cNm.q1(var1);
+   }
 
-    public boolean r0(Player player) {
-        return this.cNm.r0(player);
-    }
+   public boolean r0(Player var1) {
+      return this.cNm.r0(var1);
+   }
 
-    public boolean t(Player player, Player player2) {
-        return this.cNm.t(player, player2);
-    }
+   public boolean t(Player var1, Player var2) {
+      return this.cNm.t(var1, var2);
+   }
 
-    public int r1(Player player) {
-        return this.cNm.r1(player);
-    }
+   public int r1(Player var1) {
+      return this.cNm.r1(var1);
+   }
 
-    public boolean p(Material material) {
-        return this.cNm.p(material);
-    }
+   public boolean p(Material var1) {
+      return this.cNm.p(var1);
+   }
 
-    public boolean q(Material material) {
-        return this.cNm.q(material);
-    }
+   public boolean q(Material var1) {
+      return this.cNm.q(var1);
+   }
 
-    public boolean u(Player player, Player player2) {
-        return this.cNm.u(player, player2);
-    }
+   public boolean u(Player var1, Player var2) {
+      return this.cNm.u(var1, var2);
+   }
 
-    public boolean g(Player player, Block block) {
-        return this.cNm.g(player, block);
-    }
+   public boolean g(Player var1, Block var2) {
+      return this.cNm.g(var1, var2);
+   }
 
-    public boolean a(Player player, Player player2, Block block) {
-        return this.cNm.a(player, player2, block);
-    }
+   public boolean a(Player var1, Player var2, Block var3) {
+      return this.cNm.a(var1, var2, var3);
+   }
 
-    public Block v(Player player, Player player2) {
-        return this.cNm.v(player, player2);
-    }
+   public Block v(Player var1, Player var2) {
+      return this.cNm.v(var1, var2);
+   }
 
-    public boolean a(Player player, Player player2, sb sb2) {
-        return this.cNm.a(player, player2, sb2);
-    }
+   public boolean a(Player var1, Player var2, sb var3) {
+      return this.cNm.a(var1, var2, var3);
+   }
 
-    public void x(Block block) {
-        this.cNn.x(block);
-    }
+   public void x(Block var1) {
+      this.cNn.x(var1);
+   }
 
-    public boolean z(Block block) {
-        return this.cNn.z(block);
-    }
+   public boolean z(Block var1) {
+      return this.cNn.z(var1);
+   }
 
-    public void a(sR sR2, Location location) {
-        this.cNn.a(sR2, location);
-    }
+   public void a(sR var1, Location var2) {
+      this.cNn.a(var1, var2);
+   }
 
-    public void e(Player player, sR sR2) {
-        this.cNn.e(player, sR2);
-    }
+   public void e(Player var1, sR var2) {
+      this.cNn.e(var1, var2);
+   }
 
-    public Location b(Player player, Player player2, Location location) {
-        return this.cNn.b(player, player2, location);
-    }
+   public Location b(Player var1, Player var2, Location var3) {
+      return this.cNn.b(var1, var2, var3);
+   }
 
-    public void a(ud ud2, Player player, Player player2, qQ qQ2, sR sR2, sb sb2) {
-        this.cNn.a(ud2, player, player2, qQ2, sR2, sb2);
-    }
+   public void a(ud var1, Player var2, Player var3, qQ var4, sR var5, sb var6) {
+      this.cNn.a(var1, var2, var3, var4, var5, var6);
+   }
 
-    private re Ie() {
-        int n2 = Bukkit.getCurrentTick();
-        int n3 = this.cNi.IF();
-        long l2 = this.cNp.get();
-        re re2 = this.cNo.get();
-        if (re2.tick == Integer.MIN_VALUE || n2 - re2.tick >= n3 || re2.cNr != l2) {
-            re2.tick = n2;
-            re2.cNr = l2;
-            re2.cNs.clear();
-        }
-        return re2;
-    }
+   private re Ie() {
+      int var1 = Bukkit.getCurrentTick();
+      int var2 = this.cNi.IF();
+      long var3 = this.cNp.get();
+      re var5 = this.cNo.get();
+      if (var5.tick == Integer.MIN_VALUE || var1 - var5.tick >= var2 || var5.cNr != var3) {
+         var5.tick = var1;
+         var5.cNr = var3;
+         var5.cNs.clear();
+      }
 
-    private boolean b(Player player, Player player2, sR sR2, long l2, boolean bl2) {
-        return this.a(player, player2, sR2, bl2) && sR2.dcl == l2;
-    }
+      return var5;
+   }
 
-    private boolean a(Player player, Player player2, sR sR2, long l2, boolean bl2, long l3) {
-        return this.a(player, player2, sR2, bl2) && l2 - sR2.dcl >= 0L && l2 - sR2.dcl <= l3;
-    }
+   private boolean b(Player var1, Player var2, sR var3, long var4, boolean var6) {
+      return this.a(var1, var2, var3, var6) && var3.dcl == var4;
+   }
 
-    private boolean a(Player player, Player player2, sR sR2, boolean bl2) {
-        return sR2.dcu && bl2 == sR2.dct && player2.getUniqueId().equals(sR2.dcm) && player.getLocation().getBlockX() == sR2.dcn && player.getLocation().getBlockY() == sR2.dco && player.getLocation().getBlockZ() == sR2.dcp && player2.getLocation().getBlockX() == sR2.dcq && player2.getLocation().getBlockY() == sR2.dcr && player2.getLocation().getBlockZ() == sR2.dcs;
-    }
+   private boolean a(Player var1, Player var2, sR var3, long var4, boolean var6, long var7) {
+      return this.a(var1, var2, var3, var6) && var4 - var3.dcl >= 0L && var4 - var3.dcl <= var7;
+   }
 
-    private void a(Player player, Player player2, sR sR2, long l2, boolean bl2, sb sb2) {
-        sR2.dck = sb2;
-        sR2.dcl = l2;
-        sR2.dcm = player2.getUniqueId();
-        sR2.dcn = player.getLocation().getBlockX();
-        sR2.dco = player.getLocation().getBlockY();
-        sR2.dcp = player.getLocation().getBlockZ();
-        sR2.dcq = player2.getLocation().getBlockX();
-        sR2.dcr = player2.getLocation().getBlockY();
-        sR2.dcs = player2.getLocation().getBlockZ();
-        sR2.dct = bl2;
-        sR2.dcu = true;
-    }
+   private boolean a(Player var1, Player var2, sR var3, boolean var4) {
+      return var3.dcu
+         && var4 == var3.dct
+         && var2.getUniqueId().equals(var3.dcm)
+         && var1.getLocation().getBlockX() == var3.dcn
+         && var1.getLocation().getBlockY() == var3.dco
+         && var1.getLocation().getBlockZ() == var3.dcp
+         && var2.getLocation().getBlockX() == var3.dcq
+         && var2.getLocation().getBlockY() == var3.dcr
+         && var2.getLocation().getBlockZ() == var3.dcs;
+   }
 
-    private boolean i(Player player, Player player2, sR sR2, long l2) {
-        return sR2.dcU == l2 && player2.getUniqueId().equals(sR2.dcV) && player.getLocation().getBlockX() == sR2.dcW && player.getLocation().getBlockY() == sR2.dcX && player.getLocation().getBlockZ() == sR2.dcY && player2.getLocation().getBlockX() == sR2.dcZ && player2.getLocation().getBlockY() == sR2.dda && player2.getLocation().getBlockZ() == sR2.ddb;
-    }
+   private void a(Player var1, Player var2, sR var3, long var4, boolean var6, sb var7) {
+      var3.dck = var7;
+      var3.dcl = var4;
+      var3.dcm = var2.getUniqueId();
+      var3.dcn = var1.getLocation().getBlockX();
+      var3.dco = var1.getLocation().getBlockY();
+      var3.dcp = var1.getLocation().getBlockZ();
+      var3.dcq = var2.getLocation().getBlockX();
+      var3.dcr = var2.getLocation().getBlockY();
+      var3.dcs = var2.getLocation().getBlockZ();
+      var3.dct = var6;
+      var3.dcu = true;
+   }
 
-    private void a(Player player, Player player2, sR sR2, long l2, double d2) {
-        sR2.dcT = d2;
-        sR2.dcU = l2;
-        sR2.dcV = player2.getUniqueId();
-        sR2.dcW = player.getLocation().getBlockX();
-        sR2.dcX = player.getLocation().getBlockY();
-        sR2.dcY = player.getLocation().getBlockZ();
-        sR2.dcZ = player2.getLocation().getBlockX();
-        sR2.dda = player2.getLocation().getBlockY();
-        sR2.ddb = player2.getLocation().getBlockZ();
-    }
+   private boolean i(Player var1, Player var2, sR var3, long var4) {
+      return var3.dcU == var4
+         && var2.getUniqueId().equals(var3.dcV)
+         && var1.getLocation().getBlockX() == var3.dcW
+         && var1.getLocation().getBlockY() == var3.dcX
+         && var1.getLocation().getBlockZ() == var3.dcY
+         && var2.getLocation().getBlockX() == var3.dcZ
+         && var2.getLocation().getBlockY() == var3.dda
+         && var2.getLocation().getBlockZ() == var3.ddb;
+   }
+
+   private void a(Player var1, Player var2, sR var3, long var4, double var6) {
+      var3.dcT = var6;
+      var3.dcU = var4;
+      var3.dcV = var2.getUniqueId();
+      var3.dcW = var1.getLocation().getBlockX();
+      var3.dcX = var1.getLocation().getBlockY();
+      var3.dcY = var1.getLocation().getBlockZ();
+      var3.dcZ = var2.getLocation().getBlockX();
+      var3.dda = var2.getLocation().getBlockY();
+      var3.ddb = var2.getLocation().getBlockZ();
+   }
 }
-

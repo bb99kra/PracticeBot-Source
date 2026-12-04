@@ -1,209 +1,165 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.sheldera.practicebot.x.aF$com.sheldera.practicebot.x.aG
- */
 package com.sheldera.practicebot.x;
 
-import com.sheldera.practicebot.x.S;
-import com.sheldera.practicebot.x.T;
-import com.sheldera.practicebot.x.U;
-import com.sheldera.practicebot.x.aF;
-import com.sheldera.practicebot.x.aM;
-import com.sheldera.practicebot.x.ad;
-import com.sheldera.practicebot.x.af;
-import com.sheldera.practicebot.x.k;
-import com.sheldera.practicebot.x.t;
-import com.sheldera.practicebot.x.v;
-import com.sheldera.practicebot.x.z;
 import java.util.Arrays;
 import java.util.NoSuchElementException;
 
-public class aF<T>
-implements af<T> {
-    private final int ga;
-    private int fS;
-    private aM<T> fF;
-    private k fT;
-    private int db = -1;
-    private final long[] gb;
-    private final long[] gc;
-    private final U<T, v<T>> gd;
-    private final z ge;
-    private final aG gf;
-    private final T<T> gg;
-    private final long[] gh;
+public class aF<T> implements af<T> {
+   private final int ga;
+   private int fS;
+   private aM<T> fF;
+   private k fT;
+   private int db = -1;
+   private final long[] gb;
+   private final long[] gc;
+   private final U<T, v<T>> gd;
+   private final z ge;
+   private final aG<T> gf;
+   private final T<T> gg;
+   private final long[] gh;
 
-    public aF(aM<T> aM2) {
-        this.ga = aM2.bn();
-        this.gb = new long[this.ga];
-        this.gc = new long[this.ga];
-        this.fF = aM2;
-        this.ge = new z();
-        this.gf = new com.sheldera.practicebot.x.aG(this, this.ga);
-        this.gd = new U(this.ga, this.gf);
-        this.gh = new long[this.ga];
-        this.gg = new T(this.ga, this.gh);
-    }
+   public aF(aM<T> var1) {
+      this.ga = var1.bn();
+      this.gb = new long[this.ga];
+      this.gc = new long[this.ga];
+      this.fF = var1;
+      this.ge = new z();
+      this.gf = new aG(this, this.ga);
+      this.gd = new U<>(this.ga, this.gf);
+      this.gh = new long[this.ga];
+      this.gg = new T<>(this.ga, this.gh);
+   }
 
-    @Override
-    public long[] ai() {
-        return this.cn().ae();
-    }
+   @Override
+   public long[] ai() {
+      return this.cn().ae();
+   }
 
-    @Override
-    public T ak() {
-        return this.cn().ag();
-    }
+   @Override
+   public T ak() {
+      return this.cn().ag();
+   }
 
-    public v<T> cm() {
-        return new v<T>(this.cn());
-    }
+   public v<T> cm() {
+      return new v<>(this.cn());
+   }
 
-    public v<T> cn() {
-        if (this.db >= this.gf.size()) {
-            throw new NoSuchElementException();
-        }
-        return this.gf.bb(this.db++);
-    }
+   public v<T> cn() {
+      if (this.db >= this.gf.size()) {
+         throw new NoSuchElementException();
+      } else {
+         return this.gf.bb(this.db++);
+      }
+   }
 
-    @Override
-    public boolean hasNext() {
-        return this.db < this.gf.size();
-    }
+   @Override
+   public boolean hasNext() {
+      return this.db < this.gf.size();
+   }
 
-    @Override
-    public T next() {
-        return this.ak();
-    }
+   @Override
+   public T next() {
+      return this.ak();
+   }
 
-    @Override
-    public af<T> a(int n2, k k2, long ... lArray) {
-        this.fT = k2 == null ? this.fT : k2;
-        this.fS = n2;
-        if (n2 > 0) {
-            this.gf.e(n2, lArray);
-            this.l(lArray, n2);
-        } else {
-            this.gf.clear();
-        }
-        this.db = 0;
-        return this;
-    }
+   @Override
+   public af<T> a(int var1, k var2, long... var3) {
+      this.fT = var2 == null ? this.fT : var2;
+      this.fS = var1;
+      if (var1 > 0) {
+         this.gf.e(var1, var3);
+         this.l(var3, var1);
+      } else {
+         this.gf.clear();
+      }
 
-    private double b(long[] lArray, S s2) {
-        Object object = s2.a(lArray, true, null, null, null, this.fF);
-        if (object == null) {
-            return this.c(lArray, s2);
-        }
-        if (object instanceof S) {
-            return this.b(lArray, (S)object);
-        }
-        if (this.fS == 1) {
-            return 0.0;
-        }
-        return this.c(lArray, s2);
-    }
+      this.db = 0;
+      return this;
+   }
 
-    private double c(long[] lArray, S s2) {
-        if (s2.bM() <= 52) {
-            return this.d(lArray, s2);
-        }
-        long l2 = -1L << s2.bM() + 1;
-        for (int i2 = 0; i2 < this.ga; ++i2) {
-            this.gh[i2] = lArray[i2] & l2;
-        }
-        t<Object> t2 = new t<Object>(this.gh, null);
-        this.gg.b(s2, null);
-        while (this.gg.i(t2)) {
-            if (t2.ba()) {
-                this.gg.b((S)t2.az(), null);
-                continue;
+   private double b(long[] var1, S var2) {
+      Object var3 = var2.a(var1, true, null, null, null, this.fF);
+      if (var3 == null) {
+         return this.c(var1, var2);
+      } else if (var3 instanceof S) {
+         return this.b(var1, (S)var3);
+      } else {
+         return this.fS == 1 ? 0.0 : this.c(var1, var2);
+      }
+   }
+
+   private double c(long[] var1, S var2) {
+      if (var2.bM() <= 52) {
+         return this.d(var1, var2);
+      } else {
+         long var3 = -1L << var2.bM() + 1;
+
+         for (int var5 = 0; var5 < this.ga; var5++) {
+            this.gh[var5] = var1[var5] & var3;
+         }
+
+         t var8 = new t(this.gh, null);
+         this.gg.b(var2, null);
+
+         while (this.gg.i(var8)) {
+            if (!var8.ba()) {
+               if (this.fS <= 1 || !Arrays.equals(var1, var8.ae())) {
+                  double var6 = this.fT.a(var1, this.gh);
+                  return var6 > 0.0 ? var6 : this.d(var1, var2);
+               }
+            } else {
+               this.gg.b((S)var8.az(), null);
             }
-            if (this.fS > 1 && Arrays.equals(lArray, t2.ae())) continue;
-            double d2 = this.fT.a(lArray, this.gh);
-            if (d2 > 0.0) {
-                return d2;
-            }
-            return this.d(lArray, s2);
-        }
-        throw new IllegalStateException();
-    }
+         }
 
-    private double d(long[] lArray, S s2) {
-        long[] lArray2 = new long[this.ga];
-        long[] lArray3 = new long[this.ga];
-        long l2 = -1L << s2.bM() + 1;
-        long l3 = l2 ^ 0xFFFFFFFFFFFFFFFFL;
-        for (int i2 = 0; i2 < this.ga; ++i2) {
-            lArray2[i2] = lArray[i2] & l2;
-            lArray3[i2] = lArray[i2] & l2 | l3;
-        }
-        double d2 = this.fT.a(lArray2, lArray3);
-        if (d2 <= 0.0 || Double.isNaN(d2)) {
-            return 1.0;
-        }
-        return d2 * 0.5;
-    }
+         throw new IllegalStateException();
+      }
+   }
 
-    private void l(long[] lArray, int n2) {
-        if (n2 == 1 && this.fF.c(lArray)) {
-            v<T> v2 = this.gf.cr();
-            v2.a(lArray, this.fF.d(lArray), 0.0);
-            this.ge.a(lArray, this.fT, Double.MAX_VALUE);
-            this.gf.w(v2);
-            return;
-        }
-        if (this.fF.size() <= n2) {
-            ad<T> ad2 = this.fF.bm();
-            while (ad2.hasNext()) {
-                t t2 = ad2.bh();
-                v v3 = this.gf.cr();
-                v3.a(t2, this.fT.a(lArray, t2.ae()));
-                this.ge.a(lArray, this.fT, Double.MAX_VALUE);
-                this.gf.w(v3);
-            }
-            return;
-        }
-        double d2 = this.b(lArray, this.fF.cv());
-        while (!this.b(d2, n2, lArray)) {
-            d2 *= 10.0;
-        }
-    }
+   private double d(long[] var1, S var2) {
+      long[] var3 = new long[this.ga];
+      long[] var4 = new long[this.ga];
+      long var5 = -1L << var2.bM() + 1;
+      long var7 = ~var5;
 
-    private final boolean b(double d2, int n2, long[] lArray) {
-        com.sheldera.practicebot.x.aG.a((com.sheldera.practicebot.x.aG)this.gf, d2);
-        this.ge.a(lArray, this.fT, d2);
-        this.fT.a(d2, lArray, this.gb, this.gc);
-        this.gd.a(this.fF.cv(), this.gb, this.gc, Integer.MAX_VALUE);
-        return this.gf.size() >= n2;
-    }
+      for (int var9 = 0; var9 < this.ga; var9++) {
+         var3[var9] = var1[var9] & var5;
+         var4[var9] = var1[var9] & var5 | var7;
+      }
 
-    @Override
-    public /* synthetic */ Object bi() {
-        return this.cn();
-    }
+      double var11 = this.fT.a(var3, var4);
+      return !(var11 <= 0.0) && !Double.isNaN(var11) ? var11 * 0.5 : 1.0;
+   }
 
-    @Override
-    public /* synthetic */ Object bj() {
-        return this.cm();
-    }
+   private void l(long[] var1, int var2) {
+      if (var2 == 1 && this.fF.c(var1)) {
+         v var7 = this.gf.cr();
+         var7.a(var1, this.fF.d(var1), 0.0);
+         this.ge.a(var1, this.fT, Double.MAX_VALUE);
+         this.gf.w(var7);
+      } else if (this.fF.size() <= var2) {
+         ad var6 = this.fF.bm();
 
-    static /* synthetic */ k a(aF aF2) {
-        return aF2.fT;
-    }
+         while (var6.hasNext()) {
+            t var4 = var6.bh();
+            v var5 = this.gf.cr();
+            var5.a(var4, this.fT.a(var1, var4.ae()));
+            this.ge.a(var1, this.fT, Double.MAX_VALUE);
+            this.gf.w(var5);
+         }
+      } else {
+         double var3 = this.b(var1, this.fF.cv());
 
-    static /* synthetic */ z b(aF aF2) {
-        return aF2.ge;
-    }
+         while (!this.b(var3, var2, var1)) {
+            var3 *= 10.0;
+         }
+      }
+   }
 
-    static /* synthetic */ long[] c(aF aF2) {
-        return aF2.gb;
-    }
-
-    static /* synthetic */ long[] d(aF aF2) {
-        return aF2.gc;
-    }
+   private final boolean b(double var1, int var3, long[] var4) {
+      aG.a(this.gf, var1);
+      this.ge.a(var4, this.fT, var1);
+      this.fT.a(var1, var4, this.gb, this.gc);
+      this.gd.a(this.fF.cv(), this.gb, this.gc, Integer.MAX_VALUE);
+      return this.gf.size() >= var3;
+   }
 }
-

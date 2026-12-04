@@ -1,38 +1,20 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.google.common.base.Joiner
- *  net.minecraft.world.entity.Entity
- *  org.bukkit.entity.Entity
- */
 package com.sheldera.practicebot.x;
 
 import com.google.common.base.Joiner;
 import com.sheldera.nexusnpc.api.npc.NPC;
 import com.sheldera.nexusnpc.api.util.Messaging;
 import com.sheldera.nexusnpc.nms.v1_21_R7.util.NMSImpl;
-import com.sheldera.practicebot.x.hz;
-import com.sheldera.practicebot.x.nL;
 import org.bukkit.entity.Entity;
 
-public interface lP
-extends hz,
-Entity {
-    public static final /* synthetic */ String $e$0;
-
-    @Override
-    default public NPC getNPC() {
-        net.minecraft.world.entity.Entity entity = NMSImpl.getHandle(this);
-        if (!(entity instanceof hz)) {
-            Messaging.m(() -> Joiner.on((char)' ').join((Object)$e$0, (Object)this, new Object[]{entity}));
-            return null;
-        }
-        return ((hz)entity).getNPC();
-    }
-
-    static {
-        $e$0 = nL.h("DaCWmuzUJ3DMggHoj83LA9EbQb3XyoidWJ/AlDgV2JaaYseJ5cT/0NfGRIbwZvZ2p/0=", 664920419);
-    }
+public interface lP extends hz, Entity {
+   @Override
+   default NPC getNPC() {
+      net.minecraft.world.entity.Entity var1 = NMSImpl.getHandle(this);
+      if (!(var1 instanceof hz)) {
+         Messaging.m(() -> Joiner.on(' ').join($e$0, this, new Object[]{var1}));
+         return null;
+      } else {
+         return ((hz)var1).getNPC();
+      }
+   }
 }
-

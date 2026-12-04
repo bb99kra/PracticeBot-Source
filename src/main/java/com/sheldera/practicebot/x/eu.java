@@ -1,54 +1,51 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
 
 import com.sheldera.nexusnpc.api.command.Injector;
-import com.sheldera.practicebot.x.nL;
 import java.lang.reflect.Constructor;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-public final class eu
-extends Injector {
-    private final Object[] pZ;
-    private static final /* synthetic */ String qa;
+public final class eu extends Injector {
+   private final Object[] pZ;
 
-    public eu(Object ... objectArray) {
-        super(objectArray);
-        this.pZ = (Object[])objectArray.clone();
-    }
+   public eu(Object... var1) {
+      super(var1);
+      this.pZ = (Object[])var1.clone();
+   }
 
-    @Override
-    public Object a(Class<?> clazz) {
-        for (Constructor<?> constructor : clazz.getDeclaredConstructors()) {
-            Class<?>[] classArray = constructor.getParameterTypes();
-            if (!this.a(classArray)) continue;
+   @Override
+   public Object a(Class<?> var1) {
+      for (Constructor var5 : var1.getDeclaredConstructors()) {
+         Class[] var6 = var5.getParameterTypes();
+         if (this.a(var6)) {
             try {
-                constructor.setAccessible(true);
-                return constructor.newInstance(this.pZ);
+               var5.setAccessible(true);
+               return var5.newInstance(this.pZ);
+            } catch (ReflectiveOperationException var8) {
+               Logger.getLogger(var1.getName()).log(Level.SEVERE, qa + var1.getName(), (Throwable)var8);
+               return null;
             }
-            catch (ReflectiveOperationException reflectiveOperationException) {
-                Logger.getLogger(clazz.getName()).log(Level.SEVERE, qa + clazz.getName(), reflectiveOperationException);
-                return null;
+         }
+      }
+
+      return super.a(var1);
+   }
+
+   private boolean a(Class<?>[] var1) {
+      if (var1.length != this.pZ.length) {
+         return false;
+      } else {
+         for (int var2 = 0; var2 < var1.length; var2++) {
+            if (this.pZ[var2] == null) {
+               if (var1[var2].isPrimitive()) {
+                  return false;
+               }
+            } else if (!var1[var2].isAssignableFrom(this.pZ[var2].getClass())) {
+               return false;
             }
-        }
-        return super.a(clazz);
-    }
+         }
 
-    private boolean a(Class<?>[] classArray) {
-        if (classArray.length != this.pZ.length) {
-            return false;
-        }
-        for (int i2 = 0; i2 < classArray.length; ++i2) {
-            if (!(this.pZ[i2] == null ? classArray[i2].isPrimitive() : !classArray[i2].isAssignableFrom(this.pZ[i2].getClass()))) continue;
-            return false;
-        }
-        return true;
-    }
-
-    static {
-        qa = nL.h("0SXrvPnpdE2beSEg20J8YWtCQ6t5urC06BPxA/CplS+2pg==", -644853297);
-    }
+         return true;
+      }
+   }
 }
-

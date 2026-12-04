@@ -1,31 +1,24 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package nexus.libs.kyori.adventure.nbt;
 
 import java.io.InputStream;
 
-class IOStreamUtil$1
-extends InputStream {
-    final /* synthetic */ InputStream val$stream;
+class IOStreamUtil$1 extends InputStream {
+   IOStreamUtil$1(InputStream var1) {
+      this.val$stream = var1;
+   }
 
-    IOStreamUtil$1(InputStream inputStream) {
-        this.val$stream = inputStream;
-    }
+   @Override
+   public int read() {
+      return this.val$stream.read();
+   }
 
-    @Override
-    public int read() {
-        return this.val$stream.read();
-    }
+   @Override
+   public int read(byte[] var1) {
+      return this.val$stream.read(var1);
+   }
 
-    @Override
-    public int read(byte[] byArray) {
-        return this.val$stream.read(byArray);
-    }
-
-    @Override
-    public int read(byte[] byArray, int n2, int n3) {
-        return this.val$stream.read(byArray, n2, n3);
-    }
+   @Override
+   public int read(byte[] var1, int var2, int var3) {
+      return this.val$stream.read(var1, var2, var3);
+   }
 }
-

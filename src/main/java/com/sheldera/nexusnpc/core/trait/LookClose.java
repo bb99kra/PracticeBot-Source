@@ -1,20 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.google.common.collect.Maps
- *  com.google.common.collect.Sets
- *  org.bukkit.Bukkit
- *  org.bukkit.GameMode
- *  org.bukkit.Location
- *  org.bukkit.entity.Entity
- *  org.bukkit.entity.EntityType
- *  org.bukkit.entity.LivingEntity
- *  org.bukkit.entity.Player
- *  org.bukkit.event.Event
- *  org.bukkit.metadata.MetadataValue
- *  org.bukkit.potion.PotionEffectType
- */
 package com.sheldera.nexusnpc.core.trait;
 
 import com.google.common.collect.Maps;
@@ -26,12 +9,10 @@ import com.sheldera.nexusnpc.api.trait.Trait;
 import com.sheldera.nexusnpc.api.trait.TraitName;
 import com.sheldera.nexusnpc.api.util.DataKey;
 import com.sheldera.nexusnpc.api.util.SpigotUtil;
-import com.sheldera.nexusnpc.core.trait.RotationTrait;
 import com.sheldera.practicebot.x.gw;
 import com.sheldera.practicebot.x.iV;
 import com.sheldera.practicebot.x.lc;
 import com.sheldera.practicebot.x.lp;
-import com.sheldera.practicebot.x.nL;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Iterator;
@@ -47,337 +28,371 @@ import org.bukkit.entity.Entity;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
-import org.bukkit.event.Event;
 import org.bukkit.metadata.MetadataValue;
 import org.bukkit.potion.PotionEffectType;
 
-@TraitName(value="lookclose")
-public class LookClose
-extends Trait {
-    @Persist(value="disablewhilenavigating")
-    private boolean disableWhileNavigating = gw.DISABLE_LOOKCLOSE_WHILE_NAVIGATING.asBoolean();
-    @Persist(value="enabled")
-    private boolean enabled = gw.DEFAULT_LOOK_CLOSE.asBoolean();
-    @Persist
-    private boolean enableRandomLook = gw.DEFAULT_RANDOM_LOOK_CLOSE.asBoolean();
-    private Predicate<Entity> entityFilter;
-    @Persist
-    private String filter;
-    @Persist(value="headonly")
-    private boolean headOnly;
-    @Persist(value="linkedbody")
-    private boolean linkedBody;
-    private Player lookingAt;
-    @Persist(value="perplayer")
-    private boolean perPlayer;
-    @Persist
-    private int randomLookDelay = gw.DEFAULT_RANDOM_LOOK_DELAY.asTicks();
-    @Persist
-    private float[] randomPitchRange = new float[]{0.0f, 0.0f};
-    @Persist
-    private boolean randomSwitchTargets;
-    @Persist
-    private float[] randomYawRange = new float[]{0.0f, 360.0f};
-    @Persist
-    private double range = gw.DEFAULT_LOOK_CLOSE_RANGE.asDouble();
-    @Persist(value="realisticlooking")
-    private boolean realisticLooking = gw.DEFAULT_REALISTIC_LOOKING.asBoolean();
-    private final Map<UUID, iV> sessions = Maps.newHashMapWithExpectedSize((int)4);
-    private int t;
-    @Persist(value="targetnpcs")
-    private boolean targetNPCs;
-    private static final /* synthetic */ String $e$0;
-    private static final /* synthetic */ String $e$1;
-    private static final /* synthetic */ String $e$2;
-    private static final /* synthetic */ String $e$3;
-    private static final /* synthetic */ String $e$4;
+@TraitName("lookclose")
+public class LookClose extends Trait {
+   @Persist("disablewhilenavigating")
+   private boolean disableWhileNavigating = gw.DISABLE_LOOKCLOSE_WHILE_NAVIGATING.asBoolean();
+   @Persist("enabled")
+   private boolean enabled = gw.DEFAULT_LOOK_CLOSE.asBoolean();
+   @Persist
+   private boolean enableRandomLook = gw.DEFAULT_RANDOM_LOOK_CLOSE.asBoolean();
+   private Predicate<Entity> entityFilter;
+   @Persist
+   private String filter;
+   @Persist("headonly")
+   private boolean headOnly;
+   @Persist("linkedbody")
+   private boolean linkedBody;
+   private Player lookingAt;
+   @Persist("perplayer")
+   private boolean perPlayer;
+   @Persist
+   private int randomLookDelay = gw.DEFAULT_RANDOM_LOOK_DELAY.asTicks();
+   @Persist
+   private float[] randomPitchRange = new float[]{0.0F, 0.0F};
+   @Persist
+   private boolean randomSwitchTargets;
+   @Persist
+   private float[] randomYawRange = new float[]{0.0F, 360.0F};
+   @Persist
+   private double range = gw.DEFAULT_LOOK_CLOSE_RANGE.asDouble();
+   @Persist("realisticlooking")
+   private boolean realisticLooking = gw.DEFAULT_REALISTIC_LOOKING.asBoolean();
+   private final Map<UUID, iV> sessions = Maps.newHashMapWithExpectedSize(4);
+   private int t;
+   @Persist("targetnpcs")
+   private boolean targetNPCs;
 
-    public LookClose() {
-        super($e$0);
-    }
+   public LookClose() {
+      super($e$0);
+   }
 
-    private boolean canSee(Player player) {
-        if (player == null || !player.isValid()) {
-            return false;
-        }
-        return this.realisticLooking && this.npc.jw() instanceof LivingEntity ? ((LivingEntity)this.npc.jw()).hasLineOfSight((Entity)player) : true;
-    }
+   private boolean canSee(Player var1) {
+      if (var1 != null && var1.isValid()) {
+         return this.realisticLooking && this.npc.jw() instanceof LivingEntity ? ((LivingEntity)this.npc.jw()).hasLineOfSight(var1) : true;
+      } else {
+         return false;
+      }
+   }
 
-    public boolean canSeeTarget() {
-        return this.canSee(this.lookingAt);
-    }
+   public boolean canSeeTarget() {
+      return this.canSee(this.lookingAt);
+   }
 
-    public boolean disableWhileNavigating() {
-        return this.disableWhileNavigating;
-    }
+   public boolean disableWhileNavigating() {
+      return this.disableWhileNavigating;
+   }
 
-    public void findNewTarget() {
-        Object object;
-        Object object2;
-        if (this.perPlayer) {
-            this.lookingAt = null;
-            RotationTrait rotationTrait = this.npc.l(RotationTrait.class);
-            HashSet hashSet = Sets.newHashSet();
-            for (Object object3 : this.getNearbyPlayers()) {
-                iV iV2 = this.sessions.get(object3.getUniqueId());
-                if (iV2 == null) {
-                    iV2 = rotationTrait.createPacketSession(rotationTrait.getGlobalParameters().qE().an(this.linkedBody).al(this.headOnly).a(object3.getUniqueId()).ap(true));
-                    this.sessions.put(object3.getUniqueId(), iV2);
-                }
-                iV2.qB().l((Entity)object3);
-                hashSet.add(object3.getUniqueId());
+   public void findNewTarget() {
+      if (this.perPlayer) {
+         this.lookingAt = null;
+         RotationTrait var11 = this.npc.l(RotationTrait.class);
+         HashSet var15 = Sets.newHashSet();
+
+         for (Player var18 : this.getNearbyPlayers()) {
+            iV var20 = this.sessions.get(var18.getUniqueId());
+            if (var20 == null) {
+               this.sessions
+                  .put(
+                     var18.getUniqueId(),
+                     var20 = var11.createPacketSession(var11.getGlobalParameters().qE().an(this.linkedBody).al(this.headOnly).a(var18.getUniqueId()).ap(true))
+                  );
             }
-            Iterator<Object> iterator = this.sessions.keySet().iterator();
-            while (iterator.hasNext()) {
-                Object object3;
-                object3 = (UUID)iterator.next();
-                if (hashSet.contains(object3)) continue;
-                rotationTrait.resetPlayerToPhysicalSession((UUID)object3);
-                iterator.remove();
+
+            var20.qB().l(var18);
+            var15.add(var18.getUniqueId());
+         }
+
+         Iterator var17 = this.sessions.keySet().iterator();
+
+         while (var17.hasNext()) {
+            UUID var19 = (UUID)var17.next();
+            if (!var15.contains(var19)) {
+               var11.resetPlayerToPhysicalSession(var19);
+               var17.remove();
             }
-            return;
-        }
-        if (this.sessions.size() > 0) {
-            object2 = this.npc.l(RotationTrait.class);
-            object = this.sessions.keySet().iterator();
-            while (object.hasNext()) {
-                UUID uUID = object.next();
-                ((RotationTrait)object2).resetPlayerToPhysicalSession(uUID);
+         }
+      } else {
+         if (this.sessions.size() > 0) {
+            RotationTrait var1 = this.npc.l(RotationTrait.class);
+
+            for (UUID var3 : this.sessions.keySet()) {
+               var1.resetPlayerToPhysicalSession(var3);
             }
+
             this.sessions.clear();
-        }
-        if (this.lookingAt != null && !this.isValid(this.lookingAt)) {
-            object2 = new NPCLookCloseChangeTargetEvent(this.npc, this.lookingAt, null);
-            Bukkit.getPluginManager().callEvent((Event)object2);
-            this.lookingAt = ((NPCLookCloseChangeTargetEvent)((Object)object2)).lr() != null && this.isValid(((NPCLookCloseChangeTargetEvent)((Object)object2)).lr()) ? ((NPCLookCloseChangeTargetEvent)((Object)object2)).lr() : null;
-        }
-        object2 = this.lookingAt;
-        if (this.lookingAt != null) {
-            if (this.randomSwitchTargets && this.t <= 0 && (object = this.getNearbyPlayers()).size() > 0) {
-                this.lookingAt = (Player)object.get(lp.sW().nextInt(object.size()));
-                this.t = this.randomLookDelay;
+         }
+
+         if (this.lookingAt != null && !this.isValid(this.lookingAt)) {
+            NPCLookCloseChangeTargetEvent var9 = new NPCLookCloseChangeTargetEvent(this.npc, this.lookingAt, null);
+            Bukkit.getPluginManager().callEvent(var9);
+            if (var9.lr() != null && this.isValid(var9.lr())) {
+               this.lookingAt = var9.lr();
+            } else {
+               this.lookingAt = null;
             }
-        } else {
-            double d2 = Double.MAX_VALUE;
-            Location location = this.npc.jw().getLocation();
-            for (Player player : this.getNearbyPlayers()) {
-                double d3 = player.getLocation().distance(location);
-                if (d3 > d2) continue;
-                d2 = d3;
-                this.lookingAt = player;
+         }
+
+         Player var10 = this.lookingAt;
+         if (this.lookingAt != null) {
+            if (this.randomSwitchTargets && this.t <= 0) {
+               List var12 = this.getNearbyPlayers();
+               if (var12.size() > 0) {
+                  this.lookingAt = (Player)var12.get(lp.sW().nextInt(var12.size()));
+                  this.t = this.randomLookDelay;
+               }
             }
-        }
-        if (object2 != this.lookingAt) {
-            NPCLookCloseChangeTargetEvent nPCLookCloseChangeTargetEvent = new NPCLookCloseChangeTargetEvent(this.npc, (Player)object2, this.lookingAt);
-            Bukkit.getPluginManager().callEvent((Event)nPCLookCloseChangeTargetEvent);
-            if (this.lookingAt != nPCLookCloseChangeTargetEvent.lr() && nPCLookCloseChangeTargetEvent.lr() != null && !this.isValid(nPCLookCloseChangeTargetEvent.lr())) {
-                return;
+         } else {
+            double var13 = Double.MAX_VALUE;
+            Location var4 = this.npc.jw().getLocation();
+
+            for (Player var6 : this.getNearbyPlayers()) {
+               double var7 = var6.getLocation().distance(var4);
+               if (!(var7 > var13)) {
+                  var13 = var7;
+                  this.lookingAt = var6;
+               }
             }
-            this.lookingAt = nPCLookCloseChangeTargetEvent.lr();
-        }
-    }
+         }
 
-    private List<Player> getNearbyPlayers() {
-        ArrayList<Player> arrayList = new ArrayList<Player>();
-        Location location = this.npc.nr();
-        Iterable iterable = this.targetNPCs ? (Iterable)this.npc.jw().getNearbyEntities(this.range, this.range, this.range).stream().filter(entity -> entity.getType() == EntityType.PLAYER && entity.getWorld() == location.getWorld()).map(entity -> (Player)entity).collect(Collectors.toList()) : NexusCoreAPI.ii().b(location, this.range);
-        for (Player player : iterable) {
-            if (player == this.lookingAt || player.getWorld() != this.npc.jw().getWorld() || !this.targetNPCs && NexusCoreAPI.il().e((Entity)player) != null || this.isInvisible(player)) continue;
-            arrayList.add(player);
-        }
-        return arrayList;
-    }
+         if (var10 != this.lookingAt) {
+            NPCLookCloseChangeTargetEvent var14 = new NPCLookCloseChangeTargetEvent(this.npc, var10, this.lookingAt);
+            Bukkit.getPluginManager().callEvent(var14);
+            if (this.lookingAt != var14.lr() && var14.lr() != null && !this.isValid(var14.lr())) {
+               return;
+            }
 
-    public int getRandomLookDelay() {
-        return this.randomLookDelay;
-    }
+            this.lookingAt = var14.lr();
+         }
+      }
+   }
 
-    public float[] getRandomLookPitchRange() {
-        return this.randomPitchRange;
-    }
+   private List<Player> getNearbyPlayers() {
+      ArrayList var1 = new ArrayList();
+      Location var2 = this.npc.nr();
 
-    public float[] getRandomLookYawRange() {
-        return this.randomYawRange;
-    }
+      for (Player var5 : this.targetNPCs
+         ? this.npc
+            .jw()
+            .getNearbyEntities(this.range, this.range, this.range)
+            .stream()
+            .filter(var1x -> var1x.getType() == EntityType.PLAYER && var1x.getWorld() == var2.getWorld())
+            .map(var0 -> (Player)var0)
+            .collect(Collectors.toList())
+         : NexusCoreAPI.ii().b(var2, this.range)) {
+         if (var5 != this.lookingAt
+            && var5.getWorld() == this.npc.jw().getWorld()
+            && (this.targetNPCs || NexusCoreAPI.il().e(var5) == null)
+            && !this.isInvisible(var5)) {
+            var1.add(var5);
+         }
+      }
 
-    public double getRange() {
-        return this.range;
-    }
+      return var1;
+   }
 
-    public Player getTarget() {
-        return this.lookingAt;
-    }
+   public int getRandomLookDelay() {
+      return this.randomLookDelay;
+   }
 
-    public boolean isEnabled() {
-        return this.enabled;
-    }
+   public float[] getRandomLookPitchRange() {
+      return this.randomPitchRange;
+   }
 
-    public boolean isHeadOnly() {
-        return this.headOnly;
-    }
+   public float[] getRandomLookYawRange() {
+      return this.randomYawRange;
+   }
 
-    private boolean isInvisible(Player player) {
-        return player.getGameMode() == GameMode.SPECTATOR || player.hasPotionEffect(PotionEffectType.INVISIBILITY) || this.isPluginVanished(player) || !this.canSee(player);
-    }
+   public double getRange() {
+      return this.range;
+   }
 
-    private boolean isPluginVanished(Player player) {
-        for (MetadataValue metadataValue : player.getMetadata($e$1)) {
-            if (!metadataValue.asBoolean()) continue;
+   public Player getTarget() {
+      return this.lookingAt;
+   }
+
+   public boolean isEnabled() {
+      return this.enabled;
+   }
+
+   public boolean isHeadOnly() {
+      return this.headOnly;
+   }
+
+   private boolean isInvisible(Player var1) {
+      return var1.getGameMode() == GameMode.SPECTATOR
+         || var1.hasPotionEffect(PotionEffectType.INVISIBILITY)
+         || this.isPluginVanished(var1)
+         || !this.canSee(var1);
+   }
+
+   private boolean isPluginVanished(Player var1) {
+      for (MetadataValue var3 : var1.getMetadata($e$1)) {
+         if (var3.asBoolean()) {
             return true;
-        }
-        return false;
-    }
+         }
+      }
 
-    public boolean isRandomLook() {
-        return this.enableRandomLook;
-    }
+      return false;
+   }
 
-    private boolean isValid(Player player) {
-        if (this.entityFilter != null && !this.entityFilter.test((Entity)player)) {
-            return false;
-        }
-        return player.isOnline() && player.isValid() && player.getWorld() == this.npc.jw().getWorld() && player.getLocation().distance(this.npc.nr()) <= this.range && !this.isInvisible(player);
-    }
+   public boolean isRandomLook() {
+      return this.enableRandomLook;
+   }
 
-    @Override
-    public void load(DataKey dataKey) {
-        this.entityFilter = null;
-        if (this.filter != null) {
-            this.entityFilter = SpigotUtil.W(this.filter);
-        }
-    }
+   private boolean isValid(Player var1) {
+      return this.entityFilter != null && !this.entityFilter.test(var1)
+         ? false
+         : var1.isOnline()
+            && var1.isValid()
+            && var1.getWorld() == this.npc.jw().getWorld()
+            && var1.getLocation().distance(this.npc.nr()) <= this.range
+            && !this.isInvisible(var1);
+   }
 
-    public void lookClose(boolean bl2) {
-        this.enabled = bl2;
-    }
+   @Override
+   public void load(DataKey var1) {
+      this.entityFilter = null;
+      if (this.filter != null) {
+         this.entityFilter = SpigotUtil.W(this.filter);
+      }
+   }
 
-    @Override
-    public void onDespawn() {
-        NPCLookCloseChangeTargetEvent nPCLookCloseChangeTargetEvent = new NPCLookCloseChangeTargetEvent(this.npc, this.lookingAt, null);
-        Bukkit.getPluginManager().callEvent((Event)nPCLookCloseChangeTargetEvent);
-        this.lookingAt = nPCLookCloseChangeTargetEvent.lr() != null && this.isValid(nPCLookCloseChangeTargetEvent.lr()) ? nPCLookCloseChangeTargetEvent.lr() : null;
-    }
+   public void lookClose(boolean var1) {
+      this.enabled = var1;
+   }
 
-    private void randomLook() {
-        float f2 = LookClose.isEqual(this.randomPitchRange) ? this.randomPitchRange[0] : lp.sW().doubles(this.randomPitchRange[0], this.randomPitchRange[1]).iterator().next().floatValue();
-        float f3 = LookClose.isEqual(this.randomYawRange) ? this.randomYawRange[0] : lp.sW().doubles(this.randomYawRange[0], this.randomYawRange[1]).iterator().next().floatValue();
-        this.npc.l(RotationTrait.class).getPhysicalSession().a(f3, f2);
-    }
+   @Override
+   public void onDespawn() {
+      NPCLookCloseChangeTargetEvent var1 = new NPCLookCloseChangeTargetEvent(this.npc, this.lookingAt, null);
+      Bukkit.getPluginManager().callEvent(var1);
+      if (var1.lr() != null && this.isValid(var1.lr())) {
+         this.lookingAt = var1.lr();
+      } else {
+         this.lookingAt = null;
+      }
+   }
 
-    @Override
-    public void run() {
-        if (!this.npc.nv()) {
-            this.lookingAt = null;
-            return;
-        }
-        if (this.enableRandomLook && !this.npc.jn().isNavigating() && this.lookingAt == null && this.t <= 0) {
+   private void randomLook() {
+      float var1 = isEqual(this.randomPitchRange)
+         ? this.randomPitchRange[0]
+         : lp.sW().doubles(this.randomPitchRange[0], this.randomPitchRange[1]).iterator().next().floatValue();
+      float var2 = isEqual(this.randomYawRange)
+         ? this.randomYawRange[0]
+         : lp.sW().doubles(this.randomYawRange[0], this.randomYawRange[1]).iterator().next().floatValue();
+      this.npc.l(RotationTrait.class).getPhysicalSession().a(var2, var1);
+   }
+
+   @Override
+   public void run() {
+      if (!this.npc.nv()) {
+         this.lookingAt = null;
+      } else {
+         if (this.enableRandomLook && !this.npc.jn().isNavigating() && this.lookingAt == null && this.t <= 0) {
             this.randomLook();
             this.t = this.randomLookDelay;
-        }
-        --this.t;
-        if (!this.enabled || this.npc.jn().isNavigating() && this.disableWhileNavigating()) {
+         }
+
+         this.t--;
+         if (this.enabled && (!this.npc.jn().isNavigating() || !this.disableWhileNavigating())) {
+            this.findNewTarget();
+            if (this.npc.jn().isNavigating() || this.npc.jn().iH()) {
+               this.npc.jn().q(this.lookingAt != null);
+            }
+
+            if (this.lookingAt != null) {
+               RotationTrait var1 = this.npc.l(RotationTrait.class);
+               var1.getGlobalParameters().al(this.headOnly);
+               var1.getGlobalParameters().an(this.linkedBody);
+               var1.getPhysicalSession().l(this.lookingAt);
+               if (this.npc.jw().getType().name().equals($e$2)) {
+                  boolean var2 = this.npc.jw().isSilent();
+                  this.npc.jw().setSilent(true);
+                  lc.setPeekShulker(this.npc.jw(), 100 - 4 * (int)Math.floor(this.npc.nr().distanceSquared(this.lookingAt.getLocation())));
+                  this.npc.jw().setSilent(var2);
+               }
+            }
+         } else {
             this.lookingAt = null;
-            return;
-        }
-        this.findNewTarget();
-        if (this.npc.jn().isNavigating() || this.npc.jn().iH()) {
-            this.npc.jn().q(this.lookingAt != null);
-        }
-        if (this.lookingAt == null) {
-            return;
-        }
-        RotationTrait rotationTrait = this.npc.l(RotationTrait.class);
-        rotationTrait.getGlobalParameters().al(this.headOnly);
-        rotationTrait.getGlobalParameters().an(this.linkedBody);
-        rotationTrait.getPhysicalSession().l((Entity)this.lookingAt);
-        if (this.npc.jw().getType().name().equals($e$2)) {
-            boolean bl2 = this.npc.jw().isSilent();
-            this.npc.jw().setSilent(true);
-            lc.setPeekShulker(this.npc.jw(), 100 - 4 * (int)Math.floor(this.npc.nr().distanceSquared(this.lookingAt.getLocation())));
-            this.npc.jw().setSilent(bl2);
-        }
-    }
+         }
+      }
+   }
 
-    public void setDisableWhileNavigating(boolean bl2) {
-        this.disableWhileNavigating = bl2;
-    }
+   public void setDisableWhileNavigating(boolean var1) {
+      this.disableWhileNavigating = var1;
+   }
 
-    public void setFilter(String string) {
-        this.filter = string;
-        this.entityFilter = SpigotUtil.W(string);
-    }
+   public void setFilter(String var1) {
+      this.filter = var1;
+      this.entityFilter = SpigotUtil.W(var1);
+   }
 
-    public void setHeadOnly(boolean bl2) {
-        this.headOnly = bl2;
-    }
+   public void setHeadOnly(boolean var1) {
+      this.headOnly = var1;
+   }
 
-    public void setLinkedBody(boolean bl2) {
-        this.linkedBody = bl2;
-    }
+   public void setLinkedBody(boolean var1) {
+      this.linkedBody = var1;
+   }
 
-    public void setPerPlayer(boolean bl2) {
-        this.perPlayer = bl2;
-    }
+   public void setPerPlayer(boolean var1) {
+      this.perPlayer = var1;
+   }
 
-    public void setRandomLook(boolean bl2) {
-        this.enableRandomLook = bl2;
-    }
+   public void setRandomLook(boolean var1) {
+      this.enableRandomLook = var1;
+   }
 
-    public void setRandomLookDelay(int n2) {
-        this.randomLookDelay = n2;
-    }
+   public void setRandomLookDelay(int var1) {
+      this.randomLookDelay = var1;
+   }
 
-    public void setRandomLookPitchRange(float f2, float f3) {
-        this.randomPitchRange = new float[]{f2, f3};
-    }
+   public void setRandomLookPitchRange(float var1, float var2) {
+      this.randomPitchRange = new float[]{var1, var2};
+   }
 
-    public void setRandomLookYawRange(float f2, float f3) {
-        this.randomYawRange = new float[]{f2, f3};
-    }
+   public void setRandomLookYawRange(float var1, float var2) {
+      this.randomYawRange = new float[]{var1, var2};
+   }
 
-    public void setRandomlySwitchTargets(boolean bl2) {
-        this.randomSwitchTargets = bl2;
-    }
+   public void setRandomlySwitchTargets(boolean var1) {
+      this.randomSwitchTargets = var1;
+   }
 
-    public void setRange(double d2) {
-        this.range = d2;
-    }
+   public void setRange(double var1) {
+      this.range = var1;
+   }
 
-    public void setRealisticLooking(boolean bl2) {
-        this.realisticLooking = bl2;
-    }
+   public void setRealisticLooking(boolean var1) {
+      this.realisticLooking = var1;
+   }
 
-    public void setTargetNPCs(boolean bl2) {
-        this.targetNPCs = bl2;
-    }
+   public void setTargetNPCs(boolean var1) {
+      this.targetNPCs = var1;
+   }
 
-    public boolean targetNPCs() {
-        return this.targetNPCs;
-    }
+   public boolean targetNPCs() {
+      return this.targetNPCs;
+   }
 
-    public boolean toggle() {
-        this.enabled = !this.enabled;
-        return this.enabled;
-    }
+   public boolean toggle() {
+      this.enabled = !this.enabled;
+      return this.enabled;
+   }
 
-    public String toString() {
-        return $e$3 + this.enabled + $e$4;
-    }
+   @Override
+   public String toString() {
+      return $e$3 + this.enabled + $e$4;
+   }
 
-    public boolean useRealisticLooking() {
-        return this.realisticLooking;
-    }
+   public boolean useRealisticLooking() {
+      return this.realisticLooking;
+   }
 
-    private static boolean isEqual(float[] fArray) {
-        return (double)Math.abs(fArray[0] - fArray[1]) < 0.001;
-    }
-
-    static {
-        $e$0 = nL.h("Vzu/nIRW1AxG", 1427333296);
-        $e$1 = nL.h("mQW9jxeVX7U=", 200893766);
-        $e$2 = nL.h("cGYfxBYPRQ==", -1369767458);
-        $e$3 = nL.h("v9hqnWgDMdUepA==", -803140556);
-        $e$4 = nL.h("hg==", 210162559);
-    }
+   private static boolean isEqual(float[] var0) {
+      return Math.abs(var0[0] - var0[1]) < 0.001;
+   }
 }
-

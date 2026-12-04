@@ -1,149 +1,159 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
 
-import com.sheldera.practicebot.x.aN;
-import com.sheldera.practicebot.x.aO;
-import com.sheldera.practicebot.x.aT;
-import com.sheldera.practicebot.x.g;
-
 public class aV<T> {
-    private static final long hq = Long.MAX_VALUE;
-    private static final long hr = -1L;
-    private boolean eL;
-    private long eV;
-    private aT<T> hl;
-    private aT<T> hm;
-    private int eX;
-    private int fn;
-    private int fx = 0;
-    private int fb;
-    private long hn;
-    private long hs;
-    private long ht;
-    private long hu;
-    private long hv;
+   private static final long hq = Long.MAX_VALUE;
+   private static final long hr = -1L;
+   private boolean eL;
+   private long eV;
+   private aT<T> hl;
+   private aT<T> hm;
+   private int eX;
+   private int fn;
+   private int fx = 0;
+   private int fb;
+   private long hn;
+   private long hs;
+   private long ht;
+   private long hu;
+   private long hv;
 
-    private void a(aT<T> aT2, long l2, long l3, long l4) {
-        this.hn = l2;
-        this.hu = l3;
-        this.hv = l4;
-        this.eV = -1L;
-        this.hl = null;
-        this.eX = 0;
-        this.fx = 0;
-        this.hm = aT2;
-        this.eL = aT2.bE();
-        this.fn = aT2.bG();
-        this.eX = aT2.bJ();
-        if (!this.eL) {
-            this.fb = aT.bf(6) + 6 * aT2.bM();
-        }
-    }
+   private void a(aT<T> var1, long var2, long var4, long var6) {
+      this.hn = var2;
+      this.hu = var4;
+      this.hv = var6;
+      this.eV = -1L;
+      this.hl = null;
+      this.eX = 0;
+      this.fx = 0;
+      this.hm = var1;
+      this.eL = var1.bE();
+      this.fn = var1.bG();
+      this.eX = var1.bJ();
+      if (!this.eL) {
+         this.fb = aT.bf(6) + 6 * var1.bM();
+      }
+   }
 
-    boolean a(g<T> g2) {
-        this.c(g2);
-        return this.eV != Long.MAX_VALUE;
-    }
+   boolean a(g<T> var1) {
+      this.c(var1);
+      return this.eV != Long.MAX_VALUE;
+   }
 
-    long cK() {
-        return this.eV;
-    }
+   long cK() {
+      return this.eV;
+   }
 
-    boolean cG() {
-        return this.hl != null;
-    }
+   boolean cG() {
+      return this.hl != null;
+   }
 
-    private boolean a(int n2, long l2, g<T> g2) {
-        Object object = this.hm.bk(n2);
-        if (object == null) {
-            return false;
-        }
-        this.hn = this.hm.b(n2, l2, this.hn);
-        if (object instanceof aT) {
-            aT aT2 = (aT)object;
-            long l3 = -1L << (aT2.bM() + 1) * 6;
-            if (this.hn < (this.hu & l3) || (this.hn & l3) > this.hv) {
-                return false;
+   private boolean a(int var1, long var2, g<T> var4) {
+      Object var5 = this.hm.bk(var1);
+      if (var5 == null) {
+         return false;
+      } else {
+         this.hn = this.hm.b(var1, var2, this.hn);
+         if (var5 instanceof aT) {
+            aT var6 = (aT)var5;
+            long var7 = -1L << (var6.bM() + 1) * 6;
+            if (this.hn < (this.hu & var7) || (this.hn & var7) > this.hv) {
+               return false;
             }
-            this.hl = aT2;
-        } else {
+
+            this.hl = var6;
+         } else {
             if (this.hn < this.hu || this.hn > this.hv) {
-                return false;
+               return false;
             }
+
             this.hl = null;
-            this.hm.g(n2, g2.af());
-            g2.c(object == aO.gG ? null : object);
-        }
-        g2.e(this.hn);
-        return true;
-    }
+            this.hm.g(var1, var4.af());
+            var4.c(var5 == aO.gG ? null : var5);
+         }
 
-    private void c(g<T> g2) {
-        if (this.eL) {
-            this.d(g2);
-        } else {
-            this.e(g2);
-        }
-    }
+         var4.e(this.hn);
+         return true;
+      }
+   }
 
-    private void d(g<T> g2) {
-        long l2;
-        long l3 = l2 = this.eV == -1L ? this.hs : this.eV + 1L;
-        while (l2 <= this.ht) {
-            if (this.a((int)l2, l2, g2)) {
-                this.eV = l2;
-                return;
-            }
-            ++l2;
-        }
-        this.eV = Long.MAX_VALUE;
-    }
+   private void c(g<T> var1) {
+      if (this.eL) {
+         this.d(var1);
+      } else {
+         this.e(var1);
+      }
+   }
 
-    private void e(g<T> g2) {
-        while (++this.fx <= this.fn) {
-            long l2 = aN.g(this.hm.eK, this.eX, aT.bf(6));
-            this.eX += this.fb;
-            if (l2 > this.ht) break;
-            if (!this.a(this.fx - 1, l2, g2)) continue;
-            this.eV = l2;
+   private void d(g<T> var1) {
+      for (long var2 = this.eV == -1L ? this.hs : this.eV + 1L; var2 <= this.ht; var2++) {
+         if (this.a((int)var2, var2, var1)) {
+            this.eV = var2;
             return;
-        }
-        this.eV = Long.MAX_VALUE;
-    }
+         }
+      }
 
-    public aT<T> cH() {
-        return this.hl;
-    }
+      this.eV = Long.MAX_VALUE;
+   }
 
-    public aT<T> cI() {
-        return this.hm;
-    }
+   private void e(g<T> var1) {
+      while (++this.fx <= this.fn) {
+         long var2 = aN.g(this.hm.eK, this.eX, aT.bf(6));
+         this.eX = this.eX + this.fb;
+         if (var2 <= this.ht) {
+            if (!this.a(this.fx - 1, var2, var1)) {
+               continue;
+            }
 
-    boolean a(long l2, long l3, long l4, boolean bl2) {
-        int n2 = this.hm.bM();
-        if (bl2) {
+            this.eV = var2;
+            return;
+         }
+         break;
+      }
+
+      this.eV = Long.MAX_VALUE;
+   }
+
+   public aT<T> cH() {
+      return this.hl;
+   }
+
+   public aT<T> cI() {
+      return this.hm;
+   }
+
+   boolean a(long var1, long var3, long var5, boolean var7) {
+      int var8 = this.hm.bM();
+      if (var7) {
+         this.hs = 0L;
+         this.ht = 63L;
+      } else {
+         if ((var1 ^ var5) >> var8 == 0L) {
+            this.hs = aT.e(var1, var8);
+         } else {
             this.hs = 0L;
+         }
+
+         if ((var3 ^ var5) >> var8 == 0L) {
+            this.ht = aT.e(var3, var8);
+         } else {
             this.ht = 63L;
-        } else {
-            this.hs = (l2 ^ l4) >> n2 == 0L ? aT.e(l2, n2) : 0L;
-            this.ht = (l3 ^ l4) >> n2 == 0L ? aT.e(l3, n2) : 63L;
-        }
-        if (this.hs > this.ht) {
-            throw new IllegalStateException("localMin=" + this.hs + " / " + this.ht);
-        }
-        return true;
-    }
+         }
+      }
 
-    void a(long l2, long l3, long l4, aT<T> aT2, boolean bl2) {
-        this.hm = aT2;
-        this.a(l2, l3, l4, bl2);
-        this.a(aT2, l4, l2, l3);
-    }
+      if (this.hs > this.ht) {
+         throw new IllegalStateException("localMin=" + this.hs + " / " + this.ht);
+      } else {
+         return true;
+      }
+   }
 
-    public long cJ() {
-        return this.hn;
-    }
+   void a(long var1, long var3, long var5, aT<T> var7, boolean var8) {
+      this.hm = var7;
+      this.a(var1, var3, var5, var8);
+      this.a(var7, var5, var1, var3);
+   }
+
+   public long cJ() {
+      return this.hn;
+   }
 }
-

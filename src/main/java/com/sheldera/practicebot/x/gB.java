@@ -1,16 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.google.common.primitives.Ints
- *  org.bukkit.command.CommandSender
- *  org.bukkit.conversations.Conversable
- *  org.bukkit.conversations.Conversation
- *  org.bukkit.conversations.ConversationContext
- *  org.bukkit.conversations.ConversationFactory
- *  org.bukkit.conversations.NumericPrompt
- *  org.bukkit.conversations.Prompt
- */
 package com.sheldera.practicebot.x;
 
 import com.google.common.primitives.Ints;
@@ -24,8 +11,6 @@ import com.sheldera.nexusnpc.api.command.exception.WrappedCommandException;
 import com.sheldera.nexusnpc.api.npc.NPC;
 import com.sheldera.nexusnpc.api.npc.NPCRegistry;
 import com.sheldera.nexusnpc.api.util.Messaging;
-import com.sheldera.practicebot.x.gC;
-import com.sheldera.practicebot.x.nL;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -37,115 +22,104 @@ import org.bukkit.conversations.ConversationFactory;
 import org.bukkit.conversations.NumericPrompt;
 import org.bukkit.conversations.Prompt;
 
-public class gB
-extends NumericPrompt {
-    private final gC aUz;
-    private final List<NPC> aUA;
-    private static final /* synthetic */ String aUB;
-    private static final /* synthetic */ String aUC;
-    private static final /* synthetic */ String aUD;
-    private static final /* synthetic */ String aUE;
-    private static final /* synthetic */ String aUF;
-    private static final /* synthetic */ String aUG;
-    private static final /* synthetic */ String aUH;
+public class gB extends NumericPrompt {
+   private final gC aUz;
+   private final List<NPC> aUA;
 
-    public gB(gC gC2, List<NPC> list) {
-        this.aUz = gC2;
-        this.aUA = list;
-    }
+   public gB(gC var1, List<NPC> var2) {
+      this.aUz = var1;
+      this.aUA = var2;
+   }
 
-    protected Prompt acceptValidatedInput(ConversationContext conversationContext, Number number) {
-        NPC nPC2;
-        boolean bl2 = false;
-        for (NPC nPC2 : this.aUA) {
-            if (number.intValue() != nPC2.mY()) continue;
-            bl2 = true;
+   @Override
+   protected Prompt acceptValidatedInput(ConversationContext var1, Number var2) {
+      boolean var3 = false;
+
+      for (NPC var5 : this.aUA) {
+         if (var2.intValue() == var5.mY()) {
+            var3 = true;
             break;
-        }
-        CommandSender commandSender = (CommandSender)conversationContext.getForWhom();
-        if (!bl2) {
-            Messaging.a(commandSender, aUB, number);
-            return this;
-        }
-        nPC2 = NexusCoreAPI.il().N(number.intValue());
-        try {
-            this.aUz.run(nPC2);
-        }
-        catch (ServerCommandException serverCommandException) {
-            Messaging.b(commandSender, aUC, new Object[0]);
-        }
-        catch (CommandUsageException commandUsageException) {
-            Messaging.c(commandSender, commandUsageException.getMessage());
-            Messaging.c(commandSender, commandUsageException.kT());
-        }
-        catch (UnhandledCommandException unhandledCommandException) {
-            unhandledCommandException.printStackTrace();
-        }
-        catch (WrappedCommandException wrappedCommandException) {
-            wrappedCommandException.getCause().printStackTrace();
-        }
-        catch (CommandException commandException) {
-            Messaging.c(commandSender, Messaging.ab(commandException.getMessage()));
-        }
-        catch (NumberFormatException numberFormatException) {
-            Messaging.a(commandSender, aUD, new Object[0]);
-        }
-        return null;
-    }
+         }
+      }
 
-    public String getPromptText(ConversationContext conversationContext) {
-        String string = Messaging.c(aUE, new Object[0]);
-        for (NPC nPC : this.aUA) {
-            string = string + aUF + nPC.mY();
-        }
-        Messaging.a((CommandSender)conversationContext.getForWhom(), string);
-        return "";
-    }
+      CommandSender var13 = (CommandSender)var1.getForWhom();
+      if (!var3) {
+         Messaging.a(var13, aUB, var2);
+         return this;
+      } else {
+         NPC var14 = NexusCoreAPI.il().N(var2.intValue());
 
-    public static void a(gC gC2, Conversable conversable, List<NPC> list) {
-        Conversation conversation = new ConversationFactory(NexusCoreAPI.im()).withLocalEcho(false).withEscapeSequence(aUG).withModality(false).withFirstPrompt((Prompt)new gB(gC2, list)).buildConversation(conversable);
-        conversation.begin();
-    }
+         try {
+            this.aUz.run(var14);
+         } catch (ServerCommandException var7) {
+            Messaging.b(var13, aUC);
+         } catch (CommandUsageException var8) {
+            Messaging.c(var13, var8.getMessage());
+            Messaging.c(var13, var8.kT());
+         } catch (UnhandledCommandException var9) {
+            var9.printStackTrace();
+         } catch (WrappedCommandException var10) {
+            var10.getCause().printStackTrace();
+         } catch (CommandException var11) {
+            Messaging.c(var13, Messaging.ab(var11.getMessage()));
+         } catch (NumberFormatException var12) {
+            Messaging.a(var13, aUD);
+         }
 
-    public static void a(gC gC2, NPCRegistry nPCRegistry, CommandSender commandSender, CommandContext commandContext, String string) {
-        try {
-            UUID uUID = UUID.fromString(string);
-            gC2.run(nPCRegistry.o(uUID));
-            return;
-        }
-        catch (IllegalArgumentException illegalArgumentException) {
-            Integer n2 = Ints.tryParse((String)string);
-            if (n2 != null) {
-                gC2.run(nPCRegistry.N(n2));
-                return;
-            }
-            String string2 = commandContext.getString(1);
-            ArrayList<NPC> arrayList = new ArrayList<NPC>();
-            double d2 = -1.0;
-            if (commandContext.bz(aUH)) {
-                d2 = Math.abs(commandContext.bw(aUH));
-            }
-            for (NPC nPC : nPCRegistry) {
-                if (!nPC.jx().equalsIgnoreCase(string2) || d2 > 0.0 && nPC.nv() && commandContext.kC().distance(nPC.jw().getLocation()) > d2) continue;
-                arrayList.add(nPC);
-            }
-            if (arrayList.size() == 1) {
-                gC2.run((NPC)arrayList.get(0));
-            } else if (arrayList.size() > 1) {
-                gB.a(gC2, (Conversable)commandSender, arrayList);
-            }
-            return;
-        }
-    }
+         return null;
+      }
+   }
 
-    static {
-        aUB = nL.h("whtIqZlQFqjtG2ZkTxgYq5JFGdo3oR/v6KbBgUlahHlRgcYBApD4/poBcO7shps=", -781446387);
-        aUC = nL.h("Jat4pyZ8IswUxWn8ojioKNMsgrYxcEa6JYIm1hgJ+xUksQyGBrglLXXNuPjg", 1268638523);
-        aUD = nL.h("4iso8LOP1QnZ/2t3+bKoSBeeFJQR8x86v9AE/1lipQY=", 572695265);
-        aUE = nL.h("I9zcXHVyXbSG/jkO4/GtLMNdaYrl7/ViXNMji1/Wniaelrrdyrvt", -1491258746);
-        aUF = nL.h("SbqY66dIGEbNgQ==", 4854517);
-        aUG = nL.h("EAuRfg==", -1841774764);
-        aUH = nL.h("JGfh9sA=", 727144071);
-    }
+   @Override
+   public String getPromptText(ConversationContext var1) {
+      String var2 = Messaging.c(aUE);
+
+      for (NPC var4 : this.aUA) {
+         var2 = var2 + aUF + var4.mY();
+      }
+
+      Messaging.a((CommandSender)var1.getForWhom(), var2);
+      return "";
+   }
+
+   public static void a(gC var0, Conversable var1, List<NPC> var2) {
+      Conversation var3 = new ConversationFactory(NexusCoreAPI.im())
+         .withLocalEcho(false)
+         .withEscapeSequence(aUG)
+         .withModality(false)
+         .withFirstPrompt(new gB(var0, var2))
+         .buildConversation(var1);
+      var3.begin();
+   }
+
+   public static void a(gC var0, NPCRegistry var1, CommandSender var2, CommandContext var3, String var4) {
+      try {
+         UUID var13 = UUID.fromString(var4);
+         var0.run(var1.o(var13));
+      } catch (IllegalArgumentException var12) {
+         Integer var5 = Ints.tryParse(var4);
+         if (var5 != null) {
+            var0.run(var1.N(var5));
+         } else {
+            String var6 = var3.getString(1);
+            ArrayList var7 = new ArrayList();
+            double var8 = -1.0;
+            if (var3.bz(aUH)) {
+               var8 = Math.abs(var3.bw(aUH));
+            }
+
+            for (NPC var11 : var1) {
+               if (var11.jx().equalsIgnoreCase(var6) && (!(var8 > 0.0) || !var11.nv() || !(var3.kC().distance(var11.jw().getLocation()) > var8))) {
+                  var7.add(var11);
+               }
+            }
+
+            if (var7.size() == 1) {
+               var0.run((NPC)var7.get(0));
+            } else if (var7.size() > 1) {
+               a(var0, (Conversable)var2, var7);
+            }
+         }
+      }
+   }
 }
-

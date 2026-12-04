@@ -1,70 +1,57 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
 
-import com.sheldera.practicebot.x.dc;
-import com.sheldera.practicebot.x.t;
-import com.sheldera.practicebot.x.y;
 import java.util.ArrayList;
 
-class dg<T>
-extends dc<T, t<T>> {
-    private final ArrayList<t<T>> lT = new ArrayList();
-    private t<T> gq;
-    private final y lU;
+class dg<T> extends dc<T, t<T>> {
+   private final ArrayList<t<T>> lT = new ArrayList<>();
+   private t<T> gq;
+   private final y lU;
 
-    public dg(int n2, y y2) {
-        this.gq = new t<Object>(new long[n2], null);
-        this.lU = y2;
-    }
+   public dg(int var1, y var2) {
+      this.gq = new t<>(new long[var1], null);
+      this.lU = var2;
+   }
 
-    @Override
-    public int size() {
-        return this.lT.size();
-    }
+   @Override
+   public int size() {
+      return this.lT.size();
+   }
 
-    @Override
-    public void clear() {
-        this.lT.clear();
-    }
+   @Override
+   public void clear() {
+      this.lT.clear();
+   }
 
-    public t<T> bc(int n2) {
-        return this.lT.get(n2);
-    }
+   public t<T> bc(int var1) {
+      return this.lT.get(var1);
+   }
 
-    @Override
-    t<T> ct() {
-        t<T> t2 = this.gq;
-        this.gq = null;
-        return t2;
-    }
+   @Override
+   t<T> ct() {
+      t var1 = this.gq;
+      this.gq = null;
+      return var1;
+   }
 
-    @Override
-    void v(t<T> t2) {
-        if (this.gq == null) {
-            this.gq = t2;
-        }
-    }
+   @Override
+   void v(t<T> var1) {
+      if (this.gq == null) {
+         this.gq = var1;
+      }
+   }
 
-    @Override
-    void w(t<T> t2) {
-        if (this.lU == null || this.lU.j(t2.ae())) {
-            this.lT.add(t2);
-            this.gq = new t<Object>(new long[t2.ae().length], null);
-        } else {
-            this.gq = t2;
-        }
-    }
+   @Override
+   void w(t<T> var1) {
+      if (this.lU != null && !this.lU.j(var1.ae())) {
+         this.gq = var1;
+      } else {
+         this.lT.add(var1);
+         this.gq = new t<>(new long[var1.ae().length], null);
+      }
+   }
 
-    @Override
-    boolean m(long[] lArray, int n2) {
-        return this.lU == null || this.lU.a(n2, lArray);
-    }
-
-    @Override
-    public /* synthetic */ Object get(int n2) {
-        return this.bc(n2);
-    }
+   @Override
+   boolean m(long[] var1, int var2) {
+      return this.lU == null || this.lU.a(var2, var1);
+   }
 }
-

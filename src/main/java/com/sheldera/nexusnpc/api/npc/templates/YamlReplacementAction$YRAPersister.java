@@ -1,36 +1,18 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.nexusnpc.api.npc.templates;
 
-import com.sheldera.nexusnpc.api.npc.templates.YamlReplacementAction;
 import com.sheldera.nexusnpc.api.persistence.Persister;
 import com.sheldera.nexusnpc.api.util.DataKey;
-import com.sheldera.practicebot.x.nL;
 
-class YamlReplacementAction$YRAPersister
-implements Persister<YamlReplacementAction> {
-    private static final /* synthetic */ String aGO;
-    private static final /* synthetic */ String aGP;
+class YamlReplacementAction$YRAPersister implements Persister<YamlReplacementAction> {
+   public YamlReplacementAction$YRAPersister() {
+   }
 
-    public YamlReplacementAction e(DataKey dataKey) {
-        return new YamlReplacementAction(dataKey.getBoolean(aGO), dataKey.z1(aGP).on());
-    }
+   public YamlReplacementAction e(DataKey var1) {
+      return new YamlReplacementAction(var1.getBoolean(aGO), var1.z1(aGP).on());
+   }
 
-    @Override
-    public void a(YamlReplacementAction yamlReplacementAction, DataKey dataKey) {
-        dataKey.setBoolean(aGO, yamlReplacementAction.aGK);
-        dataKey.g(aGP, yamlReplacementAction.aGL);
-    }
-
-    @Override
-    public /* synthetic */ Object f(DataKey dataKey) {
-        return this.e(dataKey);
-    }
-
-    static {
-        aGO = nL.h("l3n+JuF+TP4=", 1256662388);
-        aGP = nL.h("aQ+Em4pTxgOPcS71", -1973765180);
-    }
+   public void a(YamlReplacementAction var1, DataKey var2) {
+      var2.setBoolean(aGO, var1.aGK);
+      var2.g(aGP, var1.aGL);
+   }
 }
-

@@ -1,16 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.command.CommandSender
- *  org.bukkit.conversations.Conversable
- *  org.bukkit.conversations.Conversation
- *  org.bukkit.conversations.ConversationFactory
- *  org.bukkit.conversations.Prompt
- *  org.bukkit.entity.Entity
- *  org.bukkit.entity.Player
- *  org.bukkit.event.Listener
- */
 package com.sheldera.nexusnpc.core.trait.text;
 
 import com.sheldera.nexusnpc.api.NexusCoreAPI;
@@ -30,7 +17,6 @@ import com.sheldera.practicebot.x.gw;
 import com.sheldera.practicebot.x.jX;
 import com.sheldera.practicebot.x.jY;
 import com.sheldera.practicebot.x.lp;
-import com.sheldera.practicebot.x.nL;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -40,271 +26,250 @@ import java.util.Random;
 import java.util.UUID;
 import java.util.regex.Pattern;
 import org.bukkit.command.CommandSender;
-import org.bukkit.conversations.Conversable;
 import org.bukkit.conversations.Conversation;
 import org.bukkit.conversations.ConversationFactory;
-import org.bukkit.conversations.Prompt;
-import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Listener;
 
-@TraitName(value="text")
-public class Text
-extends Trait
-implements Runnable,
-Listener {
-    private final Map<UUID, Long> cooldowns = new HashMap<UUID, Long>();
-    private int currentIndex;
-    @Persist
-    private int delay = -1;
-    @Persist(value="talkitem")
-    private String itemInHandPattern = $e$1;
-    @Persist(value="random-talker")
-    private boolean randomTalker = gw.DEFAULT_RANDOM_TALKER.asBoolean();
-    private double range = gw.DEFAULT_TALK_CLOSE_RANGE.asDouble();
-    @Persist(value="realistic-looking")
-    private boolean realisticLooker = gw.DEFAULT_REALISTIC_LOOKING.asBoolean();
-    @Persist(value="send-text-to-chat")
-    private boolean sendTextToChat = true;
-    @Persist(value="speech-bubble-duration")
-    private int speechBubbleDuration = gw.DEFAULT_TEXT_SPEECH_BUBBLE_DURATION.asTicks();
-    @Persist(value="speech-bubbles")
-    private boolean speechBubbles;
-    @Persist(value="talk-close")
-    private boolean talkClose = gw.DEFAULT_TALK_CLOSE.asBoolean();
-    @Persist
-    private final List<String> text = new ArrayList<String>();
-    private static final Pattern NEWLINE_PATTERN;
-    private static final Random RANDOM;
-    private static final /* synthetic */ String $e$0;
-    private static final /* synthetic */ String $e$1;
-    private static final /* synthetic */ String $e$2;
-    private static final /* synthetic */ String $e$3;
-    private static final /* synthetic */ String $e$4;
-    private static final /* synthetic */ String $e$5;
-    private static final /* synthetic */ String $e$6;
-    private static final /* synthetic */ String $e$7;
-    private static final /* synthetic */ String $e$8;
-    private static final /* synthetic */ String $e$9;
-    private static final /* synthetic */ String $e$a;
-    private static final /* synthetic */ String $e$b;
-    private static final /* synthetic */ String $e$c;
+@TraitName("text")
+public class Text extends Trait implements Runnable, Listener {
+   private final Map<UUID, Long> cooldowns = new HashMap<>();
+   private int currentIndex;
+   @Persist
+   private int delay = -1;
+   @Persist("talkitem")
+   private String itemInHandPattern;
+   @Persist("random-talker")
+   private boolean randomTalker;
+   private double range;
+   @Persist("realistic-looking")
+   private boolean realisticLooker;
+   @Persist("send-text-to-chat")
+   private boolean sendTextToChat;
+   @Persist("speech-bubble-duration")
+   private int speechBubbleDuration;
+   @Persist("speech-bubbles")
+   private boolean speechBubbles;
+   @Persist("talk-close")
+   private boolean talkClose;
+   @Persist
+   private final List<String> text;
+   private static final Pattern NEWLINE_PATTERN = Pattern.compile(Text.$e$c);
+   private static final Random RANDOM = lp.sW();
 
-    public Text() {
-        super($e$0);
-    }
+   public Text() {
+      super($e$0);
+      this.itemInHandPattern = $e$1;
+      this.randomTalker = gw.DEFAULT_RANDOM_TALKER.asBoolean();
+      this.range = gw.DEFAULT_TALK_CLOSE_RANGE.asDouble();
+      this.realisticLooker = gw.DEFAULT_REALISTIC_LOOKING.asBoolean();
+      this.sendTextToChat = true;
+      this.speechBubbleDuration = gw.DEFAULT_TEXT_SPEECH_BUBBLE_DURATION.asTicks();
+      this.talkClose = gw.DEFAULT_TALK_CLOSE.asBoolean();
+      this.text = new ArrayList<>();
+   }
 
-    public void add(String string) {
-        this.text.add(string);
-    }
+   public void add(String var1) {
+      this.text.add(var1);
+   }
 
-    public void edit(int n2, String string) {
-        this.text.set(n2, string);
-    }
+   public void edit(int var1, String var2) {
+      this.text.set(var1, var2);
+   }
 
-    public gR getEditor(Player player) {
-        Conversation conversation = new ConversationFactory(NexusCoreAPI.im()).withLocalEcho(false).withEscapeSequence($e$2).withEscapeSequence($e$3).withModality(false).withFirstPrompt((Prompt)new jY(this)).buildConversation((Conversable)player);
-        return new jX(this, player, conversation);
-    }
+   public gR getEditor(Player var1) {
+      Conversation var2 = new ConversationFactory(NexusCoreAPI.im())
+         .withLocalEcho(false)
+         .withEscapeSequence($e$2)
+         .withEscapeSequence($e$3)
+         .withModality(false)
+         .withFirstPrompt(new jY(this))
+         .buildConversation(var1);
+      return new jX(this, var1, var2);
+   }
 
-    String getPageText(int n2) {
-        Paginator paginator = new Paginator().S($e$4);
-        for (int i2 = 0; i2 < this.text.size(); ++i2) {
-            paginator.addLine($e$5 + i2 + $e$6 + this.text.get(i2));
-        }
-        return paginator.getPageText(n2);
-    }
+   String getPageText(int var1) {
+      Paginator var2 = new Paginator().S($e$4);
 
-    public List<String> getTexts() {
-        return this.text;
-    }
+      for (int var3 = 0; var3 < this.text.size(); var3++) {
+         var2.addLine($e$5 + var3 + $e$6 + this.text.get(var3));
+      }
 
-    public boolean hasIndex(int n2) {
-        return n2 >= 0 && this.text.size() > n2;
-    }
+      return var2.getPageText(var1);
+   }
 
-    public boolean hasPage(int n2) {
-        return new Paginator(this.text.size()).hasPage(n2);
-    }
+   public List<String> getTexts() {
+      return this.text;
+   }
 
-    public boolean isRandomTalker() {
-        return this.randomTalker;
-    }
+   public boolean hasIndex(int var1) {
+      return var1 >= 0 && this.text.size() > var1;
+   }
 
-    @Override
-    public void load(DataKey dataKey) {
-        this.range = dataKey.getDouble($e$7, gw.DEFAULT_TALK_CLOSE_RANGE.asDouble());
-    }
+   public boolean hasPage(int var1) {
+      return new Paginator(this.text.size()).hasPage(var1);
+   }
 
-    @TraitEventHandler
-    private void onRightClick(NPCRightClickEvent nPCRightClickEvent) {
-        String string;
-        if (this.text.size() == 0) {
-            return;
-        }
-        String string2 = string = $e$1.equals(this.itemInHandPattern) ? gw.TALK_ITEM.asString() : this.itemInHandPattern;
-        if (lp.e(nPCRightClickEvent.kY(), string) && !this.shouldTalkClose()) {
-            this.talk(nPCRightClickEvent.kY());
-            nPCRightClickEvent.y(true);
-        }
-    }
+   public boolean isRandomTalker() {
+      return this.randomTalker;
+   }
 
-    @Override
-    public void onSpawn() {
-        if (this.text.isEmpty()) {
-            this.text.addAll(gw.DEFAULT_TEXT.asList());
-        }
-    }
+   @Override
+   public void load(DataKey var1) {
+      this.range = var1.getDouble($e$7, gw.DEFAULT_TALK_CLOSE_RANGE.asDouble());
+   }
 
-    public void remove(int n2) {
-        this.text.remove(n2);
-    }
+   @TraitEventHandler
+   private void onRightClick(NPCRightClickEvent var1) {
+      if (this.text.size() != 0) {
+         String var2 = $e$1.equals(this.itemInHandPattern) ? gw.TALK_ITEM.asString() : this.itemInHandPattern;
+         if (lp.e(var1.kY(), var2) && !this.shouldTalkClose()) {
+            this.talk(var1.kY());
+            var1.y(true);
+         }
+      }
+   }
 
-    @Override
-    public void run() {
-        if (!this.npc.nv() || !this.talkClose || this.text.size() == 0) {
-            return;
-        }
-        for (Player player : NexusCoreAPI.ii().a(this.npc.jw(), this.range)) {
-            this.talk(player);
-        }
-    }
+   @Override
+   public void onSpawn() {
+      if (this.text.isEmpty()) {
+         this.text.addAll(gw.DEFAULT_TEXT.asList());
+      }
+   }
 
-    @Override
-    public void save(DataKey dataKey) {
-        dataKey.B($e$7);
-        if (this.range != gw.DEFAULT_TALK_CLOSE_RANGE.asDouble()) {
-            dataKey.setDouble($e$7, this.range);
-        }
-    }
+   public void remove(int var1) {
+      this.text.remove(var1);
+   }
 
-    public boolean sendPage(CommandSender commandSender, int n2) {
-        Paginator paginator = new Paginator().S($e$4).R($e$8);
-        for (int i2 = 0; i2 < this.text.size(); ++i2) {
-            paginator.addLine(this.text.get(i2) + $e$9 + i2 + $e$a + i2 + $e$b);
-        }
-        return paginator.sendPage(commandSender, n2);
-    }
+   @Override
+   public void run() {
+      if (this.npc.nv() && this.talkClose && this.text.size() != 0) {
+         for (Player var2 : NexusCoreAPI.ii().a(this.npc.jw(), this.range)) {
+            this.talk(var2);
+         }
+      }
+   }
 
-    private boolean sendText(Player player) {
-        Object object;
-        if (this.text.size() == 0) {
-            return false;
-        }
-        int n2 = 0;
-        if (this.randomTalker) {
-            n2 = RANDOM.nextInt(this.text.size());
-        } else {
+   @Override
+   public void save(DataKey var1) {
+      var1.B($e$7);
+      if (this.range != gw.DEFAULT_TALK_CLOSE_RANGE.asDouble()) {
+         var1.setDouble($e$7, this.range);
+      }
+   }
+
+   public boolean sendPage(CommandSender var1, int var2) {
+      Paginator var3 = new Paginator().S($e$4).R($e$8);
+
+      for (int var4 = 0; var4 < this.text.size(); var4++) {
+         var3.addLine(this.text.get(var4) + $e$9 + var4 + $e$a + var4 + $e$b);
+      }
+
+      return var3.sendPage(var1, var2);
+   }
+
+   private boolean sendText(Player var1) {
+      if (this.text.size() == 0) {
+         return false;
+      } else {
+         int var2 = 0;
+         if (this.randomTalker) {
+            var2 = RANDOM.nextInt(this.text.size());
+         } else {
             if (this.currentIndex > this.text.size() - 1) {
-                this.currentIndex = 0;
+               this.currentIndex = 0;
             }
-            n2 = this.currentIndex++;
-        }
-        if (this.speechBubbles) {
-            object = this.npc.l(HologramTrait.class);
-            String string = Placeholders.a(this.text.get(n2), (CommandSender)player, this.npc);
-            for (String string2 : NEWLINE_PATTERN.split(string)) {
-                ((HologramTrait)object).addTemporaryLine(string2, this.speechBubbleDuration);
+
+            var2 = this.currentIndex++;
+         }
+
+         if (this.speechBubbles) {
+            HologramTrait var3 = this.npc.l(HologramTrait.class);
+            String var4 = Placeholders.a(this.text.get(var2), var1, this.npc);
+
+            for (String var8 : NEWLINE_PATTERN.split(var4)) {
+               var3.addTemporaryLine(var8, this.speechBubbleDuration);
             }
-        }
-        if (this.sendTextToChat) {
-            object = new SpeechContext(this.text.get(n2), (Entity)player);
-            ((SpeechContext)object).c(this.npc.jw());
-            this.npc.a((SpeechContext)object);
-        }
-        return true;
-    }
+         }
 
-    public boolean sendTextToChat() {
-        return this.sendTextToChat;
-    }
+         if (this.sendTextToChat) {
+            SpeechContext var10 = new SpeechContext(this.text.get(var2), var1);
+            var10.c(this.npc.jw());
+            this.npc.a(var10);
+         }
 
-    public void setDelay(int n2) {
-        this.delay = n2;
-    }
+         return true;
+      }
+   }
 
-    public void setItemInHandPattern(String string) {
-        this.itemInHandPattern = string;
-    }
+   public boolean sendTextToChat() {
+      return this.sendTextToChat;
+   }
 
-    public void setRange(double d2) {
-        this.range = d2;
-    }
+   public void setDelay(int var1) {
+      this.delay = var1;
+   }
 
-    public void setSpeechBubbleDuration(Duration duration) {
-        this.speechBubbleDuration = SpigotUtil.toTicks(duration);
-    }
+   public void setItemInHandPattern(String var1) {
+      this.itemInHandPattern = var1;
+   }
 
-    public boolean shouldTalkClose() {
-        return this.talkClose;
-    }
+   public void setRange(double var1) {
+      this.range = var1;
+   }
 
-    private void talk(Player player) {
-        int n2;
-        Long l2 = this.cooldowns.get(player.getUniqueId());
-        if (l2 != null) {
-            if (System.currentTimeMillis() < l2) {
-                return;
-            }
-            this.cooldowns.remove(player.getUniqueId());
-        }
-        this.sendText(player);
-        int n3 = n2 = this.delay == -1 ? gw.DEFAULT_TEXT_DELAY_MIN.asTicks() + lp.sW().nextInt(gw.DEFAULT_TEXT_DELAY_MAX.asTicks() - gw.DEFAULT_TEXT_DELAY_MIN.asTicks()) : this.delay;
-        if (n2 <= 0) {
+   public void setSpeechBubbleDuration(Duration var1) {
+      this.speechBubbleDuration = SpigotUtil.toTicks(var1);
+   }
+
+   public boolean shouldTalkClose() {
+      return this.talkClose;
+   }
+
+   private void talk(Player var1) {
+      Long var2 = this.cooldowns.get(var1.getUniqueId());
+      if (var2 != null) {
+         if (System.currentTimeMillis() < var2) {
             return;
-        }
-        this.cooldowns.put(player.getUniqueId(), System.currentTimeMillis() + (long)(n2 * 50));
-    }
+         }
 
-    public boolean toggleRandomTalker() {
-        this.randomTalker = !this.randomTalker;
-        return this.randomTalker;
-    }
+         this.cooldowns.remove(var1.getUniqueId());
+      }
 
-    public boolean toggleRealisticLooking() {
-        this.realisticLooker = !this.realisticLooker;
-        return this.realisticLooker;
-    }
+      this.sendText(var1);
+      int var3 = this.delay == -1
+         ? gw.DEFAULT_TEXT_DELAY_MIN.asTicks() + lp.sW().nextInt(gw.DEFAULT_TEXT_DELAY_MAX.asTicks() - gw.DEFAULT_TEXT_DELAY_MIN.asTicks())
+         : this.delay;
+      if (var3 > 0) {
+         this.cooldowns.put(var1.getUniqueId(), System.currentTimeMillis() + var3 * 50);
+      }
+   }
 
-    public boolean toggleSendTextToChat() {
-        this.sendTextToChat = !this.sendTextToChat;
-        return this.sendTextToChat;
-    }
+   public boolean toggleRandomTalker() {
+      return this.randomTalker = !this.randomTalker;
+   }
 
-    public boolean toggleSpeechBubbles() {
-        this.speechBubbles = !this.speechBubbles;
-        return this.speechBubbles;
-    }
+   public boolean toggleRealisticLooking() {
+      return this.realisticLooker = !this.realisticLooker;
+   }
 
-    public boolean toggleTalkClose() {
-        this.talkClose = !this.talkClose;
-        return this.talkClose;
-    }
+   public boolean toggleSendTextToChat() {
+      return this.sendTextToChat = !this.sendTextToChat;
+   }
 
-    public boolean useRealisticLooking() {
-        return this.realisticLooker;
-    }
+   public boolean toggleSpeechBubbles() {
+      return this.speechBubbles = !this.speechBubbles;
+   }
 
-    public boolean useSpeechBubbles() {
-        return this.speechBubbles;
-    }
+   public boolean toggleTalkClose() {
+      return this.talkClose = !this.talkClose;
+   }
 
-    static {
-        $e$0 = nL.h("xQCzLg==", 1714999796);
-        $e$1 = nL.h("+va/p7oB7g==", -1803759080);
-        $e$2 = nL.h("TXLgNSTJWp/7", 1524085667);
-        $e$3 = nL.h("wMJW1g==", -1328399618);
-        $e$4 = nL.h("PmC8AIzOzNdY75dkQQ==", 356541874);
-        $e$5 = nL.h("ytRz2FdiVg==", -833632092);
-        $e$6 = nL.h("pqgdnZm9pzn+QfC4hjoQgUo=", -2046649014);
-        $e$7 = nL.h("3OUGxeg=", -1409934468);
-        $e$8 = nL.h("EKZtcrlcbK1XNvfHOSr5kzeL4q0=", -136829434);
-        $e$9 = nL.h("b+7U3Kz3riNmG3XFigCoO8B/V7XRaHRus+ICnqNRL1tIQshqCQ==", -678427977);
-        $e$a = nL.h("8TpvNqKVLeK9ykabnMPrAzEvp6PHYxzwrXSe4VipgJZQdswldxdp4x0RHFTcTV9L9Sgex6LgLrlBBF6gXobETv2ZOTn99IgRrH3WA8Czw1+T7CcT1qVzbzfXm3dJV3A=", 685926369);
-        $e$b = nL.h("xRcpeRzXw48QjNXxQEroMfFkycuSsrdP", -433001482);
-        $e$c = nL.h("yPadIhG8nA==", -2080076750);
-        NEWLINE_PATTERN = Pattern.compile($e$c);
-        RANDOM = lp.sW();
-    }
+   public boolean useRealisticLooking() {
+      return this.realisticLooker;
+   }
+
+   public boolean useSpeechBubbles() {
+      return this.speechBubbles;
+   }
 }
-

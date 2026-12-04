@@ -1,25 +1,21 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
 
 final class fz {
-    final boolean akg;
-    final int akh;
-    final int aki;
-    final int akj;
-    final int akk;
-    final int akl;
-    final int akm;
+   final boolean akg;
+   final int akh;
+   final int aki;
+   final int akj;
+   final int akk;
+   final int akl;
+   final int akm;
 
-    fz(boolean bl2, int n2, int n3, int n4, int n5, int n6, int n7) {
-        this.akg = bl2;
-        this.akm = n2;
-        this.akk = n3;
-        this.akh = n4;
-        this.akl = n5;
-        this.aki = n6;
-        this.akj = n7;
-    }
+   fz(boolean var1, int var2, int var3, int var4, int var5, int var6, int var7) {
+      this.akg = var1;
+      this.akm = var2;
+      this.akk = var3;
+      this.akh = var4;
+      this.akl = var5;
+      this.aki = var6;
+      this.akj = var7;
+   }
 }
-

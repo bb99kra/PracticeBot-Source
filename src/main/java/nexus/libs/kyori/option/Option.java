@@ -1,36 +1,28 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.ApiStatus$NonExtendable
- */
 package nexus.libs.kyori.option;
 
-import nexus.libs.kyori.option.OptionSchema;
 import nexus.libs.kyori.option.value.ValueType;
-import org.jetbrains.annotations.ApiStatus;
+import org.jetbrains.annotations.ApiStatus.NonExtendable;
 
-@ApiStatus.NonExtendable
+@NonExtendable
 public interface Option<V> {
-    @Deprecated
-    public static Option<Boolean> booleanOption(String string, boolean bl2) {
-        return OptionSchema.globalSchema().booleanOption(string, bl2);
-    }
+   @Deprecated
+   static Option<Boolean> booleanOption(String var0, boolean var1) {
+      return OptionSchema.globalSchema().booleanOption(var0, var1);
+   }
 
-    @Deprecated
-    public static <E extends Enum<E>> Option<E> enumOption(String string, Class<E> clazz, E e2) {
-        return OptionSchema.globalSchema().enumOption(string, clazz, e2);
-    }
+   @Deprecated
+   static <E extends Enum<E>> Option<E> enumOption(String var0, Class<E> var1, E var2) {
+      return OptionSchema.globalSchema().enumOption(var0, var1, (E)var2);
+   }
 
-    public String id();
+   String id();
 
-    @Deprecated
-    default public Class<V> type() {
-        return this.valueType().type();
-    }
+   @Deprecated
+   default Class<V> type() {
+      return this.valueType().type();
+   }
 
-    public ValueType<V> valueType();
+   ValueType<V> valueType();
 
-    public V defaultValue();
+   V defaultValue();
 }
-

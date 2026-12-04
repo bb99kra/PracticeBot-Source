@@ -1,51 +1,35 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.NotNull
- */
 package nexus.libs.kyori.adventure.text.event;
 
 import java.util.Objects;
 import nexus.libs.kyori.adventure.dialog.DialogLike;
 import nexus.libs.kyori.adventure.key.Key;
 import nexus.libs.kyori.adventure.nbt.api.BinaryTagHolder;
-import nexus.libs.kyori.adventure.text.event.ClickEvent$Payload$Custom;
-import nexus.libs.kyori.adventure.text.event.ClickEvent$Payload$Dialog;
-import nexus.libs.kyori.adventure.text.event.ClickEvent$Payload$Int;
-import nexus.libs.kyori.adventure.text.event.ClickEvent$Payload$Text;
-import nexus.libs.kyori.adventure.text.event.PayloadImpl$CustomImpl;
-import nexus.libs.kyori.adventure.text.event.PayloadImpl$DialogImpl;
-import nexus.libs.kyori.adventure.text.event.PayloadImpl$IntImpl;
-import nexus.libs.kyori.adventure.text.event.PayloadImpl$TextImpl;
 import nexus.libs.kyori.examination.Examinable;
 import org.jetbrains.annotations.NotNull;
 
-public interface ClickEvent$Payload
-extends Examinable {
-    public static ClickEvent$Payload$Text string(@NotNull String string) {
-        Objects.requireNonNull(string, "value");
-        return new PayloadImpl$TextImpl(string);
-    }
+public interface ClickEvent$Payload extends Examinable {
+   static ClickEvent$Payload$Text string(@NotNull String var0) {
+      Objects.requireNonNull(var0, "value");
+      return new PayloadImpl$TextImpl(var0);
+   }
 
-    public static ClickEvent$Payload$Int integer(int n2) {
-        return new PayloadImpl$IntImpl(n2);
-    }
+   static ClickEvent$Payload$Int integer(int var0) {
+      return new PayloadImpl$IntImpl(var0);
+   }
 
-    public static ClickEvent$Payload$Dialog dialog(@NotNull DialogLike dialogLike) {
-        Objects.requireNonNull(dialogLike, "dialog");
-        return new PayloadImpl$DialogImpl(dialogLike);
-    }
+   static ClickEvent$Payload$Dialog dialog(@NotNull DialogLike var0) {
+      Objects.requireNonNull(var0, "dialog");
+      return new PayloadImpl$DialogImpl(var0);
+   }
 
-    @Deprecated
-    public static ClickEvent$Payload$Custom custom(@NotNull Key key, @NotNull String string) {
-        return ClickEvent$Payload.custom(key, BinaryTagHolder.binaryTagHolder(string));
-    }
+   @Deprecated
+   static ClickEvent$Payload$Custom custom(@NotNull Key var0, @NotNull String var1) {
+      return custom(var0, BinaryTagHolder.binaryTagHolder(var1));
+   }
 
-    public static ClickEvent$Payload$Custom custom(@NotNull Key key, @NotNull BinaryTagHolder binaryTagHolder) {
-        Objects.requireNonNull(key, "key");
-        Objects.requireNonNull(binaryTagHolder, "nbt");
-        return new PayloadImpl$CustomImpl(key, binaryTagHolder);
-    }
+   static ClickEvent$Payload$Custom custom(@NotNull Key var0, @NotNull BinaryTagHolder var1) {
+      Objects.requireNonNull(var0, "key");
+      Objects.requireNonNull(var1, "nbt");
+      return new PayloadImpl$CustomImpl(var0, var1);
+   }
 }
-

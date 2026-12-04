@@ -1,26 +1,17 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
 
 import com.sheldera.nexusnpc.api.util.schedulers.SchedulerRunnable;
-import com.sheldera.practicebot.x.hY;
 import java.util.Queue;
 import java.util.concurrent.ConcurrentLinkedQueue;
 
-class hW
-extends SchedulerRunnable {
-    final Queue<hY> bmA = new ConcurrentLinkedQueue<hY>();
+class hW extends SchedulerRunnable {
+   final Queue<hY> bmA = new ConcurrentLinkedQueue<>();
 
-    hW() {
-    }
-
-    @Override
-    public void run() {
-        hY hY2;
-        while ((hY2 = this.bmA.poll()) != null) {
-            hY2.bmH.getSkinTracker().v(hY2.bmI);
-        }
-    }
+   @Override
+   public void run() {
+      hY var1;
+      while ((var1 = this.bmA.poll()) != null) {
+         var1.bmH.getSkinTracker().v(var1.bmI);
+      }
+   }
 }
-

@@ -1,10 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.entity.Player
- *  org.jetbrains.annotations.NotNull
- */
 package nexus.libs.megavex.scoreboardlibrary.implementation.packetAdapter.util;
 
 import java.util.Collection;
@@ -17,25 +10,24 @@ import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 
 public final class LocalePacketUtil {
-    private LocalePacketUtil() {
-    }
+   private LocalePacketUtil() {
+   }
 
-    public static <P> void sendLocalePackets(@NotNull PacketSender<P> packetSender, @NotNull Collection<Player> collection, @NotNull Function<Locale, P> function) {
-        if (collection.isEmpty()) {
-            return;
-        }
-        if (collection.size() == 1) {
-            Player player = collection.iterator().next();
-            P p2 = function.apply(LocaleProvider.locale(player));
-            packetSender.sendPacket(player, p2);
-            return;
-        }
-        HashMap<Locale, Object> hashMap = new HashMap<Locale, Object>(1);
-        for (Player player : collection) {
-            Locale locale = LocaleProvider.locale(player);
-            Object object = hashMap.computeIfAbsent(locale, locale2 -> function.apply(locale));
-            packetSender.sendPacket(player, object);
-        }
-    }
+   public static <P> void sendLocalePackets(@NotNull PacketSender<P> var0, @NotNull Collection<Player> var1, @NotNull Function<Locale, P> var2) {
+      if (!var1.isEmpty()) {
+         if (var1.size() == 1) {
+            Player var8 = (Player)var1.iterator().next();
+            Object var9 = var2.apply(LocaleProvider.locale(var8));
+            var0.sendPacket(var8, var9);
+         } else {
+            HashMap var3 = new HashMap(1);
+
+            for (Player var5 : var1) {
+               Locale var6 = LocaleProvider.locale(var5);
+               Object var7 = var3.computeIfAbsent(var6, var2x -> var2.apply(var6));
+               var0.sendPacket(var5, var7);
+            }
+         }
+      }
+   }
 }
-

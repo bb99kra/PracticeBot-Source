@@ -1,232 +1,232 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
 
-import com.sheldera.practicebot.x.wA;
-import com.sheldera.practicebot.x.wC;
-import com.sheldera.practicebot.x.wy;
 import java.util.Iterator;
 import java.util.NoSuchElementException;
 
-public class wE<V>
-implements Iterator<V> {
-    private final long[] dLJ;
-    private final long[] dLK;
-    private final long[] dLL;
-    private final int dLM;
-    private final int dLN;
-    private final int dLO;
-    private final int dLP;
-    private V dLl = null;
-    private long[] dLk = null;
-    private final wC<V>[] dLQ;
-    private static final byte dLR = 0;
-    private static final byte dLS = 1;
-    private static final byte dLT = 2;
-    private final byte[] dLU;
-    private int dLb = -1;
+public class wE<V> implements Iterator<V> {
+   private final long[] dLJ;
+   private final long[] dLK;
+   private final long[] dLL;
+   private final int dLM;
+   private final int dLN;
+   private final int dLO;
+   private final int dLP;
+   private V dLl = (V)null;
+   private long[] dLk = null;
+   private final wC<V>[] dLQ;
+   private static final byte dLR = 0;
+   private static final byte dLS = 1;
+   private static final byte dLT = 2;
+   private final byte[] dLU;
+   private int dLb = -1;
 
-    public wE(wy<V> wy2, long[] lArray, long[] lArray2, int n2, int n3) {
-        this.dLQ = (wC[])new Object[n2 * n3];
-        this.dLU = new byte[n2 * n3];
-        this.dLJ = new long[n2];
-        this.dLK = lArray;
-        this.dLL = lArray2;
-        this.dLM = n2;
-        this.dLN = 1 + 65537 / n2;
-        this.dLO = n3;
-        this.dLP = 64 - n3;
-        if (wy.a(wy2) != null) {
-            this.h(wy.a(wy2), 0, this.dLJ);
-            this.n(this.dLJ, wy.b(wy2));
-            return;
-        }
-        if (wy.c(wy2) == null) {
-            return;
-        }
-        wC wC2 = wy.c(wy2);
-        this.b(wC2, this.dLJ);
-        if (wC2.dLz > 0 && !this.v(this.dLJ, wC2.dLz - 1)) {
-            return;
-        }
-        this.dLQ[++this.dLb] = wy.c(wy2);
-        this.l1();
-    }
+   public wE(wy<V> var1, long[] var2, long[] var3, int var4, int var5) {
+      this.dLQ = (wC<V>[])(new Object[var4 * var5]);
+      this.dLU = new byte[var4 * var5];
+      this.dLJ = new long[var4];
+      this.dLK = var2;
+      this.dLL = var3;
+      this.dLM = var4;
+      this.dLN = 1 + 65537 / var4;
+      this.dLO = var5;
+      this.dLP = 64 - var5;
+      if (wy.a(var1) != null) {
+         this.h(wy.a(var1), 0, this.dLJ);
+         this.n(this.dLJ, (V)wy.b(var1));
+      } else if (wy.c(var1) != null) {
+         wC var6 = wy.c(var1);
+         this.b(var6, this.dLJ);
+         if (var6.dLz <= 0 || this.v(this.dLJ, var6.dLz - 1)) {
+            this.dLQ[++this.dLb] = wy.c(var1);
+            this.l1();
+         }
+      }
+   }
 
-    private void l1() {
-        while (this.dLb >= 0) {
-            wC<V> wC2 = this.dLQ[this.dLb];
-            if (this.dLU[this.dLb] == 0) {
-                this.dLU[this.dLb] = 1;
-                this.u(this.dLJ, wC2.dLz);
-                if (this.v(this.dLJ, wC2.dLz)) {
-                    if (wC2.dLv != null) {
-                        this.h(wC2.dLv, wC2.dLz + 1, this.dLJ);
-                        if (this.n(this.dLJ, wC2.dLr)) {
-                            return;
-                        }
-                    } else {
-                        this.b(wC2.dLt, this.dLJ);
-                        this.dLQ[++this.dLb] = wC2.dLt;
-                        this.dLU[this.dLb] = 0;
-                        continue;
-                    }
-                }
+   private void l1() {
+      while (this.dLb >= 0) {
+         wC var1 = this.dLQ[this.dLb];
+         if (this.dLU[this.dLb] == 0) {
+            this.dLU[this.dLb] = 1;
+            this.u(this.dLJ, var1.dLz);
+            if (this.v(this.dLJ, var1.dLz)) {
+               if (var1.dLv == null) {
+                  this.b(var1.dLt, this.dLJ);
+                  this.dLQ[++this.dLb] = var1.dLt;
+                  this.dLU[this.dLb] = 0;
+                  continue;
+               }
+
+               this.h(var1.dLv, var1.dLz + 1, this.dLJ);
+               if (this.n(this.dLJ, var1.dLr)) {
+                  return;
+               }
             }
-            if (this.dLU[this.dLb] == 1) {
-                this.dLU[this.dLb] = 2;
-                this.t(this.dLJ, wC2.dLz);
-                if (this.v(this.dLJ, wC2.dLz)) {
-                    if (wC2.dLw != null) {
-                        this.h(wC2.dLw, wC2.dLz + 1, this.dLJ);
-                        if (this.n(this.dLJ, wC2.dLs)) {
-                            --this.dLb;
-                            return;
-                        }
-                    } else {
-                        this.b(wC2.dLu, this.dLJ);
-                        this.dLQ[++this.dLb] = wC2.dLu;
-                        this.dLU[this.dLb] = 0;
-                        continue;
-                    }
-                }
+         }
+
+         if (this.dLU[this.dLb] == 1) {
+            this.dLU[this.dLb] = 2;
+            this.t(this.dLJ, var1.dLz);
+            if (this.v(this.dLJ, var1.dLz)) {
+               if (var1.dLw == null) {
+                  this.b(var1.dLu, this.dLJ);
+                  this.dLQ[++this.dLb] = var1.dLu;
+                  this.dLU[this.dLb] = 0;
+                  continue;
+               }
+
+               this.h(var1.dLw, var1.dLz + 1, this.dLJ);
+               if (this.n(this.dLJ, var1.dLs)) {
+                  this.dLb--;
+                  return;
+               }
             }
-            --this.dLb;
-        }
-        this.dLk = null;
-        this.dLl = null;
-    }
+         }
 
-    private void t(long[] lArray, int n2) {
-        int n3 = n2 % this.dLM;
-        long l2 = Long.MIN_VALUE >>> n2 / this.dLM + this.dLP;
-        int n4 = n3;
-        lArray[n4] = lArray[n4] | l2;
-    }
+         this.dLb--;
+      }
 
-    private void u(long[] lArray, int n2) {
-        int n3 = n2 % this.dLM;
-        long l2 = Long.MIN_VALUE >>> n2 / this.dLM + this.dLP;
-        int n4 = n3;
-        lArray[n4] = lArray[n4] & (l2 ^ 0xFFFFFFFFFFFFFFFFL);
-    }
+      this.dLk = null;
+      this.dLl = null;
+   }
 
-    private boolean n(long[] lArray, V v2) {
-        for (int i2 = 0; i2 < this.dLM; ++i2) {
-            if (this.dLK[i2] <= lArray[i2] && lArray[i2] <= this.dLL[i2]) continue;
+   private void t(long[] var1, int var2) {
+      int var3 = var2 % this.dLM;
+      long var4 = Long.MIN_VALUE >>> var2 / this.dLM + this.dLP;
+      var1[var3] |= var4;
+   }
+
+   private void u(long[] var1, int var2) {
+      int var3 = var2 % this.dLM;
+      long var4 = Long.MIN_VALUE >>> var2 / this.dLM + this.dLP;
+      var1[var3] &= ~var4;
+   }
+
+   private boolean n(long[] var1, V var2) {
+      for (int var3 = 0; var3 < this.dLM; var3++) {
+         if (this.dLK[var3] > var1[var3] || var1[var3] > this.dLL[var3]) {
             return false;
-        }
-        this.dLk = wy.ap(lArray);
-        this.dLl = v2;
-        return true;
-    }
+         }
+      }
 
-    private boolean v(long[] lArray, int n2) {
-        int n3;
-        int n4 = (n2 + 1) / this.dLM;
-        int n5 = this.dLO - n4;
-        long l2 = -1L << n5;
-        long l3 = l2 ^ 0xFFFFFFFFFFFFFFFFL;
-        int n6 = n2 + 1 - this.dLM * n4;
-        if (n6 == 0) {
-            for (int i2 = 0; i2 < this.dLM; ++i2) {
-                if (this.dLK[i2] <= (lArray[i2] | l3) && (lArray[i2] & l2) <= this.dLL[i2]) continue;
-                return false;
+      this.dLk = wy.ap(var1);
+      this.dLl = (V)var2;
+      return true;
+   }
+
+   private boolean v(long[] var1, int var2) {
+      int var3 = (var2 + 1) / this.dLM;
+      int var4 = this.dLO - var3;
+      long var5 = -1L << var4;
+      long var7 = ~var5;
+      int var9 = var2 + 1 - this.dLM * var3;
+      if (var9 == 0) {
+         for (int var14 = 0; var14 < this.dLM; var14++) {
+            if (this.dLK[var14] > (var1[var14] | var7) || (var1[var14] & var5) > this.dLL[var14]) {
+               return false;
             }
-            return true;
-        }
-        for (n3 = n6; n3 < this.dLM; ++n3) {
-            if (this.dLK[n3] <= (lArray[n3] | l3) && (lArray[n3] & l2) <= this.dLL[n3]) continue;
-            return false;
-        }
-        l2 = (l3 >>>= 1) ^ 0xFFFFFFFFFFFFFFFFL;
-        for (n3 = 0; n3 < n6; ++n3) {
-            if (this.dLK[n3] <= (lArray[n3] | l3) && (lArray[n3] & l2) <= this.dLL[n3]) continue;
-            return false;
-        }
-        return true;
-    }
+         }
 
-    private <T> void b(wC<T> wC2, long[] lArray) {
-        if (wC2.dLx == null) {
-            return;
-        }
-        this.a(wC2.dLx, wC2.dLy, wC2.dLz, lArray);
-    }
-
-    private void h(long[] lArray, int n2, long[] lArray2) {
-        int n3 = this.dLM * this.dLO;
-        this.a(lArray, n2, n3, lArray2);
-    }
-
-    private void a(long[] lArray, int n2, long l2, long[] lArray2) {
-        long l3 = Long.MIN_VALUE >>> (n2 & 0x3F);
-        int n3 = n2 % this.dLM;
-        long l4 = Long.MIN_VALUE >>> this.dN(n2) + this.dLP;
-        int n4 = 0;
-        int n5 = n2;
-        while ((long)n5 < l2) {
-            if ((lArray[n4] & l3) == 0L) {
-                int n6 = n3;
-                lArray2[n6] = lArray2[n6] & (l4 ^ 0xFFFFFFFFFFFFFFFFL);
-            } else {
-                int n7 = n3;
-                lArray2[n7] = lArray2[n7] | l4;
+         return true;
+      } else {
+         for (int var10 = var9; var10 < this.dLM; var10++) {
+            if (this.dLK[var10] > (var1[var10] | var7) || (var1[var10] & var5) > this.dLL[var10]) {
+               return false;
             }
-            if (++n3 >= this.dLM) {
-                n3 = 0;
-                l4 >>>= 1;
+         }
+
+         var7 >>>= 1;
+         var5 = ~var7;
+
+         for (int var13 = 0; var13 < var9; var13++) {
+            if (this.dLK[var13] > (var1[var13] | var7) || (var1[var13] & var5) > this.dLL[var13]) {
+               return false;
             }
-            if ((l3 >>>= 1) == 0L) {
-                ++n4;
-                l3 = Long.MIN_VALUE;
-            }
-            ++n5;
-        }
-    }
+         }
 
-    private int dN(int n2) {
-        int n3 = n2 * this.dLN >>> 16;
-        return n3;
-    }
+         return true;
+      }
+   }
 
-    @Override
-    public boolean hasNext() {
-        return this.dLk != null;
-    }
+   private <T> void b(wC<T> var1, long[] var2) {
+      if (var1.dLx != null) {
+         this.a(var1.dLx, var1.dLy, var1.dLz, var2);
+      }
+   }
 
-    @Override
-    public V next() {
-        if (!this.hasNext()) {
-            throw new NoSuchElementException();
-        }
-        V v2 = this.dLl;
-        this.l1();
-        return v2;
-    }
+   private void h(long[] var1, int var2, long[] var3) {
+      int var4 = this.dLM * this.dLO;
+      this.a(var1, var2, var4, var3);
+   }
 
-    public long[] ai() {
-        if (!this.hasNext()) {
-            throw new NoSuchElementException();
-        }
-        long[] lArray = this.dLk;
-        this.l1();
-        return lArray;
-    }
+   private void a(long[] var1, int var2, long var3, long[] var5) {
+      long var6 = Long.MIN_VALUE >>> (var2 & 63);
+      int var8 = var2 % this.dLM;
+      long var9 = Long.MIN_VALUE >>> this.dN(var2) + this.dLP;
+      int var11 = 0;
 
-    public wA<V> Se() {
-        if (!this.hasNext()) {
-            throw new NoSuchElementException();
-        }
-        wA<V> wA2 = new wA<V>(this.dLk, this.dLl);
-        this.l1();
-        return wA2;
-    }
+      for (int var12 = var2; var12 < var3; var12++) {
+         if ((var1[var11] & var6) == 0L) {
+            var5[var8] &= ~var9;
+         } else {
+            var5[var8] |= var9;
+         }
 
-    @Override
-    public void remove() {
-        throw new UnsupportedOperationException();
-    }
+         if (++var8 >= this.dLM) {
+            var8 = 0;
+            var9 >>>= 1;
+         }
+
+         var6 >>>= 1;
+         if (var6 == 0L) {
+            var11++;
+            var6 = Long.MIN_VALUE;
+         }
+      }
+   }
+
+   private int dN(int var1) {
+      return var1 * this.dLN >>> 16;
+   }
+
+   @Override
+   public boolean hasNext() {
+      return this.dLk != null;
+   }
+
+   @Override
+   public V next() {
+      if (!this.hasNext()) {
+         throw new NoSuchElementException();
+      } else {
+         Object var1 = this.dLl;
+         this.l1();
+         return (V)var1;
+      }
+   }
+
+   public long[] ai() {
+      if (!this.hasNext()) {
+         throw new NoSuchElementException();
+      } else {
+         long[] var1 = this.dLk;
+         this.l1();
+         return var1;
+      }
+   }
+
+   public wA<V> Se() {
+      if (!this.hasNext()) {
+         throw new NoSuchElementException();
+      } else {
+         wA var1 = new wA(this.dLk, this.dLl);
+         this.l1();
+         return var1;
+      }
+   }
+
+   @Override
+   public void remove() {
+      throw new UnsupportedOperationException();
+   }
 }
-

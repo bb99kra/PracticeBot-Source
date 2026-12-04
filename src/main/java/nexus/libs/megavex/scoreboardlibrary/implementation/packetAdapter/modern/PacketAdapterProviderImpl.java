@@ -1,15 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.viaversion.viaversion.api.Via
- *  com.viaversion.viaversion.api.ViaAPI
- *  com.viaversion.viaversion.api.protocol.version.ProtocolVersion
- *  org.bukkit.entity.Player
- *  org.bukkit.plugin.Plugin
- *  org.jetbrains.annotations.NotNull
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.megavex.scoreboardlibrary.implementation.packetAdapter.modern;
 
 import com.viaversion.viaversion.api.Via;
@@ -31,55 +19,65 @@ import org.bukkit.plugin.Plugin;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-public final class PacketAdapterProviderImpl
-implements PacketAdapterProvider {
-    private final ViaAPI<Player> via;
-    private final ModernPacketSender packetSender;
-    private final WeakHashMap<Player, Integer> viaTeamPacketIds = new WeakHashMap();
+public final class PacketAdapterProviderImpl implements PacketAdapterProvider {
+   private final ViaAPI<Player> via;
+   private final ModernPacketSender packetSender;
+   private final WeakHashMap<Player, Integer> viaTeamPacketIds = new WeakHashMap<>();
 
-    public PacketAdapterProviderImpl(Plugin plugin) {
-        String string = "ViaVersion";
-        boolean bl2 = plugin.getServer().getPluginManager().isPluginEnabled("ViaVersion");
-        boolean bl3 = plugin.getDescription().getSoftDepend().contains("ViaVersion") || plugin.getDescription().getDepend().contains("ViaVersion");
-        this.via = bl2 && bl3 ? Via.getAPI() : null;
-        this.packetSender = new ModernPacketSender(this.via);
-    }
+   public PacketAdapterProviderImpl(Plugin var1) {
+      String var2 = "ViaVersion";
+      boolean var3 = var1.getServer().getPluginManager().isPluginEnabled("ViaVersion");
+      boolean var4 = var1.getDescription().getSoftDepend().contains("ViaVersion") || var1.getDescription().getDepend().contains("ViaVersion");
+      if (var3 && var4) {
+         this.via = Via.getAPI();
+      } else {
+         this.via = null;
+      }
 
-    @Override
-    @NotNull
-    public ObjectivePacketAdapter createObjectiveAdapter(@NotNull String string) {
-        return ModernComponentProvider.IS_NATIVE_ADVENTURE ? new PaperObjectivePacketAdapter(this, string) : new SpigotObjectivePacketAdapter(this, string);
-    }
+      this.packetSender = new ModernPacketSender(this.via);
+   }
 
-    @Override
-    @NotNull
-    public TeamsPacketAdapter createTeamPacketAdapter(@NotNull String string) {
-        return ModernComponentProvider.IS_NATIVE_ADVENTURE ? new PaperTeamsPacketAdapterImpl(this, string) : new SpigotTeamsPacketAdapter(this, string);
-    }
+   @NotNull
+   @Override
+   public ObjectivePacketAdapter createObjectiveAdapter(@NotNull String var1) {
+      return (ObjectivePacketAdapter)(ModernComponentProvider.IS_NATIVE_ADVENTURE
+         ? new PaperObjectivePacketAdapter(this, var1)
+         : new SpigotObjectivePacketAdapter(this, var1));
+   }
 
-    @Override
-    @NotNull
-    public LineRenderingStrategy lineRenderingStrategy(@NotNull Player player) {
-        ProtocolVersion protocolVersion;
-        if (this.via != null && (protocolVersion = this.via.getPlayerProtocolVersion((Object)player)).olderThan(ProtocolVersion.v1_13)) {
+   @NotNull
+   @Override
+   public TeamsPacketAdapter createTeamPacketAdapter(@NotNull String var1) {
+      return (TeamsPacketAdapter)(ModernComponentProvider.IS_NATIVE_ADVENTURE
+         ? new PaperTeamsPacketAdapterImpl(this, var1)
+         : new SpigotTeamsPacketAdapter(this, var1));
+   }
+
+   @NotNull
+   @Override
+   public LineRenderingStrategy lineRenderingStrategy(@NotNull Player var1) {
+      if (this.via != null) {
+         ProtocolVersion var2 = this.via.getPlayerProtocolVersion(var1);
+         if (var2.olderThan(ProtocolVersion.v1_13)) {
             return LineRenderingStrategy.LEGACY;
-        }
-        return LineRenderingStrategy.MODERN;
-    }
+         }
+      }
 
-    @Nullable
-    public ViaAPI<Player> via() {
-        return this.via;
-    }
+      return LineRenderingStrategy.MODERN;
+   }
 
-    @NotNull
-    public ModernPacketSender packetSender() {
-        return this.packetSender;
-    }
+   @Nullable
+   public ViaAPI<Player> via() {
+      return this.via;
+   }
 
-    @NotNull
-    public WeakHashMap<Player, Integer> viaTeamPacketIds() {
-        return this.viaTeamPacketIds;
-    }
+   @NotNull
+   public ModernPacketSender packetSender() {
+      return this.packetSender;
+   }
+
+   @NotNull
+   public WeakHashMap<Player, Integer> viaTeamPacketIds() {
+      return this.viaTeamPacketIds;
+   }
 }
-

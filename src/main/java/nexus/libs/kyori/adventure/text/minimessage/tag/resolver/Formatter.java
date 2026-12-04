@@ -1,15 +1,8 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.NotNull
- */
 package nexus.libs.kyori.adventure.text.minimessage.tag.resolver;
 
 import java.text.ChoiceFormat;
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
-import java.text.NumberFormat;
 import java.time.format.DateTimeFormatter;
 import java.time.temporal.TemporalAccessor;
 import java.util.Arrays;
@@ -20,80 +13,83 @@ import nexus.libs.kyori.adventure.text.JoinConfiguration;
 import nexus.libs.kyori.adventure.text.JoinConfiguration$Builder;
 import nexus.libs.kyori.adventure.text.minimessage.tag.Tag;
 import nexus.libs.kyori.adventure.text.minimessage.tag.TagPattern;
-import nexus.libs.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
 import org.jetbrains.annotations.NotNull;
 
 public final class Formatter {
-    private Formatter() {
-    }
+   private Formatter() {
+   }
 
-    @NotNull
-    public static TagResolver number(@TagPattern @NotNull String string, @NotNull Number number) {
-        return TagResolver.resolver(string, (argumentQueue, context) -> {
-            NumberFormat numberFormat;
-            if (argumentQueue.hasNext()) {
-                String string = argumentQueue.pop().value();
-                if (argumentQueue.hasNext()) {
-                    String string2 = argumentQueue.pop().value();
-                    numberFormat = new DecimalFormat(string2, new DecimalFormatSymbols(Locale.forLanguageTag(string)));
-                } else {
-                    numberFormat = string.contains(".") ? new DecimalFormat(string, DecimalFormatSymbols.getInstance()) : DecimalFormat.getInstance(Locale.forLanguageTag(string));
-                }
+   @NotNull
+   public static TagResolver number(@TagPattern @NotNull String var0, @NotNull Number var1) {
+      return TagResolver.resolver(var0, (var1x, var2) -> {
+         Object var3;
+         if (var1x.hasNext()) {
+            String var4 = var1x.pop().value();
+            if (var1x.hasNext()) {
+               String var5 = var1x.pop().value();
+               var3 = new DecimalFormat(var5, new DecimalFormatSymbols(Locale.forLanguageTag(var4)));
+            } else if (var4.contains(".")) {
+               var3 = new DecimalFormat(var4, DecimalFormatSymbols.getInstance());
             } else {
-                numberFormat = DecimalFormat.getInstance();
+               var3 = DecimalFormat.getInstance(Locale.forLanguageTag(var4));
             }
-            return Tag.inserting(context.deserialize(numberFormat.format(number)));
-        });
-    }
+         } else {
+            var3 = DecimalFormat.getInstance();
+         }
 
-    @NotNull
-    public static TagResolver date(@TagPattern @NotNull String string, @NotNull TemporalAccessor temporalAccessor) {
-        return TagResolver.resolver(string, (argumentQueue, context) -> {
-            String string = argumentQueue.popOr("Format expected.").value();
-            return Tag.inserting(context.deserialize(DateTimeFormatter.ofPattern(string).format(temporalAccessor)));
-        });
-    }
+         return Tag.inserting(var2.deserialize(var3.format(var1)));
+      });
+   }
 
-    @NotNull
-    public static TagResolver choice(@TagPattern @NotNull String string, Number number) {
-        return TagResolver.resolver(string, (argumentQueue, context) -> {
-            String string = argumentQueue.popOr("Format expected.").value();
-            ChoiceFormat choiceFormat = new ChoiceFormat(string);
-            return Tag.inserting(context.deserialize(choiceFormat.format(number)));
-        });
-    }
+   @NotNull
+   public static TagResolver date(@TagPattern @NotNull String var0, @NotNull TemporalAccessor var1) {
+      return TagResolver.resolver(var0, (var1x, var2) -> {
+         String var3 = var1x.popOr("Format expected.").value();
+         return Tag.inserting(var2.deserialize(DateTimeFormatter.ofPattern(var3).format(var1)));
+      });
+   }
 
-    public static TagResolver booleanChoice(@TagPattern @NotNull String string, boolean bl2) {
-        return TagResolver.resolver(string, (argumentQueue, context) -> {
-            String string = argumentQueue.popOr("True format expected.").value();
-            String string2 = argumentQueue.popOr("False format expected.").value();
-            return Tag.inserting(context.deserialize(bl2 ? string : string2));
-        });
-    }
+   @NotNull
+   public static TagResolver choice(@TagPattern @NotNull String var0, Number var1) {
+      return TagResolver.resolver(var0, (var1x, var2) -> {
+         String var3 = var1x.popOr("Format expected.").value();
+         ChoiceFormat var4 = new ChoiceFormat(var3);
+         return Tag.inserting(var2.deserialize(var4.format(var1)));
+      });
+   }
 
-    public static TagResolver joining(@TagPattern @NotNull String string, @NotNull Iterable<? extends ComponentLike> iterable) {
-        return TagResolver.resolver(string, (argumentQueue, context) -> {
-            Object object;
-            if (!argumentQueue.hasNext()) {
-                return Tag.inserting(Component.join(JoinConfiguration.noSeparators(), iterable));
+   public static TagResolver booleanChoice(@TagPattern @NotNull String var0, boolean var1) {
+      return TagResolver.resolver(var0, (var1x, var2) -> {
+         String var3 = var1x.popOr("True format expected.").value();
+         String var4 = var1x.popOr("False format expected.").value();
+         return Tag.inserting(var2.deserialize(var1 ? var3 : var4));
+      });
+   }
+
+   public static TagResolver joining(@TagPattern @NotNull String var0, @NotNull Iterable<? extends ComponentLike> var1) {
+      return TagResolver.resolver(var0, (var1x, var2) -> {
+         if (!var1x.hasNext()) {
+            return Tag.inserting(Component.join(JoinConfiguration.noSeparators(), var1));
+         } else {
+            String var3 = var1x.pop().value();
+            JoinConfiguration$Builder var4 = JoinConfiguration.builder().separator(var2.deserialize(var3));
+            if (var1x.hasNext()) {
+               String var5 = var1x.pop().value();
+               var4.lastSeparator(var2.deserialize(var5));
             }
-            String string = argumentQueue.pop().value();
-            JoinConfiguration$Builder joinConfiguration$Builder = JoinConfiguration.builder().separator(context.deserialize(string));
-            if (argumentQueue.hasNext()) {
-                object = argumentQueue.pop().value();
-                joinConfiguration$Builder.lastSeparator(context.deserialize((String)object));
-            }
-            if (argumentQueue.hasNext()) {
-                object = argumentQueue.pop().value();
-                joinConfiguration$Builder.lastSeparatorIfSerial(context.deserialize((String)object));
-            }
-            object = (JoinConfiguration)joinConfiguration$Builder.build();
-            return Tag.inserting(Component.join((JoinConfiguration)object, iterable));
-        });
-    }
 
-    public static TagResolver joining(@TagPattern @NotNull String string, ComponentLike ... componentLikeArray) {
-        return Formatter.joining(string, Arrays.asList(componentLikeArray));
-    }
+            if (var1x.hasNext()) {
+               String var6 = var1x.pop().value();
+               var4.lastSeparatorIfSerial(var2.deserialize(var6));
+            }
+
+            JoinConfiguration var7 = var4.build();
+            return Tag.inserting(Component.join(var7, var1));
+         }
+      });
+   }
+
+   public static TagResolver joining(@TagPattern @NotNull String var0, @NotNull ComponentLike... var1) {
+      return joining(var0, Arrays.asList(var1));
+   }
 }
-

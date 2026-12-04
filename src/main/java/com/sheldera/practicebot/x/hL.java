@@ -1,48 +1,33 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.google.common.primitives.Doubles
- *  team.unnamed.mocha.runtime.value.Value
- */
 package com.sheldera.practicebot.x;
 
 import com.google.common.primitives.Doubles;
-import com.sheldera.practicebot.x.nL;
 import team.unnamed.mocha.runtime.value.Value;
 
-class hL
-implements Value {
-    private Double bkF;
-    private final String bkG;
-    private static final /* synthetic */ String bkH;
+class hL implements Value {
+   private Double bkF;
+   private final String bkG;
 
-    hL(String string) {
-        this.bkG = string;
-    }
+   hL(String var1) {
+      this.bkG = var1;
+   }
 
-    public boolean pY() {
-        try {
-            return Double.parseDouble(this.bkG) != 0.0;
-        }
-        catch (NumberFormatException numberFormatException) {
-            return bkH.equalsIgnoreCase(this.bkG.trim()) || !this.bkG.isEmpty();
-        }
-    }
+   public boolean pY() {
+      try {
+         return Double.parseDouble(this.bkG) != 0.0;
+      } catch (NumberFormatException var2) {
+         return bkH.equalsIgnoreCase(this.bkG.trim()) || !this.bkG.isEmpty();
+      }
+   }
 
-    public double pZ() {
-        if (this.bkF == null) {
-            this.bkF = Doubles.tryParse((String)this.bkG.trim());
-        }
-        return this.bkF;
-    }
+   public double pZ() {
+      if (this.bkF == null) {
+         this.bkF = Doubles.tryParse(this.bkG.trim());
+      }
 
-    public String qa() {
-        return this.bkG;
-    }
+      return this.bkF;
+   }
 
-    static {
-        bkH = nL.h("m4YlfQ==", 337594330);
-    }
+   public String qa() {
+      return this.bkG;
+   }
 }
-

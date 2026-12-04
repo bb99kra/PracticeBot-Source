@@ -1,20 +1,11 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.nexusnpc.api.trait;
 
-import com.sheldera.nexusnpc.api.trait.Trait;
-import com.sheldera.nexusnpc.api.trait.TraitTemplateParser$1;
-import com.sheldera.nexusnpc.api.trait.TraitTemplateParser$ShortTemplateParser;
-import com.sheldera.nexusnpc.api.trait.TraitTemplateParser$TemplateParser;
-
 public interface TraitTemplateParser {
-    public TraitTemplateParser$ShortTemplateParser oc();
+   TraitTemplateParser$ShortTemplateParser oc();
 
-    public TraitTemplateParser$TemplateParser od();
+   TraitTemplateParser$TemplateParser od();
 
-    public static TraitTemplateParser y(Class<? extends Trait> clazz) {
-        return new TraitTemplateParser$1(clazz);
-    }
+   static TraitTemplateParser y(Class<? extends Trait> var0) {
+      return new TraitTemplateParser$1(var0);
+   }
 }
-

@@ -1,14 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.ChunkSnapshot
- *  org.bukkit.World
- */
 package com.sheldera.nexusnpc.api.astar.pathfinder;
 
-import com.sheldera.nexusnpc.api.astar.pathfinder.AsyncChunkCache;
-import com.sheldera.nexusnpc.api.astar.pathfinder.AsyncChunkCache$CompletableFutureManagedBlocker;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionException;
 import java.util.concurrent.ForkJoinPool;
@@ -17,30 +8,28 @@ import org.bukkit.ChunkSnapshot;
 import org.bukkit.World;
 
 class AsyncChunkCache$SnapshotProvider {
-    private final World aup;
-    final /* synthetic */ AsyncChunkCache auq;
+   private final World aup;
 
-    AsyncChunkCache$SnapshotProvider(AsyncChunkCache asyncChunkCache, World world) {
-        this.auq = asyncChunkCache;
-        this.aup = world;
-    }
+   AsyncChunkCache$SnapshotProvider(AsyncChunkCache var1, World var2) {
+      this.auq = var1;
+      this.aup = var2;
+   }
 
-    public ChunkSnapshot t(int n2, int n3) {
-        CompletableFuture<ChunkSnapshot> completableFuture = this.u(n2, n3);
-        if (!completableFuture.isDone() && Thread.currentThread() instanceof ForkJoinWorkerThread) {
-            try {
-                ForkJoinPool.managedBlock(new AsyncChunkCache$CompletableFutureManagedBlocker<ChunkSnapshot>(completableFuture));
-            }
-            catch (InterruptedException interruptedException) {
-                Thread.currentThread().interrupt();
-                throw new CompletionException(interruptedException);
-            }
-        }
-        return completableFuture.join();
-    }
+   public ChunkSnapshot t(int var1, int var2) {
+      CompletableFuture var3 = this.u(var1, var2);
+      if (!var3.isDone() && Thread.currentThread() instanceof ForkJoinWorkerThread) {
+         try {
+            ForkJoinPool.managedBlock(new AsyncChunkCache$CompletableFutureManagedBlocker(var3));
+         } catch (InterruptedException var5) {
+            Thread.currentThread().interrupt();
+            throw new CompletionException(var5);
+         }
+      }
 
-    public CompletableFuture<ChunkSnapshot> u(int n2, int n3) {
-        return this.auq.a(this.aup, n2, n3);
-    }
+      return (ChunkSnapshot)var3.join();
+   }
+
+   public CompletableFuture<ChunkSnapshot> u(int var1, int var2) {
+      return this.auq.a(this.aup, var1, var2);
+   }
 }
-

@@ -1,12 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.google.gson.TypeAdapter
- *  com.google.gson.stream.JsonReader
- *  com.google.gson.stream.JsonToken
- *  com.google.gson.stream.JsonWriter
- */
 package nexus.libs.kyori.adventure.text.serializer.gson;
 
 import com.google.gson.TypeAdapter;
@@ -17,41 +8,40 @@ import java.util.UUID;
 import nexus.libs.kyori.adventure.text.serializer.json.JSONOptions;
 import nexus.libs.kyori.option.OptionState;
 
-final class UUIDSerializer
-extends TypeAdapter<UUID> {
-    private final boolean emitIntArray;
+final class UUIDSerializer extends TypeAdapter<UUID> {
+   private final boolean emitIntArray;
 
-    static TypeAdapter<UUID> uuidSerializer(OptionState optionState) {
-        return new UUIDSerializer(optionState.value(JSONOptions.EMIT_HOVER_SHOW_ENTITY_ID_AS_INT_ARRAY)).nullSafe();
-    }
+   static TypeAdapter<UUID> uuidSerializer(OptionState var0) {
+      return new UUIDSerializer(var0.value(JSONOptions.EMIT_HOVER_SHOW_ENTITY_ID_AS_INT_ARRAY)).nullSafe();
+   }
 
-    private UUIDSerializer(boolean bl2) {
-        this.emitIntArray = bl2;
-    }
+   private UUIDSerializer(boolean var1) {
+      this.emitIntArray = var1;
+   }
 
-    public void write(JsonWriter jsonWriter, UUID uUID) {
-        if (this.emitIntArray) {
-            int n2 = (int)(uUID.getMostSignificantBits() >> 32);
-            int n3 = (int)(uUID.getMostSignificantBits() & 0xFFFFFFFFL);
-            int n4 = (int)(uUID.getLeastSignificantBits() >> 32);
-            int n5 = (int)(uUID.getLeastSignificantBits() & 0xFFFFFFFFL);
-            jsonWriter.beginArray().value((long)n2).value((long)n3).value((long)n4).value((long)n5).endArray();
-        } else {
-            jsonWriter.value(uUID.toString());
-        }
-    }
+   public void write(JsonWriter var1, UUID var2) {
+      if (this.emitIntArray) {
+         int var3 = (int)(var2.getMostSignificantBits() >> 32);
+         int var4 = (int)(var2.getMostSignificantBits() & 4294967295L);
+         int var5 = (int)(var2.getLeastSignificantBits() >> 32);
+         int var6 = (int)(var2.getLeastSignificantBits() & 4294967295L);
+         var1.beginArray().value(var3).value(var4).value(var5).value(var6).endArray();
+      } else {
+         var1.value(var2.toString());
+      }
+   }
 
-    public UUID read(JsonReader jsonReader) {
-        if (jsonReader.peek() == JsonToken.BEGIN_ARRAY) {
-            jsonReader.beginArray();
-            int n2 = jsonReader.nextInt();
-            int n3 = jsonReader.nextInt();
-            int n4 = jsonReader.nextInt();
-            int n5 = jsonReader.nextInt();
-            jsonReader.endArray();
-            return new UUID((long)n2 << 32 | (long)n3 & 0xFFFFFFFFL, (long)n4 << 32 | (long)n5 & 0xFFFFFFFFL);
-        }
-        return UUID.fromString(jsonReader.nextString());
-    }
+   public UUID read(JsonReader var1) {
+      if (var1.peek() == JsonToken.BEGIN_ARRAY) {
+         var1.beginArray();
+         int var2 = var1.nextInt();
+         int var3 = var1.nextInt();
+         int var4 = var1.nextInt();
+         int var5 = var1.nextInt();
+         var1.endArray();
+         return new UUID((long)var2 << 32 | var3 & 4294967295L, (long)var4 << 32 | var5 & 4294967295L);
+      } else {
+         return UUID.fromString(var1.nextString());
+      }
+   }
 }
-

@@ -1,22 +1,15 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.plugin.Plugin
- */
 package com.sheldera.nexusnpc.api.util.schedulers;
 
 import org.bukkit.plugin.Plugin;
 
 public interface SchedulerTask {
-    public void cancel();
+   void cancel();
 
-    public Object oP();
+   Object oP();
 
-    public Plugin im();
+   Plugin im();
 
-    public boolean isCancelled();
+   boolean isCancelled();
 
-    public boolean oQ();
+   boolean oQ();
 }
-

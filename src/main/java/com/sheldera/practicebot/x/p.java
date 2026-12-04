@@ -1,73 +1,71 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
 
-import com.sheldera.practicebot.x.f0;
-import com.sheldera.practicebot.x.f1;
-import com.sheldera.practicebot.x.k;
 import java.util.Arrays;
 
-public class p
-implements k {
-    public static final k ag = new p(new f1());
-    private final f0 ah;
+public class p implements k {
+   public static final k ag = new p(new f1());
+   private final f0 ah;
 
-    public p(f0 f02) {
-        this.ah = f02;
-    }
+   public p(f0 var1) {
+      this.ah = var1;
+   }
 
-    @Override
-    public double a(long[] lArray, long[] lArray2) {
-        double d2 = 0.0;
-        double[] dArray = new double[lArray.length];
-        double[] dArray2 = new double[lArray2.length];
-        this.ah.a(lArray, dArray);
-        this.ah.a(lArray2, dArray2);
-        for (int i2 = 0; i2 < lArray.length; ++i2) {
-            double d3 = dArray[i2] - dArray2[i2];
-            d2 += d3 * d3;
-        }
-        return Math.sqrt(d2);
-    }
+   @Override
+   public double a(long[] var1, long[] var2) {
+      double var3 = 0.0;
+      double[] var5 = new double[var1.length];
+      double[] var6 = new double[var2.length];
+      this.ah.a(var1, var5);
+      this.ah.a(var2, var6);
 
-    @Override
-    public void a(double d2, long[] lArray, long[] lArray2, long[] lArray3) {
-        double[] dArray = new double[lArray.length];
-        double[] dArray2 = new double[lArray2.length];
-        double[] dArray3 = new double[lArray3.length];
-        this.ah.a(lArray, dArray);
-        for (int i2 = 0; i2 < lArray.length; ++i2) {
-            dArray2[i2] = dArray[i2] - d2;
-            dArray3[i2] = dArray[i2] + d2;
-        }
-        this.ah.a(dArray2, lArray2);
-        this.ah.a(dArray3, lArray3);
-    }
+      for (int var7 = 0; var7 < var1.length; var7++) {
+         double var8 = var5[var7] - var6[var7];
+         var3 += var8 * var8;
+      }
 
-    @Override
-    public void a(long[] lArray, long[] lArray2, int n2, double[] dArray) {
-        int n3;
-        long l2 = 1L << n2 - 1;
-        if (l2 < 0L) {
-            return;
-        }
-        long l3 = -1L << n2;
-        long l4 = (l3 ^ 0xFFFFFFFFFFFFFFFFL) >> 1;
-        for (n3 = 0; n3 < lArray2.length; ++n3) {
-            long l5 = lArray2[n3] & l3;
-            boolean bl2 = lArray[n3] > (l5 | l4);
-            double d2 = this.ah.f(l5 |= bl2 ? l4 : l2) - this.ah.f(lArray[n3]);
-            dArray[n3] = d2 * d2;
-        }
-        Arrays.sort(dArray);
-        for (n3 = 1; n3 < dArray.length; ++n3) {
-            int n4 = n3;
-            dArray[n4] = dArray[n4] + dArray[n3 - 1];
-        }
-        for (n3 = 0; n3 < dArray.length; ++n3) {
-            dArray[n3] = Math.sqrt(dArray[n3]);
-        }
-    }
+      return Math.sqrt(var3);
+   }
+
+   @Override
+   public void a(double var1, long[] var3, long[] var4, long[] var5) {
+      double[] var6 = new double[var3.length];
+      double[] var7 = new double[var4.length];
+      double[] var8 = new double[var5.length];
+      this.ah.a(var3, var6);
+
+      for (int var9 = 0; var9 < var3.length; var9++) {
+         var7[var9] = var6[var9] - var1;
+         var8[var9] = var6[var9] + var1;
+      }
+
+      this.ah.a(var7, var4);
+      this.ah.a(var8, var5);
+   }
+
+   @Override
+   public void a(long[] var1, long[] var2, int var3, double[] var4) {
+      long var5 = 1L << var3 - 1;
+      if (var5 >= 0L) {
+         long var7 = -1L << var3;
+         long var9 = ~var7 >> 1;
+
+         for (int var11 = 0; var11 < var2.length; var11++) {
+            long var12 = var2[var11] & var7;
+            boolean var14 = var1[var11] > (var12 | var9);
+            var12 |= var14 ? var9 : var5;
+            double var15 = this.ah.f(var12) - this.ah.f(var1[var11]);
+            var4[var11] = var15 * var15;
+         }
+
+         Arrays.sort(var4);
+
+         for (int var17 = 1; var17 < var4.length; var17++) {
+            var4[var17] += var4[var17 - 1];
+         }
+
+         for (int var18 = 0; var18 < var4.length; var18++) {
+            var4[var18] = Math.sqrt(var4[var18]);
+         }
+      }
+   }
 }
-

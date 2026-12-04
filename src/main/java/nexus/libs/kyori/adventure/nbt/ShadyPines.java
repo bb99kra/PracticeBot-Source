@@ -1,20 +1,16 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package nexus.libs.kyori.adventure.nbt;
 
 final class ShadyPines {
-    private ShadyPines() {
-    }
+   private ShadyPines() {
+   }
 
-    static int floor(double d2) {
-        int n2 = (int)d2;
-        return d2 < (double)n2 ? n2 - 1 : n2;
-    }
+   static int floor(double var0) {
+      int var2 = (int)var0;
+      return var0 < var2 ? var2 - 1 : var2;
+   }
 
-    static int floor(float f2) {
-        int n2 = (int)f2;
-        return f2 < (float)n2 ? n2 - 1 : n2;
-    }
+   static int floor(float var0) {
+      int var1 = (int)var0;
+      return var0 < var1 ? var1 - 1 : var1;
+   }
 }
-

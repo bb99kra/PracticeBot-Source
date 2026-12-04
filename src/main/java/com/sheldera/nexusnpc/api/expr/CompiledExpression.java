@@ -1,55 +1,42 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.nexusnpc.api.expr;
 
-import com.sheldera.nexusnpc.api.expr.ExpressionScope;
-
 public interface CompiledExpression {
-    public Object a(ExpressionScope var1);
+   Object a(ExpressionScope var1);
 
-    default public boolean b(ExpressionScope expressionScope) {
-        Object object = this.a(expressionScope);
-        if (object == null) {
-            return false;
-        }
-        if (object instanceof Boolean) {
-            return (Boolean)object;
-        }
-        if (object instanceof Number) {
-            return ((Number)object).doubleValue() != 0.0;
-        }
-        if (object instanceof String) {
-            return !((String)object).isEmpty();
-        }
-        return true;
-    }
+   default boolean b(ExpressionScope var1) {
+      Object var2 = this.a(var1);
+      if (var2 == null) {
+         return false;
+      } else if (var2 instanceof Boolean) {
+         return (Boolean)var2;
+      } else if (var2 instanceof Number) {
+         return ((Number)var2).doubleValue() != 0.0;
+      } else {
+         return var2 instanceof String ? !((String)var2).isEmpty() : true;
+      }
+   }
 
-    default public double c(ExpressionScope expressionScope) {
-        Object object = this.a(expressionScope);
-        if (object == null) {
+   default double c(ExpressionScope var1) {
+      Object var2 = this.a(var1);
+      if (var2 == null) {
+         return 0.0;
+      } else if (var2 instanceof Number) {
+         return ((Number)var2).doubleValue();
+      } else if (var2 instanceof Boolean) {
+         return (Boolean)var2 ? 1.0 : 0.0;
+      } else if (var2 instanceof String) {
+         try {
+            return Double.parseDouble((String)var2);
+         } catch (NumberFormatException var4) {
             return 0.0;
-        }
-        if (object instanceof Number) {
-            return ((Number)object).doubleValue();
-        }
-        if (object instanceof Boolean) {
-            return (Boolean)object != false ? 1.0 : 0.0;
-        }
-        if (object instanceof String) {
-            try {
-                return Double.parseDouble((String)object);
-            }
-            catch (NumberFormatException numberFormatException) {
-                return 0.0;
-            }
-        }
-        return 0.0;
-    }
+         }
+      } else {
+         return 0.0;
+      }
+   }
 
-    default public String d(ExpressionScope expressionScope) {
-        Object object = this.a(expressionScope);
-        return object == null ? "" : object.toString();
-    }
+   default String d(ExpressionScope var1) {
+      Object var2 = this.a(var1);
+      return var2 == null ? "" : var2.toString();
+   }
 }
-

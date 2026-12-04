@@ -1,9 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.NotNull
- */
 package nexus.libs.kyori.adventure.audience;
 
 import java.util.ArrayList;
@@ -11,29 +5,25 @@ import java.util.Collections;
 import java.util.function.Consumer;
 import java.util.stream.Collector;
 import java.util.stream.Collectors;
-import nexus.libs.kyori.adventure.audience.Audience;
-import nexus.libs.kyori.adventure.audience.ForwardingAudience;
 import nexus.libs.kyori.adventure.resource.ResourcePackCallback;
 import nexus.libs.kyori.adventure.text.ComponentLike;
 import org.jetbrains.annotations.NotNull;
 
 public final class Audiences {
-    static final Collector<? super Audience, ?, ForwardingAudience> COLLECTOR = Collectors.collectingAndThen(Collectors.toCollection(ArrayList::new), arrayList -> Audience.audience(Collections.unmodifiableCollection(arrayList)));
+   static final Collector<? super Audience, ?, ForwardingAudience> COLLECTOR = Collectors.collectingAndThen(
+      Collectors.toCollection(ArrayList::new), var0 -> Audience.audience(Collections.unmodifiableCollection(var0))
+   );
 
-    private Audiences() {
-    }
+   private Audiences() {
+   }
 
-    @NotNull
-    public static Consumer<? super Audience> sendingMessage(@NotNull ComponentLike componentLike) {
-        return audience -> audience.sendMessage(componentLike);
-    }
+   @NotNull
+   public static Consumer<? super Audience> sendingMessage(@NotNull ComponentLike var0) {
+      return var1 -> var1.sendMessage(var0);
+   }
 
-    @NotNull
-    static ResourcePackCallback unwrapCallback(Audience audience, Audience audience2, @NotNull ResourcePackCallback resourcePackCallback) {
-        if (resourcePackCallback == ResourcePackCallback.noOp()) {
-            return resourcePackCallback;
-        }
-        return (uUID, resourcePackStatus, audience3) -> resourcePackCallback.packEventReceived(uUID, resourcePackStatus, audience3 == audience2 ? audience : audience3);
-    }
+   @NotNull
+   static ResourcePackCallback unwrapCallback(Audience var0, Audience var1, @NotNull ResourcePackCallback var2) {
+      return var2 == ResourcePackCallback.noOp() ? var2 : (var3, var4, var5) -> var2.packEventReceived(var3, var4, var5 == var1 ? var0 : var5);
+   }
 }
-

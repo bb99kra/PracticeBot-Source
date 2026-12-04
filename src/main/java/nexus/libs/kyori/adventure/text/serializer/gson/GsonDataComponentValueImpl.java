@@ -1,59 +1,51 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.google.gson.JsonElement
- *  org.jetbrains.annotations.NotNull
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.kyori.adventure.text.serializer.gson;
 
 import com.google.gson.JsonElement;
 import java.util.Objects;
 import java.util.stream.Stream;
 import nexus.libs.kyori.adventure.internal.Internals;
-import nexus.libs.kyori.adventure.text.serializer.gson.GsonDataComponentValue;
 import nexus.libs.kyori.examination.ExaminableProperty;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-class GsonDataComponentValueImpl
-implements GsonDataComponentValue {
-    private final JsonElement element;
+class GsonDataComponentValueImpl implements GsonDataComponentValue {
+   private final JsonElement element;
 
-    GsonDataComponentValueImpl(@NotNull JsonElement jsonElement) {
-        this.element = jsonElement;
-    }
+   GsonDataComponentValueImpl(@NotNull JsonElement var1) {
+      this.element = var1;
+   }
 
-    @Override
-    @NotNull
-    public JsonElement element() {
-        return this.element;
-    }
+   @NotNull
+   @Override
+   public JsonElement element() {
+      return this.element;
+   }
 
-    @Override
-    @NotNull
-    public Stream<? extends ExaminableProperty> examinableProperties() {
-        return Stream.of(ExaminableProperty.of("element", this.element));
-    }
+   @NotNull
+   @Override
+   public Stream<? extends ExaminableProperty> examinableProperties() {
+      return Stream.of(ExaminableProperty.of("element", this.element));
+   }
 
-    public String toString() {
-        return Internals.toString(this);
-    }
+   @Override
+   public String toString() {
+      return Internals.toString(this);
+   }
 
-    public boolean equals(@Nullable Object object) {
-        if (this == object) {
-            return true;
-        }
-        if (object == null || this.getClass() != object.getClass()) {
-            return false;
-        }
-        GsonDataComponentValueImpl gsonDataComponentValueImpl = (GsonDataComponentValueImpl)object;
-        return Objects.equals(this.element, gsonDataComponentValueImpl.element);
-    }
+   @Override
+   public boolean equals(@Nullable Object var1) {
+      if (this == var1) {
+         return true;
+      } else if (var1 != null && this.getClass() == var1.getClass()) {
+         GsonDataComponentValueImpl var2 = (GsonDataComponentValueImpl)var1;
+         return Objects.equals(this.element, var2.element);
+      } else {
+         return false;
+      }
+   }
 
-    public int hashCode() {
-        return Objects.hashCode(this.element);
-    }
+   @Override
+   public int hashCode() {
+      return Objects.hashCode(this.element);
+   }
 }
-

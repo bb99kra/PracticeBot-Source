@@ -1,95 +1,89 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
 
-import com.sheldera.practicebot.x.aq;
 import java.util.Arrays;
 
 public class t<T> {
-    private long[] r;
-    private T value;
-    private Object ao;
+   private long[] r;
+   private T value;
+   private Object ao;
 
-    public t(long[] lArray, T t2) {
-        this.r = lArray;
-        this.value = t2;
-    }
+   public t(long[] var1, T var2) {
+      this.r = var1;
+      this.value = (T)var2;
+   }
 
-    public t(t<T> t2) {
-        this.r = Arrays.copyOf(t2.ae(), t2.ae().length);
-        this.value = t2.ag();
-    }
+   public t(t<T> var1) {
+      this.r = Arrays.copyOf(var1.ae(), var1.ae().length);
+      this.value = (T)var1.ag();
+   }
 
-    public long[] ae() {
-        return this.r;
-    }
+   public long[] ae() {
+      return this.r;
+   }
 
-    public T ag() {
-        return this.value == aq.h0 ? null : (T)this.value;
-    }
+   public T ag() {
+      return this.value == aq.h0 ? null : this.value;
+   }
 
-    protected T ay() {
-        return this.value;
-    }
+   protected T ay() {
+      return this.value;
+   }
 
-    protected void b(long[] lArray, T t2) {
-        this.r = lArray;
-        this.value = t2;
-    }
+   protected void b(long[] var1, T var2) {
+      this.r = var1;
+      this.value = (T)var2;
+   }
 
-    public void h(long[] lArray) {
-        this.r = lArray;
-    }
+   public void h(long[] var1) {
+      this.r = var1;
+   }
 
-    public boolean equals(Object object) {
-        if (this == object) {
-            return true;
-        }
-        if (!(object instanceof t)) {
+   @Override
+   public boolean equals(Object var1) {
+      if (this == var1) {
+         return true;
+      } else if (!(var1 instanceof t)) {
+         return false;
+      } else {
+         t var2 = (t)var1;
+         if (!Arrays.equals(this.r, var2.r)) {
             return false;
-        }
-        t t2 = (t)object;
-        if (!Arrays.equals(this.r, t2.r)) {
-            return false;
-        }
-        return !(this.value != null ? !this.value.equals(t2.value) : t2.value != null);
-    }
+         } else {
+            return this.value != null ? this.value.equals(var2.value) : var2.value == null;
+         }
+      }
+   }
 
-    public int hashCode() {
-        int n2 = this.r != null ? Arrays.hashCode(this.r) : 0;
-        n2 = 31 * n2 + (this.value != null ? this.value.hashCode() : 0);
-        return n2;
-    }
+   @Override
+   public int hashCode() {
+      int var1 = this.r != null ? Arrays.hashCode(this.r) : 0;
+      return 31 * var1 + (this.value != null ? this.value.hashCode() : 0);
+   }
 
-    public void c(T t2) {
-        this.value = t2;
-    }
+   public void c(T var1) {
+      this.value = (T)var1;
+   }
 
-    public void h(T t2) {
-        this.value = t2;
-        this.ao = null;
-    }
+   public void h(T var1) {
+      this.value = (T)var1;
+      this.ao = null;
+   }
 
-    public void i(Object object) {
-        this.value = null;
-        this.ao = object;
-    }
+   public void i(Object var1) {
+      this.value = null;
+      this.ao = var1;
+   }
 
-    public String toString() {
-        return Arrays.toString(this.r);
-    }
+   @Override
+   public String toString() {
+      return Arrays.toString(this.r);
+   }
 
-    public Object az() {
-        return this.ao;
-    }
+   public Object az() {
+      return this.ao;
+   }
 
-    public boolean ba() {
-        return this.ao != null;
-    }
-
-    static /* synthetic */ long[] a(t t2) {
-        return t2.r;
-    }
+   public boolean ba() {
+      return this.ao != null;
+   }
 }
-

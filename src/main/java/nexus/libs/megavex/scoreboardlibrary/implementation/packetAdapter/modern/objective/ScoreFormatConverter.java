@@ -1,9 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.megavex.scoreboardlibrary.implementation.packetAdapter.modern.objective;
 
 import java.util.Locale;
@@ -20,49 +14,46 @@ import nexus.libs.megavex.scoreboardlibrary.implementation.packetAdapter.util.re
 import org.jetbrains.annotations.Nullable;
 
 public final class ScoreFormatConverter {
-    private static final Object STYLE_CODEC;
-    private static final Object BLANK;
-    private static final ConstructorAccessor<?> STYLED_CONSTRUCTOR;
-    private static final ConstructorAccessor<?> FIXED_CONSTRUCTOR;
+   private static final Object STYLE_CODEC;
+   private static final Object BLANK;
+   private static final ConstructorAccessor<?> STYLED_CONSTRUCTOR;
+   private static final ConstructorAccessor<?> FIXED_CONSTRUCTOR;
 
-    private ScoreFormatConverter() {
-    }
+   private ScoreFormatConverter() {
+   }
 
-    @Nullable
-    public static Object convert(@Nullable Locale locale, @Nullable ScoreFormat scoreFormat) {
-        if (scoreFormat == null || !PacketAccessors.IS_1_20_3_OR_ABOVE) {
-            return null;
-        }
-        if (scoreFormat == ScoreFormat.blank()) {
-            return BLANK;
-        }
-        if (scoreFormat instanceof ScoreFormat$Styled) {
-            Object object = RelocatedGson.convertToServerGson(GsonComponentSerializer.gson().serializer().toJsonTree((Object)((ScoreFormat$Styled)scoreFormat).style()));
-            Object object2 = PacketAccessors.CODEC_PARSE.invoke(STYLE_CODEC, PacketAccessors.JSON_OPS, object);
-            Object t2 = ((Optional)PacketAccessors.RESULT_UNWRAP_METHOD.invoke(object2)).get();
-            return STYLED_CONSTRUCTOR.invoke(t2);
-        }
-        if (scoreFormat instanceof ScoreFormat$Fixed) {
-            return FIXED_CONSTRUCTOR.invoke(ModernComponentProvider.fromAdventure(((ScoreFormat$Fixed)scoreFormat).content(), locale));
-        }
-        throw new IllegalArgumentException("Invalid score format: " + scoreFormat);
-    }
+   @Nullable
+   public static Object convert(@Nullable Locale var0, @Nullable ScoreFormat var1) {
+      if (var1 == null || !PacketAccessors.IS_1_20_3_OR_ABOVE) {
+         return null;
+      } else if (var1 == ScoreFormat.blank()) {
+         return BLANK;
+      } else if (var1 instanceof ScoreFormat$Styled) {
+         Object var2 = RelocatedGson.convertToServerGson(GsonComponentSerializer.gson().serializer().toJsonTree(((ScoreFormat$Styled)var1).style()));
+         Object var3 = PacketAccessors.CODEC_PARSE.invoke(STYLE_CODEC, PacketAccessors.JSON_OPS, var2);
+         Object var4 = ((Optional)PacketAccessors.RESULT_UNWRAP_METHOD.invoke(var3)).get();
+         return STYLED_CONSTRUCTOR.invoke(var4);
+      } else if (var1 instanceof ScoreFormat$Fixed) {
+         return FIXED_CONSTRUCTOR.invoke(ModernComponentProvider.fromAdventure(((ScoreFormat$Fixed)var1).content(), var0));
+      } else {
+         throw new IllegalArgumentException("Invalid score format: " + var1);
+      }
+   }
 
-    static {
-        if (PacketAccessors.IS_1_20_3_OR_ABOVE) {
-            STYLE_CODEC = ReflectUtil.findFieldUnchecked(PacketAccessors.STYLE_SERIALIZER_CLASS, 0, PacketAccessors.CODEC_CLASS, true).get(null);
-            Class<?> clazz = ReflectUtil.getClassOrThrow("net.minecraft.network.chat.numbers.BlankFormat");
-            BLANK = ReflectUtil.findFieldUnchecked(clazz, 0, clazz, true).get(null);
-            Class<?> clazz2 = ReflectUtil.getClassOrThrow("net.minecraft.network.chat.numbers.StyledFormat");
-            STYLED_CONSTRUCTOR = ReflectUtil.findConstructor(clazz2, PacketAccessors.STYLE_CLASS);
-            Class<?> clazz3 = ReflectUtil.getClassOrThrow("net.minecraft.network.chat.numbers.FixedFormat");
-            FIXED_CONSTRUCTOR = ReflectUtil.findConstructor(clazz3, PacketAccessors.COMPONENT_CLASS);
-        } else {
-            STYLE_CODEC = null;
-            BLANK = null;
-            STYLED_CONSTRUCTOR = null;
-            FIXED_CONSTRUCTOR = null;
-        }
-    }
+   static {
+      if (PacketAccessors.IS_1_20_3_OR_ABOVE) {
+         STYLE_CODEC = ReflectUtil.findFieldUnchecked(PacketAccessors.STYLE_SERIALIZER_CLASS, 0, PacketAccessors.CODEC_CLASS, true).get(null);
+         Class var0 = ReflectUtil.getClassOrThrow("net.minecraft.network.chat.numbers.BlankFormat");
+         BLANK = ReflectUtil.findFieldUnchecked(var0, 0, var0, true).get(null);
+         Class var1 = ReflectUtil.getClassOrThrow("net.minecraft.network.chat.numbers.StyledFormat");
+         STYLED_CONSTRUCTOR = ReflectUtil.findConstructor(var1, PacketAccessors.STYLE_CLASS);
+         Class var2 = ReflectUtil.getClassOrThrow("net.minecraft.network.chat.numbers.FixedFormat");
+         FIXED_CONSTRUCTOR = ReflectUtil.findConstructor(var2, PacketAccessors.COMPONENT_CLASS);
+      } else {
+         STYLE_CODEC = null;
+         BLANK = null;
+         STYLED_CONSTRUCTOR = null;
+         FIXED_CONSTRUCTOR = null;
+      }
+   }
 }
-

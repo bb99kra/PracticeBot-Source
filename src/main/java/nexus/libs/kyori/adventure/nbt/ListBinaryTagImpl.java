@@ -1,11 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.Debug$Renderer
- *  org.jetbrains.annotations.NotNull
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.kyori.adventure.nbt;
 
 import java.util.ArrayList;
@@ -18,219 +10,227 @@ import java.util.Spliterator;
 import java.util.Spliterators;
 import java.util.function.Consumer;
 import java.util.stream.Stream;
-import nexus.libs.kyori.adventure.nbt.AbstractBinaryTag;
-import nexus.libs.kyori.adventure.nbt.BinaryTag;
-import nexus.libs.kyori.adventure.nbt.BinaryTagType;
-import nexus.libs.kyori.adventure.nbt.BinaryTagTypes;
-import nexus.libs.kyori.adventure.nbt.CompoundBinaryTag;
-import nexus.libs.kyori.adventure.nbt.ListBinaryTag;
-import nexus.libs.kyori.adventure.nbt.ListBinaryTag0;
-import nexus.libs.kyori.adventure.nbt.ListBinaryTagImpl$1;
 import nexus.libs.kyori.examination.ExaminableProperty;
-import org.jetbrains.annotations.Debug;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import org.jetbrains.annotations.Debug.Renderer;
 
-@Debug.Renderer(text="\"ListBinaryTag[type=\" + this.type.toString() + \"]\"", childrenArray="this.tags.toArray()", hasChildren="!this.tags.isEmpty()")
-final class ListBinaryTagImpl
-extends AbstractBinaryTag
-implements ListBinaryTag {
-    static final ListBinaryTag EMPTY = new ListBinaryTagImpl(BinaryTagTypes.END, false, Collections.emptyList());
-    private final List<BinaryTag> tags;
-    private final boolean permitsHeterogeneity;
-    private final BinaryTagType<? extends BinaryTag> elementType;
-    private final int hashCode;
+@Renderer(
+   text = "\"ListBinaryTag[type=\" + this.type.toString() + \"]\"",
+   childrenArray = "this.tags.toArray()",
+   hasChildren = "!this.tags.isEmpty()"
+)
+final class ListBinaryTagImpl extends AbstractBinaryTag implements ListBinaryTag {
+   static final ListBinaryTag EMPTY = new ListBinaryTagImpl(BinaryTagTypes.END, false, Collections.emptyList());
+   private final List<BinaryTag> tags;
+   private final boolean permitsHeterogeneity;
+   private final BinaryTagType<? extends BinaryTag> elementType;
+   private final int hashCode;
 
-    ListBinaryTagImpl(BinaryTagType<? extends BinaryTag> binaryTagType, boolean bl2, List<BinaryTag> list) {
-        this.tags = Collections.unmodifiableList(list);
-        this.permitsHeterogeneity = bl2;
-        this.elementType = binaryTagType;
-        this.hashCode = list.hashCode();
-    }
+   ListBinaryTagImpl(BinaryTagType<? extends BinaryTag> var1, boolean var2, List<BinaryTag> var3) {
+      this.tags = Collections.unmodifiableList(var3);
+      this.permitsHeterogeneity = var2;
+      this.elementType = var1;
+      this.hashCode = var3.hashCode();
+   }
 
-    @Override
-    @NotNull
-    public BinaryTagType<? extends BinaryTag> elementType() {
-        return this.elementType;
-    }
+   @NotNull
+   @Override
+   public BinaryTagType<? extends BinaryTag> elementType() {
+      return this.elementType;
+   }
 
-    @Override
-    public int size() {
-        return this.tags.size();
-    }
+   @Override
+   public int size() {
+      return this.tags.size();
+   }
 
-    @Override
-    public boolean isEmpty() {
-        return this.tags.isEmpty();
-    }
+   @Override
+   public boolean isEmpty() {
+      return this.tags.isEmpty();
+   }
 
-    @Override
-    @NotNull
-    public BinaryTag get(int n2) {
-        return this.tags.get(n2);
-    }
+   @NotNull
+   @Override
+   public BinaryTag get(int var1) {
+      return this.tags.get(var1);
+   }
 
-    @Override
-    @NotNull
-    public ListBinaryTag set(int n2, @NotNull BinaryTag binaryTag, @Nullable Consumer<? super BinaryTag> consumer) {
-        BinaryTagType<?> binaryTagType = ListBinaryTagImpl.validateTagType(binaryTag, this.elementType, this.permitsHeterogeneity);
-        return this.edit(list -> {
-            BinaryTag binaryTag2 = list.set(n2, binaryTag);
-            if (consumer != null) {
-                consumer.accept(binaryTag2);
+   @NotNull
+   @Override
+   public ListBinaryTag set(int var1, @NotNull BinaryTag var2, @Nullable Consumer<? super BinaryTag> var3) {
+      BinaryTagType var4 = validateTagType(var2, this.elementType, this.permitsHeterogeneity);
+      return this.edit(var3x -> {
+         BinaryTag var4x = var3x.set(var1, var2);
+         if (var3 != null) {
+            var3.accept(var4x);
+         }
+      }, var4);
+   }
+
+   @NotNull
+   @Override
+   public ListBinaryTag remove(int var1, @Nullable Consumer<? super BinaryTag> var2) {
+      return this.edit(var2x -> {
+         BinaryTag var3 = var2x.remove(var1);
+         if (var2 != null) {
+            var2.accept(var3);
+         }
+      }, null);
+   }
+
+   @NotNull
+   public ListBinaryTag add(BinaryTag var1) {
+      BinaryTagType var2 = validateTagType(var1, this.elementType, this.permitsHeterogeneity);
+      return this.edit(var1x -> var1x.add(var1), var2);
+   }
+
+   @NotNull
+   public ListBinaryTag add(Iterable<? extends BinaryTag> var1) {
+      if (var1 instanceof Collection && ((Collection)var1).isEmpty()) {
+         return this;
+      } else {
+         BinaryTagType var2 = validateTagType(var1, this.permitsHeterogeneity);
+         return this.edit(var1x -> {
+            for (BinaryTag var3 : var1) {
+               var1x.add(var3);
             }
-        }, binaryTagType);
-    }
+         }, var2);
+      }
+   }
 
-    @Override
-    @NotNull
-    public ListBinaryTag remove(int n2, @Nullable Consumer<? super BinaryTag> consumer) {
-        return this.edit(list -> {
-            BinaryTag binaryTag = (BinaryTag)list.remove(n2);
-            if (consumer != null) {
-                consumer.accept(binaryTag);
+   static void noAddEnd(BinaryTag var0) {
+      if (var0.type() == BinaryTagTypes.END) {
+         throw new IllegalArgumentException(String.format("Cannot add a %s to a %s", BinaryTagTypes.END, BinaryTagTypes.LIST));
+      }
+   }
+
+   static BinaryTagType<?> validateTagType(Iterable<? extends BinaryTag> var0, boolean var1) {
+      BinaryTagType var2 = null;
+
+      for (BinaryTag var4 : var0) {
+         if (var2 == null) {
+            noAddEnd(var4);
+            var2 = var4.type();
+         } else {
+            validateTagType(var4, var2, var1);
+            if (var2 != var4.type()) {
+               var2 = BinaryTagTypes.LIST_WILDCARD;
             }
-        }, null);
-    }
+         }
+      }
 
-    @Override
-    @NotNull
-    public ListBinaryTag add(BinaryTag binaryTag) {
-        BinaryTagType<?> binaryTagType = ListBinaryTagImpl.validateTagType(binaryTag, this.elementType, this.permitsHeterogeneity);
-        return this.edit(list -> list.add(binaryTag), binaryTagType);
-    }
+      return var2;
+   }
 
-    @Override
-    @NotNull
-    public ListBinaryTag add(Iterable<? extends BinaryTag> iterable) {
-        if (iterable instanceof Collection && ((Collection)iterable).isEmpty()) {
-            return this;
-        }
-        BinaryTagType<?> binaryTagType = ListBinaryTagImpl.validateTagType(iterable, this.permitsHeterogeneity);
-        return this.edit(list -> {
-            for (BinaryTag binaryTag : iterable) {
-                list.add(binaryTag);
+   static BinaryTagType<?> validateTagType(BinaryTag var0, BinaryTagType<? extends BinaryTag> var1, boolean var2) {
+      noAddEnd(var0);
+      if (var1 == BinaryTagTypes.END) {
+         return var0.type();
+      } else if (var0.type() != var1 && !var2) {
+         throw new IllegalArgumentException(String.format("Trying to add tag of type %s to list of %s", var0.type(), var1));
+      } else {
+         return var0.type() != var1 ? BinaryTagTypes.LIST_WILDCARD : var1;
+      }
+   }
+
+   private ListBinaryTag edit(Consumer<List<BinaryTag>> var1, @Nullable BinaryTagType<? extends BinaryTag> var2) {
+      ArrayList var3 = new ArrayList<>(this.tags);
+      var1.accept(var3);
+      BinaryTagType var4 = this.elementType;
+      if (var2 != null) {
+         var4 = var2;
+      }
+
+      return new ListBinaryTagImpl(var4, this.permitsHeterogeneity, new ArrayList<>(var3));
+   }
+
+   @NotNull
+   @Override
+   public Stream<BinaryTag> stream() {
+      return this.tags.stream();
+   }
+
+   @NotNull
+   @Override
+   public ListBinaryTag unwrapHeterogeneity() {
+      if (this.permitsHeterogeneity) {
+         return this;
+      } else if (this.elementType != BinaryTagTypes.COMPOUND) {
+         return new ListBinaryTagImpl(this.elementType, true, this.tags);
+      } else {
+         ArrayList var1 = null;
+         ListIterator var3 = this.tags.listIterator();
+
+         while (var3.hasNext()) {
+            BinaryTag var2 = (BinaryTag)var3.next();
+            BinaryTag var4 = ListBinaryTag0.unbox((CompoundBinaryTag)var2);
+            if (var4 != var2 && var1 == null) {
+               var1 = new ArrayList(this.tags.size());
+               int var5 = var3.nextIndex() - 1;
+
+               for (int var6 = 0; var6 < var5; var6++) {
+                  var1.add(this.tags.get(var6));
+               }
             }
-        }, binaryTagType);
-    }
 
-    static void noAddEnd(BinaryTag binaryTag) {
-        if (binaryTag.type() == BinaryTagTypes.END) {
-            throw new IllegalArgumentException(String.format("Cannot add a %s to a %s", BinaryTagTypes.END, BinaryTagTypes.LIST));
-        }
-    }
-
-    static BinaryTagType<?> validateTagType(Iterable<? extends BinaryTag> iterable, boolean bl2) {
-        BinaryTagType<? extends BinaryTag> binaryTagType = null;
-        for (BinaryTag binaryTag : iterable) {
-            if (binaryTagType == null) {
-                ListBinaryTagImpl.noAddEnd(binaryTag);
-                binaryTagType = binaryTag.type();
-                continue;
+            if (var1 != null) {
+               var1.add(var4);
             }
-            ListBinaryTagImpl.validateTagType(binaryTag, binaryTagType, bl2);
-            if (binaryTagType == binaryTag.type()) continue;
-            binaryTagType = BinaryTagTypes.LIST_WILDCARD;
-        }
-        return binaryTagType;
-    }
+         }
 
-    static BinaryTagType<?> validateTagType(BinaryTag binaryTag, BinaryTagType<? extends BinaryTag> binaryTagType, boolean bl2) {
-        ListBinaryTagImpl.noAddEnd(binaryTag);
-        if (binaryTagType == BinaryTagTypes.END) {
-            return binaryTag.type();
-        }
-        if (binaryTag.type() != binaryTagType && !bl2) {
-            throw new IllegalArgumentException(String.format("Trying to add tag of type %s to list of %s", binaryTag.type(), binaryTagType));
-        }
-        return binaryTag.type() != binaryTagType ? BinaryTagTypes.LIST_WILDCARD : binaryTagType;
-    }
+         return new ListBinaryTagImpl(
+            var1 == null ? BinaryTagTypes.COMPOUND : BinaryTagTypes.LIST_WILDCARD, true, (List<BinaryTag>)(var1 == null ? this.tags : var1)
+         );
+      }
+   }
 
-    private ListBinaryTag edit(Consumer<List<BinaryTag>> consumer, @Nullable BinaryTagType<? extends BinaryTag> binaryTagType) {
-        ArrayList<BinaryTag> arrayList = new ArrayList<BinaryTag>(this.tags);
-        consumer.accept(arrayList);
-        BinaryTagType<? extends BinaryTag> binaryTagType2 = this.elementType;
-        if (binaryTagType != null) {
-            binaryTagType2 = binaryTagType;
-        }
-        return new ListBinaryTagImpl(binaryTagType2, this.permitsHeterogeneity, new ArrayList<BinaryTag>(arrayList));
-    }
+   @NotNull
+   @Override
+   public ListBinaryTag wrapHeterogeneity() {
+      if (this.elementType != BinaryTagTypes.LIST_WILDCARD) {
+         return this;
+      } else {
+         ArrayList var1 = new ArrayList(this.tags.size());
 
-    @Override
-    @NotNull
-    public Stream<BinaryTag> stream() {
-        return this.tags.stream();
-    }
+         for (BinaryTag var3 : this.tags) {
+            var1.add(ListBinaryTag0.box(var3));
+         }
 
-    @Override
-    @NotNull
-    public ListBinaryTag unwrapHeterogeneity() {
-        if (!this.permitsHeterogeneity) {
-            if (this.elementType != BinaryTagTypes.COMPOUND) {
-                return new ListBinaryTagImpl(this.elementType, true, this.tags);
-            }
-            List<BinaryTag> list = null;
-            ListIterator<BinaryTag> listIterator = this.tags.listIterator();
-            while (listIterator.hasNext()) {
-                BinaryTag binaryTag = listIterator.next();
-                BinaryTag binaryTag2 = ListBinaryTag0.unbox((CompoundBinaryTag)binaryTag);
-                if (binaryTag2 != binaryTag && list == null) {
-                    list = new ArrayList<BinaryTag>(this.tags.size());
-                    int n2 = listIterator.nextIndex() - 1;
-                    for (int i2 = 0; i2 < n2; ++i2) {
-                        list.add(this.tags.get(i2));
-                    }
-                }
-                if (list == null) continue;
-                list.add(binaryTag2);
-            }
-            return new ListBinaryTagImpl(list == null ? BinaryTagTypes.COMPOUND : BinaryTagTypes.LIST_WILDCARD, true, list == null ? this.tags : list);
-        }
-        return this;
-    }
+         return new ListBinaryTagImpl(BinaryTagTypes.COMPOUND, false, var1);
+      }
+   }
 
-    @Override
-    @NotNull
-    public ListBinaryTag wrapHeterogeneity() {
-        if (this.elementType != BinaryTagTypes.LIST_WILDCARD) {
-            return this;
-        }
-        ArrayList<BinaryTag> arrayList = new ArrayList<BinaryTag>(this.tags.size());
-        for (BinaryTag binaryTag : this.tags) {
-            arrayList.add(ListBinaryTag0.box(binaryTag));
-        }
-        return new ListBinaryTagImpl(BinaryTagTypes.COMPOUND, false, arrayList);
-    }
+   @NotNull
+   @Override
+   public Iterator<BinaryTag> iterator() {
+      Iterator var1 = this.tags.iterator();
+      return new ListBinaryTagImpl$1(this, var1);
+   }
 
-    @Override
-    @NotNull
-    public Iterator<BinaryTag> iterator() {
-        Iterator<BinaryTag> iterator = this.tags.iterator();
-        return new ListBinaryTagImpl$1(this, iterator);
-    }
+   @Override
+   public void forEach(Consumer<? super BinaryTag> var1) {
+      this.tags.forEach(var1);
+   }
 
-    @Override
-    public void forEach(Consumer<? super BinaryTag> consumer) {
-        this.tags.forEach(consumer);
-    }
+   @Override
+   public Spliterator<BinaryTag> spliterator() {
+      return Spliterators.spliterator(this.tags, 1040);
+   }
 
-    @Override
-    public Spliterator<BinaryTag> spliterator() {
-        return Spliterators.spliterator(this.tags, 1040);
-    }
+   @Override
+   public boolean equals(Object var1) {
+      return this == var1 || var1 instanceof ListBinaryTagImpl && this.tags.equals(((ListBinaryTagImpl)var1).tags);
+   }
 
-    public boolean equals(Object object) {
-        return this == object || object instanceof ListBinaryTagImpl && this.tags.equals(((ListBinaryTagImpl)object).tags);
-    }
+   @Override
+   public int hashCode() {
+      return this.hashCode;
+   }
 
-    public int hashCode() {
-        return this.hashCode;
-    }
-
-    @Override
-    @NotNull
-    public Stream<? extends ExaminableProperty> examinableProperties() {
-        return Stream.of(ExaminableProperty.of("tags", this.tags), ExaminableProperty.of("type", this.elementType));
-    }
+   @NotNull
+   @Override
+   public Stream<? extends ExaminableProperty> examinableProperties() {
+      return Stream.of(ExaminableProperty.of("tags", this.tags), ExaminableProperty.of("type", this.elementType));
+   }
 }
-

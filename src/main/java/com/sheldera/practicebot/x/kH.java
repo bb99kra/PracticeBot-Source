@@ -1,46 +1,31 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.Location
- */
 package com.sheldera.practicebot.x;
 
 import com.sheldera.nexusnpc.api.npc.NPC;
 import com.sheldera.nexusnpc.api.persistence.Persist;
-import com.sheldera.practicebot.x.kN;
-import com.sheldera.practicebot.x.nL;
 import org.bukkit.Location;
 
-public class kH
-implements kN {
-    @Persist
-    private float speed = 1.0f;
-    private static final /* synthetic */ String bxX;
+public class kH implements kN {
+   @Persist
+   private float speed = 1.0F;
 
-    public kH() {
-    }
+   public kH() {
+   }
 
-    public kH(float f2) {
-        this.speed = f2;
-    }
+   public kH(float var1) {
+      this.speed = var1;
+   }
 
-    @Override
-    public String fM() {
-        return String.format(bxX, Float.valueOf(this.speed));
-    }
+   @Override
+   public String fM() {
+      return String.format(bxX, this.speed);
+   }
 
-    public float sw() {
-        return this.speed;
-    }
+   public float sw() {
+      return this.speed;
+   }
 
-    @Override
-    public void g(NPC nPC, Location location) {
-        nPC.jn().iI().g(this.speed);
-    }
-
-    static {
-        bxX = nL.h("1PAzjb/G2tiPUqqf06kENJZghKZVOQ==", 856430487);
-    }
+   @Override
+   public void g(NPC var1, Location var2) {
+      var1.jn().iI().g(this.speed);
+   }
 }
-

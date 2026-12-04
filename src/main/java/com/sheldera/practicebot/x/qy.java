@@ -1,22 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.Bukkit
- *  org.bukkit.Chunk
- *  org.bukkit.Location
- *  org.bukkit.World
- *  org.bukkit.command.CommandSender
- *  org.bukkit.entity.Entity
- *  org.bukkit.entity.Player
- *  org.bukkit.generator.WorldInfo
- */
 package com.sheldera.practicebot.x;
 
 import com.sheldera.practicebot.PracticeBotPlugin;
-import com.sheldera.practicebot.x.nY;
-import com.sheldera.practicebot.x.qA;
-import com.sheldera.practicebot.x.qz;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -36,166 +20,173 @@ import org.bukkit.entity.Player;
 import org.bukkit.generator.WorldInfo;
 
 final class qy {
-    private static final long cJM = 30000L;
-    private final PracticeBotPlugin cJN;
-    private final Map<String, qA> cJO = new ConcurrentHashMap<String, qA>();
+   private static final long cJM = 30000L;
+   private final PracticeBotPlugin cJN;
+   private final Map<String, qA> cJO = new ConcurrentHashMap<>();
 
-    qy(PracticeBotPlugin practiceBotPlugin) {
-        this.cJN = practiceBotPlugin;
-    }
+   qy(PracticeBotPlugin var1) {
+      this.cJN = var1;
+   }
 
-    boolean f(CommandSender commandSender, String[] stringArray) {
-        World world;
-        if (stringArray.length > 3) {
-            return this.ab(commandSender);
-        }
-        boolean bl2 = false;
-        String string = null;
-        for (int i2 = 1; i2 < stringArray.length; ++i2) {
-            if (stringArray[i2].equalsIgnoreCase("confirm")) {
-                bl2 = true;
-                continue;
+   boolean f(CommandSender var1, String[] var2) {
+      if (var2.length > 3) {
+         return this.ab(var1);
+      } else {
+         boolean var3 = false;
+         String var4 = null;
+
+         for (int var5 = 1; var5 < var2.length; var5++) {
+            if (var2[var5].equalsIgnoreCase("confirm")) {
+               var3 = true;
+            } else {
+               if (var4 != null) {
+                  return this.ab(var1);
+               }
+
+               var4 = var2[var5];
             }
-            if (string == null) {
-                string = stringArray[i2];
-                continue;
-            }
-            return this.ab(commandSender);
-        }
-        World world2 = world = string == null ? null : this.dl(string);
-        if (string != null && world == null) {
-            commandSender.sendMessage(nY.d("cleanup-admin.world-not-found", "{world}", string));
+         }
+
+         World var9 = var4 == null ? null : this.dl(var4);
+         if (var4 != null && var9 == null) {
+            var1.sendMessage(nY.d("cleanup-admin.world-not-found", "{world}", var4));
             return true;
-        }
-        String string2 = world == null ? "*" : world.getUID().toString();
-        String string3 = this.aa(commandSender);
-        if (!bl2) {
-            this.a(commandSender, world, false, qz2 -> {
-                if (qz2.Hb() > 0) {
-                    this.cJO.put(string3, new qA(string2, System.currentTimeMillis() + 30000L));
-                } else {
-                    this.cJO.remove(string3);
-                }
-                commandSender.sendMessage(nY.d("cleanup-admin.scan", "{scope}", this.h(world), "{npcs}", String.valueOf(qz2.Hc()), "{nameplates}", String.valueOf(qz2.Hd())));
-                if (qz2.Hb() > 0) {
-                    commandSender.sendMessage(nY.d("cleanup-admin.confirm", new String[]{"{command}", world == null ? "/pbadmin cleanup confirm" : "/pbadmin cleanup " + world.getName() + " confirm"}));
-                }
-            });
-            return true;
-        }
-        qA qA2 = this.cJO.remove(string3);
-        if (qA2 == null || qA2.Fp() < System.currentTimeMillis() || !qA2.He().equals(string2)) {
-            commandSender.sendMessage(nY.cK("cleanup-admin.expired"));
-            return true;
-        }
-        this.a(commandSender, world, true, qz2 -> commandSender.sendMessage(nY.d("cleanup-admin.cleaned", "{scope}", this.h(world), "{npcs}", String.valueOf(qz2.Hc()), "{nameplates}", String.valueOf(qz2.Hd()))));
-        return true;
-    }
+         } else {
+            String var6 = var9 == null ? "*" : var9.getUID().toString();
+            String var7 = this.aa(var1);
+            if (!var3) {
+               this.a(
+                  var1,
+                  var9,
+                  false,
+                  var5x -> {
+                     if (var5x.Hb() > 0) {
+                        this.cJO.put(var7, new qA(var6, System.currentTimeMillis() + 30000L));
+                     } else {
+                        this.cJO.remove(var7);
+                     }
 
-    List<String> h(String[] stringArray) {
-        if (stringArray.length == 2) {
-            ArrayList<String> arrayList = new ArrayList<String>(List.of("confirm"));
-            Bukkit.getWorlds().stream().map(WorldInfo::getName).forEach(arrayList::add);
-            return this.a(arrayList, stringArray[1]);
-        }
-        if (stringArray.length == 3 && !stringArray[1].equalsIgnoreCase("confirm")) {
-            return this.a(List.of("confirm"), stringArray[2]);
-        }
-        return List.of();
-    }
-
-    private void a(CommandSender commandSender, World world, boolean bl2, Consumer<qz> consumer) {
-        commandSender.sendMessage(nY.d("cleanup-admin.started", "{mode}", bl2 ? "cleanup" : "scan", "{scope}", this.h(world)));
-        int n2 = bl2 ? this.cJN.BE().e(world) : this.cJN.BE().d(world).size();
-        this.cJN.BD().m(() -> {
-            Object object2;
-            ArrayList arrayList = new ArrayList();
-            List<World> list = world == null ? Bukkit.getWorlds() : List.of(world);
-            for (Object object2 : list) {
-                Collections.addAll(arrayList, object2.getLoadedChunks());
+                     var1.sendMessage(
+                        nY.d("cleanup-admin.scan", "{scope}", this.h(var9), "{npcs}", String.valueOf(var5x.Hc()), "{nameplates}", String.valueOf(var5x.Hd()))
+                     );
+                     if (var5x.Hb() > 0) {
+                        var1.sendMessage(
+                           nY.d(
+                              "cleanup-admin.confirm",
+                              "{command}",
+                              var9 == null ? "/pbadmin cleanup confirm" : "/pbadmin cleanup " + var9.getName() + " confirm"
+                           )
+                        );
+                     }
+                  }
+               );
+               return true;
+            } else {
+               qA var8 = this.cJO.remove(var7);
+               if (var8 != null && var8.Fp() >= System.currentTimeMillis() && var8.He().equals(var6)) {
+                  this.a(
+                     var1,
+                     var9,
+                     true,
+                     var3x -> var1.sendMessage(
+                        nY.d("cleanup-admin.cleaned", "{scope}", this.h(var9), "{npcs}", String.valueOf(var3x.Hc()), "{nameplates}", String.valueOf(var3x.Hd()))
+                     )
+                  );
+                  return true;
+               } else {
+                  var1.sendMessage(nY.cK("cleanup-admin.expired"));
+                  return true;
+               }
             }
-            if (arrayList.isEmpty()) {
-                this.a(commandSender, consumer, new qz(n2, 0));
-                return;
+         }
+      }
+   }
+
+   List<String> h(String[] var1) {
+      if (var1.length == 2) {
+         ArrayList var2 = new ArrayList<>(List.of("confirm"));
+         Bukkit.getWorlds().stream().map(WorldInfo::getName).forEach(var2::add);
+         return this.a(var2, var1[1]);
+      } else {
+         return var1.length == 3 && !var1[1].equalsIgnoreCase("confirm") ? this.a(List.of("confirm"), var1[2]) : List.of();
+      }
+   }
+
+   private void a(CommandSender var1, World var2, boolean var3, Consumer<qz> var4) {
+      var1.sendMessage(nY.d("cleanup-admin.started", "{mode}", var3 ? "cleanup" : "scan", "{scope}", this.h(var2)));
+      int var5 = var3 ? this.cJN.BE().e(var2) : this.cJN.BE().d(var2).size();
+      this.cJN.BD().m(() -> {
+         ArrayList var6 = new ArrayList();
+
+         for (World var9 : var2 == null ? Bukkit.getWorlds() : List.of(var2)) {
+            Collections.addAll(var6, var9.getLoadedChunks());
+         }
+
+         if (var6.isEmpty()) {
+            this.a(var1, var4, new qz(var5, 0));
+         } else {
+            AtomicInteger var16 = new AtomicInteger(var6.size());
+            AtomicInteger var17 = new AtomicInteger();
+            AtomicBoolean var10 = new AtomicBoolean();
+            Runnable var11 = () -> {
+               if (var10.compareAndSet(false, true)) {
+                  this.a(var1, var4, new qz(var5, var17.get()));
+               }
+            };
+            this.cJN.BD().c(var11, 100L);
+
+            for (Chunk var13 : var6) {
+               World var14 = var13.getWorld();
+               Location var15 = new Location(var14, (var13.getX() << 4) + 8, var14.getMinHeight(), (var13.getZ() << 4) + 8);
+               this.cJN.BD().c(var15, () -> {
+                  try {
+                     for (Entity var9x : var13.getEntities()) {
+                        if (this.cJN.BE().aa(var9x) && !this.cJN.BE().ab(var9x)) {
+                           var17.incrementAndGet();
+                           if (var3) {
+                              var9x.remove();
+                           }
+                        }
+                     }
+                  } finally {
+                     if (var16.decrementAndGet() == 0) {
+                        var11.run();
+                     }
+                  }
+               });
             }
-            AtomicInteger atomicInteger = new AtomicInteger(arrayList.size());
-            object2 = new AtomicInteger();
-            AtomicBoolean atomicBoolean = new AtomicBoolean();
-            Runnable runnable = () -> this.a(atomicBoolean, commandSender, consumer, n2, (AtomicInteger)object2);
-            this.cJN.BD().c(runnable, 100L);
-            for (Chunk chunk : arrayList) {
-                World world2 = chunk.getWorld();
-                Location location = new Location(world2, (double)((chunk.getX() << 4) + 8), (double)world2.getMinHeight(), (double)((chunk.getZ() << 4) + 8));
-                this.cJN.BD().c(location, () -> this.a(chunk, (AtomicInteger)object2, bl2, atomicInteger, runnable));
-            }
-        });
-    }
+         }
+      });
+   }
 
-    private void a(CommandSender commandSender, Consumer<qz> consumer, qz qz2) {
-        if (commandSender instanceof Player) {
-            Player player = (Player)commandSender;
-            this.cJN.BD().c((Entity)player, () -> consumer.accept(qz2));
-        } else {
-            consumer.accept(qz2);
-        }
-    }
+   private void a(CommandSender var1, Consumer<qz> var2, qz var3) {
+      if (var1 instanceof Player var4) {
+         this.cJN.BD().c(var4, () -> var2.accept(var3));
+      } else {
+         var2.accept(var3);
+      }
+   }
 
-    private World dl(String string) {
-        World world2 = Bukkit.getWorld((String)string);
-        if (world2 != null) {
-            return world2;
-        }
-        return Bukkit.getWorlds().stream().filter(world -> world.getName().equalsIgnoreCase(string)).findFirst().orElse(null);
-    }
+   private World dl(String var1) {
+      World var2 = Bukkit.getWorld(var1);
+      return var2 != null ? var2 : Bukkit.getWorlds().stream().filter(var1x -> var1x.getName().equalsIgnoreCase(var1)).findFirst().orElse(null);
+   }
 
-    private String h(World world) {
-        return world == null ? "all loaded worlds" : world.getName();
-    }
+   private String h(World var1) {
+      return var1 == null ? "all loaded worlds" : var1.getName();
+   }
 
-    private String aa(CommandSender commandSender) {
-        Object object;
-        if (commandSender instanceof Player) {
-            Player player = (Player)commandSender;
-            object = player.getUniqueId().toString();
-        } else {
-            object = "console:" + commandSender.getName().toLowerCase(Locale.ROOT);
-        }
-        return object;
-    }
+   private String aa(CommandSender var1) {
+      return var1 instanceof Player var2 ? var2.getUniqueId().toString() : "console:" + var1.getName().toLowerCase(Locale.ROOT);
+   }
 
-    private List<String> a(List<String> list, String string) {
-        String string3 = string == null ? "" : string.toLowerCase(Locale.ROOT);
-        return list.stream().filter(string2 -> string2.toLowerCase(Locale.ROOT).startsWith(string3)).toList();
-    }
+   private List<String> a(List<String> var1, String var2) {
+      String var3 = var2 == null ? "" : var2.toLowerCase(Locale.ROOT);
+      return var1.stream().filter(var1x -> var1x.toLowerCase(Locale.ROOT).startsWith(var3)).toList();
+   }
 
-    private boolean ab(CommandSender commandSender) {
-        commandSender.sendMessage(nY.cK("invalid-usage.cleanup-admin"));
-        return true;
-    }
-
-    /*
-     * WARNING - Removed try catching itself - possible behaviour change.
-     */
-    private /* synthetic */ void a(Chunk chunk, AtomicInteger atomicInteger, boolean bl2, AtomicInteger atomicInteger2, Runnable runnable) {
-        try {
-            for (Entity entity : chunk.getEntities()) {
-                if (!this.cJN.BE().aa(entity) || this.cJN.BE().ab(entity)) continue;
-                atomicInteger.incrementAndGet();
-                if (!bl2) continue;
-                entity.remove();
-            }
-        }
-        finally {
-            if (atomicInteger2.decrementAndGet() == 0) {
-                runnable.run();
-            }
-        }
-    }
-
-    private /* synthetic */ void a(AtomicBoolean atomicBoolean, CommandSender commandSender, Consumer consumer, int n2, AtomicInteger atomicInteger) {
-        if (atomicBoolean.compareAndSet(false, true)) {
-            this.a(commandSender, consumer, new qz(n2, atomicInteger.get()));
-        }
-    }
+   private boolean ab(CommandSender var1) {
+      var1.sendMessage(nY.cK("invalid-usage.cleanup-admin"));
+      return true;
+   }
 }
-

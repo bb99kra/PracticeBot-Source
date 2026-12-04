@@ -1,10 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.ApiStatus$NonExtendable
- *  org.jetbrains.annotations.NotNull
- */
 package nexus.libs.kyori.adventure.sound;
 
 import java.util.Objects;
@@ -13,79 +6,71 @@ import java.util.function.Consumer;
 import java.util.function.Supplier;
 import nexus.libs.kyori.adventure.builder.AbstractBuilder;
 import nexus.libs.kyori.adventure.key.Key;
-import nexus.libs.kyori.adventure.sound.Sound$Builder;
-import nexus.libs.kyori.adventure.sound.Sound$Source;
-import nexus.libs.kyori.adventure.sound.Sound$Source$Provider;
-import nexus.libs.kyori.adventure.sound.Sound$Type;
-import nexus.libs.kyori.adventure.sound.SoundImpl$BuilderImpl;
-import nexus.libs.kyori.adventure.sound.SoundStop;
 import nexus.libs.kyori.examination.Examinable;
-import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.ApiStatus.NonExtendable;
 
-@ApiStatus.NonExtendable
-public interface Sound
-extends Examinable {
-    @NotNull
-    public static Sound$Builder sound() {
-        return new SoundImpl$BuilderImpl();
-    }
+@NonExtendable
+public interface Sound extends Examinable {
+   @NotNull
+   static Sound$Builder sound() {
+      return new SoundImpl$BuilderImpl();
+   }
 
-    @NotNull
-    public static Sound$Builder sound(@NotNull Sound sound) {
-        return new SoundImpl$BuilderImpl(sound);
-    }
+   @NotNull
+   static Sound$Builder sound(@NotNull Sound var0) {
+      return new SoundImpl$BuilderImpl(var0);
+   }
 
-    @NotNull
-    public static Sound sound(@NotNull Consumer<Sound$Builder> consumer) {
-        return (Sound)AbstractBuilder.configureAndBuild(Sound.sound(), consumer);
-    }
+   @NotNull
+   static Sound sound(@NotNull Consumer<Sound$Builder> var0) {
+      return AbstractBuilder.configureAndBuild(sound(), var0);
+   }
 
-    @NotNull
-    public static Sound sound(@NotNull Key key, @NotNull Sound$Source sound$Source, float f2, float f3) {
-        return (Sound)Sound.sound().type(key).source(sound$Source).volume(f2).pitch(f3).build();
-    }
+   @NotNull
+   static Sound sound(@NotNull Key var0, @NotNull Sound$Source var1, float var2, float var3) {
+      return sound().type(var0).source(var1).volume(var2).pitch(var3).build();
+   }
 
-    @NotNull
-    public static Sound sound(@NotNull Sound$Type sound$Type, @NotNull Sound$Source sound$Source, float f2, float f3) {
-        Objects.requireNonNull(sound$Type, "type");
-        return Sound.sound(sound$Type.key(), sound$Source, f2, f3);
-    }
+   @NotNull
+   static Sound sound(@NotNull Sound$Type var0, @NotNull Sound$Source var1, float var2, float var3) {
+      Objects.requireNonNull(var0, "type");
+      return sound(var0.key(), var1, var2, var3);
+   }
 
-    @NotNull
-    public static Sound sound(@NotNull Supplier<? extends Sound$Type> supplier, @NotNull Sound$Source sound$Source, float f2, float f3) {
-        return (Sound)Sound.sound().type(supplier).source(sound$Source).volume(f2).pitch(f3).build();
-    }
+   @NotNull
+   static Sound sound(@NotNull Supplier<? extends Sound$Type> var0, @NotNull Sound$Source var1, float var2, float var3) {
+      return sound().type(var0).source(var1).volume(var2).pitch(var3).build();
+   }
 
-    @NotNull
-    public static Sound sound(@NotNull Key key, Sound$Source$Provider sound$Source$Provider, float f2, float f3) {
-        return Sound.sound(key, sound$Source$Provider.soundSource(), f2, f3);
-    }
+   @NotNull
+   static Sound sound(@NotNull Key var0, Sound$Source$Provider var1, float var2, float var3) {
+      return sound(var0, var1.soundSource(), var2, var3);
+   }
 
-    @NotNull
-    public static Sound sound(@NotNull Sound$Type sound$Type, Sound$Source$Provider sound$Source$Provider, float f2, float f3) {
-        return Sound.sound(sound$Type, sound$Source$Provider.soundSource(), f2, f3);
-    }
+   @NotNull
+   static Sound sound(@NotNull Sound$Type var0, Sound$Source$Provider var1, float var2, float var3) {
+      return sound(var0, var1.soundSource(), var2, var3);
+   }
 
-    @NotNull
-    public static Sound sound(@NotNull Supplier<? extends Sound$Type> supplier, Sound$Source$Provider sound$Source$Provider, float f2, float f3) {
-        return Sound.sound(supplier, sound$Source$Provider.soundSource(), f2, f3);
-    }
+   @NotNull
+   static Sound sound(@NotNull Supplier<? extends Sound$Type> var0, Sound$Source$Provider var1, float var2, float var3) {
+      return sound(var0, var1.soundSource(), var2, var3);
+   }
 
-    @NotNull
-    public Key name();
+   @NotNull
+   Key name();
 
-    @NotNull
-    public Sound$Source source();
+   @NotNull
+   Sound$Source source();
 
-    public float volume();
+   float volume();
 
-    public float pitch();
+   float pitch();
 
-    @NotNull
-    public OptionalLong seed();
+   @NotNull
+   OptionalLong seed();
 
-    @NotNull
-    public SoundStop asStop();
+   @NotNull
+   SoundStop asStop();
 }
-

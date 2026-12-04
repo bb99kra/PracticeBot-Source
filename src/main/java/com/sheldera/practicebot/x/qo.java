@@ -1,18 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.Bukkit
- *  org.bukkit.Location
- *  org.bukkit.entity.Player
- *  org.bukkit.util.BoundingBox
- */
 package com.sheldera.practicebot.x;
 
-import com.sheldera.practicebot.x.qe;
-import com.sheldera.practicebot.x.qf;
-import com.sheldera.practicebot.x.qg;
-import com.sheldera.practicebot.x.uk;
 import java.util.Objects;
 import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
@@ -22,206 +9,221 @@ import org.bukkit.entity.Player;
 import org.bukkit.util.BoundingBox;
 
 public final class qo {
-    private static final int cIk = 2;
-    private static final int cIl = 78;
-    private final qe cIm = new qe();
-    private float cxD;
-    private float cxE;
-    private float cxF;
-    private float cxG;
-    private float cxH;
-    private float cxI;
-    private long cxJ;
-    private int cIn = Integer.MIN_VALUE;
-    private UUID cIo;
-    private float cIp;
-    private float cIq;
-    private boolean cIr;
-    private boolean initialized;
+   private static final int cIk = 2;
+   private static final int cIl = 78;
+   private final qe cIm = new qe();
+   private float cxD;
+   private float cxE;
+   private float cxF;
+   private float cxG;
+   private float cxH;
+   private float cxI;
+   private long cxJ;
+   private int cIn = Integer.MIN_VALUE;
+   private UUID cIo;
+   private float cIp;
+   private float cIq;
+   private boolean cIr;
+   private boolean initialized;
 
-    public void reset() {
-        this.cxD = 0.0f;
-        this.cxE = 0.0f;
-        this.cxF = 0.0f;
-        this.cxG = 0.0f;
-        this.cxH = 0.0f;
-        this.cxI = 0.0f;
-        this.cxJ = 0L;
-        this.cIn = Integer.MIN_VALUE;
-        this.cIo = null;
-        this.cIp = 0.0f;
-        this.cIq = 0.0f;
-        this.cIr = false;
-        this.initialized = false;
-        this.cIm.reset();
-    }
+   public void reset() {
+      this.cxD = 0.0F;
+      this.cxE = 0.0F;
+      this.cxF = 0.0F;
+      this.cxG = 0.0F;
+      this.cxH = 0.0F;
+      this.cxI = 0.0F;
+      this.cxJ = 0L;
+      this.cIn = Integer.MIN_VALUE;
+      this.cIo = null;
+      this.cIp = 0.0F;
+      this.cIq = 0.0F;
+      this.cIr = false;
+      this.initialized = false;
+      this.cIm.reset();
+   }
 
-    public double a(Player player, Player player2, long l2, boolean bl2) {
-        int n2;
-        if (player == null || player2 == null || !player.getWorld().equals((Object)player2.getWorld())) {
-            return 180.0;
-        }
-        Location location = this.b(player, player2, l2, bl2);
-        Location location2 = player.getEyeLocation();
-        double d2 = location.getX() - location2.getX();
-        double d3 = location.getY() - location2.getY();
-        double d4 = location.getZ() - location2.getZ();
-        double d5 = Math.max(1.0E-4, Math.hypot(d2, d4));
-        float f2 = Math.hypot(d2, d4) < 0.08 ? player.getLocation().getYaw() : (float)Math.toDegrees(Math.atan2(-d2, d4));
-        float f3 = qo.r((float)(-Math.toDegrees(Math.atan2(d3, d5))));
-        UUID uUID = player2.getUniqueId();
-        if (!Objects.equals(uUID, this.cIo)) {
-            this.ah(uUID);
-        }
-        if (!this.initialized) {
-            this.cxD = f2;
-            this.cxE = f3;
-            this.cxJ = l2;
+   public double a(Player var1, Player var2, long var3, boolean var5) {
+      if (var1 != null && var2 != null && var1.getWorld().equals(var2.getWorld())) {
+         Location var6 = this.b(var1, var2, var3, var5);
+         Location var7 = var1.getEyeLocation();
+         double var8 = var6.getX() - var7.getX();
+         double var10 = var6.getY() - var7.getY();
+         double var12 = var6.getZ() - var7.getZ();
+         double var14 = Math.max(1.0E-4, Math.hypot(var8, var12));
+         float var16 = Math.hypot(var8, var12) < 0.08 ? var1.getLocation().getYaw() : (float)Math.toDegrees(Math.atan2(-var8, var12));
+         float var17 = r((float)(-Math.toDegrees(Math.atan2(var10, var14))));
+         UUID var18 = var2.getUniqueId();
+         if (!Objects.equals(var18, this.cIo)) {
+            this.ah(var18);
+         }
+
+         if (!this.initialized) {
+            this.cxD = var16;
+            this.cxE = var17;
+            this.cxJ = var3;
             this.initialized = true;
-        }
-        if ((n2 = qo.bk(l2)) == this.cIn) {
-            this.i0(player);
-            return qo.a(f2, f3, player.getLocation());
-        }
-        this.cIn = n2;
-        if (l2 >= this.cxJ) {
-            float f4 = bl2 ? 0.34f : 0.78f;
-            this.cxH = this.cxH * 0.5f + qo.q(f4);
-            this.cxI = this.cxI * 0.44f + qo.q(f4 * 0.52f);
-            this.cxD = f2 + this.cxH;
-            this.cxE = qo.r(f3 + this.cxI);
-            long l3 = bl2 ? 52L : 68L;
-            this.cxJ = l2 + l3 + ThreadLocalRandom.current().nextLong(22L, 65L);
-        }
-        Location location3 = player.getLocation();
-        float f5 = qo.s(this.cxD - location3.getYaw());
-        float f6 = this.cxE - location3.getPitch();
-        float f7 = bl2 ? 34.0f : 29.0f;
-        float f8 = f7 * 0.62f;
-        float f9 = qo.clamp(f5 * 0.49f, -f7, f7);
-        float f10 = qo.clamp(f6 * 0.44f, -f8, f8);
-        float f11 = bl2 ? 0.76f : 0.64f;
-        this.cxF += qo.clamp(f9 - this.cxF, -f7 * f11, f7 * f11);
-        this.cxG += qo.clamp(f10 - this.cxG, -f8 * f11, f8 * f11);
-        if (Math.abs(f5) < 1.1f) {
-            this.cxF *= 0.46f;
-        }
-        if (Math.abs(f6) < 0.8f) {
-            this.cxG *= 0.46f;
-        }
-        float f12 = location3.getYaw() + qo.d(this.cxF, f5);
-        float f13 = qo.r(location3.getPitch() + qo.d(this.cxG, f6));
-        uk.applyPlayerRotation(player, f12, f13);
-        this.cIp = f12;
-        this.cIq = f13;
-        this.cIr = true;
-        return Math.hypot(qo.s(f2 - f12), f3 - f13);
-    }
+         }
 
-    public Location b(Player player, Player player2, long l2) {
-        if (player == null || player2 == null || !player.getWorld().equals((Object)player2.getWorld())) {
-            return null;
-        }
-        UUID uUID = player2.getUniqueId();
-        if (!Objects.equals(uUID, this.cIo)) {
-            this.ah(uUID);
-        }
-        return this.b(player, player2, l2, false);
-    }
+         int var19 = bk(var3);
+         if (var19 == this.cIn) {
+            this.i0(var1);
+            return a(var16, var17, var1.getLocation());
+         } else {
+            this.cIn = var19;
+            if (var3 >= this.cxJ) {
+               float var20 = var5 ? 0.34F : 0.78F;
+               this.cxH = this.cxH * 0.5F + q(var20);
+               this.cxI = this.cxI * 0.44F + q(var20 * 0.52F);
+               this.cxD = var16 + this.cxH;
+               this.cxE = r(var17 + this.cxI);
+               long var21 = var5 ? 52L : 68L;
+               this.cxJ = var3 + var21 + ThreadLocalRandom.current().nextLong(22L, 65L);
+            }
 
-    public double c(Player player, Player player2, long l2) {
-        if (player == null || player2 == null || !player.getWorld().equals((Object)player2.getWorld())) {
-            return 180.0;
-        }
-        Location location = this.b(player, player2, l2, true);
-        Location location2 = player.getEyeLocation();
-        double d2 = location.getX() - location2.getX();
-        double d3 = location.getY() - location2.getY();
-        double d4 = location.getZ() - location2.getZ();
-        double d5 = Math.max(1.0E-4, Math.hypot(d2, d4));
-        float f2 = Math.hypot(d2, d4) < 0.08 ? player.getLocation().getYaw() : (float)Math.toDegrees(Math.atan2(-d2, d4));
-        float f3 = qo.r((float)(-Math.toDegrees(Math.atan2(d3, d5))));
-        return qo.a(f2, f3, player.getLocation());
-    }
+            Location var30 = var1.getLocation();
+            float var31 = s(this.cxD - var30.getYaw());
+            float var22 = this.cxE - var30.getPitch();
+            float var23 = var5 ? 34.0F : 29.0F;
+            float var24 = var23 * 0.62F;
+            float var25 = clamp(var31 * 0.49F, -var23, var23);
+            float var26 = clamp(var22 * 0.44F, -var24, var24);
+            float var27 = var5 ? 0.76F : 0.64F;
+            this.cxF = this.cxF + clamp(var25 - this.cxF, -var23 * var27, var23 * var27);
+            this.cxG = this.cxG + clamp(var26 - this.cxG, -var24 * var27, var24 * var27);
+            if (Math.abs(var31) < 1.1F) {
+               this.cxF *= 0.46F;
+            }
 
-    static float d(float f2, float f3) {
-        if (Math.abs(f3) < 1.0E-4f || Math.signum(f2) != Math.signum(f3)) {
-            return 0.0f;
-        }
-        return qo.clamp(f2, -Math.abs(f3), Math.abs(f3));
-    }
+            if (Math.abs(var22) < 0.8F) {
+               this.cxG *= 0.46F;
+            }
 
-    private void ah(UUID uUID) {
-        this.cxD = 0.0f;
-        this.cxE = 0.0f;
-        this.cxF = 0.0f;
-        this.cxG = 0.0f;
-        this.cxH = 0.0f;
-        this.cxI = 0.0f;
-        this.cxJ = 0L;
-        this.cIn = Integer.MIN_VALUE;
-        this.cIp = 0.0f;
-        this.cIq = 0.0f;
-        this.cIr = false;
-        this.initialized = false;
-        this.cIo = uUID;
-        this.cIm.reset();
-    }
+            float var28 = var30.getYaw() + d(this.cxF, var31);
+            float var29 = r(var30.getPitch() + d(this.cxG, var22));
+            uk.applyPlayerRotation(var1, var28, var29);
+            this.cIp = var28;
+            this.cIq = var29;
+            this.cIr = true;
+            return Math.hypot(s(var16 - var28), var17 - var29);
+         }
+      } else {
+         return 180.0;
+      }
+   }
 
-    private void i0(Player player) {
-        if (!this.cIr) {
-            return;
-        }
-        Location location = player.getLocation();
-        if (Math.abs(qo.s(this.cIp - location.getYaw())) <= 0.01f && Math.abs(this.cIq - location.getPitch()) <= 0.01f) {
-            return;
-        }
-        uk.applyPlayerRotation(player, this.cIp, this.cIq);
-    }
+   public Location b(Player var1, Player var2, long var3) {
+      if (var1 != null && var2 != null && var1.getWorld().equals(var2.getWorld())) {
+         UUID var5 = var2.getUniqueId();
+         if (!Objects.equals(var5, this.cIo)) {
+            this.ah(var5);
+         }
 
-    private static int bk(long l2) {
-        try {
-            return Bukkit.getCurrentTick();
-        }
-        catch (Throwable throwable) {
-            return (int)Math.floorDiv(l2, 50L);
-        }
-    }
+         return this.b(var1, var2, var3, false);
+      } else {
+         return null;
+      }
+   }
 
-    private static double a(float f2, float f3, Location location) {
-        return Math.hypot(qo.s(f2 - location.getYaw()), f3 - location.getPitch());
-    }
+   public double c(Player var1, Player var2, long var3) {
+      if (var1 != null && var2 != null && var1.getWorld().equals(var2.getWorld())) {
+         Location var5 = this.b(var1, var2, var3, true);
+         Location var6 = var1.getEyeLocation();
+         double var7 = var5.getX() - var6.getX();
+         double var9 = var5.getY() - var6.getY();
+         double var11 = var5.getZ() - var6.getZ();
+         double var13 = Math.max(1.0E-4, Math.hypot(var7, var11));
+         float var15 = Math.hypot(var7, var11) < 0.08 ? var1.getLocation().getYaw() : (float)Math.toDegrees(Math.atan2(-var7, var11));
+         float var16 = r((float)(-Math.toDegrees(Math.atan2(var9, var13))));
+         return a(var15, var16, var1.getLocation());
+      } else {
+         return 180.0;
+      }
+   }
 
-    private Location b(Player player, Player player2, long l2, boolean bl2) {
-        BoundingBox boundingBox = player2.getBoundingBox();
-        qf qf2 = this.cIm.a(2, 78, l2, bl2);
-        qg qg2 = qe.a(qf2, player.getEyeLocation().getX(), player.getEyeLocation().getZ(), boundingBox.getMinX(), boundingBox.getMinY(), boundingBox.getMinZ(), boundingBox.getMaxX(), boundingBox.getMaxY(), boundingBox.getMaxZ());
-        return new Location(player2.getWorld(), qg2.x(), qg2.y(), qg2.z());
-    }
+   static float d(float var0, float var1) {
+      return !(Math.abs(var1) < 1.0E-4F) && Math.signum(var0) == Math.signum(var1) ? clamp(var0, -Math.abs(var1), Math.abs(var1)) : 0.0F;
+   }
 
-    private static float q(float f2) {
-        ThreadLocalRandom threadLocalRandom = ThreadLocalRandom.current();
-        double d2 = threadLocalRandom.nextDouble() + threadLocalRandom.nextDouble() + threadLocalRandom.nextDouble() + threadLocalRandom.nextDouble() - 2.0;
-        return (float)(d2 * (double)f2 * 0.78);
-    }
+   private void ah(UUID var1) {
+      this.cxD = 0.0F;
+      this.cxE = 0.0F;
+      this.cxF = 0.0F;
+      this.cxG = 0.0F;
+      this.cxH = 0.0F;
+      this.cxI = 0.0F;
+      this.cxJ = 0L;
+      this.cIn = Integer.MIN_VALUE;
+      this.cIp = 0.0F;
+      this.cIq = 0.0F;
+      this.cIr = false;
+      this.initialized = false;
+      this.cIo = var1;
+      this.cIm.reset();
+   }
 
-    private static float r(float f2) {
-        return qo.clamp(f2, -89.5f, 89.5f);
-    }
+   private void i0(Player var1) {
+      if (this.cIr) {
+         Location var2 = var1.getLocation();
+         if (!(Math.abs(s(this.cIp - var2.getYaw())) <= 0.01F) || !(Math.abs(this.cIq - var2.getPitch()) <= 0.01F)) {
+            uk.applyPlayerRotation(var1, this.cIp, this.cIq);
+         }
+      }
+   }
 
-    private static float clamp(float f2, float f3, float f4) {
-        return Math.max(f3, Math.min(f4, f2));
-    }
+   private static int bk(long var0) {
+      try {
+         return Bukkit.getCurrentTick();
+      } catch (Throwable var3) {
+         return (int)Math.floorDiv(var0, 50L);
+      }
+   }
 
-    private static float s(float f2) {
-        float f3 = f2 % 360.0f;
-        if (f3 >= 180.0f) {
-            f3 -= 360.0f;
-        }
-        if (f3 < -180.0f) {
-            f3 += 360.0f;
-        }
-        return f3;
-    }
+   private static double a(float var0, float var1, Location var2) {
+      return Math.hypot(s(var0 - var2.getYaw()), var1 - var2.getPitch());
+   }
+
+   private Location b(Player var1, Player var2, long var3, boolean var5) {
+      BoundingBox var6 = var2.getBoundingBox();
+      qf var7 = this.cIm.a(2, 78, var3, var5);
+      qg var8 = qe.a(
+         var7,
+         var1.getEyeLocation().getX(),
+         var1.getEyeLocation().getZ(),
+         var6.getMinX(),
+         var6.getMinY(),
+         var6.getMinZ(),
+         var6.getMaxX(),
+         var6.getMaxY(),
+         var6.getMaxZ()
+      );
+      return new Location(var2.getWorld(), var8.x(), var8.y(), var8.z());
+   }
+
+   private static float q(float var0) {
+      ThreadLocalRandom var1 = ThreadLocalRandom.current();
+      double var2 = var1.nextDouble() + var1.nextDouble() + var1.nextDouble() + var1.nextDouble() - 2.0;
+      return (float)(var2 * var0 * 0.78);
+   }
+
+   private static float r(float var0) {
+      return clamp(var0, -89.5F, 89.5F);
+   }
+
+   private static float clamp(float var0, float var1, float var2) {
+      return Math.max(var1, Math.min(var2, var0));
+   }
+
+   private static float s(float var0) {
+      float var1 = var0 % 360.0F;
+      if (var1 >= 180.0F) {
+         var1 -= 360.0F;
+      }
+
+      if (var1 < -180.0F) {
+         var1 += 360.0F;
+      }
+
+      return var1;
+   }
 }
-

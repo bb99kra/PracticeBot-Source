@@ -1,16 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.Bukkit
- *  org.bukkit.boss.BarColor
- *  org.bukkit.boss.BarFlag
- *  org.bukkit.boss.BarStyle
- *  org.bukkit.boss.BossBar
- *  org.bukkit.entity.Player
- *  org.jetbrains.annotations.NotNull
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.kyori.adventure.platform.bukkit;
 
 import java.util.Collection;
@@ -18,7 +5,6 @@ import java.util.Set;
 import nexus.libs.kyori.adventure.bossbar.BossBar$Color;
 import nexus.libs.kyori.adventure.bossbar.BossBar$Flag;
 import nexus.libs.kyori.adventure.bossbar.BossBar$Overlay;
-import nexus.libs.kyori.adventure.platform.bukkit.BukkitFacet$Message;
 import nexus.libs.kyori.adventure.platform.facet.Facet$BossBar;
 import nexus.libs.kyori.adventure.platform.facet.Knob;
 import nexus.libs.kyori.adventure.text.Component;
@@ -31,149 +17,138 @@ import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-class BukkitFacet$BossBar
-extends BukkitFacet$Message<Player>
-implements Facet$BossBar<Player> {
-    protected final BossBar bar = Bukkit.createBossBar((String)"", (BarColor)BarColor.PINK, (BarStyle)BarStyle.SOLID, (BarFlag[])new BarFlag[0]);
+class BukkitFacet$BossBar extends BukkitFacet$Message<Player> implements Facet$BossBar<Player> {
+   protected final BossBar bar = Bukkit.createBossBar("", BarColor.PINK, BarStyle.SOLID);
 
-    protected BukkitFacet$BossBar(@NotNull Collection<Player> collection) {
-        super(Player.class);
-        this.bar.setVisible(false);
-        for (Player player : collection) {
-            this.bar.addPlayer(player);
-        }
-    }
+   protected BukkitFacet$BossBar(@NotNull Collection<Player> var1) {
+      super(Player.class);
+      this.bar.setVisible(false);
 
-    @Override
-    public void bossBarInitialized(nexus.libs.kyori.adventure.bossbar.BossBar bossBar) {
-        Facet$BossBar.super.bossBarInitialized(bossBar);
-        this.bar.setVisible(true);
-    }
+      for (Player var3 : var1) {
+         this.bar.addPlayer(var3);
+      }
+   }
 
-    @Override
-    public void bossBarNameChanged(nexus.libs.kyori.adventure.bossbar.BossBar bossBar, @NotNull Component component, @NotNull Component component2) {
-        if (!this.bar.getPlayers().isEmpty()) {
-            this.bar.setTitle(this.createMessage((Player)this.bar.getPlayers().get(0), component2));
-        }
-    }
+   @Override
+   public void bossBarInitialized(nexus.libs.kyori.adventure.bossbar.BossBar var1) {
+      Facet$BossBar.super.bossBarInitialized(var1);
+      this.bar.setVisible(true);
+   }
 
-    @Override
-    public void bossBarProgressChanged(nexus.libs.kyori.adventure.bossbar.BossBar bossBar, float f2, float f3) {
-        this.bar.setProgress((double)f3);
-    }
+   @Override
+   public void bossBarNameChanged(nexus.libs.kyori.adventure.bossbar.BossBar var1, @NotNull Component var2, @NotNull Component var3) {
+      if (!this.bar.getPlayers().isEmpty()) {
+         this.bar.setTitle(this.createMessage(this.bar.getPlayers().get(0), var3));
+      }
+   }
 
-    @Override
-    public void bossBarColorChanged(nexus.libs.kyori.adventure.bossbar.BossBar bossBar, BossBar$Color bossBar$Color, BossBar$Color bossBar$Color2) {
-        BarColor barColor = this.color(bossBar$Color2);
-        if (barColor != null) {
-            this.bar.setColor(barColor);
-        }
-    }
+   @Override
+   public void bossBarProgressChanged(nexus.libs.kyori.adventure.bossbar.BossBar var1, float var2, float var3) {
+      this.bar.setProgress(var3);
+   }
 
-    @Nullable
-    private BarColor color(BossBar$Color bossBar$Color) {
-        if (bossBar$Color == BossBar$Color.PINK) {
-            return BarColor.PINK;
-        }
-        if (bossBar$Color == BossBar$Color.BLUE) {
-            return BarColor.BLUE;
-        }
-        if (bossBar$Color == BossBar$Color.RED) {
-            return BarColor.RED;
-        }
-        if (bossBar$Color == BossBar$Color.GREEN) {
-            return BarColor.GREEN;
-        }
-        if (bossBar$Color == BossBar$Color.YELLOW) {
-            return BarColor.YELLOW;
-        }
-        if (bossBar$Color == BossBar$Color.PURPLE) {
-            return BarColor.PURPLE;
-        }
-        if (bossBar$Color == BossBar$Color.WHITE) {
-            return BarColor.WHITE;
-        }
-        Knob.logUnsupported(this, (Object)bossBar$Color);
-        return null;
-    }
+   @Override
+   public void bossBarColorChanged(nexus.libs.kyori.adventure.bossbar.BossBar var1, BossBar$Color var2, BossBar$Color var3) {
+      BarColor var4 = this.color(var3);
+      if (var4 != null) {
+         this.bar.setColor(var4);
+      }
+   }
 
-    @Override
-    public void bossBarOverlayChanged(nexus.libs.kyori.adventure.bossbar.BossBar bossBar, BossBar$Overlay bossBar$Overlay, BossBar$Overlay bossBar$Overlay2) {
-        BarStyle barStyle = this.style(bossBar$Overlay2);
-        if (barStyle != null) {
-            this.bar.setStyle(barStyle);
-        }
-    }
+   @Nullable
+   private BarColor color(BossBar$Color var1) {
+      if (var1 == BossBar$Color.PINK) {
+         return BarColor.PINK;
+      } else if (var1 == BossBar$Color.BLUE) {
+         return BarColor.BLUE;
+      } else if (var1 == BossBar$Color.RED) {
+         return BarColor.RED;
+      } else if (var1 == BossBar$Color.GREEN) {
+         return BarColor.GREEN;
+      } else if (var1 == BossBar$Color.YELLOW) {
+         return BarColor.YELLOW;
+      } else if (var1 == BossBar$Color.PURPLE) {
+         return BarColor.PURPLE;
+      } else if (var1 == BossBar$Color.WHITE) {
+         return BarColor.WHITE;
+      } else {
+         Knob.logUnsupported(this, var1);
+         return null;
+      }
+   }
 
-    @Nullable
-    private BarStyle style(BossBar$Overlay bossBar$Overlay) {
-        if (bossBar$Overlay == BossBar$Overlay.PROGRESS) {
-            return BarStyle.SOLID;
-        }
-        if (bossBar$Overlay == BossBar$Overlay.NOTCHED_6) {
-            return BarStyle.SEGMENTED_6;
-        }
-        if (bossBar$Overlay == BossBar$Overlay.NOTCHED_10) {
-            return BarStyle.SEGMENTED_10;
-        }
-        if (bossBar$Overlay == BossBar$Overlay.NOTCHED_12) {
-            return BarStyle.SEGMENTED_12;
-        }
-        if (bossBar$Overlay == BossBar$Overlay.NOTCHED_20) {
-            return BarStyle.SEGMENTED_20;
-        }
-        Knob.logUnsupported(this, (Object)bossBar$Overlay);
-        return null;
-    }
+   @Override
+   public void bossBarOverlayChanged(nexus.libs.kyori.adventure.bossbar.BossBar var1, BossBar$Overlay var2, BossBar$Overlay var3) {
+      BarStyle var4 = this.style(var3);
+      if (var4 != null) {
+         this.bar.setStyle(var4);
+      }
+   }
 
-    @Override
-    public void bossBarFlagsChanged(nexus.libs.kyori.adventure.bossbar.BossBar bossBar, @NotNull Set<BossBar$Flag> set, @NotNull Set<BossBar$Flag> set2) {
-        BarFlag barFlag;
-        for (BossBar$Flag bossBar$Flag : set2) {
-            barFlag = this.flag(bossBar$Flag);
-            if (barFlag == null) continue;
-            this.bar.removeFlag(barFlag);
-        }
-        for (BossBar$Flag bossBar$Flag : set) {
-            barFlag = this.flag(bossBar$Flag);
-            if (barFlag == null) continue;
-            this.bar.addFlag(barFlag);
-        }
-    }
+   @Nullable
+   private BarStyle style(BossBar$Overlay var1) {
+      if (var1 == BossBar$Overlay.PROGRESS) {
+         return BarStyle.SOLID;
+      } else if (var1 == BossBar$Overlay.NOTCHED_6) {
+         return BarStyle.SEGMENTED_6;
+      } else if (var1 == BossBar$Overlay.NOTCHED_10) {
+         return BarStyle.SEGMENTED_10;
+      } else if (var1 == BossBar$Overlay.NOTCHED_12) {
+         return BarStyle.SEGMENTED_12;
+      } else if (var1 == BossBar$Overlay.NOTCHED_20) {
+         return BarStyle.SEGMENTED_20;
+      } else {
+         Knob.logUnsupported(this, var1);
+         return null;
+      }
+   }
 
-    @Nullable
-    private BarFlag flag(BossBar$Flag bossBar$Flag) {
-        if (bossBar$Flag == BossBar$Flag.DARKEN_SCREEN) {
-            return BarFlag.DARKEN_SKY;
-        }
-        if (bossBar$Flag == BossBar$Flag.PLAY_BOSS_MUSIC) {
-            return BarFlag.PLAY_BOSS_MUSIC;
-        }
-        if (bossBar$Flag == BossBar$Flag.CREATE_WORLD_FOG) {
-            return BarFlag.CREATE_FOG;
-        }
-        Knob.logUnsupported(this, (Object)bossBar$Flag);
-        return null;
-    }
+   @Override
+   public void bossBarFlagsChanged(nexus.libs.kyori.adventure.bossbar.BossBar var1, @NotNull Set<BossBar$Flag> var2, @NotNull Set<BossBar$Flag> var3) {
+      for (BossBar$Flag var5 : var3) {
+         BarFlag var6 = this.flag(var5);
+         if (var6 != null) {
+            this.bar.removeFlag(var6);
+         }
+      }
 
-    @Override
-    public void addViewer(@NotNull Player player) {
-        this.bar.addPlayer(player);
-    }
+      for (BossBar$Flag var8 : var2) {
+         BarFlag var9 = this.flag(var8);
+         if (var9 != null) {
+            this.bar.addFlag(var9);
+         }
+      }
+   }
 
-    @Override
-    public void removeViewer(@NotNull Player player) {
-        this.bar.removePlayer(player);
-    }
+   @Nullable
+   private BarFlag flag(BossBar$Flag var1) {
+      if (var1 == BossBar$Flag.DARKEN_SCREEN) {
+         return BarFlag.DARKEN_SKY;
+      } else if (var1 == BossBar$Flag.PLAY_BOSS_MUSIC) {
+         return BarFlag.PLAY_BOSS_MUSIC;
+      } else if (var1 == BossBar$Flag.CREATE_WORLD_FOG) {
+         return BarFlag.CREATE_FOG;
+      } else {
+         Knob.logUnsupported(this, var1);
+         return null;
+      }
+   }
 
-    @Override
-    public boolean isEmpty() {
-        return !this.bar.isVisible() || this.bar.getPlayers().isEmpty();
-    }
+   public void addViewer(@NotNull Player var1) {
+      this.bar.addPlayer(var1);
+   }
 
-    @Override
-    public void close() {
-        this.bar.removeAll();
-    }
+   public void removeViewer(@NotNull Player var1) {
+      this.bar.removePlayer(var1);
+   }
+
+   @Override
+   public boolean isEmpty() {
+      return !this.bar.isVisible() || this.bar.getPlayers().isEmpty();
+   }
+
+   @Override
+   public void close() {
+      this.bar.removeAll();
+   }
 }
-

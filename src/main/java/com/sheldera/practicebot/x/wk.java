@@ -1,13 +1,8 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.x;
 
-import com.sheldera.practicebot.x.wf;
-import com.sheldera.practicebot.x.wi;
-import com.sheldera.practicebot.x.wj;
 import java.lang.invoke.MethodHandle;
 import java.lang.invoke.MethodHandles;
+import java.lang.invoke.MethodHandles.Lookup;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
@@ -22,130 +17,140 @@ import java.util.Set;
 import sun.misc.Unsafe;
 
 public class wk {
-    private static final Unsafe dKp;
-    private final URLClassLoader dKq;
-    private MethodHandle dKr = null;
+   private static final Unsafe dKp;
+   private final URLClassLoader dKq;
+   private MethodHandle dKr = null;
 
-    public wk(URLClassLoader uRLClassLoader, wi wi2) {
-        Objects.requireNonNull(wi2, "libraryManager");
-        this.dKq = Objects.requireNonNull(uRLClassLoader, "classLoader");
-        try {
-            Method method = URLClassLoader.class.getDeclaredMethod("addURL", URL.class);
+   public wk(URLClassLoader var1, wi var2) {
+      Objects.requireNonNull(var2, "libraryManager");
+      this.dKq = Objects.requireNonNull(var1, "classLoader");
+
+      try {
+         Method var3 = URLClassLoader.class.getDeclaredMethod("addURL", URL.class);
+
+         try {
+            RR();
+         } catch (Exception var7) {
+         }
+
+         try {
+            var3.setAccessible(true);
+         } catch (Exception var9) {
+            if (!var9.getClass().getName().equals("java.lang.reflect.InaccessibleObjectException")) {
+               throw new RuntimeException("Cannot set accessible URLClassLoader#addURL(URL)", var9);
+            }
+
+            if (dKp != null) {
+               try {
+                  this.dKr = this.a(var3).bindTo(var1);
+                  return;
+               } catch (Exception var8) {
+                  this.dKr = null;
+               }
+            }
+
             try {
-                wk.RR();
+               this.a(var2);
+               var3.setAccessible(true);
+            } catch (Exception var6) {
+               System.err
+                  .println(
+                     "Cannot access URLClassLoader#addURL(URL), if you are using Java 9+ try to add the following option to your java command: --add-opens java.base/java.net=ALL-UNNAMED"
+                  );
+               throw new RuntimeException("Cannot access URLClassLoader#addURL(URL)", var6);
             }
-            catch (Exception exception) {
-                // empty catch block
-            }
+         }
+
+         this.dKr = MethodHandles.lookup().unreflect(var3).bindTo(var1);
+      } catch (IllegalAccessException | NoSuchMethodException var10) {
+         throw new RuntimeException(var10);
+      }
+   }
+
+   public void a(URL var1) {
+      try {
+         this.dKr.invokeWithArguments(Objects.requireNonNull(var1, "url"));
+      } catch (Throwable var3) {
+         throw new RuntimeException(var3);
+      }
+   }
+
+   public void e(Path var1) {
+      try {
+         this.a(Objects.requireNonNull(var1, "path").toUri().toURL());
+      } catch (MalformedURLException var3) {
+         throw new IllegalArgumentException(var3);
+      }
+   }
+
+   private static void RR() {
+      Class var0 = Class.forName("java.lang.Module");
+      Method var1 = Class.class.getMethod("getModule");
+      Method var2 = var0.getMethod("addOpens", String.class, var0);
+      Object var3 = var1.invoke(URLClassLoader.class);
+      Object var4 = var1.invoke(wk.class);
+      var2.invoke(var3, URLClassLoader.class.getPackage().getName(), var4);
+   }
+
+   private MethodHandle a(Method var1) {
+      for (Field var5 : Lookup.class.getDeclaredFields()) {
+         if (var5.getType() == Lookup.class && Modifier.isStatic(var5.getModifiers()) && !var5.isSynthetic()) {
             try {
-                method.setAccessible(true);
+               Lookup var6 = (Lookup)dKp.getObject(dKp.staticFieldBase(var5), dKp.staticFieldOffset(var5));
+               return var6.unreflect(var1);
+            } catch (Exception var7) {
             }
-            catch (Exception exception) {
-                if (exception.getClass().getName().equals("java.lang.reflect.InaccessibleObjectException")) {
-                    if (dKp != null) {
-                        try {
-                            this.dKr = this.a(method).bindTo(uRLClassLoader);
-                            return;
-                        }
-                        catch (Exception exception2) {
-                            this.dKr = null;
-                        }
-                    }
-                    try {
-                        this.a(wi2);
-                        method.setAccessible(true);
-                    }
-                    catch (Exception exception3) {
-                        System.err.println("Cannot access URLClassLoader#addURL(URL), if you are using Java 9+ try to add the following option to your java command: --add-opens java.base/java.net=ALL-UNNAMED");
-                        throw new RuntimeException("Cannot access URLClassLoader#addURL(URL)", exception3);
-                    }
-                }
-                throw new RuntimeException("Cannot set accessible URLClassLoader#addURL(URL)", exception);
-            }
-            this.dKr = MethodHandles.lookup().unreflect(method).bindTo(uRLClassLoader);
-        }
-        catch (IllegalAccessException | NoSuchMethodException reflectiveOperationException) {
-            throw new RuntimeException(reflectiveOperationException);
-        }
-    }
+         }
+      }
 
-    public void a(URL uRL) {
-        try {
-            this.dKr.invokeWithArguments(Objects.requireNonNull(uRL, "url"));
-        }
-        catch (Throwable throwable) {
-            throw new RuntimeException(throwable);
-        }
-    }
+      throw new RuntimeException("Cannot get privileged method handle.");
+   }
 
-    public void e(Path path) {
-        try {
-            this.a(Objects.requireNonNull(path, "path").toUri().toURL());
-        }
-        catch (MalformedURLException malformedURLException) {
-            throw new IllegalArgumentException(malformedURLException);
-        }
-    }
+   private void a(wi var1) {
+      wj var2 = new wj();
 
-    private static void RR() {
-        Class<?> clazz = Class.forName("java.lang.Module");
-        Method method = Class.class.getMethod("getModule", new Class[0]);
-        Method method2 = clazz.getMethod("addOpens", String.class, clazz);
-        Object object = method.invoke(URLClassLoader.class, new Object[0]);
-        Object object2 = method.invoke(wk.class, new Object[0]);
-        method2.invoke(object, URLClassLoader.class.getPackage().getName(), object2);
-    }
+      try {
+         var2.f(
+            var1.b(
+               wf.RJ()
+                  .fG("net.bytebuddy")
+                  .fH("byte-buddy-agent")
+                  .fI("1.12.1")
+                  .fK("mcCtBT9cljUEniB5ESpPDYZMfVxEs1JRPllOiWTP+bM=")
+                  .fE("https://repo1.maven.org/maven2/")
+                  .RK()
+            )
+         );
+         Class var3 = var2.loadClass("net.bytebuddy.agent.ByteBuddyAgent");
+         Object var4 = var3.getDeclaredMethod("install").invoke(null);
+         Class var5 = Class.forName("java.lang.instrument.Instrumentation");
+         Method var6 = var5.getDeclaredMethod("redefineModule", Class.forName("java.lang.Module"), Set.class, Map.class, Map.class, Set.class, Map.class);
+         Method var7 = Class.class.getDeclaredMethod("getModule");
+         Map var8 = Collections.singletonMap("java.net", Collections.singleton(var7.invoke(this.getClass())));
+         var6.invoke(
+            var4, var7.invoke(URLClassLoader.class), Collections.emptySet(), Collections.emptyMap(), var8, Collections.emptySet(), Collections.emptyMap()
+         );
+      } finally {
+         try {
+            var2.close();
+         } catch (Exception var14) {
+         }
+      }
+   }
 
-    private MethodHandle a(Method method) {
-        for (Field field : MethodHandles.Lookup.class.getDeclaredFields()) {
-            if (field.getType() != MethodHandles.Lookup.class || !Modifier.isStatic(field.getModifiers()) || field.isSynthetic()) continue;
-            try {
-                MethodHandles.Lookup lookup = (MethodHandles.Lookup)dKp.getObject(dKp.staticFieldBase(field), dKp.staticFieldOffset(field));
-                return lookup.unreflect(method);
-            }
-            catch (Exception exception) {
-                // empty catch block
-            }
-        }
-        throw new RuntimeException("Cannot get privileged method handle.");
-    }
+   static {
+      Unsafe var0 = null;
 
-    /*
-     * WARNING - Removed try catching itself - possible behaviour change.
-     */
-    private void a(wi wi2) {
-        wj wj2 = new wj(new URL[0]);
-        try {
-            wj2.f(wi2.b(wf.RJ().fG("net.bytebuddy").fH("byte-buddy-agent").fI("1.12.1").fK("mcCtBT9cljUEniB5ESpPDYZMfVxEs1JRPllOiWTP+bM=").fE("https://repo1.maven.org/maven2/").RK()));
-            Class<?> clazz = wj2.loadClass("net.bytebuddy.agent.ByteBuddyAgent");
-            Object object = clazz.getDeclaredMethod("install", new Class[0]).invoke(null, new Object[0]);
-            Class<?> clazz2 = Class.forName("java.lang.instrument.Instrumentation");
-            Method method = clazz2.getDeclaredMethod("redefineModule", Class.forName("java.lang.Module"), Set.class, Map.class, Map.class, Set.class, Map.class);
-            Method method2 = Class.class.getDeclaredMethod("getModule", new Class[0]);
-            Map<String, Set<Object>> map = Collections.singletonMap("java.net", Collections.singleton(method2.invoke(this.getClass(), new Object[0])));
-            method.invoke(object, method2.invoke(URLClassLoader.class, new Object[0]), Collections.emptySet(), Collections.emptyMap(), map, Collections.emptySet(), Collections.emptyMap());
-        }
-        finally {
-            try {
-                wj2.close();
+      for (Field var4 : Unsafe.class.getDeclaredFields()) {
+         try {
+            if (var4.getType() == Unsafe.class && Modifier.isStatic(var4.getModifiers())) {
+               var4.setAccessible(true);
+               var0 = (Unsafe)var4.get(null);
             }
-            catch (Exception exception) {}
-        }
-    }
+         } catch (Exception var6) {
+         }
+      }
 
-    static {
-        Unsafe unsafe = null;
-        for (Field field : Unsafe.class.getDeclaredFields()) {
-            try {
-                if (field.getType() != Unsafe.class || !Modifier.isStatic(field.getModifiers())) continue;
-                field.setAccessible(true);
-                unsafe = (Unsafe)field.get(null);
-            }
-            catch (Exception exception) {
-                // empty catch block
-            }
-        }
-        dKp = unsafe;
-    }
+      dKp = var0;
+   }
 }
-

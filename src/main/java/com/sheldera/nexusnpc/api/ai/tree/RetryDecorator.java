@@ -1,49 +1,42 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.nexusnpc.api.ai.tree;
 
-import com.sheldera.nexusnpc.api.ai.tree.Behavior;
-import com.sheldera.nexusnpc.api.ai.tree.BehaviorStatus;
+public class RetryDecorator implements Behavior {
+   private final int asx;
+   private int asy;
+   private final Behavior asz;
 
-public class RetryDecorator
-implements Behavior {
-    private final int asx;
-    private int asy;
-    private final Behavior asz;
+   private RetryDecorator(Behavior var1, int var2) {
+      this.asx = var2;
+      this.asz = var1;
+   }
 
-    private RetryDecorator(Behavior behavior, int n2) {
-        this.asx = n2;
-        this.asz = behavior;
-    }
+   @Override
+   public void reset() {
+      this.asy = 0;
+      this.asz.reset();
+   }
 
-    @Override
-    public void reset() {
-        this.asy = 0;
-        this.asz.reset();
-    }
+   @Override
+   public BehaviorStatus run() {
+      BehaviorStatus var1 = this.asz.run();
+      if (var1 != BehaviorStatus.FAILURE || this.asx >= 0 && ++this.asy >= this.asx) {
+         return var1;
+      } else {
+         this.reset();
+         return BehaviorStatus.RUNNING;
+      }
+   }
 
-    @Override
-    public BehaviorStatus run() {
-        BehaviorStatus behaviorStatus = this.asz.run();
-        if (behaviorStatus == BehaviorStatus.FAILURE && (this.asx < 0 || ++this.asy < this.asx)) {
-            this.reset();
-            return BehaviorStatus.RUNNING;
-        }
-        return behaviorStatus;
-    }
+   @Override
+   public boolean shouldExecute() {
+      return this.asz.shouldExecute();
+   }
 
-    @Override
-    public boolean shouldExecute() {
-        return this.asz.shouldExecute();
-    }
+   public static RetryDecorator a(Behavior var0, int var1) {
+      return new RetryDecorator(var0, var1);
+   }
 
-    public static RetryDecorator a(Behavior behavior, int n2) {
-        return new RetryDecorator(behavior, n2);
-    }
-
-    public static RetryDecorator f(Behavior behavior) {
-        return RetryDecorator.a(behavior, -1);
-    }
+   public static RetryDecorator f(Behavior var0) {
+      return a(var0, -1);
+   }
 }
-

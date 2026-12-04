@@ -1,16 +1,7 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.NotNull
- *  org.jetbrains.annotations.Nullable
- */
 package nexus.libs.kyori.adventure.text.serializer.gson;
 
 import java.util.function.Consumer;
 import nexus.libs.kyori.adventure.builder.AbstractBuilder;
-import nexus.libs.kyori.adventure.text.serializer.gson.GsonComponentSerializer;
-import nexus.libs.kyori.adventure.text.serializer.gson.LegacyHoverEventSerializer;
 import nexus.libs.kyori.adventure.text.serializer.json.JSONComponentSerializer$Builder;
 import nexus.libs.kyori.adventure.text.serializer.json.JSONOptions;
 import nexus.libs.kyori.adventure.text.serializer.json.JSONOptions$HoverEventValueMode;
@@ -21,43 +12,36 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 public interface GsonComponentSerializer$Builder
-extends AbstractBuilder<GsonComponentSerializer>,
-JSONComponentSerializer$Builder,
-Buildable$Builder<GsonComponentSerializer> {
-    @Override
-    @NotNull
-    public GsonComponentSerializer$Builder options(@NotNull OptionState var1);
+   extends AbstractBuilder<GsonComponentSerializer>,
+   JSONComponentSerializer$Builder,
+   Buildable$Builder<GsonComponentSerializer> {
+   @NotNull
+   GsonComponentSerializer$Builder options(@NotNull OptionState var1);
 
-    @Override
-    @NotNull
-    public GsonComponentSerializer$Builder editOptions(@NotNull Consumer<OptionState$Builder> var1);
+   @NotNull
+   GsonComponentSerializer$Builder editOptions(@NotNull Consumer<OptionState$Builder> var1);
 
-    @Override
-    @Deprecated
-    @NotNull
-    default public GsonComponentSerializer$Builder downsampleColors() {
-        return this.editOptions(optionState$Builder -> optionState$Builder.value(JSONOptions.EMIT_RGB, false));
-    }
+   @Deprecated
+   @NotNull
+   default GsonComponentSerializer$Builder downsampleColors() {
+      return this.editOptions(var0 -> var0.value(JSONOptions.EMIT_RGB, false));
+   }
 
-    @Deprecated
-    @NotNull
-    default public GsonComponentSerializer$Builder legacyHoverEventSerializer(@Nullable LegacyHoverEventSerializer legacyHoverEventSerializer) {
-        return this.legacyHoverEventSerializer((nexus.libs.kyori.adventure.text.serializer.json.LegacyHoverEventSerializer)legacyHoverEventSerializer);
-    }
+   @Deprecated
+   @NotNull
+   default GsonComponentSerializer$Builder legacyHoverEventSerializer(@Nullable LegacyHoverEventSerializer var1) {
+      return this.legacyHoverEventSerializer((nexus.libs.kyori.adventure.text.serializer.json.LegacyHoverEventSerializer)var1);
+   }
 
-    @Override
-    @NotNull
-    public GsonComponentSerializer$Builder legacyHoverEventSerializer(nexus.libs.kyori.adventure.text.serializer.json.LegacyHoverEventSerializer var1);
+   @NotNull
+   GsonComponentSerializer$Builder legacyHoverEventSerializer(nexus.libs.kyori.adventure.text.serializer.json.LegacyHoverEventSerializer var1);
 
-    @Override
-    @Deprecated
-    @NotNull
-    default public GsonComponentSerializer$Builder emitLegacyHoverEvent() {
-        return this.editOptions(optionState$Builder -> optionState$Builder.value(JSONOptions.EMIT_HOVER_EVENT_TYPE, JSONOptions$HoverEventValueMode.ALL));
-    }
+   @Deprecated
+   @NotNull
+   default GsonComponentSerializer$Builder emitLegacyHoverEvent() {
+      return this.editOptions(var0 -> var0.value(JSONOptions.EMIT_HOVER_EVENT_TYPE, JSONOptions$HoverEventValueMode.ALL));
+   }
 
-    @Override
-    @NotNull
-    public GsonComponentSerializer build();
+   @NotNull
+   GsonComponentSerializer build();
 }
-

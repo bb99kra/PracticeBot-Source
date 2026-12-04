@@ -1,26 +1,9 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.Bukkit
- *  org.bukkit.Material
- *  org.bukkit.event.inventory.InventoryType
- *  org.bukkit.inventory.Inventory
- *  org.bukkit.inventory.ItemStack
- */
 package com.sheldera.practicebot.x;
 
 import com.sheldera.nexusnpc.api.gui.InventoryMenuPage;
 import com.sheldera.nexusnpc.api.gui.InventoryMenuSlot;
 import com.sheldera.nexusnpc.api.gui.Menu;
 import com.sheldera.nexusnpc.api.gui.MenuContext;
-import com.sheldera.nexusnpc.api.gui.NexusInventoryClickEvent;
-import com.sheldera.practicebot.x.ja;
-import com.sheldera.practicebot.x.jc;
-import com.sheldera.practicebot.x.jd;
-import com.sheldera.practicebot.x.je;
-import com.sheldera.practicebot.x.jf;
-import com.sheldera.practicebot.x.nL;
 import java.util.function.Consumer;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
@@ -28,137 +11,123 @@ import org.bukkit.event.inventory.InventoryType;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 
-@Menu(mm="NPC Shop Contents Editor", mn=InventoryType.CHEST, mk={5, 9})
-public class jb
-extends InventoryMenuPage {
-    private jc bpK;
-    private MenuContext aBH;
-    private int QH = 0;
-    private final ja bpL;
-    private static final /* synthetic */ String bpM;
-    private static final /* synthetic */ String bpN;
-    private static final /* synthetic */ String bpO;
-    private static final /* synthetic */ String bpP;
-    private static final /* synthetic */ String bpQ;
-    private static final /* synthetic */ String bpR;
-    private static final /* synthetic */ String bpS;
-    private static final /* synthetic */ String bpT;
-    private static final /* synthetic */ String bpU;
+@Menu(
+   mm = "NPC Shop Contents Editor",
+   mn = InventoryType.CHEST,
+   mk = {5, 9}
+)
+public class jb extends InventoryMenuPage {
+   private jc bpK;
+   private MenuContext aBH;
+   private int QH = 0;
+   private final ja bpL;
 
-    public jb(ja ja2) {
-        this.bpL = ja2;
-    }
+   public jb(ja var1) {
+      this.bpL = var1;
+   }
 
-    public void aE(int n2) {
-        Consumer<NexusInventoryClickEvent> consumer;
-        InventoryMenuSlot inventoryMenuSlot;
-        this.QH = n2;
-        this.aBH.setTitle(bpM + (n2 + 1) + bpN + (this.bpL.pages.size() + 1) + bpO);
-        je je2 = this.bpL.aD(this.QH);
-        int n3 = 0;
-        while (n3 < this.aBH.getInventory().getSize()) {
-            inventoryMenuSlot = this.aBH.K(n3);
-            inventoryMenuSlot.clear();
-            if (je2.aF(n3) != null) {
-                inventoryMenuSlot.c(je2.aF(n3).ad(null));
+   public void aE(int var1) {
+      this.QH = var1;
+      this.aBH.setTitle(bpM + (var1 + 1) + bpN + (this.bpL.pages.size() + 1) + bpO);
+      je var2 = this.bpL.aD(this.QH);
+
+      for (int var3 = 0; var3 < this.aBH.getInventory().getSize(); var3++) {
+         InventoryMenuSlot var4 = this.aBH.K(var3);
+         var4.clear();
+         if (var2.aF(var3) != null) {
+            var4.c(var2.aF(var3).ad(null));
+         }
+
+         int var5 = var3;
+         var4.b(var4x -> {
+            jc var5x = var2.aF(var5);
+            if (var5x != null && var4x.isShiftClick() && var4x.mF().getType() == Material.AIR && var5x.display != null) {
+               this.bpK = var5x.qO();
+               if (!var4x.isRightClick()) {
+                  var2.a(var5, null);
+                  var4.c(null);
+               }
+
+               var4x.getView().setCursor(var5x.ad(null));
+               var4x.setCancelled(true);
+            } else {
+               if (var5x == null) {
+                  if (this.bpK != null && var4x.mF().getType() != Material.AIR && var4x.mF().equals(this.bpK.ad(null))) {
+                     var2.a(var5, this.bpK);
+                     var4.c(this.bpK.ad(null));
+                     this.bpK = null;
+                     return;
+                  }
+
+                  var5x = new jc();
+                  if (var4x.getCursor() != null) {
+                     var5x.j(var4x.getCursor());
+                  }
+               }
+
+               this.aBH.mo();
+               this.aBH.mq().a(new jd(var5x, var2xx -> {
+                  if (var2xx == null) {
+                     var2.aG(var5);
+                  } else {
+                     var2.a(var5, var2xx);
+                  }
+               }));
             }
-            int n4 = n3++;
-            inventoryMenuSlot.b(nexusInventoryClickEvent -> {
-                jc jc3 = je2.aF(n4);
-                if (jc3 != null && nexusInventoryClickEvent.isShiftClick() && nexusInventoryClickEvent.mF().getType() == Material.AIR && jc3.display != null) {
-                    this.bpK = jc3.qO();
-                    if (!nexusInventoryClickEvent.isRightClick()) {
-                        je2.a(n4, null);
-                        inventoryMenuSlot.c((ItemStack)null);
-                    }
-                    nexusInventoryClickEvent.getView().setCursor(jc3.ad(null));
-                    nexusInventoryClickEvent.setCancelled(true);
-                    return;
-                }
-                if (jc3 == null) {
-                    if (this.bpK != null && nexusInventoryClickEvent.mF().getType() != Material.AIR && nexusInventoryClickEvent.mF().equals((Object)this.bpK.ad(null))) {
-                        je2.a(n4, this.bpK);
-                        inventoryMenuSlot.c(this.bpK.ad(null));
-                        this.bpK = null;
-                        return;
-                    }
-                    jc3 = new jc();
-                    if (nexusInventoryClickEvent.getCursor() != null) {
-                        jc3.j(nexusInventoryClickEvent.getCursor());
-                    }
-                }
-                this.aBH.mo();
-                this.aBH.mq().a(new jd(jc3, jc2 -> {
-                    if (jc2 == null) {
-                        je2.aG(n4);
-                    } else {
-                        je2.a(n4, (jc)jc2);
-                    }
-                }));
-            });
-        }
-        InventoryMenuSlot inventoryMenuSlot2 = this.aBH.K(this.bpL.qN().prevSlotIndex);
-        inventoryMenuSlot = this.aBH.K(this.bpL.qN().editSlotIndex);
-        InventoryMenuSlot inventoryMenuSlot3 = this.aBH.K(this.bpL.qN().nextSlotIndex);
-        if (this.QH > 0) {
-            inventoryMenuSlot2.a(je2.b(null, this.bpL.qN().prevSlotIndex), bpP + n2 + bpO);
-            consumer = inventoryMenuSlot2.mh().get(0);
-            inventoryMenuSlot2.b(nexusInventoryClickEvent -> {
-                if (nexusInventoryClickEvent.isShiftClick()) {
-                    consumer.accept((NexusInventoryClickEvent)((Object)nexusInventoryClickEvent));
-                    return;
-                }
-                nexusInventoryClickEvent.setCancelled(true);
-                this.aE(this.QH - 1);
-            });
-        }
-        inventoryMenuSlot3.a(je2.b(null, this.bpL.qN().nextSlotIndex), this.QH + 1 >= this.bpL.pages.size() ? bpQ : bpR + (n2 + 1) + bpO);
-        consumer = inventoryMenuSlot3.mh().get(0);
-        inventoryMenuSlot3.b(nexusInventoryClickEvent -> {
-            if (nexusInventoryClickEvent.isShiftClick()) {
-                consumer.accept((NexusInventoryClickEvent)((Object)nexusInventoryClickEvent));
-                return;
+         });
+      }
+
+      InventoryMenuSlot var8 = this.aBH.K(this.bpL.qN().prevSlotIndex);
+      InventoryMenuSlot var9 = this.aBH.K(this.bpL.qN().editSlotIndex);
+      InventoryMenuSlot var10 = this.aBH.K(this.bpL.qN().nextSlotIndex);
+      if (this.QH > 0) {
+         var8.a(var2.b(null, this.bpL.qN().prevSlotIndex), bpP + var1 + bpO);
+         Consumer var6 = var8.mh().get(0);
+         var8.b(var2x -> {
+            if (var2x.isShiftClick()) {
+               var6.accept(var2x);
+            } else {
+               var2x.setCancelled(true);
+               this.aE(this.QH - 1);
             }
-            nexusInventoryClickEvent.setCancelled(true);
+         });
+      }
+
+      var10.a(var2.b(null, this.bpL.qN().nextSlotIndex), this.QH + 1 >= this.bpL.pages.size() ? bpQ : bpR + (var1 + 1) + bpO);
+      Consumer var11 = var10.mh().get(0);
+      var10.b(var2x -> {
+         if (var2x.isShiftClick()) {
+            var11.accept(var2x);
+         } else {
+            var2x.setCancelled(true);
             this.aE(this.QH + 1);
-        });
-        Consumer<NexusInventoryClickEvent> consumer2 = inventoryMenuSlot.mh().get(0);
-        inventoryMenuSlot.a(new ItemStack(Material.BOOK), bpS);
-        inventoryMenuSlot.b(nexusInventoryClickEvent -> {
-            if (nexusInventoryClickEvent.isShiftClick()) {
-                consumer2.accept((NexusInventoryClickEvent)((Object)nexusInventoryClickEvent));
-                return;
-            }
+         }
+      });
+      Consumer var7 = var9.mh().get(0);
+      var9.a(new ItemStack(Material.BOOK), bpS);
+      var9.b(var2x -> {
+         if (var2x.isShiftClick()) {
+            var7.accept(var2x);
+         } else {
             this.aBH.mq().a(new jf(this.bpL.aD(this.QH)));
-        });
-    }
+         }
+      });
+   }
 
-    @Override
-    public Inventory q1(String string) {
-        return Bukkit.createInventory(null, (int)this.bpL.qN().inventorySize, (String)bpT);
-    }
+   @Override
+   public Inventory q1(String var1) {
+      return Bukkit.createInventory(null, this.bpL.qN().inventorySize, bpT);
+   }
 
-    @Override
-    public void a(MenuContext menuContext) {
-        this.aBH = menuContext;
-        if (menuContext.mp().containsKey(bpU)) {
-            int n2 = (Integer)menuContext.mp().remove(bpU);
-            this.bpL.g0(n2);
-            this.QH = Math.max(this.QH - 1, 0);
-        }
-        this.aE(this.QH);
-    }
+   @Override
+   public void a(MenuContext var1) {
+      this.aBH = var1;
+      if (var1.mp().containsKey(bpU)) {
+         int var2 = (Integer)var1.mp().remove(bpU);
+         this.bpL.g0(var2);
+         this.QH = Math.max(this.QH - 1, 0);
+      }
 
-    static {
-        bpM = nL.h("4haq9Kibiz0jp8rQJOmOsnVk1N3CaDc/oNw=", -1312244008);
-        bpN = nL.h("0Q==", -846513264);
-        bpO = nL.h("sA==", 514180266);
-        bpP = nL.h("Q9xXZm7dMt7zQcP1zb0/", 215890347);
-        bpQ = nL.h("rwVaETS9vLU=", 1978461925);
-        bpR = nL.h("SahXPK9GuOo+MVk=", 1687471038);
-        bpS = nL.h("b7z25PwKE8vq", -1526704781);
-        bpT = nL.h("3Xf4j2WXUPrY8G3akSTBZ/LcNSoeDTj+", 1400017720);
-        bpU = nL.h("VIap58WbG1mThA==", 766691834);
-    }
+      this.aE(this.QH);
+   }
 }
-

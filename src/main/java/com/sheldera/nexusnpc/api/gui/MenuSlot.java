@@ -1,12 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.Material
- */
 package com.sheldera.nexusnpc.api.gui;
 
-import com.sheldera.nexusnpc.api.gui.MenuSlots;
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Repeatable;
 import java.lang.annotation.Retention;
@@ -14,22 +7,21 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 import org.bukkit.Material;
 
-@Retention(value=RetentionPolicy.RUNTIME)
-@Target(value={ElementType.TYPE, ElementType.FIELD, ElementType.CONSTRUCTOR, ElementType.METHOD})
-@Repeatable(value=MenuSlots.class)
+@Retention(RetentionPolicy.RUNTIME)
+@Target({ElementType.TYPE, ElementType.FIELD, ElementType.CONSTRUCTOR, ElementType.METHOD})
+@Repeatable(MenuSlots.class)
 public @interface MenuSlot {
-    public int mv() default 1;
+   int mv() default 1;
 
-    public String[] mw() default {};
+   String[] mw() default {};
 
-    public String mx() default "EMPTY";
+   String mx() default "EMPTY";
 
-    public Material my() default Material.AIR;
+   Material my() default Material.AIR;
 
-    public char mz() default 48;
+   char mz() default '0';
 
-    public int[] lX() default {0, 0};
+   int[] lX() default {0, 0};
 
-    public String mm() default "EMPTY";
+   String mm() default "EMPTY";
 }
-

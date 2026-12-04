@@ -1,18 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.Bukkit
- *  org.bukkit.OfflinePlayer
- *  org.bukkit.command.CommandSender
- *  org.bukkit.entity.Player
- */
 package com.sheldera.practicebot.x;
 
 import com.sheldera.practicebot.PracticeBotPlugin;
-import com.sheldera.practicebot.x.nY;
-import com.sheldera.practicebot.x.qG;
-import com.sheldera.practicebot.x.uD;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
@@ -25,187 +13,198 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
 final class qF {
-    private final PracticeBotPlugin cKe;
+   private final PracticeBotPlugin cKe;
 
-    qF(PracticeBotPlugin practiceBotPlugin) {
-        this.cKe = practiceBotPlugin;
-    }
+   qF(PracticeBotPlugin var1) {
+      this.cKe = var1;
+   }
 
-    boolean f(CommandSender commandSender, String[] stringArray) {
-        if (stringArray.length < 2 || stringArray[1].equalsIgnoreCase("help")) {
-            this.y(commandSender);
+   boolean f(CommandSender var1, String[] var2) {
+      if (var2.length >= 2 && !var2[1].equalsIgnoreCase("help")) {
+         String var3 = var2[1].toLowerCase(Locale.ROOT);
+
+         return switch (var3) {
+            case "get" -> this.ac(var1, var2);
+            case "set" -> this.ad(var1, var2);
+            case "reset" -> this.ae(var1, var2);
+            default -> this.ab(var1);
+         };
+      } else {
+         this.y(var1);
+         return true;
+      }
+   }
+
+   List<String> h(String[] var1) {
+      if (var1.length == 2) {
+         return this.a(List.of("get", "set", "reset"), var1[1]);
+      } else if (var1.length == 3) {
+         ArrayList var3 = new ArrayList();
+         if (var1[1].equalsIgnoreCase("reset")) {
+            var3.add("*");
+         }
+
+         Bukkit.getOnlinePlayers().stream().map(Player::getName).forEach(var3::add);
+         return this.a(var3, var1[2]);
+      } else if (var1.length == 4) {
+         ArrayList var2 = new ArrayList();
+         if (var1[1].equalsIgnoreCase("reset")) {
+            var2.add("*");
+         }
+
+         var2.addAll(this.cKe.BJ().Qy());
+         return this.a(var2, var1[3]);
+      } else {
+         return var1.length == 5 && var1[1].equalsIgnoreCase("reset") && var1[2].equals("*") ? this.a(List.of("confirm"), var1[4]) : List.of();
+      }
+   }
+
+   private boolean ac(CommandSender var1, String[] var2) {
+      if (var2.length >= 3 && var2.length <= 4) {
+         qG var3 = this.dx(var2[2]);
+         if (var3 == null) {
+            var1.sendMessage(nY.d("stats-admin.player-not-found", "{player}", var2[2]));
             return true;
-        }
-        return switch (stringArray[1].toLowerCase(Locale.ROOT)) {
-            case "get" -> this.ac(commandSender, stringArray);
-            case "set" -> this.ad(commandSender, stringArray);
-            case "reset" -> this.ae(commandSender, stringArray);
-            default -> this.ab(commandSender);
-        };
-    }
+         } else {
+            uD var4 = this.cKe.BK();
+            if (var2.length == 4) {
+               String var6 = this.dw(var2[3]);
+               if (var6 == null) {
+                  var1.sendMessage(nY.d("stats-admin.template-not-found", "{template}", var2[3]));
+                  return true;
+               } else {
+                  var1.sendMessage(
+                     nY.d("stats-admin.value", "{player}", var3.name(), "{template}", var6, "{amount}", String.valueOf(var4.f(var3.uuid(), var6)))
+                  );
+                  return true;
+               }
+            } else {
+               Map var5 = var4.bg(var3.uuid());
+               var1.sendMessage(nY.d("stats-admin.header", "{player}", var3.name(), "{count}", String.valueOf(var5.size())));
+               if (var5.isEmpty()) {
+                  var1.sendMessage(nY.cL("stats-admin.none"));
+               } else {
+                  var5.forEach((var1x, var2x) -> var1.sendMessage(nY.e("stats-admin.entry", "{template}", var1x, "{amount}", String.valueOf(var2x))));
+               }
 
-    List<String> h(String[] stringArray) {
-        if (stringArray.length == 2) {
-            return this.a(List.of("get", "set", "reset"), stringArray[1]);
-        }
-        if (stringArray.length == 3) {
-            ArrayList<String> arrayList = new ArrayList<String>();
-            if (stringArray[1].equalsIgnoreCase("reset")) {
-                arrayList.add("*");
+               return true;
             }
-            Bukkit.getOnlinePlayers().stream().map(Player::getName).forEach(arrayList::add);
-            return this.a(arrayList, stringArray[2]);
-        }
-        if (stringArray.length == 4) {
-            ArrayList<String> arrayList = new ArrayList<String>();
-            if (stringArray[1].equalsIgnoreCase("reset")) {
-                arrayList.add("*");
+         }
+      } else {
+         return this.ab(var1);
+      }
+   }
+
+   private boolean ad(CommandSender var1, String[] var2) {
+      if (var2.length != 5) {
+         return this.ab(var1);
+      } else {
+         qG var3 = this.dx(var2[2]);
+         if (var3 == null) {
+            var1.sendMessage(nY.d("stats-admin.player-not-found", "{player}", var2[2]));
+            return true;
+         } else {
+            String var4 = this.dw(var2[3]);
+            if (var4 == null) {
+               var1.sendMessage(nY.d("stats-admin.template-not-found", "{template}", var2[3]));
+               return true;
+            } else {
+               Long var5 = dy(var2[4]);
+               if (var5 == null) {
+                  var1.sendMessage(nY.cK("stats-admin.invalid-amount"));
+                  return true;
+               } else {
+                  this.cKe.BK().a(var3.uuid(), var4, var5);
+                  var1.sendMessage(nY.d("stats-admin.set", "{player}", var3.name(), "{template}", var4, "{amount}", String.valueOf(var5)));
+                  return true;
+               }
             }
-            arrayList.addAll(this.cKe.BJ().Qy());
-            return this.a(arrayList, stringArray[3]);
-        }
-        if (stringArray.length == 5 && stringArray[1].equalsIgnoreCase("reset") && stringArray[2].equals("*")) {
-            return this.a(List.of("confirm"), stringArray[4]);
-        }
-        return List.of();
-    }
+         }
+      }
+   }
 
-    private boolean ac(CommandSender commandSender, String[] stringArray) {
-        if (stringArray.length < 3 || stringArray.length > 4) {
-            return this.ab(commandSender);
-        }
-        qG qG2 = this.dx(stringArray[2]);
-        if (qG2 == null) {
-            commandSender.sendMessage(nY.d("stats-admin.player-not-found", "{player}", stringArray[2]));
-            return true;
-        }
-        uD uD2 = this.cKe.BK();
-        if (stringArray.length == 4) {
-            String string2 = this.dw(stringArray[3]);
-            if (string2 == null) {
-                commandSender.sendMessage(nY.d("stats-admin.template-not-found", "{template}", stringArray[3]));
-                return true;
+   private boolean ae(CommandSender var1, String[] var2) {
+      if (var2.length >= 3 && var2.length <= 5) {
+         boolean var3 = var2[2].equals("*");
+         String var4 = var2.length >= 4 ? var2[3] : "*";
+         boolean var5 = var4.equals("*");
+         if (!var3 || var2.length == 5 && var2[4].equalsIgnoreCase("confirm")) {
+            String var6 = var5 ? null : this.dw(var4);
+            if (!var5 && var6 == null) {
+               var1.sendMessage(nY.d("stats-admin.template-not-found", "{template}", var4));
+               return true;
+            } else {
+               uD var7 = this.cKe.BK();
+               int var8;
+               String var9;
+               if (var3) {
+                  var8 = var5 ? var7.Os() : var7.eO(var6);
+                  var9 = "*";
+               } else {
+                  qG var10 = this.dx(var2[2]);
+                  if (var10 == null) {
+                     var1.sendMessage(nY.d("stats-admin.player-not-found", "{player}", var2[2]));
+                     return true;
+                  }
+
+                  var8 = var5 ? var7.bh(var10.uuid()) : (var7.g(var10.uuid(), var6) ? 1 : 0);
+                  var9 = var10.name();
+               }
+
+               var1.sendMessage(nY.d("stats-admin.reset", "{player}", var9, "{template}", var5 ? "*" : var6, "{count}", String.valueOf(var8)));
+               return true;
             }
-            commandSender.sendMessage(nY.d("stats-admin.value", "{player}", qG2.name(), "{template}", string2, "{amount}", String.valueOf(uD2.f(qG2.uuid(), string2))));
+         } else {
+            var1.sendMessage(nY.cK("stats-admin.confirm-all"));
             return true;
-        }
-        Map<String, Long> map = uD2.bg(qG2.uuid());
-        commandSender.sendMessage(nY.d("stats-admin.header", "{player}", qG2.name(), "{count}", String.valueOf(map.size())));
-        if (map.isEmpty()) {
-            commandSender.sendMessage(nY.cL("stats-admin.none"));
-        } else {
-            map.forEach((string, l2) -> commandSender.sendMessage(nY.e("stats-admin.entry", "{template}", string, "{amount}", String.valueOf(l2))));
-        }
-        return true;
-    }
+         }
+      } else {
+         return this.ab(var1);
+      }
+   }
 
-    private boolean ad(CommandSender commandSender, String[] stringArray) {
-        if (stringArray.length != 5) {
-            return this.ab(commandSender);
-        }
-        qG qG2 = this.dx(stringArray[2]);
-        if (qG2 == null) {
-            commandSender.sendMessage(nY.d("stats-admin.player-not-found", "{player}", stringArray[2]));
-            return true;
-        }
-        String string = this.dw(stringArray[3]);
-        if (string == null) {
-            commandSender.sendMessage(nY.d("stats-admin.template-not-found", "{template}", stringArray[3]));
-            return true;
-        }
-        Long l2 = qF.dy(stringArray[4]);
-        if (l2 == null) {
-            commandSender.sendMessage(nY.cK("stats-admin.invalid-amount"));
-            return true;
-        }
-        this.cKe.BK().a(qG2.uuid(), string, l2);
-        commandSender.sendMessage(nY.d("stats-admin.set", "{player}", qG2.name(), "{template}", string, "{amount}", String.valueOf(l2)));
-        return true;
-    }
+   private String dw(String var1) {
+      String var2 = this.cKe.BJ().normalizeTemplateKey(var1);
+      return this.cKe.BJ().eT(var2) ? var2 : null;
+   }
 
-    private boolean ae(CommandSender commandSender, String[] stringArray) {
-        String string;
-        int n2;
-        String string2;
-        if (stringArray.length < 3 || stringArray.length > 5) {
-            return this.ab(commandSender);
-        }
-        boolean bl2 = stringArray[2].equals("*");
-        String string3 = stringArray.length >= 4 ? stringArray[3] : "*";
-        boolean bl3 = string3.equals("*");
-        if (bl2 && (stringArray.length != 5 || !stringArray[4].equalsIgnoreCase("confirm"))) {
-            commandSender.sendMessage(nY.cK("stats-admin.confirm-all"));
-            return true;
-        }
-        String string4 = string2 = bl3 ? null : this.dw(string3);
-        if (!bl3 && string2 == null) {
-            commandSender.sendMessage(nY.d("stats-admin.template-not-found", "{template}", string3));
-            return true;
-        }
-        uD uD2 = this.cKe.BK();
-        if (bl2) {
-            n2 = bl3 ? uD2.Os() : uD2.eO(string2);
-            string = "*";
-        } else {
-            qG qG2 = this.dx(stringArray[2]);
-            if (qG2 == null) {
-                commandSender.sendMessage(nY.d("stats-admin.player-not-found", "{player}", stringArray[2]));
-                return true;
-            }
-            n2 = bl3 ? uD2.bh(qG2.uuid()) : (uD2.g(qG2.uuid(), string2) ? 1 : 0);
-            string = qG2.name();
-        }
-        commandSender.sendMessage(nY.d("stats-admin.reset", "{player}", string, "{template}", bl3 ? "*" : string2, "{count}", String.valueOf(n2)));
-        return true;
-    }
+   private qG dx(String var1) {
+      Player var2 = Bukkit.getPlayerExact(var1);
+      if (var2 != null) {
+         return new qG(var2.getUniqueId(), var2.getName());
+      } else {
+         try {
+            UUID var6 = UUID.fromString(var1);
+            OfflinePlayer var4 = Bukkit.getOfflinePlayer(var6);
+            return new qG(var6, var4.getName() == null ? var6.toString() : var4.getName());
+         } catch (IllegalArgumentException var5) {
+            OfflinePlayer var3 = Bukkit.getOfflinePlayerIfCached(var1);
+            return var3 != null ? new qG(var3.getUniqueId(), var3.getName() == null ? var1 : var3.getName()) : null;
+         }
+      }
+   }
 
-    private String dw(String string) {
-        String string2 = this.cKe.BJ().normalizeTemplateKey(string);
-        return this.cKe.BJ().eT(string2) ? string2 : null;
-    }
+   private void y(CommandSender var1) {
+      var1.sendMessage(nY.cK("stats-admin.help-header"));
+      nY.cM("stats-admin.help-lines").forEach(var1::sendMessage);
+   }
 
-    private qG dx(String string) {
-        Player player = Bukkit.getPlayerExact((String)string);
-        if (player != null) {
-            return new qG(player.getUniqueId(), player.getName());
-        }
-        try {
-            UUID uUID = UUID.fromString(string);
-            OfflinePlayer offlinePlayer = Bukkit.getOfflinePlayer((UUID)uUID);
-            return new qG(uUID, offlinePlayer.getName() == null ? uUID.toString() : offlinePlayer.getName());
-        }
-        catch (IllegalArgumentException illegalArgumentException) {
-            OfflinePlayer offlinePlayer = Bukkit.getOfflinePlayerIfCached((String)string);
-            if (offlinePlayer != null) {
-                return new qG(offlinePlayer.getUniqueId(), offlinePlayer.getName() == null ? string : offlinePlayer.getName());
-            }
-            return null;
-        }
-    }
+   private boolean ab(CommandSender var1) {
+      var1.sendMessage(nY.cK("invalid-usage.stats-admin"));
+      return true;
+   }
 
-    private void y(CommandSender commandSender) {
-        commandSender.sendMessage(nY.cK("stats-admin.help-header"));
-        nY.cM("stats-admin.help-lines").forEach(arg_0 -> ((CommandSender)commandSender).sendMessage(arg_0));
-    }
+   private List<String> a(Collection<String> var1, String var2) {
+      String var3 = var2 == null ? "" : var2.toLowerCase(Locale.ROOT);
+      return var1.stream().filter(var1x -> var1x.toLowerCase(Locale.ROOT).startsWith(var3)).toList();
+   }
 
-    private boolean ab(CommandSender commandSender) {
-        commandSender.sendMessage(nY.cK("invalid-usage.stats-admin"));
-        return true;
-    }
-
-    private List<String> a(Collection<String> collection, String string) {
-        String string3 = string == null ? "" : string.toLowerCase(Locale.ROOT);
-        return collection.stream().filter(string2 -> string2.toLowerCase(Locale.ROOT).startsWith(string3)).toList();
-    }
-
-    static Long dy(String string) {
-        try {
-            long l2 = Long.parseLong(string);
-            return l2 >= 0L ? Long.valueOf(l2) : null;
-        }
-        catch (NumberFormatException numberFormatException) {
-            return null;
-        }
-    }
+   static Long dy(String var0) {
+      try {
+         long var1 = Long.parseLong(var0);
+         return var1 >= 0L ? var1 : null;
+      } catch (NumberFormatException var3) {
+         return null;
+      }
+   }
 }
-

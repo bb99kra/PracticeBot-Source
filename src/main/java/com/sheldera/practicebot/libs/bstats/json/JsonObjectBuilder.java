@@ -1,119 +1,117 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.practicebot.libs.bstats.json;
 
-import com.sheldera.practicebot.libs.bstats.json.JsonObjectBuilder$JsonObject;
 import java.util.Arrays;
 import java.util.stream.Collectors;
 
 public class JsonObjectBuilder {
-    private StringBuilder builder = new StringBuilder();
-    private boolean hasAtLeastOneField = false;
+   private StringBuilder builder = new StringBuilder();
+   private boolean hasAtLeastOneField = false;
 
-    public JsonObjectBuilder() {
-        this.builder.append("{");
-    }
+   public JsonObjectBuilder() {
+      this.builder.append("{");
+   }
 
-    public JsonObjectBuilder appendNull(String string) {
-        this.appendFieldUnescaped(string, "null");
-        return this;
-    }
+   public JsonObjectBuilder appendNull(String var1) {
+      this.appendFieldUnescaped(var1, "null");
+      return this;
+   }
 
-    public JsonObjectBuilder appendField(String string, String string2) {
-        if (string2 == null) {
-            throw new IllegalArgumentException("JSON value must not be null");
-        }
-        this.appendFieldUnescaped(string, "\"" + JsonObjectBuilder.escape(string2) + "\"");
-        return this;
-    }
+   public JsonObjectBuilder appendField(String var1, String var2) {
+      if (var2 == null) {
+         throw new IllegalArgumentException("JSON value must not be null");
+      } else {
+         this.appendFieldUnescaped(var1, "\"" + escape(var2) + "\"");
+         return this;
+      }
+   }
 
-    public JsonObjectBuilder appendField(String string, int n2) {
-        this.appendFieldUnescaped(string, String.valueOf(n2));
-        return this;
-    }
+   public JsonObjectBuilder appendField(String var1, int var2) {
+      this.appendFieldUnescaped(var1, String.valueOf(var2));
+      return this;
+   }
 
-    public JsonObjectBuilder appendField(String string, JsonObjectBuilder$JsonObject jsonObjectBuilder$JsonObject) {
-        if (jsonObjectBuilder$JsonObject == null) {
-            throw new IllegalArgumentException("JSON object must not be null");
-        }
-        this.appendFieldUnescaped(string, jsonObjectBuilder$JsonObject.toString());
-        return this;
-    }
+   public JsonObjectBuilder appendField(String var1, JsonObjectBuilder$JsonObject var2) {
+      if (var2 == null) {
+         throw new IllegalArgumentException("JSON object must not be null");
+      } else {
+         this.appendFieldUnescaped(var1, var2.toString());
+         return this;
+      }
+   }
 
-    public JsonObjectBuilder appendField(String string2, String[] stringArray) {
-        if (stringArray == null) {
-            throw new IllegalArgumentException("JSON values must not be null");
-        }
-        String string3 = Arrays.stream(stringArray).map(string -> "\"" + JsonObjectBuilder.escape(string) + "\"").collect(Collectors.joining(","));
-        this.appendFieldUnescaped(string2, "[" + string3 + "]");
-        return this;
-    }
+   public JsonObjectBuilder appendField(String var1, String[] var2) {
+      if (var2 == null) {
+         throw new IllegalArgumentException("JSON values must not be null");
+      } else {
+         String var3 = Arrays.stream(var2).map(var0 -> "\"" + escape(var0) + "\"").collect(Collectors.joining(","));
+         this.appendFieldUnescaped(var1, "[" + var3 + "]");
+         return this;
+      }
+   }
 
-    public JsonObjectBuilder appendField(String string, int[] nArray) {
-        if (nArray == null) {
-            throw new IllegalArgumentException("JSON values must not be null");
-        }
-        String string2 = Arrays.stream(nArray).mapToObj(String::valueOf).collect(Collectors.joining(","));
-        this.appendFieldUnescaped(string, "[" + string2 + "]");
-        return this;
-    }
+   public JsonObjectBuilder appendField(String var1, int[] var2) {
+      if (var2 == null) {
+         throw new IllegalArgumentException("JSON values must not be null");
+      } else {
+         String var3 = Arrays.stream(var2).mapToObj(String::valueOf).collect(Collectors.joining(","));
+         this.appendFieldUnescaped(var1, "[" + var3 + "]");
+         return this;
+      }
+   }
 
-    public JsonObjectBuilder appendField(String string, JsonObjectBuilder$JsonObject[] jsonObjectBuilder$JsonObjectArray) {
-        if (jsonObjectBuilder$JsonObjectArray == null) {
-            throw new IllegalArgumentException("JSON values must not be null");
-        }
-        String string2 = Arrays.stream(jsonObjectBuilder$JsonObjectArray).map(JsonObjectBuilder$JsonObject::toString).collect(Collectors.joining(","));
-        this.appendFieldUnescaped(string, "[" + string2 + "]");
-        return this;
-    }
+   public JsonObjectBuilder appendField(String var1, JsonObjectBuilder$JsonObject[] var2) {
+      if (var2 == null) {
+         throw new IllegalArgumentException("JSON values must not be null");
+      } else {
+         String var3 = Arrays.stream(var2).map(JsonObjectBuilder$JsonObject::toString).collect(Collectors.joining(","));
+         this.appendFieldUnescaped(var1, "[" + var3 + "]");
+         return this;
+      }
+   }
 
-    private void appendFieldUnescaped(String string, String string2) {
-        if (this.builder == null) {
-            throw new IllegalStateException("JSON has already been built");
-        }
-        if (string == null) {
-            throw new IllegalArgumentException("JSON key must not be null");
-        }
-        if (this.hasAtLeastOneField) {
+   private void appendFieldUnescaped(String var1, String var2) {
+      if (this.builder == null) {
+         throw new IllegalStateException("JSON has already been built");
+      } else if (var1 == null) {
+         throw new IllegalArgumentException("JSON key must not be null");
+      } else {
+         if (this.hasAtLeastOneField) {
             this.builder.append(",");
-        }
-        this.builder.append("\"").append(JsonObjectBuilder.escape(string)).append("\":").append(string2);
-        this.hasAtLeastOneField = true;
-    }
+         }
 
-    public JsonObjectBuilder$JsonObject build() {
-        if (this.builder == null) {
-            throw new IllegalStateException("JSON has already been built");
-        }
-        JsonObjectBuilder$JsonObject jsonObjectBuilder$JsonObject = new JsonObjectBuilder$JsonObject(this.builder.append("}").toString(), null);
-        this.builder = null;
-        return jsonObjectBuilder$JsonObject;
-    }
+         this.builder.append("\"").append(escape(var1)).append("\":").append(var2);
+         this.hasAtLeastOneField = true;
+      }
+   }
 
-    private static String escape(String string) {
-        StringBuilder stringBuilder = new StringBuilder();
-        for (int i2 = 0; i2 < string.length(); ++i2) {
-            char c2 = string.charAt(i2);
-            if (c2 == '\"') {
-                stringBuilder.append("\\\"");
-                continue;
-            }
-            if (c2 == '\\') {
-                stringBuilder.append("\\\\");
-                continue;
-            }
-            if (c2 <= '\u000f') {
-                stringBuilder.append("\\u000").append(Integer.toHexString(c2));
-                continue;
-            }
-            if (c2 <= '\u001f') {
-                stringBuilder.append("\\u00").append(Integer.toHexString(c2));
-                continue;
-            }
-            stringBuilder.append(c2);
-        }
-        return stringBuilder.toString();
-    }
+   public JsonObjectBuilder$JsonObject build() {
+      if (this.builder == null) {
+         throw new IllegalStateException("JSON has already been built");
+      } else {
+         JsonObjectBuilder$JsonObject var1 = new JsonObjectBuilder$JsonObject(this.builder.append("}").toString(), null);
+         this.builder = null;
+         return var1;
+      }
+   }
+
+   private static String escape(String var0) {
+      StringBuilder var1 = new StringBuilder();
+
+      for (int var2 = 0; var2 < var0.length(); var2++) {
+         char var3 = var0.charAt(var2);
+         if (var3 == '"') {
+            var1.append("\\\"");
+         } else if (var3 == '\\') {
+            var1.append("\\\\");
+         } else if (var3 <= 15) {
+            var1.append("\\u000").append(Integer.toHexString(var3));
+         } else if (var3 <= 31) {
+            var1.append("\\u00").append(Integer.toHexString(var3));
+         } else {
+            var1.append(var3);
+         }
+      }
+
+      return var1.toString();
+   }
 }
-

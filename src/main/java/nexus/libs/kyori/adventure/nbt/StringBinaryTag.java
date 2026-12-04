@@ -1,41 +1,31 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.jetbrains.annotations.ApiStatus$NonExtendable
- *  org.jetbrains.annotations.ApiStatus$ScheduledForRemoval
- *  org.jetbrains.annotations.NotNull
- */
 package nexus.libs.kyori.adventure.nbt;
 
-import nexus.libs.kyori.adventure.nbt.BinaryTag;
-import nexus.libs.kyori.adventure.nbt.BinaryTagType;
-import nexus.libs.kyori.adventure.nbt.BinaryTagTypes;
-import nexus.libs.kyori.adventure.nbt.StringBinaryTagImpl;
-import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.ApiStatus.NonExtendable;
+import org.jetbrains.annotations.ApiStatus.ScheduledForRemoval;
 
-@ApiStatus.NonExtendable
-public interface StringBinaryTag
-extends BinaryTag {
-    @NotNull
-    public static StringBinaryTag stringBinaryTag(@NotNull String string) {
-        return new StringBinaryTagImpl(string);
-    }
+@NonExtendable
+public interface StringBinaryTag extends BinaryTag {
+   @NotNull
+   static StringBinaryTag stringBinaryTag(@NotNull String var0) {
+      return new StringBinaryTagImpl(var0);
+   }
 
-    @Deprecated
-    @ApiStatus.ScheduledForRemoval(inVersion="5.0.0")
-    @NotNull
-    public static StringBinaryTag of(@NotNull String string) {
-        return new StringBinaryTagImpl(string);
-    }
+   @Deprecated
+   @ScheduledForRemoval(
+      inVersion = "5.0.0"
+   )
+   @NotNull
+   static StringBinaryTag of(@NotNull String var0) {
+      return new StringBinaryTagImpl(var0);
+   }
 
-    @NotNull
-    default public BinaryTagType<StringBinaryTag> type() {
-        return BinaryTagTypes.STRING;
-    }
+   @NotNull
+   @Override
+   default BinaryTagType<StringBinaryTag> type() {
+      return BinaryTagTypes.STRING;
+   }
 
-    @NotNull
-    public String value();
+   @NotNull
+   String value();
 }
-

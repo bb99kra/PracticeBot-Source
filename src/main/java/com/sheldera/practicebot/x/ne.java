@@ -1,21 +1,7 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.mojang.datafixers.DataFixer
- *  net.minecraft.advancements.AdvancementHolder
- *  net.minecraft.advancements.AdvancementProgress
- *  net.minecraft.server.PlayerAdvancements
- *  net.minecraft.server.ServerAdvancementManager
- *  net.minecraft.server.level.ServerPlayer
- *  net.minecraft.server.players.PlayerList
- */
 package com.sheldera.practicebot.x;
 
 import com.mojang.datafixers.DataFixer;
 import com.sheldera.nexusnpc.api.NexusCoreAPI;
-import com.sheldera.practicebot.x.lc;
-import com.sheldera.practicebot.x.ng;
 import java.lang.invoke.MethodHandle;
 import java.util.List;
 import java.util.Map;
@@ -27,55 +13,54 @@ import net.minecraft.server.ServerAdvancementManager;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.players.PlayerList;
 
-public class ne
-extends PlayerAdvancements {
-    private static final MethodHandle bWF = lc.d(PlayerAdvancements.class, Map.class);
-    private static final List<MethodHandle> bWG = lc.b(PlayerAdvancements.class, Set.class);
+public class ne extends PlayerAdvancements {
+   private static final MethodHandle bWF = lc.d(PlayerAdvancements.class, Map.class);
+   private static final List<MethodHandle> bWG = lc.b(PlayerAdvancements.class, Set.class);
 
-    public ne(DataFixer dataFixer, PlayerList playerList, ServerPlayer serverPlayer) {
-        super(dataFixer, playerList, (ServerAdvancementManager)new ng(), NexusCoreAPI.ie().toPath(), serverPlayer);
-        this.save();
-    }
+   public ne(DataFixer var1, PlayerList var2, ServerPlayer var3) {
+      super(var1, var2, new ng(), NexusCoreAPI.ie().toPath(), var3);
+      this.save();
+   }
 
-    public boolean award(AdvancementHolder advancementHolder, String string) {
-        return false;
-    }
+   public boolean award(AdvancementHolder var1, String var2) {
+      return false;
+   }
 
-    public void flushDirty(ServerPlayer serverPlayer, boolean bl2) {
-    }
+   public void flushDirty(ServerPlayer var1, boolean var2) {
+   }
 
-    public AdvancementProgress getOrStartProgress(AdvancementHolder advancementHolder) {
-        return new AdvancementProgress();
-    }
+   public AdvancementProgress getOrStartProgress(AdvancementHolder var1) {
+      return new AdvancementProgress();
+   }
 
-    public void reload(ServerAdvancementManager serverAdvancementManager) {
-    }
+   public void reload(ServerAdvancementManager var1) {
+   }
 
-    public boolean revoke(AdvancementHolder advancementHolder, String string) {
-        return false;
-    }
+   public boolean revoke(AdvancementHolder var1, String var2) {
+      return false;
+   }
 
-    public void save() {
-        ne.a(this);
-    }
+   public void save() {
+      a(this);
+   }
 
-    public void setPlayer(ServerPlayer serverPlayer) {
-    }
+   public void setPlayer(ServerPlayer var1) {
+   }
 
-    public void setSelectedTab(AdvancementHolder advancementHolder) {
-    }
+   public void setSelectedTab(AdvancementHolder var1) {
+   }
 
-    private static void a(PlayerAdvancements playerAdvancements) {
-        playerAdvancements.clearTriggers();
-        try {
-            bWF.invoke(playerAdvancements).clear();
-            for (MethodHandle methodHandle : bWG) {
-                methodHandle.invoke(playerAdvancements).clear();
-            }
-        }
-        catch (Throwable throwable) {
-            throwable.printStackTrace();
-        }
-    }
+   private static void a(PlayerAdvancements var0) {
+      var0.clearTriggers();
+
+      try {
+         ((Map)bWF.invoke((PlayerAdvancements)var0)).clear();
+
+         for (MethodHandle var2 : bWG) {
+            ((Set)var2.invoke((PlayerAdvancements)var0)).clear();
+         }
+      } catch (Throwable var3) {
+         var3.printStackTrace();
+      }
+   }
 }
-

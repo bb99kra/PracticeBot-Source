@@ -1,37 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.Bukkit
- *  org.bukkit.FluidCollisionMode
- *  org.bukkit.Location
- *  org.bukkit.World
- *  org.bukkit.block.Block
- *  org.bukkit.entity.EnderPearl
- *  org.bukkit.entity.Entity
- *  org.bukkit.entity.Player
- *  org.bukkit.entity.Projectile
- *  org.bukkit.event.EventHandler
- *  org.bukkit.event.EventPriority
- *  org.bukkit.event.Listener
- *  org.bukkit.event.entity.ProjectileHitEvent
- *  org.bukkit.event.entity.ProjectileLaunchEvent
- *  org.bukkit.event.player.PlayerTeleportEvent
- *  org.bukkit.event.player.PlayerTeleportEvent$TeleportCause
- *  org.bukkit.util.BoundingBox
- *  org.bukkit.util.RayTraceResult
- *  org.bukkit.util.Vector
- */
 package com.sheldera.practicebot.x;
 
 import com.sheldera.practicebot.PracticeBotPlugin;
-import com.sheldera.practicebot.x.nM;
-import com.sheldera.practicebot.x.tD;
-import com.sheldera.practicebot.x.tE;
-import com.sheldera.practicebot.x.tF;
-import com.sheldera.practicebot.x.tG;
-import com.sheldera.practicebot.x.ud;
-import com.sheldera.practicebot.x.uk;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
@@ -43,564 +12,605 @@ import org.bukkit.block.Block;
 import org.bukkit.entity.EnderPearl;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
-import org.bukkit.entity.Projectile;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.ProjectileHitEvent;
 import org.bukkit.event.entity.ProjectileLaunchEvent;
 import org.bukkit.event.player.PlayerTeleportEvent;
+import org.bukkit.event.player.PlayerTeleportEvent.TeleportCause;
 import org.bukkit.util.BoundingBox;
 import org.bukkit.util.RayTraceResult;
 import org.bukkit.util.Vector;
 
-public final class tC
-implements Listener {
-    private static final double dkV = (double)0.3f;
-    private static final double dkW = 1.8;
-    private static final double dkX = 0.9;
-    private static final double dkY = 0.72;
-    private static final double dkZ = 1.080000011920929;
-    private static final long dla = 1500L;
-    private static final int dlb = 200;
-    private final PracticeBotPlugin dlc;
-    private final Map<UUID, tF> dld = new ConcurrentHashMap<UUID, tF>();
-    private final Map<UUID, tG> dle = new ConcurrentHashMap<UUID, tG>();
+public final class tC implements Listener {
+   private static final double dkV = 0.3F;
+   private static final double dkW = 1.8;
+   private static final double dkX = 0.9;
+   private static final double dkY = 0.72;
+   private static final double dkZ = 1.080000011920929;
+   private static final long dla = 1500L;
+   private static final int dlb = 200;
+   private final PracticeBotPlugin dlc;
+   private final Map<UUID, tF> dld = new ConcurrentHashMap<>();
+   private final Map<UUID, tG> dle = new ConcurrentHashMap<>();
 
-    public tC(PracticeBotPlugin practiceBotPlugin) {
-        this.dlc = practiceBotPlugin;
-    }
+   public tC(PracticeBotPlugin var1) {
+      this.dlc = var1;
+   }
 
-    @EventHandler(priority=EventPriority.MONITOR, ignoreCancelled=true)
-    public void onPearlLaunch(ProjectileLaunchEvent projectileLaunchEvent) {
-        Player player;
-        EnderPearl enderPearl;
-        Object object = projectileLaunchEvent.getEntity();
-        if (!(object instanceof EnderPearl) || !((object = (enderPearl = (EnderPearl)object).getShooter()) instanceof Player) || this.aq((Entity)(player = (Player)object))) {
-            return;
-        }
-        object = new tG(enderPearl.getLocation().clone());
-        this.dle.put(enderPearl.getUniqueId(), (tG)object);
-        object.aOf = this.dlc.BD().b((Entity)enderPearl, () -> this.c(enderPearl, (tG)object), () -> this.b(enderPearl, (tG)object), 1L, 1L);
-    }
+   @EventHandler(
+      priority = EventPriority.MONITOR,
+      ignoreCancelled = true
+   )
+   public void onPearlLaunch(ProjectileLaunchEvent var1) {
+      if (var1.getEntity() instanceof EnderPearl var2 && var2.getShooter() instanceof Player var3 && !this.aq(var3)) {
+         tG var6 = new tG(var2.getLocation().clone());
+         this.dle.put(var2.getUniqueId(), var6);
+         var6.aOf = this.dlc.BD().b(var2, () -> this.a(var2, var6), () -> this.dle.remove(var2.getUniqueId(), var6), 1L, 1L);
+      }
+   }
 
-    @EventHandler(priority=EventPriority.MONITOR, ignoreCancelled=false)
-    public void onPlayerPearlHitBot(ProjectileHitEvent projectileHitEvent) {
-        if (projectileHitEvent.getEntity() instanceof EnderPearl && this.aq(projectileHitEvent.getHitEntity())) {
-            projectileHitEvent.setCancelled(false);
-        }
-    }
+   @EventHandler(
+      priority = EventPriority.MONITOR,
+      ignoreCancelled = false
+   )
+   public void onPlayerPearlHitBot(ProjectileHitEvent var1) {
+      if (var1.getEntity() instanceof EnderPearl && this.aq(var1.getHitEntity())) {
+         var1.setCancelled(false);
+      }
+   }
 
-    @EventHandler(priority=EventPriority.MONITOR)
-    public void onPearlHit(ProjectileHitEvent projectileHitEvent) {
-        Player player;
-        Projectile projectile = projectileHitEvent.getEntity();
-        if (!(projectile instanceof EnderPearl)) {
-            return;
-        }
-        EnderPearl enderPearl = (EnderPearl)projectile;
-        this.be(enderPearl.getUniqueId());
-        projectile = enderPearl.getShooter();
-        if (!(projectile instanceof Player) || !this.aq((Entity)(player = (Player)projectile))) {
-            return;
-        }
-        this.dld.put(player.getUniqueId(), new tF(enderPearl.getLocation(), projectileHitEvent.getHitBlock(), projectileHitEvent.getHitBlockFace(), System.currentTimeMillis()));
-    }
+   @EventHandler(
+      priority = EventPriority.MONITOR
+   )
+   public void onPearlHit(ProjectileHitEvent var1) {
+      if (var1.getEntity() instanceof EnderPearl var2) {
+         this.be(var2.getUniqueId());
+         if (var2.getShooter() instanceof Player var4 && this.aq(var4)) {
+            this.dld.put(var4.getUniqueId(), new tF(var2.getLocation(), var1.getHitBlock(), var1.getHitBlockFace(), System.currentTimeMillis()));
+         }
+      }
+   }
 
-    private void a(EnderPearl enderPearl, tG tG2) {
-        tE tE2;
-        UUID uUID = enderPearl.getUniqueId();
-        if (this.dle.get(uUID) != tG2 || !enderPearl.isValid() || enderPearl.isDead() || tG2.dlo++ >= 200) {
-            this.be(uUID);
-            return;
-        }
-        Location location = enderPearl.getLocation();
-        Location location2 = tG2.dln;
-        if (location2.getWorld() == null || location.getWorld() == null || !location2.getWorld().equals((Object)location.getWorld())) {
-            tG2.dln = location.clone();
-            return;
-        }
-        if (enderPearl.hasLeftShooter() && (tE2 = this.a(enderPearl, location2, location)) != null && this.dle.remove(uUID, tG2)) {
-            if (tG2.aOf != null) {
-                tG2.aOf.cancel();
+   private void a(EnderPearl var1, tG var2) {
+      UUID var3 = var1.getUniqueId();
+      if (this.dle.get(var3) == var2 && var1.isValid() && !var1.isDead() && var2.dlo++ < 200) {
+         Location var4 = var1.getLocation();
+         Location var5 = var2.dln;
+         if (var5.getWorld() != null && var4.getWorld() != null && var5.getWorld().equals(var4.getWorld())) {
+            if (var1.hasLeftShooter()) {
+               tE var6 = this.a(var1, var5, var4);
+               if (var6 != null && this.dle.remove(var3, var2)) {
+                  if (var2.aOf != null) {
+                     var2.aOf.cancel();
+                  }
+
+                  try {
+                     var1.hitEntity(var6.Nq(), var6.Nr());
+                  } catch (IllegalStateException | IllegalArgumentException var8) {
+                  }
+
+                  return;
+               }
             }
-            try {
-                enderPearl.hitEntity((Entity)tE2.Nq(), tE2.Nr());
-            }
-            catch (IllegalArgumentException | IllegalStateException runtimeException) {
-                // empty catch block
-            }
-            return;
-        }
-        tG2.dln = location.clone();
-    }
 
-    private void be(UUID uUID) {
-        tG tG2 = this.dle.remove(uUID);
-        if (tG2 != null && tG2.aOf != null) {
-            tG2.aOf.cancel();
-        }
-    }
+            var2.dln = var4.clone();
+         } else {
+            var2.dln = var4.clone();
+         }
+      } else {
+         this.be(var3);
+      }
+   }
 
-    private tE a(EnderPearl enderPearl, Location location, Location location2) {
-        BoundingBox boundingBox;
-        if (!Bukkit.isOwnedByCurrentRegion((Location)location2, (int)1)) {
-            return null;
-        }
-        Vector vector = location.toVector();
-        Vector vector2 = location2.toVector().subtract(vector);
-        double d2 = vector2.length();
-        Vector vector3 = d2 > 1.0E-8 ? vector2.clone().multiply(1.0 / d2) : new Vector();
-        double d3 = d2;
-        if (d2 > 1.0E-8 && (boundingBox = location2.getWorld().rayTraceBlocks(location, vector3, d2, FluidCollisionMode.NEVER, true)) != null && boundingBox.getHitPosition() != null) {
-            d3 = Math.sqrt(vector.distanceSquared(boundingBox.getHitPosition()));
-        }
-        boundingBox = enderPearl.getBoundingBox();
-        double d4 = Math.max(0.125, boundingBox.getWidthX() * 0.5);
-        double d5 = Math.max(0.125, boundingBox.getHeight() * 0.5);
-        double d6 = Math.max(0.125, boundingBox.getWidthZ() * 0.5);
-        BoundingBox boundingBox2 = BoundingBox.of((Vector)vector, (Vector)location2.toVector()).expand(d4 + 0.35, d5 + 0.35, d6 + 0.35);
-        tE tE2 = null;
-        double d7 = Double.MAX_VALUE;
-        for (Entity entity : location2.getWorld().getNearbyEntities(boundingBox2)) {
-            double d8;
-            Vector vector4;
-            Player player;
-            if (!(entity instanceof Player) || !Bukkit.isOwnedByCurrentRegion((Entity)(player = (Player)entity)) || !this.aq((Entity)player)) continue;
-            BoundingBox boundingBox3 = player.getBoundingBox().clone().expand(d4, d5, d6);
-            if (boundingBox3.contains(vector)) {
-                vector4 = vector;
-            } else if (d3 > 1.0E-8) {
-                RayTraceResult rayTraceResult = boundingBox3.rayTrace(vector, vector3, d3);
-                if (rayTraceResult == null || rayTraceResult.getHitPosition() == null) continue;
-                vector4 = rayTraceResult.getHitPosition();
+   private void be(UUID var1) {
+      tG var2 = this.dle.remove(var1);
+      if (var2 != null && var2.aOf != null) {
+         var2.aOf.cancel();
+      }
+   }
+
+   private tE a(EnderPearl var1, Location var2, Location var3) {
+      if (!Bukkit.isOwnedByCurrentRegion(var3, 1)) {
+         return null;
+      } else {
+         Vector var4 = var2.toVector();
+         Vector var5 = var3.toVector().subtract(var4);
+         double var6 = var5.length();
+         Vector var8 = var6 > 1.0E-8 ? var5.clone().multiply(1.0 / var6) : new Vector();
+         double var9 = var6;
+         if (var6 > 1.0E-8) {
+            RayTraceResult var11 = var3.getWorld().rayTraceBlocks(var2, var8, var6, FluidCollisionMode.NEVER, true);
+            if (var11 != null && var11.getHitPosition() != null) {
+               var9 = Math.sqrt(var4.distanceSquared(var11.getHitPosition()));
+            }
+         }
+
+         BoundingBox var29 = var1.getBoundingBox();
+         double var12 = Math.max(0.125, var29.getWidthX() * 0.5);
+         double var14 = Math.max(0.125, var29.getHeight() * 0.5);
+         double var16 = Math.max(0.125, var29.getWidthZ() * 0.5);
+         BoundingBox var18 = BoundingBox.of(var4, var3.toVector()).expand(var12 + 0.35, var14 + 0.35, var16 + 0.35);
+         tE var19 = null;
+         double var20 = Double.MAX_VALUE;
+
+         for (Entity var23 : var3.getWorld().getNearbyEntities(var18)) {
+            if (var23 instanceof Player var24 && Bukkit.isOwnedByCurrentRegion(var24) && this.aq(var24)) {
+               BoundingBox var25 = var24.getBoundingBox().clone().expand(var12, var14, var16);
+               Vector var26;
+               if (var25.contains(var4)) {
+                  var26 = var4;
+               } else if (var9 > 1.0E-8) {
+                  RayTraceResult var27 = var25.rayTrace(var4, var8, var9);
+                  if (var27 == null || var27.getHitPosition() == null) {
+                     continue;
+                  }
+
+                  var26 = var27.getHitPosition();
+               } else {
+                  if (!var25.contains(var3.toVector())) {
+                     continue;
+                  }
+
+                  var26 = var3.toVector();
+               }
+
+               double var30 = var4.distanceSquared(var26);
+               if (var30 < var20) {
+                  var20 = var30;
+                  var19 = new tE(var24, var26.clone());
+               }
+            }
+         }
+
+         return var19;
+      }
+   }
+
+   @EventHandler(
+      priority = EventPriority.MONITOR,
+      ignoreCancelled = false
+   )
+   public void onPracticeBotEnderPearlTeleport(PlayerTeleportEvent var1) {
+      if (this.dlc.Bf() && this.dlc.Br() && var1.getCause() == TeleportCause.ENDER_PEARL) {
+         Player var2 = var1.getPlayer();
+         if (this.aq(var2)) {
+            Location var3 = var1.getFrom();
+            Location var4 = var1.getTo();
+            if (var3 != null && var4 != null && var3.getWorld() != null && var4.getWorld() != null && var3.getWorld().equals(var4.getWorld())) {
+               tF var5 = this.bf(var2.getUniqueId());
+               if (this.aQ(var2)) {
+                  var1.setCancelled(true);
+               } else {
+                  var1.setCancelled(false);
+                  if (this.dlc.Bs().xL()) {
+                     Location var6 = this.a(var3, var4, var5);
+                     if (var6 != null) {
+                        var6.setYaw(var4.getYaw());
+                        var6.setPitch(var4.getPitch());
+                        if (var6.distanceSquared(var4) > 1.0E-6) {
+                           var1.setTo(var6);
+                        }
+                     }
+                  }
+
+                  this.c(var2, var3, var1.getTo());
+               }
+            }
+         }
+      }
+   }
+
+   @EventHandler(
+      priority = EventPriority.MONITOR,
+      ignoreCancelled = true
+   )
+   public void onPracticeBotPearlArrival(PlayerTeleportEvent var1) {
+      if (var1.getCause() == TeleportCause.ENDER_PEARL && this.aq(var1.getPlayer()) && this.dlc.Bv() != null) {
+         this.dlc.Bv().al(var1.getPlayer().getUniqueId());
+      }
+   }
+
+   @EventHandler(
+      priority = EventPriority.MONITOR,
+      ignoreCancelled = true
+   )
+   public void onCombatTargetTeleport(PlayerTeleportEvent var1) {
+      if (this.dlc.Bf() && this.dlc.Br()) {
+         Location var2 = var1.getFrom();
+         Location var3 = var1.getTo();
+         if (var3 != null && var3.getWorld() != null) {
+            if (var2.getWorld() == null || !var2.getWorld().equals(var3.getWorld()) || !(var2.distanceSquared(var3) <= 0.0625)) {
+               UUID var4 = var1.getPlayer().getUniqueId();
+               Location var5 = var3.clone();
+               this.dlc.BD().c(var1.getPlayer(), () -> this.dlc.BE().a(var4, var5, System.currentTimeMillis()));
+            }
+         }
+      }
+   }
+
+   private tF bf(UUID var1) {
+      tF var2 = this.dld.remove(var1);
+      return var2 != null && System.currentTimeMillis() - var2.dlm <= 1500L ? var2 : null;
+   }
+
+   private Location a(Location var1, Location var2, tF var3) {
+      tD var4 = this.b(var1, var2, var3);
+      if (var4 != null) {
+         Location var7 = this.a(var1, var2, var4);
+         if (var7 != null && this.ap(var7)) {
+            return var7;
+         } else {
+            Location var8 = this.d(var1, var2, var4.No());
+            return var8 != null ? var8 : var2.clone();
+         }
+      } else if (this.ap(var2)) {
+         return var2.clone();
+      } else {
+         Location var5 = this.t(var1, var2);
+         if (var5 != null) {
+            return var5;
+         } else {
+            Location var6 = this.d(var1, var2, Double.POSITIVE_INFINITY);
+            return var6 != null ? var6 : var2.clone();
+         }
+      }
+   }
+
+   private Location d(Location var1, Location var2, double var3) {
+      World var5 = var2.getWorld();
+      if (var5 != null && var1.getWorld() != null && var5.equals(var1.getWorld())) {
+         Vector var6 = var2.toVector().subtract(var1.toVector());
+
+         for (int var7 = 47; var7 >= 5; var7--) {
+            double var8 = var7 / 48.0;
+            Location var10 = var1.clone().add(var6.clone().multiply(var8));
+            if (!(var10.getY() > var3) && this.ap(var10)) {
+               var10.setYaw(var2.getYaw());
+               var10.setPitch(var2.getPitch());
+               return var10;
+            }
+         }
+
+         return null;
+      } else {
+         return null;
+      }
+   }
+
+   private void c(Player var1, Location var2, Location var3) {
+      if (var1 != null
+         && var2 != null
+         && var3 != null
+         && var2.getWorld() != null
+         && var3.getWorld() != null
+         && var2.getWorld().equals(var3.getWorld())
+         && !(var2.distanceSquared(var3) <= 0.0625)) {
+         Location var4 = var2.clone();
+         Location var5 = var3.clone();
+         this.dlc.BD().b(var1, () -> {
+            if (var1.isValid() && !var1.isDead() && this.aq(var1)) {
+               Location var4x = var1.getLocation();
+               if (var4x.getWorld() != null && var4x.getWorld().equals(var5.getWorld())) {
+                  if (!(var4x.distanceSquared(var5) <= 1.0)) {
+                     Vector var5x = var5.toVector().subtract(var4.toVector());
+                     double var6 = var5x.lengthSquared();
+                     if (!(var6 <= 0.0625)) {
+                        double var8 = var4x.toVector().subtract(var4.toVector()).dot(var5x) / var6;
+                        if (var8 < 0.2) {
+                           var1.teleportAsync(var5);
+                        }
+                     }
+                  }
+               }
+            }
+         }, 1L);
+      }
+   }
+
+   private Location t(Location var1, Location var2) {
+      World var3 = var2.getWorld();
+      if (var3 != null && var1.getWorld() != null && var3.equals(var1.getWorld())) {
+         Vector var4 = var1.toVector().subtract(var2.toVector());
+         var4.setY(0.0);
+         if (var4.lengthSquared() < 1.0E-6) {
+            var4 = new Vector(1.0, 0.0, 0.0);
+         } else {
+            var4.normalize();
+         }
+
+         Vector var5 = new Vector(-var4.getZ(), 0.0, var4.getX());
+         double[] var6 = new double[]{0.35, 0.7, 1.0, 1.35};
+         double[] var7 = new double[]{0.0, 0.25, -0.25, 0.5, -0.5, 1.0, -1.0};
+         double[][] var8 = new double[][]{{1.0, 0.0}, {0.7, 0.7}, {0.7, -0.7}, {0.0, 1.0}, {0.0, -1.0}, {-0.7, 0.7}, {-0.7, -0.7}, {-1.0, 0.0}};
+
+         for (double var12 : var6) {
+            for (double[] var17 : var8) {
+               double var18 = var2.getX() + (var4.getX() * var17[0] + var5.getX() * var17[1]) * var12;
+               double var20 = var2.getZ() + (var4.getZ() * var17[0] + var5.getZ() * var17[1]) * var12;
+
+               for (double var25 : var7) {
+                  Location var27 = new Location(var3, var18, var2.getY() + var25, var20, var2.getYaw(), var2.getPitch());
+                  if (this.ap(var27)) {
+                     return var27;
+                  }
+               }
+            }
+         }
+
+         return null;
+      } else {
+         return null;
+      }
+   }
+
+   private tD b(Location var1, Location var2, tF var3) {
+      if (var1 != null && var2 != null && !(var2.getY() <= var1.getY() + 0.25)) {
+         tD var4 = this.u(var1, var2);
+         if (var4 != null) {
+            return var4;
+         } else {
+            tD var5 = this.v(var1, var2);
+            if (var5 != null) {
+               return var5;
+            } else if (var3 != null && var3.dlk != null && this.c(var1, var2, var3.dlk)) {
+               return new tD(var3.dlk, var3.dlj);
             } else {
-                if (!boundingBox3.contains(location2.toVector())) continue;
-                vector4 = location2.toVector();
+               RayTraceResult var6 = this.w(var1, var2);
+               return var6 != null && var6.getHitBlock() != null && this.c(var1, var2, var6.getHitBlock())
+                  ? new tD(var6.getHitBlock(), this.b(var2.getWorld(), var6.getHitPosition()))
+                  : null;
             }
-            if (!((d8 = vector.distanceSquared(vector4)) < d7)) continue;
-            d7 = d8;
-            tE2 = new tE(player, vector4.clone());
-        }
-        return tE2;
-    }
+         }
+      } else {
+         return null;
+      }
+   }
 
-    @EventHandler(priority=EventPriority.MONITOR, ignoreCancelled=false)
-    public void onPracticeBotEnderPearlTeleport(PlayerTeleportEvent playerTeleportEvent) {
-        Location location;
-        if (!this.dlc.Bf() || !this.dlc.Br() || playerTeleportEvent.getCause() != PlayerTeleportEvent.TeleportCause.ENDER_PEARL) {
-            return;
-        }
-        Player player = playerTeleportEvent.getPlayer();
-        if (!this.aq((Entity)player)) {
-            return;
-        }
-        Location location2 = playerTeleportEvent.getFrom();
-        Location location3 = playerTeleportEvent.getTo();
-        if (location2 == null || location3 == null || location2.getWorld() == null || location3.getWorld() == null || !location2.getWorld().equals((Object)location3.getWorld())) {
-            return;
-        }
-        tF tF2 = this.bf(player.getUniqueId());
-        if (this.aQ(player)) {
-            playerTeleportEvent.setCancelled(true);
-            return;
-        }
-        playerTeleportEvent.setCancelled(false);
-        if (this.dlc.Bs().xL() && (location = this.a(location2, location3, tF2)) != null) {
-            location.setYaw(location3.getYaw());
-            location.setPitch(location3.getPitch());
-            if (location.distanceSquared(location3) > 1.0E-6) {
-                playerTeleportEvent.setTo(location);
-            }
-        }
-        this.c(player, location2, playerTeleportEvent.getTo());
-    }
-
-    @EventHandler(priority=EventPriority.MONITOR, ignoreCancelled=true)
-    public void onPracticeBotPearlArrival(PlayerTeleportEvent playerTeleportEvent) {
-        if (playerTeleportEvent.getCause() != PlayerTeleportEvent.TeleportCause.ENDER_PEARL || !this.aq((Entity)playerTeleportEvent.getPlayer()) || this.dlc.Bv() == null) {
-            return;
-        }
-        this.dlc.Bv().al(playerTeleportEvent.getPlayer().getUniqueId());
-    }
-
-    @EventHandler(priority=EventPriority.MONITOR, ignoreCancelled=true)
-    public void onCombatTargetTeleport(PlayerTeleportEvent playerTeleportEvent) {
-        if (!this.dlc.Bf() || !this.dlc.Br()) {
-            return;
-        }
-        Location location = playerTeleportEvent.getFrom();
-        Location location2 = playerTeleportEvent.getTo();
-        if (location2 == null || location2.getWorld() == null) {
-            return;
-        }
-        if (location.getWorld() != null && location.getWorld().equals((Object)location2.getWorld()) && location.distanceSquared(location2) <= 0.0625) {
-            return;
-        }
-        UUID uUID = playerTeleportEvent.getPlayer().getUniqueId();
-        Location location3 = location2.clone();
-        this.dlc.BD().c((Entity)playerTeleportEvent.getPlayer(), () -> this.dlc.BE().a(uUID, location3, System.currentTimeMillis()));
-    }
-
-    private tF bf(UUID uUID) {
-        tF tF2 = this.dld.remove(uUID);
-        if (tF2 == null || System.currentTimeMillis() - tF2.dlm > 1500L) {
+   private tD u(Location var1, Location var2) {
+      World var3 = var2.getWorld();
+      if (var3 != null && var1.getWorld() != null && var3.equals(var1.getWorld())) {
+         double var4 = var1.getY() + 1.8;
+         double var6 = var4 - 0.2;
+         double var8 = var2.getY() + 0.35;
+         if (var8 <= var6) {
             return null;
-        }
-        return tF2;
-    }
+         } else {
+            BoundingBox var10 = new BoundingBox(
+               var2.getX() - 1.080000011920929, 0.0, var2.getZ() - 1.080000011920929, var2.getX() + 1.080000011920929, 1.0, var2.getZ() + 1.080000011920929
+            );
+            int var11 = this.floor(var10.getMinX());
+            int var12 = this.floor(var10.getMaxX());
+            int var13 = Math.max(var3.getMinHeight(), this.floor(var6) - 1);
+            int var14 = Math.min(var3.getMaxHeight() - 1, this.floor(var8) + 1);
+            int var15 = this.floor(var10.getMinZ());
+            int var16 = this.floor(var10.getMaxZ());
+            tD var17 = null;
+            double var18 = Double.MAX_VALUE;
 
-    private Location a(Location location, Location location2, tF tF2) {
-        tD tD2 = this.b(location, location2, tF2);
-        if (tD2 != null) {
-            Location location3 = this.a(location, location2, tD2);
-            if (location3 != null && this.ap(location3)) {
-                return location3;
+            for (int var20 = var13; var20 <= var14; var20++) {
+               for (int var21 = var11; var21 <= var12; var21++) {
+                  for (int var22 = var15; var22 <= var16; var22++) {
+                     Block var23 = var3.getBlockAt(var21, var20, var22);
+                     BoundingBox var24 = this.am(var23);
+                     if (var24 != null && this.a(var24, var10) && !(var24.getMaxY() < var6) && !(var24.getMinY() > var8) && var24.getMaxY() < var18) {
+                        var18 = var24.getMaxY();
+                        Location var25 = new Location(
+                           var3, var2.getX(), Math.min(var24.getMaxY(), Math.max(var24.getMinY(), var2.getY())), var2.getZ(), var2.getYaw(), var2.getPitch()
+                        );
+                        var17 = new tD(var23, var25);
+                     }
+                  }
+               }
             }
-            Location location4 = this.d(location, location2, tD2.No());
-            return location4 != null ? location4 : location2.clone();
-        }
-        if (this.ap(location2)) {
-            return location2.clone();
-        }
-        Location location5 = this.t(location, location2);
-        if (location5 != null) {
-            return location5;
-        }
-        Location location6 = this.d(location, location2, Double.POSITIVE_INFINITY);
-        return location6 != null ? location6 : location2.clone();
-    }
 
-    private Location d(Location location, Location location2, double d2) {
-        World world = location2.getWorld();
-        if (world == null || location.getWorld() == null || !world.equals((Object)location.getWorld())) {
-            return null;
-        }
-        Vector vector = location2.toVector().subtract(location.toVector());
-        for (int i2 = 47; i2 >= 5; --i2) {
-            double d3 = (double)i2 / 48.0;
-            Location location3 = location.clone().add(vector.clone().multiply(d3));
-            if (location3.getY() > d2 || !this.ap(location3)) continue;
-            location3.setYaw(location2.getYaw());
-            location3.setPitch(location2.getPitch());
-            return location3;
-        }
-        return null;
-    }
+            return var17;
+         }
+      } else {
+         return null;
+      }
+   }
 
-    private void c(Player player, Location location, Location location2) {
-        if (player == null || location == null || location2 == null || location.getWorld() == null || location2.getWorld() == null || !location.getWorld().equals((Object)location2.getWorld()) || location.distanceSquared(location2) <= 0.0625) {
-            return;
-        }
-        Location location3 = location.clone();
-        Location location4 = location2.clone();
-        this.dlc.BD().b((Entity)player, () -> {
-            if (!player.isValid() || player.isDead() || !this.aq((Entity)player)) {
-                return;
-            }
-            Location location3 = player.getLocation();
-            if (location3.getWorld() == null || !location3.getWorld().equals((Object)location4.getWorld())) {
-                return;
-            }
-            if (location3.distanceSquared(location4) <= 1.0) {
-                return;
-            }
-            Vector vector = location4.toVector().subtract(location3.toVector());
-            double d2 = vector.lengthSquared();
-            if (d2 <= 0.0625) {
-                return;
-            }
-            double d3 = location3.toVector().subtract(location3.toVector()).dot(vector) / d2;
-            if (d3 < 0.2) {
-                player.teleportAsync(location4);
-            }
-        }, 1L);
-    }
+   private tD v(Location var1, Location var2) {
+      World var3 = var2.getWorld();
+      if (var3 != null && var1.getWorld() != null && var3.equals(var1.getWorld())) {
+         double var4 = Math.min(var1.getY() + 1.8, var2.getY());
+         double var6 = Math.max(var1.getY() + 1.8, var2.getY() + 1.8);
+         BoundingBox var8 = new BoundingBox(var2.getX() - 0.3F, var4, var2.getZ() - 0.3F, var2.getX() + 0.3F, var6, var2.getZ() + 0.3F);
+         int var9 = this.floor(var8.getMinX());
+         int var10 = this.floor(var8.getMaxX());
+         int var11 = Math.max(var3.getMinHeight(), this.floor(var8.getMinY()) - 1);
+         int var12 = Math.min(var3.getMaxHeight() - 1, this.floor(var8.getMaxY()) + 1);
+         int var13 = this.floor(var8.getMinZ());
+         int var14 = this.floor(var8.getMaxZ());
+         tD var15 = null;
+         double var16 = Double.MAX_VALUE;
 
-    private Location t(Location location, Location location2) {
-        World world = location2.getWorld();
-        if (world == null || location.getWorld() == null || !world.equals((Object)location.getWorld())) {
-            return null;
-        }
-        Vector vector = location.toVector().subtract(location2.toVector());
-        vector.setY(0.0);
-        if (vector.lengthSquared() < 1.0E-6) {
-            vector = new Vector(1.0, 0.0, 0.0);
-        } else {
-            vector.normalize();
-        }
-        Vector vector2 = new Vector(-vector.getZ(), 0.0, vector.getX());
-        double[] dArray = new double[]{0.35, 0.7, 1.0, 1.35};
-        double[] dArray2 = new double[]{0.0, 0.25, -0.25, 0.5, -0.5, 1.0, -1.0};
-        double[][] dArrayArray = new double[][]{{1.0, 0.0}, {0.7, 0.7}, {0.7, -0.7}, {0.0, 1.0}, {0.0, -1.0}, {-0.7, 0.7}, {-0.7, -0.7}, {-1.0, 0.0}};
-        for (double d2 : dArray) {
-            for (double[] dArray3 : dArrayArray) {
-                double d3 = location2.getX() + (vector.getX() * dArray3[0] + vector2.getX() * dArray3[1]) * d2;
-                double d4 = location2.getZ() + (vector.getZ() * dArray3[0] + vector2.getZ() * dArray3[1]) * d2;
-                for (double d5 : dArray2) {
-                    Location location3 = new Location(world, d3, location2.getY() + d5, d4, location2.getYaw(), location2.getPitch());
-                    if (!this.ap(location3)) continue;
-                    return location3;
-                }
+         for (int var18 = var11; var18 <= var12; var18++) {
+            for (int var19 = var9; var19 <= var10; var19++) {
+               for (int var20 = var13; var20 <= var14; var20++) {
+                  Block var21 = var3.getBlockAt(var19, var18, var20);
+                  BoundingBox var22 = this.am(var21);
+                  if (var22 != null && var22.overlaps(var8) && this.c(var1, var2, var21) && var22.getMaxY() < var16) {
+                     var16 = var22.getMaxY();
+                     Location var23 = new Location(
+                        var3, var2.getX(), Math.min(var22.getMaxY(), Math.max(var22.getMinY(), var2.getY())), var2.getZ(), var2.getYaw(), var2.getPitch()
+                     );
+                     var15 = new tD(var21, var23);
+                  }
+               }
             }
-        }
-        return null;
-    }
+         }
 
-    private tD b(Location location, Location location2, tF tF2) {
-        if (location == null || location2 == null || location2.getY() <= location.getY() + 0.25) {
-            return null;
-        }
-        tD tD2 = this.u(location, location2);
-        if (tD2 != null) {
-            return tD2;
-        }
-        tD tD3 = this.v(location, location2);
-        if (tD3 != null) {
-            return tD3;
-        }
-        if (tF2 != null && tF2.dlk != null && this.c(location, location2, tF2.dlk)) {
-            return new tD(tF2.dlk, tF2.dlj);
-        }
-        RayTraceResult rayTraceResult = this.w(location, location2);
-        if (rayTraceResult != null && rayTraceResult.getHitBlock() != null && this.c(location, location2, rayTraceResult.getHitBlock())) {
-            return new tD(rayTraceResult.getHitBlock(), this.b(location2.getWorld(), rayTraceResult.getHitPosition()));
-        }
-        return null;
-    }
+         return var15;
+      } else {
+         return null;
+      }
+   }
 
-    private tD u(Location location, Location location2) {
-        World world = location2.getWorld();
-        if (world == null || location.getWorld() == null || !world.equals((Object)location.getWorld())) {
-            return null;
-        }
-        double d2 = location.getY() + 1.8;
-        double d3 = d2 - 0.2;
-        double d4 = location2.getY() + 0.35;
-        if (d4 <= d3) {
-            return null;
-        }
-        BoundingBox boundingBox = new BoundingBox(location2.getX() - 1.080000011920929, 0.0, location2.getZ() - 1.080000011920929, location2.getX() + 1.080000011920929, 1.0, location2.getZ() + 1.080000011920929);
-        int n2 = this.floor(boundingBox.getMinX());
-        int n3 = this.floor(boundingBox.getMaxX());
-        int n4 = Math.max(world.getMinHeight(), this.floor(d3) - 1);
-        int n5 = Math.min(world.getMaxHeight() - 1, this.floor(d4) + 1);
-        int n6 = this.floor(boundingBox.getMinZ());
-        int n7 = this.floor(boundingBox.getMaxZ());
-        tD tD2 = null;
-        double d5 = Double.MAX_VALUE;
-        for (int i2 = n4; i2 <= n5; ++i2) {
-            for (int i3 = n2; i3 <= n3; ++i3) {
-                for (int i4 = n6; i4 <= n7; ++i4) {
-                    Block block = world.getBlockAt(i3, i2, i4);
-                    BoundingBox boundingBox2 = this.am(block);
-                    if (boundingBox2 == null || !this.a(boundingBox2, boundingBox) || boundingBox2.getMaxY() < d3 || boundingBox2.getMinY() > d4 || !(boundingBox2.getMaxY() < d5)) continue;
-                    d5 = boundingBox2.getMaxY();
-                    Location location3 = new Location(world, location2.getX(), Math.min(boundingBox2.getMaxY(), Math.max(boundingBox2.getMinY(), location2.getY())), location2.getZ(), location2.getYaw(), location2.getPitch());
-                    tD2 = new tD(block, location3);
-                }
+   private boolean c(Location var1, Location var2, Block var3) {
+      BoundingBox var4 = this.am(var3);
+      if (var4 != null && !(var4.getVolume() <= 0.0)) {
+         double var5 = var1.getY() + 1.8;
+         double var7 = var2.getY();
+         double var9 = var2.getY() + 1.8;
+         boolean var11 = var5 <= var4.getMaxY() + 0.15 || var1.getY() < var4.getMinY();
+         boolean var12 = var7 >= var4.getMaxY() - 0.08 || var9 > var4.getMaxY() + 0.15;
+         boolean var13 = var4.getMaxY() >= var5 - 0.2;
+         return var11 && var12 && var13;
+      } else {
+         return false;
+      }
+   }
+
+   private Location a(Location var1, Location var2, tD var3) {
+      World var4 = var2.getWorld();
+      BoundingBox var5 = this.am(var3.dlf);
+      if (var4 != null && var5 != null) {
+         double var6 = var3.dlg != null ? var3.dlg.getX() : var2.getX();
+         double var8 = var3.dlg != null ? var3.dlg.getZ() : var2.getZ();
+         double var10 = var5.getMinY() - 1.8 - 0.04;
+         Vector var12 = new Vector(var1.getX() - var6, 0.0, var1.getZ() - var8);
+         if (var12.lengthSquared() > 1.0E-6) {
+            var12.normalize();
+         }
+
+         Vector var13 = new Vector(-var12.getZ(), 0.0, var12.getX());
+         double[] var14 = new double[]{0.0, 0.35, 0.7, 1.0};
+         double[] var15 = new double[]{0.0, 0.35, -0.35};
+         double[] var16 = new double[]{0.0, -0.25, -0.5, -0.85, -1.25};
+
+         for (double var20 : var14) {
+            for (double var25 : var15) {
+               double var27 = var6 + var12.getX() * var20 + var13.getX() * var25;
+               double var29 = var8 + var12.getZ() * var20 + var13.getZ() * var25;
+
+               for (double var34 : var16) {
+                  Location var36 = new Location(var4, var27, var10 + var34, var29, var2.getYaw(), var2.getPitch());
+                  if (this.ap(var36)) {
+                     return var36;
+                  }
+               }
             }
-        }
-        return tD2;
-    }
+         }
 
-    private tD v(Location location, Location location2) {
-        World world = location2.getWorld();
-        if (world == null || location.getWorld() == null || !world.equals((Object)location.getWorld())) {
-            return null;
-        }
-        double d2 = Math.min(location.getY() + 1.8, location2.getY());
-        double d3 = Math.max(location.getY() + 1.8, location2.getY() + 1.8);
-        BoundingBox boundingBox = new BoundingBox(location2.getX() - (double)0.3f, d2, location2.getZ() - (double)0.3f, location2.getX() + (double)0.3f, d3, location2.getZ() + (double)0.3f);
-        int n2 = this.floor(boundingBox.getMinX());
-        int n3 = this.floor(boundingBox.getMaxX());
-        int n4 = Math.max(world.getMinHeight(), this.floor(boundingBox.getMinY()) - 1);
-        int n5 = Math.min(world.getMaxHeight() - 1, this.floor(boundingBox.getMaxY()) + 1);
-        int n6 = this.floor(boundingBox.getMinZ());
-        int n7 = this.floor(boundingBox.getMaxZ());
-        tD tD2 = null;
-        double d4 = Double.MAX_VALUE;
-        for (int i2 = n4; i2 <= n5; ++i2) {
-            for (int i3 = n2; i3 <= n3; ++i3) {
-                for (int i4 = n6; i4 <= n7; ++i4) {
-                    Block block = world.getBlockAt(i3, i2, i4);
-                    BoundingBox boundingBox2 = this.am(block);
-                    if (boundingBox2 == null || !boundingBox2.overlaps(boundingBox) || !this.c(location, location2, block) || !(boundingBox2.getMaxY() < d4)) continue;
-                    d4 = boundingBox2.getMaxY();
-                    Location location3 = new Location(world, location2.getX(), Math.min(boundingBox2.getMaxY(), Math.max(boundingBox2.getMinY(), location2.getY())), location2.getZ(), location2.getYaw(), location2.getPitch());
-                    tD2 = new tD(block, location3);
-                }
+         return null;
+      } else {
+         return null;
+      }
+   }
+
+   private RayTraceResult w(Location var1, Location var2) {
+      World var3 = var1.getWorld();
+      if (var3 != null && var2.getWorld() != null && var3.equals(var2.getWorld())) {
+         Vector var4 = this.aq(var1);
+         Vector var5 = this.aq(var2);
+         Vector var6 = var5.clone().subtract(var4);
+         double var7 = var6.length();
+         return var7 <= 1.0E-6 ? null : var3.rayTraceBlocks(this.b(var3, var4), var6.clone().normalize(), var7, FluidCollisionMode.NEVER, true);
+      } else {
+         return null;
+      }
+   }
+
+   private boolean ap(Location var1) {
+      World var2 = var1.getWorld();
+      if (var2 == null) {
+         return false;
+      } else {
+         double var3 = var1.getY();
+         double var5 = var3 + 1.8;
+         if (!(var3 < var2.getMinHeight()) && !(var5 >= var2.getMaxHeight())) {
+            BoundingBox var7 = new BoundingBox(var1.getX() - 0.3F, var3, var1.getZ() - 0.3F, var1.getX() + 0.3F, var5, var1.getZ() + 0.3F);
+            int var8 = this.floor(var7.getMinX());
+            int var9 = this.floor(var7.getMaxX());
+            int var10 = this.floor(var7.getMinY());
+            int var11 = this.floor(var7.getMaxY());
+            int var12 = this.floor(var7.getMinZ());
+            int var13 = this.floor(var7.getMaxZ());
+
+            for (int var14 = var8; var14 <= var9; var14++) {
+               for (int var15 = var10; var15 <= var11; var15++) {
+                  for (int var16 = var12; var16 <= var13; var16++) {
+                     Block var17 = var2.getBlockAt(var14, var15, var16);
+                     if (this.b(var17, var7)) {
+                        return false;
+                     }
+                  }
+               }
             }
-        }
-        return tD2;
-    }
 
-    private boolean c(Location location, Location location2, Block block) {
-        BoundingBox boundingBox = this.am(block);
-        if (boundingBox == null || boundingBox.getVolume() <= 0.0) {
+            return true;
+         } else {
             return false;
-        }
-        double d2 = location.getY() + 1.8;
-        double d3 = location2.getY();
-        double d4 = location2.getY() + 1.8;
-        boolean bl2 = d2 <= boundingBox.getMaxY() + 0.15 || location.getY() < boundingBox.getMinY();
-        boolean bl3 = d3 >= boundingBox.getMaxY() - 0.08 || d4 > boundingBox.getMaxY() + 0.15;
-        boolean bl4 = boundingBox.getMaxY() >= d2 - 0.2;
-        return bl2 && bl3 && bl4;
-    }
+         }
+      }
+   }
 
-    private Location a(Location location, Location location2, tD tD2) {
-        World world = location2.getWorld();
-        BoundingBox boundingBox = this.am(tD2.dlf);
-        if (world == null || boundingBox == null) {
-            return null;
-        }
-        double d2 = tD2.dlg != null ? tD2.dlg.getX() : location2.getX();
-        double d3 = tD2.dlg != null ? tD2.dlg.getZ() : location2.getZ();
-        double d4 = boundingBox.getMinY() - 1.8 - 0.04;
-        Vector vector = new Vector(location.getX() - d2, 0.0, location.getZ() - d3);
-        if (vector.lengthSquared() > 1.0E-6) {
-            vector.normalize();
-        }
-        Vector vector2 = new Vector(-vector.getZ(), 0.0, vector.getX());
-        double[] dArray = new double[]{0.0, 0.35, 0.7, 1.0};
-        double[] dArray2 = new double[]{0.0, 0.35, -0.35};
-        double[] dArray3 = new double[]{0.0, -0.25, -0.5, -0.85, -1.25};
-        for (double d5 : dArray) {
-            for (double d6 : dArray2) {
-                double d7 = d2 + vector.getX() * d5 + vector2.getX() * d6;
-                double d8 = d3 + vector.getZ() * d5 + vector2.getZ() * d6;
-                for (double d9 : dArray3) {
-                    Location location3 = new Location(world, d7, d4 + d9, d8, location2.getYaw(), location2.getPitch());
-                    if (!this.ap(location3)) continue;
-                    return location3;
-                }
+   private boolean a(BoundingBox var1, BoundingBox var2) {
+      return var1.getMaxX() > var2.getMinX() && var1.getMinX() < var2.getMaxX() && var1.getMaxZ() > var2.getMinZ() && var1.getMinZ() < var2.getMaxZ();
+   }
+
+   private boolean b(Block var1, BoundingBox var2) {
+      if (var1 != null && !var1.isPassable()) {
+         try {
+            BoundingBox var3 = this.am(var1);
+            return var3 != null && var3.getVolume() > 0.0 && var3.overlaps(var2);
+         } catch (Throwable var4) {
+            return var1.getType().isSolid();
+         }
+      } else {
+         return false;
+      }
+   }
+
+   private BoundingBox am(Block var1) {
+      if (var1 != null && !var1.isPassable()) {
+         try {
+            BoundingBox var2 = var1.getBoundingBox();
+            if (var2 != null && var2.getVolume() > 0.0) {
+               return var2;
             }
-        }
-        return null;
-    }
+         } catch (Throwable var3) {
+         }
 
-    private RayTraceResult w(Location location, Location location2) {
-        World world = location.getWorld();
-        if (world == null || location2.getWorld() == null || !world.equals((Object)location2.getWorld())) {
-            return null;
-        }
-        Vector vector = this.aq(location);
-        Vector vector2 = this.aq(location2);
-        Vector vector3 = vector2.clone().subtract(vector);
-        double d2 = vector3.length();
-        if (d2 <= 1.0E-6) {
-            return null;
-        }
-        return world.rayTraceBlocks(this.b(world, vector), vector3.clone().normalize(), d2, FluidCollisionMode.NEVER, true);
-    }
+         return !var1.getType().isSolid()
+            ? null
+            : new BoundingBox(var1.getX(), var1.getY(), var1.getZ(), var1.getX() + 1.0, var1.getY() + 1.0, var1.getZ() + 1.0);
+      } else {
+         return null;
+      }
+   }
 
-    private boolean ap(Location location) {
-        World world = location.getWorld();
-        if (world == null) {
-            return false;
-        }
-        double d2 = location.getY();
-        double d3 = d2 + 1.8;
-        if (d2 < (double)world.getMinHeight() || d3 >= (double)world.getMaxHeight()) {
-            return false;
-        }
-        BoundingBox boundingBox = new BoundingBox(location.getX() - (double)0.3f, d2, location.getZ() - (double)0.3f, location.getX() + (double)0.3f, d3, location.getZ() + (double)0.3f);
-        int n2 = this.floor(boundingBox.getMinX());
-        int n3 = this.floor(boundingBox.getMaxX());
-        int n4 = this.floor(boundingBox.getMinY());
-        int n5 = this.floor(boundingBox.getMaxY());
-        int n6 = this.floor(boundingBox.getMinZ());
-        int n7 = this.floor(boundingBox.getMaxZ());
-        for (int i2 = n2; i2 <= n3; ++i2) {
-            for (int i3 = n4; i3 <= n5; ++i3) {
-                for (int i4 = n6; i4 <= n7; ++i4) {
-                    Block block = world.getBlockAt(i2, i3, i4);
-                    if (!this.b(block, boundingBox)) continue;
-                    return false;
-                }
-            }
-        }
-        return true;
-    }
+   private boolean aq(Entity var1) {
+      if (var1 instanceof Player var2 && this.dlc.Br() && uk.Oa().f(var2)) {
+         ud var3 = uk.Oa().at(var2);
+         return var3 != null && this.dlc.BE() != null && this.dlc.BE().g(var3) && var3.o(nM.class);
+      } else {
+         return false;
+      }
+   }
 
-    private boolean a(BoundingBox boundingBox, BoundingBox boundingBox2) {
-        return boundingBox.getMaxX() > boundingBox2.getMinX() && boundingBox.getMinX() < boundingBox2.getMaxX() && boundingBox.getMaxZ() > boundingBox2.getMinZ() && boundingBox.getMinZ() < boundingBox2.getMaxZ();
-    }
+   private boolean aQ(Player var1) {
+      if (var1 != null && this.dlc.Bx() != null && this.dlc.Br() && uk.Oa().f(var1)) {
+         ud var2 = uk.Oa().at(var1);
+         nM var3 = var2 == null ? null : var2.ah(nM.class);
+         return this.dlc.Bx().ae(var3);
+      } else {
+         return false;
+      }
+   }
 
-    private boolean b(Block block, BoundingBox boundingBox) {
-        if (block == null || block.isPassable()) {
-            return false;
-        }
-        try {
-            BoundingBox boundingBox2 = this.am(block);
-            return boundingBox2 != null && boundingBox2.getVolume() > 0.0 && boundingBox2.overlaps(boundingBox);
-        }
-        catch (Throwable throwable) {
-            return block.getType().isSolid();
-        }
-    }
+   private Vector aq(Location var1) {
+      return var1.toVector().add(new Vector(0.0, 0.9, 0.0));
+   }
 
-    private BoundingBox am(Block block) {
-        if (block == null || block.isPassable()) {
-            return null;
-        }
-        try {
-            BoundingBox boundingBox = block.getBoundingBox();
-            if (boundingBox != null && boundingBox.getVolume() > 0.0) {
-                return boundingBox;
-            }
-        }
-        catch (Throwable throwable) {
-            // empty catch block
-        }
-        if (!block.getType().isSolid()) {
-            return null;
-        }
-        return new BoundingBox((double)block.getX(), (double)block.getY(), (double)block.getZ(), (double)block.getX() + 1.0, (double)block.getY() + 1.0, (double)block.getZ() + 1.0);
-    }
+   private Location b(World var1, Vector var2) {
+      return new Location(var1, var2.getX(), var2.getY(), var2.getZ());
+   }
 
-    private boolean aq(Entity entity) {
-        Player player;
-        block3: {
-            block2: {
-                if (!(entity instanceof Player)) break block2;
-                player = (Player)entity;
-                if (this.dlc.Br() && uk.Oa().f((Entity)player)) break block3;
-            }
-            return false;
-        }
-        ud ud2 = uk.Oa().at((Entity)player);
-        return ud2 != null && this.dlc.BE() != null && this.dlc.BE().g(ud2) && ud2.o(nM.class);
-    }
-
-    private boolean aQ(Player player) {
-        if (player == null || this.dlc.Bx() == null || !this.dlc.Br() || !uk.Oa().f((Entity)player)) {
-            return false;
-        }
-        ud ud2 = uk.Oa().at((Entity)player);
-        nM nM2 = ud2 == null ? null : ud2.ah(nM.class);
-        return this.dlc.Bx().ae(nM2);
-    }
-
-    private Vector aq(Location location) {
-        return location.toVector().add(new Vector(0.0, 0.9, 0.0));
-    }
-
-    private Location b(World world, Vector vector) {
-        return new Location(world, vector.getX(), vector.getY(), vector.getZ());
-    }
-
-    private int floor(double d2) {
-        return (int)Math.floor(d2);
-    }
-
-    private /* synthetic */ void b(EnderPearl enderPearl, tG tG2) {
-        this.dle.remove(enderPearl.getUniqueId(), tG2);
-    }
-
-    private /* synthetic */ void c(EnderPearl enderPearl, tG tG2) {
-        this.a(enderPearl, tG2);
-    }
+   private int floor(double var1) {
+      return (int)Math.floor(var1);
+   }
 }
-

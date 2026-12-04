@@ -1,19 +1,13 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.sheldera.nexusnpc.api.astar;
 
-import com.sheldera.nexusnpc.api.astar.AStarNode;
-
 public interface AStarStorage {
-    public void e(AStarNode var1);
+   void e(AStarNode var1);
 
-    public AStarNode jR();
+   AStarNode jR();
 
-    public void f(AStarNode var1);
+   void f(AStarNode var1);
 
-    public AStarNode jX();
+   AStarNode jX();
 
-    public boolean g(AStarNode var1);
+   boolean g(AStarNode var1);
 }
-
